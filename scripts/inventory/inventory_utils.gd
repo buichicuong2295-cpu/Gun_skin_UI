@@ -129,7 +129,7 @@ static func getButtonType(config: ItemConfigData) -> Dictionary:
 		return BUTTON_TYPE.TimeItemBuff
 	if hasAttribute(config, ATT.BONUS_GOLD):
 		return BUTTON_TYPE.BonusGold
-	if GameUtils.checkItemUseTime(config.getId()):
+	if checkItemUseTime(config.getId()):
 		return BUTTON_TYPE.TimeExp
 	return BUTTON_TYPE.Normal
 
@@ -152,6 +152,15 @@ static func getItemTargetSize(itemId: int) -> Vector2:
 	if cat == CAT.GEM:
 		return Vector2(50, 50)
 	return Vector2(100, 100)
+
+
+## ItemsManager.checkItemUseTime(id): items owned for a time (amount = days / expire time)
+static func checkItemUseTime(id: int) -> bool:
+	var config := ItemsManager.getInstance().getItemConfig(id)
+	if config == null:
+		return false
+	return id == ID.SHIELD or config.getCategory() in [CAT.WING, CAT.GUN_SKIN, CAT.TRAIL, CAT.GEM, CAT.FISH_SKIN,
+		CAT.MEMBERSHIP_CARD, CAT.HUD]
 
 
 ## ItemUtils.getCategoryName(category)

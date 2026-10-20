@@ -80,6 +80,8 @@ func _ready() -> void:
 	EventBus.addListenerToNode(self, QuestConstants.EVENT_UPDATE_REDDOT, func(_v): refreshRedDotQuest())
 	refreshRedDotQuest()
 	refreshReddotInventory()
+	EventBus.addListenerToNode(self, MedalShopModule.EVENT_INFO_UPDATED, func(_v): refreshRedDotMedalShop())
+	refreshRedDotMedalShop()
 	_initEventMenu()  # event session: lobby event / feature menus (MenuLayer._initEventMenu / _initFeatureMenu)
 	_initFeatureMenu()
 	_onEnterTransitionDidFinishEvents.call_deferred()
@@ -105,6 +107,8 @@ func onTouchEndEvent(sender: Control) -> void:
 		onBtnQuestClicked()
 	elif sender == ui("_btnInventory"):
 		onBtnInventoryClicked()
+	elif sender == ui("_btnMedalShop"):
+		onBtnMedalShopClicked()
 	elif sender == ui("_btnMinigame"):
 		MiniGameManager.getInstance().onBtnMiniGameClicked()
 	elif sender is BaseButton and not _isMapSagaButton(sender):
@@ -121,6 +125,18 @@ func onBtnMailboxClicked() -> void:
 func refreshReddotInbox() -> void:
 	if hasUi("_imgReddotMail"):
 		ui("_imgReddotMail").visible = MailData.getInstance().hasReddot()
+
+
+func onBtnMedalShopClicked() -> void:
+	MedalShopModule.getInstance().sendMedalShopInfoRequest(MedalShopData.FROM_LOBBY)
+	MedalShopModule.getInstance().showMedalShop()
+
+
+## refreshRedDotMedalShop (MenuReddotBehavior)
+## TODO(GĐ3): || daily clam ready / free gift / UnlockFeatureData.checkRedDotFeature(FEATURE_ID.SHOP)
+func refreshRedDotMedalShop() -> void:
+	if hasUi("_imgReddotMedalShop"):
+		ui("_imgReddotMedalShop").visible = MedalShopData.getInstance().haveRedDot(int(LobbyModule.getInstance().getMyUserInfo().get("level", 0)))
 
 
 ## onBtnInventoryClicked: refresh the inventory, open it, clear the red dot

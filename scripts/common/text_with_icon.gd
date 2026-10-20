@@ -105,3 +105,29 @@ func getPositionIcon() -> Vector2:
 
 func getWidth() -> float:
 	return _textWidth() + _icon.size.x * _icon.scale.x + _dx
+
+
+## setIcon(file): another icon frame (size follows the frame)
+func setIcon(file: String) -> void:
+	_icon.texture = ResMgr.getTexture(file) if file != "" else null
+	if _icon.texture:
+		_icon.size = _icon.texture.get_size()
+		_icon.pivot_offset = _icon.size * 0.5
+	_alignCenterText()
+
+
+func setIconVisible(v: bool) -> void:
+	_icon.visible = v
+	_alignCenterText()
+
+
+func setFont(font: Font) -> void:
+	Utility._settings(_text).font = font
+	_alignCenterText()
+
+
+func enableShadow(c: Color, offset: Vector2) -> void:
+	var s := Utility._settings(_text)
+	s.shadow_color = c
+	s.shadow_offset = offset
+	s.shadow_size = 0

@@ -45,6 +45,7 @@ func requestAfterLogin() -> void:
 	SystemModule.getInstance().sendGameFunctionsRequest()
 	QuestModule.getInstance().sendQuestListRequest()
 	MailModule.getInstance().sendGetMailsRequest()
+	MedalShopModule.getInstance().sendMedalShopInfoRequest(MedalShopData.FROM_LOGIN)
 	LobbyModule.getInstance().sendUpdateProfileUserInfo()
 	LobbyModule.getInstance().sendItemInfoRequest()
 	LobbyModule.getInstance().sendUpdateInventory()

@@ -298,6 +298,29 @@ static func _setOutline(n: Control, c: Color, sz: int) -> void:
 		Utility.setOutline(n, c, sz)
 
 
+## centre of a node in its parent from anchors / offsets (valid before the first layout pass)
+static func _anchorCenter(n: Control) -> Vector2:
+	var p := n.get_parent() as Control
+	var ps := p.size if p else Vector2.ZERO
+	var tl := Vector2(n.anchor_left * ps.x + n.offset_left, n.anchor_top * ps.y + n.offset_top)
+	var br := Vector2(n.anchor_right * ps.x + n.offset_right, n.anchor_bottom * ps.y + n.offset_bottom)
+	return (tl + br) * 0.5
+
+
+## a converted text node as one line of the given width, anchored on its centre (or right edge) where the layout put it
+static func _singleLine(n: Control, width: float, alignRight: bool = false) -> void:
+	var anchorX := n.position.x + (n.size.x if alignRight else n.size.x * 0.5)
+	if n is RichTextLabel:
+		(n as RichTextLabel).autowrap_mode = TextServer.AUTOWRAP_OFF
+		(n as RichTextLabel).horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT if alignRight else HORIZONTAL_ALIGNMENT_CENTER
+	elif n is Label:
+		(n as Label).autowrap_mode = TextServer.AUTOWRAP_OFF
+		(n as Label).clip_text = false
+		(n as Label).horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT if alignRight else HORIZONTAL_ALIGNMENT_CENTER
+	n.size.x = width
+	n.position.x = anchorX - (width if alignRight else width * 0.5)
+
+
 static func _textWidth(n: Control) -> float:
 	if n is RichTextLabel:
 		return (n as RichTextLabel).get_content_width()

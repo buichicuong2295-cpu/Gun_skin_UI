@@ -51,7 +51,7 @@ func run() -> int:
 	var tab := inv._consumableItemTab
 	var cells := tab._tab.getCurrentItemUIs()
 	_check("one cell per item", cells.size() == items.size())
-	_check("4 columns", tab._tab._numColumns == 4)
+	_check("columns = view width / (cell + 10)", tab._tab._numColumns == floori(tab._tab._scroll.size.x / (InventoryItemUI.SIZE.x + 10)))
 	var frag := ItemConstants.ITEM_ID.BLIND_BOX_GUN_SKIN_FRAGMENT
 	var firstId: int = cells[0].getId() if cells.size() > 0 else 0
 	_check("blind box fragment / VIP coupon sorted first", firstId == frag or firstId == ItemConstants.ITEM_ID.VIP_COUPON)

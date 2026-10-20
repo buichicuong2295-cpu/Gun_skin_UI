@@ -1,0 +1,145 @@
+## Medal shop offline: fake MEDAL_SHOP_INFO_NEW (items + a hot deal) -> MedalShopUI tabs (rows of 3, lock, hot deal),
+## buy popup (amount, total, not enough), MEDAL_SHOP_BUY_ITEM success / failure.
+## Run: godot --path . res://tests/runner.tscn -- res://tests/scene/test_medal_shop.gd [shot_dir]
+extends Node
+
+var _fail := 0
+var _shots := ""
+
+
+func _check(name: String, ok: bool) -> void:
+	print(("PASS " if ok else "FAIL ") + name)
+	if not ok:
+		_fail += 1
+
+
+func _shot(name: String) -> void:
+	if _shots == "" or DisplayServer.get_name() == "headless":
+		return
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png(_shots.path_join(name + ".png"))
+
+
+static func _packet(cmd: int) -> OutPacket:
+	var p := OutPacket.new(cmd)
+	p.putByte(1)
+	p.putShort(cmd)
+	p.putByte(0)
+	return p
+
+
+func _send(p: OutPacket) -> bool:
+	var data := p.getData()
+	return MedalShopModule.getInstance().onGameMessage(InPacket.new(data).getCmdId(), data)
+
+
+func run() -> int:
+	var args := OS.get_cmdline_user_args()
+	_shots = args[1] if args.size() > 1 else ""
+	var ID := ItemConstants.ITEM_ID
+	var im := ItemsManager.getInstance()
+	var info := LobbyModule.getInstance().getMyUserInfo()
+	info["gold"] = 1000000.0
+	info["ticket"] = 50.0
+	info["medal"] = 300.0
+	info["level"] = 20
+	var wings := im.getItemsConfigByCategories([ItemConstants.CATEGORY.WING]).filter(func(c): return Wings.has(c.getId()))
+	var guns := im.getItemsConfigByCategories([ItemConstants.CATEGORY.GUN_SKIN])
+	var fish := im.getItemsConfigByCategories([ItemConstants.CATEGORY.FISH_SKIN]).filter(func(c): return not c.isSkinDefault())
+	var now := int(SystemModule.getInstance().getTimeServer() / 1000.0)
+	# [shopId, itemId, price, unit, level, amount, cooldown, promotionEnd]
+	var rows := [[30002, ID.TRACKER, 20, ID.MEDAL, 1, 5, 0, 0],
+		[30001, ID.FREEZE, 5000, ID.GOLD, 1, 1, 0, now + 86400],
+		[30003, ID.SPEED_UP, 10, ID.GEM, 50, 1, 0, 0],
+		[30008, ID.SHIELD, 0, ID.MEDAL, 1, 2, 3600, 0]]
+	if wings.size() > 0:
+		rows.append([30004, wings[0].getId(), 500, ID.MEDAL, 10, 14, 0, 0])
+	if guns.size() > 0:
+		rows.append([30009, guns[0].getId(), 300, ID.GEM, 5, 14, 0, 0])
+	if fish.size() > 0:
+		rows.append([30012, fish[0].getId(), 100, ID.MEDAL, 1, 14, 0, 0])
+	var p := _packet(PacketId.MEDAL_SHOP_INFO_NEW)
+	p.putShort(rows.size())
+	for r in rows:
+		for v in r:
+			p.putInt(v)
+	p.putByte(1)  # hot deal on the tracker
+	p.putInt(ID.TRACKER)
+	p.putInt(10)
+	p.putInt(4)
+	p.putByte(50)
+	p.putInt(now + 3600)
+	p.putInt(10)
+	_check("MEDAL_SHOP_INFO_NEW handled", _send(p))
+	var data := MedalShopData.getInstance()
+	_check("items parsed", data.getListItems().size() == rows.size())
+	_check("shop id -> item id", data.shopId2ItemId(30002) == ID.TRACKER)
+	_check("hot deal", data.getItemHotDeal(ID.TRACKER) != null and data.getItem(30002).isHotDeal())
+	if wings.size() > 0:
+		_check("time item: life time days = amount / 2", data.getItem(30004).getLifeTime() == 7 and data.getItem(30004).getAmount() == 1)
+
+	var scene := Control.new()
+	scene.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	await get_tree().process_frame
+	get_tree().root.add_child(scene)
+	get_tree().current_scene = scene
+	var shop := MedalShopModule.getInstance().showMedalShop(-1, MedalShopData.Tab.ITEMS)
+	await get_tree().create_timer(1.0).timeout
+	_check("shop shown", shop != null and MedalShopUI.getCurrent() == shop)
+	if shop == null:
+		return _fail
+	var tab := shop._itemsTab
+	_check("items tab: freemode + shield", tab._items.size() == 4)
+	_check("hot deal item first", tab._items[0].getId() == 30002 and tab._items[0]._hotDeal != null)
+	var speed := tab.getItemById(30003)
+	_check("level 50 item locked", speed and speed.isLocked() and speed.ui("_nodeLock").visible)
+	var shield := tab.getItemById(30008)
+	_check("cooldown shown", shield and shield.ui("_textCountdown").visible)
+	await _shot("medal_shop_items")
+	shop.activeTab(MedalShopData.Tab.EQUIPMENT)
+	await get_tree().create_timer(0.6).timeout
+	_check("equipment tab", shop._equipmentsTab.visible and shop._equipmentsTab._items.size() == (1 if wings.size() > 0 else 0) + (1 if guns.size() > 0 else 0))
+	await _shot("medal_shop_equipment")
+	shop.activeTab(MedalShopData.Tab.ITEMS)
+	await get_tree().create_timer(0.3).timeout
+
+	# buy popup (freeze, 5000 gold)
+	tab.getItemById(30001)._onBtnItemClicked()
+	await get_tree().create_timer(0.6).timeout
+	var popup := shop.get_node_or_null("MedalShopBuyPopup") as MedalShopBuyPopup
+	_check("buy popup", popup != null)
+	if popup:
+		popup.onBtnIncreaseClicked()
+		popup.onBtnIncreaseClicked()
+		_check("amount 3, total 15000", popup.getValueEditBox() == 3 and popup._txtPrice.getString() == MeowUtils.formatNumber(15000, 7, true))
+		_check("max by gold = 200", popup.getMaxAmountCanBuy() == 200)
+		await _shot("medal_shop_buy_popup")
+	# buy success
+	var b := _packet(PacketId.MEDAL_SHOP_BUY_ITEM)
+	b.putByte(MedalShopData.BUY_SUCCESS)
+	b.putDouble(300)
+	b.putInt(30001)
+	b.putDouble(50)
+	b.putDouble(985000)
+	b.putInt(3)
+	var before := im.getItemAmount(ID.FREEZE)
+	_send(b)
+	await get_tree().create_timer(0.6).timeout
+	_check("bought amount in inventory", im.getItemAmount(ID.FREEZE) == before + 3)
+	_check("buy popup closed", not is_instance_valid(popup) or popup._isHiding)
+	_check("inventory shortcut shown", shop._btnInventory.visible)
+	# failure: not enough medal on a medal item -> result popup
+	b = _packet(PacketId.MEDAL_SHOP_BUY_ITEM)
+	b.putByte(MedalShopData.BUY_FAILED_NOT_ENOUGH_MEDAL)
+	b.putDouble(300)
+	b.putInt(30002)
+	b.putDouble(50)
+	b.putDouble(985000)
+	b.putInt(0)
+	_send(b)
+	await get_tree().process_frame
+	_check("failure popup", scene.get_node_or_null("popup_medal_shop_buy_result") != null)
+	shop.hide_layer()
+	await get_tree().create_timer(0.4).timeout
+	_check("shop closed", not is_instance_valid(shop))
+	return _fail

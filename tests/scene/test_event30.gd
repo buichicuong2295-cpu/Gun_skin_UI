@@ -158,6 +158,35 @@ func run() -> int:
 		and data.getUsersRanking()[3].getRewards().is_empty())
 	_check("my rank index", data.getMyRankIndex() == 3)
 
+	# ── ranking / milestone / tutorial popups ──
+	popup.showRankingPopup()
+	await get_tree().create_timer(0.8).timeout
+	var ranking := mgr.getRankingPopup() as Event30RankingPopup
+	_check("ranking popup", ranking != null)
+	if ranking:
+		_check("ranking: top 3 + list of 7", ranking._userTop3.visible and ranking._list.get_item_count() == 7)
+		_check("ranking: my row", ranking._myRank.visible and ranking._myRank.hasReward())
+		await _shot("event30_ranking")
+		ranking.hide_popup()
+		await get_tree().create_timer(0.6).timeout
+	popup.showMilestonesPopup()
+	await get_tree().create_timer(1.0).timeout
+	var msPopup := popup.getMilestonesPopup() as Event30MilestonePopup
+	_check("milestone popup: 4 rows + final", msPopup != null and msPopup._milestones.size() == 4
+		and msPopup._finalMilestone != null)
+	await _shot("event30_milestones")
+	if msPopup:
+		msPopup._onBtnCloseClicked()
+		await get_tree().create_timer(0.7).timeout
+	popup._onBtnHelpClicked()
+	await get_tree().create_timer(2.0).timeout
+	var tut := popup.get_node_or_null("tutorialPopup") as Event30TutorialPopup
+	_check("tutorial popup, steps shown", tut != null and tut.nodes[3].scale.x > 0.9)
+	await _shot("event30_tutorial")
+	if tut:
+		tut._onBtnCloseClicked()
+		await get_tree().create_timer(0.6).timeout
+
 	# ── TURN (Event30Manager.fakeTurn) ──
 	var exchanged := []
 	for i in 10:

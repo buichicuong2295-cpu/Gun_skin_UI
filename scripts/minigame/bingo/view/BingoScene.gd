@@ -3,7 +3,7 @@
 ## numbers one by one (each dish hops along the plates and flies to the tickets that have it), "wait" with 2 of 3,
 ## the tickets with all 3 share the pot (coins fly to the winners, crown, "Thắng +N").
 ## Children of _imgLayer use Cocos points of _imgLayer (y up) through _lp().
-## TODO(GĐ2): PersonalRecordIcon titles (showTitle), Pegasus.broadcast
+## TODO(GĐ2): Pegasus.broadcast
 ## TODO(GĐ4): GuiConfirmAction (quit / cannot quit / cannot bet use the common confirm / inform popups)
 class_name BingoScene
 extends BaseNode
@@ -660,8 +660,8 @@ func userChat(content: String, isEmo: bool) -> void:
 			_chatBox.addMessage(MeowUtils.sortenString(user.getDisplayName(), 12) + ": " + content)
 
 
-func userShowTitle(_id: int, _level: int) -> void:
-	pass  # TODO(GĐ2): PersonalRecordIcon over my avatar
+func userShowTitle(id: int, level: int) -> void:
+	showTitle(id, level, guiUser.getChatPosition(), false, null, UserData.currentUserId)
 
 
 ## Cocos point of a seat in the layer
@@ -685,8 +685,33 @@ func playerChat(playerId: int, content: String, isEmo: bool) -> void:
 			_chatBox.addMessage(MeowUtils.sortenString(d.getDisplayName(), 12) + ": " + content)
 
 
-func playerShowTitle(_playerId: int, _id: int, _level: int) -> void:
-	pass  # TODO(GĐ2): PersonalRecordIcon over the seat
+func playerShowTitle(playerId: int, id: int, level: int) -> void:
+	var p := getGUIPlayer(playerId)
+	if p:
+		showTitle(id, level, _playerPos(p), true, p._side, playerId)
+
+
+## a medal for 2 s (one per user): beside a seat (60 %, 130 px towards the table) or over me (110 %, 80 px up)
+func showTitle(id: int, level: int, cocosPos: Vector2, isPlayer: bool, side, userId: int) -> void:
+	var n := "IconTitle_" + str(userId)
+	var old := _layer().get_node_or_null(n)
+	if old:
+		old.name = n + "_old"
+		old.queue_free()
+	var icon := PersonalRecordIcon.create()
+	icon.setInfo(id, level)
+	icon.showTitle()
+	icon.name = n
+	icon.z_index = Z_ORDER.HUD
+	_layer().add_child(icon)
+	if isPlayer:
+		icon.scale = Vector2.ONE * 0.6
+		cocosPos.x += 130 if side == BingoPlayerUI.DIRECT.LEFT else -130
+	else:
+		icon.scale = Vector2.ONE * 1.1
+		cocosPos.y += 80
+	icon.position = _lp(cocosPos)
+	PersonalRecordUtils.runActionShow(icon)
 
 
 ## emoticon rising (mine) or sliding sideways (a seat, 75 %), bobbing, fading

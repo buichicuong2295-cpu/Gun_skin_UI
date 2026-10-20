@@ -139,6 +139,13 @@ func run() -> int:
 	await _wait(0.3)
 	await _shot("bingo_5_win")
 
+	# ── titles: my medal and Bob's
+	scene.userShowTitle(1, 3)
+	scene.playerShowTitle(77, 2, 5)
+	await _wait(0.5)
+	_check("titles shown", scene._layer().has_node("IconTitle_50") and scene._layer().has_node("IconTitle_77"))
+	await _shot("bingo_6_titles")
+
 	# ── finished: next round resets the table
 	_status(BingoNetworkHandler.STATUS.FINISHED, 0, 15)
 	await _wait(0.3)

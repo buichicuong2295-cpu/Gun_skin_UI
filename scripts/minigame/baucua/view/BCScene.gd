@@ -3,7 +3,7 @@
 ## 8 other players, result effect, chat, tutorial callouts, quit confirm. BCModule drives it (BCScene.instance).
 ## Children of imageBgr are placed with Cocos points of imageBgr (y up, origin bottom-left = the screen).
 ## TODO(GĐ3): offers (OfferIconContainer MG02), ShopModule.resetFlags
-## TODO(GĐ4): share image (btnCamera, share hint), PersonalRecordIcon titles (showTitle), notification layer
+## TODO(GĐ4): share image (btnCamera, share hint), notification layer
 ## TODO(GĐ2): Pegasus.broadcast, UnlockFeatureData.saveCurrentLevel hook in the lobby
 class_name BCScene
 extends BaseNode
@@ -698,8 +698,8 @@ func userChat(content: String, isEmo: bool) -> void:
 			chatBox.addMessage(MeowUtils.sortenString(user.getDisplayName(), 12) + ": " + content)
 
 
-func userShowTitle(_id: int, _level: int) -> void:
-	pass  # TODO(GĐ2): PersonalRecordIcon over my avatar
+func userShowTitle(id: int, level: int) -> void:
+	showTitle(id, level, GameUtils.toLocal(_bgr(), guiBCUser.getChatPosition()), false, UserData.currentUserId, 90, _bgr(), Z_HUD)
 
 
 func playerChat(playerId: int, content: String, isEmo: bool) -> void:
@@ -717,8 +717,27 @@ func playerChat(playerId: int, content: String, isEmo: bool) -> void:
 			chatBox.addMessage(MeowUtils.sortenString(data.getDisplayName(), 12) + ": " + content)
 
 
-func playerShowTitle(_playerId: int, _id: int, _level: int) -> void:
-	pass  # TODO(GĐ2): PersonalRecordIcon over the player
+func playerShowTitle(playerId: int, id: int, level: int) -> void:
+	var gp := getPlayer(playerId)
+	if gp:
+		showTitle(id, level, gp.position, true, playerId, 70, _bgr(), Z_HUD)
+
+## a medal over the user / seat for 2 s (one per user: a new one replaces it); p: Godot local, dy: Cocos up
+func showTitle(id: int, level: int, p: Vector2, isPlayer: bool, userId: int, dy: float, parent: Control, z: int) -> void:
+	var n := "IconTitle_" + str(userId)
+	var old := parent.get_node_or_null(n)
+	if old:
+		old.queue_free()
+		old.name = n + "_old"
+	var icon := PersonalRecordIcon.create()
+	icon.setInfo(id, level)
+	icon.showTitle()
+	icon.scale = Vector2.ONE * (0.6 if isPlayer else 1.0)
+	icon.position = p + Vector2(0, -dy)
+	icon.name = n
+	icon.z_index = z
+	parent.add_child(icon)
+	PersonalRecordUtils.runActionShow(icon)
 
 
 ## emoticon rising 70 px, bobbing, fading (p: Godot local of imageBgr)

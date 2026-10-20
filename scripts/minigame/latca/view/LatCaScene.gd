@@ -4,7 +4,7 @@
 ## the highest fish number wins: its ball jumps, the coins fly to the winner, "Thắng +N" / diadem.
 ## Children of pnlRoot use Cocos points of pnlRoot (y up).
 ## TODO(GĐ3): offers (MG03), ShopModule.resetFlags
-## TODO(GĐ4): share image (btnCamera), PersonalRecordIcon titles, notification layer
+## TODO(GĐ4): share image (btnCamera), notification layer
 ## TODO(GĐ2): Pegasus.broadcast; fr.tracker.logDebugObj in _logNoWinner
 class_name LatCaScene
 extends BaseNode
@@ -676,12 +676,31 @@ func playerChat(playerId: int, content: String, isEmo: bool) -> void:
 			chatBox.addMessage(MeowUtils.sortenString(d.getDisplayName(), 12) + ": " + content)
 
 
-func userShowTitle(_id: int, _level: int) -> void:
-	pass  # TODO(GĐ2): PersonalRecordIcon
+func userShowTitle(id: int, level: int) -> void:
+	showTitle(id, level, GameUtils.toLocal(_root(), guiLatCaUser.getChatPosition()), false, UserData.currentUserId, 100, _root(), Z_HUD)
 
 
-func playerShowTitle(_playerId: int, _id: int, _level: int) -> void:
-	pass  # TODO(GĐ2): PersonalRecordIcon
+func playerShowTitle(playerId: int, id: int, level: int) -> void:
+	var gp := getPlayer(playerId)
+	if gp:
+		showTitle(id, level, _playerPos(gp), true, playerId, 75, _root(), Z_HUD)
+
+## a medal over the user / seat for 2 s (one per user: a new one replaces it); p: Godot local, dy: Cocos up
+func showTitle(id: int, level: int, p: Vector2, isPlayer: bool, userId: int, dy: float, parent: Control, z: int) -> void:
+	var n := "IconTitle_" + str(userId)
+	var old := parent.get_node_or_null(n)
+	if old:
+		old.queue_free()
+		old.name = n + "_old"
+	var icon := PersonalRecordIcon.create()
+	icon.setInfo(id, level)
+	icon.showTitle()
+	icon.scale = Vector2.ONE * (0.6 if isPlayer else 1.0)
+	icon.position = p + Vector2(0, -dy)
+	icon.name = n
+	icon.z_index = z
+	parent.add_child(icon)
+	PersonalRecordUtils.runActionShow(icon)
 
 
 ## Utility.random(0, 3, false) < 2 -> nothing (rounded: 0..3)

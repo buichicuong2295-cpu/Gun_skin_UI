@@ -2,7 +2,7 @@
 ## Lật Cá (MINIGAME3): everyone bets gold, each bettor gets a billiard ball with a hidden fish number, the highest
 ## number takes the pot. Network, game flow and the callbacks of LatCaScene (SCREEN_ID.LATCA).
 ## TODO(GĐ3): OfferData MG03, ShopModule (showShop)
-## TODO(GĐ4): InviteFriendToBoardModule (called to a freemode room), notification layer, FriendModule
+## TODO(GĐ4): InviteFriendToBoardModule (called to a freemode room), notification layer
 class_name LatCaModule
 extends RootNetworkHandler
 

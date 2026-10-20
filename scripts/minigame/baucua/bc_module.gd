@@ -2,8 +2,7 @@
 ## Bầu Cua / "Máy Gắp Thú" (MINIGAME2, gem or gold mode): network, game flow and the chain of animation callbacks
 ## (shake -> đặt đế -> bet time -> khui nhà -> open box -> results -> pay out). BCScene is the screen (SCREEN_ID.BAUCUA).
 ## TODO(GĐ3): OfferData MG02 offers, ShopModule (showShop), MedalShop
-## TODO(GĐ4): InviteFriendToBoardModule (called to a freemode room), notification layer (join / leave / gift toasts),
-##            FriendModule
+## TODO(GĐ4): InviteFriendToBoardModule (called to a freemode room), notification layer (join / leave / gift toasts)
 class_name BCModule
 extends RootNetworkHandler
 

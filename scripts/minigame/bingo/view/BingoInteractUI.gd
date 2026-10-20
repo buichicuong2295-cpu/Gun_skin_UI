@@ -46,6 +46,7 @@ func onTouchEndEvent(sender: Control) -> void:
 func setId(v: int) -> void:
 	id = v
 	(ui("labelId") as Label).text = Localization.text("txt_id") + ": " + str(v)
+	(ui("btnAddFriend") as BaseButton).disabled = FriendModule.getInstance().getData().hasFriend(id)
 
 
 ## setUserName: no font size reset

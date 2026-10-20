@@ -2,7 +2,6 @@
 ## (layout Res.GBCInteract / Res.GBCInteractGold) Menu over another player: avatar, name, id, give 1 gem / ring,
 ## add friend, close (back key too). Node = Cocos widget (zero size), named "interact_menu_layer".
 ## Subclasses (Lật Cá, Bingo) override _layout / _module / _sendGift / _mode / _vipUrl / _localizeExtra.
-## TODO(GĐ4): FriendModule (hasFriend / sendAddFriendRequest)
 class_name GuiBCInteract
 extends BaseNode
 
@@ -91,7 +90,7 @@ func initAvatarHud(_hud) -> void:
 func refresh() -> void:
 	(ui("imagePannel") as Control).scale = Vector2.ONE * imagePannelScale
 	(ui("btnGive") as BaseButton).disabled = not _module().getData().canSendGift()
-	(ui("btnAddFriend") as BaseButton).disabled = false  # TODO(GĐ4): FriendModule.getData().hasFriend(id)
+	(ui("btnAddFriend") as BaseButton).disabled = FriendModule.getInstance().getData().hasFriend(id)
 	setMode(_mode())
 
 
@@ -118,7 +117,7 @@ func onTouchEndEvent(sender: Control) -> void:
 
 
 func onBtnAddFriendClicked() -> void:
-	PopupManager.showPopupUnavailable()  # TODO(GĐ4): FriendModule.sendAddFriendRequest(id)
+	FriendModule.getInstance().sendAddFriendRequest(id)
 	(ui("btnAddFriend") as BaseButton).disabled = true
 
 
@@ -132,6 +131,7 @@ func setUserName(n: String) -> void:
 func setId(v: int) -> void:
 	id = v
 	(ui("labelId") as Label).text = Localization.text("txt_id") + ": " + str(v)
+	(ui("btnAddFriend") as BaseButton).disabled = FriendModule.getInstance().getData().hasFriend(id)
 	if _module().checkVIPHUD(id):
 		initAvatarVIP()
 

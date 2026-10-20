@@ -224,8 +224,10 @@ func onClicked() -> void:
 			BCModule.getInstance().goToMinigame(BCUtils.BC_MODE.GOLD)
 		MINIGAME_ID.DICE_GAME_GEM:
 			BCModule.getInstance().goToMinigame(BCUtils.BC_MODE.GEM)
+		MINIGAME_ID.FLIP_FISH:
+			LatCaModule.getInstance().goToMinigame()
 		_:
-			# TODO(GĐ5): LatCaModule.goToMinigame, BingoManager.goToMinigame, EndlessBossManager sendEnterRequest
+			# TODO(GĐ5): BingoManager.goToMinigame, EndlessBossManager sendEnterRequest
 			PopupManager.showPopupUnavailable()
 
 

@@ -15,9 +15,11 @@ func _ready() -> void:
 		Net.addHandler(h)
 	# mini-game session: broadcast, unlock feature levels, mini-games
 	for h in [BroadcastNetworkManager.getInstance(), UnlockFeatureNetworkHandler.getInstance(),
-			SlotThreeNetworkHandler.getInstance(), LevelInfoNetworkHandler.getInstance(), BCModule.getInstance()]:
+			SlotThreeNetworkHandler.getInstance(), LevelInfoNetworkHandler.getInstance(), BCModule.getInstance(),
+			LatCaModule.getInstance()]:
 		Net.addHandler(h)
 	ScreenMgr.registerScreen(ScreenMgr.SCREEN_ID.BAUCUA, func(): return BCScene.new())
+	ScreenMgr.registerScreen(ScreenMgr.SCREEN_ID.LATCA, func(): return LatCaScene.new())
 	# event session: active event list, events
 	for h in [EventActiveListNetworkHandler.getInstance(), AccumulatePayModule.getInstance(),
 			Event30Manager.getInstance().getNetwork()]:

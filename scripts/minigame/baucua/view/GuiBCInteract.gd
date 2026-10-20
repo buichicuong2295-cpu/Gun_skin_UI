@@ -1,6 +1,7 @@
 ## GuiBCInteract — ported from src/game/mini-game/menu/baucua/ui/GuiBCInteract.js
 ## (layout Res.GBCInteract / Res.GBCInteractGold) Menu over another player: avatar, name, id, give 1 gem / ring,
 ## add friend, close (back key too). Node = Cocos widget (zero size), named "interact_menu_layer".
+## Subclasses (Lật Cá, Bingo) override _layout / _module / _sendGift / _mode / _vipUrl / _localizeExtra.
 ## TODO(GĐ4): FriendModule (hasFriend / sendAddFriendRequest)
 class_name GuiBCInteract
 extends BaseNode
@@ -15,8 +16,8 @@ var imagePannelScale := 1.0
 
 func _init() -> void:
 	super()
-	var mode := DataBCModule.getInstance().getMode()
-	syncAllChild(Res.GBCInteract if mode == BC_MODE.GEM else Res.GBCInteractGold)
+	var mode := _mode()
+	syncAllChild(_layout(mode))
 	defaultFontSize = Utility._settings(ui("labelName")).font_size
 	Utility.setTextBtnOrange(ui("labelGive"))
 	Utility.setTextBtnOrange(ui("labelAddFriend"))
@@ -25,6 +26,36 @@ func _init() -> void:
 	localize()
 	setMode(mode)
 	(ui("imagePannel") as Control).mouse_filter = Control.MOUSE_FILTER_STOP
+
+
+## @override
+func _layout(mode: int) -> String:
+	return Res.GBCInteract if mode == BC_MODE.GEM else Res.GBCInteractGold
+
+
+## @override: the mini-game module (getData(), checkVIPHUD(id))
+func _module():
+	return BCModule.getInstance()
+
+
+## @override
+func _sendGift(toId: int) -> void:
+	BCModule.getInstance().sendMG2GiftRequest(toId, 1)
+
+
+## @override
+func _mode() -> int:
+	return DataBCModule.getInstance().getMode()
+
+
+## @override: initAvatarVIP keeps the url (Bầu Cua) or starts empty (Lật Cá)
+func _vipUrl() -> String:
+	return avatar.url if avatar else ""
+
+
+## @override: extra label styling of the subclass
+func _localizeExtra() -> void:
+	pass
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -49,7 +80,7 @@ func initAvatar() -> void:
 
 
 func initAvatarVIP() -> void:
-	_newAvatar(avatar.url if avatar else "", "BCPlayerAvatarFrameGolden.png")
+	_newAvatar(_vipUrl(), "BCPlayerAvatarFrameGolden.png")
 
 
 ## TODO(GĐ3): hud.getMinigameOtherAvatarFrame()
@@ -59,9 +90,9 @@ func initAvatarHud(_hud) -> void:
 
 func refresh() -> void:
 	(ui("imagePannel") as Control).scale = Vector2.ONE * imagePannelScale
-	(ui("btnGive") as BaseButton).disabled = not BCModule.getInstance().getData().canSendGift()
+	(ui("btnGive") as BaseButton).disabled = not _module().getData().canSendGift()
 	(ui("btnAddFriend") as BaseButton).disabled = false  # TODO(GĐ4): FriendModule.getData().hasFriend(id)
-	setMode(DataBCModule.getInstance().getMode())
+	setMode(_mode())
 
 
 func localize() -> void:
@@ -73,14 +104,15 @@ func localize() -> void:
 		Utility._settings(ui(n)).font = Utility.getDefaultFont()
 	TextUtils.fitTextWidth(add, (ui("btnAddFriend") as Control).size.x - 10)  # meow.cc.adjustFontSize(label, btn, 10)
 	TextUtils.fitTextWidth(give, 75)
+	_localizeExtra()
 
 
 func onTouchEndEvent(sender: Control) -> void:
-	BCModule.getInstance().getData().resetIdelTime()
+	_module().getData().resetIdelTime()
 	if sender == ui("btnAddFriend"):
 		onBtnAddFriendClicked()
 	elif sender == ui("btnGive"):
-		BCModule.getInstance().sendMG2GiftRequest(id, 1)
+		_sendGift(id)
 	elif sender == ui("btnClose"):
 		runActionDisappear()
 
@@ -100,7 +132,7 @@ func setUserName(n: String) -> void:
 func setId(v: int) -> void:
 	id = v
 	(ui("labelId") as Label).text = Localization.text("txt_id") + ": " + str(v)
-	if BCModule.getInstance().checkVIPHUD(id):
+	if _module().checkVIPHUD(id):
 		initAvatarVIP()
 
 
@@ -133,7 +165,7 @@ func setMode(mode: int) -> void:
 
 ## gold mode gives rings: "@num@ x @item@" + give enabled only with rings left
 func refreshRings() -> void:
-	if not hasUi("textMoreInfo") or DataBCModule.getInstance().getMode() != BC_MODE.GOLD:
+	if not hasUi("textMoreInfo") or _mode() != BC_MODE.GOLD:
 		return
 	var n := ItemsManager.getInstance().getItemAmount(ItemConstants.ITEM_ID.RING)
 	var text := Localization.text("bc_interact_menu_info").replace("@num@", MeowUtils._numStr(n)) \

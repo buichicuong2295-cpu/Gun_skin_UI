@@ -770,11 +770,12 @@ func goToMinigame(mode: int) -> void:
 # ──────────────────────── Packets (BCRequests.js / BCResponses.js) ────────────────────────
 
 class MG2ChatRequest extends OutPacket:
+	var cmd: int = PacketId.MINIGAME2_CHAT  # Lật Cá / Bingo send the same layout with their own id
 	var content := ""
 	var isEmo := false
 
 	func getId() -> int:
-		return PacketId.MINIGAME2_CHAT
+		return cmd
 
 	func writeData() -> void:
 		putString(content)
@@ -782,12 +783,13 @@ class MG2ChatRequest extends OutPacket:
 
 
 class MG2ShowTitleRequest extends OutPacket:
+	var cmd: int = PacketId.MINIGAME2_SHOW_TITLE  # Lật Cá / Bingo send the same layout with their own id
 	var titleId := 0
 	var level := 0
 	var isCountAction := false
 
 	func getId() -> int:
-		return PacketId.MINIGAME2_SHOW_TITLE
+		return cmd
 
 	func writeData() -> void:
 		putByte(titleId)
@@ -796,11 +798,12 @@ class MG2ShowTitleRequest extends OutPacket:
 
 
 class MG2GiftRequest extends OutPacket:
+	var cmd: int = PacketId.MINIGAME2_GIFT  # Lật Cá / Bingo send the same layout with their own id
 	var toUserId := 0
 	var amount := 0
 
 	func getId() -> int:
-		return PacketId.MINIGAME2_GIFT
+		return cmd
 
 	func writeData() -> void:
 		putInt(toUserId)

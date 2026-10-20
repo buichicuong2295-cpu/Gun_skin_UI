@@ -1,5 +1,6 @@
 ## GuiBCTimer — ported from src/game/mini-game/menu/baucua/ui/GuiBCTimer.js (layout Res.GBCTimer)
 ## Bet countdown: seconds + radial progress, pulses under 5 s, drops in with a squash when betting opens.
+## Subclasses (Lật Cá) override _layout / _onTimeData / _displayTime.
 ## Node = Cocos widget (zero size).
 class_name GuiBCTimer
 extends BaseNode
@@ -18,9 +19,24 @@ var _hlTween: Tween = null
 
 func _init() -> void:
 	super()
-	syncAllChild(Res.GBCTimer)
+	syncAllChild(_layout())
 	_addProgressTimer()
 	Utility._settings(ui("labelTime")).font = Utility.getNumberFont()
+
+
+## @override
+func _layout() -> String:
+	return Res.GBCTimer
+
+
+## @override: XxxModule.updateRemainingBetTimeData(t)
+func _onTimeData(t: float) -> void:
+	BCModule.getInstance().updateRemainingBetTimeData(t)
+
+
+## @override: number shown while counting
+func _displayTime(t: float) -> int:
+	return roundi(t)
 
 
 func _addProgressTimer() -> void:
@@ -81,8 +97,8 @@ func _process(delta: float) -> void:
 		_isHighlighting = false
 		stopHightLight()
 		_running = false
-	BCModule.getInstance().updateRemainingBetTimeData(remainingBetTime)
-	(ui("labelTime") as Label).text = str(roundi(remainingBetTime))
+	_onTimeData(remainingBetTime)
+	(ui("labelTime") as Label).text = str(_displayTime(remainingBetTime))
 	progressTimer.value = remainingBetTime / totalBetTime * 100 if totalBetTime > 0 else 0.0
 
 

@@ -51,8 +51,12 @@ static func getTexture(name_or_path: String) -> Texture2D:
 		return null
 	if name_or_path.begins_with("res://"):
 		return load(name_or_path) if ResourceLoader.exists(name_or_path) else null
+	# frames with a folder in their name ("latca/fish/17.png") are keyed by the full name, like cc.spriteFrameCache
+	var tex := getFrame(name_or_path) if name_or_path.contains("/") else null
+	if tex:
+		return tex
 	var base := name_or_path.get_file()
-	var tex := getFrame(base)
+	tex = getFrame(base)
 	if tex:
 		return tex
 	var p: String = _files.get(base, "")

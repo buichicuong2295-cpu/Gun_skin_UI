@@ -84,6 +84,8 @@ func _ready() -> void:
 	EventBus.addListenerToNode(self, DailyModule.EVENT_REFRESH_RED_DOT, func(_v): refreshRedDotMedalShop())
 	refreshRedDotMedalShop()
 	EventBus.addListenerToNode(self, AvatarModule.EVENT_MY_AVATAR_CHANGED, func(url): setAvatar(url))
+	EventBus.addListenerToNode(self, FriendModule.EVENT_REFRESH_RED_DOT, func(_v): refreshReddotFriend())
+	refreshReddotFriend()
 	EventBus.addListenerToNode(self, CustomEvent.REBORN_UPDATE_INFO, func(_v): _onRebornResponse())
 	EventBus.addListenerToNode(self, CustomEvent.ACHIEVEMENT_UPDATE_INFO, func(_v): refreshRedDotAvatar())
 	EventBus.addListenerToNode(self, PersonalRecordNetworkHandler.EVENT_INFO_UPDATED, func(_v): refreshRedDotAvatar())
@@ -118,6 +120,8 @@ func onTouchEndEvent(sender: Control) -> void:
 		onBtnMedalShopClicked()
 	elif sender == ui("_btnInfo") or sender == ui("_btnInfo1"):
 		onBtnInfoClicked()
+	elif sender == ui("_btnFriend"):
+		checkBtnFriendClicked()
 	elif sender == ui("_btnMinigame"):
 		MiniGameManager.getInstance().onBtnMiniGameClicked()
 	elif sender is BaseButton and not _isMapSagaButton(sender):
@@ -202,6 +206,23 @@ func _initReborn() -> void:
 		icon.name = "_iconReborn"
 		node.add_child(icon)
 		node.z_index = 2
+
+
+## checkBtnFriendClicked: the friends list (TODO(GĐ4): SubFriendsMenu with the invite-friend item)
+func checkBtnFriendClicked() -> void:
+	FriendModule.getInstance().showFriendLayer(self)
+
+
+## refreshReddotFriend: gifts from friends + friend requests (count on the dot)
+## TODO(GĐ3): || UnlockFeatureData.checkRedDotFeature(FEATURE_ID.COMMUNITY)
+func refreshReddotFriend() -> void:
+	if not hasUi("_imgReddotFriend"):
+		return
+	var d := FriendModule.getInstance().getData()
+	var value := d.getTotalGift() + d.getNumberOfRequests()
+	ui("_imgReddotFriend").visible = value > 0
+	if hasUi("_txtReddotFriend"):
+		(ui("_txtReddotFriend") as Label).text = "99+" if value > 99 else str(value)
 
 
 ## refreshRedDotQuest (MenuReddotBehavior)

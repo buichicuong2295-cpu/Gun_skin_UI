@@ -97,6 +97,14 @@ func getBuffItemMap() -> Dictionary:
 	return _buffItemMap
 
 
+## getData().getGameItem(id): the item's constants from ResponseItemsConsts (GameItem.goldBuy = prizeByChannel)
+func getGameItem(id: int) -> Dictionary:
+	for it in _listGameItems:
+		if it.get("itemId", 0) == id:
+			return it
+	return {}
+
+
 func reqGetUserInfo() -> void:
 	sendPacketId(PacketId.USER_INFO_REQ)
 

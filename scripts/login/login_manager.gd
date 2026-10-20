@@ -49,6 +49,8 @@ func requestAfterLogin() -> void:
 	DailyModule.getInstance().sendDailyRewardInfoRequest()
 	RebornNetworkHandler.getInstance().sendRebornInfoRequest()  # MenuLayer.reqFeaturesInfo
 	PersonalRecordNetworkHandler.getInstance().sendPersonalRecordInfoRequest()  # lobby avatar red dot
+	FriendModule.getInstance().sendGetFriendListRequest()
+	FriendModule.getInstance().sendGetFriendRequestsRequest()
 	LobbyModule.getInstance().sendUpdateProfileUserInfo()
 	LobbyModule.getInstance().sendItemInfoRequest()
 	LobbyModule.getInstance().sendUpdateInventory()

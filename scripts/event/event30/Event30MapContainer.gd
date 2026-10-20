@@ -6,7 +6,7 @@ extends BaseNode
 
 const TIME_ACTION := 3.0
 
-var _info: Event30Data.MapData = null
+var _info: EventExchangeData.MapData = null
 var _cells: Array = []  # Event30MapCell[]
 var _listTokens: Array = []  # ica.proto.event30.ListTokenResult[] {tokenIds}
 var _nodeCell: Control
@@ -20,7 +20,7 @@ static func adoptFrom(placeholder: Control) -> Event30MapContainer:
 	return c
 
 
-func setInfo(info: Event30Data.MapData) -> void:
+func setInfo(info: EventExchangeData.MapData) -> void:
 	if not info:
 		return
 	_info = info

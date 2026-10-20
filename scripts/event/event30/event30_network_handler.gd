@@ -75,8 +75,8 @@ func sendRankingClaimRequest() -> void:
 # ──────────────────────── Responses ────────────────────────
 
 func _setContent(data: Event30Data, info: Dictionary) -> void:
-	data.setMap(Event30Data.MapData.createFromProtobuf(info.get("map", {})))
-	data.setModes(Event30Data.ModeData.createFromProtobufArray(info.get("modes", [])))
+	data.setMap(EventExchangeData.MapData.createFromProtobuf(info.get("map", {})))
+	data.setModes(EventExchangeData.ModeData.createFromProtobufArray(info.get("modes", [])))
 	data.setGrandPrize(EventGrandPrizeData.fromProtobuf(info.get("grandPrize", {})))
 
 

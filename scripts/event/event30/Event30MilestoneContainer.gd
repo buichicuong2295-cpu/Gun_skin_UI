@@ -5,7 +5,7 @@ extends BaseNode
 
 const IID := ItemConstants.ITEM_ID
 
-var _info: Event30Data.ModeData = null
+var _info: EventExchangeData.ModeData = null
 var _milestones: Array = []  # Event30Milestone[]
 
 
@@ -15,7 +15,7 @@ static func adoptFrom(placeholder: Control) -> Event30MilestoneContainer:
 	return c
 
 
-func setInfo(info: Event30Data.ModeData) -> void:
+func setInfo(info: EventExchangeData.ModeData) -> void:
 	if not info:
 		return
 	_info = info

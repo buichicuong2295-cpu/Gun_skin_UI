@@ -91,8 +91,8 @@ func run() -> int:
 	_check("info: grand prize sorted", data.getGrandPrize().getMilestones().size() == 5
 		and data.getGrandPrize().getCurrentAccumulate() == 3)
 	_check("reddot: token >= lowest mode cost", data.hasReddot())
-	_check("exchange split normal / special", data.getMode(1).getNormalExchangeGifts().size() == 4
-		and data.getMode(1).getSpecialExchangeGifts().size() == 6)
+	_check("exchange split normal / special", data.getNormalExchangeGifts(data.getMode(1)).size() == 4
+		and data.getSpecialExchangeGifts(data.getMode(1)).size() == 6)
 
 	# ── EventManager (lobby) ──
 	var evs := EventManager.getInstance().getEvents()

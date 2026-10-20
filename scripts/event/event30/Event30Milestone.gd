@@ -9,7 +9,7 @@ const WIDTH := 240.0
 const HEIGHT := 65.0
 const HEIGHT_SPECIAL := 74.0
 
-var _info: Event30Data.ExchangeGiftData = null
+var _info: EventExchangeData.ExchangeGiftData = null
 var _tokenId: int = 0
 var _pnl: Control
 var _imgFx: Control
@@ -45,7 +45,7 @@ func getID() -> int:
 	return _info.getID() if _info else -1
 
 
-func setInfo(info: Event30Data.ExchangeGiftData) -> void:
+func setInfo(info: EventExchangeData.ExchangeGiftData) -> void:
 	_info = info
 	setGifts(info.getRewards())
 	setTokens(info.getTokens())

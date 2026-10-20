@@ -3,8 +3,7 @@
 ## records of this year, the selected title, records per year. PERSONAL_RECORD_NOTIFY (byte id, byte level): a new
 ## record -> shown in the room / mini-game, auto-select a first title, info again, kept for the congratulation popup.
 ## PERSONAL_RECORD_CHANGE_TITLE (byte id, byte result 1 = ok) -> CustomEvent.ON_CHANGE_TITLE_RECORD.
-## TODO(GĐ3): rapid Bingo titles (BingoScene.userShowTitle / sendBingoShowTitleRequest, Bingo not committed yet),
-##            NotificationLayer.notifyPersonalRecordComplete / notifyPersonalRecord1stLogin (no notification layer yet).
+## TODO(GĐ3): NotificationLayer.notifyPersonalRecordComplete / notifyPersonalRecord1stLogin (no notification layer yet).
 class_name PersonalRecordNetworkHandler
 extends RootNetworkHandler
 
@@ -79,6 +78,9 @@ func _showTitleOn(screenId: int, id: int, level: int) -> void:
 	elif screenId == S.LATCA:
 		_call(LatCaModule.getInstance(), &"userShowTitle", [id, level])
 		_call(LatCaModule.getInstance(), &"sendMG3ShowTitleRequest", [id, level, false])
+	elif screenId == S.BINGO:
+		_call(BingoScene.instance, &"userShowTitle", [id, level])
+		_call(BingoNetworkHandler.getInstance(), &"sendBingoShowTitleRequest", [id, level, false])
 
 
 static func _call(obj, method: StringName, args: Array) -> void:
@@ -138,6 +140,9 @@ func onPersonalRecordCompleteResponse(id: int, level: int) -> void:
 	elif id == ID.WIN_FLIP_FISH:
 		if LatCaScene.instance:
 			_showTitleOn(ScreenMgr.SCREEN_ID.LATCA, id, level)
+	elif id == ID.WIN_RAPID_BINGO:
+		if BingoScene.instance:
+			_showTitleOn(ScreenMgr.SCREEN_ID.BINGO, id, level)
 	if not PersonalRecordData.getInstance().hasTitle():
 		sendChooseRecordTitleRequest(id, true)
 	sendPersonalRecordInfoRequest()

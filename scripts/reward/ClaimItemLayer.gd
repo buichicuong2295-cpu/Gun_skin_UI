@@ -90,7 +90,7 @@ func _initNodeItems() -> void:
 func _localize() -> void:
 	Utility.reloadImageTexture(_imgTitle, "ChucMung.png")
 	if _txtTitle:
-		_txtTitle.text = Localization.text("TXT_YOU_GOT")
+		_txtTitle.text = Localization.text("TXT_TITLE_REWARD")
 
 
 func getBtnInventory() -> BaseButton:

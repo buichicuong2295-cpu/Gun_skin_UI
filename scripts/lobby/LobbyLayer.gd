@@ -80,6 +80,9 @@ func _ready() -> void:
 	EventBus.addListenerToNode(self, QuestConstants.EVENT_UPDATE_REDDOT, func(_v): refreshRedDotQuest())
 	refreshRedDotQuest()
 	refreshReddotInventory()
+	_initEventMenu()  # event session: lobby event / feature menus (MenuLayer._initEventMenu / _initFeatureMenu)
+	_initFeatureMenu()
+	_onEnterTransitionDidFinishEvents.call_deferred()
 
 
 func _localize() -> void:
@@ -737,3 +740,48 @@ func _addBroadcastLayer() -> void:
 	var layer := BroadcastLayer.new()
 	layer.z_index = 99
 	add_child(layer)
+
+# ──────────────────────── Event menus (MenuLayer.js, event session) ────────────────────────
+
+var _eventMenu: EventMenu = null
+var _featureMenu: EventMenu = null
+
+
+func _initEventMenu() -> void:
+	var layout: Control = ui("_layoutEvent")
+	_eventMenu = EventMenu.new()
+	_eventMenu.name = "_eventMenu"
+	layout.add_child(_eventMenu)
+	_eventMenu.setType(EventMenu.Type.Event)
+	_eventMenu.position = Vector2(layout.size.x * 0.5, 0)  # (width * 0.5, height) Cocos: top centre
+
+
+func _initFeatureMenu() -> void:
+	var layout: Control = ui("_layoutFeature")
+	_featureMenu = EventMenu.new()
+	_featureMenu.name = "_featureMenu"
+	layout.add_child(_featureMenu)
+	_featureMenu.setType(EventMenu.Type.Feature)
+	_featureMenu.position = Vector2(layout.size.x * 0.5, 0)
+	UIUtils.setCocosX(layout, GameUtils.getWinSize(self).x - 120)
+
+
+## onEnterTransitionDidFinish: loadEvents() + EventActiveListNetworkHandler.refreshOnLobbyEnter()
+func _onEnterTransitionDidFinishEvents() -> void:
+	loadEvents()
+	EventActiveListNetworkHandler.getInstance().refreshOnLobbyEnter()
+
+
+## MenuLayer.loadEvents: menus from EventManager, the all-events drop-down shrinks to stay above the mini-game panel
+func loadEvents() -> void:
+	_eventMenu.loadEvents(EventManager.getInstance().getIcons(EventMenu.Type.Event), true)
+	_featureMenu.loadEvents(EventManager.getInstance().getIcons(EventMenu.Type.Feature), true)
+	var eventIcon := _eventMenu.getItem(EventConstant.EVENT_ID.EVENT_ALL) as AllEventItem
+	if eventIcon:
+		eventIcon.loadEvents(EventManager.getInstance().getEvents(), true)
+		var posEvent := GameUtils.getWorldPosition(eventIcon)
+		var posMiniGame := GameUtils.getWorldPosition(ui("_panelMiniGame"))
+		var eventHeight := eventIcon.getTotalHeight()
+		var k := (posEvent.y - posMiniGame.y) / eventHeight if eventHeight > 0 else 1.0
+		if k < 1.0:
+			_eventMenu.scale = Vector2(k, k)

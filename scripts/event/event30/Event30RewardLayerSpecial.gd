@@ -181,6 +181,7 @@ class HistoryMilestone extends BaseNode:
 		var m := HistoryMilestone.new()
 		m.syncAllChild(Ccs.Event30HistoryMilestone)
 		m.size = Vector2.ZERO
+		LayoutUtils.freezeAnchors(m._rootNode)
 		return m
 
 	func getID() -> int:

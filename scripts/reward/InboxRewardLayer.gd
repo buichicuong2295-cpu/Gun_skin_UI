@@ -59,7 +59,7 @@ func _localize() -> void:
 	if _txtClaim:
 		_txtClaim.text = Localization.text("TXT_CLAIM")
 	if _txtTitle:
-		_txtTitle.text = Localization.text("TXT_YOU_GOT")
+		_txtTitle.text = Localization.text("TXT_TITLE_REWARD")
 	if _imgTitle:
 		Utility.reloadImageTexture(_imgTitle, "ChucMung.png")
 

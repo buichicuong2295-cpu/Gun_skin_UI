@@ -27,6 +27,7 @@ static func create() -> Event30Milestone:
 	var m := Event30Milestone.new()
 	m.syncAllChild(Ccs.Event30Milestone)
 	m.size = Vector2.ZERO
+	LayoutUtils.freezeAnchors(m._rootNode)
 	m._pnl = m.ui("_pnl")
 	m._imgFx = m.ui("_imgFx")
 	m._imgGift = m.ui("_imgGift")
@@ -36,7 +37,7 @@ static func create() -> Event30Milestone:
 	m._txtXValue = m.ui("_txtXValue")
 	m._holderFx = m.ui("_spineFx")
 	m._spineFx = EventSpine.attach(m._holderFx, Res.spine_event30_milestone_fx)
-	m._txtXValue.z_index = 1
+	EventUiUtils.setLocalZOrder(m._txtXValue, 1)
 	return m
 
 

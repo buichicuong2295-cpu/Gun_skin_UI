@@ -46,6 +46,7 @@ static func createWithData(item, textColor = null, textOutline = null) -> ItemCe
 func _initCCS() -> void:
 	syncAllChild(Res.ITEM_CELL_CCS)
 	size = Vector2.ZERO
+	LayoutUtils.freezeAnchors(_rootNode)  # laid out before entering the tree
 	_pnlBackground = ui("_pnlBackground")
 	_imgBgr = ui("_imgBgr")
 	_imgItem = ui("_imgItem")

@@ -98,7 +98,7 @@ func _init_() -> void:
 	_hintDelegate = ItemHintDelegate.new(_getHintParent())
 
 
-## z orders of the layout children: Godot draws in tree order, so they are re-sorted
+## z orders of the layout children (siblings re-sorted, see EventUiUtils.setLocalZOrder)
 func _initMap() -> void:
 	_setZ(_imgTokenBg, 5)
 	_setZ(_imgNormalPlay, 5)
@@ -109,9 +109,9 @@ func _initMap() -> void:
 	_layout.mouse_filter = Control.MOUSE_FILTER_STOP  # enableTouched(_layout, true, true)
 
 
-static func _setZ(n: CanvasItem, z: int) -> void:
+static func _setZ(n: Node, z: int) -> void:
 	if n:
-		n.z_index = z
+		EventUiUtils.setLocalZOrder(n, z)
 
 
 func _initCallout() -> void:
@@ -119,8 +119,8 @@ func _initCallout() -> void:
 	_tip.setFontSize(20)
 	_tip.setFrameOpacity(220)
 	_tip.visible = false
-	_tip.z_index = 10
 	_layout.add_child(_tip)
+	_setZ(_tip, 10)
 
 
 func _input(event: InputEvent) -> void:
@@ -183,8 +183,8 @@ func _onBtnHelpClicked() -> void:
 	if not tutorialPopup:
 		tutorialPopup = Event30TutorialPopup.new()
 		tutorialPopup.name = "tutorialPopup"
-		tutorialPopup.z_index = 11
 		add_child(tutorialPopup)
+		_setZ(tutorialPopup, 11)
 	tutorialPopup.show_popup()
 
 
@@ -403,13 +403,11 @@ func claimGifts(gifts: Array, callback: Callable, isSpecial: bool = false):
 ## z order 2 for the highlighted nodes, the dark layer at 1, the others 0
 func highLight(nodes: Array) -> void:
 	for node in [_grandPrize, _map, _milestoneContainer, _holderNPC]:
-		if node:
-			node.z_index = 0
+		_setZ(node, 0)
 	for node in nodes:
-		if node:
-			node.z_index = 2
+		_setZ(node, 2)
 	_highLightLayer.visible = true
-	_highLightLayer.z_index = 1
+	_setZ(_highLightLayer, 1)
 	_highLightLayer.modulate.a = 0
 	_highLightLayer.create_tween().tween_property(_highLightLayer, "modulate:a", 1.0, 0.2)
 
@@ -417,8 +415,7 @@ func highLight(nodes: Array) -> void:
 func unHighlight() -> void:
 	_highLightLayer.visible = false
 	for node in [_grandPrize, _map, _milestoneContainer, _holderNPC]:
-		if node:
-			node.z_index = 0
+		_setZ(node, 0)
 	_highLightLayer.modulate.a = 1
 	_highLightLayer.create_tween().tween_property(_highLightLayer, "modulate:a", 0.0, 0.2)
 
@@ -507,8 +504,8 @@ func showMilestonesPopup() -> void:
 		return
 	var layer := Event30MilestonePopup.new()
 	layer.name = "milestone_popup"
-	layer.z_index = 100
 	add_child(layer)
+	_setZ(layer, 100)
 	layer.show_popup()
 
 

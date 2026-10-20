@@ -16,6 +16,9 @@ func _ready() -> void:
 	for h in [BroadcastNetworkManager.getInstance(), UnlockFeatureNetworkHandler.getInstance(),
 			SlotThreeNetworkHandler.getInstance(), LevelInfoNetworkHandler.getInstance()]:
 		Net.addHandler(h)
+	# event session: active event list, events
+	for h in [EventActiveListNetworkHandler.getInstance(), Event30Manager.getInstance().getNetwork()]:
+		Net.addHandler(h)
 	LoginManager.getInstance()
 
 	ScreenMgr.registerScreen(ScreenMgr.SCREEN_ID.LOGIN, func(): return LoginScene.new())

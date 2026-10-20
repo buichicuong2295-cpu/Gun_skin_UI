@@ -198,6 +198,7 @@ class ButtonMode extends BaseNode:
 		var b := ButtonMode.new()
 		b.syncAllChild(Ccs.Event30ButtonMode)
 		b.size = Vector2.ZERO
+		LayoutUtils.freezeAnchors(b._rootNode)
 		b._btn = b.ui("_btn")
 		b._btn.mouse_filter = Control.MOUSE_FILTER_IGNORE  # setTouchEnabled(false)
 		b._txtMode = Utility.createText("", 40)

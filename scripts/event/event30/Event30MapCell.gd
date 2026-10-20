@@ -32,6 +32,7 @@ static func create() -> Event30MapCell:
 func _ctor() -> void:
 	syncAllChild(Ccs.Event30MapCell)
 	size = Vector2.ZERO
+	LayoutUtils.freezeAnchors(_rootNode)
 	_imgFx = ui("_imgFx")
 	_imgDish = ui("_imgDish")
 	_imgIcon = _nodes.get("_imgIcon")

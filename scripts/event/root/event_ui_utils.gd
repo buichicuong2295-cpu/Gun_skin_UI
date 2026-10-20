@@ -130,3 +130,24 @@ static func loadTextureAdapt(node: Control, frame: String) -> void:
 ## the Cocos world position (y up from the screen bottom-left) of a node's anchor point
 static func worldPos(node: CanvasItem) -> Vector2:
 	return GameUtils.getWorldPosition(node)
+
+
+## node.setLocalZOrder(z): Cocos draws siblings by (localZOrder, order of arrival). Godot draws in tree order, and a
+## z_index would also lift the node above popups added later on the scene, so the siblings are re-ordered instead.
+static func setLocalZOrder(node: Node, z: int) -> void:
+	var p := node.get_parent()
+	node.set_meta(&"_lz", z)
+	if p == null:
+		return
+	var kids := p.get_children()
+	for i in kids.size():
+		if not kids[i].has_meta(&"_lorder"):
+			kids[i].set_meta(&"_lorder", i)
+	kids.sort_custom(func(a: Node, b: Node):
+		var la: int = a.get_meta(&"_lz", 0)
+		var lb: int = b.get_meta(&"_lz", 0)
+		if la != lb:
+			return la < lb
+		return a.get_meta(&"_lorder", 0) < b.get_meta(&"_lorder", 0))
+	for i in kids.size():
+		p.move_child(kids[i], i)

@@ -16,7 +16,9 @@ var hintHost: Object = null
 ## per-event differences: "rewards" Callable(info, rank) -> gifts (default info.getRewards()), "fontSize",
 ## "color", "outline" [Color, size], "dx", "fit3" (shrink when more than 3 rewards), "hideGuildMedal",
 ## "itemSize" (item.setItemSize instead of the 0.575 scale), "bgScale" (addBackground scale, default 2), "maxCol",
-## "anchorX" (layoutHorizontal), "shortName" (Utility.shortName: 12 chars with rewards, else 25)
+## "anchorX" (layoutHorizontal), "shortName" (Utility.shortName: 12 chars with rewards, else 25),
+## "avatarHolder" (the layout node the Avatar replaces, sized like it),
+## "shrinkAt" n: with n+ rewards each cell takes "shrinkScale" and the row "shrinkDx" (Event28 mine row)
 var style := {}
 
 
@@ -47,6 +49,13 @@ func _setup(avatarType: int, slotFrame: String) -> void:
 func _initAvatar() -> void:
 	if is_instance_valid(_avatar):
 		_avatar.queue_free()
+	if style.has("avatarHolder"):  # Event28 layouts: the _ccs ctor builds the Avatar in place of this node
+		var holder: Control = ui(style["avatarHolder"])
+		_avatar = Avatar.create("", _avatarType)
+		holder.add_child(_avatar)
+		_avatar.position = holder.size * 0.5
+		_avatar.adaptWithSize(holder.size.x, holder.size.y)
+		return
 	var img: Control = ui("_imgAvatar")
 	_avatar = Avatar.create("", _avatarType)
 	img.add_child(_avatar)
@@ -114,8 +123,12 @@ func _addReward(rewards: Array) -> void:
 			item.addBackground(_slotFrame, style.get("bgScale", 2))
 		_rewards.append(item)
 		node.add_child(item)
-	EventUiUtils.layoutHorizontal(_rewards, Vector2.ZERO, style.get("dx", 85), 0, -1, style.get("maxCol", 0),
-		style.get("anchorX", 0.5))
+	var dx: float = style.get("dx", 85)
+	if style.has("shrinkAt") and _rewards.size() >= int(style["shrinkAt"]):
+		for r in _rewards:
+			r.scale = Vector2.ONE * float(style.get("shrinkScale", 0.5))
+		dx = style.get("shrinkDx", dx)
+	EventUiUtils.layoutHorizontal(_rewards, Vector2.ZERO, dx, 0, -1, style.get("maxCol", 0), style.get("anchorX", 0.5))
 
 
 func getMilestoneSize() -> Vector2:

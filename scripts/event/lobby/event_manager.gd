@@ -133,6 +133,8 @@ func getEventDataById(eventId: int) -> RootEventData:
 			return Event22Data.getInstance()
 		EID.EVENT_30:
 			return Event30Manager.getInstance().getData()
+		EID.EVENT_28:
+			return Event28Manager.getInstance().getData()
 		EID.EVENT_31:
 			return Event31Data.getInstance()
 	return null
@@ -168,6 +170,8 @@ func getEventDataByTokenId(tokenId: int) -> RootEventData:
 			return Event22Data.getInstance()
 		IID.EVENT_30_TOKEN:
 			return Event30Manager.getInstance().getData()
+		IID.EVENT_28_TOKEN:
+			return Event28Manager.getInstance().getData()
 		IID.EVENT_31_TOKEN:
 			return Event31Data.getInstance()
 	return null

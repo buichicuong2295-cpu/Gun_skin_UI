@@ -27,8 +27,9 @@ func _ready() -> void:
 	# event session: active event list, events
 	for h in [EventActiveListNetworkHandler.getInstance(), AccumulatePayModule.getInstance(),
 			Event22NetworkHandler.getInstance(), Event30Manager.getInstance().getNetwork(),
-			Event31NetworkHandler.getInstance()]:
+			Event31NetworkHandler.getInstance(), Event28Manager.getInstance().getNetwork()]:
 		Net.addHandler(h)
+	ScreenMgr.registerScreen(ScreenMgr.SCREEN_ID.EVENT_28, func(): return Event28Layer.new())
 	LoginManager.getInstance()
 
 	ScreenMgr.registerScreen(ScreenMgr.SCREEN_ID.LOGIN, func(): return LoginScene.new())

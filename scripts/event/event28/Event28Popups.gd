@@ -1,0 +1,304 @@
+## Event28Popups — the Event28 popups (src/game/event/event28/view/): GiftSelectPopup (pick the grand prize),
+## ResetLayer (all stations claimed: pay gems to start again), TutorialPopup, ResultPopup (ClaimItemLayer with the
+## station's rewards bubble when one station was visited).
+## TODO: UIUtils.addHintHand (hint hand on the first option when confirming without a choice).
+class_name Event28Popups
+extends RefCounted
+
+
+## the generated _ccs ctor sets these texts from localization keys (not all were marked by the converter)
+static func localize(node: BaseNode, names: Array, upper: bool = false) -> void:
+	for n in names:
+		var lbl = node._nodes.get(n)
+		if lbl is Label:
+			var t := Localization.text((lbl as Label).text)
+			(lbl as Label).text = t.to_upper() if upper else t
+
+
+static func _buildingTexture(img: Control) -> void:
+	var idx := Event28Manager.getInstance().getData().getGrandPrizeIndex()
+	if idx < 0 or idx >= Event28Data.BUILDING_IMAGES.size():
+		return
+	Utility.reloadImageTexture(img, Event28Data.BUILDING_IMAGES[idx])
+	EventUiUtils.fitMin(img, 190, 190)
+
+
+# ──────────────────────── Event28GiftSelectPopup ────────────────────────
+
+class GiftSelectPopup extends PopupBehavior:
+	var _grandOptions: Array = []
+	var _selectedIndex := -1
+	var _optionWidgets: Array = []
+	var _onSelectCallback: Callable
+	var _isShowedHint := false
+
+	static func create() -> GiftSelectPopup:
+		return GiftSelectPopup.new()
+
+	func _init() -> void:
+		super()
+		set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		syncAllChild(Ccs.Event28GiftSelectPopup)
+		Event28Textures.apply(self, "Event28GiftSelectPopup")
+		Event28Popups._buildingTexture(ui("_imgBuilding"))
+		_initBgr(220)
+		GameUtils.initPressableWidget(ui("_btnConfirm"), onConfirm)
+
+	func _ready() -> void:
+		super()
+		_initOptions()
+
+	func _onBtnCloseClicked() -> void:
+		pass  # do nothing
+
+	func _initOptions() -> void:
+		_grandOptions = Event28Manager.getInstance().getData().getGrandPrizeOptions()
+		var layout: Control = ui("_layoutGifts")
+		_optionWidgets = []
+		for i in _grandOptions.size():
+			var w := Event28Widgets.GiftOptionItem.create()
+			w.setGiftData(_grandOptions[i], i)
+			w.setIsSelected(false)
+			w.setOnPressedCallback(onSelectOption)
+			layout.add_child(w)
+			_optionWidgets.append(w)
+		EventUiUtils.layoutGrid(_optionWidgets, layout.size * 0.5, 320, 240, 2)
+
+	func onConfirm() -> void:
+		if _selectedIndex < 0:
+			PopupManager.showPopupInform("txt_e04_not_choose_gift_paris", "emo_6.png", true, "E04HaventChooseGiftParis",
+				showHintChooseGift)
+			return
+		if _onSelectCallback.is_valid():
+			_onSelectCallback.call(_grandOptions[_selectedIndex].getId())
+
+	func setOnSelectCallback(cb: Callable) -> void: _onSelectCallback = cb
+
+	func showHintChooseGift() -> void:
+		_isShowedHint = true  # TODO: UIUtils.addHintHand on the first option
+
+	func onSelectOption(widget) -> void:
+		var index: int = widget.getIndex()
+		if index == _selectedIndex:
+			return
+		if _selectedIndex >= 0 and _selectedIndex < _optionWidgets.size():
+			_optionWidgets[_selectedIndex].setIsSelected(false)
+		_optionWidgets[index].setIsSelected(true)
+		_selectedIndex = index
+
+	func getOptionWidget(id: int):
+		for o in _optionWidgets:
+			if o.getGiftId() == id:
+				return o
+		return null
+
+
+# ──────────────────────── Event28ResetLayer ────────────────────────
+
+## adopted from Event28Layer's _layoutReset (createLayoutReset)
+class ResetLayer extends BaseNode:
+	var _cost: float = 0
+
+	static func adoptFrom(placeholder: Control) -> ResetLayer:
+		var r := ResetLayer.new()
+		EventUiUtils.adopt(r, placeholder)
+		Event28Textures.apply(r, "Event28ResetLayer")
+		r.mouse_filter = Control.MOUSE_FILTER_STOP
+		GameUtils.initPressableWidget(r.ui("_layoutReset"), r._onResetPressed)
+		return r
+
+	func syncData() -> void:
+		setGem(float(LobbyModule.getInstance().getMyUserInfo().get("ticket", 0)))
+		var data := Event28Manager.getInstance().getData()
+		setToken(data.getToken())
+		setResetCost(data.getTicketToReset())
+
+	func setResetCost(value: float) -> void:
+		_cost = value
+		(ui("_txtCost") as Label).text = MeowUtils.formatNumber(value, 13, true)  # setNumber
+		Event28Widgets.alignCenterNodes([ui("_txtCost"), ui("_imgCostIcon")])
+
+	func setGem(value: float) -> void:
+		(ui("_txtGem") as Label).text = MeowUtils.formatNumber(value, 7, true)
+
+	func setToken(value: float) -> void:
+		(ui("_txtToken") as Label).text = MeowUtils.formatNumber(value, 7, true)
+
+	func _onResetPressed() -> void:
+		if float(LobbyModule.getInstance().getMyUserInfo().get("ticket", 0)) < _cost:
+			PopupManager.showPopupOutOfGem()
+			return
+		Event28Manager.getInstance().requestReset(_cost)
+
+
+# ──────────────────────── Event28TutorialPopup ────────────────────────
+
+class TutorialPopup extends PopupBehavior:
+	var _hintDelegate: ItemHintDelegate = null
+
+	static func create() -> TutorialPopup:
+		return TutorialPopup.new()
+
+	func _init() -> void:
+		super()
+		set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		syncAllChild(Ccs.Event28TutorialPopup)
+		Event28Textures.apply(self, "Event28TutorialPopup")
+		Event28Popups.localize(self, ["_txtHeaderTitle", "_txtStep31", "_txtStep32", "_txtTapToClose"])
+		_initPopup()
+		_hintDelegate = ItemHintDelegate.new(self)
+		Event28Popups._buildingTexture(ui("_imgBuilding"))
+		ui("_txtStep1").setString(_formatTokenName(Localization.text("txt_event28_guide_1")))
+		ui("_txtStep2").setString(_formatTokenName(Localization.text("txt_event28_guide_2")))
+		_initStep3()
+
+	func _ready() -> void:
+		super()
+		ActionUtils.fadeIdle(ui("_txtTapToClose"))
+
+	func _initStep3() -> void:
+		var gift = Event28Manager.getInstance().getData().getGrandPrize()
+		if not gift:
+			return
+		var widgets := Event28Widgets.GiftItemWidget.createFromItemMap(gift.getItems())
+		for w in widgets:
+			ui("_nodeRewards").add_child(w)
+			w.setPressedCallback(func(iw): _hintDelegate.showItemHintAtNode(iw.getItemId(), 3, iw.getContainer(), 10))
+		EventUiUtils.layoutHorizontal(widgets, Vector2.ZERO, 80)
+
+	func _formatTokenName(s: String) -> String:
+		var tokenName := Localization.text("txt_event28_token_name").to_upper()
+		return s.replace("<a>", "<font color='#50F528'> ").replace("</a>", "</font>") \
+			.replace("{token}", "<font color=#50F528>" + tokenName + "</font>")
+
+
+# ──────────────────────── Event28ResultPopup ────────────────────────
+
+class ResultPopup extends ClaimItemLayer:
+	const LAYER_NAME := "Event28ResultPopup"
+	var _resultBuilding: Event28Building.ResultBuilding = null
+	var _layoutPopup: Control
+
+	## items: RewardItemData[], giftIndices: the visited stations
+	static func showLayer(items: Array, giftIndices: Array, cb: Callable = Callable(), parent: Node = null) -> ResultPopup:
+		if items.is_empty():
+			return null
+		if not is_instance_valid(parent):
+			parent = PopupManager.getParentForPopup()
+		if not is_instance_valid(parent) or parent.get_node_or_null(LAYER_NAME):
+			return null
+		var popup := ResultPopup.new()
+		popup.name = LAYER_NAME
+		parent.add_child(popup)
+		popup.setItems(items)
+		popup.setIndices(giftIndices)
+		popup.show_layer()
+		popup.setHideCallback(cb)
+		Sound.playSoundEffect(SoundEffects.event28_reward)
+		return popup
+
+	func _getCCSFile() -> String:
+		return Ccs.Event28ResultPopup
+
+	func _initCCS() -> void:
+		syncAllChild(_getCCSFile())
+		Event28Textures.apply(self, "Event28ResultPopup")
+		_layoutPopup = ui("_layoutPopup")
+		_imgTitle = ui("_imgTitle")
+		_btnClaim = null
+		_btnInventory = ui("_btnInventory")
+		_btnInventory.visible = false
+		Event28Popups.localize(self, ["_txtCongrat", "_txtTitleMulti"], true)
+		Event28Popups.localize(self, ["_txtClaim"])
+		var claim: Control = ui("_btnClaim")
+		GameUtils.initPressableWidget(claim, _onBtnClaimClicked)
+		claim.scale = Vector2.ZERO
+		var holder: Control = _nodes.get("_resultBuilding")
+		if holder:
+			holder.visible = false  # createResultBuilding (lazy)
+		_initNodeItems()
+
+	## the grid goes to (width * 0.5, height * 0.4) once the stretched layout has a size
+	func _ready() -> void:
+		_grid.position = Vector2(_rootNode.size.x * 0.5, _rootNode.size.y * 0.6)
+
+	func _setBtnClaimVisible(v: bool) -> void:
+		var btn: Control = ui("_btnClaim")
+		RewardActions.stop(btn)
+		if v:
+			btn.scale = Vector2.ONE
+			RewardActions.scaleIn(btn, 0.1)
+		elif btn.scale.x > 0:
+			RewardActions.scaleOut(btn, 0.1)
+
+	func adjustItems() -> void:
+		for cell in _cellsQueue:
+			cell.setItemSize(Vector2(120, 120))
+			cell.setItemClickedCallback(func(c: ItemCell): _hintDelegate.showItemHintAtNode(c.getID(), 0, c, 50))
+
+	func createResultBuilding() -> void:
+		if is_instance_valid(_resultBuilding):
+			return
+		_resultBuilding = Event28Building.ResultBuilding.new()
+		EventUiUtils.adopt(_resultBuilding, ui("_resultBuilding"))
+		_resultBuilding._bind()
+		_resultBuilding.visible = true
+
+	func setIndices(indices: Array) -> void:
+		var isSingle := indices.size() <= 1
+		ui("_txtTitleSingle").visible = isSingle
+		ui("_txtTitleMulti").visible = not isSingle
+		_grid.visible = not isSingle
+		if not isSingle:
+			return
+		var buildingIndex: int = indices[0]
+		var buildingName := Localization.text("txt_event28_place_%d" % buildingIndex)
+		var html := "<font color=#FFFF00>" + buildingName + "</font>"
+		ui("_txtTitleSingle").setString(Localization.text("txt_event28_reward_from_place").replace("{place}", html))
+		createResultBuilding()
+		_resultBuilding.setItemList(_items)
+		_resultBuilding.resetCCSAnimShowRewards()
+		_resultBuilding.setIndex(buildingIndex)
+		_resultBuilding.setIsGrandReward(buildingIndex == Event28Manager.getInstance().getData().getGrandPrizeIndex())
+
+	func getItems() -> Array:
+		if not is_instance_valid(_resultBuilding):
+			return super()
+		return _resultBuilding.getItemWidgets()
+
+	func playShowAnimation(cb: Callable) -> void:
+		EventUiUtils.playTimeline(self, "Show", 1, 1.0, func(): _onCCSAnimShowDone(cb))
+
+	func _onCCSAnimShowDone(cb: Callable) -> void:
+		if not is_instance_valid(_resultBuilding):
+			if cb.is_valid():
+				cb.call()
+			return
+		_resultBuilding.playCCSAnimShowRewards(0, func():
+			if cb.is_valid():
+				cb.call()
+			_setBtnClaimVisible(true))
+
+	func playHideAnimation(cb: Callable) -> void:
+		ActionGame.hidePopup(_layoutPopup, cb)
+
+	func hide_layer() -> void:
+		if _isShowing or _isHiding:
+			return
+		_isHiding = true
+		ActionGame.hidePopup(_layoutPopup, _onHideDone)
+		_bgr.create_tween().tween_property(_bgr, "modulate:a", 0.0, 0.2)
+
+	func _collectItems() -> void:
+		super()
+		if is_instance_valid(_resultBuilding):
+			_resultBuilding.hideRewardsBg()
+
+	func onGridLoadCellsDone(_sender) -> void:
+		if is_instance_valid(_resultBuilding):
+			return
+		_setBtnClaimVisible(true)
+
+	func onTouchEndEvent(sender: Control) -> void:
+		if sender == _btnInventory:
+			_onBtnInventoryClicked()

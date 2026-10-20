@@ -90,7 +90,7 @@ func _onInviteCallFrom(r: CallFromResponse) -> void:
 	var friendName := friend.getDisplayName() if friend else str(r.inviteeID)
 	var key: String = TXT_CALL_FROM.get(r.retCode, "")
 	if key != "":
-		GuiSystemToast.showSystemToast(Localization.text(key).replace("@name@", MeowUtils.sortenString(friendName, 11)))
+		NotifyUtil.notify(Localization.text(key).replace("@name@", MeowUtils.sortenString(friendName, 11)))
 
 
 func _onInviteCallTo(r: CallToResponse) -> void:
@@ -215,7 +215,7 @@ func joinRoom(roomInfo: JoinRoomInfo, _joinType: int = 0) -> void:
 	if roomInfo.getTcpIp() == "" or (address.get("ip") == roomInfo.getTcpIp() and int(address.get("port", -1)) == roomInfo.getTcpPort()):
 		RoomModule.getInstance().sendIngameJoinRoom(roomInfo.getZoneID())
 	else:
-		GuiSystemToast.showSystemToast(Localization.text("txt_cant_join_this_room_now"))
+		NotifyUtil.notify(Localization.text("txt_cant_join_this_room_now"))
 
 
 # ──────────────────────── Data ────────────────────────

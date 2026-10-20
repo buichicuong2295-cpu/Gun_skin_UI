@@ -142,7 +142,7 @@ func onAnswerResponse(r) -> void:
 		_:
 			ui("_btnAccept").visible = false
 			ui("_btnDecline").visible = false
-			GuiSystemToast.showSystemToast(Localization.text(InviteFriendToBoardModule.TXT_ANSWER.get(r.retCode, "txt_cant_join_this_room_now")))
+			NotifyUtil.notify(Localization.text(InviteFriendToBoardModule.TXT_ANSWER.get(r.retCode, "txt_cant_join_this_room_now")))
 			runActionDisappear(0.5)
 
 

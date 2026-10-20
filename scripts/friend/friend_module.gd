@@ -2,7 +2,7 @@
 ## classes; field order = wire format). Friends list (send free gold / heart / ring, take gifts), friend requests
 ## (search by id, add, accept, deny), delete, messages, notifies (request, accepted, deleted, gift).
 ## The open friend windows register themselves (setGuiFriendListLayer ...) and get refreshed from here.
-## Notices (game.getNotificationLayer().notify) are system toasts.
+## Notices go to the notification layer (NotifyUtil: game.getNotificationLayer().notify).
 ## TODO(GĐ4): Facebook invite layer (GuiFriendInviteLayer), RankingNewModule.addUserInfo, clear-friends suggestion popup.
 class_name FriendModule
 extends RootNetworkHandler
@@ -179,7 +179,7 @@ func _doCallback(cmd: int) -> void:
 
 
 static func _notify(key: String, useKey: bool = true) -> void:
-	GuiSystemToast.showSystemToast(Localization.text(key) if useKey else key)
+	NotifyUtil.notify(Localization.text(key) if useKey else key)
 
 
 static func _messageBox(key: String) -> void:

@@ -3,7 +3,8 @@
 ## records of this year, the selected title, records per year. PERSONAL_RECORD_NOTIFY (byte id, byte level): a new
 ## record -> shown in the room / mini-game, auto-select a first title, info again, kept for the congratulation popup.
 ## PERSONAL_RECORD_CHANGE_TITLE (byte id, byte result 1 = ok) -> CustomEvent.ON_CHANGE_TITLE_RECORD.
-## TODO(GĐ3): NotificationLayer.notifyPersonalRecordComplete / notifyPersonalRecord1stLogin (no notification layer yet).
+## Records not shown in a room / mini-game: NotificationLayer.notifyPersonalRecordComplete (through NotifyUtil);
+## after login the login / millionaire records that grew: notify1stLogin (NotificationLayer.notifyPersonalRecord1stLogin).
 class_name PersonalRecordNetworkHandler
 extends RootNetworkHandler
 
@@ -15,6 +16,8 @@ const ROOM_IDS := [5, 6, 7, 8, 9, 10, 11, 12, 28, 29, 30, 17, 14]
 
 static var _instance: PersonalRecordNetworkHandler = null
 
+var _checked1stLogin := false
+
 
 static func getInstance() -> PersonalRecordNetworkHandler:
 	if _instance == null:
@@ -24,6 +27,7 @@ static func getInstance() -> PersonalRecordNetworkHandler:
 
 func onDisconnect() -> void:
 	PersonalRecordData.getInstance().clearOnLogin()
+	_checked1stLogin = false
 
 
 func onGameMessage(id: int, data: PackedByteArray) -> bool:
@@ -105,6 +109,11 @@ func onPersonalRecordInfoResponse(r: Dictionary) -> void:
 		years[int(y.get("year", 0))] = recs
 	data.setYearlyRecords(years)
 	EventBus.dispatchCustomEvent(EVENT_INFO_UPDATED)
+	# MenuLayer._checkNotifyPersonalRecord: once per login, the first info
+	if not _checked1stLogin:
+		_checked1stLogin = true
+		if hasNotify1stLogin():
+			notify1stLogin.call_deferred()
 
 
 static func _parseMilestone(info: Dictionary, withSubActions: bool) -> PersonalRecordData.Milestone:
@@ -140,6 +149,8 @@ func onPersonalRecordCompleteResponse(id: int, level: int) -> void:
 	elif id == ID.WIN_FLIP_FISH:
 		if LatCaScene.instance:
 			_showTitleOn(ScreenMgr.SCREEN_ID.LATCA, id, level)
+	elif id != ID.WIN_RAPID_BINGO:
+		NotifyUtil.call_layer(&"notifyPersonalRecordComplete", [id, level])
 	elif id == ID.WIN_RAPID_BINGO:
 		if BingoScene.instance:
 			_showTitleOn(ScreenMgr.SCREEN_ID.BINGO, id, level)
@@ -166,6 +177,16 @@ func hasNotify1stLogin() -> bool:
 		if m and m.canNotify1stLogin():
 			return true
 	return false
+
+
+## notify1stLogin: each login-type record that grew since the last time it was shown
+func notify1stLogin() -> void:
+	var data := PersonalRecordData.getInstance()
+	for id in PersonalRecordUtils.IDS_NOTIFY_1ST_LOGIN:
+		var m := data.getMilestone(id)
+		if m and m.canNotify1stLogin():
+			if NotifyUtil.call_layer(&"notifyPersonalRecord1stLogin", [m]):
+				m.saveNotify1stLogin()
 
 
 ## PersonalRecordNotifyCompleteResponse / PersonalRecordChangeTitleResponse: two bytes

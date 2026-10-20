@@ -74,6 +74,34 @@ func run() -> int:
 	await get_tree().create_timer(0.3).timeout
 	var c := tab._tab.getItem(firstFree)
 	_check("reload after inventory update", c != null and c._amount == 99)
+	# equipable tab: owned gun skin + wings, one equipped (equipIds)
+	var guns := im.getItemsConfigByCategories([ItemConstants.CATEGORY.GUN_SKIN]).filter(func(c): return GunSkin.has(c.getId()))
+	var wings := im.getItemsConfigByCategories([ItemConstants.CATEGORY.WING]).filter(func(c): return Wings.has(c.getId()))
+	var gunId: int = guns[0].getId() if guns.size() > 0 else 0
+	var gun2: int = guns[1].getId() if guns.size() > 1 else 0
+	var wingId: int = wings[0].getId() if wings.size() > 0 else 0
+	for id in [gunId, gun2, wingId]:
+		if id:
+			im.addItemInventory(id, ItemData.create(id, 0, 86400 * 30), true)
+	ItemSet.getMine().updateFromIds([gunId, wingId])
+	inv.reload()
+	inv.activeTab(ItemConstants.GROUP.EQUIPABLE)
+	await get_tree().create_timer(0.8).timeout
+	var eq := inv._equippableItemTab
+	_check("equipable tab visible", eq.visible and not tab.visible)
+	_check("gun skin cells (first category)", eq.getItemsUI().size() >= (2 if gun2 else 1) 		and eq.getItemsUI().all(func(c): return c._category == ItemConstants.CATEGORY.GUN_SKIN))
+	var gunCell := eq._tab.getItem(gunId)
+	_check("equipped tick", gunCell != null and gunCell.ui("_imgCheck").visible)
+	_check("gun skin preview + slot", eq._gunSkin.visible and not eq._slot("_gunSkinSlot").isEmpty())
+	_check("wings preview", eq._wings != null and eq._wings.visible)
+	await _shot("inventory_equipable")
+	if gun2:
+		eq._tab.getItem(gun2).onClicked()
+		await get_tree().process_frame
+		_check("tap owned skin equips it", ItemSet.getMine().getGunSkin().getId() == gun2 			and eq._tab.getItem(gun2).ui("_imgCheck").visible and not gunCell.ui("_imgCheck").visible)
+	eq._onSlotTouched("_wingsSlot", ItemConstants.CATEGORY.WING)
+	await get_tree().process_frame
+	_check("slot tap unequips wings", ItemSet.getMine().getWing() == null and not eq._wings.visible)
 	inv.hide_layer()
 	await get_tree().create_timer(0.4).timeout
 	_check("back closes", not is_instance_valid(inv))

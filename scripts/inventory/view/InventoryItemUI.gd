@@ -29,6 +29,16 @@ func _init() -> void:
 	reset()
 
 
+func _ready() -> void:
+	EventBus.addListenerToNode(self, CustomEvent.INVENTORY_UN_TRIAL_SKIN, checkUnTrying)
+
+
+func checkUnTrying(itemId) -> void:
+	if _id == itemId:
+		ui("_frameTrial").visible = false
+		ui("_imgSelected").visible = false
+
+
 func reset() -> void:
 	ui("_frameTrial").visible = false
 	ui("_imgSelected").visible = false
@@ -169,7 +179,14 @@ func _checkAvailable() -> void:
 
 ## onClicked: consumable / interact -> item info; equipable trial handled by the equipable tab (TODO)
 func onClicked() -> void:
-	if _group == ItemConstants.GROUP.CONSUMABLE or _category == ItemConstants.CATEGORY.INTERACT:
+	if _group == ItemConstants.GROUP.EQUIPABLE:
+		if _exp > 0:
+			InventoryNetworkHandler.getInstance().equipFromFittingRoom(_id)
+		else:
+			var isTrying: bool = ui("_frameTrial").visible
+			EventBus.dispatchCustomEvent(CustomEvent.INVENTORY_TRIAL_SKIN, {"id": _id, "category": _category, "isTrying": isTrying})
+			ui("_frameTrial").visible = not isTrying
+	elif _group == ItemConstants.GROUP.CONSUMABLE or _category == ItemConstants.CATEGORY.INTERACT:
 		var inv = InventoryLayer.getCurrent()
 		if inv:
 			inv.showItemInfo(_id)

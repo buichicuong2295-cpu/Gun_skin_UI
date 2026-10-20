@@ -58,6 +58,9 @@ func cmdReceiveInventory(r: Dictionary) -> void:
 	var now := SystemModule.getInstance().getTimeServer() / 1000.0
 	for item in r.get("expiredItems", []):
 		im.addItemInventory(item["itemId"], ItemData.create(item["itemId"], 0, item.get("expiredSec", 0) - now), true)
+	# set (_updateItemSet)
+	if r.get("equipIds") is Array:
+		ItemSet.getMine().updateFromIds(r["equipIds"])
 	_receivedInventory = true
 	EventBus.dispatchCustomEvent(CustomEvent.INVENTORY_UPDATED, -1)
 

@@ -13,6 +13,7 @@ const DY := 10.0  # distance between button back and title
 static var _current: InventoryLayer = null
 
 var _consumableItemTab: InventoryConsumableTabUI = null
+var _equippableItemTab: InventoryEquipableTabUI = null
 var _currActiveTab = null
 var _tabLoaded := {}
 var _tip: GuiCallOut = null
@@ -100,7 +101,9 @@ func onTouchEndEvent(sender: Control) -> void:
 		hide_layer()
 	elif sender == ui("_btnConsumable"):
 		activeTab(ItemConstants.GROUP.CONSUMABLE)
-	elif sender == ui("_btnEquipable") or sender == ui("_btnAquarium") or sender == ui("_btnVoucher"):
+	elif sender == ui("_btnEquipable"):
+		activeTab(ItemConstants.GROUP.EQUIPABLE)
+	elif sender == ui("_btnAquarium") or sender == ui("_btnVoucher"):
 		PopupManager.showPopupUnavailable()
 
 
@@ -116,10 +119,16 @@ func _addTabs() -> void:
 	_consumableItemTab.visible = false
 	_consumableItemTab.z_index = 1
 	add_child(_consumableItemTab)
+	_equippableItemTab = InventoryEquipableTabUI.new(w, height)
+	_equippableItemTab.position = _consumableItemTab.position
+	_equippableItemTab.visible = false
+	_equippableItemTab.z_index = 1
+	add_child(_equippableItemTab)
 
 
 func _hideAllTabs() -> void:
 	_consumableItemTab.visible = false
+	_equippableItemTab.visible = false
 	for g in [ItemConstants.GROUP.CONSUMABLE, ItemConstants.GROUP.EQUIPABLE, ItemConstants.GROUP.AQUARIUM, ItemConstants.GROUP.VOUCHER]:
 		_processTab(g, false)
 
@@ -142,15 +151,25 @@ func activeTab(tabId: String) -> void:
 	hideTip()
 	_hideAllTabs()
 	var tabHeight := 0.0
-	# CONSUMABLE (and the default)
-	if not _tabLoaded.get(ItemConstants.GROUP.CONSUMABLE, false):
-		_consumableItemTab.reload(InventoryUtils.getInventoryConsumableItems())
-		_tabLoaded[ItemConstants.GROUP.CONSUMABLE] = true
-	_consumableItemTab.visible = true
-	_consumableItemTab.show_tab()
-	_currActiveTab = _consumableItemTab
-	tabId = ItemConstants.GROUP.CONSUMABLE
-	tabHeight = _consumableItemTab.getTabSize().y
+	if tabId == ItemConstants.GROUP.EQUIPABLE:
+		if not _tabLoaded.get(tabId, false):
+			_equippableItemTab.reload(InventoryUtils.getInventoryEquipItems())
+			_equippableItemTab.equip(ItemSet.getMine())
+			_tabLoaded[tabId] = true
+		_equippableItemTab.visible = true
+		_equippableItemTab.show_tab()
+		_currActiveTab = _equippableItemTab
+		tabHeight = _equippableItemTab.getTabSize().y
+	else:
+		# CONSUMABLE (and the default)
+		if not _tabLoaded.get(ItemConstants.GROUP.CONSUMABLE, false):
+			_consumableItemTab.reload(InventoryUtils.getInventoryConsumableItems())
+			_tabLoaded[ItemConstants.GROUP.CONSUMABLE] = true
+		_consumableItemTab.visible = true
+		_consumableItemTab.show_tab()
+		_currActiveTab = _consumableItemTab
+		tabId = ItemConstants.GROUP.CONSUMABLE
+		tabHeight = _consumableItemTab.getTabSize().y
 	_processTab(tabId, true)
 	# _imgBgPreview.height = winH - tabHeight - bottom height + 100
 	var preview: Control = ui("_imgBgPreview")
@@ -165,6 +184,25 @@ func reload() -> void:
 		_consumableItemTab.reload(InventoryUtils.getInventoryConsumableItems())
 		_tabLoaded[ItemConstants.GROUP.CONSUMABLE] = true
 		_consumableItemTab.show_tab()
+	if _equippableItemTab and _equippableItemTab.visible:
+		_equippableItemTab.reload(InventoryUtils.getInventoryEquipItems())
+		_tabLoaded[ItemConstants.GROUP.EQUIPABLE] = true
+		_equippableItemTab.show_tab()
+	equip(ItemSet.getMine())
+
+
+func equip(itemSet: ItemSet) -> void:
+	if itemSet and _equippableItemTab:
+		_equippableItemTab.equip(itemSet)
+
+
+func equipFromFittingRoom(itemId: int) -> void:
+	_equippableItemTab.equipFromFittingRoom(itemId)
+
+
+func onEquipResponse(returnCode: int, itemSet: ItemSet) -> void:
+	if returnCode == InventoryNetworkHandler.RETURN_CODE_EQUIP_SUCCESS:
+		equip(itemSet)
 
 
 ## show(): fade in 0.4 s, the title falls 250 px
@@ -187,12 +225,12 @@ func show_layer() -> void:
 	t.tween_callback(func(): title.scale = Vector2.ONE)
 
 
-## hide(callback): fade out and remove; callback right away (JS order)
-## TODO(GĐ3): LobbyModule.sendEquipRequest(itemSet ids)
+## hide(callback): fade out and remove; callback right away (JS order); the equipped set is sent
 func hide_layer(callback: Callable = Callable()) -> void:
 	if _isHiding:
 		return
 	_isHiding = true
+	InventoryNetworkHandler.getInstance().sendEquipRequest(ItemSet.getMine().getItemIds())
 	var t := create_tween()
 	t.tween_property(self, "modulate:a", 0.0, 0.2)
 	t.tween_callback(queue_free)

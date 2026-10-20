@@ -142,4 +142,28 @@ func run() -> int:
 	shop.hide_layer()
 	await get_tree().create_timer(0.4).timeout
 	_check("shop closed", not is_instance_valid(shop))
+	(scene.get_node("popup_medal_shop_buy_result") as Node).queue_free()
+
+	# in-room quick shop: freemode items only, press buys at once, result flies out
+	var quick := MedalShopQuickBuyPopup.showPopup(scene)
+	await get_tree().create_timer(0.8).timeout
+	_check("quick shop shown", quick != null and quick.visible)
+	var freemodeCount := data.getQuickBuyItems().size()
+	_check("quick shop cells = freemode items", quick._cells.size() == freemodeCount and freemodeCount >= 2)
+	_check("medal shown", InventoryItemUI._textWidth(quick.ui("_txtMedal")) > 0 or (quick.ui("_txtMedal") is Label and (quick.ui("_txtMedal") as Label).text == "300"))
+	await _shot("medal_shop_quick")
+	b = _packet(PacketId.MEDAL_SHOP_BUY_ITEM)
+	b.putByte(MedalShopData.BUY_SUCCESS)
+	b.putDouble(280)
+	b.putInt(30002)
+	b.putDouble(50)
+	b.putDouble(985000)
+	b.putInt(2)
+	_send(b)
+	await get_tree().create_timer(0.3).timeout
+	_check("quick shop medal updated", quick._medal == 280)
+	await _shot("medal_shop_quick_fly")
+	quick._onBtnCloseClicked()
+	await get_tree().create_timer(0.5).timeout
+	_check("quick shop kept hidden", is_instance_valid(quick) and not quick.visible)
 	return _fail

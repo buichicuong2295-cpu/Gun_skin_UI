@@ -92,11 +92,18 @@ func onBuyMedalShopItemResponse(response: BuyMedalShopItemResponse) -> void:
 				item.setAvailableTime(response.availableTime)
 				if ui:
 					ui.reloadItem(item)
+		var quick := MedalShopQuickBuyPopup.getCurrent()
+		if quick:  # RoomScene.onQuickBuyItemSuccessful
+			quick.setMedal(response.userMedal)
+			quick.onBuyItemSuccess(response.itemId, response.amount)
 		if room and room.has_method(&"onQuickBuyItemSuccessful"):
 			room.onQuickBuyItemSuccessful(response.itemId, response.amount, response.userMedal)
 	else:
 		if ui:
 			ui.onBuyItemFailed(response.returnCode, response.itemId)
+		var quick := MedalShopQuickBuyPopup.getCurrent()
+		if quick:  # RoomScene.onQuickBuyItemFailed
+			quick.onBuyItemFailed(response.returnCode, response.itemId)
 		if room and room.has_method(&"onQuickBuyItemFailed"):
 			room.onQuickBuyItemFailed(response.returnCode, response.itemId)
 	EventBus.dispatchCustomEvent(EVENT_HIDE_POPUP_BUY)

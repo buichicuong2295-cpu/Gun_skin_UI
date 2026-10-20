@@ -15,6 +15,7 @@ var _id := -111
 var _itemId := 0
 var _textPrice: TextWithIcon = null
 var _txtOldPrice: Label = null
+var _txtLine: TextureRect = null
 var _countDownTime := 0.0
 var _levelRequired := 0
 var _isLocked := false
@@ -30,14 +31,23 @@ var _saleCountdown := false
 
 func _init() -> void:
 	super()
-	syncAllChild(Res.medal_shop_item_ui)
-	custom_minimum_size = SIZE
+	syncAllChild(_getCCSFile())
+	custom_minimum_size = _getSize()
 	_initStates()
 	_addTextPrice()
 
 
 func _ready() -> void:
 	EventBus.addListenerToNode(self, MedalShopModule.EVENT_UPDATE_ITEM_UI, func(_v): syncData())
+
+
+## @override (MedalShopQuickBuyItemUI)
+func _getCCSFile() -> String:
+	return Res.medal_shop_item_ui
+
+
+func _getSize() -> Vector2:
+	return SIZE
 
 
 func _initStates() -> void:
@@ -86,6 +96,7 @@ func syncData() -> void:
 		setHotDeal(d)
 	else:
 		clearHotDeal()
+	_refreshFactorAmount()
 
 
 func _onBtnItemClicked() -> void:
@@ -181,6 +192,8 @@ func setAmount(amount: int) -> void:
 		_textPrice.setString(MeowUtils.formatNumber(_price * amount, 13, true))
 	if _hotDeal:
 		_textPrice.setString(MeowUtils.formatNumber(_hotDeal.getDiscountPrice() * amount, 13, true))
+		if _txtOldPrice:
+			_txtOldPrice.visible = not (_factorAmount > 1)
 
 
 ## setIcon(icon): wings are drawn (rotated -90, scale 0.4, 60 px lower), everything else uses the item image
@@ -275,6 +288,29 @@ func setButtonGold() -> void:
 
 func setButtonNormal() -> void:
 	_setButtonTexture("ui_btn_square.png")
+
+
+## setFactorAmount(amount): super mode multiplier of the quick shop; a hot deal caps it at its remaining amount
+var _factorAmount := 1
+var _baseFactorAmount := -1
+
+
+func setFactorAmount(amount: int) -> void:
+	_baseFactorAmount = amount
+	_factorAmount = _resolveFactorAmount(amount)
+	setAmount(_factorAmount)
+
+
+func _resolveFactorAmount(amount: int) -> int:
+	if _hotDeal == null or not MedalShopData.checkHotDealAvailable(_hotDeal):
+		return amount
+	var avail := _hotDeal.getAvailableAmount()
+	return amount if avail >= amount else maxi(1, avail)
+
+
+func _refreshFactorAmount() -> void:
+	if _baseFactorAmount >= 0:
+		setFactorAmount(_baseFactorAmount)
 
 
 func _setButtonTexture(file: String) -> void:
@@ -374,6 +410,7 @@ func addTextDiscountPrice(price: int) -> void:
 	line.rotation_degrees = -15
 	line.position = Vector2(ts.x * 0.5, ts.y * (1 - 0.45)) - line.size * 0.5
 	_txtOldPrice.add_child(line)
+	_txtLine = line
 
 
 func setEndTimeSale(endTime: float) -> void:

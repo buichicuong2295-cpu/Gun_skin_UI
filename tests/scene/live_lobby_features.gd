@@ -85,5 +85,29 @@ func run() -> int:
 		await _shot("live_quest")
 		ql.onBtnCloseClicked()
 		await get_tree().create_timer(0.5).timeout
+	# ── medal shop + inventory ──
+	var sd := MedalShopData.getInstance()
+	_check("medal shop items received", sd.getListItems().size() > 0)
+	print("  shop items=%d hotdeals=%d" % [sd.getListItems().size(), sd._listItemsHotDeal.size()])
+	(lobby.ui("_btnMedalShop") as BaseButton).pressed.emit()
+	await get_tree().create_timer(1.2).timeout
+	var shop := MedalShopUI.getCurrent()
+	_check("shop from lobby button", shop != null and shop._itemsTab._items.size() > 0)
+	if shop:
+		await _shot("live_shop")
+		shop.hide_layer()
+		await get_tree().create_timer(0.4).timeout
+	(lobby.ui("_btnInventory") as BaseButton).pressed.emit()
+	await get_tree().create_timer(1.2).timeout
+	var inv := InventoryLayer.getCurrent()
+	_check("inventory from lobby button", inv != null)
+	if inv:
+		print("  equipped: ", ItemSet.getMine().getItemIds())
+		await _shot("live_inventory")
+		inv.activeTab(ItemConstants.GROUP.EQUIPABLE)
+		await get_tree().create_timer(0.8).timeout
+		await _shot("live_inventory_equip")
+		inv.hide_layer()
+		await get_tree().create_timer(0.4).timeout
 	print("  unhandled packets: ", Net.unhandled)
 	return _fail

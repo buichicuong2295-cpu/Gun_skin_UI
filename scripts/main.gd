@@ -12,7 +12,7 @@ func _ready() -> void:
 			MapSagaNetworkHandler.getInstance(), MemberShipModule.getInstance(), JackpotInfo.getInstance(),
 			MailModule.getInstance(), QuestModule.getInstance(), InventoryNetworkHandler.getInstance(),
 			MedalShopModule.getInstance(), DailyModule.getInstance(), AvatarModule.getInstance(), ProfileModule.getInstance(),
-			AchievementNetworkHandler.getInstance()]:
+			AchievementNetworkHandler.getInstance(), RebornNetworkHandler.getInstance()]:
 		Net.addHandler(h)
 	# mini-game session: broadcast, unlock feature levels, mini-games
 	for h in [BroadcastNetworkManager.getInstance(), UnlockFeatureNetworkHandler.getInstance(),

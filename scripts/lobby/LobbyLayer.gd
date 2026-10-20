@@ -84,6 +84,9 @@ func _ready() -> void:
 	EventBus.addListenerToNode(self, DailyModule.EVENT_REFRESH_RED_DOT, func(_v): refreshRedDotMedalShop())
 	refreshRedDotMedalShop()
 	EventBus.addListenerToNode(self, AvatarModule.EVENT_MY_AVATAR_CHANGED, func(url): setAvatar(url))
+	EventBus.addListenerToNode(self, CustomEvent.REBORN_UPDATE_INFO, func(_v): _onRebornResponse())
+	EventBus.addListenerToNode(self, CustomEvent.ACHIEVEMENT_UPDATE_INFO, func(_v): refreshRedDotAvatar())
+	refreshRedDotAvatar()
 	_initEventMenu()  # event session: lobby event / feature menus (MenuLayer._initEventMenu / _initFeatureMenu)
 	_initFeatureMenu()
 	_onEnterTransitionDidFinishEvents.call_deferred()
@@ -173,6 +176,32 @@ func onBtnQuestClicked() -> void:
 	QuestModule.getInstance().showQuestLayer()
 
 
+func _onRebornResponse() -> void:
+	refreshRedDotAvatar()
+	refreshProfile()
+
+
+## refreshRedDotAvatar (MenuReddotBehavior)
+## TODO(GĐ3): || PersonalRecordData.checkReddot()
+func refreshRedDotAvatar() -> void:
+	if hasUi("_imgReddotAvatar"):
+		ui("_imgReddotAvatar").visible = AchievementData.getInstance().hasRedDot() 			or (RebornData.getInstance().getRequireLevel() > 0 and RebornData.getInstance().hasRedDot())
+
+
+## _initReborn: small badge of my reborn level by the avatar
+func _initReborn() -> void:
+	var node: Control = ui("_nodeReborn")
+	var old := node.get_node_or_null("_iconReborn")
+	if old:
+		old.queue_free()
+	var rank := int(LobbyModule.getInstance().getMyUserInfo().get("levelReborn", 0))
+	if rank > 0:
+		var icon := RebornArmorial.new(rank, RebornArmorial.TYPE_MINI, 0.8)
+		icon.name = "_iconReborn"
+		node.add_child(icon)
+		node.z_index = 2
+
+
 ## refreshRedDotQuest (MenuReddotBehavior)
 ## TODO(GĐ3): || UnlockFeatureData.checkRedDotFeature(FEATURE_ID.QUEST)
 func refreshRedDotQuest() -> void:
@@ -220,6 +249,7 @@ func refreshProfile() -> void:
 	setGem(me["ticket"])  # UserInfo.getGem
 	setMedal(me["medal"])
 	setAvatar(str(me.get("avatar", "")))
+	_initReborn()
 	checkName()
 
 

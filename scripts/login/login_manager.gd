@@ -47,6 +47,7 @@ func requestAfterLogin() -> void:
 	MailModule.getInstance().sendGetMailsRequest()
 	MedalShopModule.getInstance().sendMedalShopInfoRequest(MedalShopData.FROM_LOGIN)
 	DailyModule.getInstance().sendDailyRewardInfoRequest()
+	RebornNetworkHandler.getInstance().sendRebornInfoRequest()  # MenuLayer.reqFeaturesInfo
 	LobbyModule.getInstance().sendUpdateProfileUserInfo()
 	LobbyModule.getInstance().sendItemInfoRequest()
 	LobbyModule.getInstance().sendUpdateInventory()

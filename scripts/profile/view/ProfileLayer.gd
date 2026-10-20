@@ -2,7 +2,7 @@
 ## Profile popup: my avatar (tap or the change button -> LIST_AVATAR -> AvatarPopup), 4 tabs: personal profile
 ## (RankingPanel: medals), achievements, reborn, personal records; active tab = disabled button + dark text.
 ## ProfileLayer.showLayer(index) / ProfileLayer.hideLayer() like the JS show / hide statics.
-## TODO(GĐ3): RebornPanel, PersonalRecordPanel (their tabs show "coming soon" for now) and their red dots,
+## TODO(GĐ3): PersonalRecordPanel (its tab shows "coming soon" for now) and its red dot,
 ##            ProfileLayerWithMemberShip (membership card frame).
 class_name ProfileLayer
 extends PopupBehavior
@@ -20,6 +20,7 @@ var _loads := {}
 var _avatar: Avatar = null
 var _rankingPanel: RankingPanel = null
 var _achievementPanel: AchievementPanel = null
+var _rebornPanel: RebornPanel = null
 
 
 static func showLayer(index: int = INDEX.RANKING) -> ProfileLayer:
@@ -59,25 +60,44 @@ func _ready() -> void:
 	EventBus.addListenerToNode(self, CustomEvent.PROFILE_ACHIEVEMENT_RESPONSE, _onProfileResponse)
 	EventBus.addListenerToNode(self, AvatarModule.EVENT_MY_AVATAR_CHANGED, func(url): _avatar.updateAvatar(url))
 	EventBus.addListenerToNode(self, CustomEvent.ACHIEVEMENT_UPDATE_INFO, func(_v): _refreshAchievementReddot())
+	EventBus.addListenerToNode(self, CustomEvent.REBORN_UPDATE_INFO, func(_v): _onRebornUpdate())
 	_refreshAchievementReddot()
+	_refreshRebornReddot()
 
 
 ## red dot on the achievement tab (common_reddot.png at 93 % / 95 %)
 func _refreshAchievementReddot() -> void:
-	var btn: Control = _btns[INDEX.ACHIEVEMENT]
-	var dot := btn.get_node_or_null("reddot_achievement") as TextureRect
+	_reddot(INDEX.ACHIEVEMENT, "reddot_achievement", 0.93).visible = AchievementData.getInstance().hasRedDot()
+	if _index != INDEX.ACHIEVEMENT:
+		_refreshButtonsKeepActive()
+
+
+## red dot on the reborn tab (at 91.71 % / 95 %): my level reached the next reborn
+func _refreshRebornReddot() -> void:
+	var d := RebornData.getInstance()
+	_reddot(INDEX.REBORN, "reddot_reborn", 0.9171).visible = d.getRequireLevel() > 0 and d.hasRedDot()
+
+
+func _reddot(index: int, dotName: String, px: float) -> TextureRect:
+	var btn: Control = _btns[index]
+	var dot := btn.get_node_or_null(dotName) as TextureRect
 	if dot == null:
 		dot = TextureRect.new()
-		dot.name = "reddot_achievement"
+		dot.name = dotName
 		dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		dot.texture = ResMgr.getTexture("common_reddot.png")
 		if dot.texture:
 			dot.size = dot.texture.get_size()
-		dot.position = Vector2(btn.size.x * 0.93, btn.size.y * (1 - 0.95)) - dot.size * 0.5
+		dot.position = Vector2(btn.size.x * px, btn.size.y * (1 - 0.95)) - dot.size * 0.5
 		btn.add_child(dot)
-	dot.visible = AchievementData.getInstance().hasRedDot()
-	if _index != INDEX.ACHIEVEMENT:
-		_refreshButtonsKeepActive()
+	return dot
+
+
+## REBORN_UPDATE_INFO: red dot, and the reborn tab again if it was shown
+func _onRebornUpdate() -> void:
+	_refreshRebornReddot()
+	if _loads.get(INDEX.REBORN, false):
+		_rebornPanel.syncData()
 
 
 func _refreshButtonsKeepActive() -> void:
@@ -128,7 +148,10 @@ func _initChild() -> void:
 	_achievementPanel = AchievementPanel.new()
 	_achievementPanel.position = Vector2(popup.size.x * 0.5, popup.size.y * (1 - 0.45))
 	popup.add_child(_achievementPanel)
-	_panels = {INDEX.RANKING: _rankingPanel, INDEX.ACHIEVEMENT: _achievementPanel}
+	_rebornPanel = RebornPanel.new()
+	_rebornPanel.position = Vector2(popup.size.x * 0.497, popup.size.y * (1 - 0.455))
+	popup.add_child(_rebornPanel)
+	_panels = {INDEX.RANKING: _rankingPanel, INDEX.ACHIEVEMENT: _achievementPanel, INDEX.REBORN: _rebornPanel}
 	for p in _panels.values():
 		p.visible = false
 

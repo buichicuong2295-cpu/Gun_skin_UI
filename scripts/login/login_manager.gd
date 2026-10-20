@@ -51,6 +51,7 @@ func requestAfterLogin() -> void:
 	PersonalRecordNetworkHandler.getInstance().sendPersonalRecordInfoRequest()  # lobby avatar red dot
 	FriendModule.getInstance().sendGetFriendListRequest()
 	FriendModule.getInstance().sendGetFriendRequestsRequest()
+	InviteFriendToBoardModule.getInstance().startPoolInvitations()  # MenuLayer.reqFeaturesInfo
 	LobbyModule.getInstance().sendUpdateProfileUserInfo()
 	LobbyModule.getInstance().sendItemInfoRequest()
 	LobbyModule.getInstance().sendUpdateInventory()

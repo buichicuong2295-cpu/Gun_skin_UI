@@ -101,7 +101,7 @@ func getListFriendsSortedByConditions(questAction: int = 0) -> Array:
 static func _compareByStreak(a: FriendInfo, b: FriendInfo) -> bool:
 	if a.getStreak() != b.getStreak():
 		return a.getStreak() > b.getStreak()
-	return a.isOnline() and not b.isOnline()
+	return a.getCurrentStatus().isOnline() and not b.getCurrentStatus().isOnline()
 
 
 static func _compareFriends(a: FriendInfo, b: FriendInfo) -> bool:
@@ -109,9 +109,11 @@ static func _compareFriends(a: FriendInfo, b: FriendInfo) -> bool:
 		return a.hasGift()
 	if a.hasGift() and b.hasGift() and a.getToMeGiftCnt() != b.getToMeGiftCnt():
 		return a.getToMeGiftCnt() > b.getToMeGiftCnt()
-	if a.isOnline() != b.isOnline():
-		return a.isOnline()
-	if a.isOnline() and b.isOnline() and a.getLastOnline() != b.getLastOnline():
+	var oa := a.getCurrentStatus().isOnline()
+	var ob := b.getCurrentStatus().isOnline()
+	if oa != ob:
+		return oa
+	if oa and ob and a.getLastOnline() != b.getLastOnline():
 		return a.getLastOnline() > b.getLastOnline()
 	if a.getStreak() != b.getStreak():
 		return a.getStreak() > b.getStreak()
@@ -224,8 +226,7 @@ func canInviteFacebook() -> bool:
 	return _facebookInviteCnt < _maxFacebookInvite
 
 
-## DataFriendInfo
-## TODO(GĐ4): getCurrentStatus (InviteFriendToBoardModule friend statuses): online from FRIEND_GET_FRIEND_INFO only
+## DataFriendInfo (online / in-room status from InviteFriendToBoardModule)
 class FriendInfo extends RefCounted:
 	var _id := -111
 	var _name := ""
@@ -283,6 +284,9 @@ class FriendInfo extends RefCounted:
 
 	func getDisplayName() -> String:
 		return _name if _name != "" else Localization.text("TXT_RANKING_TITLE_CHANNEL") + " " + str(_id)
+
+	func getCurrentStatus() -> InviteFriendToBoardModule.FriendCurrentStatus:
+		return InviteFriendToBoardModule.getInstance().getFriendCurrentStatus(_id)
 
 
 ## DataFriendRequest: someone who asked to be my friend

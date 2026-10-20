@@ -2,7 +2,9 @@
 ## One friend row: avatar, flag, name, gold, online dot, and one gift button: take the gifts they sent (count),
 ## send free gold, or send a heart / ring (GuiFriendGift). Tap on the row: friend info.
 ## The node's origin is the row's bottom-left corner (Cocos layout origin).
-## TODO(GĐ4): call / join buttons (InviteFriendToBoardModule), streak fire icon (StreakFireIcon), HUD avatar frame,
+## Call (in a room: invite an online friend not here, 10 s cooldown shown on the button) / join (in the lobby: the
+## friend's room has a seat) per the list's state (GuiFriendListLayer.STATE_CALL_JOIN_ROOM).
+## TODO(GĐ4): streak fire icon (StreakFireIcon), HUD avatar frame,
 ##            big avatar popup.
 class_name GuiFriendListLayout
 extends BaseNode
@@ -13,6 +15,7 @@ var _id := -111
 var _friendData: DataFriendModule.FriendInfo = null
 var _guiFriendListLayer = null
 var avatar: Avatar = null
+var _callWaiting := false
 
 
 func _init() -> void:
@@ -57,6 +60,10 @@ func onTouchEndEvent(sender: Control) -> void:
 		FriendModule.getInstance().showGuiFriendGiftInFriendList(_id)
 	elif sender == ui("btnTakeGift"):
 		FriendModule.getInstance().sendFriendTakeGiftRequest(_id)
+	elif sender == ui("btnCall"):
+		onBtnCallClicked()
+	elif sender == ui("btnJoin"):
+		onBtnJoinClicked()
 
 
 func onBtnInfoClicked() -> void:
@@ -109,7 +116,11 @@ func setData(friend: DataFriendModule.FriendInfo) -> void:
 		ui("btnSendGift").visible = true
 		(ui("btnSendGift") as BaseButton).disabled = not friend.canSendGift()
 	setCountry(friend.getCountry())
-	ui("imageOnlineDot").visible = friend.isOnline()
+	ui("imageOnlineDot").visible = friend.getCurrentStatus().isOnline()
+	ui("btnCall").visible = false
+	ui("btnJoin").visible = false
+	if _guiFriendListLayer and is_instance_valid(_guiFriendListLayer):
+		setStateBtnCallJoinRoom(_guiFriendListLayer.getStateCallJoinRoom())
 
 
 func setUserName(n: String) -> void:
@@ -163,3 +174,90 @@ func setCountry(country: int) -> void:
 
 func setGuiFriendListLayer(layer) -> void:
 	_guiFriendListLayer = layer
+
+
+# ──────────────────────── Call / join (invite friend to board) ────────────────────────
+
+func setStateBtnCallJoinRoom(state: int) -> void:
+	ui("btnCall").visible = false
+	ui("btnJoin").visible = false
+	if _friendData == null or not InviteFriendToBoardModule.getInstance().isFeatureUnlocked():
+		return
+	match state:
+		GuiFriendListLayer.STATE_CALL_JOIN_ROOM.CALLABLE:
+			if _isCallable():
+				ui("btnCall").visible = true
+				_checkLastTimeInviteCall()
+		GuiFriendListLayer.STATE_CALL_JOIN_ROOM.JOINABLE:
+			if _isJoinable():
+				ui("btnJoin").visible = true
+				_setGrayScaleBtn("btnJoin", false)
+
+
+## online and not already in my room
+func _isCallable() -> bool:
+	var online := _friendData.getCurrentStatus().isOnline()
+	var here := false
+	if RoomScene.instance and RoomScene.instance.has_method(&"getUserById"):
+		here = RoomScene.instance.getUserById(_friendData.getId()) != null
+	return online and not here
+
+
+## online, in a room with a free seat, and I am not in a room
+func _isJoinable() -> bool:
+	var st := _friendData.getCurrentStatus()
+	var r := st.getRoomInfo()
+	return st.isOnline() and r != null and st.isInGame() and r.hasAvailableSeat() and RoomScene.instance == null
+
+
+func onBtnCallClicked() -> void:
+	InviteFriendToBoardModule.getInstance().sendIngameInviteCallFromRequest(_id)
+	_callWaiting = true
+	_setGrayScaleBtn("btnCall", true)
+
+
+func onBtnJoinClicked() -> void:
+	if _friendData == null:
+		return
+	var r := _friendData.getCurrentStatus().getRoomInfo()
+	if r == null:
+		return
+	_setGrayScaleBtn("btnJoin", true)
+	InviteFriendToBoardModule.getInstance().joinRoom(r)
+
+
+## CALL_FROM answered: the call cooldown starts
+func onResponseLogicBtnCall() -> void:
+	_callWaiting = false
+	_checkLastTimeInviteCall()
+
+
+func _checkLastTimeInviteCall() -> void:
+	set_process(true)
+
+
+## the call button counts down the seconds until the next call
+func _process(_dt: float) -> void:
+	if _callWaiting or not ui("btnCall").visible:
+		set_process(false)
+		return
+	var last := InviteFriendToBoardModule.getInstance().getLastTimeCallFriend(_id)
+	var next := last + int(InviteFriendToBoardModule.DELAY_TIME_CALL * 1000)
+	var now := Time.get_ticks_msec()
+	var label: Label = ui("labelCall")
+	if last == 0 or now >= next:
+		set_process(false)
+		_setGrayScaleBtn("btnCall", not _isCallable())
+		label.text = Localization.text("txt_call")
+		ui("imageCall").visible = true
+		label.visible = false
+		return
+	_setGrayScaleBtn("btnCall", true)
+	label.text = str((next - now) / 1000)
+	ui("imageCall").visible = false
+	label.visible = true
+
+
+func _setGrayScaleBtn(n: String, gray: bool) -> void:
+	GameUtils.setGrayScaleEnabled(ui(n), gray)
+	(ui(n) as BaseButton).disabled = gray

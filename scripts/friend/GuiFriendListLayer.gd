@@ -3,15 +3,18 @@
 ## gold — or for a quest), add friend (badge with the request count) -> GuiFriendRequestsLayer, the heart / ring popup
 ## (GuiFriendGift), the friend card (GuiFriendInfoLayer), gold fly-ups.
 ## Opening asks for the friend list (once) like onEnter.
-## TODO(GĐ4): Facebook invite button, call / join room states (InviteFriendToBoardModule), Event13 info on exit.
+## Call / join buttons per STATE_CALL_JOIN_ROOM (in a room: call, else join); opening asks for the friends' status.
+## TODO(GĐ4): Facebook invite button, Event13 info on exit.
 class_name GuiFriendListLayer
 extends PopupBehavior
 
 const ITEM_SIZE_WIDTH := 500.0
 const ITEM_SIZE_HEIGHT := 106.0
+const STATE_CALL_JOIN_ROOM := {CALLABLE = 1, JOINABLE = 2, DISABLED = 3}
 
 var _listFriends: Array = []
 var _questAction := 0
+var _stateCallJoinRoom: int = STATE_CALL_JOIN_ROOM.JOINABLE
 var listView: ScrollList = null
 var guiFriendGift: GuiFriendGift = null
 var guiFriendInfo: GuiFriendInfoLayer = null
@@ -62,6 +65,9 @@ func _ready() -> void:
 	super()
 	FriendModule.getInstance().setGuiFriendListLayer(self)
 	FriendModule.getInstance().sendGetFriendListRequest()
+	InviteFriendToBoardModule.getInstance().sendIngameInviteGetFriendStatusRequest()
+	if RoomScene.instance:
+		setStateCallJoinRoom(STATE_CALL_JOIN_ROOM.CALLABLE)
 
 
 func _exit_tree() -> void:
@@ -80,6 +86,17 @@ func _onItemClicked(item: Control) -> void:
 	for c in item.get_children():
 		if c is GuiFriendListLayout:
 			c.onBtnInfoClicked()
+
+
+func setStateCallJoinRoom(state: int) -> void:
+	_stateCallJoinRoom = state
+	for it in _items:
+		if is_instance_valid(it):
+			it.setStateBtnCallJoinRoom(state)
+
+
+func getStateCallJoinRoom() -> int:
+	return _stateCallJoinRoom
 
 
 func setQuestAction(q: int) -> void:
@@ -105,7 +122,7 @@ func _reloadData() -> void:
 		cell.custom_minimum_size = Vector2(ITEM_SIZE_WIDTH, ITEM_SIZE_HEIGHT)
 		cell.size = cell.custom_minimum_size
 		var row := GuiFriendListLayout.new()
-		row.setGuiFriendListLayer(self)
+		row.setGuiFriendListLayer(self)  # before setData: the call / join state comes from the list
 		row.setBackgroundVisible(i % 2 == 0)
 		row.setData(_listFriends[i])
 		cell.add_child(row)

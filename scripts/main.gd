@@ -13,7 +13,8 @@ func _ready() -> void:
 			MailModule.getInstance(), QuestModule.getInstance(), InventoryNetworkHandler.getInstance(),
 			MedalShopModule.getInstance(), DailyModule.getInstance(), AvatarModule.getInstance(), ProfileModule.getInstance(),
 			AchievementNetworkHandler.getInstance(), RebornNetworkHandler.getInstance(),
-			PersonalRecordNetworkHandler.getInstance(), FriendModule.getInstance()]:
+			PersonalRecordNetworkHandler.getInstance(), FriendModule.getInstance(),
+			InviteFriendToBoardModule.getInstance()]:
 		Net.addHandler(h)
 	# mini-game session: broadcast, unlock feature levels, mini-games
 	for h in [BroadcastNetworkManager.getInstance(), UnlockFeatureNetworkHandler.getInstance(),

@@ -76,6 +76,8 @@ func _ready() -> void:
 	refresh()
 	EventBus.addListenerToNode(self, MailConstants.EVENT_REFRESH_RED_DOT, func(_v): refreshReddotInbox())
 	refreshReddotInbox()
+	EventBus.addListenerToNode(self, QuestConstants.EVENT_UPDATE_REDDOT, func(_v): refreshRedDotQuest())
+	refreshRedDotQuest()
 
 
 func _localize() -> void:
@@ -94,6 +96,8 @@ func onTouchEndEvent(sender: Control) -> void:
 		onBtnSettingClicked()
 	elif sender == ui("_btnMail"):
 		onBtnMailboxClicked()
+	elif sender == ui("_btnQuest"):
+		onBtnQuestClicked()
 	elif sender is BaseButton and not _isMapSagaButton(sender):
 		PopupManager.showPopupUnavailable()
 
@@ -108,6 +112,17 @@ func onBtnMailboxClicked() -> void:
 func refreshReddotInbox() -> void:
 	if hasUi("_imgReddotMail"):
 		ui("_imgReddotMail").visible = MailData.getInstance().hasReddot()
+
+
+func onBtnQuestClicked() -> void:
+	QuestModule.getInstance().showQuestLayer()
+
+
+## refreshRedDotQuest (MenuReddotBehavior)
+## TODO(GĐ3): || UnlockFeatureData.checkRedDotFeature(FEATURE_ID.QUEST)
+func refreshRedDotQuest() -> void:
+	if hasUi("_imgReddotQuest"):
+		ui("_imgReddotQuest").visible = QuestModuleData.getInstance().hasRedDot()
 
 
 ## LobbyModule delegate (USER_INFO_REQ)

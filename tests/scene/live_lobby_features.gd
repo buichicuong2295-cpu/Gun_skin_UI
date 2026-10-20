@@ -67,5 +67,23 @@ func run() -> int:
 		await _shot("live_mail")
 		popup._onBtnCloseClicked()
 		await get_tree().create_timer(0.5).timeout
+	# ── quest ──
+	var qd := QuestModuleData.getInstance()
+	_check("quest list received", qd.getListQuests().size() > 0 or qd.getTicketForRenew() >= 0)
+	for q in qd.getListQuests():
+		print("    quest %d status=%d %s %d/%d rewards=%s" % [q.getId(), q.getStatus(), q.getDescription(),
+			q.getCurrentProcess(), q.getTotalProcess(), q.getListItems()])
+	print("  weekly %d/%d/%d gifts=%s quickFinish=%d renew=%d" % [qd.weekly, qd.max1, qd.max2, qd.getListGift(),
+		qd.getQuickFinishCost(), qd.getTicketForRenew()])
+	_check("lobby quest red dot follows data", lobby.ui("_imgReddotQuest").visible == qd.hasRedDot())
+	(lobby.ui("_btnQuest") as BaseButton).pressed.emit()
+	await get_tree().create_timer(0.8).timeout
+	var ql := QuestModule.getInstance().getQuestLayer() as QuestLayer
+	_check("quest layer from lobby button", ql != null)
+	if ql:
+		_check("quest rows", ql._tableViewItems.get_item_count() == qd.getShownQuests().size())
+		await _shot("live_quest")
+		ql.onBtnCloseClicked()
+		await get_tree().create_timer(0.5).timeout
 	print("  unhandled packets: ", Net.unhandled)
 	return _fail

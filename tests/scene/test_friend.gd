@@ -30,7 +30,8 @@ static func _packet(cmd: int) -> OutPacket:
 
 
 ## readFriendInfo layout
-static func _putFriend(p: OutPacket, id: int, n: String, gold: float, toMe: int, freeGold: int, gift: int, online = null) -> void:
+static func _putFriend(p: OutPacket, id: int, n: String, gold: float, toMe: int, freeGold: int, gift: int, online = null,
+		streak: int = 0) -> void:
 	p.putInt(id)
 	p.putString(n)
 	p.putString("")
@@ -42,7 +43,7 @@ static func _putFriend(p: OutPacket, id: int, n: String, gold: float, toMe: int,
 	p.putByte(freeGold)
 	p.putByte(gift)
 	p.putShort(0)
-	p.putInt(0)
+	p.putInt(streak)
 	if online != null:
 		p.putBool(online)
 		p.putInt(0)
@@ -75,7 +76,7 @@ func run() -> int:
 	l.putShort(3)
 	_putFriend(l, 11, "Alice", 5000, 0, 0, 0)
 	_putFriend(l, 12, "Bob", 900000, 3, 0, 0)
-	_putFriend(l, 13, "Carol", 1e9, 0, 1, 1)
+	_putFriend(l, 13, "Carol", 1e9, 0, 1, 1, null, 12)
 	_check("GET_FRIEND_LIST", fm.onGameMessage(PacketId.FRIEND_GET_FRIEND_LIST, l.getData()) and d.getNumberOfFriends() == 3 \
 		and d.getTotalGift() == 3 and d.getFriend(13).getGold() == 1e9)
 	var r := _packet(PacketId.FRIEND_INVITATION_LIST)
@@ -97,6 +98,8 @@ func run() -> int:
 	_check("gift buttons", bob.ui("btnTakeGift").visible and (bob.ui("labelNumGifts") as Label).text == "3" \
 		and alice.ui("btnSendFreeGold").visible and carol.ui("btnSendGift").visible \
 		and not (carol.ui("btnSendGift") as BaseButton).disabled)
+	if NotifyUtil.globalClass("StreakFireIcon"):
+		_check("streak fire on Carol only", carol._streakIcon != null and carol._streakIcon.visible and str(carol._streakIcon.getNumber()) == "12" 			and (alice._streakIcon == null or not alice._streakIcon.visible))
 	_check("request badge 2", layer.ui("imageRedDotFriendRequests").visible and (layer.ui("labelNumRequests") as Label).text == "2")
 	await _shot("friend_list")
 	# take Bob's gifts

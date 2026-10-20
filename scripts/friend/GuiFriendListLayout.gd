@@ -4,7 +4,8 @@
 ## The node's origin is the row's bottom-left corner (Cocos layout origin).
 ## Call (in a room: invite an online friend not here, 10 s cooldown shown on the button) / join (in the lobby: the
 ## friend's room has a seat) per the list's state (GuiFriendListLayer.STATE_CALL_JOIN_ROOM).
-## TODO(GĐ4): streak fire icon (StreakFireIcon), HUD avatar frame,
+## Streak: StreakFireIcon (room session's class, found at runtime) at nodeStreakIcon, scale 0.8.
+## TODO(GĐ4): HUD avatar frame,
 ##            big avatar popup.
 class_name GuiFriendListLayout
 extends BaseNode
@@ -116,6 +117,7 @@ func setData(friend: DataFriendModule.FriendInfo) -> void:
 		ui("btnSendGift").visible = true
 		(ui("btnSendGift") as BaseButton).disabled = not friend.canSendGift()
 	setCountry(friend.getCountry())
+	setStreak(friend.getStreak())
 	ui("imageOnlineDot").visible = friend.getCurrentStatus().isOnline()
 	ui("btnCall").visible = false
 	ui("btnJoin").visible = false
@@ -170,6 +172,24 @@ func setCountry(country: int) -> void:
 	else:
 		flag.visible = false
 		setLeft(nameLabel, fx, SIZE.x)
+
+
+var _streakIcon: Node = null
+
+
+## the fire with the streak count when the friend has a streak
+func setStreak(streak: int) -> void:
+	if _streakIcon == null:
+		var cls := NotifyUtil.globalClass("StreakFireIcon")
+		if cls == null:
+			return
+		_streakIcon = cls.call(&"create")
+		_streakIcon.name = "_streakIcon"
+		_streakIcon.scale = Vector2(0.8, 0.8)
+		(ui("nodeStreakIcon") as Node).add_child(_streakIcon)  # name map taken before, the icon's own names do not leak
+	_streakIcon.visible = streak > 0
+	if streak > 0:
+		_streakIcon.setNumber(streak)
 
 
 func setGuiFriendListLayer(layer) -> void:

@@ -96,14 +96,29 @@ func formatBestItem(item: ItemCell, size = null, _index: int = 0) -> void:
 	LabelStyle.setTextColor(item._txtAmount, Color("#FCCE00"))
 	LabelStyle.enableOutline(item._txtAmount, Color("#6e3723"), 3)
 	item.setAmountY(item.getAmountY() - 10)
-	# _txtAmountStroke: a copy under the text with a 5 px yellow outline
-	var stroke := item._txtAmount.duplicate() as Label
-	stroke.label_settings = item._txtAmount.label_settings.duplicate()
-	stroke.label_settings.outline_color = Color("#FFFF00")
-	stroke.label_settings.outline_size = 5 * Utility.OUTLINE_FACTOR
-	stroke.position = Vector2.ZERO
+	_addAmountStroke(item)
+
+
+## _txtAmountStroke: a copy of the amount under it with a 5 px yellow outline; follows the amount's text / size
+static func _addAmountStroke(item: ItemCell) -> void:
+	var src := item._txtAmount
+	var stroke := Label.new()
+	stroke.name = "_txtAmountStroke"
+	stroke.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	stroke.show_behind_parent = true
-	item._txtAmount.add_child(stroke)
+	stroke.horizontal_alignment = src.horizontal_alignment
+	stroke.vertical_alignment = src.vertical_alignment
+	src.add_child(stroke)
+	var sync := func():
+		stroke.text = src.text
+		stroke.label_settings = src.label_settings.duplicate()
+		stroke.label_settings.outline_color = Color("#FFFF00")
+		stroke.label_settings.outline_size = 5 * Utility.OUTLINE_FACTOR
+		stroke.position = Vector2.ZERO
+		stroke.size = src.size
+	sync.call()
+	src.resized.connect(sync)
+	src.set_meta(&"_strokeSync", sync)
 
 
 func formatDropItem(_item: ItemCell) -> void:

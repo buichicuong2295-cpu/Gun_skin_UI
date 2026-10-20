@@ -165,11 +165,14 @@ func _requestEventInfos(eventIds: Array) -> void:
 		_requestEventInfo(int(eventId))
 
 
-## TODO: 14, 16, 22, 25, 27, 28, 31, 33, 34, 35 once ported
+## TODO: 14, 16, 25, 27, 28, 31, 33, 34, 35 once ported
 func _requestEventInfo(eventId: int) -> void:
 	match eventId:
 		EID.EVENT_01:
 			AccumulatePayModule.getInstance().sendInfoRequest()
+			return
+		EID.EVENT_22:
+			Event22NetworkHandler.getInstance().sendInfoRequest()
 			return
 		EID.EVENT_30:
 			Event30Manager.getInstance().getNetwork().sendInfoRequest()

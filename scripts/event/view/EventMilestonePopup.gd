@@ -38,7 +38,9 @@ func _init() -> void:
 	_imgCurrentToken = ui("_imgCurrentToken")
 	_txtCurrentToken = ui("_txtCurrentToken")
 	_finalMilestone = _adoptFinalWidget(ui("_finalMilestone"))
-	(ui("_imgPopup") as Control).mouse_filter = Control.MOUSE_FILTER_STOP  # enableTouched(_imgPopup)
+	var imgPopup: Control = _nodes.get("_imgPopup")  # Event30: enableTouched(_imgPopup); Event22 has no _imgPopup
+	if imgPopup:
+		imgPopup.mouse_filter = Control.MOUSE_FILTER_STOP
 	_initData()
 	_initState()
 

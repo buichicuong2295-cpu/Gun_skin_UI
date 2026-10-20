@@ -129,6 +129,8 @@ func getEventIcon(id: int):
 
 func getEventDataById(eventId: int) -> RootEventData:
 	match eventId:
+		EID.EVENT_22:
+			return Event22Data.getInstance()
 		EID.EVENT_30:
 			return Event30Manager.getInstance().getData()
 	return null
@@ -160,6 +162,8 @@ func earnToken2(tokens: Array) -> void:
 
 func getEventDataByTokenId(tokenId: int) -> RootEventData:
 	match tokenId:
+		IID.EVENT_22_TOKEN:
+			return Event22Data.getInstance()
 		IID.EVENT_30_TOKEN:
 			return Event30Manager.getInstance().getData()
 	return null

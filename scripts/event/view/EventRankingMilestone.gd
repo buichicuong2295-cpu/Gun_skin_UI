@@ -2,7 +2,6 @@
 ## (Event30RankingMilestoneBehavior; the same row behaviour is used by the other event rankings): avatar, rank,
 ## name, score, reward cells. Zero-size node, origin = the Cocos position of the row.
 ## Build with create(layout, avatarType, slotFrame) or adopt(placeholder, ...) for the nested top-3 rows.
-## TODO: AvatarModule.checkAndSendAvatarReq(userId) (avatar URLs by user id) — the default avatar is shown.
 class_name EventRankingMilestone
 extends BaseNode
 
@@ -14,10 +13,14 @@ var _slotFrame := ""  # formatItem: item.addBackground(frame, 2)
 var _username := ""
 ## the ranking popup that shows the reward hints (showItemHintAtNode)
 var hintHost: Object = null
+## per-event differences: "rewards" Callable(info, rank) -> gifts (default info.getRewards()), "fontSize",
+## "color", "outline" [Color, size], "dx", "fit3" (shrink when more than 3 rewards), "hideGuildMedal"
+var style := {}
 
 
-static func create(layout: String, avatarType: int, slotFrame: String = "") -> EventRankingMilestone:
+static func create(layout: String, avatarType: int, slotFrame: String = "", st: Dictionary = {}) -> EventRankingMilestone:
 	var m := EventRankingMilestone.new()
+	m.style = st
 	m.syncAllChild(layout)
 	m.size = Vector2.ZERO
 	LayoutUtils.freezeAnchors(m._rootNode)
@@ -25,8 +28,9 @@ static func create(layout: String, avatarType: int, slotFrame: String = "") -> E
 	return m
 
 
-static func adoptFrom(placeholder: Control, avatarType: int, slotFrame: String = "") -> EventRankingMilestone:
+static func adoptFrom(placeholder: Control, avatarType: int, slotFrame: String = "", st: Dictionary = {}) -> EventRankingMilestone:
 	var m := EventRankingMilestone.new()
+	m.style = st
 	EventUiUtils.adopt(m, placeholder)
 	m._setup(avatarType, slotFrame)
 	return m
@@ -56,13 +60,15 @@ func setInfo(info: EventUserRankingData, rank: int) -> void:
 		return
 	_info = info
 	_avatar.setUserID(info.getUserID())
+	_avatar.updateAvatar(AvatarModule.getInstance().checkAndSendAvatarReq(info.getUserID()))
 	var txtRank: Label = _nodes.get("_txtRank")
 	if txtRank:
 		txtRank.text = str(rank)
 	_username = info.getUserName()
 	(ui("_txtUserName") as Label).text = _username
 	(ui("_txtScore") as Label).text = MeowUtils.formatNumber(info.getUserScore(), 4, true)
-	_addReward(info.getRewards())
+	var rewardsFn: Callable = style.get("rewards", Callable())
+	_addReward(rewardsFn.call(info, rank) if rewardsFn.is_valid() else info.getRewards())
 
 
 func _addReward(rewards: Array) -> void:
@@ -78,23 +84,28 @@ func _addReward(rewards: Array) -> void:
 	if line:
 		line.visible = true
 	var node: Control = ui("_nodeGift")
+	var k: float = 3.0 / rewards.size() if style.get("fit3", false) and rewards.size() > 3 else 1.0
+	var outline: Array = style.get("outline", [Color("#000000"), 3])
 	for reward in rewards:
 		var item := ItemCell.create()
 		item.setID(reward.getID())
 		item.setAmount(reward.getAmount())
-		item.scale = Vector2(0.575, 0.575)
-		LabelStyle.setFontSize(item._txtAmount, 40)
+		item.scale = Vector2.ONE * 0.575 * k
+		LabelStyle.setFontSize(item._txtAmount, style.get("fontSize", 40))
 		item._refitAmount()
-		LabelStyle.setTextColor(item._txtAmount, Color("#fff9c5"))
-		LabelStyle.enableOutline(item._txtAmount, Color("#000000"), 3)
+		LabelStyle.setTextColor(item._txtAmount, style.get("color", Color("#fff9c5")))
+		LabelStyle.enableOutline(item._txtAmount, outline[0], outline[1])
+		if style.get("hideGuildMedal", false) and ItemsManager.getInstance().checkItemCategory(reward.getID(),
+				ItemConstants.CATEGORY.GUILD_MEDAL):
+			item._txtAmount.visible = false
 		item.setItemClickedCallback(func(c: ItemCell):
 			if hintHost and is_instance_valid(hintHost):
-				hintHost.showHintAtNode(c.getID(), c.getImgItem(), 30))
+				hintHost.showHintAtNode(c.getID(), c.getImgItem(), style.get("hintOffset", 30)))
 		if _slotFrame != "":
 			item.addBackground(_slotFrame, 2)
 		_rewards.append(item)
 		node.add_child(item)
-	EventUiUtils.layoutHorizontal(_rewards, Vector2.ZERO, 85)
+	EventUiUtils.layoutHorizontal(_rewards, Vector2.ZERO, style.get("dx", 85))
 
 
 func getMilestoneSize() -> Vector2:

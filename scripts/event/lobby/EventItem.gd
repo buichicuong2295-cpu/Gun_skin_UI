@@ -22,6 +22,8 @@ static func create(id: int) -> EventItem:
 	match id:
 		EID.EVENT_01:
 			return EventItemAccumulate.new()
+		EID.EVENT_22:
+			return Event22Item.new()
 		EID.EVENT_30:
 			return Event30Icon.new()
 		EID.EVENT_ALL:

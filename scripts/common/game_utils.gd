@@ -183,3 +183,36 @@ static func toWorld(parent: Node, p: Vector2) -> Vector2:
 	var local := UIUtils.cocosToLocal(parent, p)
 	var g := (parent as CanvasItem).get_global_transform() * local if parent is CanvasItem else local
 	return Vector2(g.x, getWinSize(parent).y - g.y)
+
+
+## GameUtils.collectItem(itemID, amount, fromPos, desNode, parent, delay, callback, maxCharacters): icons burst at
+## fromPos (Cocos world; null = screen centre) and fly to desNode, which pulses on each arrival; "+N" earn text at
+## the end. parent (default: the current screen) must sit at the world origin (Cocos world = its points).
+static func collectItem(itemID: int, itemAmount: float, fromPos, desNode: CanvasItem, parent: Node = null,
+		delay: float = 0.0, callback: Callable = Callable(), maxCharacters: int = 7) -> void:
+	if parent == null:
+		parent = ScreenMgr.getCurrScreen()
+	if not is_instance_valid(parent) or not is_instance_valid(desNode):
+		return
+	var win := getWinSize(parent)
+	var from: Vector2 = fromPos if fromPos != null else win * 0.5
+	var frames := getAnimFrames(itemID)
+	var amount := _getItemAmountForCollectingAmin(itemID, itemAmount)
+	var toPos := getWorldPosition(desNode)
+	var itemCallback := func():
+		if not is_instance_valid(desNode) or desNode.has_meta(&"_collectPulse"):
+			return
+		desNode.set_meta(&"_collectPulse", true)
+		if desNode is Control:
+			(desNode as Control).pivot_offset = (desNode as Control).size * 0.5
+		var s: Vector2 = desNode.scale
+		var t := desNode.create_tween()
+		t.tween_property(desNode, "scale", s + Vector2(0.15, 0.15), 0.05)
+		t.tween_property(desNode, "scale", s, 0.05)
+		t.tween_callback(func(): desNode.remove_meta(&"_collectPulse"))
+	var onFinish := func():
+		animEarnItem(itemID, itemAmount, parent, toPos, 0, 0, 4, true, maxCharacters)
+		if callback.is_valid():
+			callback.call()
+	ActionUtils.collectItems(parent, RewardActions.COLLECTING_ANIM_PREFIX + str(itemID), frames, amount, from, toPos,
+		itemCallback, 1.0, RewardActions.ICON_DESIGN_SIZE, null, onFinish, Callable(), delay)

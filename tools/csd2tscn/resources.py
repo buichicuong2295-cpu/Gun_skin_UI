@@ -129,8 +129,16 @@ class ResourceRegistry:
 
         # Check if this sprite is in an atlas → reference .tres file
         if self._sprite_lookup is not None:
-            sprite_filename = normalized.split("/")[-1]
-            frame = self._sprite_lookup.find(sprite_filename)
+            # ICA: TexturePacker sources (asset/sprite-sheets/<sheet>/<frame>) — the frame name keeps its folders
+            # ("board_frame/mls_tab_gift_2.png"), so try that before the bare file name
+            frame = None
+            m = re.match(r"(?:.*/)?sprite-sheets/[^/]+/(.+)$", normalized)
+            if m:
+                sprite_filename = m.group(1)
+                frame = self._sprite_lookup.find(sprite_filename)
+            if frame is None:
+                sprite_filename = normalized.split("/")[-1]
+                frame = self._sprite_lookup.find(sprite_filename)
             if frame is not None:
                 tres_path = self._get_tres_path(frame, sprite_filename)
                 rid = self._next_id

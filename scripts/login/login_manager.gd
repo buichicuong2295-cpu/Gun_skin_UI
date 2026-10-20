@@ -58,6 +58,8 @@ func requestAfterLogin() -> void:
 	LobbyModule.getInstance().reqGetUserInfo()
 	FishConfigManager.getInstance().loadConfig()
 	MapSagaNetworkHandler.getInstance().sendMapSagaInfoRequest()
+	NocIndexManager.getInstance().clearLogin()  # LoginManager resetModules
+	NocIndexManager.getInstance().preloadInfo()
 
 
 func logout() -> void:

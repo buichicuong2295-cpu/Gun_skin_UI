@@ -253,25 +253,9 @@ func _setDisable(disable: bool) -> void:
 
 ## reward range (gold, medal / 200, gem / 1000) and the level bonus, as rich text in the info panel
 func addTextInfo(mn: float, mx: float, bonus: float) -> void:
-	var icon := "common_small_gold.png"
-	match DailyModuleData.getInstance().getClamGiftId():
-		ItemConstants.ITEM_ID.MEDAL:
-			mn = floorf(mn / 200)
-			mx = floorf(mx / 200)
-			icon = "icon_medal_small.png"
-		ItemConstants.ITEM_ID.GEM:
-			mn = floorf(mn / 1000)
-			mx = floorf(mx / 1000)
-			icon = "common_small_diamond.png"
-	var fmt := "<stroke = @stroke@>@level@ @num@</stroke><stroke = @stroke@><color = @color@> @bonus@</color></stroke><scale = 0.5><image = @item@></image></scale>"
-	var stroke := "2;#000000"
-	var hl := "#FCF02A"
-	var t1 := Localization.text("txt_description_clam_1").replace("@stroke@", stroke).replace("@color@", hl) \
-		.replace("@rangeGift@", MeowUtils.formatNumber(mn, 9, true) + " - " + MeowUtils.formatNumber(mx, 9, true)) \
-		.replace("@item@", icon)
-	var t2 := fmt.replace("@bonus@", "+" + str(floori(bonus)) + "%").replace("@stroke@", stroke).replace("@color@", hl) \
-		.replace("@level@", Localization.text("txt_level")).replace("@num@", str(LobbyModule.getInstance().getMyUserInfo().get("level", 0))) \
-		.replace("@item@", icon)
+	var texts := infoTexts(mn, mx, bonus)
+	var t1: String = texts[0]
+	var t2: String = texts[1]
 	var panel: Control = ui("_imgPanelInfo")
 	var ps := Vector2(panel.offset_right - panel.offset_left, panel.offset_bottom - panel.offset_top)
 	var sz := ps - Vector2(15, 15)
@@ -288,6 +272,26 @@ func addTextInfo(mn: float, mx: float, bonus: float) -> void:
 		rt.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_txtInfo.add_child(rt)
 		rt.position = Vector2(0, -pair[1]) - sz * 0.5
+
+
+## ClamSlot.addTextInfo texts: "random from min - max <icon>", "Lv N +bonus% <icon>"
+static func infoTexts(mn: float, mx: float, bonus: float) -> Array:
+	var icon := "common_small_gold.png"
+	match DailyModuleData.getInstance().getClamGiftId():
+		ItemConstants.ITEM_ID.MEDAL:
+			mn = floorf(mn / 200)
+			mx = floorf(mx / 200)
+			icon = "icon_medal_small.png"
+		ItemConstants.ITEM_ID.GEM:
+			mn = floorf(mn / 1000)
+			mx = floorf(mx / 1000)
+			icon = "common_small_diamond.png"
+	var fmt := "<stroke = @stroke@>@level@ @num@</stroke><stroke = @stroke@><color = @color@> @bonus@</color></stroke><scale = 0.5><image = @item@></image></scale>"
+	var stroke := "2;#000000"
+	var hl := "#FCF02A"
+	var t1 := Localization.text("txt_description_clam_1").replace("@stroke@", stroke).replace("@color@", hl) 		.replace("@rangeGift@", MeowUtils.formatNumber(mn, 9, true) + " - " + MeowUtils.formatNumber(mx, 9, true)) 		.replace("@item@", icon)
+	var t2 := fmt.replace("@bonus@", "+" + str(floori(bonus)) + "%").replace("@stroke@", stroke).replace("@color@", hl) 		.replace("@level@", Localization.text("txt_level")).replace("@num@", str(LobbyModule.getInstance().getMyUserInfo().get("level", 0))) 		.replace("@item@", icon)
+	return [t1, t2]
 
 
 # ──────────────────────── Animations (shop-clam.js) ────────────────────────

@@ -3,7 +3,7 @@
 ## shield) and the out-of-gold flow.
 ## Lobby / shop red dots: EVENT_REFRESH_RED_DOT. Claimed clam: CustomEvent.CLAIM_CLAM (payload = response).
 ## Room hooks (current scene, optional): setMyShieldActive(false) and onBankrupt() after a shield support.
-## TODO(GĐ3): GuiDaily (milestones UI), GuiGetFreeGold (free gold quests), EventManager.refreshEvent(STREAK),
+## TODO(GĐ3): EventManager.refreshEvent(STREAK),
 ##            invite-friend / offer flows of showPopupBuyGold, StepTracking.
 class_name DailyModule
 extends RootNetworkHandler
@@ -191,6 +191,20 @@ func canReceiveGoldSupport() -> bool:
 	return remainTimeSupport > 0
 
 
+## showGuiDaily: the daily gifts live in the medal shop now (its clam slot); GuiDaily is no longer opened
+func showGuiDaily() -> void:
+	MedalShopModule.getInstance().showMedalShop()
+
+
+## haveDailyReward: from the pearl unlock level (15 by default) when there are clams (TODO(GĐ3): or VIP)
+func haveDailyReward() -> bool:
+	var req := 15
+	var lvl := int(LobbyModule.getInstance().getMyUserInfo().get("level", 0))
+	if lvl > 0 and lvl < req:
+		return false
+	return DailyModuleData.getInstance().haveClamInfo()
+
+
 ## the shop / lobby show the free gift and clam state
 func refreshRedDot() -> void:
 	EventBus.dispatchCustomEvent(EVENT_REFRESH_RED_DOT, checkReddot())
@@ -240,9 +254,15 @@ func showPopupFreeGoldAndBuyGold() -> void:
 		popup.setStringNo(Localization.text("get_gold_free"))
 
 
-## TODO(GĐ3): GuiGetFreeGold
 func showGuiGetFreeGold() -> void:
-	PopupManager.showPopupUnavailable()
+	GuiGetFreeGold.showGui()
+
+
+func hideGuiGetFreeGold() -> void:
+	var parent := PopupManager.getParentForPopup()
+	var gui := parent.get_node_or_null("GuiGetFreeGold") if parent else null
+	if gui:
+		gui.hide_popup()
 
 
 # ──────────────────────── Packets ────────────────────────

@@ -86,6 +86,10 @@ func _ready() -> void:
 	EventBus.addListenerToNode(self, AvatarModule.EVENT_MY_AVATAR_CHANGED, func(url): setAvatar(url))
 	EventBus.addListenerToNode(self, FriendModule.EVENT_REFRESH_RED_DOT, func(_v): refreshReddotFriend())
 	refreshReddotFriend()
+	# MenuLayer.checkMascotClamReminder: a clam left unopened for 10 min
+	get_tree().create_timer(0.3).timeout.connect(func():
+		if is_instance_valid(self) and is_inside_tree():
+			MascotClamReminder.check(self))
 	EventBus.addListenerToNode(self, CustomEvent.REBORN_UPDATE_INFO, func(_v): _onRebornResponse())
 	EventBus.addListenerToNode(self, CustomEvent.ACHIEVEMENT_UPDATE_INFO, func(_v): refreshRedDotAvatar())
 	EventBus.addListenerToNode(self, PersonalRecordNetworkHandler.EVENT_INFO_UPDATED, func(_v): refreshRedDotAvatar())

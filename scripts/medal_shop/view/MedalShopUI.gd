@@ -3,7 +3,7 @@
 ## for equipment / fish tabs, 3 tabs (MedalShopTab) switched by a TripleButtonTab, call-out tip, inventory shortcut
 ## after a purchase. game.medalShopUI = MedalShopUI.getCurrent().
 ## Positions follow the JS (Cocos, y up, on the 640 × visible-height layer) converted with _cc().
-## TODO(GĐ3): payment shop (gold / gem "+"), EffectTakeItemLayer fly-to-inventory effect, online reward / clams
+## TODO(GĐ3): payment shop (gold / gem "+"), EffectTakeItemLayer fly-to-inventory effect, online reward
 ##            (DailyHUD), out of gold / gem popups opening the shop.
 class_name MedalShopUI
 extends Control
@@ -141,6 +141,7 @@ func _build() -> void:
 	_btnTab.setButtonNames("btn_tab_items", "btn_tab_equipment", "btn_tab_fish_skin")
 	add_child(_btnTab)
 	EventBus.addListenerToNode(self, DailyModule.EVENT_ONLINE_REWARD_CLAIMED, onClamOnlineReward)
+	EventBus.addListenerToNode(self, CustomEvent.CLAIM_CLAM, onClaimClam)
 	# tip
 	_tip = GuiCallOut.create("", GuiCallOut.TYPE_TOP_RIGHT)
 	_tip.setFontSize(16 if GC.MARKET in [LangsConfig.CONFIG[LangsConfig.MM], LangsConfig.CONFIG[LangsConfig.TH]] else 20)
@@ -358,6 +359,27 @@ func spawnGold(goldAmount: int) -> void:
 	ActionUtils.collectItems(self, "", GameUtils.getAnimFrames(ItemConstants.ITEM_ID.GOLD), n, win * 0.5, toPos,
 		Callable(), 1.0, null, Vector2(75, 75), func():
 			setGold(LobbyModule.getInstance().getMyUserInfo().get("gold", 0)))
+
+
+## CLAIM_CLAM with gifts: the clam opens over the shop (DailyHUD.openClam), the gifts fly to the counters
+func onClaimClam(cmd) -> void:
+	if cmd == null or cmd.gifts.is_empty():
+		return
+	var clamId: int = cmd.clamId if cmd.clamId != null else DailyModuleData.CLAM_TYPE_1
+	ClamOpenEffect.play(self, clamId, cmd.gifts, 2.0, Callable(), getItemDesPosition)
+
+
+## where a claimed item flies: its currency frame (Cocos world point)
+func getItemDesPosition(itemId: int) -> Vector2:
+	match itemId:
+		ItemConstants.ITEM_ID.GOLD:
+			return _frameGold.getIconPosition()
+		ItemConstants.ITEM_ID.GEM:
+			return _frameDiamond.getIconPosition()
+		ItemConstants.ITEM_ID.MEDAL:
+			return _frameMedal.getIconPosition()
+	var win := GameUtils.getWinSize(self)
+	return Vector2(win.x * 0.5, 0)
 
 
 # ──────────────────────── Buy results ────────────────────────

@@ -2,7 +2,7 @@
 ## MedalShopEquipmentsTab / MedalShopFishSkinTab): a vertical list (ccui.ListView -> ScrollList) of rows of 3
 ## MedalShopItemUI (left / centre / right of the row), filtered and sorted per tab.
 ## Zero-size node anchored at the list's top centre (JS anchor (0.5, 1)); setListSize gives width / height.
-## TODO(GĐ3): clam slot of the items tab (MedalShopClamSlot + DailyHUD opening animation).
+## The items tab starts with the clam slot (MedalShopClamSlot) when there is a clam.
 class_name MedalShopTab
 extends Control
 
@@ -16,6 +16,7 @@ var _scroll: ScrollList = null
 var _items: Array = []  # MedalShopItemUI
 var _itemRowIndices := {}
 var _listSize := Vector2.ZERO
+var _clamSlot: MedalShopClamSlot = null
 
 
 func _init(p_kind: int = MedalShopData.Tab.ITEMS) -> void:
@@ -117,6 +118,7 @@ func addFreeGiftItem(items: Array) -> Array:
 
 func clearItems() -> void:
 	_items = []
+	_clamSlot = null
 	_itemRowIndices = {}
 	_scroll.clear_items()
 
@@ -158,9 +160,11 @@ func reloadItems(items: Array) -> void:
 		else:
 			item.setRedDotVisisble(it.haveRedDot(_level))
 		_items.append(item)
+	var slots: Array = _items.duplicate()
+	addClamSlot(slots)
 	var w := MedalShopItemUI.SIZE.x * N_PER_ROW + DX * (N_PER_ROW - 1)
 	var row: Control = null
-	for i in _items.size():
+	for i in slots.size():
 		var col := i % N_PER_ROW
 		if col == 0:
 			row = Control.new()
@@ -168,13 +172,30 @@ func reloadItems(items: Array) -> void:
 			row.custom_minimum_size = Vector2(_listSize.x, MedalShopItemUI.SIZE.y)
 			row.size = row.custom_minimum_size
 			_scroll.add_item(row)
-		var item: MedalShopItemUI = _items[i]
+		var item: Control = slots[i]
 		row.add_child(item)
 		# left / centre / right of a row as wide as 3 items, centred in the list
 		var x0 := (_listSize.x - w) * 0.5
 		item.position = Vector2(x0 + MedalShopItemUI.SIZE.x * 0.5 + col * (MedalShopItemUI.SIZE.x + DX), MedalShopItemUI.SIZE.y * 0.5)
-		_itemRowIndices[item.getItemId()] = _scroll.get_item_count() - 1
+		if item is MedalShopItemUI:
+			_itemRowIndices[item.getItemId()] = _scroll.get_item_count() - 1
 		item.show_item(i * 0.05)
+
+
+## MedalShopItemsTab.addClamSlot: the clam to show goes first
+func addClamSlot(slots: Array) -> void:
+	if kind != MedalShopData.Tab.ITEMS:
+		return
+	var info := DailyModuleData.getInstance().getClamToShow()
+	if info == null:
+		return
+	_clamSlot = MedalShopClamSlot.new()
+	_clamSlot.setInfo(info)
+	slots.push_front(_clamSlot)
+
+
+func getClamSlot() -> MedalShopClamSlot:
+	return _clamSlot if is_instance_valid(_clamSlot) else null
 
 
 func getItemById(id: int) -> MedalShopItemUI:
@@ -195,6 +216,8 @@ func scrollToItemId(itemId: int) -> void:
 
 
 func hasReddot() -> bool:
+	if getClamSlot() and _clamSlot.hasRedDot():
+		return true
 	for item in _items:
 		if is_instance_valid(item) and item.hasRedDot():
 			return true

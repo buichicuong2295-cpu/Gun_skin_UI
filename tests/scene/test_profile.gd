@@ -66,6 +66,39 @@ func run() -> int:
 	await get_tree().create_timer(0.3).timeout
 	_check("6 medals, note hidden", layer._rankingPanel._gridHolder.get_child_count() == 6 and not layer._rankingPanel.ui("_layoutNoMedal").visible)
 	await _shot("profile")
+	# ACHIEVEMENT_INFO: grand (2 milestones, finished), 3 achievements (one finished, one done all)
+	var ai := _packet(PacketId.ACHIEVEMENT_INFO)
+	var achs := [[100, -1, 0, [[5, 10, 0], [10, 20, 0]], 0, 1, 5],
+		[1, 1, RoomConstants.FishType.FISH_NEMO, [[100, 5, 10], [500, 10, 20]], 0, 1, 120],
+		[2, 2, 0, [[10, 5, 10]], 1, 1, 12],
+		[3, 4, 0, [[1000000, 5, 10]], 0, 0, 250000]]
+	ai.putShort(achs.size())
+	for a in achs:
+		ai.putInt(a[0])
+		ai.putByte(a[1])
+		ai.putInt(a[2])
+		ai.putShort(a[3].size())
+		for m in a[3]:
+			ai.putLong(m[0])
+			ai.putInt(m[1])
+			ai.putInt(m[2])
+		ai.putByte(a[4])
+		ai.putByte(a[5])
+		ai.putLong(a[6])
+	ai.putBool(true)
+	_check("ACHIEVEMENT_INFO handled", AchievementNetworkHandler.getInstance().onGameMessage(PacketId.ACHIEVEMENT_INFO, ai.getData()))
+	var ad := AchievementData.getInstance()
+	_check("achievements parsed, red dot", ad.isEnable() and ad.achievements.size() == 4 and ad.hasRedDot() and ad.getAchievementGrand().id == 100)
+	_check("description", ad.getAchievementById(1).getDescription().contains("100"))
+	layer._onBtnFeatureClicked(ProfileLayer.INDEX.ACHIEVEMENT)
+	await get_tree().create_timer(0.5).timeout
+	var ap := layer._achievementPanel
+	_check("achievement tab: 3 rows, grand chest shaking", layer._index == ProfileLayer.INDEX.ACHIEVEMENT and ap._slots.size() == 3 		and ap._scroll.get_item_count() == 3 and ap._canClaimChest)
+	_check("done-all achievement sorted last", ap._slots[2]._id == 2 and ap._slots[2].ui("_imgReceived").visible)
+	_check("tab red dot", layer._btns[ProfileLayer.INDEX.ACHIEVEMENT].get_node("reddot_achievement").visible)
+	await _shot("profile_achievement")
+	layer._onBtnFeatureClicked(ProfileLayer.INDEX.RANKING)
+	await get_tree().process_frame
 	layer._onBtnFeatureClicked(ProfileLayer.INDEX.REBORN)
 	await get_tree().process_frame
 	_check("unported tab keeps the current one", layer._index == ProfileLayer.INDEX.RANKING)

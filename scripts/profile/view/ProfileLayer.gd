@@ -2,8 +2,8 @@
 ## Profile popup: my avatar (tap or the change button -> LIST_AVATAR -> AvatarPopup), 4 tabs: personal profile
 ## (RankingPanel: medals), achievements, reborn, personal records; active tab = disabled button + dark text.
 ## ProfileLayer.showLayer(index) / ProfileLayer.hideLayer() like the JS show / hide statics.
-## TODO(GĐ3): AchievementPanel, RebornPanel, PersonalRecordPanel (their tabs show "coming soon" for now) and their
-##            red dots, ProfileLayerWithMemberShip (membership card frame), claim item layer of achievements.
+## TODO(GĐ3): RebornPanel, PersonalRecordPanel (their tabs show "coming soon" for now) and their red dots,
+##            ProfileLayerWithMemberShip (membership card frame).
 class_name ProfileLayer
 extends PopupBehavior
 
@@ -19,6 +19,7 @@ var _panels := {}
 var _loads := {}
 var _avatar: Avatar = null
 var _rankingPanel: RankingPanel = null
+var _achievementPanel: AchievementPanel = null
 
 
 static func showLayer(index: int = INDEX.RANKING) -> ProfileLayer:
@@ -57,6 +58,35 @@ func _ready() -> void:
 	super()
 	EventBus.addListenerToNode(self, CustomEvent.PROFILE_ACHIEVEMENT_RESPONSE, _onProfileResponse)
 	EventBus.addListenerToNode(self, AvatarModule.EVENT_MY_AVATAR_CHANGED, func(url): _avatar.updateAvatar(url))
+	EventBus.addListenerToNode(self, CustomEvent.ACHIEVEMENT_UPDATE_INFO, func(_v): _refreshAchievementReddot())
+	_refreshAchievementReddot()
+
+
+## red dot on the achievement tab (common_reddot.png at 93 % / 95 %)
+func _refreshAchievementReddot() -> void:
+	var btn: Control = _btns[INDEX.ACHIEVEMENT]
+	var dot := btn.get_node_or_null("reddot_achievement") as TextureRect
+	if dot == null:
+		dot = TextureRect.new()
+		dot.name = "reddot_achievement"
+		dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		dot.texture = ResMgr.getTexture("common_reddot.png")
+		if dot.texture:
+			dot.size = dot.texture.get_size()
+		dot.position = Vector2(btn.size.x * 0.93, btn.size.y * (1 - 0.95)) - dot.size * 0.5
+		btn.add_child(dot)
+	dot.visible = AchievementData.getInstance().hasRedDot()
+	if _index != INDEX.ACHIEVEMENT:
+		_refreshButtonsKeepActive()
+
+
+func _refreshButtonsKeepActive() -> void:
+	var cur := _index
+	_refreshButton()
+	if cur >= 0 and _btns.has(cur):
+		(_btns[cur] as BaseButton).disabled = true
+		_panels[cur].visible = true
+		InventoryItemUI._setColor(_labels[cur], COLOR_ON)
 
 
 func _localize() -> void:
@@ -95,7 +125,12 @@ func _initChild() -> void:
 		INDEX.PERSONAL_RECORD: ui("_btnPersonalRecord")}
 	_labels = {INDEX.RANKING: ui("_labelRanking"), INDEX.ACHIEVEMENT: ui("_labelAchievement"), INDEX.REBORN: ui("_labelReborn"),
 		INDEX.PERSONAL_RECORD: ui("_labelPersonalRecord")}
-	_panels = {INDEX.RANKING: _rankingPanel}
+	_achievementPanel = AchievementPanel.new()
+	_achievementPanel.position = Vector2(popup.size.x * 0.5, popup.size.y * (1 - 0.45))
+	popup.add_child(_achievementPanel)
+	_panels = {INDEX.RANKING: _rankingPanel, INDEX.ACHIEVEMENT: _achievementPanel}
+	for p in _panels.values():
+		p.visible = false
 
 
 func onTouchEndEvent(sender: Control) -> void:
@@ -112,6 +147,13 @@ func _refreshButton() -> void:
 	for idx in _btns:
 		(_btns[idx] as BaseButton).disabled = false
 		InventoryItemUI._setColor(_labels[idx], COLOR_OFF)
+	# achievements stay disabled (grey, white text) until ACHIEVEMENT_INFO enabled them
+	if not AchievementData.getInstance().isEnable():
+		(_btns[INDEX.ACHIEVEMENT] as BaseButton).disabled = true
+		(_btns[INDEX.ACHIEVEMENT] as CanvasItem).modulate = Color(0.6, 0.6, 0.6)
+		InventoryItemUI._setColor(_labels[INDEX.ACHIEVEMENT], Color.WHITE)
+	else:
+		(_btns[INDEX.ACHIEVEMENT] as CanvasItem).modulate = Color.WHITE
 	for idx in _panels:
 		_panels[idx].visible = false
 
@@ -129,6 +171,8 @@ func _onBtnFeatureClicked(index: int) -> void:
 	InventoryItemUI._setColor(_labels[index], COLOR_ON)
 	if not _loads.get(index, false) and _panels[index].has_method(&"syncData"):
 		_panels[index].syncData()
+	if index == INDEX.ACHIEVEMENT:
+		_achievementPanel.checkUnlock()
 	_loads[index] = true
 
 

@@ -11,7 +11,8 @@ func _ready() -> void:
 	for h in [LoginNetworkManager.getInstance(), SystemModule.getInstance(), LobbyModule.getInstance(), RoomModule.getInstance(),
 			MapSagaNetworkHandler.getInstance(), MemberShipModule.getInstance(), JackpotInfo.getInstance(),
 			MailModule.getInstance(), QuestModule.getInstance(), InventoryNetworkHandler.getInstance(),
-			MedalShopModule.getInstance(), DailyModule.getInstance(), AvatarModule.getInstance(), ProfileModule.getInstance()]:
+			MedalShopModule.getInstance(), DailyModule.getInstance(), AvatarModule.getInstance(), ProfileModule.getInstance(),
+			AchievementNetworkHandler.getInstance()]:
 		Net.addHandler(h)
 	# mini-game session: broadcast, unlock feature levels, mini-games
 	for h in [BroadcastNetworkManager.getInstance(), UnlockFeatureNetworkHandler.getInstance(),

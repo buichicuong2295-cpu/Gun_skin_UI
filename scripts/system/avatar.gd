@@ -2,8 +2,8 @@
 ## Circle (border ica_avatar.png, picture clipped to a circle) or square (avatar_frame_square.png, picture inside the
 ## 8 px border); default avatar until the URL picture is loaded (AsyncSprite, disk cache).
 ## The node's origin is the avatar centre (JS anchor 0.5): position it at the Cocos point, adaptWithSize scales it.
-## TODO(GĐ2): HUD borders / spine HUDs (setHUD), custom & record avatars (custom_<type>_<id>), user-id updates
-##            (AvatarModule), big avatar popup, facebook avatar.
+## Record avatars (custom_2_<id>) show personal_record_icon_<id>.png on avatar_bg.png.
+## TODO(GĐ2): HUD borders / spine HUDs (setHUD), user-id updates (AvatarModule), big avatar popup, facebook avatar.
 class_name Avatar
 extends Control
 
@@ -24,6 +24,9 @@ var avatar: AsyncSprite
 var _clipper: TextureRect = null
 var _boxSizing: int = BoxSizing.BorderBox
 var _borderSize := Vector2.ZERO
+var _holder: Control = null
+var _defaultBg: TextureRect = null  # avatar_bg.png behind a record avatar
+var _objectAvatar: TextureRect = null  # record avatar (custom_2_<id>)
 
 
 static func create(p_url: String = "", p_type: int = AVATAR_TYPE_CIRCLE, p_border: String = "") -> Avatar:
@@ -63,6 +66,15 @@ func _init_ui() -> void:
 		holder.size = inner
 		holder.position = -inner * 0.5
 		add_child(holder)
+	_holder = holder
+	_defaultBg = TextureRect.new()
+	_defaultBg.texture = ResMgr.getTexture("avatar_bg.png")
+	_defaultBg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_defaultBg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED  # UIUtils.scaleToFitFill
+	_defaultBg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_defaultBg.size = inner
+	_defaultBg.visible = false
+	holder.add_child(_defaultBg)
 	defaultAvatar = TextureRect.new()
 	defaultAvatar.texture = defTex
 	defaultAvatar.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -107,12 +119,49 @@ static func _getCircleMask() -> Texture2D:
 
 func updateAvatar(p_url: String) -> void:
 	url = p_url if p_url != null else ""
+	_setRecordAvatar(-1)
+	if url.contains("custom"):
+		# Avatar.parseCustomAvatarData: custom_<type>_<id>; type 2 = RECORD (PersonalRecordIcon.createAvatarImage)
+		var parts := url.split("_")
+		var avatarType := parts[1].to_int() if parts.size() > 1 else 1
+		var avatarId := parts[2].to_int() if parts.size() > 2 else 0
+		if avatarType == TYPE_RECORD:
+			_setRecordAvatar(avatarId)
+			return
 	if url == "" or url.contains("custom"):
-		# custom avatars (custom_<type>_<id>) come with the item / record avatar port
 		defaultAvatar.visible = true
 		avatar.visible = false
 		return
 	avatar.updatePath(url)
+
+
+const TYPE_URL := 1
+const TYPE_RECORD := 2
+
+
+## Avatar.TYPE.RECORD: personal_record_icon_<id>.png on avatar_bg, 80 % of the border
+func _setRecordAvatar(avatarId: int) -> void:
+	if _objectAvatar:
+		_objectAvatar.queue_free()
+		_objectAvatar = null
+	_defaultBg.visible = avatarId >= 0
+	if avatarId < 0:
+		return
+	defaultAvatar.visible = false
+	avatar.visible = false
+	var tex := ResMgr.getTexture("personal_record_icon_%d.png" % avatarId)
+	if tex == null:
+		return
+	_objectAvatar = TextureRect.new()
+	_objectAvatar.name = "objectAvatar"
+	_objectAvatar.texture = tex
+	_objectAvatar.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_objectAvatar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var target := _borderSize * 0.8
+	var s := minf(target.x / tex.get_size().x, target.y / tex.get_size().y)
+	_objectAvatar.size = tex.get_size() * s
+	_objectAvatar.position = (_holder.size - _objectAvatar.size) * 0.5
+	_holder.add_child(_objectAvatar)
 
 
 func getUrl() -> String:
@@ -120,6 +169,8 @@ func getUrl() -> String:
 
 
 func onFinishLoad(ok: bool) -> void:
+	if _objectAvatar:
+		return
 	defaultAvatar.visible = not ok
 	avatar.visible = ok
 

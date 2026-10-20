@@ -83,6 +83,7 @@ func _ready() -> void:
 	EventBus.addListenerToNode(self, MedalShopModule.EVENT_INFO_UPDATED, func(_v): refreshRedDotMedalShop())
 	EventBus.addListenerToNode(self, DailyModule.EVENT_REFRESH_RED_DOT, func(_v): refreshRedDotMedalShop())
 	refreshRedDotMedalShop()
+	EventBus.addListenerToNode(self, AvatarModule.EVENT_MY_AVATAR_CHANGED, func(url): setAvatar(url))
 	_initEventMenu()  # event session: lobby event / feature menus (MenuLayer._initEventMenu / _initFeatureMenu)
 	_initFeatureMenu()
 	_onEnterTransitionDidFinishEvents.call_deferred()
@@ -110,6 +111,8 @@ func onTouchEndEvent(sender: Control) -> void:
 		onBtnInventoryClicked()
 	elif sender == ui("_btnMedalShop"):
 		onBtnMedalShopClicked()
+	elif sender == ui("_btnInfo") or sender == ui("_btnInfo1"):
+		onBtnInfoClicked()
 	elif sender == ui("_btnMinigame"):
 		MiniGameManager.getInstance().onBtnMiniGameClicked()
 	elif sender is BaseButton and not _isMapSagaButton(sender):
@@ -126,6 +129,15 @@ func onBtnMailboxClicked() -> void:
 func refreshReddotInbox() -> void:
 	if hasUi("_imgReddotMail"):
 		ui("_imgReddotMail").visible = MailData.getInstance().hasReddot()
+
+
+## onBtnInfoClicked: profile when achievements are on, else the settings menu
+## TODO(GĐ3): open on the achievement tab when it has a red dot; PersonalRecordNetworkHandler info request
+func onBtnInfoClicked() -> void:
+	if SystemModule.isOn("USE_ACHIEVEMENT"):
+		ProfileLayer.showLayer(ProfileLayer.INDEX.RANKING)
+	else:
+		onBtnSettingClicked()
 
 
 func onBtnMedalShopClicked() -> void:

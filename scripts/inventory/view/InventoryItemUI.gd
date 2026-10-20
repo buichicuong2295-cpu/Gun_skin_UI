@@ -1,0 +1,299 @@
+## InventoryItemUI — ported from src/game/inventory/view/InventoryItemUI.js (layout Ccs.InventoryItemUI, 136×195)
+## One inventory cell: frame by item type (normal / bonus gold / time / buff / eternal / secret), name, icon fitted to
+## the item's target size, amount ("x12") or time left, "not available" + find-more (+) button, equipped tick,
+## selection, trial frame, new red dot. The node's origin is the cell centre (the layout root has no size).
+## TODO(GĐ3): equipable trial / fitting room (INVENTORY_TRIAL_SKIN), endless boss stats, "new" items
+##            (InventoryManager.isNewItem), find-more targets other than the quest.
+class_name InventoryItemUI
+extends BaseNode
+
+const SIZE := Vector2(136, 195)
+
+var _id := 0
+var _amount := 0.0
+var _exp := 0.0
+var _category := ""
+var _group := ""
+var _isAvailable := true
+var _buttonConfig: Dictionary = {}
+var _tip := ""
+var _delegateTabUI = null  # InventoryTabUI
+
+
+func _init() -> void:
+	super()
+	syncAllChild(Ccs.InventoryItemUI)
+	custom_minimum_size = SIZE
+	var tagNew: CanvasItem = ui("_imgTagNew")
+	tagNew.get_parent().move_child(tagNew, 0)  # setLocalZOrder(-1)
+	reset()
+
+
+func reset() -> void:
+	ui("_frameTrial").visible = false
+	ui("_imgSelected").visible = false
+	ui("_imageIcon").visible = true
+
+
+func onTouchBeganEvent(sender: Control) -> void:
+	super(sender)
+	if sender == ui("_btnAdd"):
+		findMore()
+
+
+func onTouchEndEvent(sender: Control) -> void:
+	if sender == ui("_btnItem"):
+		onClicked()
+	elif sender == ui("_btnAdd"):
+		hideTip()
+
+
+func getId() -> int:
+	return _id
+
+
+func setId(id: int) -> void:
+	_id = id
+	setStateNew()
+
+
+## TODO(GĐ3): InventoryManager.isNewItem(id)
+func setStateNew() -> void:
+	ui("_imgReddot").visible = false
+
+
+## setItemName: one line (the Cocos text sizes itself), shrunk to 130 px, centred where the layout put it
+func setItemName(n: String) -> void:
+	var t: Control = ui("_textName")
+	if t is RichTextLabel and (t as RichTextLabel).autowrap_mode != TextServer.AUTOWRAP_OFF:
+		var center := t.position.x + t.size.x * 0.5
+		(t as RichTextLabel).autowrap_mode = TextServer.AUTOWRAP_OFF
+		t.size.x = 130
+		t.position.x = center - 65
+	_setText(t, n)
+	_fitWidth(ui("_textName"), 130)
+
+
+func enableTxtEternal() -> void:
+	if _buttonConfig == InventoryUtils.BUTTON_TYPE.Eternal:
+		_exp = 0
+		ui("_frameExp").visible = true
+		_setText(ui("_textExp"), Localization.text("txt_eternal"))
+
+
+## setIcon(icon): frame size (loadTexture resizes), scaled to fit the item's target size
+func setIcon(icon: String) -> void:
+	if icon == "":
+		return
+	var img: Control = ui("_imageIcon")
+	Utility.reloadImageTexture(img, icon)
+	var target := InventoryUtils.getItemTargetSize(_id)
+	if img.size.x > 0 and img.size.y > 0:
+		img.scale = Vector2.ONE * minf(target.x / img.size.x, target.y / img.size.y)
+
+
+func setAmount(amount: float) -> void:
+	_amount = amount
+	if amount > 0:
+		var t: Control = ui("_textAmount")
+		_setText(t, "x" + MeowUtils.formatNumber(amount, 9, true))
+		# _frameAmount.width = text width + 10, right edge kept
+		var frame: Control = ui("_frameAmount")
+		frame.offset_left = frame.offset_right - (_textWidth(t) + 10)
+	_checkAvailable()
+
+
+func setExp(seconds: float) -> void:
+	_exp = seconds
+	if seconds > 0:
+		_setText(ui("_textExp"), InventoryUtils.second2Exp(seconds))
+	_checkAvailable()
+
+
+func setButtonType(config: ItemConfigData) -> void:
+	var c := InventoryUtils.getButtonType(config)
+	_buttonConfig = c
+	var name: Control = ui("_textName")
+	_setOutline(name, Color.TRANSPARENT, 0)  # disableEffect
+	_setColor(name, c["txtColor"])
+	UIUtils.loadButtonTextures(ui("_btnItem"), c["button"], c["button"], c["button"])
+	if c in [InventoryUtils.BUTTON_TYPE.Normal, InventoryUtils.BUTTON_TYPE.Eternal, InventoryUtils.BUTTON_TYPE.Secret]:
+		ui("_frameExp").visible = false
+	if c.has("txtOutlineColor"):
+		_setOutline(name, c["txtOutlineColor"], 2)
+
+
+func setEquipped() -> void:
+	ui("_imgCheck").visible = true
+
+
+func setUnEquipped() -> void:
+	ui("_imgCheck").visible = false
+
+
+func setCategory(c: String) -> void:
+	_category = c
+
+
+func setGroup(g: String) -> void:
+	_group = g
+
+
+func setAttDescription(att: String) -> void:
+	var t: Label = ui("_txtATT")
+	t.visible = att != ""
+	t.text = Localization.text(att)
+
+
+func setDelegateTabUI(tab) -> void:
+	_delegateTabUI = tab
+
+
+func _checkAvailable() -> void:
+	_isAvailable = true
+	if _exp > 0:
+		ui("_frameAmount").visible = false
+		ui("_frameExp").visible = true
+		ui("_frameNotAvailable").visible = false
+	elif _amount > 0:
+		ui("_frameAmount").visible = true
+		ui("_frameExp").visible = false
+		ui("_frameNotAvailable").visible = false
+	else:
+		ui("_frameAmount").visible = false
+		ui("_frameExp").visible = false
+		ui("_frameNotAvailable").visible = true
+		ui("_imgCheck").visible = false
+		_isAvailable = false
+
+
+## onClicked: consumable / interact -> item info; equipable trial handled by the equipable tab (TODO)
+func onClicked() -> void:
+	if _group == ItemConstants.GROUP.CONSUMABLE or _category == ItemConstants.CATEGORY.INTERACT:
+		var inv = InventoryLayer.getCurrent()
+		if inv:
+			inv.showItemInfo(_id)
+	if _delegateTabUI and _delegateTabUI.has_method(&"selectItem"):
+		_delegateTabUI.selectItem(_id)
+
+
+func findMore() -> void:
+	if _id == ItemConstants.ITEM_ID.SHIELD:
+		setTip(Localization.text("txt_buy_in_shop"))
+		showTip()
+		return
+	var f := InventoryLayer.getFindMoreFunc(_id)
+	if f.is_valid():
+		var inv = InventoryLayer.getCurrent()
+		if inv:
+			inv.hide_layer(f)
+	else:
+		setTip(Localization.text("txt_item_from_event_hint"))
+		showTip()
+
+
+func showTip() -> void:
+	var inv = InventoryLayer.getCurrent()
+	if inv:
+		inv.showTip(GameUtils.getWorldPosition(ui("_btnItem")), _tip)
+
+
+func hideTip() -> void:
+	var inv = InventoryLayer.getCurrent()
+	if inv:
+		inv.hideTip()
+
+
+func setTip(tip: String) -> void:
+	_tip = tip
+
+
+## show(delay): fade in 0.2 s after delay
+func show_item(delay: float) -> void:
+	modulate.a = 0.0
+	var t := create_tween()
+	t.tween_interval(delay)
+	t.tween_property(self, "modulate:a", 1.0, 0.2)
+
+
+func select(b: bool) -> void:
+	ui("_imgSelected").visible = b
+
+
+## setInfo(info, idx, delegate)
+func setInfo(info: ItemData, _idx: int = 0, delegate = null) -> void:
+	if info == null:
+		return
+	var id := info.getId()
+	var config := ItemsManager.getInstance().getItemConfig(id)
+	if config == null:
+		return
+	setId(id)
+	name = "item_%d" % id
+	setCategory(config.getCategory())
+	setItemName(config.getName())
+	setIcon(config.getIcon())
+	setAmount(info.getAmount())
+	setExp(info.getExp())
+	setButtonType(config)
+	setGroup(config.getGroup())
+	setAttDescription(InventoryUtils.getAttributesDescription(config))
+	setDelegateTabUI(delegate)
+
+
+func setTrial(b: bool) -> void:
+	ui("_frameTrial").visible = b
+
+
+func fakeSecret() -> void:
+	ui("_imageIcon").visible = false
+	ui("_textName").visible = false
+	ui("_txtATT").visible = false
+	ui("_txtSecret").visible = true
+
+
+func setIsNew(b: bool) -> void:
+	ui("_imgTagNew").visible = b
+
+
+# ──────────────────────── Text helpers (text nodes may be CustomRichText, see BaseNode) ────────────────────────
+
+static func _setText(n: Control, t: String) -> void:
+	if n is CustomRichText:
+		(n as CustomRichText).setString(t)
+	elif n is Label:
+		(n as Label).text = t
+
+
+static func _setColor(n: Control, c: Color) -> void:
+	if n is CustomRichText:
+		(n as CustomRichText).setDefaultColor(c)
+		(n as CustomRichText).reformat()
+	elif n is Label:
+		Utility.setTextColor(n, c)
+
+
+static func _setOutline(n: Control, c: Color, sz: int) -> void:
+	if n is RichTextLabel:
+		n.add_theme_color_override("font_outline_color", c)
+		n.add_theme_constant_override("outline_size", sz * Utility.OUTLINE_FACTOR)
+	elif n is Label:
+		Utility.setOutline(n, c, sz)
+
+
+static func _textWidth(n: Control) -> float:
+	if n is RichTextLabel:
+		return (n as RichTextLabel).get_content_width()
+	return n.get_minimum_size().x
+
+
+## meow.cc.fixTextWidth: shrink the font to fit
+static func _fitWidth(n: Control, w: float) -> void:
+	if n is Label:
+		TextUtils.fitTextWidth(n, w)
+	elif n is CustomRichText:
+		var rt := n as CustomRichText
+		var cur := _textWidth(rt)
+		if cur > w and cur > 0:
+			rt.setDefaultSize(floori(rt.getFontSize() * w / cur))
+			rt.reformat()

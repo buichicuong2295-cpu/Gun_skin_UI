@@ -79,6 +79,7 @@ func _ready() -> void:
 	refreshReddotInbox()
 	EventBus.addListenerToNode(self, QuestConstants.EVENT_UPDATE_REDDOT, func(_v): refreshRedDotQuest())
 	refreshRedDotQuest()
+	refreshReddotInventory()
 
 
 func _localize() -> void:
@@ -99,6 +100,8 @@ func onTouchEndEvent(sender: Control) -> void:
 		onBtnMailboxClicked()
 	elif sender == ui("_btnQuest"):
 		onBtnQuestClicked()
+	elif sender == ui("_btnInventory"):
+		onBtnInventoryClicked()
 	elif sender == ui("_btnMinigame"):
 		MiniGameManager.getInstance().onBtnMiniGameClicked()
 	elif sender is BaseButton and not _isMapSagaButton(sender):
@@ -115,6 +118,21 @@ func onBtnMailboxClicked() -> void:
 func refreshReddotInbox() -> void:
 	if hasUi("_imgReddotMail"):
 		ui("_imgReddotMail").visible = MailData.getInstance().hasReddot()
+
+
+## onBtnInventoryClicked: refresh the inventory, open it, clear the red dot
+func onBtnInventoryClicked() -> void:
+	LobbyModule.getInstance().sendUpdateInventory()
+	InventoryLayer.showInventoryUI()
+	UserData.setBoolFromKey("reddot_inventory", false)  # LobbyModule.hideReddotInventory
+	refreshReddotInventory()
+
+
+## refreshReddotInventory (MenuReddotBehavior)
+## TODO(GĐ3): || UnlockFeatureData.checkRedDotFeature(FEATURE_ID.INVENTORY)
+func refreshReddotInventory() -> void:
+	if hasUi("_imgReddotInventory"):
+		ui("_imgReddotInventory").visible = UserData.getBoolFromKey("reddot_inventory", false)
 
 
 func onBtnQuestClicked() -> void:

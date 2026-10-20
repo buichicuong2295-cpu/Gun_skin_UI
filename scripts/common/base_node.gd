@@ -112,6 +112,10 @@ func runActionDisappear() -> void:
 func _collect(n: Node) -> void:
 	for c in n.get_children():
 		var nm := String(c.name)
+		# Godot clips a clip_text Label's children too; a Cocos Text never clips its children (e.g. a value label
+		# placed under its title label)
+		if c is Label and (c as Label).clip_text and c.get_child_count() > 0:
+			(c as Label).clip_text = false
 		# ccs-parser UserData "localize": the layout text is a localization key (csd2tscn marks it)
 		if c is Label and c.has_meta(&"localize_key"):
 			var t := Localization.text((c as Label).text)

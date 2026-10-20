@@ -1,7 +1,7 @@
 ## EventManager — ported from src/game/lobby/logic/EventManager.js (+ LobbyScene.getEventIcon)
 ## Which events the lobby shows (EventInfoObject = {id, time, reddot, active}), their data by id / token id.
 ## Only ported events have data here; the others return null until they are ported (they are hidden like events the
-## server has turned off). TODO: STREAK, EVENT_01, CARD_COLLECTION, LUCKY_STAR, PICK_LUCK, PROPHECY and the other events.
+## server has turned off). TODO: STREAK, CARD_COLLECTION, LUCKY_STAR, PICK_LUCK, PROPHECY and the other events.
 class_name EventManager
 extends RefCounted
 
@@ -42,7 +42,12 @@ func getEventInfo(eventId: int):
 		return {"id": eventId, "time": eventData.getTimeLeft(), "reddot": eventData.hasReddot()}
 	if eventId == EID.EVENT_ALL:
 		return getLastEventInfo()
-	# TODO: STREAK / EVENT_01 / CARD_COLLECTION / LUCKY_STAR branches (modules not ported yet)
+	match eventId:
+		EID.EVENT_01:
+			var acc := AccumulatePayModule.getInstance()
+			if acc.haveAccumulate():
+				return {"id": eventId, "time": acc.getRemainTime(), "reddot": acc.haveReddot()}
+	# TODO: STREAK / CARD_COLLECTION / LUCKY_STAR branches (modules not ported yet)
 	return null
 
 

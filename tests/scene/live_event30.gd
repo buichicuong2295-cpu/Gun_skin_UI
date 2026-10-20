@@ -52,6 +52,27 @@ func run() -> int:
 	var al := EventActiveListNetworkHandler.getInstance()
 	_check("active event list received", await _waitFor(func(): return not al.getActiveEventIds().is_empty(), 10.0))
 	print("  active=%s visible=%s" % [al.getActiveEventIds(), al.getVisibleEventIds()])
+	# ── event 01 (accumulated top-up) ──
+	if al.getVisibleEventIds().has(EventConstant.EVENT_ID.EVENT_01):
+		var acc := AccumulatePayModule.getInstance()
+		_check("event01 info", await _waitFor(func(): return acc.getData() != null, 10.0))
+		if acc.getData():
+			print("  event01 milestones=%d pay=%s remain=%d reddot=%s" % [acc.getData().nMilestoneSize,
+				acc.getData().payValue, acc.getRemainTime(), acc.haveReddot()])
+		await get_tree().create_timer(1.5).timeout
+		lobby.loadEvents()
+		var all1 := lobby._eventMenu.getItem(EventConstant.EVENT_ID.EVENT_ALL) as AllEventItem
+		var icon1 = all1.getItem(EventConstant.EVENT_ID.EVENT_01) if all1 else null
+		_check("lobby Event01 icon", icon1 is EventItemAccumulate)
+		if icon1:
+			icon1._btn.pressed.emit()
+			await get_tree().create_timer(1.0).timeout
+			var gui := acc.getAccumulatePopup() as GuiAccumulatePay
+			_check("GuiAccumulatePay", gui != null and gui._list.get_item_count() == acc.getData().nMilestoneSize)
+			await _shot("live_event01")
+			if gui:
+				gui.onBtnCloseClicked()
+				await get_tree().create_timer(0.6).timeout
 	var data := Event30Manager.getInstance().getData()
 	if not al.getVisibleEventIds().has(EventConstant.EVENT_ID.EVENT_30):
 		print("SKIP: event 30 not running on this server")

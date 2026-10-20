@@ -19,7 +19,8 @@ func _ready() -> void:
 		Net.addHandler(h)
 	ScreenMgr.registerScreen(ScreenMgr.SCREEN_ID.BAUCUA, func(): return BCScene.new())
 	# event session: active event list, events
-	for h in [EventActiveListNetworkHandler.getInstance(), Event30Manager.getInstance().getNetwork()]:
+	for h in [EventActiveListNetworkHandler.getInstance(), AccumulatePayModule.getInstance(),
+			Event30Manager.getInstance().getNetwork()]:
 		Net.addHandler(h)
 	LoginManager.getInstance()
 

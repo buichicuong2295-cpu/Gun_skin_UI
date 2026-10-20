@@ -86,6 +86,8 @@ func _ready() -> void:
 	EventBus.addListenerToNode(self, AvatarModule.EVENT_MY_AVATAR_CHANGED, func(url): setAvatar(url))
 	EventBus.addListenerToNode(self, CustomEvent.REBORN_UPDATE_INFO, func(_v): _onRebornResponse())
 	EventBus.addListenerToNode(self, CustomEvent.ACHIEVEMENT_UPDATE_INFO, func(_v): refreshRedDotAvatar())
+	EventBus.addListenerToNode(self, PersonalRecordNetworkHandler.EVENT_INFO_UPDATED, func(_v): refreshRedDotAvatar())
+	EventBus.addListenerToNode(self, PersonalRecordNetworkHandler.EVENT_INFO_UPDATED + "_SEEN", func(_v): refreshRedDotAvatar())
 	refreshRedDotAvatar()
 	_initEventMenu()  # event session: lobby event / feature menus (MenuLayer._initEventMenu / _initFeatureMenu)
 	_initFeatureMenu()
@@ -134,11 +136,12 @@ func refreshReddotInbox() -> void:
 		ui("_imgReddotMail").visible = MailData.getInstance().hasReddot()
 
 
-## onBtnInfoClicked: profile when achievements are on, else the settings menu
-## TODO(GĐ3): open on the achievement tab when it has a red dot; PersonalRecordNetworkHandler info request
+## onBtnInfoClicked: profile when achievements are on (on the achievement tab when it has a red dot), else the
+## settings menu (ProfileLayer.showLayer asks for the profile and the personal records)
 func onBtnInfoClicked() -> void:
 	if SystemModule.isOn("USE_ACHIEVEMENT"):
-		ProfileLayer.showLayer(ProfileLayer.INDEX.RANKING)
+		var hasDot := AchievementData.getInstance().hasRedDot()
+		ProfileLayer.showLayer(ProfileLayer.INDEX.ACHIEVEMENT if hasDot else ProfileLayer.INDEX.RANKING)
 	else:
 		onBtnSettingClicked()
 
@@ -182,10 +185,9 @@ func _onRebornResponse() -> void:
 
 
 ## refreshRedDotAvatar (MenuReddotBehavior)
-## TODO(GĐ3): || PersonalRecordData.checkReddot()
 func refreshRedDotAvatar() -> void:
 	if hasUi("_imgReddotAvatar"):
-		ui("_imgReddotAvatar").visible = AchievementData.getInstance().hasRedDot() 			or (RebornData.getInstance().getRequireLevel() > 0 and RebornData.getInstance().hasRedDot())
+		ui("_imgReddotAvatar").visible = AchievementData.getInstance().hasRedDot() 			or (RebornData.getInstance().getRequireLevel() > 0 and RebornData.getInstance().hasRedDot()) 			or PersonalRecordData.getInstance().checkReddot()
 
 
 ## _initReborn: small badge of my reborn level by the avatar

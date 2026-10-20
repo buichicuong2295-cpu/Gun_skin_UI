@@ -2,8 +2,7 @@
 ## Profile popup: my avatar (tap or the change button -> LIST_AVATAR -> AvatarPopup), 4 tabs: personal profile
 ## (RankingPanel: medals), achievements, reborn, personal records; active tab = disabled button + dark text.
 ## ProfileLayer.showLayer(index) / ProfileLayer.hideLayer() like the JS show / hide statics.
-## TODO(GĐ3): PersonalRecordPanel (its tab shows "coming soon" for now) and its red dot,
-##            ProfileLayerWithMemberShip (membership card frame).
+## TODO(GĐ3): ProfileLayerWithMemberShip (membership card frame).
 class_name ProfileLayer
 extends PopupBehavior
 
@@ -21,6 +20,7 @@ var _avatar: Avatar = null
 var _rankingPanel: RankingPanel = null
 var _achievementPanel: AchievementPanel = null
 var _rebornPanel: RebornPanel = null
+var _personalRecordPanel: PersonalRecordPanel = null
 
 
 static func showLayer(index: int = INDEX.RANKING) -> ProfileLayer:
@@ -35,6 +35,7 @@ static func showLayer(index: int = INDEX.RANKING) -> ProfileLayer:
 		PopupManager.showLayer(layer, "ProfileLayer", parent)
 	layer._onBtnFeatureClicked(index)
 	ProfileModule.getInstance().sendProfileRequest()
+	PersonalRecordNetworkHandler.getInstance().sendPersonalRecordInfoRequest()
 	return layer
 
 
@@ -61,8 +62,10 @@ func _ready() -> void:
 	EventBus.addListenerToNode(self, AvatarModule.EVENT_MY_AVATAR_CHANGED, func(url): _avatar.updateAvatar(url))
 	EventBus.addListenerToNode(self, CustomEvent.ACHIEVEMENT_UPDATE_INFO, func(_v): _refreshAchievementReddot())
 	EventBus.addListenerToNode(self, CustomEvent.REBORN_UPDATE_INFO, func(_v): _onRebornUpdate())
+	EventBus.addListenerToNode(self, PersonalRecordNetworkHandler.EVENT_INFO_UPDATED, func(_v): _onPersonalRecordUpdate())
 	_refreshAchievementReddot()
 	_refreshRebornReddot()
+	_refreshPersonalRecordReddot()
 
 
 ## red dot on the achievement tab (common_reddot.png at 93 % / 95 %)
@@ -76,6 +79,18 @@ func _refreshAchievementReddot() -> void:
 func _refreshRebornReddot() -> void:
 	var d := RebornData.getInstance()
 	_reddot(INDEX.REBORN, "reddot_reborn", 0.9171).visible = d.getRequireLevel() > 0 and d.hasRedDot()
+
+
+## red dot on the titles tab (at 91.71 % / 95 %) until it was opened once
+func _refreshPersonalRecordReddot() -> void:
+	_reddot(INDEX.PERSONAL_RECORD, "reddot_personal_record", 0.9171).visible = PersonalRecordData.getInstance().checkReddot()
+
+
+## PERSONAL_RECORD_INFO: red dot, and the titles tab again if it was shown
+func _onPersonalRecordUpdate() -> void:
+	_refreshPersonalRecordReddot()
+	if _loads.get(INDEX.PERSONAL_RECORD, false):
+		_personalRecordPanel.syncData()
 
 
 func _reddot(index: int, dotName: String, px: float) -> TextureRect:
@@ -151,7 +166,11 @@ func _initChild() -> void:
 	_rebornPanel = RebornPanel.new()
 	_rebornPanel.position = Vector2(popup.size.x * 0.497, popup.size.y * (1 - 0.455))
 	popup.add_child(_rebornPanel)
-	_panels = {INDEX.RANKING: _rankingPanel, INDEX.ACHIEVEMENT: _achievementPanel, INDEX.REBORN: _rebornPanel}
+	_personalRecordPanel = PersonalRecordPanel.new()
+	_personalRecordPanel.position = Vector2(popup.size.x * 0.49555, popup.size.y * (1 - 0.46))
+	popup.add_child(_personalRecordPanel)
+	_panels = {INDEX.RANKING: _rankingPanel, INDEX.ACHIEVEMENT: _achievementPanel, INDEX.REBORN: _rebornPanel,
+		INDEX.PERSONAL_RECORD: _personalRecordPanel}
 	for p in _panels.values():
 		p.visible = false
 
@@ -196,6 +215,11 @@ func _onBtnFeatureClicked(index: int) -> void:
 		_panels[index].syncData()
 	if index == INDEX.ACHIEVEMENT:
 		_achievementPanel.checkUnlock()
+	elif index == INDEX.PERSONAL_RECORD:
+		PersonalRecordData.getInstance().setFirstJoin()
+		_refreshPersonalRecordReddot()
+		EventBus.dispatchCustomEvent(PersonalRecordNetworkHandler.EVENT_INFO_UPDATED + "_SEEN")
+		PersonalRecordNetworkHandler.getInstance().sendPersonalRecordEnterRequest()
 	_loads[index] = true
 
 

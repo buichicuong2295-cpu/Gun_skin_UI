@@ -99,9 +99,6 @@ func run() -> int:
 	await _shot("profile_achievement")
 	layer._onBtnFeatureClicked(ProfileLayer.INDEX.RANKING)
 	await get_tree().process_frame
-	layer._onBtnFeatureClicked(ProfileLayer.INDEX.PERSONAL_RECORD)
-	await get_tree().process_frame
-	_check("unported tab keeps the current one", layer._index == ProfileLayer.INDEX.RANKING)
 
 	# LIST_AVATAR: 7 record avatars, 2 locked
 	var la := _packet(PacketId.LIST_AVATAR)

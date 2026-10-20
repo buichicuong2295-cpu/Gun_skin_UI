@@ -74,6 +74,7 @@ func _ready() -> void:
 	_initMapSaga()
 	_initAvatar()
 	refresh()
+	_addBroadcastLayer()
 	EventBus.addListenerToNode(self, MailConstants.EVENT_REFRESH_RED_DOT, func(_v): refreshReddotInbox())
 	refreshReddotInbox()
 	EventBus.addListenerToNode(self, QuestConstants.EVENT_UPDATE_REDDOT, func(_v): refreshRedDotQuest())
@@ -98,6 +99,8 @@ func onTouchEndEvent(sender: Control) -> void:
 		onBtnMailboxClicked()
 	elif sender == ui("_btnQuest"):
 		onBtnQuestClicked()
+	elif sender == ui("_btnMinigame"):
+		MiniGameManager.getInstance().onBtnMiniGameClicked()
 	elif sender is BaseButton and not _isMapSagaButton(sender):
 		PopupManager.showPopupUnavailable()
 
@@ -709,3 +712,10 @@ func _createSpine(atlas: String) -> Node2D:
 		return Node2D.new()
 	sp.get_animation_state().set_animation("idle", true, 0)
 	return sp
+
+
+## LobbyScene._addBroadcastLayer: scrolling broadcast bar above everything (z 10000 in Cocos, under popups here)
+func _addBroadcastLayer() -> void:
+	var layer := BroadcastLayer.new()
+	layer.z_index = 99
+	add_child(layer)

@@ -12,6 +12,10 @@ func _ready() -> void:
 			MapSagaNetworkHandler.getInstance(), MemberShipModule.getInstance(), JackpotInfo.getInstance(),
 			MailModule.getInstance(), QuestModule.getInstance()]:
 		Net.addHandler(h)
+	# mini-game session: broadcast, unlock feature levels, mini-games
+	for h in [BroadcastNetworkManager.getInstance(), UnlockFeatureNetworkHandler.getInstance(),
+			SlotThreeNetworkHandler.getInstance()]:
+		Net.addHandler(h)
 	LoginManager.getInstance()
 
 	ScreenMgr.registerScreen(ScreenMgr.SCREEN_ID.LOGIN, func(): return LoginScene.new())

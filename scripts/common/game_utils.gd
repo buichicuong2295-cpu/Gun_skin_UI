@@ -1,0 +1,129 @@
+## GameUtils — ported subset of src/utils/GameUtils.js (+ ITEM_CONFIG.getAnimFrames from ItemConstants.js,
+## Utility.getWorldPosition from base/Utility.js)
+## Positions are Cocos points (y up) like the JS API: in the parent's space, or world = from the screen's bottom-left.
+class_name GameUtils
+extends RefCounted
+
+
+## ITEM_CONFIG.getAnimFrames(itemID): frames of the flying icon (collectItems)
+static func getAnimFrames(itemID: int) -> Array:
+	var A: Dictionary = ItemConstants.ITEM_CONFIG_ANIMATION
+	match itemID:
+		ItemConstants.ITEM_ID.GOLD:
+			return A["COIN"]
+		ItemConstants.ITEM_ID.GEM:
+			return A["GEM"]
+		ItemConstants.ITEM_ID.EXP:
+			return A["EXP"]
+		ItemConstants.ITEM_ID.MEDAL:
+			return A["MEDAL"]
+		ItemConstants.ITEM_ID.RANKING_POINT:
+			return A["RANKING_POINT"]
+		ItemConstants.ITEM_ID.EVENT26_POINT:
+			return A["E26_POINT"]
+	return [ItemUtils.getItemImage(itemID)]
+
+
+## _getItemAmountForCollectingAmin(itemID, amount): number of flying icons
+static func _getItemAmountForCollectingAmin(itemID: int, itemAmount: float) -> int:
+	if itemID == ItemConstants.ITEM_ID.GOLD:
+		itemAmount = ceilf(itemAmount / 1000.0)
+	elif checkItemUseTime(itemID):
+		return 1
+	return int(minf(itemAmount, 15))
+
+
+## ItemsManager.checkItemUseTime: items counted in time (amount = expire time)
+## TODO(GĐ3): port with ItemsManager (USE_TIME group); none of the mini-game rewards use it
+static func checkItemUseTime(_itemID: int) -> bool:
+	return false
+
+
+## createTextItem(itemID, amount, sign, num): "+1,000" + item icon, default font 30, black outline 2
+static func createTextItem(itemID: int, itemAmount: float, sign: String, num: int = 13) -> TextWithIcon:
+	var text := sign + MeowUtils.formatNumber(itemAmount, num)
+	var txt := TextWithIcon.create(text, Utility.getDefaultFont(), 30, ItemUtils.getItemImage(itemID))
+	txt.enableOutline(Color.BLACK, 2)
+	_fitIconHeight(txt)
+	return txt
+
+
+## TextWithIcon.fitIconHeight: icon scaled to the text height
+static func _fitIconHeight(txt: TextWithIcon) -> void:
+	var ih := txt._icon.size.y
+	if ih > 0:
+		txt.setIconScale(txt._text.get_minimum_size().y / ih)
+
+
+## formatTextAmountItem(itemId, amount, maxCharacter, useCharMulti): "x1.2K"
+## TODO(GĐ3): eternal items (txt_eternal) / time items (formatTextExpireTime)
+static func formatTextAmountItem(itemId: int, itemAmount: float, maxCharacter: int = 5, useCharMulti: bool = true) -> String:
+	return ("x" if useCharMulti else "") + MeowUtils.formatNumber(itemAmount, maxCharacter, true)
+
+
+## animEarnItem(itemID, amount, parent, pos, delay, zOrder, num, useSound, maxCharacters): "+amount" with the item
+## icon at pos (Cocos, parent space), flies up 50 px and back (ActionUtils.earnItem), kept inside the window
+static func animEarnItem(itemID: int, itemAmount: float, parent: Node, pos: Vector2, delay: float = 0.0, zOrder: int = 0,
+		num: int = 4, useSound: bool = true, maxCharacters: int = 7) -> TextWithIcon:
+	if not is_instance_valid(parent):
+		return null
+	var txt := createTextItem(itemID, itemAmount, "+", 9)
+	if itemAmount == 0:
+		txt.setString("+")
+	elif itemAmount < 0:
+		txt.setString("-" + MeowUtils.formatNumber(absf(itemAmount), maxCharacters, true))
+	else:
+		txt.setString(formatTextAmountItem(itemID, itemAmount, maxCharacters).replace("x", "+"))
+	txt.z_index = zOrder
+	parent.add_child(txt)
+	# keep the text on screen (Cocos world space; earnItem goes 50 px up, so 50 more at the top)
+	var win := getWinSize(parent)
+	var w := txt.getWidth()
+	var h := txt._text.get_minimum_size().y
+	var world := toWorld(parent, pos)
+	if world.x - w * 0.5 < 5:
+		world.x = w * 0.5 + 5
+	elif world.x + w * 0.5 > win.x - 5:
+		world.x = win.x - w * 0.5 - 5
+	if world.y - h * 0.5 < 5:
+		world.y = h * 0.5 + 5
+	elif world.y + h * 0.5 + 50 > win.y - 5:
+		world.y = win.y - h * 0.5 - 50 - 5
+	txt.position = toLocal(parent, world)
+	ActionUtils.earnItem(txt, delay)
+	if useSound:
+		parent.get_tree().create_timer(delay).timeout.connect(func(): Sound.playSoundEffect(SoundEffects.penalty_collect_gift))
+	return txt
+
+
+# ──────────────────────── Coordinates (Cocos <-> Godot) ────────────────────────
+
+## cc.winSize: the visible design area
+static func getWinSize(node: Node) -> Vector2:
+	if node and node.is_inside_tree():
+		return node.get_viewport().get_visible_rect().size
+	return BaseNode.DESIGN_SIZE
+
+
+## Utility.getWorldPosition(node): the node's anchor point (pivot) in Cocos world space
+static func getWorldPosition(node: CanvasItem) -> Vector2:
+	if not is_instance_valid(node) or not node.is_inside_tree():
+		return Vector2.ZERO
+	var local := (node as Control).pivot_offset if node is Control else Vector2.ZERO
+	var g := node.get_global_transform() * local
+	return Vector2(g.x, getWinSize(node).y - g.y)
+
+
+## Cocos world point -> Godot local position in parent (what `position` of a zero-size child must be)
+static func toLocal(parent: Node, world: Vector2) -> Vector2:
+	var g := Vector2(world.x, getWinSize(parent).y - world.y)
+	if parent is CanvasItem:
+		return (parent as CanvasItem).get_global_transform().affine_inverse() * g
+	return g
+
+
+## Cocos point in parent space -> Cocos world point
+static func toWorld(parent: Node, p: Vector2) -> Vector2:
+	var local := UIUtils.cocosToLocal(parent, p)
+	var g := (parent as CanvasItem).get_global_transform() * local if parent is CanvasItem else local
+	return Vector2(g.x, getWinSize(parent).y - g.y)

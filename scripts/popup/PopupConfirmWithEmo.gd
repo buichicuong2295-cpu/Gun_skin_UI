@@ -161,6 +161,11 @@ func setStringNo(s: String) -> void:
 	labelNo.text = s
 
 
+func setBtnFontSize(fontSize: int) -> void:
+	Utility._settings(labelNo).font_size = fontSize  # LabelSettings win over theme overrides
+	Utility._settings(labelYes).font_size = fontSize
+
+
 ## single-button layouts move the remaining button to the centre (positions as in JS)
 func setBtnYesVisible(v: bool) -> void:
 	btnYes.visible = v

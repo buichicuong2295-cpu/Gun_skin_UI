@@ -1,0 +1,132 @@
+## EventUiUtils — layout helpers shared by the event views:
+## - adopt(): a converted layout instances a nested ccs widget (e.g. Event30Popup._map = Event30MapContainer) as a
+##   plain zero-size node; adopt() puts the BaseNode subclass in its place and makes the instance its root node.
+## - setPos / getPos: Cocos parent-space points (y up) for nodes added in code (their origin is their anchor point:
+##   pivot_offset), parents of any size (zero-size Cocos nodes included).
+## - meow.utils.layoutHorizontal / layoutGrid, UIUtils.fitMin / fitMax.
+class_name EventUiUtils
+extends RefCounted
+
+
+## replace `placeholder` (an instanced nested layout) by `component`, which takes it as its root node
+static func adopt(component: BaseNode, placeholder: Control) -> BaseNode:
+	var parent := placeholder.get_parent()
+	var idx := placeholder.get_index()
+	component.name = placeholder.name
+	component.anchor_left = placeholder.anchor_left
+	component.anchor_right = placeholder.anchor_right
+	component.anchor_top = placeholder.anchor_top
+	component.anchor_bottom = placeholder.anchor_bottom
+	component.offset_left = placeholder.offset_left
+	component.offset_right = placeholder.offset_right
+	component.offset_top = placeholder.offset_top
+	component.offset_bottom = placeholder.offset_bottom
+	component.pivot_offset = placeholder.pivot_offset
+	component.scale = placeholder.scale
+	component.rotation = placeholder.rotation
+	component.visible = placeholder.visible
+	component.z_index = placeholder.z_index
+	component.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	parent.remove_child(placeholder)
+	parent.add_child(component)
+	parent.move_child(component, idx)
+	placeholder.name = "Node"
+	placeholder.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	placeholder.position = Vector2.ZERO
+	placeholder.scale = Vector2.ONE
+	placeholder.rotation = 0
+	placeholder.visible = true
+	placeholder.owner = null
+	component.add_child(placeholder)
+	component._rootNode = placeholder
+	component._action = placeholder.get_node_or_null("AnimationPlayer") as AnimationPlayer
+	component._nodes.clear()
+	component._collect(placeholder)
+	return component
+
+
+## node.setPosition(p): p is a Cocos point in the parent (y up from its bottom-left)
+static func setPos(node: CanvasItem, p: Vector2) -> void:
+	var parent := node.get_parent()
+	var g := UIUtils.cocosToLocal(parent, p)
+	if node is Control:
+		(node as Control).position = g - (node as Control).pivot_offset
+	elif node is Node2D:
+		(node as Node2D).position = g
+
+
+static func getPos(node: CanvasItem) -> Vector2:
+	var parent := node.get_parent()
+	var ph := (parent as Control).size.y if parent is Control else 0.0
+	if node is Control:
+		var c := node as Control
+		return Vector2(c.position.x + c.pivot_offset.x, ph - c.position.y - c.pivot_offset.y)
+	var n := node as Node2D
+	return Vector2(n.position.x, ph - n.position.y)
+
+
+static func setX(node: CanvasItem, x: float) -> void:
+	setPos(node, Vector2(x, getPos(node).y))
+
+
+static func setY(node: CanvasItem, y: float) -> void:
+	setPos(node, Vector2(getPos(node).x, y))
+
+
+## meow.utils.layoutHorizontal(nodes, originPoint, dx, leftIdx, rightIdx, maxCol, anchorX)
+static func layoutHorizontal(nodes: Array, originPoint: Vector2, dx: float, leftIdx: int = 0, rightIdx: int = -1,
+		maxCol: int = 0, anchorX: float = 0.5) -> void:
+	if rightIdx < 0:
+		rightIdx = nodes.size() - 1
+	rightIdx = mini(rightIdx, nodes.size() - 1)
+	var nNode := rightIdx - leftIdx + 1
+	if maxCol > 0:
+		nNode = mini(nNode, maxCol)
+	var totalDx := (nNode - 1) * dx
+	var xFirst := originPoint.x - anchorX * totalDx
+	for i in nNode:
+		var n = nodes[leftIdx + i] if leftIdx + i < nodes.size() else null
+		if is_instance_valid(n):
+			setPos(n, Vector2(xFirst + dx * i, originPoint.y))
+
+
+## meow.utils.layoutGrid(nodes, centerPoint, dx, dy, maxCol, nRow, align)
+static func layoutGrid(nodes: Array, centerPoint: Vector2, dx: float, dy: float, maxCol: int, nRow: int = 0,
+		align: int = 0) -> void:
+	if nRow <= 0:
+		nRow = ceili(float(nodes.size()) / maxCol)
+	var yFirst := centerPoint.y + (nRow - 1) / 2.0 * dy
+	for i in nRow:
+		var hMaxCol := maxCol if align == 1 else 0
+		var anchorX := 0.0 if align == 1 else 0.5
+		layoutHorizontal(nodes, Vector2(centerPoint.x, yFirst - i * dy), dx, i * maxCol, i * maxCol + maxCol - 1, hMaxCol, anchorX)
+
+
+## UIUtils.fitMin(node, w, h, force = true): scale to fit inside w x h
+static func fitMin(node: Control, targetW: float, targetH: float, force: bool = true) -> float:
+	if not is_instance_valid(node) or node.size.x <= 0 or node.size.y <= 0:
+		return 0
+	var s: float = min(targetW / node.size.x, targetH / node.size.y)
+	if force or s < 1:
+		node.scale = Vector2(s, s)
+	return s
+
+
+## UIUtils.fitMax(node, w, h)
+static func fitMax(node: Control, targetW: float, targetH: float) -> float:
+	if not is_instance_valid(node) or node.size.x <= 0 or node.size.y <= 0:
+		return 0
+	var s: float = max(targetW / node.size.x, targetH / node.size.y)
+	node.scale = Vector2(s, s)
+	return s
+
+
+## Utility.reloadImageTexture keeps the anchor; UIUtils.loadTexture keeps the size: same as UIUtils.loadTexture
+## but takes the frame's size when the layout image had ignoreContentAdaptWithSize (the frame's own size)
+static func loadTextureAdapt(node: Control, frame: String) -> void:
+	Utility.reloadImageTexture(node, frame)
+
+
+## the Cocos world position (y up from the screen bottom-left) of a node's anchor point
+static func worldPos(node: CanvasItem) -> Vector2:
+	return GameUtils.getWorldPosition(node)

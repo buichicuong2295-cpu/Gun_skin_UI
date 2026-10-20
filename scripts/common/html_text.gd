@@ -216,12 +216,12 @@ func _handleTag(inner: String, stack: Array) -> void:
 				push_font_size(int(attrs["size"]))
 				pushes += 1
 			if attrs.has("color"):
-				push_color(Color.from_string(str(attrs["color"]), _defaultFontColor))
+				push_color(ccColor(str(attrs["color"]), _defaultFontColor))
 				pushes += 1
 			if attrs.has("outline"):
 				var o := str(attrs["outline"]).split(",")
 				if o.size() >= 2:
-					push_outline_color(Color.from_string(o[0].strip_edges(), Color.BLACK))
+					push_outline_color(ccColor(o[0].strip_edges(), Color.BLACK))
 					push_outline_size(int(o[1]) * OUTLINE_FACTOR)
 					pushes += 2
 				elif o[0].strip_edges() == "none":
@@ -230,7 +230,7 @@ func _handleTag(inner: String, stack: Array) -> void:
 			if attrs.has("shadow"):
 				var sh := str(attrs["shadow"]).split(",")
 				if sh.size() >= 3:
-					add_theme_color_override("font_shadow_color", Color.from_string(sh[0].strip_edges(), Color.BLACK))
+					add_theme_color_override("font_shadow_color", ccColor(sh[0].strip_edges(), Color.BLACK))
 					add_theme_constant_override("shadow_offset_x", int(sh[1]))
 					add_theme_constant_override("shadow_offset_y", -int(sh[2]))  # Cocos y up
 		"strike", "s":
@@ -304,3 +304,13 @@ static func _alignV(a: int) -> int:
 		VERTICAL_ALIGNMENT_TOP: return Align.TOP
 		VERTICAL_ALIGNMENT_BOTTOM: return Align.BOTTOM
 	return Align.CENTER
+
+
+## cc.color("#hex") = cc.hexToColor: the digits are one number, r = c >> 16, g = (c >> 8) % 256, b = c % 256
+## (so "#ff00" is green, not #RGBA like Color.from_string); 8-digit values keep Godot's #RRGGBBAA reading
+static func ccColor(s: String, fallback: Color) -> Color:
+	var hex := s.trim_prefix("#")
+	if hex.length() > 6 or not hex.is_valid_hex_number():
+		return Color.from_string(s, fallback)
+	var c := hex.hex_to_int()
+	return Color8(c >> 16, (c >> 8) % 256, c % 256)

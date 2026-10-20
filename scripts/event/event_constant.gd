@@ -1,0 +1,110 @@
+## EventConstant — ported from src/game/event/EventConstant.js (EVENT_ID, EVENT_HAS_RANKING, EventConstants,
+## EVENT_PRIORITY, EventConstant.*)
+## EventInfoObject (JS typedef) = Dictionary {id, time, reddot, active}
+class_name EventConstant
+extends RefCounted
+
+const EVENT_ID := {
+	STREAK = 0,
+	LUCKY_STAR = 9,  # Because event 09 is portal event
+	EVENT_01 = 1,
+	EVENT_02 = 2,
+	EVENT_03 = 3,
+	EVENT_04 = 4,
+	EVENT_06 = 6,
+	EVENT_08 = 8,
+	EVENT_12 = 12,
+	EVENT_13 = 13,
+	EVENT_14 = 14,
+	EVENT_15 = 15,
+	EVENT_16 = 16,
+	EVENT_17 = 17,
+	EVENT_20 = 20,
+	EVENT_21 = 21,
+	EVENT_22 = 22,
+	EVENT_23 = 23,
+	EVENT_24 = 24,
+	EVENT_25 = 25,
+	EVENT_26 = 26,
+	EVENT_27 = 27,
+	EVENT_28 = 28,
+	EVENT_29 = 29,
+	EVENT_30 = 30,
+	EVENT_31 = 31,
+	EVENT_33 = 33,
+	EVENT_34 = 34,
+	EVENT_35 = 35,
+	EVENT_ALL = 99,
+	FEATURE_VIP = 100,
+	PICK_LUCK = 101,
+	PROPHECY = 102,
+	CARD_COLLECTION = 103,
+}
+
+const EVENT_HAS_RANKING := [EVENT_ID.EVENT_21, EVENT_ID.EVENT_22]
+
+## EventConstants
+const MAX_BANNER := 3
+const POPUP_HEIGHT := 300
+const EVENT_BANNER_HEIGHT := 260
+const LIST_EVENT_BANNER_MARGIN := 35
+const LIST_EVENT_BANNER_PADDING_TOP := 15
+
+const EVENT_PRIORITY := [
+	EVENT_ID.PROPHECY,
+	EVENT_ID.EVENT_01,
+	EVENT_ID.EVENT_21,
+	EVENT_ID.EVENT_22,
+	EVENT_ID.EVENT_27,
+	EVENT_ID.EVENT_28,
+	EVENT_ID.EVENT_30,
+	EVENT_ID.EVENT_31,
+	EVENT_ID.EVENT_33,
+	EVENT_ID.EVENT_34,
+	EVENT_ID.EVENT_35,
+	EVENT_ID.EVENT_24,
+	EVENT_ID.EVENT_20,
+	EVENT_ID.EVENT_15,
+	EVENT_ID.EVENT_16,
+	EVENT_ID.EVENT_08,
+	EVENT_ID.EVENT_12,
+	EVENT_ID.EVENT_14,
+]
+
+const RESULT_SHOOT := {GOAL = 1, CATCH = 2, OUT = 3}
+
+const RESULT_UPDATE_INFO := {
+	SUCCESS = 1,
+	FAIL = -1,
+	ALREADY = -2,
+	WRONG_NAME = -3,
+	WRONG_PHONE = -4,
+	WRONG_ADDRESS = -5,
+}
+
+const FAILED := {LACK_BALL = 1}
+
+const ACTION := {COLLECT = 1, GET = 2}
+
+const LEAVE_REASON := {BY_USER = 1, END_EVENT = 2, SERVER_FORCE_KICK = 3}
+
+const GIFT_ITEM := {
+	GIFT_EVENT_FAIL_OUT = 20101,
+	GIFT_EVENT_FAIL_CATCH = 20102,
+	GIFT_EVENT_07_FAIL_OUT = 20511,
+	GIFT_EVENT_07_FAIL_CATCH = 20510,
+	STATE_LOGIC = 1,
+	STATE_SERVICE = 2,
+	ITEM_UNKNOWN = -9999,
+}
+
+const TYPE_PIECE := {REWARD0 = 0, REWARD1 = 1, REWARD2 = 2, REWARD3 = 3}
+
+# 1424 return code
+const EVENT02_TURN_SUCCESS := 1
+const EVENT02_TURN_FAIL := -1
+const EVENT02_TURN_FAIL_OUT_DATE := -2
+const EVENT02_TURN_FAIL_OUT_UNIT := -3
+
+## GuildLeagueRankingGuildMilestone.RANK (used by EventRankingStatusBehavior)
+const RANK := {PROMOTION = 1, RELEGATION = -1, STAND_STILL = 0}

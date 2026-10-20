@@ -1,0 +1,182 @@
+## EventManager — ported from src/game/lobby/logic/EventManager.js (+ LobbyScene.getEventIcon)
+## Which events the lobby shows (EventInfoObject = {id, time, reddot, active}), their data by id / token id.
+## Only ported events have data here; the others return null until they are ported (they are hidden like events the
+## server has turned off). TODO: STREAK, EVENT_01, CARD_COLLECTION, LUCKY_STAR, PICK_LUCK, PROPHECY and the other events.
+class_name EventManager
+extends RefCounted
+
+const EID := EventConstant.EVENT_ID
+const IID := ItemConstants.ITEM_ID
+
+static var _instance: EventManager = null
+
+var _eventMenu = null  # EventMenu (Type.Event)
+var _featureMenu = null  # EventMenu (Type.Feature)
+
+
+static func getInstance() -> EventManager:
+	if _instance == null:
+		_instance = EventManager.new()
+		ItemHint.eventNameByToken = _instance.getEventNameByToken
+	return _instance
+
+
+func getEventMenu(): return _eventMenu if is_instance_valid(_eventMenu) else null
+func setEventMenu(eventMenu) -> void: _eventMenu = eventMenu
+func getFeatureMenu(): return _featureMenu if is_instance_valid(_featureMenu) else null
+func setFeatureMenu(featureMenu) -> void: _featureMenu = featureMenu
+
+
+func setMenuType(menu, type: int) -> void:
+	match type:
+		EventMenu.Type.Event:
+			_eventMenu = menu
+		EventMenu.Type.Feature:
+			_featureMenu = menu
+
+
+## @return EventInfoObject or null
+func getEventInfo(eventId: int):
+	var eventData := getEventDataById(eventId)
+	if eventData and eventData.isAvailable():
+		return {"id": eventId, "time": eventData.getTimeLeft(), "reddot": eventData.hasReddot()}
+	if eventId == EID.EVENT_ALL:
+		return getLastEventInfo()
+	# TODO: STREAK / EVENT_01 / CARD_COLLECTION / LUCKY_STAR branches (modules not ported yet)
+	return null
+
+
+func getLastEventInfo():
+	var eventsInfo := getEvents()
+	if eventsInfo.is_empty():
+		return null
+	var hasReddot := false
+	# Array.reduce(fn) without an initial value: the first element starts the fold
+	var nearest: Dictionary = eventsInfo[0]
+	for i in range(1, eventsInfo.size()):
+		var event1: Dictionary = nearest
+		var event2: Dictionary = eventsInfo[i]
+		hasReddot = hasReddot or event1["reddot"] or event2["reddot"]
+		if EventConstant.EVENT_HAS_RANKING.has(event1["id"]) and event1["time"] < 0:
+			nearest = event2
+		elif EventConstant.EVENT_HAS_RANKING.has(event2["id"]) and event2["time"] < 0:
+			nearest = event1
+		else:
+			nearest = event1 if event1["time"] < event2["time"] else event2
+	return {"id": EID.EVENT_ALL, "time": nearest["time"], "reddot": hasReddot}
+
+
+## @return EventInfoObject[]
+func getIcons(type: int) -> Array:
+	var eventIds := []
+	match type:
+		EventMenu.Type.Event:
+			eventIds = [EID.EVENT_ALL]
+		EventMenu.Type.Feature:
+			eventIds = [EID.STREAK, EID.EVENT_02, EID.PICK_LUCK, EID.PROPHECY, EID.CARD_COLLECTION]
+	var events := []
+	for eventId in eventIds:
+		var info = getEventInfo(eventId)
+		if info:
+			events.append(info)
+	return events
+
+
+## @return EventInfoObject[]
+func getEvents() -> Array:
+	var events := []
+	for eventId in [EID.EVENT_13, EID.EVENT_01, EID.EVENT_22, EID.EVENT_21, EID.EVENT_20, EID.EVENT_16, EID.EVENT_08,
+			EID.EVENT_14, EID.EVENT_23, EID.EVENT_24, EID.EVENT_25, EID.EVENT_26, EID.EVENT_27, EID.EVENT_28,
+			EID.EVENT_30, EID.EVENT_31, EID.EVENT_33, EID.EVENT_34, EID.EVENT_35]:
+		var info = getEventInfo(eventId)
+		if info:
+			events.append(info)
+	return events
+
+
+func refreshMenu() -> void:
+	refreshEventMenu()
+	refreshFeatureMenu()
+
+
+func refreshEventMenu() -> void:
+	if getEventMenu():
+		_eventMenu.loadEvents(getIcons(EventMenu.Type.Event), false)
+
+
+func refreshFeatureMenu() -> void:
+	if getFeatureMenu():
+		_featureMenu.loadEvents(getIcons(EventMenu.Type.Feature), false)
+
+
+func refreshEvent(id: int) -> void:
+	if getEventMenu():
+		_eventMenu.refreshEvent(id)
+	if getFeatureMenu():
+		_featureMenu.refreshEvent(id)
+
+
+## LobbyScene.getEventIcon(id) = LobbyScene.instance._eventMenu.getEventItem(id): the icon inside the all-events
+## drop-down, or the all-events icon itself while the drop-down is closed
+func getEventIcon(id: int):
+	return getEventMenu().getEventItem(id) if getEventMenu() else null
+
+
+func getEventDataById(eventId: int) -> RootEventData:
+	match eventId:
+		EID.EVENT_30:
+			return Event30Manager.getInstance().getData()
+	return null
+
+
+func getCurrentEventsHaveToken() -> Array:
+	var havingTokenEvents := [EID.EVENT_08, EID.EVENT_14, EID.EVENT_16, EID.EVENT_20, EID.EVENT_21, EID.EVENT_22,
+		EID.EVENT_28, EID.EVENT_27, EID.EVENT_30, EID.EVENT_33, EID.EVENT_34, EID.EVENT_35]
+	var ids := []
+	for event in getEvents():
+		if event and havingTokenEvents.has(event["id"]):
+			ids.append(event["id"])
+	return ids
+
+
+## tokens: EventGiftData[] (earnToken) or ItemGiftData[] (earnToken2) — same handling
+func earnToken(tokens: Array) -> void:
+	for tokenInfo in tokens:
+		if tokenInfo:
+			var data := getEventDataByTokenId(tokenInfo.getID())
+			if data:
+				data.earnToken(tokenInfo.getAmount())
+	EventBus.dispatchCustomEvent(CustomEvent.EARN_TOKEN_EVENT)
+
+
+func earnToken2(tokens: Array) -> void:
+	earnToken(tokens)
+
+
+func getEventDataByTokenId(tokenId: int) -> RootEventData:
+	match tokenId:
+		IID.EVENT_30_TOKEN:
+			return Event30Manager.getInstance().getData()
+	return null
+
+
+func getEventNameByToken(tokenId: int):
+	match tokenId:
+		IID.EVT04_TOKEN: return Localization.text("TXT_EVENT04")
+		IID.EVT06_TOKEN: return Localization.text("TXT_EVENT06")
+		IID.EVT07_TOKEN: return Localization.text("TXT_EVENT07")
+		IID.EVENT08_TOKEN: return Localization.text("TXT_EVENT08")
+		IID.EVENT12_PASS: return Localization.text("TXT_EVENT12")
+		IID.EVENT14_TOKEN: return Localization.text("TXT_EVENT14")
+		IID.EVENT15_PIGGY_TOKEN: return Localization.text("TXT_EVENT15")
+		IID.EVENT20_GIFT_TICKET: return Localization.text("TXT_EVENT20")
+		IID.EVENT_21_TOKEN: return Localization.text("TXT_EVENT21")
+		IID.EVENT_22_TOKEN: return Localization.text("TXT_EVENT22")
+		IID.EVENT_24_TICKET: return Localization.text("TXT_EVENT24")
+		IID.EVENT_28_TOKEN: return Localization.text("TXT_EVENT28")
+		IID.EVENT_30_TOKEN, IID.EVENT_30_SUB_TOKEN: return Localization.text("TXT_EVENT30")
+		IID.EVENT_34_TOKEN: return Localization.text("TXT_EVENT34")
+		IID.EVENT_31_TOKEN: return Localization.text("TXT_EVENT31")
+		IID.EVENT_33_TOKEN, IID.EVENT_33_SUB_TOKEN: return Localization.text("TXT_EVENT33")
+	# TODO: EVENT16_FRUIT_BASKET (Event16 config), EVENT_27/32_TOKEN, EVENT_35_TOKEN (theme name keys)
+	return null

@@ -1,0 +1,680 @@
+## LobbyLayer — EARLY subset of src/game/menu/view/MenuLayer.js (LobbyLayer extends _ccs.MenuLayer), layout Ccs.MenuLayer
+## Done: user name / id / level / gold from USER_INFO, background + mascot per map (_initBgr / _initMascot) and the
+## map saga carousel (MenuMapSagaBehavior: drag / tap to rotate, Play joins the selected map).
+## The rest of the lobby (events, offers, bottom-bar features, red dots, avatar...) is GĐ2.
+class_name LobbyLayer
+extends BaseNode
+
+const ROOM_TYPE := RoomConstants.ROOM_TYPE
+
+## LobbyLayer.resSexy / resNoSexy
+static var resSexy := {
+	"1": {"mascot": Res.spine_menu_NormalIslandSexy, "background": Res.background_menu_normal_island,
+		"backgroundSpine": Res.spine_menu_NormalIslandSexyBackground, "backgroundMark": Res.background_menu_normal_mark},
+	"2": {"mascot": Res.spine_menu_DongKyLan, "background": Res.background_menu_lion_cave,
+		"backgroundMark": Res.background_menu_lion_cave_mark},
+	"3": {"mascot": Res.spine_menu_DaoRua, "background": Res.background_menu_golden_turtle_island,
+		"backgroundMark": Res.background_menu_golden_turtle_mark},
+	"4": {"mascot": Res.spine_menu_HoThuySinh, "background": Res.background_menu_aquarium,
+		"backgroundMark": Res.background_menu_aquarium_mark},
+	"5": {"mascot": Res.spine_menu_LongCung, "background": Res.background_menu_dragon_palace,
+		"backgroundMark": Res.background_menu_dragon_palace_mark},
+}
+static var resNoSexy := {
+	"1": {"mascot": Res.spine_menu_NormalIsland, "background": Res.background_menu_normal_island},
+	"2": {"mascot": Res.spine_menu_DongKyLanNoSexy, "background": Res.background_menu_lion_cave_no_sexy},
+	"3": {"mascot": Res.spine_menu_DaoRuaNoSexy, "background": Res.background_menu_golden_turtle_island_no_sexy},
+	"4": {"mascot": Res.spine_menu_HoThuySinhNoSexy, "background": Res.background_menu_aquarium_no_sexy},
+	"5": {"mascot": Res.spine_menu_LongCungNoSexy, "background": Res.background_menu_dragon_palace_no_sexy},
+}
+
+# _initData
+var _lockMainButtons := false
+var _currentRoomType: int = ROOM_TYPE.NORMAL
+var _mapBtns: Array = []  # MapSagaButton[]
+
+# background (_initBgr)
+var _background: TextureRect = null
+var _backgroundAnim: TextureRect = null
+var _backgroundSpine: Node2D = null
+var _backgroundMark: TextureRect = null
+var _mascot: Node2D = null
+
+# MenuMapSagaBehavior
+var _layoutMap: Control = null
+var _mapIds: Array = []
+var _mapPos: Array = []
+var _mapAngleDistance := 0.0
+var _mapXDistance := 0.0
+var _firstAngle := 0.0
+var _lastAngle := 0.0
+var _currentMapId: int = -1  # JS undefined until _initMapSaga
+var _isChangingMap := false
+var _destinateRotation := 0.0
+var _mapTween: Tween = null
+var _trackingTouchId = null
+var _beganTouchTime := 0.0
+var _startTouchPos := Vector2.ZERO
+var _beganTouchPos := Vector2.ZERO
+var _endTouchPos := Vector2.ZERO
+var _beganRotation := 0.0
+var _beganMapId := 0
+var _deltaMoveX := 0.0
+var _cacheMapId := 0
+var _touchEnabled := false
+
+
+func _ready() -> void:
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	syncAllChild(Ccs.MenuLayer)
+	name = "LobbyLayer"
+	_localize()
+	LobbyModule.getInstance().addDelegate(self)
+	_initBgr()
+	_initMapSaga()
+	_initAvatar()
+	refresh()
+
+
+func _localize() -> void:
+	Utility.reloadImageTexture(ui("_titleWheel"), "title_may_quay.png")
+	Utility.reloadImageTexture(ui("_titleMinigame"), "title_minigame.png")
+
+
+func _exit_tree() -> void:
+	LobbyModule.getInstance().removeDelegate(self)
+
+
+func onTouchEndEvent(sender: Control) -> void:
+	if sender == ui("_btnPlay"):
+		_onBtnPlayClicked()
+	elif sender == ui("_btnSetting"):
+		onBtnSettingClicked()
+	elif sender is BaseButton and not _isMapSagaButton(sender):
+		PopupManager.showPopupUnavailable()
+
+
+## LobbyModule delegate (USER_INFO_REQ)
+func onUserInfo(_info: Dictionary) -> void:
+	refreshProfile()
+
+
+## _initAvatar: square avatar centred in _imgAvatar; default HUD -> _imgAvatar.y = 10, adaptWithSize(135, 135)
+## TODO(GĐ2): HUD items (_adjustAvatar cases), avatar popup on tap
+var _avatar: Avatar = null
+
+
+func _initAvatar() -> void:
+	var img: Control = ui("_imgAvatar")
+	_avatar = Avatar.create("", Avatar.AVATAR_TYPE_SQUARE)
+	_avatar.name = "_avatar"
+	img.add_child(_avatar)
+	_avatar.position = img.size * 0.5
+	_avatar.updateAvatar(str(LobbyModule.getInstance().getMyUserInfo().get("avatar", "")))
+	ui("_nodeReborn").z_index = 2
+	UIUtils.setCocosY(img, 10)
+	_avatar.adaptWithSize(135, 135)
+
+
+func setAvatar(url: String) -> void:
+	if _avatar:
+		_avatar.updateAvatar(url)
+
+
+func refresh() -> void:
+	refreshProfile()  # TODO(GĐ2): refreshReddots
+
+
+func refreshProfile() -> void:
+	var me := LobbyModule.getInstance().getMyUserInfo()
+	setId(me["userId"])
+	setUserName(getDisplayName(me))
+	setLevel(me["level"])
+	setGold(me["gold"])
+	setGem(me["ticket"])  # UserInfo.getGem
+	setMedal(me["medal"])
+	setAvatar(str(me.get("avatar", "")))
+	checkName()
+
+
+## UserInfo.getDisplayName
+static func getDisplayName(info: Dictionary) -> String:
+	if str(info.get("userName", "")) != "":
+		return info["userName"]
+	if str(info.get("snsName", "")) != "":
+		return info["snsName"]
+	return Localization.text("TXT_RANKING_TITLE_CHANNEL") + " " + str(info["userId"])
+
+
+func setUserName(user_name: String) -> void:
+	var t: Label = ui("_txtUserName")
+	t.text = user_name
+	Utility._settings(t).font_size = 24
+	t.remove_meta(&"_defaultFontSize")
+	MeowUtils.formatName(t, 200, 25)
+
+
+func setId(id: int) -> void:
+	_setText("_txtUserID", "<font color=#FFE86B>ID: </font><font color=#ffffff> {id} </font>".replace("{id}", str(id)))
+
+
+## StrUtils.formatNumber(level, 13): a level always fits 13 characters -> comma grouping only
+func setLevel(level: int) -> void:
+	var format := "<font color=#78ff4e>Lv:</font><font color=#ffffff> {level} </font>"
+	_setText("_txtUserLevel", format.replace("{level}", MeowUtils.numberToStringWithComma(level)))
+
+
+## setGold: meow.utils.formatNumber(gold, 9, true), font 24, fit 110
+func setGold(gold: float) -> void:
+	var t: Label = ui("_txtAmountGold")
+	t.text = MeowUtils.formatNumber(gold, 9, true)
+	Utility._settings(t).font_size = 24
+	t.remove_meta(&"_defaultFontSize")
+	TextUtils.fitTextWidth(t, 110)
+
+
+func setGem(gem: float) -> void:
+	_setText("_txtAmountDiamond", MeowUtils.formatNumber(gem, 9, true))
+
+
+func setMedal(medal: float) -> void:
+	_setText("_txtAmountShell", MeowUtils.formatNumber(medal, 9, true))
+
+
+## game.userData.getName(): no user name yet -> red dot on the menu button
+func checkName() -> void:
+	ui("_imgReddotSetting").visible = str(LobbyModule.getInstance().getMyUserInfo().get("userName", "")) == ""
+
+
+func _setText(node_name: String, t: String) -> void:
+	var n = ui(node_name)
+	if n is Label:
+		(n as Label).text = t
+	elif n is CustomRichText:
+		(n as CustomRichText).setString(t)
+	elif n is HtmlText:
+		(n as HtmlText).setString(t)
+
+
+func onBtnSettingClicked() -> void:
+	showMenuSettingLayer()
+
+
+## new PopupMenu().show(_btnSetting world position), added on top of the lobby
+func showMenuSettingLayer() -> void:
+	var btn: Control = ui("_btnSetting")
+	var setting := PopupMenu_.new()
+	add_child(setting)
+	setting.showAt(btn.get_global_transform() * btn.pivot_offset)
+
+
+static func isSexy() -> bool:
+	return int(LobbyModule.getInstance().getMyUserInfo().get("levelReborn", 0)) >= 1
+
+
+# ──────────────────────── Background (_initBgr / _initMascot) ────────────────────────
+
+func _getStartMapId() -> int:
+	var module := MapSagaModule.getInstance()
+	var isNewAccount := bool(LobbyModule.getInstance().getMyUserInfo().get("isRegister", false))
+	if module.hasTrialMapSagaToTry() and RoomModule.getInstance().sessionCount == 0 and not isNewAccount:
+		return module.getTrialMapId()
+	return module.getActiveMapId()
+
+
+func _initBgr() -> void:
+	var menuRes := getBackgroundRes(_getStartMapId())
+	_background = _createBackgroundImage("_background", menuRes["background"])
+	_addChildZ(_background, -4)
+	_backgroundAnim = _createBackgroundImage("_backgroundAnim", menuRes["background"])
+	_addChildZ(_backgroundAnim, -4)
+	_initMascot()
+	_mascot.visible = false
+
+
+func _initMascot(firstInit: bool = false) -> void:
+	if _mascot:
+		_mascot.queue_free()
+		_mascot = null
+	var resource := getBackgroundRes()
+	var sexy := isSexy()
+	var timeToAnim := 0.0 if firstInit else 0.1
+	_mascot = _createSpine(resource["mascot"])
+	_mascot.name = "_mascot"
+	_addChildZ(_mascot, -3)
+	_mascot.modulate.a = 0
+	create_tween().tween_property(_mascot, "modulate:a", 1.0, timeToAnim)
+	var w := size.x
+	var h := size.y
+	var p := Vector2(w * 0.5, h * 0.45)  # Cocos position (y up)
+	match _currentMapId:
+		ROOM_TYPE.VIP_GOLD:
+			p = Vector2(w * 0.55 if sexy else w * 0.5, h * 0.5 if sexy else h * 0.35)
+		ROOM_TYPE.VIP_PLATINUM:
+			p.y = h * 0.5 if sexy else h * 0.38
+		ROOM_TYPE.DRAGON_PALACE:
+			p.y = h * 0.5 if sexy else h * 0.4
+		ROOM_TYPE.AQUARIUM:
+			if sexy:
+				p.y = h * 0.5
+				var s := maxf(w / 640, h / 1136)
+				_mascot.scale = Vector2(s, s)
+			else:
+				p = Vector2(w * 0.5, 480)
+				if w > 640:
+					_mascot.scale = Vector2(w / 640, w / 640)
+		ROOM_TYPE.NORMAL:
+			p = Vector2(w * 0.5, h * 0.5 if sexy else h * 0.4)
+		_:
+			p.y = h * 0.45
+	_mascot.position = Vector2(p.x, h - p.y)
+
+
+func updateBackground(firstInit: bool = false) -> void:
+	var resource := getBackgroundRes()
+	var background: String = resource["background"]
+	var timeToAnim := 0.0 if firstInit else 0.2
+	_background.visible = true
+	_background.modulate.a = 1
+	var t := _background.create_tween()
+	t.tween_property(_background, "modulate:a", 0.0, timeToAnim)
+	t.tween_callback(func():
+		_background.modulate.a = 1
+		_background.texture = ResMgr.getTexture(background))
+	_backgroundAnim.texture = ResMgr.getTexture(background)
+	_backgroundAnim.visible = true
+	_backgroundAnim.modulate.a = 0
+	var t2 := _backgroundAnim.create_tween()
+	t2.tween_property(_backgroundAnim, "modulate:a", 1.0, timeToAnim)
+	t2.tween_callback(func(): _backgroundAnim.modulate.a = 0)
+	checkAndInitBackgroundSpine(resource.get("backgroundSpine", ""))
+	checkAndAddBackgroundMark(resource.get("backgroundMark", ""))
+	var t3 := _mascot.create_tween()
+	t3.tween_property(_mascot, "modulate:a", 0.0, timeToAnim / 2)
+	t3.tween_callback(func(): _initMascot(firstInit))
+	updateTrialMap()
+
+
+func checkAndInitBackgroundSpine(file: String) -> void:
+	if _backgroundSpine:
+		_backgroundSpine.queue_free()
+		_backgroundSpine = null
+	if file != "":
+		_backgroundSpine = _createSpine(file)
+		_backgroundSpine.name = "_backgroundSpine"
+		_addChildZ(_backgroundSpine, -4)
+		var s := maxf(size.x / 640, size.y / 1136)
+		_backgroundSpine.scale = Vector2(s, s)
+		_backgroundSpine.position = size * 0.5
+		_backgroundSpine.modulate.a = 0
+		_backgroundSpine.create_tween().tween_property(_backgroundSpine, "modulate:a", 1.0, 0.2)
+
+
+func checkAndAddBackgroundMark(file: String) -> void:
+	if _backgroundMark:
+		_backgroundMark.visible = false
+	if file != "":
+		if not _backgroundMark:
+			_backgroundMark = _createBackgroundImage("_backgroundMark", "")
+			_addChildZ(_backgroundMark, -2)
+		_backgroundMark.texture = ResMgr.getTexture(file)
+		_backgroundMark.visible = true
+		_backgroundMark.modulate.a = 0
+		_backgroundMark.create_tween().tween_property(_backgroundMark, "modulate:a", 1.0, 0.2)
+
+
+func updateTrialMap() -> void:
+	var trialMapId := MapSagaModule.getInstance().getTrialMapId()
+	var mapData := MapSagaModule.getInstance().getMapData(trialMapId)
+	var tip: Control = ui("_imgToolTipTrial")
+	if _currentMapId == trialMapId and mapData and (not mapData.isUnlocked() or not mapData.canJoinByRoomType()):
+		tip.visible = true
+		# TODO(GĐ2): _initTrialGlowEffect (EffectGlowRect.highlight3)
+		var txt: Control = ui("_txtTrialMap")
+		txt.modulate.a = 0
+		txt.create_tween().tween_property(txt, "modulate:a", 1.0, 0.2)
+	else:
+		tip.visible = false
+
+
+func getBackgroundRes(activeMapId: int = -1) -> Dictionary:
+	var mapId := activeMapId if activeMapId > 0 else _currentMapId
+	var key := str(mapId) if mapId > 0 else "1"
+	var table := resSexy if isSexy() else resNoSexy
+	return table.get(key, resNoSexy["1"])
+
+
+# ──────────────────────── Map saga (MenuMapSagaBehavior) ────────────────────────
+
+func _initMapSaga() -> void:
+	_layoutMap = ui("_layoutMap")
+	# _layoutMap.height = width; y = -(height * 0.5 - 275): top edge stays 275 above the bottom
+	var w := _layoutMap.size.x
+	_layoutMap.offset_top = -275
+	_layoutMap.offset_bottom = w - 275
+	_layoutMap.pivot_offset = Vector2(w, w) * 0.5
+	var module := MapSagaModule.getInstance()
+	var activeMapId := _getStartMapId()
+	_mapIds = MapSagaUtils.getMapIds()
+	# sort((id1 === active) - (id2 === active)): active map last, others keep their order
+	var others := _mapIds.filter(func(id): return id != activeMapId)
+	if others.size() != _mapIds.size():
+		others.append(activeMapId)
+	_mapIds = others
+	var radius := w * 0.5
+	var center := Vector2(w, w) * 0.5
+	var nMap := _mapIds.size()
+	var winW := get_viewport_rect().size.x
+	var opposite := winW * 0.6 if nMap >= 5 else winW * 0.5
+	var adjacent := radius
+	var radians := atan2(opposite, adjacent)
+	var maxShow := nMap
+	var angle := (radians * 2) / (maxShow - 1) if maxShow > 1 else 0.0
+	var beginRadians := -radians if maxShow > 1 else 0.0
+	_mapAngleDistance = absf(angle)
+	_mapXDistance = winW / (maxShow - 1) if maxShow > 1 else 0.0
+	_mapPos = []
+	for id in _mapIds:
+		var p: Vector2
+		if maxShow <= 1:
+			p = Vector2(center.x, center.y + radius)
+		else:
+			p = Vector2(center.x + radius * cos(PI / 2 - beginRadians), center.y + radius * sin(PI / 2 - beginRadians))
+			beginRadians += angle
+		_mapPos.append(p)
+		var button := MapSagaButton.create(id)
+		_layoutMap.add_child(button)
+		button.setUpForMenu()
+		UIUtils.setCocosPosition(button, p)
+		button.setBtnMapClickedFunc(_onBtnMapClicked)
+		_mapBtns.append(button)
+	_firstAngle = -radians
+	_lastAngle = radians
+	_currentMapId = _mapIds[floori(_mapIds.size() * 0.5)]
+	get_tree().create_timer(0.01).timeout.connect(func():
+		if not is_inside_tree():
+			return
+		if _mapIds.size() > 1:
+			changeMap(activeMapId, 0.01)
+		else:
+			updateButtonState(_mapIds[0], 0.01)
+		updateBackground(true))
+	if _mapIds.size() > 1:
+		_touchEnabled = true  # schedule(updateMapsRotate) + _initTouchEvent
+		_beganTouchTime = _now()
+		_trackingTouchId = null
+	var text := Localization.text("txt_map_saga_free_today")
+	_setText("_txtTrialMap", "<font size=20 color=#3FF73F> {txt} </font>".replace("{txt}", text))
+
+
+func _onBtnPlayClicked() -> void:
+	var map: MapSagaButton = _getMap(_currentMapId)
+	if map:
+		map.onJoinRoom()
+
+
+func changeMap(mapId: int, duration: float = 0.1) -> void:
+	if _isChangingMap:
+		return
+	if mapId == _currentMapId:
+		updateButtonState(mapId, duration)
+		return
+	var index1 := _getMapIndex(_currentMapId)
+	var index2 := _getMapIndex(mapId)
+	var indexDistance := index2 - index1
+	var angle := absf(rad_to_deg(_mapAngleDistance * indexDistance))
+	var isMoveLeft := index2 > index1
+	var heso := -1 if isMoveLeft else 1
+	var diff := absi(indexDistance)
+	var duration1 := duration * 0.5 / diff
+	var duration2 := duration * (diff - 1) / diff
+	var rotation1 := absf(angle * 0.5 / diff) * heso
+	var rotation2 := absf(angle * (diff - 1) / diff) * heso
+	var repeat2 := diff - 1
+	_isChangingMap = true
+	_destinateRotation = _layoutMap.rotation_degrees + rotation1 + rotation2
+	var t := _newMapTween()
+	_rotateBy(t, duration1, rotation1, true)
+	t.tween_callback(updateMapPosition.bind(isMoveLeft))
+	for i in repeat2:
+		_rotateBy(t, duration2 / repeat2, rotation2 / repeat2, false)
+		t.tween_callback(updateMapPosition.bind(isMoveLeft))
+	_rotateBy(t, duration1, rotation1, true)
+	t.tween_callback(func(): _isChangingMap = false)
+	updateButtonState(mapId, duration)
+	_currentMapId = mapId
+
+
+func updateButtonState(mapId: int, duration: float) -> void:
+	for button in _mapBtns:
+		if button.getMapId() == mapId:
+			button.select(duration)
+		else:
+			button.unselect(duration)
+
+
+func unselectAll() -> void:
+	for button in _mapBtns:
+		button.unselect(0.05)
+
+
+func updateMapsRotate() -> void:
+	for map in _mapBtns:
+		map.rotation_degrees = -_layoutMap.rotation_degrees
+
+
+func _process(_dt: float) -> void:
+	if _touchEnabled:
+		updateMapsRotate()
+
+
+func updateMapPosition(isMoveLeft: bool) -> void:
+	var w := _layoutMap.size.x
+	var radius := w * 0.5
+	var center := Vector2(w, w) * 0.5
+	if isMoveLeft:
+		_mapBtns.push_back(_mapBtns.pop_front())  # popFrontInsertLast
+		var rightAngle := _lastAngle + _mapAngleDistance
+		var lastMap: MapSagaButton = _mapBtns[_mapBtns.size() - 1]
+		UIUtils.setCocosPosition(lastMap, Vector2(center.x + radius * cos(PI / 2 - rightAngle), center.y + radius * sin(PI / 2 - rightAngle)))
+		_lastAngle = rightAngle
+		_firstAngle += _mapAngleDistance
+	else:
+		_mapBtns.push_front(_mapBtns.pop_back())  # popBackInsertFront
+		var leftAngle := _firstAngle - _mapAngleDistance
+		var firstMap: MapSagaButton = _mapBtns[0]
+		UIUtils.setCocosPosition(firstMap, Vector2(center.x + radius * cos(PI / 2 - leftAngle), center.y + radius * sin(PI / 2 - leftAngle)))
+		_firstAngle = leftAngle
+		_lastAngle -= _mapAngleDistance
+	_mapIds = _mapBtns.map(func(m): return m.getMapId())
+
+
+func _getMap(mapId: int) -> MapSagaButton:
+	for map in _mapBtns:
+		if map.getMapId() == mapId:
+			return map
+	return null
+
+
+func _getMapIndex(mapId: int) -> int:
+	return _mapIds.find(mapId)
+
+
+func _getMapBefore() -> int:
+	var index := _getMapIndex(_currentMapId)
+	return _mapIds[_mapIds.size() - 1] if index == 0 else _mapIds[index - 1]
+
+
+func _getMapAfter() -> int:
+	var index := _getMapIndex(_currentMapId)
+	return _mapIds[0] if index == _mapIds.size() - 1 else _mapIds[index + 1]
+
+
+func _onBtnMapClicked(mapId: int) -> void:
+	changeMap(mapId, 0.2)
+	updateBackground()
+
+
+# ──────────────────────── Touch (cc.EventListener.TOUCH_ONE_BY_ONE, swallow) ────────────────────────
+# Touches that no widget took (buttons / touch-enabled images stop them) drive the carousel. Only x is used, so
+# the Cocos y-up location does not matter.
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not _touchEnabled:
+		return
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		if onTouchBegan(event.position):
+			get_viewport().set_input_as_handled()
+
+
+func _input(event: InputEvent) -> void:
+	if _trackingTouchId == null:
+		return
+	if event is InputEventMouseMotion:
+		onTouchMoved(event.position)
+	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
+		onTouchEnded(event.position)
+
+
+func onTouchBegan(location: Vector2) -> bool:
+	if _trackingTouchId != null:
+		return false
+	var now := _now()
+	if now - _beganTouchTime < 0.2:
+		return false
+	_trackingTouchId = 0
+	_beganTouchTime = now
+	_startTouchPos = location
+	_beganTouchPos = location
+	_beganRotation = _layoutMap.rotation_degrees
+	_beganMapId = _currentMapId
+	_deltaMoveX = 0
+	unselectAll()
+	return true
+
+
+func onTouchMoved(movePos: Vector2) -> void:
+	if _isChangingMap:
+		return
+	var deltaX := movePos.x - _startTouchPos.x
+	var newX := _deltaMoveX + deltaX
+	if newX >= _mapXDistance:
+		deltaX = _mapXDistance - _deltaMoveX
+	elif newX <= -_mapXDistance:
+		deltaX = -_mapXDistance - _deltaMoveX
+	var percent := deltaX / _mapXDistance
+	var angle := _mapAngleDistance * percent
+	_layoutMap.rotation_degrees += rad_to_deg(angle)
+	_deltaMoveX += deltaX
+	if absf(_deltaMoveX) >= _mapXDistance:
+		updateMapPosition(deltaX < 0)
+		if _deltaMoveX > 0:
+			_deltaMoveX -= _mapXDistance
+		else:
+			_deltaMoveX += _mapXDistance
+		var mapId := _getMapAfter()
+		if deltaX > 0:
+			mapId = _getMapBefore()
+		_cacheMapId = mapId
+		_currentMapId = mapId
+		_beganRotation = _layoutMap.rotation_degrees
+		_beganTouchPos = movePos
+	_startTouchPos = movePos
+
+
+func onTouchEnded(location: Vector2) -> void:
+	_trackingTouchId = null
+	if _isChangingMap:
+		return
+	_endTouchPos = location
+	var dx := _endTouchPos.x - _beganTouchPos.x
+	if dx == 0:
+		updateButtonState(_currentMapId, 0.05)
+		return
+	var isMoveLeft := _endTouchPos.x <= _beganTouchPos.x
+	var dAngle := absf(_layoutMap.rotation_degrees - _beganRotation)
+	var angle := absf(rad_to_deg(_mapAngleDistance)) - absf(dAngle)
+	var heso := -1 if isMoveLeft else 1
+	var duration := 0.1
+	var rot := angle * heso
+	var mapId := _getMapAfter() if isMoveLeft else _getMapBefore()
+	_isChangingMap = true
+	_destinateRotation = _layoutMap.rotation_degrees + rot
+	var t := _newMapTween()
+	_rotateBy(t, duration * 0.5, rot * 0.5, true)
+	t.tween_callback(updateMapPosition.bind(isMoveLeft))
+	_rotateBy(t, duration * 0.5, rot * 0.5, true)
+	t.tween_callback(func(): _isChangingMap = false)
+	updateButtonState(mapId, duration)
+	_currentMapId = mapId
+	updateBackground()
+
+
+func onTouchCancelled() -> void:
+	_trackingTouchId = null
+	changeMap(_currentMapId, 0.1)
+	updateBackground()
+
+
+# ──────────────────────── Helpers ────────────────────────
+
+## TimeUtil.now() (seconds)
+static func _now() -> float:
+	return Time.get_ticks_msec() * 0.001
+
+
+func _isMapSagaButton(n: Node) -> bool:
+	while n:
+		if n is MapSagaButton:
+			return true
+		n = n.get_parent()
+	return false
+
+
+func _newMapTween() -> Tween:
+	if _mapTween and _mapTween.is_valid():
+		_mapTween.kill()
+	_mapTween = _layoutMap.create_tween()
+	return _mapTween
+
+
+## cc.rotateBy(duration, deltaAngle) [.easing(cc.easeSineInOut())]
+func _rotateBy(t: Tween, duration: float, delta: float, ease_sine: bool) -> void:
+	var tw := t.tween_property(_layoutMap, "rotation_degrees", delta, duration).as_relative()
+	if ease_sine:
+		tw.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+
+## addChild(node, zOrder) for the layers behind the layout (z < 0): keep them ordered by z, before the layout
+func _addChildZ(node: Node, z: int) -> void:
+	node.set_meta(&"_z", z)
+	add_child(node)
+	var idx := 0
+	for c in get_children():
+		if c == node:
+			continue
+		if c.has_meta(&"_z") and int(c.get_meta(&"_z")) <= z:
+			idx = c.get_index() + 1
+	move_child(node, idx)
+
+
+## ImageView centred and scaled to cover the layer (setScale(max(w / bw, h / bh)))
+func _createBackgroundImage(node_name: String, file: String) -> TextureRect:
+	var img := TextureRect.new()
+	img.name = node_name
+	img.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	img.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	if file != "":
+		img.texture = ResMgr.getTexture(file)
+	return img
+
+
+## UIUtils.createSpine(atlas) + setAnimation(0, "idle", true)
+func _createSpine(atlas: String) -> Node2D:
+	var sp := SpineUtils.createFromAtlas(atlas)
+	if sp == null:
+		return Node2D.new()
+	sp.get_animation_state().set_animation("idle", true, 0)
+	return sp

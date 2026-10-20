@@ -1,0 +1,111 @@
+## UIUtils — ported subset of src/utils/UIUtils.js + Cocos-position helpers for converted layouts.
+## Cocos code sets positions in parent space, y up, at the node's anchor point. In converted scenes the anchor
+## point is pivot_offset (csd2tscn), and percent-positioned widgets are anchored at that fraction of the parent.
+## These helpers write a Cocos position so the layout stays consistent with how the node was converted.
+class_name UIUtils
+extends RefCounted
+
+
+## node.x = x (Cocos, anchor point)
+static func setCocosX(node: Control, x: float) -> void:
+	var parent := node.get_parent() as Control
+	var pw := parent.size.x if parent else 0.0
+	if node.anchor_left == node.anchor_right and node.anchor_left != 0.0 and pw > 0:
+		# percent-positioned: move the anchor, keep the offsets around it
+		var w := node.offset_right - node.offset_left
+		node.anchor_left = x / pw
+		node.anchor_right = x / pw
+		node.offset_left = -node.pivot_offset.x
+		node.offset_right = node.offset_left + w
+	else:
+		node.position.x = x - node.pivot_offset.x
+
+
+## node.y = y (Cocos, y up, anchor point)
+static func setCocosY(node: Control, y: float) -> void:
+	var parent := node.get_parent() as Control
+	var ph := parent.size.y if parent else 0.0
+	var gy := ph - y  # Godot y of the anchor point
+	if node.anchor_top == node.anchor_bottom and node.anchor_top != 0.0 and ph > 0:
+		var h := node.offset_bottom - node.offset_top
+		node.anchor_top = gy / ph
+		node.anchor_bottom = gy / ph
+		node.offset_top = -node.pivot_offset.y
+		node.offset_bottom = node.offset_top + h
+	else:
+		node.position.y = gy - node.pivot_offset.y
+
+
+static func setCocosPosition(node: Control, p: Vector2) -> void:
+	setCocosX(node, p.x)
+	setCocosY(node, p.y)
+
+
+## UIUtils.setPositionByPercent(node, px, py): position at a fraction of the parent size (Cocos y up)
+static func setPositionByPercent(node: Control, px: float, py: float) -> void:
+	var parent := node.get_parent() as Control
+	if parent:
+		setCocosPosition(node, Vector2(parent.size.x * px, parent.size.y * py))
+
+
+## UIUtils.loadTexture(img, name, PLIST_TEXTURE | LOCAL_TEXTURE)
+static func loadTexture(node: Control, file_name: String, _tex_type: int = 0) -> void:
+	var tex := ResMgr.getTexture(file_name)
+	if tex == null:
+		return
+	if node is TextureRect:
+		(node as TextureRect).texture = tex
+	elif node is NinePatchRect:
+		(node as NinePatchRect).texture = tex
+	elif node is TextureButton:
+		(node as TextureButton).texture_normal = tex
+
+
+## node.y (Cocos, y up, anchor point) for nodes converted with equal top/bottom anchors
+static func getCocosY(node: Control) -> float:
+	var parent := node.get_parent() as Control
+	var ph := parent.size.y if parent else 0.0
+	return ph - (node.position.y + node.pivot_offset.y)
+
+
+## node.height = h: the anchor point (pivot) stays where it is, like Cocos setContentSize
+static func setCocosHeight(node: Control, h: float) -> void:
+	var old_h := node.size.y
+	var py := node.pivot_offset.y / old_h if old_h > 0 else 0.0
+	var anchor_y := node.position.y + node.pivot_offset.y
+	node.size.y = h
+	node.pivot_offset.y = py * h
+	node.position.y = anchor_y - py * h
+
+
+## node.width = w (anchor point kept)
+static func setCocosWidth(node: Control, w: float) -> void:
+	var old_w := node.size.x
+	var px := node.pivot_offset.x / old_w if old_w > 0 else 0.0
+	var anchor_x := node.position.x + node.pivot_offset.x
+	node.size.x = w
+	node.pivot_offset.x = px * w
+	node.position.x = anchor_x - px * w
+
+
+## node.x (Cocos, anchor point) for nodes converted with equal left/right anchors
+static func getCocosX(node: Control) -> float:
+	return node.position.x + node.pivot_offset.x
+
+
+## UIUtils.addParticleEffect(parent, file, position, removeOnFinish): position is a Cocos point in the parent
+static func addParticleEffect(parent: Node, file: String, p: Vector2 = Vector2.ZERO, removeOnFinish: bool = false) -> CCParticleSystem:
+	if parent == null:
+		return null
+	var particle := CCParticleSystem.create(file)
+	particle.setAutoRemoveOnFinish(removeOnFinish)
+	parent.add_child(particle)
+	particle.position = cocosToLocal(parent, p)
+	return particle
+
+
+## a Cocos point (y up from the parent's bottom-left) -> Godot local position in that parent
+static func cocosToLocal(parent: Node, p: Vector2) -> Vector2:
+	if parent is Control:
+		return Vector2(p.x, (parent as Control).size.y - p.y)
+	return Vector2(p.x, -p.y)

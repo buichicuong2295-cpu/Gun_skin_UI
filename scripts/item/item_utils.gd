@@ -1,0 +1,184 @@
+## ItemUtils — ported subset of src/game/item/ItemUtils.js
+## TODO(GĐ3): fish skin configs (getCurrentFishSkinConfig) — default icons only for now.
+class_name ItemUtils
+extends RefCounted
+
+const FT := RoomConstants.FishType
+## ItemConstants.ITEM_ID currencies
+const ITEM_ID_EXP := -1
+const ITEM_ID_GOLD := -2
+const ITEM_ID_GEM := -3
+const ITEM_ID_MEDAL := -4
+## ItemsManager config source (FILE_NAME.ITEMS_CONFIG_JSON)
+const ITEMS_CONFIG := "res://assets/common/config/common/items_config.json"
+
+static var _itemIcons: Dictionary = {}  # item id -> icon (ItemsManager.getItemConfig(id).getIcon())
+
+
+## ItemUtils.getItemImage(id)
+static func getItemImage(id: int) -> String:
+	if _itemIcons.is_empty():
+		var f := FileAccess.open(ITEMS_CONFIG, FileAccess.READ)
+		var d = JSON.parse_string(f.get_as_text()) if f else null
+		if d is Dictionary:
+			for it in d.get("items", []):
+				_itemIcons[int(it["id"])] = str(it.get("icon", ""))
+	return _itemIcons.get(id, "icon_cup_c1.png")
+
+
+## ItemUtils.getIconLuckyStar(fishId): fish icon frame
+static func getIconLuckyStar(id: int) -> String:
+	match id:
+		FT.FISH_NEMO:
+			return "nemo_0_icon.png"
+		FT.GUPPY:
+			return "guppy_0_icon.png"
+		FT.FISH_CAXANH:
+			return "canoc_0_icon.png"
+		FT.GOLDFISH:
+			return "goldfish_0_icon.png"
+		FT.KOI_FISH:
+			return "koifish_0_icon.png"
+		FT.FISH_CABACHTUOC:
+			return "muc_0_icon.png"
+		FT.SWORDFISH:
+			return "swordfish_0_icon.png"
+		FT.HERMIT_CRAB:
+			return "HermitCrab_0_icon.png"
+		FT.JELLY_FISH:
+			return "JellyFish_0_icon.png"
+		FT.SEA_HORSE:
+			return "Seahorse_0_icon.png"
+		FT.FISH_CACHIM:
+			return "cachim_0_icon.png"
+		FT.FISH_CADENLONG:
+			return "cadenlong_0_icon.png"
+		FT.FISH_CAXANHDAI:
+			return "caxanhdai_0_icon.png"
+		FT.FISH_CAXANHTENLUA:
+			return "caxanhtenlua_0_icon.png"
+		FT.FISH_RUA:
+			return "rua_0_icon.png"
+		FT.FISH_CADUOI:
+			return "caduoi_0_icon.png"
+		FT.FISH_STARFISH:
+			return "saobien_0_icon.png"
+		FT.FISH_TIENCADO:
+			return "tiencado_0_icon.png"
+		FT.FISH_TIENCAHOCSINH:
+			return "tiencahocsinh_0_icon.png"
+		FT.FISH_TIENCAHONG:
+			return "tiencahong_0_icon.png"
+		FT.BUSINESS_MERMAID:
+			return "business_mermaid_0_icon.png"
+		FT.SAILOR_MERMAID:
+			return "sailor_mermaid_0_icon.png"
+		FT.SHARK_MERMAID:
+			return "shark_mermaid_0_icon.png"
+		FT.SEA_DOG:
+			return "seadog_0_icon.png"
+		FT.FISH_CADENPIN:
+			return "Icon_CDP.png"
+		FT.FISH_TIENCAVANG:
+			return "Icon_TCV.png"
+		FT.FISH_CATHANTAI:
+			return "Icon_CTT.png"
+		FT.FISH_COC:
+			return "Icon_Coc.png"
+		FT.FISH_GA:
+			return "Icon_PH.png"
+		FT.FISH_FOX:
+			return "Icon_Fox.png"
+		FT.DRAGON:
+			return "Icon_Dragon.png"  # gc.isin() (Snake skin) not ported
+		FT.JACKPOT:
+			if ScreenMgr.getCurScreenId() == ScreenMgr.SCREEN_ID.ROOM_DRAGON_PALACE:
+				return "Icon_DragonJackpot.png"
+			return "icon_crab.png"
+		FT.MINI_JACKPOT:
+			return "icon_croc.png"
+		FT.THUNDER_CAT:
+			return "Icon_ThunderCat_2.png"
+		FT.LION:
+			return "Icon_Lion.png"
+		FT.PIRANHA:
+			return "Icon_Piranha.png"
+		FT.FESTIVAL_FISH:
+			return "Icon_TCF.png"
+		FT.WHEEL_BOSS:
+			return "icon_wheel_boss.png"
+		FT.OCTOPUS_MERMAID:
+			return "Icon_OctopusMermaid.png"
+		FT.DRAGON_MERMAID:
+			return "Icon_DragonMermaid.png"
+		FT.ELECTRIC_EEL:
+			return "Icon_ElectricEel.png"
+		FT.GOLDEN_CARP:
+			return "Icon_GoldenCarp.png"
+		FT.AXOLOTL:
+			return "icon_axolotl.png"
+		FT.OTTER:
+			return "icon_otter.png"
+		FT.RED_DRAGON:
+			return "icon_red_dragon.png"
+		FT.BLUE_DRAGON:
+			return "icon_blue_dragon.png"
+		FT.BROWN_DRAGON:
+			return "icon_brown_dragon.png"
+		FT.GREEN_DRAGON:
+			return "icon_green_dragon.png"
+		FT.IRON_DRAGON:
+			return "icon_iron_dragon.png"
+		FT.FAIRY_DRAGON:
+			return "icon_fairy_dragon.png"
+		FT.THUNDER_DRAGON:
+			return "icon_thunder_dragon.png"
+		FT.LIGHT_DRAGON:
+			return "icon_light_dragon.png"
+		FT.DARK_DRAGON:
+			return "icon_dark_dragon.png"
+		FT.WHALE:
+			return "icon_whale.png"
+		FT.KING_DRAGON:
+			return "Icon_KingDragon.png"
+		FT.METAL_DRAGON:
+			return "Icon_MetalDragon.png"
+		FT.WOOD_DRAGON:
+			return "Icon_WoodDragon.png"
+		FT.WATER_DRAGON:
+			return "Icon_WaterDragon.png"
+		FT.FIRE_DRAGON:
+			return "Icon_FireDragon.png"
+		FT.EARTH_DRAGON:
+			return "Icon_EarthDragon.png"
+		FT.FIVE_ELEMENTS_DRAGON:
+			return "Icon_FEDs.png"
+		FT.HORSE_GREEN:
+			return "icon_horse_green.png"
+		FT.HORSE_BROWN:
+			return "icon_horse_brown.png"
+		FT.HORSE_PURPLE:
+			return "icon_horse_purple.png"
+		FT.HORSE_EARTH:
+			return "icon_horse_earth.png"
+		FT.HORSE_FIRE:
+			return "icon_horse_fire.png"
+		FT.HORSE_MOUNTAIN:
+			return "icon_horse_mountain.png"
+		FT.UNICORN_BUTTERFLY:
+			return "icon_unicorn_butterfly.png"
+		FT.UNICORN_FAIRY:
+			return "icon_unicorn_fairy.png"
+		FT.UNICORN_DRAGON:
+			return "icon_unicorn_dragon.png"
+		FT.MERMAID_UNICORN:
+			return "icon_mermaid_unicorn.png"
+		FT.PEGASUS_WHITE:
+			return "icon_pegasus_1.png"
+		FT.PEGASUS_SKY:
+			return "icon_pegasus_2.png"
+		FT.PEGASUS_DIVINE:
+			return "icon_pegasus_3.png"
+		FT.MEGALOT:
+			return "icon_megalot.png"
+	return ""

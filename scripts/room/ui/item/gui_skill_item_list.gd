@@ -1,0 +1,501 @@
+## GuiSkillItemList — src/game/room/ui/item/GuiSkillItemList.js (+ _ccs.GuiSkillItemList): the item bar under the top
+## of the room. Items sit 4 per row in a 9-slice panel that slides up (hide) / down (show) inside a clipping
+## container; the arrow tab toggles it. Tracker / speed up / freeze / defrost are always shown (0 = greyed).
+## TODO(GĐ2): auto-use tip (NotificationItem), quick buy (medal shop), buy tips + hand arrow, tutorial mode
+class_name GuiSkillItemList
+extends Control
+
+const ID := ItemConstants.ITEM_ID
+const ALWAYS_VISIBLE_ITEM_IDS := [ID.TRACKER, ID.SPEED_UP, ID.FREEZE, ID.DEFROST]
+const DISPLAY_ORDER_ITEM_IDS := [ID.TRACKER, ID.SPEED_UP, ID.FREEZE, ID.DEFROST, ID.ANTI_BOMB, ID.BOMB, ID.BOMB_5,
+	ID.X2EXP, ID.BUFF_25, ID.BUFF_50, ID.BUFF_100, ID.SUMMON_BOSS, ID.AUTO_SHOOT]
+const CONTAINER_SIZE := Vector2(270, 334.7358)
+const BG_HEIGHT := 59.0
+const MAX_ITEM_DISPLAY := 4
+
+var PanelContainer_: Control
+var imageBg: NinePatchRect
+var showAndHide: Control
+var iconShowAndHide: TextureRect
+var btnQuickBuy: TextureButton = null
+var listSkills: Array = []  # ButtonItemSkill
+var coolDownTimeMap: Dictionary = {}  # itemId -> start time (ms)
+var imageBgHeightOri := BG_HEIGHT
+var ITEM_WIDTH := 55.0
+var ITEM_HEIGHT := 55.0
+var _optimizeLayout := false
+var _isShowing := false
+var _posY := 0.0  # imageBg top (Godot y) when shown
+var _moveTween: Tween = null
+
+
+func _init() -> void:
+	name = "guiSkillItemList"
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	size = CONTAINER_SIZE  # UIUtils.setContainer(this, PanelContainer)
+	pivot_offset = Vector2(size.x * 0.5, 0)  # anchor (0.5, 1)
+	PanelContainer_ = Control.new()
+	PanelContainer_.name = "PanelContainer"
+	PanelContainer_.clip_contents = true
+	PanelContainer_.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	PanelContainer_.size = CONTAINER_SIZE
+	add_child(PanelContainer_)
+	imageBg = NinePatchRect.new()
+	imageBg.name = "imageBg"
+	imageBg.texture = ResMgr.getFrame("ingame_bg_menu_left.png")
+	imageBg.patch_margin_left = 38
+	imageBg.patch_margin_top = 36
+	imageBg.patch_margin_right = 40
+	imageBg.patch_margin_bottom = 38
+	imageBg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	imageBg.size = Vector2(CONTAINER_SIZE.x * 0.98, BG_HEIGHT)
+	imageBg.position = Vector2((CONTAINER_SIZE.x - imageBg.size.x) * 0.5, 0)  # anchor (0.5, 1) at the top
+	PanelContainer_.add_child(imageBg)
+	showAndHide = Control.new()
+	showAndHide.name = "showAndHide"
+	showAndHide.size = Vector2(120.012, 56.9533)
+	showAndHide.mouse_filter = Control.MOUSE_FILTER_STOP
+	imageBg.add_child(showAndHide)
+	iconShowAndHide = TextureRect.new()
+	iconShowAndHide.name = "iconShowAndHide"
+	iconShowAndHide.texture = ResMgr.getFrame("ingame_arrow_Green.png")
+	iconShowAndHide.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	iconShowAndHide.size = Vector2(61, 47)
+	iconShowAndHide.pivot_offset = iconShowAndHide.size * 0.5
+	iconShowAndHide.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	showAndHide.add_child(iconShowAndHide)
+	iconShowAndHide.position = Vector2(showAndHide.size.x * 0.5, showAndHide.size.y * (1 - 0.4649)) - iconShowAndHide.pivot_offset
+	_layoutShowAndHide()
+	showAndHide.gui_input.connect(func(e: InputEvent):
+		if (e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT and not e.pressed) \
+				or (e is InputEventScreenTouch and not e.pressed):
+			_onShowAndHidePressed())
+	imageBg.visible = false
+	_posY = imageBg.position.y
+
+
+## showAndHide: anchor (0.5, 0) at 50 % / 1 % of imageBg (kept at the bottom when the panel grows)
+func _layoutShowAndHide() -> void:
+	showAndHide.position = Vector2(imageBg.size.x * 0.5 - showAndHide.size.x * 0.5, imageBg.size.y * 0.99 - showAndHide.size.y)
+
+
+func _onShowAndHidePressed() -> void:
+	if _isShowing:
+		hide_()
+	else:
+		show_()
+
+
+## initItemSkillListInRoom(items): the buttons for the items (+ always-visible ones), the quick-buy "+" last
+func initItemSkillListInRoom(listSkillsData: Array) -> void:
+	imageBg.visible = true
+	listSkillsData = prepareItemsForDisplay(listSkillsData)
+	_setBgOpacity(1.0)
+	for s in listSkills:
+		if is_instance_valid(s):
+			s.queue_free()
+	listSkills = []
+	for item in listSkillsData:
+		var b := createItem(item)
+		imageBg.add_child(b)
+		listSkills.append(b)
+	updateHeightImageBg(listSkillsData.size() + 1)
+	if btnQuickBuy:
+		btnQuickBuy.queue_free()
+	btnQuickBuy = TextureButton.new()
+	btnQuickBuy.name = "btnQuickBuy"
+	btnQuickBuy.texture_normal = ResMgr.getFrame("btn_add_circle.png")
+	if btnQuickBuy.texture_normal:
+		btnQuickBuy.size = btnQuickBuy.texture_normal.get_size()
+	btnQuickBuy.pivot_offset = btnQuickBuy.size * 0.5
+	btnQuickBuy.pressed.connect(_onBtnQuickBuyClick)
+	imageBg.add_child(btnQuickBuy)
+	layoutItems()
+	var numRow := ceili((listSkillsData.size() + 1) / float(MAX_ITEM_DISPLAY))
+	if numRow <= 1:
+		_setBgOpacity(0)
+		showAndHide.visible = false
+	else:
+		_setBgOpacity(1.0)
+		showAndHide.visible = true
+		show_()
+
+
+func createItem(item: ItemData) -> ButtonItemSkill:
+	var s := 0.9
+	var b := ButtonItemSkill.new(item.getId(), item.getAmount())
+	b.scale = Vector2.ONE * s
+	b.name = str(item.getId())
+	b.setEnableItem(true)
+	ITEM_WIDTH = b.size.x * (s + 0.08)
+	ITEM_HEIGHT = b.size.y * (s + 0.15)
+	return b
+
+
+## meow.utils.layoutGrid(nodes, centre, ITEM_WIDTH, ITEM_HEIGHT, 4, null, align left) in imageBg (Cocos y up)
+func layoutItems() -> void:
+	var paddingLeft := (imageBg.size.x - ITEM_WIDTH * MAX_ITEM_DISPLAY) * 0.5
+	var y := (imageBg.size.y - showAndHide.size.y) * 0.5 + showAndHide.size.y * 0.8
+	if _optimizeLayout:
+		y = showAndHide.size.y * 0.1 + (imageBg.size.y - showAndHide.size.y * 0.25) * 0.5
+	var center := Vector2(paddingLeft + ITEM_WIDTH * 0.5, y)
+	var nodes: Array = listSkills.duplicate()
+	if btnQuickBuy:
+		nodes.append(btnQuickBuy)
+	var align := 1
+	if nodes.size() <= 1:
+		align = 0
+		center.x = imageBg.size.x * 0.45
+	var nRow := ceili(nodes.size() / float(MAX_ITEM_DISPLAY))
+	var yFirst := center.y + (nRow - 1) / 2.0 * ITEM_HEIGHT
+	var anchorX := 0.0 if align == 1 else 0.5
+	for r in nRow:
+		var first := r * MAX_ITEM_DISPLAY
+		var n := mini(nodes.size() - first, MAX_ITEM_DISPLAY)
+		var xFirst := center.x - anchorX * (n - 1) * ITEM_WIDTH
+		for i in n:
+			var node: Control = nodes[first + i]
+			var p := Vector2(xFirst + ITEM_WIDTH * i, yFirst - r * ITEM_HEIGHT)
+			node.position = Vector2(p.x, imageBg.size.y - p.y) - node.size * 0.5  # anchor (0.5, 0.5)
+
+
+func isAlwaysVisibleItem(itemId: int) -> bool:
+	return ALWAYS_VISIBLE_ITEM_IDS.has(itemId)
+
+
+## TODO(GĐ2): summon boss only while Event16 is on, tutorial hides the empty ones
+func _isItemAvailableForDisplay(item: ItemData) -> bool:
+	if item == null:
+		return false
+	if item.getId() == ID.SUMMON_BOSS:
+		return false
+	if isAlwaysVisibleItem(item.getId()):
+		return true
+	return item.getAmount() > 0
+
+
+## the four permanent shortcuts are added, unavailable items dropped, duplicates removed, then sorted
+func prepareItemsForDisplay(items: Array) -> Array:
+	var byId := {}
+	var result := []
+	for item in items:
+		if not _isItemAvailableForDisplay(item) or byId.has(item.getId()):
+			continue
+		byId[item.getId()] = item
+		result.append(item)
+	for itemId in ALWAYS_VISIBLE_ITEM_IDS:
+		if byId.has(itemId):
+			continue
+		var it: ItemData = ItemsManager.getInstance().getItemInventory(itemId)
+		byId[itemId] = it if it else ItemData.create(itemId, 0, -1)
+		result.append(byId[itemId])
+	return sortItems(result)
+
+
+static func _displayId(item) -> int:
+	return item.getId() if item is ItemData else item.itemId
+
+
+func sortItems(items: Array) -> Array:
+	var original := {}
+	for i in items.size():
+		original[_displayId(items[i])] = i
+	var out := items.duplicate()
+	ItemsManager._stableSort(out, func(a, b):
+		var ia := DISPLAY_ORDER_ITEM_IDS.find(_displayId(a))
+		var ib := DISPLAY_ORDER_ITEM_IDS.find(_displayId(b))
+		ia = ia if ia >= 0 else 999999
+		ib = ib if ib >= 0 else 999999
+		return (ia - ib) if ia != ib else original[_displayId(a)] - original[_displayId(b)])
+	return out
+
+
+## rows x ITEM_HEIGHT + the original height (none when the last row has one item: the tab sits next to it)
+func updateHeightImageBg(numItems: int) -> void:
+	var numRow := ceili(numItems / float(MAX_ITEM_DISPLAY))
+	var h := imageBgHeightOri
+	_optimizeLayout = false
+	if numRow >= 1 and numItems % MAX_ITEM_DISPLAY == 1:
+		h = 0
+		_optimizeLayout = true
+	imageBg.size.y = numRow * ITEM_HEIGHT + h
+	_layoutShowAndHide()
+
+
+func updatePos(reset: bool) -> void:
+	if reset:
+		updateHeightImageBg(listSkills.size() + 1)
+		if not _isShowing:
+			show_(func(): updatePos(true))
+		else:
+			var numRow := ceili((listSkills.size() + 1) / float(MAX_ITEM_DISPLAY))
+			if numRow == 1:
+				_setBgOpacity(0)
+				showAndHide.visible = false
+			else:
+				_setBgOpacity(1.0)
+				showAndHide.visible = true
+	layoutItems()
+
+
+## the item started: its "using" ring runs, the amount goes down
+func startUsingItem(itemID: int) -> void:
+	var b: ButtonItemSkill = getSkillById(itemID)
+	if b and b.item and not b.item.isUsing():
+		b.item.startCountdown(ItemSkill.TypeCountDown.Using)
+		b.item.use()
+		ItemsManager.getInstance().addItemInventoryAmount(itemID, -1)  # game.userData.removeItemFromInventory
+
+
+func canUseItem(itemID: int) -> bool:
+	var b: ButtonItemSkill = getSkillById(itemID)
+	return b != null and b.item != null and not b.item.isUsing()
+
+
+func EnableItem(itemID: int, b: bool) -> void:
+	var s: ButtonItemSkill = getSkillById(itemID)
+	if s:
+		s.setEnableItem(b)
+
+
+func disableListItem(ids: Array) -> void:
+	for id in ids:
+		EnableItem(id, false)
+
+
+func setEnableAllSkillBuff(b: bool) -> void:
+	for s in listSkills:
+		if s and ItemsManager.getInstance().checkFreemodeBuffItem(s.itemId):
+			s.setEnableItem(b)
+
+
+func setSpeedUpEnabled(enabled: bool) -> void:
+	EnableItem(ID.SPEED_UP, enabled)
+
+
+func checkAutoUseAllSkillBuff() -> void:
+	for s in listSkills:
+		if s and ItemsManager.getInstance().checkFreemodeBuffItem(s.itemId) and s.isAutoUse:
+			s.useItem(true)
+			return
+
+
+func lockAll(b: bool) -> void:
+	for s in listSkills:
+		if s:
+			s.updateLock(b)
+
+
+func setVisibleItems(v: bool) -> void:
+	for s in listSkills:
+		if is_instance_valid(s):
+			s.visible = v
+	if btnQuickBuy:
+		btnQuickBuy.visible = v
+
+
+func blockAllSkillBomb(b: bool) -> void:
+	for s in listSkills:
+		if s and (s.itemId == ID.BOMB or s.itemId == ID.BOMB_5):
+			s.setEnableItem(b)
+
+
+func blockItem(id: int, b: bool) -> void:
+	EnableItem(id, b)
+
+
+## coolDown(itemID): the cooldown ring starts (an empty item is removed or reset instead)
+func coolDown(itemID: int) -> void:
+	var s: ButtonItemSkill = getSkillById(itemID)
+	if s == null:
+		return
+	coolDownTimeMap[itemID] = Time.get_ticks_msec()
+	if s.item:
+		if s.getAmount() <= 0:
+			_handleDepletedItem(s)
+			return
+		s.item.remainTime = 0
+		EnableItem(itemID, true)
+		s.item.startCountdown(ItemSkill.TypeCountDown.Cooldown)
+
+
+## TODO(GĐ2): buy tips after the last tracker / speed up
+func updateItemSkillAfterUsed(itemId: int) -> void:
+	var s: ButtonItemSkill = getSkillById(itemId)
+	if s:
+		if (s.itemId == ID.BOMB or s.itemId == ID.BOMB_5) and s.item:
+			s.item.use()
+		if s.getAmount() <= 0:
+			_handleDepletedItem(s)
+
+
+func _removeSkillWidget(s: ButtonItemSkill, updateLayout: bool = true) -> void:
+	listSkills.erase(s)
+	s.queue_free()
+	if updateLayout:
+		updatePos(true)
+
+
+func _handleDepletedItem(s: ButtonItemSkill) -> void:
+	if s == null:
+		return
+	s.setQuantity(0)
+	s.enableAutoUse(false)
+	if isAlwaysVisibleItem(s.itemId):
+		s.setEnableItem(true)
+		return
+	_removeSkillWidget(s)
+
+
+func getSkillById(id: int) -> ButtonItemSkill:
+	for s in listSkills:
+		if is_instance_valid(s) and s.itemId == id:
+			return s
+	return null
+
+
+func skipGameLoopUsingSkillItem() -> void:
+	for s in listSkills:
+		if is_instance_valid(s) and s.item:
+			s.item.stopCountdown()
+
+
+## opacity 0 hides only the panel (cascade off), the items stay
+func _setBgOpacity(a: float) -> void:
+	imageBg.self_modulate.a = a
+
+
+## show: the panel slides down to its place (EaseExponentialOut 0.7 s)
+func show_(callback: Callable = Callable()) -> void:
+	_isShowing = true
+	updateStatus()
+	lockAll(false)
+	setVisibleItems(true)
+	_slideTo(_posY, callback)
+
+
+## hide: it slides up by its extra height so only the tab row stays
+func hide_() -> void:
+	_isShowing = false
+	updateStatus()
+	lockAll(true)
+	setVisibleItems(false)
+	var dy := maxf(imageBg.size.y - imageBgHeightOri, 0)
+	_slideTo(_posY - dy, Callable())
+
+
+func _slideTo(y: float, callback: Callable) -> void:
+	if _moveTween and _moveTween.is_valid():
+		_moveTween.kill()
+	_moveTween = imageBg.create_tween()
+	_moveTween.tween_property(imageBg, "position:y", y, 0.7).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+	if callback.is_valid():
+		_moveTween.tween_callback(callback)
+
+
+func updateStatus() -> void:
+	iconShowAndHide.flip_v = _isShowing
+
+
+func updateItemFactor() -> void:
+	for s in listSkills:
+		s.updateItemFactor()
+
+
+func canChangSuperMode() -> bool:
+	for s in listSkills:
+		if not s.canChangSuperMode():
+			return false
+	return true
+
+
+func addItemQuantity(itemID: int, amount: float) -> void:
+	var s: ButtonItemSkill = getSkillById(itemID)
+	if s:
+		s.item.setQuantity(s.item.quantity + amount)
+		s.refreshAvailability()
+	else:
+		addNewSkillItem(itemID, amount)
+
+
+func _onBtnQuickBuyClick() -> void:
+	PopupManager.showPopupUnavailable()  # TODO(GĐ3): MedalShopModule quick buy
+
+
+## updateItems: sync the buttons with the inventory (new ones added, gone ones removed)
+func updateItems() -> void:
+	var items := prepareItemsForDisplay(ItemsManager.getInstance().getItemsInventoryByCategory(ItemConstants.CATEGORY.FREEMODE, false))
+	var desired := {}
+	for it in items:
+		desired[it.getId()] = true
+		var s: ButtonItemSkill = getSkillById(it.getId())
+		if s:
+			s.item.setQuantity(it.getAmount())
+			s.refreshAvailability()
+		else:
+			addNewSkillItem(it.getId(), it.getAmount(), true)
+	for s in listSkills.duplicate():
+		if s and s.itemId == ID.AUTO_SHOOT:
+			continue
+		if not desired.has(s.itemId):
+			_removeSkillWidget(s, false)
+	listSkills = sortItems(listSkills)
+	updatePos(true)
+
+
+## a new button; it resumes the cooldown that was running when it was removed
+func addNewSkillItem(itemID: int, amount: float, skipLayout: bool = false) -> void:
+	if amount <= 0 and not isAlwaysVisibleItem(itemID):
+		return
+	var s := createItem(ItemData.create(itemID, amount))
+	imageBg.add_child(s)
+	listSkills.append(s)
+	listSkills = sortItems(listSkills)
+	if not skipLayout:
+		updatePos(true)
+	var start: int = coolDownTimeMap.get(itemID, 0)
+	if start <= 0:
+		return
+	var remain := s.item.coolDownTime - (Time.get_ticks_msec() - start) / 1000.0
+	if remain > 0:
+		s.item.startCountdown(ItemSkill.TypeCountDown.Cooldown, remain)
+
+
+func turnOffAllAutoUse() -> void:
+	for s in listSkills:
+		if s:
+			s.enableAutoUse(false)
+
+
+func haveSkillBuffAutoUse() -> bool:
+	for s in listSkills:
+		if s and ItemsManager.getInstance().checkFreemodeBuffItem(s.itemId) and s.isAutoUse:
+			return true
+	return false
+
+
+func itemsIsAutoUse(itemIds: Array) -> bool:
+	for s in listSkills:
+		if itemIds.has(s.itemId) and s.isAutoUse:
+			return true
+	return false
+
+
+func activeItem(itemId: int) -> void:
+	for s in listSkills:
+		if s and s.getItemID() == itemId:
+			s.active()
+
+
+func deactiveItem(itemId: int) -> void:
+	for s in listSkills:
+		if s and s.getItemID() == itemId:
+			s.deactive()
+
+
+func jellyImageBg() -> void:
+	imageBg.pivot_offset = Vector2(imageBg.size.x * 0.5, 0)
+	var t := imageBg.create_tween()
+	t.tween_property(imageBg, "scale", Vector2(1.07, 0.93), 5 / 30.0)
+	t.tween_property(imageBg, "scale", Vector2(0.96, 1.04), 4 / 30.0)
+	t.tween_property(imageBg, "scale", Vector2.ONE, 3 / 30.0)

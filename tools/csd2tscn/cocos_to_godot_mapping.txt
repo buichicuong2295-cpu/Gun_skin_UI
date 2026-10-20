@@ -1,0 +1,49 @@
+COCOS → GODOT MAPPING (SUMMARY)
+
+=== 1. NODE2D (GAME OBJECT) ===
+anchorPoint → pivot_offset
+position → position
+rotation → rotation_degrees
+scale → scale
+opacity → modulate.a
+zOrder → z_index
+visible → visible
+
+SETUP:
+pivot_offset = size * anchorPoint
+position = cocos_position
+
+=== 2. SIZE ===
+Cocos: contentSize
+Godot:
+- Sprite2D → texture.get_size()
+- Control → size
+
+=== 3. POSITION RULE ===
+If pivot_offset set correctly:
+→ position giữ nguyên (không cần offset lại)
+
+=== 4. PARENT / CHILD ===
+Cocos: anchor ảnh hưởng child
+Godot: pivot không ảnh hưởng child
+
+=== 5. UI (CONTROL) ===
+anchorPoint → pivot_offset
+position → offset
+align màn hình → anchor (0 → 1)
+
+CENTER UI:
+anchor_left/right = 0.5
+anchor_top/bottom = 0.5
+offset = -size / 2
+
+=== 6. KHÁC BIỆT ===
+- Cocos: (0,0) bottom-left
+- Godot: (0,0) top-left
+- Cocos anchor ảnh hưởng position
+- Godot tách pivot và position
+
+=== 7. BEST PRACTICE ===
+pivot_offset = size * anchorPoint
+position = cocos_position
+rotation_degrees = cocos_rotation

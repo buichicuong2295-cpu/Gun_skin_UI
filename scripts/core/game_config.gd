@@ -1,0 +1,56 @@
+## GC — ported subset of gc.* (src/gamemgr/GameConfig.js, src/config/ServerConfig.js)
+## Server is chosen by res://config_env.json {"ServerConnect": "local|dev|sandbox|live|happy", "UserId": 123}
+## (gitignored). Missing file -> local, same as the Cocos win simulator (ServerConfig.js). Never defaults to live.
+class_name GC
+extends RefCounted
+
+const CLIENT_VERSION := 332
+const SERVER_INFO_EXP := 3  # minutes
+
+const SERVER_LOCAL := 0
+const SERVER_DEV := 1
+const SERVER_SANDBOX := 2
+const SERVER_LIVE := 3
+const SERVER_HAPPY := 4
+const SERVER_NAMES := {"local": SERVER_LOCAL, "dev": SERVER_DEV, "sandbox": SERVER_SANDBOX, "live": SERVER_LIVE, "happy": SERVER_HAPPY}
+
+## gc.DEFAULT_LANGUAGE (LanguageType). Build-time market; Localization.changeLanguage updates it like JS.
+static var DEFAULT_LANGUAGE: int = LangsConfig.VN
+## langs_config entry of the build market (packageName, resPath, currency...)
+static var MARKET: Dictionary = LangsConfig.CONFIG[LangsConfig.VN]
+
+static var SERVER_ID: int = SERVER_LOCAL
+## Login-with-ID for local server (IDLoginLayer)
+static var LOGIN_USER_ID: int = 0
+## config_env.json "PacketLog": true -> Net writes every packet to user://packets.log (packet parity, plan §5)
+static var PACKET_LOG := false
+
+
+static func loadEnv() -> void:
+	var path := "res://config_env.json"
+	if not FileAccess.file_exists(path):
+		return
+	var data = JSON.parse_string(FileAccess.get_file_as_string(path))
+	if data is Dictionary and SERVER_NAMES.has(data.get("ServerConnect", "")):
+		SERVER_ID = SERVER_NAMES[data["ServerConnect"]]
+	if data is Dictionary:
+		LOGIN_USER_ID = int(data.get("UserId", 0))
+		PACKET_LOG = bool(data.get("PacketLog", false))
+
+
+static func isLocal() -> bool:
+	return SERVER_ID == SERVER_LOCAL
+
+
+static func isLive() -> bool:
+	return SERVER_ID == SERVER_LIVE
+
+
+## resPath "res_vn/" -> res://assets/markets/vn/<rel> (several markets share res_gl/)
+static func marketPath(rel: String, lang_config: Dictionary = MARKET) -> String:
+	return "res://assets/markets/%s/%s" % [lang_config["resPath"].trim_prefix("res_").trim_suffix("/"), rel]
+
+
+## gc.getClientVersion: packageName.appVersion-scriptVersion
+static func getClientVersion() -> String:
+	return "%s.%s-%s" % [MARKET["packageName"], ProjectSettings.get_setting("application/config/version", "0"), "godot"]

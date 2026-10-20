@@ -1,0 +1,222 @@
+## LobbyModule — ported subset of src/game/lobby/LobbyModule.js: user info (USER_INFO_REQ) and gun list (CONSTANTS)
+## On the first user info after login the lobby screen opens (cmdReceiveUserInfo -> _checkNewAccount -> LOBBY).
+class_name LobbyModule
+extends RootNetworkHandler
+
+static var _inst: LobbyModule = null
+
+## LobbyModule._data (constants from CONSTANTS: evtFreemodeFishID, PEGASUS_MAP_ID, ...)
+var _data := {}
+
+## myUserInfo (UserInfo.js subset)
+var myUserInfo := {"userId": 0, "userName": "", "level": 0, "exp": 0, "gold": 0.0, "ticket": 0, "avatar": "",
+	"medal": 0.0, "snsName": "", "levelReborn": 0, "countryCode": ""}
+
+
+static func getInstance() -> LobbyModule:
+	if _inst == null:
+		_inst = LobbyModule.new()
+	return _inst
+
+
+func onGameMessage(id: int, data: PackedByteArray) -> bool:
+	match id:
+		PacketId.USER_INFO_REQ:
+			cmdReceiveUserInfo(CmdLobbyGetUserInfo.new(data))
+			return true
+		PacketId.CONSTANTS:
+			onConstantsResponse(ConstantsResponse.new(data))
+			return true
+		ProtoCmd.INVENTORY_LIST:
+			cmdReceiveInventory(Proto.decode("inventory.ResponseInventoryList", InPacket.new(data).getFlatBuffer()))
+			return true
+		ProtoCmd.ITEM_CONSTANT_INFO:
+			onItemInfoResponseNew(Proto.decode("item.ResponseItemsConsts", InPacket.new(data).getFlatBuffer()))
+			return true
+	return false
+
+
+func sendUpdateInventory() -> void:
+	sendPacketId(ProtoCmd.INVENTORY_LIST)
+
+
+func sendItemInfoRequest() -> void:
+	sendProtobuf(ProtoCmd.ITEM_CONSTANT_INFO)
+
+
+## cmdReceiveInventory(ResponseInventoryList): consumables (quantity) and timed items (remain seconds)
+## TODO(GĐ3): red dot on new items, vip coupons, skin state, bullet reset / room refresh while in a room
+func cmdReceiveInventory(r: Dictionary) -> void:
+	_data["levelUnlockInventory"] = r.get("levelUnlockFt", 0)
+	var im := ItemsManager.getInstance()
+	im.clear()
+	for item in r.get("simpleItems", []):
+		im.addItemInventory(item["itemId"], ItemData.create(item["itemId"], item.get("quantity", 0), -1), true)
+	var now := SystemModule.getInstance().getTimeServer() / 1000.0
+	for item in r.get("expiredItems", []):
+		im.addItemInventory(item["itemId"], ItemData.create(item["itemId"], 0, item.get("expiredSec", 0) - now), true)
+	_receivedInventory = true
+	EventBus.dispatchCustomEvent(CustomEvent.INVENTORY_UPDATED, -1)
+
+
+var _receivedInventory := false
+## DataLobbyModule._inventoryItemsMap (InventoryItem: action / time / val1..3 / cooldown / expiredTime), game items, buffs
+var _inventoryItemsMap := {}
+var _listGameItems := []
+var _buffItemMap := {}
+
+
+## onItemInfoResponseNew(ResponseItemsConsts)
+## TODO(GĐ3): interact menu refresh, ItemsManager.updateConfig, vip coupon data, buff id -> fish id map
+func onItemInfoResponseNew(r: Dictionary) -> void:
+	_inventoryItemsMap.clear()
+	for inv in r.get("inventories", []):
+		var skill: Dictionary = inv.get("skill", {})
+		var vals: Array = skill.get("doubleVal", [])
+		_inventoryItemsMap[inv["itemId"]] = {"itemId": inv["itemId"], "action": skill.get("action", 0),
+			"time": skill.get("time", 0), "extraValues": vals, "val1": vals[0] if vals.size() > 0 else 0.0,
+			"val2": vals[1] if vals.size() > 1 else 0.0, "val3": vals[2] if vals.size() > 2 else 0.0,
+			"cooldown": skill.get("cooldown", 0), "expiredTime": inv.get("expiredTime", 0.0)}
+	_listGameItems = r.get("items", [])
+	for b in r.get("buffs", []):
+		_buffItemMap[b.get("id", 0)] = b
+
+
+## getData().getInventoryItem(id): the InventoryItem fields, or {} when the server sent none
+func getInventoryItem(id: int) -> Dictionary:
+	return _inventoryItemsMap.get(id, {})
+
+
+func getBuffItemMap() -> Dictionary:
+	return _buffItemMap
+
+
+func reqGetUserInfo() -> void:
+	sendPacketId(PacketId.USER_INFO_REQ)
+
+
+func cmdReceiveUserInfo(cmd: CmdLobbyGetUserInfo) -> void:
+	myUserInfo.merge(cmd.userInfo, true)
+	UserData.currentUserId = cmd.userInfo["userId"]
+	SystemManager.hideProcessing()
+	callDelegates(&"onUserInfo", myUserInfo)
+	EventBus.dispatchCustomEvent(CustomEvent.PROFILE_UPDATED, myUserInfo)
+	if ScreenMgr.getCurScreenId() == ScreenMgr.SCREEN_ID.LOGIN:
+		ScreenMgr.viewScreenById(ScreenMgr.SCREEN_ID.LOBBY)
+
+
+func getMyUserInfo() -> Dictionary:
+	return myUserInfo
+
+
+## game.userData.checkResource(itemId, value): gem is `ticket`
+func checkResource(item_id: int, value: float) -> bool:
+	match item_id:
+		ItemUtils.ITEM_ID_GOLD:
+			return myUserInfo["gold"] >= value
+		ItemUtils.ITEM_ID_GEM:
+			return myUserInfo["ticket"] >= value
+		ItemUtils.ITEM_ID_MEDAL:
+			return myUserInfo["medal"] >= value
+	return false
+
+
+## onConstantsResponse: the ConstantsResponse fields are kept in _data (DataLobbyModule subset)
+## TODO(GĐ2): gunByLevel, daily support, slot three, event16 theme, pegasus broadcast, minigame menu
+func onConstantsResponse(response: ConstantsResponse) -> void:
+	_data.merge(response.values, true)
+	_data["namingCnt"] = response.namingCnt
+	_data["renamePrice"] = response.namingPrice
+	_data["dailySupportRemain"] = response.dailySupportRemain
+	RoomModule.getInstance().updateGunList(response.gunList)
+	RoomModule.getInstance().updateGunByLevel(response.gunByLevel)
+	var nb: int = response.values.get("NUM_BOUNCING_PIRANHA", -1)
+	if nb >= 0 and nb <= 3:
+		Bullet.BULLET_PIRANHA_MAX_BOUNCING = nb  # PhysicConstant.BULLET_PIRANHA_MAX_BOUNCING
+	MapSagaModule.getInstance().setTrialMapId(response.values["TRIAL_MAP_ID"])
+	MapSagaModule.getInstance().setTrialMapCount(response.values["TRIAL_MAP_COUNT"])
+
+
+## LobbyReceivePacket.js CmdLobbyGetUserInfo
+class CmdLobbyGetUserInfo extends InPacket:
+	var userInfo := {}
+	var currTime := 0
+
+	func readData() -> void:
+		var u := {}
+		u["userId"] = getInt()
+		u["userName"] = getString()
+		u["level"] = getInt()
+		u["exp"] = getInt()
+		u["gold"] = getDouble()
+		currTime = getInt()
+		u["ticket"] = getInt()
+		u["avatar"] = getString()
+		u["isRegister"] = getBool()
+		u["medal"] = getDouble()
+		u["accountdate"] = getInt()
+		u["snsName"] = getString()
+		u["levelReborn"] = getInt()
+		u["expBuff"] = getInt() / 100.0
+		u["accountPaymentId"] = getString()
+		u["countryCode"] = getString()
+		u["convertGross"] = getDouble()
+		u["orgAvatar"] = getString()
+		u["portalId"] = getDouble()
+		u["fullSocialId"] = getString()
+		u["segmentPU"] = getString()
+		userInfo = u
+
+
+## LobbyReceivePacket.js ConstantsResponse; every named field goes to `values` (field order = wire format)
+class ConstantsResponse extends InPacket:
+	var namingCnt := 0
+	var namingPrice := 0
+	var dailySupportRemain := 0
+	var gunList: Array = []
+	var gunByLevel := {}
+	var values := {}
+
+	func readData() -> void:
+		namingCnt = getByte()
+		namingPrice = getInt()
+		dailySupportRemain = getShort()
+		var gunCnt := getByte()
+		for i in gunCnt:
+			var gun_id := getInt()
+			gunList.append({"gunID": gun_id, "gunPower": getInt()})
+		for k in ["MINIGAME2_DAILY_GIFT_SEND", "MINIGAME2_DAILY_GIFT_RECEIVED", "MINIGAME2_DAILY_GOLD_SEND",
+				"MINIGAME2_DAILY_GOLD_RECEIVED", "MINIGAME3_DAILY_GIFT_RECEIVED", "MINIGAME3_DAILY_GIFT_SEND",
+				"MINIGAME3_LIMIT_LEVEL", "MINIGAME1_LIMIT_LEVEL", "MINIGAME2_LIMIT_LEVEL"]:
+			values[k] = getInt()
+		values["MINIGAME_PENALTY_LIMIT_LEVEL"] = 0
+		for k in ["tutorialLimitedLevel", "mg4LimitLevel", "evtFreemodeFishID", "evtWheelTicket", "WheelGold",
+				"WheelTicket", "MINIGAME5_LIMIT_LEVEL", "MINIGAME5_DAILY_GIFT_SEND", "MINIGAME5_DAILY_GIFT_RECEIVED"]:
+			values[k] = getInt()
+		values["SLOT_THREE_AVAILABLE"] = getBool()
+		values["BINGO_TIME_EACH_NUMBER"] = getInt() / 1000.0  # BingoScene.TIME_EACH_NUMBER
+		values["PEARL_FROM_GOLD"] = getInt()
+		values["EVENT16_THEME"] = getByte()
+		values["NUM_BOUNCING_PIRANHA"] = getByte()
+		values["MIN_PRICE_ZLP_CONFIRM"] = getInt()
+		values["PEGASUS_MAP_ID"] = getInt()
+		values["PEGASUS_ID"] = getInt()
+		values["PEGASUS_NEXT_SEC"] = getDouble()
+		values["TRIAL_MAP_ID"] = getInt()
+		values["TRIAL_MAP_COUNT"] = getInt()
+		readGunByLevel()
+		values["MIN_GOLD_MINIGAME"] = getInt()
+		values["MIN_GEM_MINIGAME"] = getInt()
+		values["MAX_DECREASE_ITEM_PERCENT"] = getInt()
+		var antiBombFishSize := getByte()
+		var ids := []
+		for i in antiBombFishSize:
+			ids.append(getInt())
+		values["ANTI_BOMB_FISH_IDS"] = ids
+
+	func readGunByLevel() -> void:
+		gunByLevel = {}
+		var n := getByte()
+		for i in n:
+			var gunPower := getInt()
+			gunByLevel[gunPower] = getInt()

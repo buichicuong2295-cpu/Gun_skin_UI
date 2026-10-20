@@ -1,0 +1,56 @@
+## LoginManager — ported core of src/login/LoginManager.js (login by id, requestAfterLogin, logout)
+## Portal / Facebook / Google / Apple logins come with the SDK work (GĐ6).
+## Flow: loginWithID -> connect + handshake + LOGIN (LoginNetworkManager) -> requestAfterLogin -> USER_INFO -> LOBBY
+class_name LoginManager
+extends RefCounted
+
+static var _inst: LoginManager = null
+
+
+static func getInstance() -> LoginManager:
+	if _inst == null:
+		_inst = LoginManager.new()
+		LoginNetworkManager.getInstance().addDelegate(_inst)
+	return _inst
+
+
+static func loginWithID(id: int) -> void:
+	getInstance()
+	UserData.currentUserId = id
+	SystemManager.showProcessing(Localization.text("TXT_CONNECTING_SERVER"))
+	LoginNetworkManager.getInstance().loginWithID(id)
+
+
+# ──────────────────────── LoginNetworkManager delegate ────────────────────────
+
+func onLoginResponse(_response: InPacket) -> void:
+	requestAfterLogin()
+
+
+func onLoginFailed(msg: String) -> void:
+	SystemManager.hideProcessing()
+	push_warning("[LoginManager] login failed: " + msg)
+	PopupManager.popupInform(Localization.text("TXT_CONNECT_SERVER_FAIL") if msg.contains("Connect") else msg, "emo_11.png")
+
+
+func onBanNotify(r: LoginPackets.BanNotifyResponse) -> void:
+	SystemManager.hideProcessing()
+	PopupManager.popupInform(r.reason, "emo_11.png")
+
+
+## requestAfterLogin (POC subset: the rest of the list is added with each module)
+func requestAfterLogin() -> void:
+	SystemManager.showProcessing(Localization.text("TXT_LOADING_PROFILE"))
+	SystemModule.getInstance().sendGetTimeServer()
+	SystemModule.getInstance().sendGameFunctionsRequest()
+	LobbyModule.getInstance().sendItemInfoRequest()
+	LobbyModule.getInstance().sendUpdateInventory()
+	LobbyModule.getInstance().reqGetUserInfo()
+	FishConfigManager.getInstance().loadConfig()
+	MapSagaNetworkHandler.getInstance().sendMapSagaInfoRequest()
+
+
+func logout() -> void:
+	LoginNetworkManager.getInstance().sendLogoutRequest()
+	Net.disconnectServer()
+	ScreenMgr.viewScreenById(ScreenMgr.SCREEN_ID.LOGIN)

@@ -1,0 +1,31 @@
+## Main — boot scene (replaces main.js + the cc.game.onStart flow): registers module handlers on Net and the screens
+## on ScreenMgr, then opens LOGIN.
+## Screens so far: LOGIN (LoginScene), LOBBY (LobbyLayer, early subset), ROOM_* (RoomScene core).
+extends Node
+
+const ROOM_SCREENS := [ScreenMgr.SCREEN_ID.ROOM_NORMAL, ScreenMgr.SCREEN_ID.ROOM_VIP, ScreenMgr.SCREEN_ID.ROOM_VIP_ROYAL,
+	ScreenMgr.SCREEN_ID.ROOM_AQUARIUM, ScreenMgr.SCREEN_ID.ROOM_DRAGON_PALACE]
+
+
+func _ready() -> void:
+	for h in [LoginNetworkManager.getInstance(), SystemModule.getInstance(), LobbyModule.getInstance(), RoomModule.getInstance(),
+			MapSagaNetworkHandler.getInstance(), MemberShipModule.getInstance(), JackpotInfo.getInstance()]:
+		Net.addHandler(h)
+	LoginManager.getInstance()
+
+	ScreenMgr.registerScreen(ScreenMgr.SCREEN_ID.LOGIN, func(): return LoginScene.new())
+	ScreenMgr.registerScreen(ScreenMgr.SCREEN_ID.LOBBY, func(): return LobbyLayer.new())
+	# every room type opens RoomScene until the VIP / aquarium / dragon palace scenes are ported
+	for id in ROOM_SCREENS:
+		ScreenMgr.registerScreen(id, func(): return RoomScene.new())
+	Net.disconnected.connect(_onDisconnected)
+
+	ScreenMgr.viewScreenById(ScreenMgr.SCREEN_ID.LOGIN)
+
+
+## lost connection after login: back to the login screen (full reconnect flow comes with NetworkConnector port)
+func _onDisconnected() -> void:
+	if ScreenMgr.getCurScreenId() != ScreenMgr.SCREEN_ID.LOGIN:
+		SystemManager.hideProcessing()
+		ScreenMgr.viewScreenById(ScreenMgr.SCREEN_ID.LOGIN, func():
+			PopupManager.inform(Localization.text("TXT_DISCONNECTED"), Emoticon.random(Emoticon.GROUP_NEGATIVE)))

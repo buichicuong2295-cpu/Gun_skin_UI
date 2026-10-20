@@ -2,7 +2,7 @@
 ## MedalShopEquipmentsTab / MedalShopFishSkinTab): a vertical list (ccui.ListView -> ScrollList) of rows of 3
 ## MedalShopItemUI (left / centre / right of the row), filtered and sorted per tab.
 ## Zero-size node anchored at the list's top centre (JS anchor (0.5, 1)); setListSize gives width / height.
-## TODO(GĐ3): free gift item + clam slot of the items tab (DailyModule), scroll-to-item animation.
+## TODO(GĐ3): clam slot of the items tab (MedalShopClamSlot + DailyHUD opening animation).
 class_name MedalShopTab
 extends Control
 
@@ -97,6 +97,24 @@ static func _itemIdOf(key: String) -> int:
 	return -1
 
 
+## MedalShopItemsTab.addFreeGiftItem: the free online gold as an item (id = ITEM_ID.ONLINE_REWARD)
+func addFreeGiftItem(items: Array) -> Array:
+	if kind != MedalShopData.Tab.ITEMS:
+		return items
+	var info := DailyModuleData.getInstance().getDailyOnlineReward()
+	if info == null:
+		return items
+	var item := MedalShopData.Item.new()
+	item.setId(ItemConstants.ITEM_ID.ONLINE_REWARD)
+	item.setItemId(ItemConstants.ITEM_ID.ONLINE_REWARD)
+	item.setPrice(0)
+	item.setAmount(info.getGold())
+	item.setAvailableTime(info.getRemainTime() + TimeUtil.now())
+	items = items.duplicate()
+	items.append(item)
+	return items
+
+
 func clearItems() -> void:
 	_items = []
 	_itemRowIndices = {}
@@ -109,9 +127,13 @@ func reloadItems(items: Array) -> void:
 		reloadItems.call_deferred(items)
 		return
 	clearItems()
-	items = sortItems(items)
+	items = sortItems(addFreeGiftItem(items))
+	var hasOnlineReward := false
 	for it in items:
 		var itemId: int = it.getItemId()
+		if itemId == ItemConstants.ITEM_ID.ONLINE_REWARD:
+			if hasOnlineReward:
+				continue
 		var config := ItemsManager.getInstance().getItemConfig(itemId)
 		if config == null or not checkItem(itemId):
 			continue
@@ -130,7 +152,11 @@ func reloadItems(items: Array) -> void:
 		item.setAttDescription(InventoryUtils.getAttributesDescription(config))
 		item.setHavePopupConfirm(false)
 		item.syncData()
-		item.setRedDotVisisble(it.haveRedDot(_level))
+		if itemId == ItemConstants.ITEM_ID.ONLINE_REWARD:
+			hasOnlineReward = true
+			item.setRedDotVisisble(it.getCountdown() <= 0)
+		else:
+			item.setRedDotVisisble(it.haveRedDot(_level))
 		_items.append(item)
 	var w := MedalShopItemUI.SIZE.x * N_PER_ROW + DX * (N_PER_ROW - 1)
 	var row: Control = null

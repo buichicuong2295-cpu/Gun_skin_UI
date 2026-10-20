@@ -101,7 +101,7 @@ func syncData() -> void:
 
 func _onBtnItemClicked() -> void:
 	if _id == ItemConstants.ITEM_ID.ONLINE_REWARD:
-		PopupManager.showPopupUnavailable()  # TODO(GĐ3): DailyModule.sendClaimOnlineRewardReq()
+		DailyModule.getInstance().sendClaimOnlineRewardReq()
 		return
 	if _havePopup and _price > 0:
 		_showPopupConfirm()
@@ -211,6 +211,17 @@ func setIcon(icon: String) -> void:
 			return
 	if icon != "":
 		Utility.reloadImageTexture(img, icon)
+	if _id == ItemConstants.ITEM_ID.ONLINE_REWARD:
+		addBlinkBlinkEffect()
+
+
+## sparkles on the free gift icon
+func addBlinkBlinkEffect() -> void:
+	var img: Control = ui("_imageIcon")
+	var p := UIUtils.addParticleEffect(self, Res.blink_plist, Vector2.ZERO)
+	if p:
+		p.position = InventoryItemUI._anchorCenter(img) + (img.get_parent() as Control).position
+		p.z_index = 1
 
 
 func getIcon() -> Control:

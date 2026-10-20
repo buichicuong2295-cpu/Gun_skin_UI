@@ -46,6 +46,7 @@ func requestAfterLogin() -> void:
 	QuestModule.getInstance().sendQuestListRequest()
 	MailModule.getInstance().sendGetMailsRequest()
 	MedalShopModule.getInstance().sendMedalShopInfoRequest(MedalShopData.FROM_LOGIN)
+	DailyModule.getInstance().sendDailyRewardInfoRequest()
 	LobbyModule.getInstance().sendUpdateProfileUserInfo()
 	LobbyModule.getInstance().sendItemInfoRequest()
 	LobbyModule.getInstance().sendUpdateInventory()

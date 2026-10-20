@@ -78,6 +78,27 @@ func run() -> int:
 	if wings.size() > 0:
 		_check("time item: life time days = amount / 2", data.getItem(30004).getLifeTime() == 7 and data.getItem(30004).getAmount() == 1)
 
+	# daily: DAILY_REWARD_GET (online gold ready, one clam opening)
+	var dp := _packet(PacketId.DAILY_REWARD_GET)
+	dp.putByte(0)  # daily gifts
+	dp.putByte(0)  # reset dates
+	dp.putInt(2000)  # online gold
+	dp.putInt(now - 10)  # claim time (ready)
+	dp.putByte(2)
+	for c in [[9001, 2, now + 600, 3600], [9002, 1, 0, 7200]]:
+		dp.putInt(c[0])
+		dp.putByte(c[1])
+		dp.putInt(c[2])
+		dp.putInt(c[3])
+	dp.putInt(5)  # clam user level
+	dp.putByte(0)  # clam rewards
+	dp.putDouble(3)
+	dp.putInt(0)
+	_check("DAILY_REWARD_GET handled", DailyModule.getInstance().onGameMessage(PacketId.DAILY_REWARD_GET, dp.getData()))
+	var dd := DailyModuleData.getInstance()
+	_check("online reward ready", dd.getDailyOnlineReward() != null and dd.getDailyOnlineReward().canClaim() and dd.getDailyOnlineReward().getGold() == 2000)
+	_check("clam opening / disabled", dd.getClamInfoList().size() == 2 and dd.getClamInfoList()[0].getState() == DailyModuleData.CLAM_OPENING 		and dd.getClamInfoList()[1].getState() == DailyModuleData.CLAM_DISABLE and dd.getClamToShow().getId() == 9001)
+
 	var scene := Control.new()
 	scene.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	await get_tree().process_frame
@@ -89,8 +110,19 @@ func run() -> int:
 	if shop == null:
 		return _fail
 	var tab := shop._itemsTab
-	_check("items tab: freemode + shield", tab._items.size() == 4)
+	_check("items tab: freemode + shield + free gift", tab._items.size() == 5)
+	var gift := tab.getItemById(ItemConstants.ITEM_ID.ONLINE_REWARD)
+	_check("free gift: FREE, red dot", gift != null and gift.hasRedDot() and gift._price == 0)
 	_check("hot deal item first", tab._items[0].getId() == 30002 and tab._items[0]._hotDeal != null)
+	# claim the free gift: DAILY_ONLINE_CLAIM -> next claim in 1 h, gold flies to the frame
+	var oc := _packet(PacketId.DAILY_ONLINE_CLAIM)
+	oc.putByte(1)
+	oc.putDouble(1002000)
+	oc.putInt(2500)
+	oc.putInt(now + 3600)
+	DailyModule.getInstance().onGameMessage(PacketId.DAILY_ONLINE_CLAIM, oc.getData())
+	await get_tree().create_timer(0.3).timeout
+	_check("free gift claimed: countdown, no red dot", not gift.hasRedDot() and gift.ui("_textCountdown").visible and info["gold"] == 1002000)
 	var speed := tab.getItemById(30003)
 	_check("level 50 item locked", speed and speed.isLocked() and speed.ui("_nodeLock").visible)
 	var shield := tab.getItemById(30008)

@@ -140,6 +140,7 @@ func _build() -> void:
 	_btnTab.name = "tab_medal_shop"
 	_btnTab.setButtonNames("btn_tab_items", "btn_tab_equipment", "btn_tab_fish_skin")
 	add_child(_btnTab)
+	EventBus.addListenerToNode(self, DailyModule.EVENT_ONLINE_REWARD_CLAIMED, onClamOnlineReward)
 	# tip
 	_tip = GuiCallOut.create("", GuiCallOut.TYPE_TOP_RIGHT)
 	_tip.setFontSize(16 if GC.MARKET in [LangsConfig.CONFIG[LangsConfig.MM], LangsConfig.CONFIG[LangsConfig.TH]] else 20)
@@ -332,6 +333,31 @@ func updateReddot() -> void:
 	_btnTab.setReddotVisible(TripleButtonTab.TAB.LEFT, tabItems)
 	_btnTab.setReddotVisible(TripleButtonTab.TAB.MIDDLE, tabEquip)
 	_btnTab.setReddotVisible(TripleButtonTab.TAB.RIGHT, tabFish)
+
+
+## onClamOnlineReward(gold): coins fly to the gold frame, the free gift counts down again
+func onClamOnlineReward(reward) -> void:
+	spawnGold(int(reward))
+	updateOnlineRewardState()
+	updateReddot()
+
+
+func updateOnlineRewardState() -> void:
+	var info := DailyModuleData.getInstance().getDailyOnlineReward()
+	var item := getItemById(ItemConstants.ITEM_ID.ONLINE_REWARD)
+	if item and info:
+		item.setAmount(info.getGold())
+		item.setCountdown(info.getRemainTime())
+		item.setRedDotVisisble(info.getRemainTime() <= 0)
+
+
+func spawnGold(goldAmount: int) -> void:
+	var win := GameUtils.getWinSize(self)
+	var toPos := _frameGold.getIconPosition()
+	var n := goldAmount if goldAmount < 10 else 10 + floori(sqrt(sqrt(minf(goldAmount, 100000))))
+	ActionUtils.collectItems(self, "", GameUtils.getAnimFrames(ItemConstants.ITEM_ID.GOLD), n, win * 0.5, toPos,
+		Callable(), 1.0, null, Vector2(75, 75), func():
+			setGold(LobbyModule.getInstance().getMyUserInfo().get("gold", 0)))
 
 
 # ──────────────────────── Buy results ────────────────────────

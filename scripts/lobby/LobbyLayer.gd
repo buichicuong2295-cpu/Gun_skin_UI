@@ -81,6 +81,7 @@ func _ready() -> void:
 	refreshRedDotQuest()
 	refreshReddotInventory()
 	EventBus.addListenerToNode(self, MedalShopModule.EVENT_INFO_UPDATED, func(_v): refreshRedDotMedalShop())
+	EventBus.addListenerToNode(self, DailyModule.EVENT_REFRESH_RED_DOT, func(_v): refreshRedDotMedalShop())
 	refreshRedDotMedalShop()
 	_initEventMenu()  # event session: lobby event / feature menus (MenuLayer._initEventMenu / _initFeatureMenu)
 	_initFeatureMenu()
@@ -133,10 +134,12 @@ func onBtnMedalShopClicked() -> void:
 
 
 ## refreshRedDotMedalShop (MenuReddotBehavior)
-## TODO(GĐ3): || daily clam ready / free gift / UnlockFeatureData.checkRedDotFeature(FEATURE_ID.SHOP)
+## TODO(GĐ3): || UnlockFeatureData.checkRedDotFeature(FEATURE_ID.SHOP)
 func refreshRedDotMedalShop() -> void:
 	if hasUi("_imgReddotMedalShop"):
-		ui("_imgReddotMedalShop").visible = MedalShopData.getInstance().haveRedDot(int(LobbyModule.getInstance().getMyUserInfo().get("level", 0)))
+		var daily := DailyModuleData.getInstance()
+		var freeGift := daily.getDailyOnlineReward()
+		ui("_imgReddotMedalShop").visible = MedalShopData.getInstance().haveRedDot(int(LobbyModule.getInstance().getMyUserInfo().get("level", 0))) 			or daily.getClamReadyToClaim() != null or (freeGift != null and freeGift.canClaim())
 
 
 ## onBtnInventoryClicked: refresh the inventory, open it, clear the red dot

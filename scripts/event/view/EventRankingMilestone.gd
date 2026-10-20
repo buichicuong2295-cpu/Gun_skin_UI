@@ -14,7 +14,9 @@ var _username := ""
 ## the ranking popup that shows the reward hints (showItemHintAtNode)
 var hintHost: Object = null
 ## per-event differences: "rewards" Callable(info, rank) -> gifts (default info.getRewards()), "fontSize",
-## "color", "outline" [Color, size], "dx", "fit3" (shrink when more than 3 rewards), "hideGuildMedal"
+## "color", "outline" [Color, size], "dx", "fit3" (shrink when more than 3 rewards), "hideGuildMedal",
+## "itemSize" (item.setItemSize instead of the 0.575 scale), "bgScale" (addBackground scale, default 2), "maxCol",
+## "anchorX" (layoutHorizontal), "shortName" (Utility.shortName: 12 chars with rewards, else 25)
 var style := {}
 
 
@@ -68,7 +70,11 @@ func setInfo(info: EventUserRankingData, rank: int) -> void:
 	(ui("_txtUserName") as Label).text = _username
 	(ui("_txtScore") as Label).text = MeowUtils.formatNumber(info.getUserScore(), 4, true)
 	var rewardsFn: Callable = style.get("rewards", Callable())
-	_addReward(rewardsFn.call(info, rank) if rewardsFn.is_valid() else info.getRewards())
+	var rewards: Array = rewardsFn.call(info, rank) if rewardsFn.is_valid() else info.getRewards()
+	_addReward(rewards)
+	if style.get("shortName", false):
+		var n := 12 if rewards.size() > 0 else 25
+		(ui("_txtUserName") as Label).text = _username.substr(0, n) + "..." if _username.length() > n else _username
 
 
 func _addReward(rewards: Array) -> void:
@@ -90,7 +96,10 @@ func _addReward(rewards: Array) -> void:
 		var item := ItemCell.create()
 		item.setID(reward.getID())
 		item.setAmount(reward.getAmount())
-		item.scale = Vector2.ONE * 0.575 * k
+		if style.has("itemSize"):
+			item.setItemSize(style["itemSize"])
+		else:
+			item.scale = Vector2.ONE * 0.575 * k
 		LabelStyle.setFontSize(item._txtAmount, style.get("fontSize", 40))
 		item._refitAmount()
 		LabelStyle.setTextColor(item._txtAmount, style.get("color", Color("#fff9c5")))
@@ -102,10 +111,11 @@ func _addReward(rewards: Array) -> void:
 			if hintHost and is_instance_valid(hintHost):
 				hintHost.showHintAtNode(c.getID(), c.getImgItem(), style.get("hintOffset", 30)))
 		if _slotFrame != "":
-			item.addBackground(_slotFrame, 2)
+			item.addBackground(_slotFrame, style.get("bgScale", 2))
 		_rewards.append(item)
 		node.add_child(item)
-	EventUiUtils.layoutHorizontal(_rewards, Vector2.ZERO, style.get("dx", 85))
+	EventUiUtils.layoutHorizontal(_rewards, Vector2.ZERO, style.get("dx", 85), 0, -1, style.get("maxCol", 0),
+		style.get("anchorX", 0.5))
 
 
 func getMilestoneSize() -> Vector2:

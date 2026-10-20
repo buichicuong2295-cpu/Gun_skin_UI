@@ -151,3 +151,33 @@ static func setLocalZOrder(node: Node, z: int) -> void:
 		return a.get_meta(&"_lorder", 0) < b.get_meta(&"_lorder", 0))
 	for i in kids.size():
 		p.move_child(kids[i], i)
+
+
+## playCCSAnimX(delay, callback, repeat, speed): play a converted ccs timeline `repeat` times (<= 0: forever) at
+## `speed`, then the callback
+static func playTimeline(node: BaseNode, animName: String, repeat: int = 1, speed: float = 1.0,
+		callback: Callable = Callable()) -> void:
+	var ap := node._action
+	if ap == null or not ap.has_animation(animName):
+		if callback.is_valid():
+			callback.call()
+		return
+	ap.get_animation(animName).loop_mode = Animation.LOOP_LINEAR if repeat <= 0 else Animation.LOOP_NONE
+	var left := [repeat]
+	if ap.has_meta(&"_tl_cb"):
+		var old: Callable = ap.get_meta(&"_tl_cb")
+		if ap.animation_finished.is_connected(old):
+			ap.animation_finished.disconnect(old)
+	var onFinished := func(n: StringName):
+		if String(n) != animName:
+			return
+		left[0] -= 1
+		if left[0] > 0:
+			ap.play(animName, -1, speed)
+			ap.seek(0, true)
+		elif callback.is_valid():
+			callback.call()
+	ap.set_meta(&"_tl_cb", onFinished)
+	ap.animation_finished.connect(onFinished)
+	ap.play(animName, -1, speed)
+	ap.seek(0, true)

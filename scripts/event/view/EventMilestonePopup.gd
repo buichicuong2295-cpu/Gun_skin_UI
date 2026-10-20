@@ -32,11 +32,13 @@ func _init() -> void:
 	_initPopup()
 	_hintDelegate = ItemHintDelegate.new(self)
 	_scrollView = ui("_scrollView")
-	_imgProgressBgr = ui("_imgProgressBgr")
-	_imgProgress = ui("_imgProgress")
-	_panelBottom = ui("_panelBottom")
-	_imgCurrentToken = ui("_imgCurrentToken")
-	_txtCurrentToken = ui("_txtCurrentToken")
+	# looked up under the list content: the final widget may reuse these names (Event31: _imgProgressBgr)
+	var content: Control = ui("_scrollView_Content")
+	_imgProgressBgr = content.get_node("_imgProgressBgr")
+	_imgProgress = _imgProgressBgr.get_node("_imgProgress")
+	_panelBottom = content.get_node("_panelBottom")
+	_imgCurrentToken = content.get_node("_imgCurrentToken")
+	_txtCurrentToken = _imgCurrentToken.get_node("_txtCurrentToken")
 	_finalMilestone = _adoptFinalWidget(ui("_finalMilestone"))
 	var imgPopup: Control = _nodes.get("_imgPopup")  # Event30: enableTouched(_imgPopup); Event22 has no _imgPopup
 	if imgPopup:
@@ -75,12 +77,6 @@ func _initData() -> void:
 
 func _initState() -> void:
 	EventUiUtils.setLocalZOrder(_imgCurrentToken, 1)
-	# height = _imgBgrTop.y - _scrollView.y: the hidden _imgBgrTop marks the top of the list
-	var top := EventUiUtils.getPos(ui("_imgBgrTop"))
-	var sv := EventUiUtils.getPos(_scrollView)
-	var height := top.y - sv.y
-	if height > 0:
-		UIUtils.setCocosHeight(_scrollView, height)
 	# ScrollView -> ScrollList with the inner container as its only item
 	if _scrollView is ScrollContainer:
 		(_scrollView as ScrollContainer).vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
@@ -239,6 +235,7 @@ func playHideAnimation(callback: Callable) -> void:
 ## onEnter
 func _ready() -> void:
 	super()
+	_fitScrollHeight()
 	# the inner container goes into the list first: its anchored children are only laid out in the tree
 	_scrollList.add_item(_content)
 	await get_tree().process_frame
@@ -246,6 +243,21 @@ func _ready() -> void:
 	var t := create_tween()  # scheduleOnce(scrollToCurrentMilestone, 0.3)
 	t.tween_interval(0.3)
 	t.tween_callback(scrollToCurrentMilestone)
+
+
+## height = _imgBgrTop.y - _scrollView.y: the hidden _imgBgrTop marks the top of the list. Done in the tree (the
+## stretched layout is only resolved there); the vertically stretched list gets fixed anchors first.
+func _fitScrollHeight() -> void:
+	var top := EventUiUtils.getPos(ui("_imgBgrTop"))
+	var sv := EventUiUtils.getPos(_scrollView)
+	var height := top.y - sv.y
+	if height <= 0:
+		return
+	var r := Rect2(_scrollView.position, _scrollView.size)
+	_scrollView.anchor_top = _scrollView.anchor_bottom
+	_scrollView.position = r.position
+	_scrollView.size = r.size
+	UIUtils.setCocosHeight(_scrollView, height)
 
 
 func showItemHintAtNode(itemId: int, node: CanvasItem, offsetY: float = 50) -> void:

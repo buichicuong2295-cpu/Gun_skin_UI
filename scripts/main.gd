@@ -25,7 +25,8 @@ func _ready() -> void:
 	ScreenMgr.registerScreen(ScreenMgr.SCREEN_ID.BINGO, func(): return BingoScene.new())
 	# event session: active event list, events
 	for h in [EventActiveListNetworkHandler.getInstance(), AccumulatePayModule.getInstance(),
-			Event22NetworkHandler.getInstance(), Event30Manager.getInstance().getNetwork()]:
+			Event22NetworkHandler.getInstance(), Event30Manager.getInstance().getNetwork(),
+			Event31NetworkHandler.getInstance()]:
 		Net.addHandler(h)
 	LoginManager.getInstance()
 

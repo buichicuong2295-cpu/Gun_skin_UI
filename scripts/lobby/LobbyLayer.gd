@@ -74,6 +74,8 @@ func _ready() -> void:
 	_initMapSaga()
 	_initAvatar()
 	refresh()
+	EventBus.addListenerToNode(self, MailConstants.EVENT_REFRESH_RED_DOT, func(_v): refreshReddotInbox())
+	refreshReddotInbox()
 
 
 func _localize() -> void:
@@ -90,8 +92,22 @@ func onTouchEndEvent(sender: Control) -> void:
 		_onBtnPlayClicked()
 	elif sender == ui("_btnSetting"):
 		onBtnSettingClicked()
+	elif sender == ui("_btnMail"):
+		onBtnMailboxClicked()
 	elif sender is BaseButton and not _isMapSagaButton(sender):
 		PopupManager.showPopupUnavailable()
+
+
+## onBtnMailboxClicked -> showInboxLayer
+func onBtnMailboxClicked() -> void:
+	MailModule.showPopup()
+
+
+## refreshReddotInbox (MenuReddotBehavior)
+## TODO(GĐ3): || UnlockFeatureData.checkRedDotFeature(FEATURE_ID.INBOX)
+func refreshReddotInbox() -> void:
+	if hasUi("_imgReddotMail"):
+		ui("_imgReddotMail").visible = MailData.getInstance().hasReddot()
 
 
 ## LobbyModule delegate (USER_INFO_REQ)

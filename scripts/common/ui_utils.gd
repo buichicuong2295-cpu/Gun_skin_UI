@@ -109,3 +109,27 @@ static func cocosToLocal(parent: Node, p: Vector2) -> Vector2:
 	if parent is Control:
 		return Vector2(p.x, (parent as Control).size.y - p.y)
 	return Vector2(p.x, -p.y)
+
+
+## UIUtils.loadButtonTextures(button, normal, pressed, disabled): Button layouts carry StyleBoxTexture overrides
+## (csd2tscn), TextureButton the texture_* slots; the button keeps its size
+static func loadButtonTextures(btn: Control, normal: String, pressed: String = "", disabled: String = "", _tex_type: int = 0) -> void:
+	if not is_instance_valid(btn):
+		return
+	var files := {"normal": normal, "hover": normal, "pressed": pressed if pressed != "" else normal,
+		"disabled": disabled if disabled != "" else normal}
+	if btn is TextureButton:
+		var tb := btn as TextureButton
+		tb.texture_normal = ResMgr.getTexture(files["normal"])
+		tb.texture_hover = ResMgr.getTexture(files["hover"])
+		tb.texture_pressed = ResMgr.getTexture(files["pressed"])
+		tb.texture_disabled = ResMgr.getTexture(files["disabled"])
+		return
+	for state in files:
+		var tex := ResMgr.getTexture(files[state])
+		if tex == null:
+			continue
+		var sb := btn.get_theme_stylebox(state) as StyleBoxTexture
+		sb = sb.duplicate() if sb else StyleBoxTexture.new()
+		sb.texture = tex
+		btn.add_theme_stylebox_override(state, sb)

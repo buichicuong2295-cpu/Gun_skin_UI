@@ -43,6 +43,8 @@ func requestAfterLogin() -> void:
 	SystemManager.showProcessing(Localization.text("TXT_LOADING_PROFILE"))
 	SystemModule.getInstance().sendGetTimeServer()
 	SystemModule.getInstance().sendGameFunctionsRequest()
+	MailModule.getInstance().sendGetMailsRequest()
+	LobbyModule.getInstance().sendUpdateProfileUserInfo()
 	LobbyModule.getInstance().sendItemInfoRequest()
 	LobbyModule.getInstance().sendUpdateInventory()
 	LobbyModule.getInstance().reqGetUserInfo()

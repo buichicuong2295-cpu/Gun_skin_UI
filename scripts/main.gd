@@ -9,7 +9,8 @@ const ROOM_SCREENS := [ScreenMgr.SCREEN_ID.ROOM_NORMAL, ScreenMgr.SCREEN_ID.ROOM
 
 func _ready() -> void:
 	for h in [LoginNetworkManager.getInstance(), SystemModule.getInstance(), LobbyModule.getInstance(), RoomModule.getInstance(),
-			MapSagaNetworkHandler.getInstance(), MemberShipModule.getInstance(), JackpotInfo.getInstance()]:
+			MapSagaNetworkHandler.getInstance(), MemberShipModule.getInstance(), JackpotInfo.getInstance(),
+			MailModule.getInstance()]:
 		Net.addHandler(h)
 	LoginManager.getInstance()
 

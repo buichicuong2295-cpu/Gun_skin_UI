@@ -24,6 +24,9 @@ func onGameMessage(id: int, data: PackedByteArray) -> bool:
 		PacketId.USER_INFO_REQ:
 			cmdReceiveUserInfo(CmdLobbyGetUserInfo.new(data))
 			return true
+		PacketId.PROFILE_USERINFO:
+			cmdReceiveUpdateUserInfo(CmdLobbyGetUserInfo.new(data))
+			return true
 		PacketId.CONSTANTS:
 			onConstantsResponse(ConstantsResponse.new(data))
 			return true
@@ -103,6 +106,20 @@ func cmdReceiveUserInfo(cmd: CmdLobbyGetUserInfo) -> void:
 	EventBus.dispatchCustomEvent(CustomEvent.PROFILE_UPDATED, myUserInfo)
 	if ScreenMgr.getCurScreenId() == ScreenMgr.SCREEN_ID.LOGIN:
 		ScreenMgr.viewScreenById(ScreenMgr.SCREEN_ID.LOBBY)
+
+
+func sendUpdateProfileUserInfo() -> void:
+	sendPacketId(PacketId.PROFILE_USERINFO)
+
+
+## cmdReceiveUpdateUserInfo (PROFILE_USERINFO, same layout as USER_INFO_REQ): refresh the lobby / my gold in the room
+## TODO(GĐ2): lobby effectUpdateGold(gold, goldDelta), checkName, refreshRedDotAvatar, MiniGameManager.refreshMenu
+func cmdReceiveUpdateUserInfo(cmd: CmdLobbyGetUserInfo) -> void:
+	for k in ["userId", "userName", "level", "exp", "gold", "ticket", "medal", "accountdate", "snsName",
+			"levelReborn", "expBuff", "convertGross"]:
+		myUserInfo[k] = cmd.userInfo[k]
+	callDelegates(&"onUserInfo", myUserInfo)
+	EventBus.dispatchCustomEvent(CustomEvent.PROFILE_UPDATED, myUserInfo)
 
 
 func getMyUserInfo() -> Dictionary:

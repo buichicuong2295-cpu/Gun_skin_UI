@@ -5,6 +5,19 @@ class_name GameUtils
 extends RefCounted
 
 
+## gc.getFlag(country) (GameConfig.js): flag frame of a LOCATION_CODE (ShopConstant.js); "" for VN / unknown
+## (LOCATION_CODE.CN is undefined in the JS client, so China never matches)
+const _FLAGS := {6: "Malaysia_Flag.png", 2: "Myanmar_Flag.png", 3: "Thai_Flag.png", 4: "Phi_Flag.png",
+	5: "Indo_Flag.png", 16: "Brazil_Flag.png", 41: "Mexico_Flag.png", 42: "US_Flag.png", 7: "Singapore_Flag.png",
+	18: "Argentina_Flag.png", 19: "Chile_Flag.png", 20: "Peru_Flag.png", 22: "Colombia_Flag.png", 132: "Spanish_Flag.png",
+	17: "Pt_Flag.png", 101: "India_Flag.png", 131: "Russia_Flag.png", 8: "SA_Flag.png", 9: "KW_Flag.png", 10: "AE_Flag.png",
+	12: "EG_Flag.png", 11: "TR_Flag.png", 104: "PK_Flag.png", 102: "KH_Flag.png", 103: "LA_Flag.png", 105: "TW_Flag.png"}
+
+
+static func getFlag(country: int) -> String:
+	return _FLAGS.get(country, "")
+
+
 ## ITEM_CONFIG.getAnimFrames(itemID): frames of the flying icon (collectItems)
 static func getAnimFrames(itemID: int) -> Array:
 	var A: Dictionary = ItemConstants.ITEM_CONFIG_ANIMATION
@@ -34,9 +47,8 @@ static func _getItemAmountForCollectingAmin(itemID: int, itemAmount: float) -> i
 
 
 ## ItemsManager.checkItemUseTime: items counted in time (amount = expire time)
-## TODO(GĐ3): port with ItemsManager (USE_TIME group); none of the mini-game rewards use it
-static func checkItemUseTime(_itemID: int) -> bool:
-	return false
+static func checkItemUseTime(itemID: int) -> bool:
+	return InventoryUtils.checkItemUseTime(itemID)
 
 
 ## createTextItem(itemID, amount, sign, num): "+1,000" + item icon, default font 30, black outline 2

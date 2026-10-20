@@ -220,9 +220,12 @@ func onClicked() -> void:
 	match _id:
 		MINIGAME_ID.SLOT_THREE:
 			SlotThreeManager.getInstance().goToSlot3()
+		MINIGAME_ID.DICE_GAME_GOLD:
+			BCModule.getInstance().goToMinigame(BCUtils.BC_MODE.GOLD)
+		MINIGAME_ID.DICE_GAME_GEM:
+			BCModule.getInstance().goToMinigame(BCUtils.BC_MODE.GEM)
 		_:
-			# TODO(GĐ5): BCModule.goToMinigame(GOLD / GEM), LatCaModule.goToMinigame, BingoManager.goToMinigame,
-			#            EndlessBossManager sendEnterRequest
+			# TODO(GĐ5): LatCaModule.goToMinigame, BingoManager.goToMinigame, EndlessBossManager sendEnterRequest
 			PopupManager.showPopupUnavailable()
 
 

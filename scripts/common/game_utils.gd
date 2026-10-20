@@ -122,6 +122,50 @@ static func toLocal(parent: Node, world: Vector2) -> Vector2:
 	return g
 
 
+## Cocos world point -> Cocos point in parent space (parent.convertToNodeSpace)
+static func toNodeSpace(parent: Node, world: Vector2) -> Vector2:
+	var l := toLocal(parent, world)
+	if parent is Control:
+		return Vector2(l.x, (parent as Control).size.y - l.y)
+	return Vector2(l.x, -l.y)
+
+
+static var _grayMat: ShaderMaterial = null
+
+
+## meow.cc.setGrayScaleEnabled(node, enabled): gray shader on the node (children use their parent's material)
+static func setGrayScaleEnabled(node: CanvasItem, enabled: bool) -> void:
+	if not is_instance_valid(node):
+		return
+	if _grayMat == null:
+		_grayMat = ShaderMaterial.new()
+		_grayMat.shader = load("res://shaders/grayscale.gdshader")
+	node.material = _grayMat if enabled else null
+	for c in node.get_children():
+		if c is CanvasItem:
+			(c as CanvasItem).use_parent_material = enabled
+
+
+## UIUtils.initPressableWidget(widget, onPressed): scale 0.9 while held, click sound, callback on release inside
+static func initPressableWidget(widget: Control, onPressed: Callable, useSound: bool = true) -> void:
+	if not is_instance_valid(widget):
+		return
+	widget.mouse_filter = Control.MOUSE_FILTER_STOP
+	var base := widget.scale
+	widget.gui_input.connect(func(e: InputEvent):
+		if not (e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT):
+			return
+		widget.pivot_offset = widget.size * 0.5
+		if e.pressed:
+			widget.scale = base * 0.9
+			if useSound:
+				Sound.playSoundEffect(SoundEffects.button_click)
+		else:
+			widget.scale = base
+			if Rect2(Vector2.ZERO, widget.size).has_point(e.position):
+				onPressed.call())
+
+
 ## Cocos point in parent space -> Cocos world point
 static func toWorld(parent: Node, p: Vector2) -> Vector2:
 	var local := UIUtils.cocosToLocal(parent, p)

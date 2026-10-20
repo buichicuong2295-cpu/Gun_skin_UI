@@ -114,6 +114,51 @@ static func earnItem(node: CanvasItem, delay: float) -> void:
 	f.tween_callback(node.queue_free)
 
 
+## meow.action.fadeIdle(node, duration): fadeIn, wait duration / 2, fadeOut, forever
+static func fadeIdle(node: CanvasItem, duration: float = 0.7) -> Tween:
+	if not is_instance_valid(node):
+		return null
+	if duration <= 0:
+		duration = 0.7
+	var t := node.create_tween().set_loops()
+	t.tween_property(node, "modulate:a", 1.0, duration)
+	t.tween_interval(duration * 0.5)
+	t.tween_property(node, "modulate:a", 0.0, duration)
+	return t
+
+
+## meow.cc.showEffectExploreGold(parent, posFrom, rangeX, rangeY, nCoin, zOrder): spinning coins ("xu1..3") jump
+## from posFrom (Cocos, parent space) to random points in rangeX x rangeY (offsets are absolute Cocos coords like
+## JS), height 400..700, then vanish; small coins grow to 1.7
+static func showEffectExploreGold(parent: Node, posFrom: Vector2, rangeX: Array, rangeY: Array, nCoin: int,
+		zOrder: int = 1) -> void:
+	if not is_instance_valid(parent):
+		return
+	var frames := FrameAnim.names("xu", 4, 1, 0, 1)
+	for i in nCoin:
+		var coin := Sprite2D.new()
+		coin.name = "xu"
+		coin.texture = ResMgr.getFrame("xu1.png")
+		coin.z_index = zOrder
+		parent.add_child(coin)
+		FrameAnim.play(coin, frames, 0.03, 0)
+		var from := UIUtils.cocosToLocal(parent, posFrom)
+		coin.position = from
+		var to := UIUtils.cocosToLocal(parent, Vector2(roundf(randf_range(rangeX[0], rangeX[1])),
+			roundf(randf_range(rangeY[0], rangeY[1]))))
+		var s := randf_range(0.4, 1.0)
+		var dtime := randf_range(0.9, 1.4)
+		var height := roundf(randf_range(400, 700))
+		coin.rotation_degrees = roundf(randf_range(0, 180))
+		coin.scale = Vector2.ONE * s
+		var t := coin.create_tween()
+		t.tween_method(func(k: float):
+			coin.position = from.lerp(to, k) + Vector2(0, -height * 4.0 * k * (1.0 - k)), 0.0, 1.0, dtime)
+		t.tween_callback(coin.queue_free)
+		if s <= 0.5:
+			coin.create_tween().tween_property(coin, "scale", Vector2.ONE * 1.7, dtime)
+
+
 ## notifyToast(parent, zOrder, mess, size, pos, delayTime, callback): a default-font label moving up 35 px
 static func notifyToast(parent: Node, zOrder: int, mess: String, fontSize: int, pos: Vector2, delayTime: float = 0.1,
 		callback: Callable = Callable()) -> Label:

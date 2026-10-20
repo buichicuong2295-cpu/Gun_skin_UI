@@ -261,6 +261,7 @@ godot --headless --path . --import                   # Godot import file mới
 - [ ] Card-collection
 - [ ] Mini-game
 - [ ] Event: **ưu tiên event đang live và lên lịch gần**, event đã tắt port sau hoặc bỏ nếu server không còn bật
+  - Session "event" (2026-10-20/21, `scripts/event/`, `scripts/reward/`; test offline `tests/scene/test_event22/28/30/31.gd`, live `live_event30.gd` user 77): khung event (RootEventData/Manager, EventRankingData, grand prize, milestone popup, ranking rows, tutorial, menu lobby + danh sách event đang bật), reward (ItemCell, ClaimItemLayer, InboxRewardLayer, RewardManager, EffectCollectItemsBuilder, ItemReward). [x] Event01 (tích luỹ nạp), [x] Event22 (đập hộp), [x] Event28 (tàu hoả; texture `_ccs` sinh ra trong `event28_textures.gd`), [x] Event30, [x] Event31 (xây cầu). Chưa: 14, 16 (freemode), 25, 27, 33, 34, 35; shop / inventory / mua token (GĐ3).
 
 ### Giai đoạn 6 — Platform & phát hành (3–4 tuần, bắt đầu song song từ GĐ3)
 - [ ] SDK login (FB/Google/Apple/Zing), tracking, FCM, deeplink

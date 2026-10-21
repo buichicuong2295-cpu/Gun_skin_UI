@@ -4,7 +4,6 @@
 ## MiniGameBasicSlotItem, MiniGamePokerItem, MiniGameEndlessBoss) are one class here, picked by id (create(id)).
 ## Node = Cocos widget (DESIGN_SIZE, anchor 0.5 = pivot_offset); place with UIUtils.setCocosPosition.
 ## NocIndex = MiniGameNocIndexItem (NocIndexIcon.js): the wide banner of Ccs.NocIndexMenuButtonWide + spine NocIndex_Btn.
-## TODO(GĐ5): endless boss red dot (EndlessBossManager.canPlay / hasPaymentReddot) and enter request.
 class_name MiniGameSingleItem
 extends Control
 
@@ -51,7 +50,7 @@ static func create(id: int) -> MiniGameSingleItem:
 static func hasReddot(id: int) -> bool:
 	match id:
 		MINIGAME_ID.ENDLESS_BOSS:
-			return false  # TODO(GĐ5): EndlessBossManager.canPlay() or hasPaymentReddot()
+			return EndlessBossManager.getInstance().canPlay() or EndlessBossManager.getInstance().hasPaymentReddot()
 		MINIGAME_ID.NOC_INDEX:
 			return SystemModule.isOn("NOCINDEX_FEATURE_ENABLED") and NocIndexData.getInstance().hasReddot()
 	return false
@@ -289,8 +288,9 @@ func onClicked() -> void:
 			BingoManager.getInstance().goToMinigame()
 		MINIGAME_ID.NOC_INDEX:
 			NocIndexManager.getInstance().goToMinigame()
+		MINIGAME_ID.ENDLESS_BOSS:
+			EndlessBossManager.getInstance().getNetwork().sendEnterRequest()
 		_:
-			# TODO(GĐ5): EndlessBossManager sendEnterRequest
 			PopupManager.showPopupUnavailable()
 
 

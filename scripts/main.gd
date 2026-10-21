@@ -20,8 +20,10 @@ func _ready() -> void:
 	# mini-game session: broadcast, unlock feature levels, mini-games
 	for h in [BroadcastNetworkManager.getInstance(), UnlockFeatureNetworkHandler.getInstance(),
 			SlotThreeNetworkHandler.getInstance(), LevelInfoNetworkHandler.getInstance(), BCModule.getInstance(),
-			LatCaModule.getInstance(), BingoNetworkHandler.getInstance(), NocIndexManager.getInstance().getNetwork()]:
+			LatCaModule.getInstance(), BingoNetworkHandler.getInstance(), NocIndexManager.getInstance().getNetwork(),
+			EndlessBossManager.getInstance().getNetwork()]:
 		Net.addHandler(h)
+	ScreenMgr.registerScreen(ScreenMgr.SCREEN_ID.ENDLESS_BOSS, func(): return EndlessBossLayer.new())
 	ScreenMgr.registerScreen(ScreenMgr.SCREEN_ID.BAUCUA, func(): return BCScene.new())
 	ScreenMgr.registerScreen(ScreenMgr.SCREEN_ID.LATCA, func(): return LatCaScene.new())
 	ScreenMgr.registerScreen(ScreenMgr.SCREEN_ID.BINGO, func(): return BingoScene.new())

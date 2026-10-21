@@ -3,7 +3,7 @@
 ## between the title and the bottom bar, call-out tip. game.inventoryUI = InventoryLayer.getCurrent().
 ## Shown by LobbyModule.showInventoryUI -> InventoryLayer.showInventoryUI().
 ## TODO(GĐ3): equipable (InventoryEquipableTabUI: gun skin / wing / HUD / trail / gem / shield + fitting room +
-##            PROFILE_INVENTORY_EQUIP), aquarium (FishSkinTabUI) and voucher (gift voucher) tabs; latest bought group
+##            PROFILE_INVENTORY_EQUIP), aquarium (FishSkinTabUI) tab; latest bought group
 ##            from the medal shop; unlock-feature red dot.
 class_name InventoryLayer
 extends BaseNode
@@ -14,6 +14,7 @@ static var _current: InventoryLayer = null
 
 var _consumableItemTab: InventoryConsumableTabUI = null
 var _equippableItemTab: InventoryEquipableTabUI = null
+var _voucherTab: InventoryVoucherTabUI = null
 var _currActiveTab = null
 var _tabLoaded := {}
 var _tip: GuiCallOut = null
@@ -103,7 +104,9 @@ func onTouchEndEvent(sender: Control) -> void:
 		activeTab(ItemConstants.GROUP.CONSUMABLE)
 	elif sender == ui("_btnEquipable"):
 		activeTab(ItemConstants.GROUP.EQUIPABLE)
-	elif sender == ui("_btnAquarium") or sender == ui("_btnVoucher"):
+	elif sender == ui("_btnVoucher"):
+		activeTab(ItemConstants.GROUP.VOUCHER)
+	elif sender == ui("_btnAquarium"):
 		PopupManager.showPopupUnavailable()
 
 
@@ -124,11 +127,17 @@ func _addTabs() -> void:
 	_equippableItemTab.visible = false
 	_equippableItemTab.z_index = 1
 	add_child(_equippableItemTab)
+	_voucherTab = InventoryVoucherTabUI.new(w, height)
+	_voucherTab.position = _consumableItemTab.position
+	_voucherTab.visible = false
+	_voucherTab.z_index = 1
+	add_child(_voucherTab)
 
 
 func _hideAllTabs() -> void:
 	_consumableItemTab.visible = false
 	_equippableItemTab.visible = false
+	_voucherTab.visible = false
 	for g in [ItemConstants.GROUP.CONSUMABLE, ItemConstants.GROUP.EQUIPABLE, ItemConstants.GROUP.AQUARIUM, ItemConstants.GROUP.VOUCHER]:
 		_processTab(g, false)
 
@@ -160,6 +169,14 @@ func activeTab(tabId: String) -> void:
 		_equippableItemTab.show_tab()
 		_currActiveTab = _equippableItemTab
 		tabHeight = _equippableItemTab.getTabSize().y
+	elif tabId == ItemConstants.GROUP.VOUCHER:
+		if not _tabLoaded.get(tabId, false):
+			_voucherTab.reload(GiftVoucherManager.getInstance().getTotalVouchers())
+			_tabLoaded[tabId] = true
+		_voucherTab.visible = true
+		_voucherTab.show_tab()
+		_currActiveTab = _voucherTab
+		tabHeight = _voucherTab.getTabSize().y
 	else:
 		# CONSUMABLE (and the default)
 		if not _tabLoaded.get(ItemConstants.GROUP.CONSUMABLE, false):
@@ -188,7 +205,21 @@ func reload() -> void:
 		_equippableItemTab.reload(InventoryUtils.getInventoryEquipItems())
 		_tabLoaded[ItemConstants.GROUP.EQUIPABLE] = true
 		_equippableItemTab.show_tab()
+	if _voucherTab and _voucherTab.visible:
+		_voucherTab.reload(GiftVoucherManager.getInstance().getTotalVouchers())
+		_tabLoaded[ItemConstants.GROUP.VOUCHER] = true
+		_voucherTab.show_tab()
 	equip(ItemSet.getMine())
+
+
+## game.inventoryUI.showVoucherInfo(info)
+func showVoucherInfo(info: GiftVoucherManager.Info) -> void:
+	if _voucherTab:
+		_voucherTab.showVoucherInfo(info)
+
+
+func getVoucherTab() -> InventoryVoucherTabUI:
+	return _voucherTab
 
 
 func equip(itemSet: ItemSet) -> void:

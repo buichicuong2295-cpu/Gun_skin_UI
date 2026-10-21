@@ -52,6 +52,7 @@ func requestAfterLogin() -> void:
 	FriendModule.getInstance().sendGetFriendListRequest()
 	FriendModule.getInstance().sendGetFriendRequestsRequest()
 	InviteFriendToBoardModule.getInstance().startPoolInvitations()  # MenuLayer.reqFeaturesInfo
+	GiftVoucherManager.getInstance().getNetwork().sendInfoRequest()  # MemberShipNetworkHandler (membership info)
 	LobbyModule.getInstance().sendUpdateProfileUserInfo()
 	LobbyModule.getInstance().sendItemInfoRequest()
 	LobbyModule.getInstance().sendUpdateInventory()

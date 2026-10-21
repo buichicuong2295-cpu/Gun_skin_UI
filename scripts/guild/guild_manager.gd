@@ -910,8 +910,10 @@ func isWarningGuildDeleted() -> bool:
 
 
 ## the guild cheat menu (dev builds)
-func showCheatMenu(_parent: Node = null) -> void:
-	PopupManager.showPopupUnavailable()  # TODO(GĐ4): GuildCheatMenu (cheat tools)
+func showCheatMenu(_parent: Node = null) -> Node:
+	if GC.isLive():
+		return null
+	return PopupManager.showLayer(GuildCheatMenu.create(), "GuildCheatMenu")
 
 
 func isDontShowContributeWidget() -> bool:

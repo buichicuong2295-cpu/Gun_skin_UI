@@ -1,7 +1,8 @@
 ## PopupMenu — ported from src/game/system/ui/PopupMenu.js (layout Ccs.PopupMenu_; class PopupMenu_ because
 ## PopupMenu is a Godot class). Lobby menu button drop-down: setting, fish library, map saga, gift code, cheat, logout.
 ## The popup grows from _btnMenu, placed on the lobby's _btnSetting (show(position)).
-## TODO(GĐ2/3): GuiSettingNew, gift code, cheat view (buttons show "not yet available").
+## Setting -> GuiSettingNew (LobbyScene.showSettingLayer), gift code -> SystemModule.showCode (GuiCode).
+## Cheat (non-live) -> CheatModule.showView (the cheat menu).
 class_name PopupMenu_
 extends PopupBehavior
 
@@ -53,7 +54,7 @@ func _addBtns() -> void:
 
 func _addBtnSetting() -> void:
 	var uis := _addBtn("btn_menu.png", "icon_setting.png", "txt_setting", func():
-		PopupManager.showPopupUnavailable()  # TODO: LobbyScene.showSettingLayer (GuiSettingNew)
+		GuiSettingNew.showSettingLayer()  # LobbyScene.instance.showSettingLayer()
 		hide_popup(), "_btnSetting")
 	var hasName: bool = int(LobbyModule.getInstance()._data.get("namingCnt", 0)) > 0
 	_iconReddotSetting = uis["reddot"]
@@ -73,14 +74,14 @@ func _addBtnMapLibrary() -> void:
 func _addBtnCheat() -> void:
 	if not GC.isLive():
 		_addBtn("btn_menu.png", "icon_gift_red.png", "Chit", func():
-			PopupManager.showPopupUnavailable()  # TODO: game.cheat.showView
+			CheatModule.getInstance().showView()  # game.cheat.showView
 			hide_popup(), "_btnChit")
 
 
 func _addBtnGiftCode() -> void:
 	if SystemModule.isOn("USE_GIFT_CODE"):
 		_addBtn("btn_menu.png", "icon_giftcode_2.png", "code_text", func():
-			PopupManager.showPopupUnavailable()  # TODO: SystemModule.showCode
+			SystemModule.getInstance().showCode()
 			hide_popup(), "_btnGiftCode")
 
 

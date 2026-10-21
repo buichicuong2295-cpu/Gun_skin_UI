@@ -50,6 +50,9 @@ func _ready() -> void:
 	Net.addHandler(OfferNetworkManager.getInstance())  # OFFER_INFO (offer icons in the lobby / room, bankrupt offers)
 	Net.addHandler(InviteFriendModule.getInstance())  # H5_INVITATION_* (lobby community submenu, invite friends)
 	Net.addHandler(RecommendUpdateNetworkHandler.getInstance())  # RECOMMEND_UPDATE (lobby first-enter popup)
+	Net.addHandler(CheatModule.getInstance().getHandler())  # CHEAT_SUCCESSFUL (dev cheats, non-live)
+	if get_parent() == get_tree().root:  # the real game (not under a test runner): the floating dev button
+		CheatModule.getInstance().initAssistiveTouch(get_tree())
 	LoginManager.getInstance()
 
 	ScreenMgr.registerScreen(ScreenMgr.SCREEN_ID.LOGIN, func(): return LoginScene.new())

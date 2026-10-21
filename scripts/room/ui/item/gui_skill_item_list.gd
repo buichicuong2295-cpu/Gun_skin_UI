@@ -1,7 +1,8 @@
 ## GuiSkillItemList — src/game/room/ui/item/GuiSkillItemList.js (+ _ccs.GuiSkillItemList): the item bar under the top
 ## of the room. Items sit 4 per row in a 9-slice panel that slides up (hide) / down (show) inside a clipping
 ## container; the arrow tab toggles it. Tracker / speed up / freeze / defrost are always shown (0 = greyed).
-## TODO(GĐ2): auto-use tip (NotificationItem), quick buy (medal shop), buy tips + hand arrow, tutorial mode
+## The auto-use tip pops at each room entry; after the last tracker / speed up, a one-time buy tip + a hand on "+".
+## TODO(GĐ2): tutorial mode
 class_name GuiSkillItemList
 extends Control
 
@@ -119,6 +120,7 @@ func initItemSkillListInRoom(listSkillsData: Array) -> void:
 		_setBgOpacity(1.0)
 		showAndHide.visible = true
 		show_()
+	showTip.call_deferred()
 
 
 func createItem(item: ItemData) -> ButtonItemSkill:
@@ -319,13 +321,17 @@ func coolDown(itemID: int) -> void:
 		s.item.startCountdown(ItemSkill.TypeCountDown.Cooldown)
 
 
-## TODO(GĐ2): buy tips after the last tracker / speed up
+## the last tracker / speed up used: the buy tip 0.5 s later (once per user)
 func updateItemSkillAfterUsed(itemId: int) -> void:
 	var s: ButtonItemSkill = getSkillById(itemId)
 	if s:
 		if (s.itemId == ID.BOMB or s.itemId == ID.BOMB_5) and s.item:
 			s.item.use()
 		if s.getAmount() <= 0:
+			if s.itemId == ID.SPEED_UP or s.itemId == ID.TRACKER:
+				get_tree().create_timer(0.5).timeout.connect(func():
+					if is_instance_valid(self):
+						checkPlayBuyTips(itemId))
 			_handleDepletedItem(s)
 
 
@@ -418,8 +424,11 @@ func addItemQuantity(itemID: int, amount: float) -> void:
 		addNewSkillItem(itemID, amount)
 
 
+## the medal shop quick buy popup over the room (it asks MEDAL_SHOP_INFO_NEW itself)
 func _onBtnQuickBuyClick() -> void:
-	PopupManager.showPopupUnavailable()  # TODO(GĐ3): MedalShopModule quick buy
+	removeTips()
+	if RoomScene.instance:
+		MedalShopQuickBuyPopup.showPopup(RoomScene.instance)
 
 
 ## updateItems: sync the buttons with the inventory (new ones added, gone ones removed)
@@ -499,3 +508,130 @@ func jellyImageBg() -> void:
 	t.tween_property(imageBg, "scale", Vector2(1.07, 0.93), 5 / 30.0)
 	t.tween_property(imageBg, "scale", Vector2(0.96, 1.04), 4 / 30.0)
 	t.tween_property(imageBg, "scale", Vector2.ONE, 3 / 30.0)
+
+
+# ──────────────────────── Tips (auto use / buy) ────────────────────────
+
+var tip: NotificationItem = null
+var _arrow: Node2D = null
+var _tipTween: Tween = null
+
+
+## addTip: a 360 x 70 toast card, font 25, 5 s, "txt_auto_use_description"
+func addTip() -> void:
+	tip = NotificationItem.new("system_toast_bg.png")
+	tip.name = "tip"
+	tip.setContentSize(Vector2(360, 70))
+	tip.setMessageFontName(Utility.getDefaultFont())
+	tip.setMessageFontSize(25)
+	tip.setNameFontSize(20)
+	tip.setMargin(15)
+	tip.setLifeTime(5)
+	tip.visible = false
+	tip.setType(NotificationItem.TYPE_MESSAGE_ONLY)
+	tip.setMessage(Localization.text("txt_auto_use_description"))
+	tip.adjustSize()
+	tip.z_index = 10
+	add_child(tip)
+
+
+## showTip: at the show / hide button, pops (0.75 -> 1.1 -> 1), stays its life time, fades bigger; the hand goes too
+func showTip(atY = null) -> void:
+	if tip == null or not is_instance_valid(tip):
+		addTip()
+	var c := get_global_transform_with_canvas().affine_inverse() * (showAndHide.get_global_transform_with_canvas() * (showAndHide.size * 0.5))
+	if atY != null:
+		c.y = atY
+	tip.position = c - tip.size * 0.5
+	tip.visible = true
+	tip.modulate.a = 0
+	tip.scale = Vector2.ONE * 0.75
+	if _tipTween and _tipTween.is_valid():
+		_tipTween.kill()
+	_tipTween = tip.create_tween()
+	_tipTween.tween_property(tip, "modulate:a", 1.0, 0.1)
+	_tipTween.parallel().tween_property(tip, "scale", Vector2.ONE * 1.1, 0.2)
+	_tipTween.tween_property(tip, "scale", Vector2.ONE, 0.2)
+	_tipTween.tween_interval(tip.getLifeTime())
+	_tipTween.tween_property(tip, "modulate:a", 0.0, 0.2)
+	_tipTween.parallel().tween_property(tip, "scale", Vector2.ONE * 1.1, 0.2)
+	_tipTween.tween_callback(func():
+		if _arrow and is_instance_valid(_arrow):
+			removeTips())
+
+
+func getTip() -> NotificationItem:
+	return tip
+
+
+## checkPlayBuyTips(itemId): "TUTORIAL_BUY_ITEM_TIPS" (the item name) under the "+" for 10 s with a hand on it, once
+func checkPlayBuyTips(itemId: int) -> void:
+	var key := str(RoomModule.getInstance().myUserId) + "_play_buy_items_tips"
+	if UserData.getBoolFromKey(key, false) or btnQuickBuy == null:
+		return
+	UserData.setBoolFromKey(key, true)
+	var cfg := ItemsManager.getInstance().getItemConfig(itemId)
+	var itemName := cfg.getName() if cfg else ""
+	if tip == null or not is_instance_valid(tip):
+		addTip()
+	tip.setLifeTime(10)
+	tip.setMessage(Localization.text("TUTORIAL_BUY_ITEM_TIPS").replace("%s", itemName))
+	tip.adjustSize()
+	var b := get_global_transform_with_canvas().affine_inverse() * (btnQuickBuy.get_global_transform_with_canvas() * (btnQuickBuy.size * 0.5))
+	showTip(b.y + 50)  # btnQuickBuy.y - 50 (Cocos, below it)
+	addArrow(btnQuickBuy, Vector2(50, -20), 15)
+
+
+func removeTips() -> void:
+	if tip and is_instance_valid(tip):
+		tip.queue_free()
+	tip = null
+	if _arrow and is_instance_valid(_arrow):
+		_arrow.queue_free()
+	_arrow = null
+
+
+func getArrow() -> Node2D:
+	return _arrow
+
+
+## addArrow(node, dpos, rotation): AnimationUtils.createHandTips — a hand tapping the node (room_guideline.png) with a
+## pulsing glow (tut_high_light.png); dpos is the hand's offset (Cocos)
+func addArrow(desNode: Control, dpos: Vector2, rot: float) -> void:
+	if _arrow and is_instance_valid(_arrow):
+		_arrow.queue_free()
+	var n := Node2D.new()
+	n.name = "_arrow"
+	n.z_index = 200
+	add_child(n)
+	n.position = get_global_transform_with_canvas().affine_inverse() * (desNode.get_global_transform_with_canvas() * (desNode.size * 0.5))
+	var glow := Sprite2D.new()
+	glow.name = "glow"
+	glow.texture = ResMgr.getFrame("tut_high_light.png")
+	glow.scale = Vector2.ZERO
+	n.add_child(glow)
+	var gt := glow.create_tween().set_loops()
+	gt.tween_interval(0.5)
+	gt.tween_callback(func():
+		glow.scale = Vector2.ZERO
+		glow.modulate.a = 1.0)
+	gt.tween_property(glow, "scale", Vector2.ONE, 0.5)
+	gt.parallel().tween_property(glow, "modulate:a", 0.0, 0.5)
+	var hand := Sprite2D.new()
+	hand.name = "hand"
+	hand.texture = ResMgr.getFrame("room_guideline.png")
+	hand.centered = false
+	if hand.texture:
+		var sz := hand.texture.get_size()
+		hand.offset = Vector2(-0.25 * sz.x, -(1.0 - 0.5) * sz.y)  # setAnchorPoint(0.25, 0.5) (addArrow overrides 0.85)
+	hand.scale = Vector2.ONE * 0.8
+	hand.rotation_degrees = rot
+	var d := Vector2(dpos.x, -dpos.y)
+	hand.position = d
+	n.add_child(hand)
+	var ht := hand.create_tween().set_loops()
+	ht.tween_property(hand, "position", Vector2.ZERO, 0.5)
+	ht.tween_property(hand, "position", d, 0.5)
+	n.scale = Vector2.ZERO
+	n.create_tween().tween_property(n, "scale", Vector2.ONE, 0.15)
+	_arrow = n

@@ -1,5 +1,5 @@
 ## Background — ported from src/game/room/ui/Background.js: room background picture (cover-scaled, centred).
-## TODO(GĐ2): bubble particles (cc.ParticleSystem from bubble_map.plist) once particles are converted.
+## Bubbles: N_BUBBLES bubble.plist particles at random spots, on 2.5 s / off 2.5 s, then elsewhere (initBubbleEffects).
 class_name RoomBackground
 extends Control
 
@@ -26,6 +26,28 @@ func _init(index: int = 0) -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	lastIndex = index
 	addBackground()
+
+
+func _ready() -> void:
+	initBubbleEffects()
+
+
+## initBubbleEffects: every bubble emits 2.5 s, stops 2.5 s, restarts at another random spot (opacity 200)
+func initBubbleEffects() -> void:
+	for i in N_BUBBLES:
+		var b := UIUtils.addParticleEffect(self, Res.bubble_map_plist, getRandomBubblePosition())
+		if b == null:
+			continue
+		b.name = "bubble"
+		b.modulate.a = 200 / 255.0
+		b.z_index = 1  # over the background picture (zOrder 10)
+		var t := b.create_tween().set_loops()
+		t.tween_interval(BUBBLE_SPAWN_TIME)
+		t.tween_callback(b.stopSystem)
+		t.tween_interval(BUBBLE_SPAWN_TIME)
+		t.tween_callback(func():
+			b.resetSystem()
+			b.position = UIUtils.cocosToLocal(self, getRandomBubblePosition()))
 
 
 func addBackground() -> void:

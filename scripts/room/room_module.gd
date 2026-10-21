@@ -20,11 +20,14 @@ var gunByLevel: Dictionary = {}  # gunPower -> level (CONSTANTS)
 var _myCurrGunId := -1
 ## FreemodeData._sessionCount: rooms joined since login (FreemodeData.onJoinRoom)
 var sessionCount := 0
+var ignoreGuiSummary := false  # _ignoreGuiSummary
 
 
 static func getInstance() -> RoomModule:
 	if _inst == null:
 		_inst = RoomModule.new()
+		# being called to another freemode room: GuiInvitationToBoard hands the accepted room to us
+		InviteFriendToBoardModule.getInstance().subscribeOnAnswerAccept(_inst)
 	return _inst
 
 
@@ -54,19 +57,57 @@ func onGameMessage(id: int, data: PackedByteArray) -> bool:
 			var lz := RoomPackets.CmdReceiveIngameLeaveZone.new(data)
 			if lz.getError() == 0 and lz.type == lz.LEAVE_MSG_TO_ME:
 				clearFishSkin()
+				hideGuiChat()
+				guiChat = null
+				if ignoreGuiSummary:
+					FreemodeData.getInstance().resetSessionData()
 			callDelegates(&"onLeaveZone", lz)
 			return true
 		PacketId.INGAME_GET_HORDES:
-			callDelegates(&"onHordes", RoomPackets.CmdReceiveIngameGetHordes.new(data))
+			if not waitingTcpReceive:  # after an interrupt the hordes come again on request
+				callDelegates(&"onHordes", RoomPackets.CmdReceiveIngameGetHordes.new(data))
 			return true
 		PacketId.INGAME_OPEN_FIRE:
-			callDelegates(&"onOpenFire", RoomPackets.CmdReceiveIngameOpenFire.new(data))
+			if not waitingTcpReceive:
+				callDelegates(&"onOpenFire", RoomPackets.CmdReceiveIngameOpenFire.new(data))
 			return true
 		PacketId.INGAME_SKILL:
 			onBuffResponse(RoomPackets.CmdReceiveIngameSkill.new(data))
 			return true
 		ProtoCmd.INGAME_FIRE:
 			onResponseFire(data)
+			return true
+		PacketId.INGAME_BOT_SEND_ITEM:
+			var bs := RoomPackets.CmdBotSendItemResponse.new(data)
+			if bs.getError() == 0:
+				BotFreemodeManager.getInstance().onReceiveBotSendItemResponse(bs.botId, bs.itemId, bs.amount, bs.userMoney)
+			return true
+		ProtoCmd.INGAME_CHANGE_GUN:  # onIngameChangeGunPower: the server sets the gun + mode (power x mode value)
+			var cg := Proto.decode("ingame.ResponseChangeGun", InPacket.new(data).getFlatBuffer())
+			if RoomScene.instance:
+				RoomScene.instance.onUserChangeGunPower(int(cg.get("userId", 0)), int(cg.get("gunPower", 0)))
+			return true
+		PacketId.INGAME_KICK_ROOM_VIP:
+			var p := InPacket.new(data)
+			cmdReceiveRoomVipKick(p.getInt())
+			return true
+		ProtoCmd.PROPHECY_USE_BUFF:
+			onUseBuffResponse(Proto.decode("prophecy.ResponseUseBuff", InPacket.new(data).getFlatBuffer()))
+			return true
+		ProtoCmd.INGAME_PROFILE_INFO:
+			onPlayerProfileResponse(Proto.decode("profile.ResponseProfileInfo", InPacket.new(data).getFlatBuffer()))
+			return true
+		ProtoCmd.MEGALOTT_START:
+			onMegalotBossStartResponse(_megalotProto("ResponseMegalottStart", data))
+			return true
+		ProtoCmd.MEGALOTT_BOSS_INFO:
+			onMegalotBossInfoResponse(_megalotProto("ResponseMegalottBossInfo", data))
+			return true
+		ProtoCmd.MEGALOTT_GACHA_INFO:
+			onMegalotBossGachaResponse(_megalotProto("ResponseMegalottGachaInfo", data))
+			return true
+		ProtoCmd.MEGALOTT_GACHA_CHECK_VALID:
+			onMegalotCheckJellyResponse(_megalotProto("ResponseMegalottCheckJelly", data))
 			return true
 		PacketId.INGAME_USE_ITEM:
 			cmdReceiveIngameUseItem(RoomPackets.CmdReceiveIngameUseItem.new(data))
@@ -82,6 +123,56 @@ func onGameMessage(id: int, data: PackedByteArray) -> bool:
 			return true
 		PacketId.INGAME_LEVEL_UP:
 			cmdReceiveIngameLevelUp(RoomPackets.CmdReceiveIngameLevelUp.new(data))
+			return true
+		PacketId.INGAME_CHAT:
+			cmdReceiveIngameChat(RoomPackets.CmdReceiveIngameChat.new(data))
+			return true
+		PacketId.INGAME_CHAT_EMO:
+			cmdReceiveIngameChatEmo(RoomPackets.CmdReceiveIngameChatEmo.new(data))
+			return true
+		PacketId.INGAME_SHOW_TITLE:
+			var st := RoomPackets.CmdReceiveIngameShowTitle.new(data)
+			if RoomScene.instance:
+				RoomScene.instance.receiveShowTitle(st.userId, st.id, st.level)
+			return true
+		PacketId.INGAME_INACTIVE_ALL_ITEM:
+			# the items are off: the mode (or gun) that waited for it now
+			if superModeIdWaitChangeGun >= 0:
+				var m := superModeIdWaitChangeGun
+				superModeIdWaitChangeGun = -1
+				cmdSendSuperModeChange(m)
+			elif gunIdWating >= 0:
+				var gid := gunIdWating
+				gunIdWating = -1
+				doChangeGun(gid)
+			return true
+		PacketId.INGAME_THUNDER_CAT_SKILL:
+			var tc := RoomPackets.IngameThunderCatSkillResponse.new(data)
+			if RoomScene.instance and tc.result == RoomPackets.USE_ITEM.SUCCESS:
+				RoomScene.instance.receiveThunderCatShockMsg(tc.userId, tc.deadFishList, tc.totalReward, tc.bonusPercent)
+			return true
+		PacketId.INGAME_LION_AOE:
+			var la := RoomPackets.IngameLionAOESkillResponse.new(data)
+			if RoomScene.instance:
+				RoomScene.instance.receiveLionAOE(la.userId, la.hordeId, la.deadFishList)
+			return true
+		PacketId.INGAME_SKILL_UPDATE:
+			cmdReceiveSkillUpdate(RoomPackets.IngameSkillUpdateResponse.new(data))
+			return true
+		PacketId.LION_BOSS_INFO:
+			var lb := RoomPackets.LionBossInfoResponse.new(data)
+			if lb.getError() == 0:
+				Lion.timeSendServer = maxf(0.1, lb.timeSendAOE)
+				Lion.caughtGifts = lb.gifts
+			return true
+		PacketId.INGAME_BOARD_INFO:
+			onBoardInfoResponse(RoomPackets.BoardInfoResponse.new(data))
+			return true
+		PacketId.INGAME_DRAGON_WHEEL:
+			onWheelDragonMultipleResponse(RoomPackets.WheelDragonResultResponse.new(data))
+			return true
+		PacketId.INGAME_WHEEL_BOSS_MULTIPLE:
+			onWheelBossMultipleResponse(RoomPackets.WheelBossResultResponse.new(data))
 			return true
 		PacketId.INGAME_FISH_THEME:
 			onFishSkinThemeResponse(RoomPackets.IngameFishSkinResponse.new(data))
@@ -125,7 +216,7 @@ func cmdSendIngameShockwaveSkill(bulletID: int, hordeIdList: Array) -> void:
 
 
 ## onBuffResponse (INGAME_SKILL): boss skills start / stop on a seat
-## TODO(GĐ2): summon boss, lion, pegasus board info (onHideBuffGoldBoard), being called to another room
+## (onHideBuffGoldBoard never sends in the JS: pegasusInfo is never set)
 func onBuffResponse(cmd: RoomPackets.CmdReceiveIngameSkill) -> void:
 	var room := RoomScene.instance
 	if room == null:
@@ -155,6 +246,9 @@ func onBuffResponse(cmd: RoomPackets.CmdReceiveIngameSkill) -> void:
 					room.myGun.setShowSelectGun(false)
 			else:
 				room.deactiveBossSkill(cmd.skillType, cmd.userId)
+		B.THUNDER_CAT_SKILL:
+			if cmd.isActive:
+				room.onThunderCatSkill(cmd.userId)
 		B.PIRANHA:
 			if cmd.isActive:
 				room.activeBossSkill(cmd.skillType, cmd.userId, cmd.freeTime)
@@ -174,6 +268,20 @@ func onBuffResponse(cmd: RoomPackets.CmdReceiveIngameSkill) -> void:
 				room.deactiveBossSkill(cmd.skillType, cmd.userId)
 				SkillInfo.pegasusCache.erase(cmd.userId)
 			room.updateAttackSpeed()
+		B.SUMMON_BOSS:
+			if cmd.isActive:
+				var su := room.getUserById(cmd.userId)
+				if su:
+					EffectSummonBoss.create(room, su)
+				if isMe:
+					EffectSummonBoss.CURRENT_USING += 1
+					room.guiSkillItemList.blockItem(ID.SUMMON_BOSS, EffectSummonBoss.checkCanUse())
+				else:
+					room.activeItem(cmd.userId, ID.SUMMON_BOSS)
+			else:
+				room.deactiveItem(cmd.userId, ID.SUMMON_BOSS)
+				if isMe:
+					room.guiSkillItemList.blockItem(ID.SUMMON_BOSS, EffectSummonBoss.checkCanUse())
 		B.FREEZE:
 			if cmd.isActive:
 				if not isMe:
@@ -183,7 +291,7 @@ func onBuffResponse(cmd: RoomPackets.CmdReceiveIngameSkill) -> void:
 			else:
 				room.deactiveItem(cmd.userId, ID.FREEZE)
 				room.guiSkillItemList.blockItem(ID.FREEZE, true)
-				room.guiSkillItemList.blockItem(ID.SUMMON_BOSS, true)  # ItemSummonBoss.checkCanUse (TODO: per-wave count)
+				room.guiSkillItemList.blockItem(ID.SUMMON_BOSS, EffectSummonBoss.checkCanUse())
 				itemFreezeAmount = 1
 		B.AUTO_IAM:
 			if cmd.isActive:
@@ -218,6 +326,10 @@ func onBuffResponse(cmd: RoomPackets.CmdReceiveIngameSkill) -> void:
 				var u := room.getUserById(cmd.userId)
 				if u:
 					u.stopUsingItemBuff()
+				if isMe:
+					for bid in [ID.BUFF_25, ID.BUFF_50, ID.BUFF_100]:
+						room.guiSkillItemList.coolDown(bid)
+					room.checkToUnlockBuffItems()
 	if isMe:
 		var user := room.getUserById(cmd.userId)
 		if user == null:
@@ -229,11 +341,15 @@ func onBuffResponse(cmd: RoomPackets.CmdReceiveIngameSkill) -> void:
 		var dontHaveAnySkills := not user.havePhoenixBuff() and not user.haveFoxBuff() \
 			and not user.hasSkill(B.PIRANHA) and not user.hasSkill(B.ELECTRIC_EEL)
 		if not cmd.isActive and dontHaveAnySkills:
-			room.playEffectTakeBuffGold()
+			# no buff left to wait for: go to the room a friend called me to (if any) once the gold is taken
+			var cb := Callable()
+			if not user.haveBuffToWaitWhenBeingCallToAnotherRoom():
+				cb = checkBeingCallToAnotherFreemodeRoom
+			room.playEffectTakeBuffGold(cb)
 
 
 ## checkGoToFreemode: from a non-room screen, join the normal room when the user still has gold
-## TODO(GĐ3): DailyModule.showGuiNotEnoughGoldInGame when out of gold
+## (out of gold: RoomScene._checkGoldBeforeFire -> PopupRuleManager.popupBankrupt)
 func checkGoToFreemode() -> bool:
 	if ScreenMgr.isInFreemodeScreen():
 		return false
@@ -267,7 +383,9 @@ func sendIngameJoinZone(zone_id: int) -> void:
 	sendPacket(RoomPackets.CmdSendIngameJoinZone.new(zone_id))
 
 
-func sendIngameLeaveZone() -> void:
+## sendIngameLeaveZone(ignoreSummary): true = straight to the lobby without GuiResultEndGame
+func sendIngameLeaveZone(ignoreSummary: bool = false) -> void:
+	ignoreGuiSummary = ignoreSummary
 	sendPacket(RoomPackets.CmdSendIngameLeaveZone.new())
 
 
@@ -303,6 +421,7 @@ func cmdReceiveIngameJoinRoom(cmd: RoomPackets.CmdReceiveIngameJoinRoom) -> void
 	if cmd.result == RETURN_CODE_SUCCESS:
 		zoneID = cmd.zoneID
 		zoneType = cmd.zoneType
+		clearChat()
 		JackpotInfo.getInstance().setInterval(cmd.jackpotInterval)
 		JackpotInfo.getInstance().setSkin(JackpotInfo.getJackpotSkin(cmd.zoneType))
 		MapSagaModule.getInstance().activeMap(cmd.zoneType)
@@ -360,6 +479,7 @@ func cmdReceiveIngameZoneInfoNew(cmd: RoomPackets.CmdReceiveIngameZoneInfoNew) -
 	if not me.is_empty():
 		autoChooseGun(cmd.FREEMODE_FIRST_GUN_CHANGE, me["gold"])
 	if RoomScene.instance:
+		RoomScene.instance.checkForNew()
 		RoomScene.instance.initGunItemList(cmd.gunList, cmd.modeList)
 
 
@@ -397,18 +517,105 @@ func autoChooseGun(first_gun_change: int, gold: float) -> void:
 		if default_power > curGunChannel[j]["gunPower"]:
 			gun_id = getGunClientID(curGunChannel[j]["gunPower"])
 			break
-	doChangeGun(gun_id)
+	checkAndChangeGun(gun_id, true)
+
+
+# ──────────────────────── Client bots (bot-freemode) ────────────────────────
+
+## a bot's gold: 100 .. 300 x the biggest gun of the zone
+func getRandomGoldForBot() -> int:
+	if curGunChannel.is_empty():
+		return 100
+	return roundi(int(curGunChannel[-1]["gunPower"]) * BotConstants.random(100, 300, true))
+
+
+## one of the 3 biggest guns the bot can pay (0 = none)
+func getRandomGunPowerForBot(botGold: float) -> int:
+	var guns := []
+	for g in curGunChannel:
+		if g["gunPower"] <= botGold:
+			guns.append(int(g["gunPower"]))
+	if guns.is_empty():
+		return 0
+	return guns[int(BotConstants.random(maxi(0, guns.size() - 3), guns.size() - 1))]
+
+
+func sendNumBot(numBot: int) -> void:
+	var c := RoomPackets.NumBotRequest.new()
+	c.botNum = numBot
+	sendPacket(c)
+
+
+func sendBotSendItemRequest(itemId: int, amount: int, botId: int) -> void:
+	var c := RoomPackets.CmdBotSendItemRequest.new()
+	c.itemId = itemId
+	c.amount = amount
+	c.botId = botId
+	sendPacket(c)
+
+
+## the gun the lobby asks for (LuckyStar play button) before joining; used once at the zone info
+var gunPowerSuggest := -1
+
+
+func setGunPowerSuggest(gunPower: int) -> void:
+	gunPowerSuggest = gunPower
+
+
+## checkAndChangeGun(gunId, isZone): the suggested gun when it is open in the zone, else "txt_gun_invalid" over my
+## side of the table (and nothing changes outside the zone info)
+func checkAndChangeGun(gunId: int, isZone: bool) -> void:
+	if gunPowerSuggest > 0:
+		if gunIsActive(gunPowerSuggest):
+			gunId = getGunClientID(gunPowerSuggest)
+		else:
+			var room := RoomScene.instance
+			if room:
+				var pos := Vector2(RoomUtil.WIN_SIZE.x * 0.5, RoomUtil.WIN_SIZE.y * 0.55)
+				if room.myGun:
+					var bottom: bool = room.myGun._chair in [RoomUtil.CHAIR.BOTTOM_LEFT, RoomUtil.CHAIR.BOTTOM_RIGHT]
+					pos.y = 320 if bottom else RoomUtil.WIN_SIZE.y - 320
+				room.toastNotifyMess(Localization.text("txt_gun_invalid").replace("@gunPower@", str(gunPowerSuggest)), pos, 1.5)
+			if not isZone:
+				gunPowerSuggest = 0
+				return
+		gunPowerSuggest = 0
+	doChangeGun(gunId)
 
 
 ## doChangeGun(gunId): my gun changes at once, the server confirms with INGAME_GUN_CHANGE
-## TODO(GĐ2): buff / super mode checks (haveBuff, canChangSuperMode, getSuperModeMinGold)
+## not while a boss skill runs; in super mode an item in use asks first (SuperModeConfirmPopup) and a gun the mode
+## gold does not cover drops the mode (the gun follows the mode reply, gunIdWating). false = not sent now
 func doChangeGun(gun_id: int) -> bool:
 	var room := RoomScene.instance
-	if room:
-		_myCurrGunId = gun_id
-		room.changeGun(gun_id)
-		if room.myGun:
-			room.myGun.setShowSelectGun(false)
+	if room == null:
+		return false
+	var g := room.myGun
+	if g and g.haveBuff():
+		return false
+	if g and g._superModeId >= 1 and room.guiSkillItemList and not room.guiSkillItemList.canChangSuperMode():
+		showSuperModeChangeConfirmPopup(func(): gunIdWating = gun_id)
+		return false
+	_myCurrGunId = gun_id
+	room.changeGun(gun_id)
+	if g == null:
+		return true
+	g.setShowSelectGun(false)
+	gunIdWating = -1
+	if g._superModeId >= 1:
+		var power := getGunPowerByClientID(gun_id)
+		var curGold: float = g.userInfo["gold"] if g.userInfo else 0.0
+		var minGold := getSuperModeMinGold(power, g._superModeId)
+		if curGold < minGold:
+			gunIdWating = gun_id
+			cmdSendSuperModeChange(0)
+			var str_ := ""
+			if minGold == SUPER_MODE_UNAVAILABLE_VALUE:
+				str_ = Localization.text("TXT_SUPERMODE_UNSUPPORT_GUN").replace("@mode@", "x" + RoomUtil.numberToStr(getSuperModeValue(g._superModeId))) 					.replace("@gun@", RoomUtil.numberToStr(power))
+			else:
+				str_ = Localization.text("TXT_SUPERMODE_NOT_ENOUGHT_GOLD").replace("@gold@", RoomUtil.numberToStr(minGold)) 					.replace("@gun@", RoomUtil.numberToStr(power))
+			room.toastNotifyMess(str_, Vector2(RoomUtil.WIN_SIZE.x * 0.5, RoomUtil.WIN_SIZE.y * 0.3), 1.5)
+			return false
 	cmdSendIngameChangeGun(getGunIdByClientID(gun_id))
 	return true
 
@@ -447,6 +654,99 @@ func gunIsActive(power: int) -> bool:
 
 func updateGunByLevel(by_level: Dictionary) -> void:
 	gunByLevel = by_level
+	updateNextGunPowerUnlock()
+
+
+# ──────────────────────── Unlocked guns ────────────────────────
+
+var nextGunPowerUnlock := -1
+var guiUnlockGun: UnlockGunPopup = null
+
+
+func _myLevel() -> int:
+	return int(LobbyModule.getInstance().getMyUserInfo().get("level", 0))
+
+
+## the cheapest gun my level does not open yet (-1 = none)
+func updateNextGunPowerUnlock() -> void:
+	var lv := _myLevel()
+	nextGunPowerUnlock = -1
+	for power in gunByLevel:
+		if lv < gunByLevel[power] and (nextGunPowerUnlock == -1 or nextGunPowerUnlock > int(power)):
+			nextGunPowerUnlock = int(power)
+
+
+func hasGunLock() -> bool:
+	return nextGunPowerUnlock > 0
+
+
+func getNextGunPowerUnlock() -> int:
+	return nextGunPowerUnlock
+
+
+func getNextGunLevelUnlock() -> int:
+	return getLevelForGun(nextGunPowerUnlock)
+
+
+func getListGunPowerLock() -> Array:
+	var lv := _myLevel()
+	var out := []
+	for power in gunByLevel:
+		if lv < gunByLevel[power]:
+			out.append(int(power))
+	return out
+
+
+## checkUnlockGun(newLevel): the guns this level opens (from the next locked one up) -> UnlockGunPopup
+func checkUnlockGun(newLevel: int) -> void:
+	if not hasGunLock():
+		return
+	var nextPower := getNextGunPowerUnlock()
+	var guns := []
+	for power in gunByLevel:
+		if gunByLevel[power] <= newLevel and int(power) >= nextPower:
+			guns.append(int(power))
+	if newLevel >= getNextGunLevelUnlock() and not guns.is_empty():
+		if is_instance_valid(guiUnlockGun):
+			guiUnlockGun.queue_free()
+		guiUnlockGun = null
+		var room := RoomScene.instance
+		if room and room.myGun:
+			guiUnlockGun = UnlockGunPopup.new()
+			room.add_child(guiUnlockGun)
+			guiUnlockGun.z_index = 100  # zOrderPopup
+			guiUnlockGun.setGunPowers(guns)
+			guiUnlockGun.show_(room.myGun)
+		updateNextGunPowerUnlock()
+
+
+## the guns locked when a payment went through (ShopModule pay success: setSaveUnlockGunPowers(getListGunPowerLock()));
+## as in JS the gun levels are cleared then (CONSTANTS sends them again) and the list pops on every room entry
+var saveUnlockGunPowers: Array = []
+
+
+func setSaveUnlockGunPowers(powers: Array) -> void:
+	saveUnlockGunPowers = powers
+	gunByLevel = {}
+
+
+func getSaveUnlockGunPowers() -> Array:
+	return saveUnlockGunPowers
+
+
+## popupUnlockGuns(gunPowers): UnlockGunPopup over my seat
+func popupUnlockGuns(gunPowers: Array) -> void:
+	var room := RoomScene.instance
+	if room == null or room.myGun == null:
+		return
+	if is_instance_valid(guiUnlockGun):
+		guiUnlockGun.queue_free()
+	guiUnlockGun = UnlockGunPopup.new()
+	guiUnlockGun.name = "guiUnlockGun"
+	room.add_child(guiUnlockGun)
+	guiUnlockGun.z_index = 1
+	guiUnlockGun.setGunPowers(gunPowers)
+	guiUnlockGun.show_(room.myGun)
 
 
 func checkGunByLevel(gunPower: int, userLevel: int) -> bool:
@@ -501,13 +801,26 @@ func getMyNumItemPerUse(itemId: int) -> int:
 		return itemFreezeAmount
 	var g := RoomScene.instance.myGun
 	if g and g._superModeId > 0:
-		# TODO(GĐ2): vip / skin / BUFF_ITEM_COST boosters (MAX_DECREASE_ITEM_PERCENT)
+		# VIP SUPER_MODE_BOOSTER, skins with BONUS_USE_ITEM_SUPER_MODE and the BUFF_ITEM_COST buff take a % off, up to MAX_DECREASE_ITEM_PERCENT
+		var buff := VipData.getInstance().getVipBenefitBonusValue(VipConstants.BENEFIT_SUPER_MODE_BOOSTER) + ItemsManager.getInstance().getItemsBuffWithAttributeType(ItemConstants.ATTRIBUTE_TYPE.BONUS_USE_ITEM_SUPER_MODE)
+		var costBuff := FreemodeData.getInstance().getBuffInfo(ItemConstants.ITEM_ID.BUFF_ITEM_COST)
+		if costBuff:
+			buff += costBuff.getEffect1()
 		var amount := getSuperModeItemPerUse(itemId, g._superModeId, getGunPowerByClientID(g.gunId))
-		return maxi(amount, 1)
+		var maxPercent := float(LobbyModule.getInstance()._data.get("MAX_DECREASE_ITEM_PERCENT", -1))
+		if maxPercent > 0 and buff > maxPercent:
+			buff = maxPercent
+		return maxi(roundi(amount * (100 - buff) / 100.0), 1)
 	return 1
 
 
 func cmdSendIngameUseItem(userId: int, itemId: int, source: int = 0) -> void:
+	var I := ItemConstants.ITEM_ID
+	if userId < 0 and itemId in [I.CASH, I.BRICK, I.SHIT, I.LIXI]:  # a bot with a tracker / speed up dodges it
+		var bot := BotFreemodeManager.getInstance().getBotById(userId)
+		if bot and bot.isBlockedFromReceivingItem(itemId):
+			NotificationLayer.getInstance().notifyBot(Localization.text("txt_not_use_item_ingame"))
+			return
 	var cmd := RoomPackets.CmdSendIngameUseItem.new()
 	cmd.userId = userId
 	cmd.itemId = itemId
@@ -530,7 +843,7 @@ func updateBuffItemAfterUsed(itemId: int) -> void:
 
 
 ## cmdReceiveIngameUseItem: the item starts (activeItem) or a notice explains why not; auto use retries buffs
-## TODO(GĐ2): interact items (receiveUsingReactItem), summon boss notices
+## interact items -> receiveUsingReactItem; refusals -> notifyBot. TODO: the summon boss limit notice needs the Event16 theme fish name (event module)
 func cmdReceiveIngameUseItem(cmd: RoomPackets.CmdReceiveIngameUseItem) -> void:
 	var room := RoomScene.instance
 	if room == null:
@@ -540,7 +853,10 @@ func cmdReceiveIngameUseItem(cmd: RoomPackets.CmdReceiveIngameUseItem) -> void:
 	var isMe := cmd.userId == myUserId
 	match cmd.result:
 		R.SUCCESS:
-			if cmd.itemId in [ID.BUFF_25, ID.BUFF_50, ID.BUFF_100, ID.SPEED_UP, ID.TRACKER, ID.X2EXP, ID.FREEZE, ID.ANTI_BOMB, ID.SUMMON_BOSS]:
+			if ItemsManager.getInstance().checkItemCategory(cmd.itemId, ItemConstants.CATEGORY.INTERACT):
+				room.receiveUsingReactItem(cmd.itemId, cmd.userId, cmd.toUserId, cmd.money, cmd.toMoney, cmd.stunToSecond,
+					cmd.giftsSenderReceive, cmd.giftsReceiverReceive)
+			elif cmd.itemId in [ID.BUFF_25, ID.BUFF_50, ID.BUFF_100, ID.SPEED_UP, ID.TRACKER, ID.X2EXP, ID.FREEZE, ID.ANTI_BOMB, ID.SUMMON_BOSS]:
 				room.activeItem(cmd.userId, cmd.itemId)
 		R.FAIL_LIMIT:
 			if isMe:
@@ -550,13 +866,17 @@ func cmdReceiveIngameUseItem(cmd: RoomPackets.CmdReceiveIngameUseItem) -> void:
 					str_ = Localization.text("txt_limit_item_membership") 						.replace("{2}", config.getName() if config else "") 						.replace("{1}", str(int(MemberShipData.getInstance().getCurrentBenefitBuff2(ProtoEnum.membership.CardBenefit.Freeze))))
 				else:
 					str_ = str_.replace("@item@", Localization.text("item_%d_name" % cmd.itemId))
-				room.toastNotifyMess(str_)
+				NotificationLayer.getInstance().notifyBot(str_)
 		R.FAIL_BLOCKED:
 			if isMe:
-				room.toastNotifyMess(Localization.text("txt_not_use_item_ingame"))
+				NotificationLayer.getInstance().notifyBot(Localization.text("txt_not_use_item_ingame"))
+		R.SUMMON_BOSS_BLOCK:
+			if isMe:
+				var jackpotAlive: bool = room._jackpot != null and is_instance_valid(room._jackpot)
+				NotificationLayer.getInstance().notifyBot(Localization.text("notice_summon_boss_lock" if jackpotAlive else "notice_summon_boss_lock_1"))
 		_:
 			if isMe:
-				room.toastNotifyMess(Localization.text("notice_use_item_fail"))
+				NotificationLayer.getInstance().notifyBot(Localization.text("notice_use_item_fail"))
 	if cmd.result != R.SUCCESS and room.guiSkillItemList:
 		var skill: ButtonItemSkill = room.guiSkillItemList.getSkillById(cmd.itemId)
 		if skill and skill.isAutoUse and not skill.isUsing():
@@ -632,7 +952,7 @@ var guiLevelUp: GuiLevelUp = null
 
 
 ## cmdReceiveIngameLevelUp: my level-up badge (+ level on my seat), others' seat level
-## TODO(GĐ2): checkUnlockGun (UnlockGunPopup), checkUnlockFeature
+## checkUnlockGun (UnlockGunPopup); checkUnlockFeature: the next feature icon opens on the level up
 func cmdReceiveIngameLevelUp(cmd: RoomPackets.CmdReceiveIngameLevelUp) -> void:
 	var room := RoomScene.instance
 	if room == null or cmd.getError() != 0 or not cmd.isIngame:
@@ -640,6 +960,7 @@ func cmdReceiveIngameLevelUp(cmd: RoomPackets.CmdReceiveIngameLevelUp) -> void:
 	if cmd.userId == myUserId:
 		LobbyModule.getInstance().myUserInfo["level"] = cmd.newLevel  # game.userData.setLevel
 		showGuiLevelUp(cmd.newLevel)
+		checkUnlockGun(cmd.newLevel)
 	else:
 		room.setLevelUpByUserId(cmd.userId, cmd.newLevel)
 
@@ -650,6 +971,7 @@ func showGuiLevelUp(newLevel: int) -> void:
 		return
 	if guiLevelUp == null or not is_instance_valid(guiLevelUp):
 		guiLevelUp = GuiLevelUp.new()
+	checkUnlockFeature()
 	var pos := RoomUtil.WIN_SIZE * 0.5
 	if room.myGun:
 		room.myGun.setLevel(newLevel)
@@ -688,6 +1010,25 @@ var gunIdWating := -1
 var _cbChangeSuperMode := Callable()
 
 
+## RoomUtil.gunPowerToGunInfo(gunPower): the first super mode whose value brings the power under 10000 ->
+## {gunId, gunModeId, gunModeValue, normalizeGunPower}
+func gunPowerToGunInfo(gunPower: int) -> Dictionary:
+	var modeId := 0
+	var modeValue := 1
+	var normalized := float(gunPower)
+	for i in listSuperMode.size():
+		var mode := absi(int(listSuperMode[i]))
+		if mode == 0:
+			continue
+		normalized = float(gunPower) / mode
+		if normalized <= 10000:
+			modeId = i
+			modeValue = mode
+			break
+	return {"gunId": getGunClientID(int(normalized)), "gunModeId": modeId, "gunModeValue": modeValue,
+		"normalizeGunPower": normalized}
+
+
 func getListSuperMode() -> Array:
 	return listSuperMode
 
@@ -715,6 +1056,17 @@ func getSuperModeItemPerUse(itemId: int, superModeId: int, gunValue: int) -> int
 		if c["gunUnlocked"] == gunValue and c["modesUnlocked"] == superModeId:
 			return int(c["itemNeed"] * rate)
 	return 1
+
+
+## getSuperModeMinGunPower: the gun of the first config (SuperModeClientConfig.MIN_GUN_POWER before SUPER_MODE_INFO)
+func getSuperModeMinGunPower() -> int:
+	if superModeConfig == null or superModeConfig["configs"].is_empty():
+		return SUPER_MODE_MIN_GUN_POWER
+	return int(superModeConfig["configs"][0]["gunUnlocked"])
+
+
+func showGuiSuperModeTut() -> void:
+	GuiSuperModeTutorial.showGui()
 
 
 ## getSuperModeMinGold(gunValue, mode): the gold a mode needs with that gun (first config without a gun)
@@ -768,13 +1120,16 @@ func playEffectChangMode(value: int, pos: Vector2) -> void:
 
 
 ## cmdSendSuperModeChange(gunModeId, callback): not while a boss skill runs or an item blocks it
-## TODO(GĐ2): SuperModeConfirmPopup when an item in use cannot change mode (canChangSuperMode)
+## an item in use that blocks the change (canChangSuperMode): SuperModeConfirmPopup first
 func cmdSendSuperModeChange(gunModeId: int, callback: Callable = Callable()) -> void:
 	var room := RoomScene.instance
 	if room == null or room.myGun == null:
 		return
 	var g := room.myGun
 	if g._superModeId == gunModeId:
+		return
+	if room.guiSkillItemList and not room.guiSkillItemList.canChangSuperMode():
+		showSuperModeChangeConfirmPopup(func(): superModeIdWaitChangeGun = gunModeId)
 		return
 	if g.haveBuff():
 		room.guiSkillItemList.turnOffAllAutoUse()
@@ -822,8 +1177,9 @@ func onSuperModeChangeResponse(cmd: RoomPackets.CmdReceiveSuperModeChange) -> vo
 		return
 	room.ReceiveSuperModeChange(cmd.userID, cmd.gunMode)
 	if cmd.userID == myUserId and gunIdWating != -1:
-		doChangeGun(gunIdWating)
+		var gid := gunIdWating
 		gunIdWating = -1
+		doChangeGun(gid)
 	if _cbChangeSuperMode.is_valid():
 		var cb := _cbChangeSuperMode
 		_cbChangeSuperMode = Callable()
@@ -866,3 +1222,526 @@ func setFishSkin(fishType: int, skinId: int) -> void:
 
 func clearFishSkin() -> void:
 	_fishSkins.clear()
+
+
+# ──────────────────────── Megalot boss (MegalotBossModule) ────────────────────────
+
+const MEGALOT_BOSS_INFO_REQUEST_INTERVAL := 1.0
+const MEGALOT_BOSS_MAX_REQUEST_CHECK_NULL := 5
+
+var _currentRequestInfoCount := 0
+var _pendingMegalotFishData = null  # the fish data kept while the server checks the spawn
+var _lastTimeBossInfoRequested := 0.0
+var megalotInfoTicking := false  # setInterval(checkAndRequestBossInfoInterval, 1 s) between START and GACHA
+
+
+func _megalotProto(msg: String, data: PackedByteArray) -> Dictionary:
+	return Proto.decode("ingame.megalott." + msg, InPacket.new(data).getFlatBuffer())
+
+
+func getCurrentMegalotBoss() -> Megalot:
+	var room := RoomScene.instance
+	if room == null:
+		return null
+	for f in room.fishManager.liveFish:
+		if f is Megalot:
+			return f
+	return null
+
+
+func hideMegalotBoss() -> void:
+	var boss := getCurrentMegalotBoss()
+	if boss:
+		boss.disappear(true, boss.queue_free)
+
+
+func checkMegalotBossAvailable() -> bool:
+	var boss := getCurrentMegalotBoss()
+	return boss != null and not boss.isDead
+
+
+func sendGetMegalotBossInfoWhenUserFire() -> void:
+	if checkMegalotBossAvailable():
+		requestMegalotBossInfo()
+
+
+## addFishToWave of a MEGALOT: ask the server first, the fish spawns when it says the jelly exists
+func sendCheckMegalotSpawnValid(fishData: Dictionary) -> void:
+	_pendingMegalotFishData = fishData
+	sendProtobuf(ProtoCmd.MEGALOTT_GACHA_CHECK_VALID)
+
+
+func onMegalotCheckJellyResponse(r: Dictionary) -> void:
+	if r.get("hasJelly", false):
+		spawnMegalotFish()
+	else:
+		_pendingMegalotFishData = null
+
+
+func spawnMegalotFish() -> void:
+	if _pendingMegalotFishData == null:
+		return
+	var fd: Dictionary = _pendingMegalotFishData
+	_pendingMegalotFishData = null
+	if RoomScene.instance:
+		RoomScene.instance.spawnFish(fd)
+
+
+func checkAndRequestBossInfoInterval() -> void:
+	if JackpotInfo.now() - _lastTimeBossInfoRequested >= MEGALOT_BOSS_INFO_REQUEST_INTERVAL:
+		requestMegalotBossInfo()
+
+
+func onMegalotBossStartResponse(_r: Dictionary) -> void:
+	megalotInfoTicking = true
+	requestMegalotBossInfo()
+
+
+## requestMegalotBossInfo: after 5 unanswered requests a boss without gold is gone on the server
+func requestMegalotBossInfo() -> void:
+	if _currentRequestInfoCount > MEGALOT_BOSS_MAX_REQUEST_CHECK_NULL:
+		var boss := getCurrentMegalotBoss()
+		if boss and boss.getTotalGold() <= 0:
+			hideMegalotBoss()
+			return
+	_currentRequestInfoCount += 1
+	sendProtobuf(ProtoCmd.MEGALOTT_BOSS_INFO)
+	_lastTimeBossInfoRequested = JackpotInfo.now()
+
+
+## d[k] as a Dictionary ({} when missing or null)
+static func _dictOf(d: Dictionary, k: String) -> Dictionary:
+	var v = d.get(k)
+	return v if v is Dictionary else {}
+
+
+func onMegalotBossInfoResponse(r: Dictionary) -> void:
+	var info: Dictionary = _dictOf(r, "info")
+	var boss := getCurrentMegalotBoss()
+	if boss:
+		boss.setReward(info.get("totalGold", 0))
+		boss.onUpdateGold(info)
+	_currentRequestInfoCount = 0
+
+
+## the winner is drawn: the slot machine, then the board of the winner (in this room or another) and my gold
+func onMegalotBossGachaResponse(r: Dictionary) -> void:
+	# an unset message field decodes as null (no winner): r.get(k, {}) would give null
+	var info: Dictionary = _dictOf(r, "info")
+	var winner: Dictionary = _dictOf(r, "winner")
+	var wuser: Dictionary = _dictOf(winner, "user")
+	var winnerId: int = int(wuser.get("userID", -1)) if not wuser.is_empty() else -1
+	var reward: float = info.get("totalGold", 0)
+	var room := RoomScene.instance
+	if room:
+		room.onMegalotGacha(winnerId, reward)
+	var boss := getCurrentMegalotBoss()
+	var hordeId := boss.hordeId if boss else -1
+	var done := func():
+		var r2 := RoomScene.instance
+		if r2 == null:
+			return
+		if winnerId >= 0:
+			var gun := r2.getUserById(winnerId)
+			if gun:
+				ShareBoardUtils.showShareBoard(r2, gun, RoomConstants.FishType.MEGALOT, reward, -1, hordeId)
+			else:
+				ShareBoardUtils.showShareBoardOther(r2, winnerId, str(wuser.get("userName", "")), RoomConstants.FishType.MEGALOT,
+					reward, -1, hordeId)
+		r2.onMegalotGachaDone()
+	if winnerId < 0:
+		done.call()
+		if boss:
+			boss.disappear(true, boss.queue_free)
+	elif boss:
+		boss.onGacha(info, winnerId, done)
+	megalotInfoTicking = false
+
+
+# ──────────────────────── Chat / emo / title ────────────────────────
+
+var guiChat: GuiChat = null
+var chatHistory: Array = []  # {userName, text} received while the chat board was never opened
+
+
+func showGuiChat() -> void:
+	var room := RoomScene.instance
+	if room == null:
+		return
+	if guiChat == null:
+		guiChat = GuiChat.new()
+	guiChat.showGui(room)
+	room.isShowGuiChat = true
+
+
+func hideGuiChat() -> void:
+	if guiChat == null:
+		return
+	guiChat.hideGui()
+
+
+func getChatHistory() -> Array:
+	return chatHistory
+
+
+func addChatHistory(userName: String, text: String) -> void:
+	chatHistory.append({"userName": userName, "text": text})
+
+
+## resetNewGame part: a new room has no history
+func clearChat() -> void:
+	chatHistory = []
+	if guiChat:
+		guiChat.clearChatHistory()
+
+
+func cmdSendChatEmo(emo: String) -> void:
+	var c := RoomPackets.CmdSendIngameChatEmo.new()
+	c.emo = emo
+	sendPacket(c)
+
+
+func cmdSendChatText(text: String) -> void:
+	var c := RoomPackets.CmdSendIngameChat.new()
+	c.content = text
+	sendPacket(c)
+
+
+func cmdSendShowTitle(id: int, level: int, isCountAction: bool) -> void:
+	var c := RoomPackets.CmdSendIngameShowTitle.new()
+	c.id = id
+	c.level = level
+	c.isCountAction = isCountAction
+	sendPacket(c)
+
+
+func cmdReceiveIngameChat(cmd: RoomPackets.CmdReceiveIngameChat) -> void:
+	if cmd.getError() != 0:
+		return
+	if RoomScene.instance:
+		RoomScene.instance.showToastChatText(cmd.userId, cmd.content)
+	if guiChat:
+		guiChat.updateChatHistoryData(cmd.userName, cmd.content)
+	else:
+		addChatHistory(cmd.userName, cmd.content)
+
+
+## emo 0..15 = an emoticon, a non-number = a sticker frame name; after an interrupt my own timestamp emo comes
+## back: within 1 s the link is fresh (refresh the hordes), else ask again
+func cmdReceiveIngameChatEmo(cmd: RoomPackets.CmdReceiveIngameChatEmo) -> void:
+	if cmd.getError() != 0 or RoomScene.instance == null:
+		return
+	var emo := int(cmd.emo) if cmd.emo.is_valid_int() else -1
+	if waitingTcpReceive:
+		if cmd.userId == myUserId:
+			var cur := int(Time.get_unix_time_from_system() * 1000)
+			if cur - emo <= 1000:
+				stopWaitingReceive()
+				removeFishAfterInterrupt()
+				cmdSendUpdateHordesAfterInterrupt()
+				SystemManager.hideProcessing()
+			else:
+				removeFishAfterInterrupt()
+				cmdSendChatEmo(cmd.emo if emo < 0 else str(cur))
+		return
+	if emo >= 0 and emo <= 15:
+		RoomScene.instance.receiveChatEmo(cmd.userId, emo)
+	elif emo < 0:
+		RoomScene.instance.receiveChatEmo(cmd.userId, emo, cmd.emo)
+
+
+
+## InGameThunderCatSkillRequest: the hordes my caught cat stunned
+func cmdSendThunderCatFishAffected(fishIds: Array) -> void:
+	var c := RoomPackets.InGameThunderCatSkillRequest.new()
+	c.fishIds = fishIds
+	sendPacket(c)
+
+
+
+# ──────────────────────── Lion / boss boards ────────────────────────
+
+const BOARD_TYPE := {"DRAGON_SUPER": 1, "DRAGON_BIG": 2, "DRAGON_SMALL": 3, "LION": 4, "DRAGON_ANGEL": 5,
+	"DRAGON_DEMON": 6, "DRAGON_MECHA": 7, "TURTLE_NORMAL": 8, "TURTLE_SPECIAL_1": 9, "TURTLE_SPECIAL_2": 10, "PEGASUS": 30}
+
+
+func cmdSendLionAOE(lionHordeId: int, fishIds: Array) -> void:
+	var c := RoomPackets.InGameLionAOERequest.new()
+	c.hordeId = lionHordeId
+	c.fishIds = fishIds
+	sendPacket(c)
+
+
+func cmdSendSkillUpdate(userId: int, skillType: int) -> void:
+	var c := RoomPackets.InGameSkillUpdateRequest.new()
+	c.userId = userId
+	c.type = skillType
+	sendPacket(c)
+
+
+## INGAME_SKILL_UPDATE LION_AOE: the lion board total; the others' seat gold without it
+func cmdReceiveSkillUpdate(cmd: RoomPackets.IngameSkillUpdateResponse) -> void:
+	var room := RoomScene.instance
+	if room == null:
+		return
+	if cmd.skillType == RoomConstants.BuffId.LION_AOE:
+		var user := room.getUserById(cmd.userId)
+		var lion := room.getLionActiveByUserId(cmd.userId)
+		if lion:
+			lion.setReward(cmd.value)
+		if user and cmd.userId != myUserId:
+			user.setGoldTotal(user.userInfo["gold"] - cmd.value)
+
+
+## INGAME_BOARD_INFO: the end boards of the lion, the pegasus and the dragons
+## dragon boards by board type (with the cached horde id); the board owner gets the server total gold
+func onBoardInfoResponse(r: RoomPackets.BoardInfoResponse) -> void:
+	var room := RoomScene.instance
+	if room == null or r.getError() != 0:
+		return
+	var gun := room.getUserById(r.userID)
+	var board: ShareBoard = null
+	var fishType := r.fishID
+	match r.boardType:
+		BOARD_TYPE.LION:
+			board = room.onLionBoardResponse(r.userID, r.reward)
+			fishType = RoomConstants.FishType.LION
+		BOARD_TYPE.PEGASUS:
+			board = ShareBoardUtils.showShareBoard(room, gun, r.fishID, r.reward)
+			fishType = RoomConstants.FishType.PEGASUS_WHITE
+		_:
+			var hordeId := room.consumeShareBoardHordeId(r.userID, RoomConstants.FishType.DRAGON, r.reward)
+			board = ShareBoardUtils.showShareBoard(room, gun, RoomConstants.FishType.DRAGON, r.reward, r.boardType, hordeId)
+			fishType = RoomConstants.FishType.DRAGON
+	if board:
+		if r.bonusPercent > 0 and board.has_method("setBonusPercent"):
+			board.setBonusPercent(r.bonusPercent, fishType)
+		if r.userID == myUserId:
+			room.updateGoldFromServer(r.totalGold)
+
+
+
+## INGAME_WHEEL_BOSS_MULTIPLE: my turtle -> the wheel; another player's -> its board at once
+func onWheelBossMultipleResponse(r: RoomPackets.WheelBossResultResponse) -> void:
+	var room := RoomScene.instance
+	if room == null or r.getError() != 0:
+		return
+	Sound.playSoundEffect(SoundEffects.an_rua_vang)
+	if r.userID != myUserId:
+		var gun := room.getUserById(r.userID)
+		var board := ShareBoardUtils.showShareBoard(room, gun, RoomConstants.FishType.WHEEL_BOSS, r.reward, r.boardId)
+		if board and board.has_method("setBonusPercent"):
+			board.setBonusPercent(r.bonusPercent, RoomConstants.FishType.WHEEL_BOSS)
+	else:
+		room.showTurtleWheel(r.multiples, r.reward, r.multipleResult, r.boardId, r.bonusPercent)
+
+
+
+## INGAME_DRAGON_WHEEL: my element dragon -> the gacha; another player's -> its board
+func onWheelDragonMultipleResponse(r: RoomPackets.WheelDragonResultResponse) -> void:
+	var room := RoomScene.instance
+	if room == null or r.getError() != 0:
+		return
+	Sound.playSoundEffect(SoundEffects.an_rua_vang)
+	if r.userID != myUserId:
+		ShareBoardUtils.showShareBoard(room, room.getUserById(r.userID), r.fishId, r.reward, r.boardId)
+	else:
+		room.showDragonGacha(r)
+
+
+
+# ──────────────────────── Interrupt (gc.waiting_tcp_receive) ────────────────────────
+
+var waitingTcpReceive := false
+
+
+func stopWaitingReceive() -> void:
+	waitingTcpReceive = false
+
+
+## the fish of a long pause are out of date: the server sends the hordes again
+func removeFishAfterInterrupt() -> void:
+	var room := RoomScene.instance
+	if room == null:
+		return
+	room.fishManager.removeAllTempFishNewWave()
+	for f in room.fishManager.resetAllLiveFishToNewGame():
+		f.queue_free()
+
+
+
+# ──────────────────────── Interact popup (guiUseItem) / player profiles ────────────────────────
+
+var guiUseItem: InteractPopup = null
+var playersProfile: Dictionary = {}  # userId -> ResponseProfileInfo
+
+
+func showGuiUseItem(userInfo: Dictionary) -> void:
+	if guiUseItem == null or not is_instance_valid(guiUseItem):
+		guiUseItem = InteractPopup.new()
+		if not _roseInfo.is_empty():
+			guiUseItem.updateRoseAmount(_roseInfo["amount"], _roseInfo["at"])
+	guiUseItem.show_(userInfo)
+
+
+func hideGuiUseItem() -> void:
+	if guiUseItem and is_instance_valid(guiUseItem):
+		guiUseItem.hide_()
+
+
+func getCurrUserReactId() -> int:
+	return guiUseItem.getCurrentUserId() if guiUseItem and is_instance_valid(guiUseItem) else -1
+
+
+func getPlayerProfile(userId: int) -> Dictionary:
+	return playersProfile.get(userId, {})
+
+
+## RequestProfileInfo(userId, isPermanentSkin = true): sent when a player joins the room
+func sendGetPlayerProfile(playerId: int) -> void:
+	sendProtobuf(ProtoCmd.INGAME_PROFILE_INFO, Proto.encode("profile.RequestProfileInfo", {"userId": playerId, "isPermanentSkin": true}))
+
+
+func onPlayerProfileResponse(r: Dictionary) -> void:
+	if r.is_empty():
+		return
+	playersProfile[int(r.get("userId", 0))] = r
+	if guiUseItem and is_instance_valid(guiUseItem) and guiUseItem.isShowing() and guiUseItem.getCurrentUserId() == int(r.get("userId", 0)):
+		guiUseItem.getProfileTab().setInfo(guiUseItem._currentUserInfo)
+
+
+# ──────────────────────── Called to another freemode room (InviteFriendToBoardModule) ────────────────────────
+
+var _freeModeRoomInfoBeingCall = null  # InviteFriendToBoardModule.JoinRoomInfo
+
+
+## the subscriber's screen: only while the room is open
+func getLayer():
+	return RoomScene.instance
+
+
+## a friend's call was accepted: leave now, or after my buffs end (onBuffResponse)
+func onInvitationToFreemodeAnswerAccept(roomInfo, _guiInvitation = null) -> void:
+	if roomInfo == null:
+		return
+	var room := RoomScene.instance
+	if room == null or room.myGun == null:
+		return
+	_freeModeRoomInfoBeingCall = roomInfo
+	if not room.myGun.haveBuffToWaitWhenBeingCallToAnotherRoom():
+		checkBeingCallToAnotherFreemodeRoom()
+
+
+func checkBeingCallToAnotherFreemodeRoom() -> void:
+	if _freeModeRoomInfoBeingCall != null:
+		sendIngameLeaveZone(true)
+		InviteFriendToBoardModule.getInstance().joinRoom(_freeModeRoomInfoBeingCall)
+		_freeModeRoomInfoBeingCall = null
+
+
+# ──────────────────────── Super mode confirm (items in use) ────────────────────────
+
+## showSuperModeChangeConfirmPopup(onConfirm, onCancel): OK turns the items off (INGAME_INACTIVE_ALL_ITEM, the change
+## follows the reply); "don't ask again" lasts the day
+func showSuperModeChangeConfirmPopup(onConfirm: Callable = Callable(), onCancel: Callable = Callable()) -> void:
+	var room := RoomScene.instance
+	if didSuperModeConfirmPopupDontAskToday():
+		if onConfirm.is_valid():
+			onConfirm.call()
+		if room and room.guiSkillItemList:
+			room.guiSkillItemList.turnOffAllAutoUse()
+		sendPacket(RoomPackets.CmdSendInactiveAllItem.new())
+		return
+	if SuperModeConfirmPopup.getCurrent() != null:
+		return
+	var popup := SuperModeConfirmPopup.new()
+	var message := Localization.text("txt_super_mode_confirm_message").replace("@color@", "#FFA300")
+	var yes := func():
+		if onConfirm.is_valid():
+			onConfirm.call()
+		var r := RoomScene.instance
+		if r:
+			r.autoFireAndNotEnoughGold = 0
+			if r.guiSkillItemList:
+				r.guiSkillItemList.turnOffAllAutoUse()
+		sendPacket(RoomPackets.CmdSendInactiveAllItem.new())
+		if popup.dontAskAgain:
+			markSuperModeConfirmPopupDontAskAgain()
+	var no := func():
+		if onCancel.is_valid():
+			onCancel.call()
+		var r := RoomScene.instance
+		if r and r.autoFireAndNotEnoughGold == 1:
+			r.autoFireAndNotEnoughGold = 2
+	popup.showGui(message, yes, no)
+
+
+static func _dontAskKey() -> String:
+	return "SUPER_MODE_CONFIRM_DONT_ASK_TODAY_" + Time.get_date_string_from_system()
+
+
+func markSuperModeConfirmPopupDontAskAgain() -> void:
+	UserData.setBoolFromKey(_dontAskKey(), true)
+
+
+func didSuperModeConfirmPopupDontAskToday() -> bool:
+	return UserData.getBoolFromKey(_dontAskKey(), false)
+
+
+
+func checkUnlockFeature() -> void:
+	if UnlockFeatureData.getInstance().checkFeatureIsUnlocked() and RoomScene.instance:
+		RoomScene.instance.runAnimUnlockFeature()
+
+
+# ──────────────────────── Buff items (PROPHECY_USE_BUFF) ────────────────────────
+
+var _useBuffRequestInfo: Dictionary = {}  # buff id -> {isAutoUse}
+
+
+func sendUseBuffRequest(itemId: int, isAutoUse: bool) -> void:
+	_useBuffRequestInfo[itemId] = {"isAutoUse": isAutoUse}
+	sendProtobuf(ProtoCmd.PROPHECY_USE_BUFF, Proto.encode("prophecy.RequestUseBuff", {"itemId": itemId}))
+
+
+## onUseBuffResponse: the buff (server expiry -> local) is kept in FreemodeData and starts on my widget
+func onUseBuffResponse(r: Dictionary) -> void:
+	var buffDict: Dictionary = _dictOf(r, "buff").duplicate()
+	if int(r.get("result", 0)) == ProtoEnum.prophecy.Result.SUCCESS:
+		buffDict["expiredSecond"] = SystemModule.getInstance().serverTime2ClientTime(float(buffDict.get("expiredSecond", 0)))
+		var buff := FreemodeData.ItemBuff.parse(buffDict)
+		FreemodeData.getInstance().addBuffInfo(buff)
+		var info: Dictionary = _useBuffRequestInfo.get(buff.getId(), {})
+		if RoomScene.instance:
+			RoomScene.instance.useBuffItem(myUserId, buff, info.get("isAutoUse", false))
+	elif RoomScene.instance:
+		RoomScene.instance.useBuffItemFail(myUserId, FreemodeData.ItemBuff.parse(buffDict))
+
+
+func onBuffTimeExpired(itemId: int) -> void:
+	FreemodeData.getInstance().removeBuffInfo(itemId)
+	if RoomScene.instance:
+		RoomScene.instance.onBuffTimeExpired(itemId)
+
+
+## my free roses from GET_HORDES (kept for the interact popup made later)
+var _roseInfo: Dictionary = {}
+
+
+func guiUsingItemUpdateRoseAmount(roseAmount: int, roseBonusAt: float) -> void:
+	_roseInfo = {"amount": roseAmount, "at": roseBonusAt}
+	if guiUseItem and is_instance_valid(guiUseItem):
+		guiUseItem.updateRoseAmount(roseAmount, roseBonusAt)
+
+
+
+## INGAME_KICK_ROOM_VIP(time s): my VIP expires — the VIP buy popup (expire state) and the room closes at that time
+func cmdReceiveRoomVipKick(time: int) -> void:
+	var room := RoomScene.instance
+	if room == null:
+		return
+	var popup := VipBuyPopup.showPopup()
+	if popup:
+		popup.setExpireState(time)
+	if time > 0:
+		room.setLeaveTime(SystemModule.getInstance().serverTime2ClientTime(time))

@@ -186,6 +186,13 @@ func run() -> int:
 	_check("leave confirm popup", confirm.size() == 1)
 	if confirm.size() == 1:
 		confirm[0].onBtnYesClicked()
+	# the session summary first (GuiResultEndGame), its close goes to the lobby
+	var room2 := RoomScene.instance
+	var hasSummary: bool = await _waitFor(func(): return is_instance_valid(room2) and room2.has_node("guiResultEndGame"), 10.0)
+	_check("session summary after leaving", hasSummary)
+	if hasSummary:
+		await _shot("4b_summary")
+		room2.get_node("guiResultEndGame").onBtnCloseClicked()
 	_check("back to lobby after leaving", await _waitFor(func(): return get_tree().current_scene is LobbyLayer, 10.0))
 	print("  unhandled packets: ", Net.unhandled.keys().map(func(k): return "%d %s x%d" % [k, PacketId.getMessageName(k), Net.unhandled[k]]))
 	await _shot("5_lobby_again")

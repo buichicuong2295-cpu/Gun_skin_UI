@@ -19,18 +19,27 @@ for (const f of loadFails) console.log("LOAD FAIL", f);
 
 const out = {};
 const fails = [];
+// EffectUtils.catchFish calls setFishSkinId(fish skin) on the mermaid board: the default-skin layout as MermaidBoard,
+// the skins with their own board picture (FISH_15_TIENCAVANG_SKIN_4 .. 6) as "MermaidBoard@<skin item id>"
+const ID = sb.ctx.ItemConstants.ITEM_ID;
+const jobs = [];
 for (const name of Object.keys(sb.ctx.game).filter((k) => /Board(_\d+)?$/.test(k)).sort()) {
+	jobs.push([name, name, -1]);
+	if (name === "MermaidBoard")
+		for (const k of ["FISH_15_TIENCAVANG_SKIN_4", "FISH_15_TIENCAVANG_SKIN_5", "FISH_15_TIENCAVANG_SKIN_6"])
+			if (ID[k] !== undefined) jobs.push([`${name}@${ID[k]}`, name, ID[k]]);
+}
+for (const [key, name, skin] of jobs) {
 	const C = sb.ctx.game[name];
 	if (typeof C !== "function" || C === sb.STUB || name === "ShareBoard") continue;
 	try {
 		const b = sb.construct(`game.${name}`);
-		// EffectUtils.catchFish calls setFishSkinId(fish skin) on the mermaid board: keep the default-skin layout
 		if (name === "MermaidBoard" && typeof b.setFishSkinId === "function")
-			b.setFishSkinId(sb.ctx.ItemConstants.ITEM_ID.FISH_15_TIENCAVANG_SKIN_0);
-		if (!b || !b.__s) { fails.push(`${name}: not a node`); continue; }
+			b.setFishSkinId(skin >= 0 ? skin : ID.FISH_15_TIENCAVANG_SKIN_0);
+		if (!b || !b.__s) { fails.push(`${key}: not a node`); continue; }
 		sb.tagFields(b);
 		const call = (m, d) => { try { const v = typeof b[m] === "function" ? b[m]() : d; return typeof v === "number" ? v : d; } catch (e) { return d; } };
-		out[name] = {
+		out[key] = {
 			tree: sb.tree(b),
 			rewardMaxWidth: call("getTextRewardMaxWidth", 150),
 			rewardMaxChar: call("getTextRewardMaxCharacter", 17),

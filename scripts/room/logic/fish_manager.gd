@@ -46,6 +46,11 @@ func getFishByHordeId(horde_id: int) -> Fish:
 	return null
 
 
+## getListFishIdForShock: the living fish without an anti-shock shield
+func getListFishIdForShock() -> Array:
+	return liveFish.filter(func(f): return f.isLiving() and not f.isAntiShock()).map(func(f): return f.hordeId)
+
+
 func removeFish(fish: Fish) -> void:
 	liveFish.erase(fish)
 
@@ -99,6 +104,14 @@ func getFishOnTable(rect: Rect2) -> Array:
 	return liveFish.filter(func(f): return f and f.isValid(rect))
 
 
-## getListFishForBomb: every live fish's horde id (TODO(GĐ2): skip anti-bomb fish, FishAntiBombBehavior)
+## getListFishForBomb: the horde ids of the living fish without an anti-bomb shield
 func getListFishForBomb() -> Array:
-	return liveFish.filter(func(f): return f and f.isAlive()).map(func(f): return f.hordeId)
+	return liveFish.filter(func(f): return f and f.isLiving() and not f.isAntiBomb()).map(func(f): return f.hordeId)
+
+
+func getAllAliveAntiBombFishes() -> Array:
+	return liveFish.filter(func(f): return f.isLiving() and f.isAntiBomb())
+
+
+func getAllAliveAntiShockFishes() -> Array:
+	return liveFish.filter(func(f): return f.isLiving() and f.isAntiShock())

@@ -3,7 +3,7 @@
 ## trees in board_layout.json, so one class rebuilds any board: create("FrogBoard").
 ## Done: board / title / glow (12 s turn) / name / reward text (font fitted like setReward), show (scale in, wait,
 ## fly to the cannon shrinking) / hide (fade), gold sound, hide callback.
-## TODO(GĐ2): Avatar, share button + share reward (ShareImageModule), coin burst (showEffectExploreGold), bonus widget,
+## TODO(GĐ2): Avatar, share button + share reward (ShareImageModule), bonus widget,
 ##            free chest reward, per-board effects / spine (_addEffect overrides) and custom show animations.
 class_name ShareBoard
 extends Control
@@ -47,6 +47,37 @@ static func create(board_class: String) -> ShareBoard:
 	b.boardClass = board_class
 	b._layout = _layouts[board_class]
 	b._build()
+	return b
+
+
+## Dragon5Board (board/DragonBoard.js): the element dragon boards are ccs layouts (BoardConst board_12..26)
+const DRAGON5_LAYOUTS := {12: "MetalSmall", 13: "MetalMedium", 14: "MetalBig", 15: "WaterSmall", 16: "WaterMedium",
+	17: "WaterBig", 18: "WoodSmall", 19: "WoodMedium", 20: "WoodBig", 21: "FireSmall", 22: "FireMedium", 23: "FireBig",
+	24: "EarthSmall", 25: "EarthMedium", 26: "EarthBig"}
+
+
+static func createDragon5(boardType: int) -> ShareBoard:
+	var path := "res://scenes/content/freemode/dragonBoard/%sBoard.tscn" % DRAGON5_LAYOUTS.get(boardType, "EarthSmall")
+	var ps := load(path) as PackedScene
+	if ps == null:
+		return null
+	var b := ShareBoard.new()
+	b.boardClass = "Dragon5Board"
+	b.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.size = Vector2(RoomUtil.WIN_SIZE)
+	var root := ps.instantiate() as Control
+	b.add_child(root)
+	root.position = (b.size - root.size) * 0.5  # the ccs (design size, anchor 0.5) at the screen centre
+	for n in ["_imgPopup", "_title", "_textName", "_textReward", "_nodeShare", "_imgGlow"]:
+		var c := root.find_child(n, true, false) as Control
+		if c:
+			b._roles[n] = c
+	b._board = b._roles.get("_imgPopup")
+	if b._board:
+		b._board.pivot_offset = b._board.size * 0.5
+	if b._roles.has("_nodeShare"):
+		b._roles["_nodeShare"].visible = false
+	b._lifeTime = 7.0
 	return b
 
 
@@ -142,7 +173,9 @@ func getLifeTime() -> float: return _lifeTime
 
 func setUserName(user_name: String) -> void:
 	var t: Label = _roles.get("_textName")
-	if t:
+	if t and t.clip_text:
+		t.text = user_name  # a layout label keeps its box
+	elif t:
 		_setLabelText(t, user_name)
 
 
@@ -150,6 +183,9 @@ func setUserName(user_name: String) -> void:
 func setReward(reward: float) -> void:
 	_reward = reward
 	var node: Control = _roles.get("_textReward")
+	if node is Label:  # a layout board: the reward label keeps its box (centred, next to its gold icon)
+		(node as Label).text = MeowUtils.formatNumber(reward, int(_layout.get("rewardMaxChar", 17)), true)
+		return
 	if node == null or node.get_child_count() < 1:
 		return
 	var text := node.get_child(0) as Label
@@ -201,6 +237,7 @@ func show_board(lifeTime: float = DEFAULT_LIFE_TIME, posTo = null, callback: Cal
 	t.tween_property(_board, "scale", Vector2.ONE, 0.12)
 	t.tween_callback(_playSound)
 	t.tween_interval(_lifeTime)
+	effectCoin()  # now, at the show (not a tween step)
 	if posTo != null:
 		var target: Vector2 = posTo
 		t.tween_property(_board, "global_position", target - _board.pivot_offset, 0.3)
@@ -216,6 +253,14 @@ func show_board(lifeTime: float = DEFAULT_LIFE_TIME, posTo = null, callback: Cal
 				callback.call())
 
 
+## effectCoin: getNumCoins() coins burst from the screen centre and fall to the bottom, 2/3 of the width each side
+func effectCoin() -> void:
+	var win := size if size.x > 0 else RoomUtil.WIN_SIZE
+	var center := win * 0.5
+	var dx := win.x * 2.0 / 3.0
+	ActionUtils.showEffectExploreGold(self, center, [center.x - dx, center.x + dx], [0, 0], int(_layout.get("numCoins", 20)))
+
+
 func _playSound() -> void:
 	Sound.playSoundEffect(SoundEffects.gold)
 
@@ -228,3 +273,46 @@ func hide_board() -> void:
 	var t := _board.create_tween()
 	t.tween_property(_board, "modulate:a", 0.0, 0.5)
 	t.tween_callback(queue_free)
+
+
+# ──────────────────────── Bonus percent (buff items) ────────────────────────
+
+var _bonusWidget: BoardBonusWidget = null
+var _nodeHighlightGold: BoardBonusWidget.HighlightGold = null
+
+
+## setBonusPercent(percent, fishType): the "+N%" badge (buff of the fish) and the reward counting up to the bonus
+func setBonusPercent(percent: float, fishType: int = 0) -> void:
+	if percent == 0 or _board == null:
+		return
+	var buffId := ItemsManager.getInstance().getAffectedBuffForFishId(fishType)
+	if buffId == ItemConstants.ITEM_ID.BUFF_DRAGON_PRIZE:
+		buffId = ItemConstants.ITEM_ID.BUFF_DRAGON_PRIZE2
+	_bonusWidget = BoardBonusWidget.new()
+	_board.add_child(_bonusWidget)
+	_bonusWidget.z_index = 1
+	var init := _board.find_child("_bonusPosInit", true, false) as Control
+	var final := _board.find_child("_bonusPosFinal", true, false) as Control
+	_bonusWidget.position = init.position if init else Vector2(_board.size.x * 0.5, _board.size.y * 0.85)
+	if final:
+		_bonusWidget.setPositionFinal(final.position)
+	_bonusWidget.setData(int(percent), buffId)
+	# the reward text is replaced by the counting one at the same place
+	var text: Control = _roles.get("_textReward")
+	if text == null:
+		return
+	_nodeHighlightGold = BoardBonusWidget.HighlightGold.new()
+	_nodeHighlightGold.setMaxChar(int(_layout.get("rewardMaxChar", 17)))
+	text.get_parent().add_child(_nodeHighlightGold)
+	_nodeHighlightGold.z_index = 1
+	_nodeHighlightGold.position = text.position + (text.size * 0.5 if text is Label else text.pivot_offset)
+	text.visible = false
+	_nodeHighlightGold.setData(_reward, percent)
+
+
+func getBonusWidget() -> BoardBonusWidget:
+	return _bonusWidget
+
+
+func getHighlightGold() -> BoardBonusWidget.HighlightGold:
+	return _nodeHighlightGold

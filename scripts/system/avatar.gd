@@ -3,7 +3,8 @@
 ## 8 px border); default avatar until the URL picture is loaded (AsyncSprite, disk cache).
 ## The node's origin is the avatar centre (JS anchor 0.5): position it at the Cocos point, adaptWithSize scales it.
 ## Record avatars (custom_2_<id>) show personal_record_icon_<id>.png on avatar_bg.png.
-## TODO(GĐ2): HUD borders / spine HUDs (setHUD), user-id updates (AvatarModule), big avatar popup, facebook avatar.
+## VIP HUD borders (Avatar_VIP_*_Round / _Square) play the VIP spine ("round" / "square") over the hidden border.
+## TODO(GĐ2): HUD paddings, user-id updates (AvatarModule), big avatar popup, facebook avatar.
 class_name Avatar
 extends Control
 
@@ -87,6 +88,7 @@ func _init_ui() -> void:
 	holder.add_child(avatar)
 	add_child(border)  # border above the picture
 	border.position = -_borderSize * 0.5
+	_initSpineAvatar()
 
 
 func _image(frame: String) -> TextureRect:
@@ -206,3 +208,57 @@ func adaptWithSize(w: float, h: float) -> void:
 		border.visible = false
 	var s := minf(w / widget.x, h / widget.y) if widget.x > 0 and widget.y > 0 else 1.0
 	scale = Vector2(s, s)
+
+
+# ──────────────────────── spine HUD (ItemHUDConfigData.checkIsSpineHUD) ────────────────────────
+
+const SPINE_HUD_BORDERS := {
+	"Avatar_VIP_Gold_Round.png": ItemConstants.ITEM_ID.VIP_GOLD_HUD,
+	"Avatar_VIP_Gold_Square.png": ItemConstants.ITEM_ID.VIP_GOLD_HUD,
+	"Avatar_VIP_Platinum_Round.png": ItemConstants.ITEM_ID.VIP_PLATINUM_HUD,
+	"Avatar_VIP_Platinum_Square.png": ItemConstants.ITEM_ID.VIP_PLATINUM_HUD,
+	"Avatar_VIP_Diamond_Round.png": ItemConstants.ITEM_ID.VIP_DIAMOND_HUD,
+	"Avatar_VIP_Diamond_Square.png": ItemConstants.ITEM_ID.VIP_DIAMOND_HUD,
+}
+
+var hudId := -1
+var spineAvatar: SpineSprite = null
+
+
+static func checkIsSpineHUD(p_hudId: int) -> bool:
+	var ID := ItemConstants.ITEM_ID
+	return p_hudId in [ID.VIP_GOLD_HUD, ID.VIP_PLATINUM_HUD, ID.VIP_DIAMOND_HUD]
+
+
+## ItemHUDConfigData.getSpineHUD: the atlas of a VIP HUD
+static func getSpineHUD(p_hudId: int) -> String:
+	var ID := ItemConstants.ITEM_ID
+	match p_hudId:
+		ID.VIP_GOLD_HUD:
+			return Res.spine_avatar_vip_gold_atlas
+		ID.VIP_PLATINUM_HUD:
+			return Res.spine_avatar_vip_platinum_atlas
+		ID.VIP_DIAMOND_HUD:
+			return Res.spine_avatar_vip_diamond_atlas
+	return ""
+
+
+func _initSpineAvatar() -> void:
+	hudId = SPINE_HUD_BORDERS.get(borderName.trim_prefix("#"), -1)
+	if not checkIsSpineHUD(hudId):
+		return
+	spineAvatar = SpineUtils.createFromAtlas(getSpineHUD(hudId))
+	if spineAvatar == null:
+		return
+	spineAvatar.name = "spineAvatar"
+	spineAvatar.z_index = 1
+	add_child(spineAvatar)
+	spineAvatar.get_animation_state().set_animation("square" if type == AVATAR_TYPE_SQUARE else "round", true, 0)
+	setBorderVisible(false)
+
+
+func removeSpineAvatar() -> void:
+	if spineAvatar:
+		spineAvatar.queue_free()
+		spineAvatar = null
+		setBorderVisible(true)

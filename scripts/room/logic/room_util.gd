@@ -9,6 +9,7 @@ const GUN_SMALL_BLOCK_NAME := "new_gun_small_block_"
 const BULLET_NAME := "new_bullet_"
 const NET_NAME := "new_net_"
 const EMO_NAME := "emo_"
+const CHAT_TEXT_NAME := "text_chat_"
 const ITEM_SKILL_NAME := "room_button_skill_"
 const ITEM_BUFF_NAME := "icon_buff_"
 

@@ -79,6 +79,11 @@ func getString() -> String:
 	return _text.text
 
 
+func setFontSize(sz: int) -> void:
+	LabelStyle.setFontSize(_text, sz)
+	_alignCenterText()
+
+
 func setIconScale(s: float) -> void:
 	_icon.scale = Vector2(s, s)
 	_alignCenterText()

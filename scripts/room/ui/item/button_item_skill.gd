@@ -107,7 +107,7 @@ func _onTouchCancelled() -> void:
 
 
 ## hold 0.5 s: auto use (not for defrost / summon boss / auto shoot, nor a 2nd buff item)
-## TODO(GĐ2): GuiBuffItemList.haveBuffGoldAutoUse
+## (GuiBuffItemList.haveBuffGoldAutoUse is read but unused in the JS)
 func scheduleEnableAutoUse() -> void:
 	if item == null or lock:
 		return
@@ -152,7 +152,8 @@ func enableAutoUse(enable: bool) -> void:
 
 
 ## useItem(isActiveFromAuto): bombs open, timed items / buffs go to the server
-## TODO(GĐ2): medal shop quick buy when empty, summon boss (Event16), auto shoot popup, tutorial hint
+## an empty item tapped: the medal shop quick buy when it sells it, else the "not enough" notice
+## TODO(GĐ2): summon boss (Event16), auto shoot popup, tutorial hint
 func useItem(isActiveFromAuto: bool) -> void:
 	var room := RoomScene.instance
 	if item == null:
@@ -162,7 +163,10 @@ func useItem(isActiveFromAuto: bool) -> void:
 		enableAutoUse(false)
 		if not isManualClick:
 			return
-		if room:
+		if MedalShopData.getInstance().hasQuickBuyItem(itemId):
+			if room:
+				MedalShopQuickBuyPopup.showPopup(room)  # RoomModule.showMedalShopQuickBuy
+		elif room:
 			room.toastNotifyMess(Localization.text("TXT_MESS_NOT_ENOUGHT_ITEM"), Vector2(RoomUtil.WIN_SIZE.x * 0.5, RoomUtil.WIN_SIZE.y * 0.87), 1.0)
 		return
 	var source := 1 if isAutoUse else 0

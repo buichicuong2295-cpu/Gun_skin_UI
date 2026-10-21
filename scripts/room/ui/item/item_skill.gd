@@ -84,14 +84,26 @@ func setQuantity(q: float) -> void:
 	updateQuantity()
 
 
-## "amount" or "amount/per" (super mode); TODO(GĐ2): animate per when the factor changes (AnimationUtils.updateValue)
-func updateQuantity(_animFactor: bool = false) -> void:
+## "amount" or "amount/per" (super mode); animFactor: per counts from the old factor to the new one in 0.3 s
+## (AnimationUtils.updateValue)
+var _per := 1
+var _perTween: Tween = null
+
+
+func updateQuantity(animFactor: bool = false) -> void:
 	Utility._settings(labelQuantity).font_size = 20
 	var per := RoomModule.getInstance().getMyNumItemPerUse(itemId)
-	var s := MeowUtils.formatNumber(quantity, 4, true)
-	if per > 1:
-		s += "/" + str(per)
-	_setTextQuantity(s)
+	var amountStr := MeowUtils.formatNumber(quantity, 4, true)
+	if _perTween and _perTween.is_valid():
+		_perTween.kill()
+	if not animFactor or per <= 1:
+		_per = per
+		_setTextQuantity(amountStr + ("/" + str(per) if per > 1 else ""))
+		return
+	_perTween = create_tween()
+	_perTween.tween_method(func(v: float):
+		_per = floori(v)
+		_setTextQuantity(amountStr + "/" + str(_per)), float(_per), float(per), 0.3)
 
 
 ## the badge grows with the text (33..64 px), the font shrinks past 64
@@ -154,9 +166,11 @@ func isUsing() -> bool:
 	return typeCountDown == TypeCountDown.Using and remainTime > 0
 
 
-## TODO(GĐ2): super mode config (RoomModule.hasSuperModeConfig)
+## an item the super mode config counts (hasSuperModeConfig) blocks the mode change while it is in use
 func canChangSuperMode() -> bool:
-	return true
+	if not RoomModule.getInstance().hasSuperModeConfig(itemId):
+		return true
+	return not isUsing()
 
 
 ## createCountdownProgressTimer: green / yellow ring while using, the grey item picture while cooling down
@@ -182,7 +196,7 @@ func createCountdownProgressTimer(hasBuffTime: bool) -> void:
 	imageCountdownBg.visible = true
 
 
-## TODO(GĐ2): BUFF_TIME_ACTIVE buff lengthens the time (FreemodeData buff info)
+## a BUFF_TIME_ACTIVE buff in use lengthens the time by its effect1 % (green ring instead of yellow)
 func startCountdown(type: int, p_remainTime: float = -1) -> void:
 	if typeCountDown == type:
 		return
@@ -191,7 +205,10 @@ func startCountdown(type: int, p_remainTime: float = -1) -> void:
 		totalTime = blockTime
 	elif type == TypeCountDown.Cooldown:
 		totalTime = coolDownTime
-	var hasBuffTime := false
+	var itemBuff := FreemodeData.getInstance().getBuffInfo(ItemConstants.ITEM_ID.BUFF_TIME_ACTIVE)
+	var hasBuffTime := itemBuff != null
+	if itemBuff:
+		totalTime *= 1 + itemBuff.getEffect1() / 100.0
 	remainTime = totalTime if p_remainTime < 0 else p_remainTime
 	createCountdownProgressTimer(hasBuffTime)
 	_counting = true

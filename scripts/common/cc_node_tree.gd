@@ -29,6 +29,8 @@ static func _build(n: Dictionary, parent: Dictionary, runActions: bool) -> Node2
 			var sp: SpineSprite = SpineUtils.createFromAtlas(path) if path != "" else null
 			if sp:
 				var anim = n.get("anim")
+				if str(n.get("skin", "")) != "":
+					sp.get_skeleton().set_skin_by_name(str(n["skin"]))  # setSkin
 				if anim is Dictionary:
 					sp.get_animation_state().set_animation(anim.get("name", "idle"), anim.get("loop", true), 0)
 				node = sp

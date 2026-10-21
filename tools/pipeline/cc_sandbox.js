@@ -97,6 +97,16 @@ module.exports = function createSandbox(SRC, MARKET) {
 		},
 		removeFromParent() { if (this.__parent) { this.__parent.__children = this.__parent.__children.filter((x) => x !== this); this.__parent = null; } },
 		removeAllChildren() { this.__children = []; },
+		// ccui.Widget.clone: same class + state, children cloned (not parented)
+		clone() {
+			const c = Object.create(Object.getPrototypeOf(this));
+			for (const k of Object.keys(this)) c[k] = this[k];
+			c.__s = JSON.parse(JSON.stringify(this.__s));
+			c.__parent = null;
+			c.__children = [];
+			for (const ch of this.__children) { const cc_ = ch.clone ? ch.clone() : ch; cc_.__parent = c; c.__children.push(cc_); }
+			return c;
+		},
 		getChildren() { return this.__children; },
 		getChildByName(n) { return this.__children.find((c) => c.__s.name === n) || null; },
 		getParent() { return this.__parent; },
@@ -270,6 +280,15 @@ module.exports = function createSandbox(SRC, MARKET) {
 			loadTexture: (img, f) => { if (img && img.loadTexture) img.loadTexture(f); },
 			setImageTexture: (img, f) => { if (img && img.loadTexture) img.loadTexture(f); },
 			hasSpriteFrame: (f) => frames.has(f),
+			getPositionByPercent: (parent, px, py) => {
+				if (py === undefined) { py = px.y; px = px.x; }
+				const s = parent && parent.getContentSize ? parent.getContentSize() : { width: 0, height: 0 };
+				return { x: s.width * px, y: s.height * py };
+			},
+			setPositionByPercent(node, px, py) {
+				if (!node || !node.getParent || !node.getParent()) return;
+				node.setPosition(this.getPositionByPercent(node.getParent(), px, py));
+			},
 		}, { get: (t, k) => (k in t ? t[k] : () => STUB) }) },
 		Utility: new Proxy({
 			reloadImageTexture: (img, f) => { if (img && img.loadTexture) img.loadTexture(f); },

@@ -165,7 +165,7 @@ func _requestEventInfos(eventIds: Array) -> void:
 		_requestEventInfo(int(eventId))
 
 
-## TODO: 14, 33, 35 once ported
+## TODO: 35 once ported (14 and 34 are not used)
 func _requestEventInfo(eventId: int) -> void:
 	match eventId:
 		EID.EVENT_01:
@@ -188,6 +188,9 @@ func _requestEventInfo(eventId: int) -> void:
 			return
 		EID.EVENT_31:
 			Event31NetworkHandler.getInstance().sendInfoRequest()
+			return
+		EID.EVENT_33:
+			Event33Manager.getInstance().getNetwork().sendInfoRequest()
 			return
 		EID.EVENT_16:
 			Event16NetworkHandler.getInstance().sendInfoRequest()

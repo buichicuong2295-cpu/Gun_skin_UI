@@ -94,6 +94,7 @@ func _ready() -> void:
 	EventBus.addListenerToNode(self, AvatarModule.EVENT_MY_AVATAR_CHANGED, func(url): setAvatar(url))
 	EventBus.addListenerToNode(self, FriendModule.EVENT_REFRESH_RED_DOT, func(_v): refreshReddotFriend())
 	refreshReddotFriend()
+	_checkAndAddFriendMenu()  # onEnter (invite friend session)
 	# MenuLayer.checkMascotClamReminder: a clam left unopened for 10 min
 	get_tree().create_timer(0.3).timeout.connect(func():
 		if is_instance_valid(self) and is_inside_tree():
@@ -105,6 +106,8 @@ func _ready() -> void:
 	refreshRedDotAvatar()
 	_initEventMenu()  # event session: lobby event / feature menus (MenuLayer._initEventMenu / _initFeatureMenu)
 	_initFeatureMenu()
+	_initGuildButton()  # guild session: the bottom bar's guild button (re-tried when the guild connects)
+	EventBus.addListenerToNode(self, GuildConstants.EVENT_KEY.GUILD_CONNECTED, func(_v): onGuildConnected())
 	_onEnterTransitionDidFinishEvents.call_deferred()
 
 
@@ -537,7 +540,8 @@ func _getItemDesNode(itemID: int) -> CanvasItem:
 		IID.MEMBER_SHIP_TOKEN:
 			var m = _extendInfo.get_node_or_null("MemberShipIcon") if _extendInfo else null
 			return m.getIconNode() if m else inventory
-		# TODO(GĐ4): GUILD_LEAGUE_SCORE -> the guild button
+		IID.GUILD_LEAGUE_SCORE:
+			return _btnGuild if _btnGuild and is_instance_valid(_btnGuild) else inventory
 	if eventOf.has(itemID):
 		var n = _eventMenu.getEventItem(eventOf[itemID]) if _eventMenu else null
 		return n if n else inventory
@@ -598,7 +602,8 @@ func _centreOf(n: Control) -> Vector2:
 
 const N_AUTO_POPUP := 5  # GAME_CONFIG.N_AUTO_POPUP
 const POPUP_ID := {OFFER = 1, EVT25 = 11, EVT_ZALOPAY_1 = 15, EVT_ZALOPAY_2 = 16, CHECKIN = 18, RECOMMEND_UPDATE = 19,
-	OFFER_FIRST_PAY = 23, CHANGELOG = 25, POPUP_EVENT = "POPUP_EVENT"}  # CONSTANTS.POPUP_ID
+	OFFER_FIRST_PAY = 23, CHANGELOG = 25, POPUP_EVENT = "POPUP_EVENT",
+	GUILD_INTRODUCTION = 20, GUILD_CHANGE_POSITION = 21, GUILD_CLAIM_REWARD = 22}  # CONSTANTS.POPUP_ID
 
 var _funcsQueue: Array = []  # Callable
 var _funcQueueCnt := 0
@@ -641,12 +646,13 @@ func _processCheckPopups() -> void:
 
 
 ## checkPopups: the first enter after login (0.5 s after the lobby shows)
-## TODO(GĐ4): recommend update (native), offers /
-## first pay offer (offer session), guild popups
+## TODO(GĐ4): offers /
+## first pay offer (offer session)
 func checkPopups() -> void:
 	get_tree().create_timer(0.5).timeout.connect(func():
 		if not is_instance_valid(self) or not is_inside_tree():
 			return
+		_checkRecommendUpdatePopup()
 		_checkEventZaloPayPopup()
 		_checkWarningPopup()
 		_checkChangelogPopup()
@@ -654,8 +660,11 @@ func checkPopups() -> void:
 		_checkEventsPopup()
 		_checkEvent25Popup()
 		_checkCheckInPopup()
+		_checkGuildIntroductionPopup()
+		_checkGuildChangePositionPopup()
 		_checkExpiredItems()
 		_checkExpiredVipCoupon()
+		_checkGuildClaimRewardPopup()
 		_checkNotifyPersonalRecord()
 		checkPopupClaimCoupon()
 		_checkFeatureUnlocked()
@@ -1124,10 +1133,85 @@ func relayoutOffer2() -> void:
 		y += sz.y + 10
 
 
-## checkBtnFriendClicked: the friends list (TODO(GĐ4): SubFriendsMenu with the invite-friend item)
+## checkBtnFriendClicked: the community submenu (friends / invite friend) once the invite info came, else the friends
+## list
 func checkBtnFriendClicked() -> void:
+	UnlockFeatureData.getInstance().setRedDotFeature(UnlockFeatureData.FEATURE_ID.COMMUNITY, false)
+	refreshReddotFriend()
+	if _friendMenu:
+		_friendMenu.showAndHide()
+	else:
+		onBtnFriendClicked()
+
+
+func onBtnFriendClicked() -> void:
 	FriendModule.getInstance().showFriendLayer(self)
 	checkSuggestClearFriend()
+
+
+# ──────────────────────── Friend submenu (invite friend session) ────────────────────────
+
+var _friendMenu: SubFriendsMenu = null
+
+
+## _checkAndAddFriendMenu: the invite info (asked once) makes the friend button a community submenu
+func _checkAndAddFriendMenu() -> void:
+	if InviteFriendModule.getInstance().getDataInfo() == null:
+		InviteFriendModule.getInstance().cmdSendInviteFriendInfoRequest()
+	else:
+		_initFriendMenu()
+
+
+## _initFriendMenu: the "community" button (Society_Button.png) with the submenu under it (VN: not br / spanish)
+func _initFriendMenu() -> void:
+	if _friendMenu or not hasUi("_btnFriend"):
+		return
+	var btn := ui("_btnFriend") as Control
+	UIUtils.loadButtonTextures(btn, "Society_Button.png", "Society_Button.png", "Society_Button.png")
+	btn.get_parent().move_child(btn, -1)  # setLocalZOrder(2)
+	_friendMenu = SubFriendsMenu.new()
+	btn.add_child(_friendMenu)
+	_friendMenu.position = btn.size * 0.5
+	_friendMenu.hideMenu()
+	if hasUi("_txtFriend"):
+		(ui("_txtFriend") as Label).text = Localization.text("TXT_COMMUNITY")
+		TextUtils.fitTextWidth(ui("_txtFriend"), btn.size.x)
+
+
+func hideMenuSub() -> void:
+	if _friendMenu:
+		_friendMenu.hideMenu()
+
+
+func refreshRedDotFriendMenu() -> void:
+	if _friendMenu:
+		_friendMenu.updateReddot()
+
+
+func getFriendMenu() -> SubFriendsMenu:
+	return _friendMenu
+
+
+func showGuiInviteFriend() -> void:
+	InviteFriendModule.getInstance().showguiInviteFriend(self)
+
+
+# ──────────────────────── Recommend update ────────────────────────
+
+## _checkRecommendUpdatePopup: a newer client (or a forced update), once (not on the web, cc.sys.isNative)
+func _checkRecommendUpdatePopup() -> void:
+	if OS.has_feature("web"):
+		return
+	var data := RecommendUpdateData.getInstance()
+	var hasPopup := data.hasNewVersion() or data.isForced()
+	if hasPopup and PopupManager.canPopup(POPUP_ID.RECOMMEND_UPDATE):
+		_addFuncToQueue(_popupRecommendUpdate)
+
+
+func _popupRecommendUpdate() -> void:
+	PopupManager.markPopup(POPUP_ID.RECOMMEND_UPDATE)
+	if RecommendUpdatePopup.showPopup(_checkFuncsQueue) < 0:
+		_checkFuncsQueue()
 
 
 ## checkSuggestClearFriend: the server suggests removing inactive friends (once)
@@ -1143,6 +1227,7 @@ func checkSuggestClearFriend() -> void:
 ## refreshReddotFriend: gifts from friends + friend requests (count on the dot)
 ## TODO(GĐ3): || UnlockFeatureData.checkRedDotFeature(FEATURE_ID.COMMUNITY)
 func refreshReddotFriend() -> void:
+	refreshRedDotFriendMenu()
 	if not hasUi("_imgReddotFriend"):
 		return
 	var d := FriendModule.getInstance().getData()
@@ -1913,3 +1998,96 @@ func refreshFishyBankIcon() -> void:
 		_initFishyBank()
 	else:
 		_iconFishyBank.syncData()
+
+
+# ──────────────────────── Guild (MenuLayer._initGuildButton / guild popups of checkPopups) ────────────────────────
+
+var _btnGuild: GuildIcon = null
+
+
+## _initGuildButton: once the guild service is available, a GuildIcon joins the bottom bar
+func _initGuildButton() -> void:
+	if not GuildManager.getInstance().isAvailable():
+		return
+	if _btnGuild and is_instance_valid(_btnGuild):
+		return
+	_btnGuild = GuildIcon.create()
+	_btnGuild.name = "_btnGuild"
+	(ui("_layoutBot") as Control).add_child(_btnGuild)
+	_layoutBotButtons()
+
+
+func onGuildConnected() -> void:
+	_initGuildButton()
+
+
+func getBtnGuild() -> GuildIcon:
+	return _btnGuild if _btnGuild and is_instance_valid(_btnGuild) else null
+
+
+## _layoutBotButtons: the visible bottom buttons evenly spread (centres at (2i + 1) / 2n of the width), mid height
+func _layoutBotButtons() -> void:
+	var botButtons := []
+	for n in ["_btnMail", "_btnMedalShop", "_btnQuest", "_btnInventory", "_btnFriend"]:
+		botButtons.append(ui(n) if hasUi(n) else null)
+	botButtons.append(_btnGuild)
+	var visibleBtns := botButtons.filter(func(b): return b != null and is_instance_valid(b) and b.visible)
+	var size_ := visibleBtns.size()
+	for i in size_:
+		var btn: Control = visibleBtns[i]
+		var ax := 0.5 if size_ == 1 else (2.0 * i + 1) / (2.0 * size_)
+		var w := btn.offset_right - btn.offset_left
+		var h := btn.offset_bottom - btn.offset_top
+		btn.anchor_left = ax
+		btn.anchor_right = ax
+		btn.anchor_top = 0.5
+		btn.anchor_bottom = 0.5
+		btn.offset_left = -w * 0.5
+		btn.offset_right = w * 0.5
+		btn.offset_top = -h * 0.5
+		btn.offset_bottom = h * 0.5
+
+
+func refreshRedDotGuild() -> void:
+	if _btnGuild and is_instance_valid(_btnGuild):
+		_btnGuild.updateReddot(GuildManager.getInstance().hasRedDot())
+
+
+## _checkGuildIntroductionPopup: the guild introduction, once per user when the feature is open
+func _checkGuildIntroductionPopup() -> void:
+	if GuildManager.getInstance().hasIntroduction() and PopupManager.canPopup(POPUP_ID.GUILD_INTRODUCTION):
+		_addFuncToQueue(_popupGuildIntroduction)
+
+
+func _popupGuildIntroduction() -> void:
+	PopupManager.markPopup(POPUP_ID.GUILD_INTRODUCTION)
+	if GuildIntroductionLayer.showPopup(_checkFuncsQueue) < 0:
+		_checkFuncsQueue()
+
+
+## _checkGuildChangePositionPopup: promoted / demoted since the last session
+func _checkGuildChangePositionPopup() -> void:
+	if GuildManager.getInstance().checkChangePosition() and PopupManager.canPopup(POPUP_ID.GUILD_CHANGE_POSITION):
+		_addFuncToQueue(_popupGuildChangePosition)
+
+
+func _popupGuildChangePosition() -> void:
+	PopupManager.markPopup(POPUP_ID.GUILD_CHANGE_POSITION)
+	if GuildManager.getInstance().popupChangePosition(_checkFuncsQueue) < 0:
+		_checkFuncsQueue()
+
+
+## _checkGuildClaimRewardPopup: my daily gift request is completed (in a guild)
+func _checkGuildClaimRewardPopup() -> void:
+	var info := GuildManager.getInstance().getGuildCommonInfo()
+	var hasPopup := info != null and info.hasDailyRequestGift()
+	var hasGuild := GuildManager.getInstance().getMyGuildInfo() != null
+	if hasPopup and hasGuild and PopupManager.canPopup(POPUP_ID.GUILD_CLAIM_REWARD):
+		_addFuncToQueue(_popupGuildClaimReward)
+
+
+## (the JS marks GUILD_CHANGE_POSITION here, kept)
+func _popupGuildClaimReward() -> void:
+	PopupManager.markPopup(POPUP_ID.GUILD_CHANGE_POSITION)
+	if GuildManager.getInstance().popupRemindClaimGift(_checkFuncsQueue) < 0:
+		_checkFuncsQueue()

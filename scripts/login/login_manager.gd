@@ -51,6 +51,11 @@ func requestAfterLogin() -> void:
 	PersonalRecordNetworkHandler.getInstance().sendPersonalRecordInfoRequest()  # lobby avatar red dot
 	FriendModule.getInstance().sendGetFriendListRequest()
 	FriendModule.getInstance().sendGetFriendRequestsRequest()
+	InviteFriendModule.getInstance().reset()  # LoginManager resetModules
+	InviteFriendModule.getInstance().sendLoginTokenRequest()
+	InviteFriendModule.getInstance().cmdSendInviteFriendInfoRequest()
+	RecommendUpdateData.getInstance().clearOnLogin()  # LoginManager resetModules
+	RecommendUpdateNetworkHandler.getInstance().sendRecommendUpdateInfo(RecommendUpdateNetworkHandler.ACTION.DETECT)
 	InviteFriendToBoardModule.getInstance().startPoolInvitations()  # MenuLayer.reqFeaturesInfo
 	GiftVoucherManager.getInstance().getNetwork().sendInfoRequest()  # MemberShipNetworkHandler (membership info)
 	BlindBoxManager.getInstance().getNetwork().sendGetBlindBoxInfo()  # LoginManager (ItemsNetworkHandler)
@@ -58,6 +63,8 @@ func requestAfterLogin() -> void:
 	ShopModule.getInstance().reset()  # LoginManager (a new login: the shop caches start over)
 	ShopModule.getInstance().sendZaloPayPromoRequest()  # MenuLayer.reqFeaturesInfo
 	ReplaceItemsManager.getInstance().requestExchangeSkinInfo()  # LoginManager
+	GuildManager.getInstance().clearOnLogin()  # LoginManager resetModules (+ GuildNetworkClient)
+	GuildManager.getInstance().getNetwork().sendGuildRequestServiceInfo()  # LoginManager
 	OfferNetworkManager.getInstance().sendOfferInfoRequest(OfferConstant.TYPE.MAIN_MENU)  # LoginManager (offers)
 	LobbyModule.getInstance().sendUpdateProfileUserInfo()
 	LobbyModule.getInstance().sendItemInfoRequest()
@@ -70,6 +77,7 @@ func requestAfterLogin() -> void:
 
 
 func logout() -> void:
+	GuildManager.getInstance().cacheOnLogout()  # LoginManager.cacheOnLogout
 	LoginNetworkManager.getInstance().sendLogoutRequest()
 	Net.disconnectServer()
 	ScreenMgr.viewScreenById(ScreenMgr.SCREEN_ID.LOGIN)

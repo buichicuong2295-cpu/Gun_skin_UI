@@ -18,7 +18,8 @@ func _ready() -> void:
 			VipNetworkHandler.getInstance(), LuckyStarNetworkHandler.getInstance(), WheelNetworkHandler.getInstance(),
 			GiftVoucherManager.getInstance().getNetwork(), BlindBoxManager.getInstance().getNetwork(),
 			RankingNewModule.getInstance().getNetwork(), SurveyManager.getInstance().getNetwork(),
-			ShopModule.getInstance(), ReplaceItemsManager.getInstance().getNetwork()]:
+			ShopModule.getInstance(), ReplaceItemsManager.getInstance().getNetwork(),
+			GuildManager.getInstance().getNetwork()]:
 		Net.addHandler(h)
 	# mini-game session: broadcast, unlock feature levels, mini-games
 	for h in [BroadcastNetworkManager.getInstance(), UnlockFeatureNetworkHandler.getInstance(),
@@ -47,6 +48,8 @@ func _ready() -> void:
 	Net.addHandler(ItemsNetworkHandler.getInstance())
 	Net.addHandler(Event16NetworkHandler.getInstance())  # the festival fruits event (room drops)
 	Net.addHandler(OfferNetworkManager.getInstance())  # OFFER_INFO (offer icons in the lobby / room, bankrupt offers)
+	Net.addHandler(InviteFriendModule.getInstance())  # H5_INVITATION_* (lobby community submenu, invite friends)
+	Net.addHandler(RecommendUpdateNetworkHandler.getInstance())  # RECOMMEND_UPDATE (lobby first-enter popup)
 	LoginManager.getInstance()
 
 	ScreenMgr.registerScreen(ScreenMgr.SCREEN_ID.LOGIN, func(): return LoginScene.new())

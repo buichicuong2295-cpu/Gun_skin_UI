@@ -216,6 +216,40 @@ func run() -> int:
 		_check("skin equipped", data.getInventory().isSelectedSkin(first.getId()))
 	await _wait(0.5)
 	await _shot("eb_11_skin")
+
+	# ── ranking tab: power + membership rankings, 6 users (me 5th), top 3, list, my row, player popup, rewards, tut
+	var RT := ProtoEnum.common.RankingType
+	var net := mgr.getNetwork()
+	var now := Time.get_unix_time_from_system()
+	for rt in [RT.RankingTypeEndlessBossPower, RT.RankingTypeEndlessBossMembership]:
+		net.onRankingInfoResponse({type = rt, hasCurrentTable = true, hasReward = false})
+		var users := []
+		for i in 6:
+			users.append({userID = 50 if i == 4 else 100 + i, userName = "Player %d" % (i + 1), score = 1000 - i * 100,
+				lastUpdated = 0})
+		net.onRankingTableResponse({type = rt, groupID = 1, timeEnd = now + 3600 * 30, minUser = 3, users = users,
+			rewards = [{rankFrom = 1, rankTo = 3, rewards = [{itemId = ItemConstants.ITEM_ID.ENDLESS_BOSS_PEARL, amount = 500}]},
+				{rankFrom = 4, rankTo = 10, rewards = [{itemId = ItemConstants.ITEM_ID.ENDLESS_BOSS_PEARL, amount = 100}]}]})
+	layer._onBtnTabPressed(layer._btnTabRanking)
+	await _wait(1.5)
+	var rk = layer._getLayoutTab("ranking")
+	_check("ranking tab", rk != null and rk.visible and rk._data != null and rk._grid != null
+		and rk._grid.getCells().size() == 3 and rk._myRank.visible)
+	await _shot("eb_12_ranking")
+	var pp := EndlessBossRankingPopupPlayer.showPopup(null, rk._data.getRankingUsers()[0])
+	await _wait(0.8)
+	await _shot("eb_13_ranking_player")
+	pp.hide_popup()
+	await _wait(0.4)
+	var rw := EndlessBossRankingRewardsPopup.showPopup()
+	rw.setUserInfo(rk._data.getMyRank())
+	await _wait(0.8)
+	await _shot("eb_14_ranking_rewards")
+	rw.hide_popup()
+	await _wait(0.4)
+	rk.onTut()
+	await _wait(2.5)
+	await _shot("eb_15_ranking_tut")
 	return _fail
 
 

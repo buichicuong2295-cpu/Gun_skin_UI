@@ -15,7 +15,7 @@ func _ready() -> void:
 			AchievementNetworkHandler.getInstance(), RebornNetworkHandler.getInstance(),
 			PersonalRecordNetworkHandler.getInstance(), FriendModule.getInstance(),
 			InviteFriendToBoardModule.getInstance(), StreakManager.getInstance().getNetworkHandler(),
-			VipNetworkHandler.getInstance(), LuckyStarNetworkHandler.getInstance()]:
+			VipNetworkHandler.getInstance(), LuckyStarNetworkHandler.getInstance(), WheelNetworkHandler.getInstance()]:
 		Net.addHandler(h)
 	# mini-game session: broadcast, unlock feature levels, mini-games
 	for h in [BroadcastNetworkManager.getInstance(), UnlockFeatureNetworkHandler.getInstance(),
@@ -34,6 +34,7 @@ func _ready() -> void:
 			Event24Manager.getInstance().getNetworkHandler()]:
 		Net.addHandler(h)
 	ScreenMgr.registerScreen(ScreenMgr.SCREEN_ID.EVENT_28, func(): return Event28Layer.new())
+	ScreenMgr.registerScreen(ScreenMgr.SCREEN_ID.WHEEL, func(): return PinballLayer.new())
 	LoginManager.getInstance()
 
 	ScreenMgr.registerScreen(ScreenMgr.SCREEN_ID.LOGIN, func(): return LoginScene.new())

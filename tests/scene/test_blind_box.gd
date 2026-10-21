@@ -1,0 +1,93 @@
+## Blind box offline: BLIND_BOX_INFO (box contents) -> info popup grid; BLIND_BOX_OPEN -> queued gacha popup (skip ->
+## the gift shown, claim, flow done); exchange info + pieces -> exchange sent, BLINK_BOX_EXCHANGE -> combine popup;
+## BLIND_BOX_QUICK_OPEN -> reward popup.
+## Run: godot --path . res://tests/runner.tscn -- res://tests/scene/test_blind_box.gd [shot_dir]
+extends Node
+
+var _fail := 0
+var _shots := ""
+
+
+func _check(name: String, ok: bool) -> void:
+	print(("PASS " if ok else "FAIL ") + name)
+	if not ok:
+		_fail += 1
+
+
+func _shot(name: String) -> void:
+	if _shots == "" or DisplayServer.get_name() == "headless":
+		return
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png(_shots.path_join(name + ".png"))
+
+
+static func _proto(cmd: int, type: String, msg: Dictionary) -> PackedByteArray:
+	var body := Proto.encode(type, msg)
+	var data := PackedByteArray([1, (cmd >> 8) & 0xFF, cmd & 0xFF, 0])
+	var n := body.size()
+	data.append_array(PackedByteArray([n & 0xFF, (n >> 8) & 0xFF, (n >> 16) & 0xFF, (n >> 24) & 0xFF]))
+	data.append_array(body)
+	return data
+
+
+func _send(cmd: int, type: String, msg: Dictionary) -> bool:
+	return BlindBoxManager.getInstance().getNetwork().onGameMessage(cmd, _proto(cmd, "blind_box." + type, msg))
+
+
+func run() -> int:
+	var args := OS.get_cmdline_user_args()
+	_shots = args[1] if args.size() > 1 else ""
+	var im := ItemsManager.getInstance()
+	var skins := im.getItemsConfigByCategories([ItemConstants.CATEGORY.GUN_SKIN]).slice(0, 6)
+	var box := ItemConstants.ITEM_ID.BLIND_BOX_GUN
+	var gifts := skins.map(func(c): return {"itemId": c.getId(), "amount": 7})
+	var scene := Control.new()
+	scene.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	await get_tree().process_frame
+	get_tree().root.add_child(scene)
+	get_tree().current_scene = scene
+	_check("info handled", _send(ProtoCmd.BLIND_BOX_INFO, "ResponseBlindBoxInfo", {"boxesInfo": [{"boxId": box, "rewards": gifts}]}))
+	var m := BlindBoxManager.getInstance()
+	_check("box contents", m.getBlindBoxData().getBoxInfo(box) != null and m.getBlindBoxData().getBoxInfo(box).getRewards().size() == skins.size())
+	var info := m.showBlindBoxInfoPopup(box) as BlindBoxInfoPopup
+	await get_tree().create_timer(0.8).timeout
+	_check("info popup grid", info != null and info.getCells().size() >= 1)
+	await _shot("blind_box_info")
+	info.hide_popup()
+	await get_tree().create_timer(0.5).timeout
+	# open one box
+	m.setPendingOpenBlindBox(true)
+	_send(ProtoCmd.BLIND_BOX_OPEN, "ResponseOpenBlindBox", {"boxId": box, "rewards": [gifts[2]]})
+	await get_tree().create_timer(3.5).timeout
+	var pop := scene.get_node_or_null("BlindBoxOpenPopup") as BlindBoxOpenPopup
+	_check("open popup, gacha rolling", pop != null and pop.isGachaRolling() and RewardOpeningQueueManager.getInstance().isBusy())
+	await _shot("blind_box_gacha")
+	pop._onSkipGachaPressed()
+	await get_tree().create_timer(2.5).timeout
+	_check("gift shown, claim", pop.getGifts().size() == 1 and pop.ui("_btnClaim").visible)
+	await _shot("blind_box_result")
+	pop.collectItems()
+	await get_tree().create_timer(3.0).timeout
+	_check("flow done", not is_instance_valid(pop) and not RewardOpeningQueueManager.getInstance().isBusy() \
+		and not m.isPendingOpenBlindBox())
+	# pieces -> exchange
+	var pieces := im.getItemsConfigByCategories([ItemConstants.CATEGORY.BB_GUN_PIECE])
+	if pieces.size() > 0:
+		_send(ProtoCmd.BLINK_BOX_EXCHANGE_INFO, "ResponseBlindBoxExchangeInfo", {"blindBoxExchanges": [
+			{"fragmentId": pieces[0].getId(), "quantity": 10, "boxId": box}]})
+		_check("not enough pieces: kept", not m.interceptAddItem(pieces[0].getId(), 5))
+		_check("enough pieces: exchanged", m.interceptAddItem(pieces[0].getId(), 10) and m.isPendingOpenBlindBox())
+	_send(ProtoCmd.BLINK_BOX_EXCHANGE, "ResponseBlindBoxExchange", {"boxIdReceived": box})
+	await get_tree().create_timer(0.5).timeout
+	_check("combine popup", scene.get_node_or_null("BlindBoxCombinePopup") != null)
+	await _shot("blind_box_combine")
+	await get_tree().create_timer(4.0).timeout
+	_check("combine closed, flow done", scene.get_node_or_null("BlindBoxCombinePopup") == null and not m.isPendingOpenBlindBox())
+	# quick open
+	_send(ProtoCmd.BLIND_BOX_QUICK_OPEN, "ResponseQuickOpenBlindBox", {"boxes": [{"boxId": box, "boxAmount": 3}],
+		"rewards": [gifts[0], gifts[1], gifts[3]]})
+	await get_tree().create_timer(0.8).timeout
+	var rp := scene.get_node_or_null("BlindBoxRewardPopup") as BlindBoxRewardPopup
+	_check("reward popup: 3 items", rp != null and rp.getItems().size() == 3)
+	await _shot("blind_box_reward")
+	return _fail

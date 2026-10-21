@@ -488,8 +488,8 @@ func _centreOf(n: Control) -> Vector2:
 # enters only the feature unlock / streak up / coupon / pinball tip ones (_processCheckPopups).
 
 const N_AUTO_POPUP := 5  # GAME_CONFIG.N_AUTO_POPUP
-const POPUP_ID := {OFFER = 1, EVT25 = 11, CHECKIN = 18, RECOMMEND_UPDATE = 19, OFFER_FIRST_PAY = 23, CHANGELOG = 25,
-	POPUP_EVENT = "POPUP_EVENT"}  # CONSTANTS.POPUP_ID
+const POPUP_ID := {OFFER = 1, EVT25 = 11, EVT_ZALOPAY_1 = 15, EVT_ZALOPAY_2 = 16, CHECKIN = 18, RECOMMEND_UPDATE = 19,
+	OFFER_FIRST_PAY = 23, CHANGELOG = 25, POPUP_EVENT = "POPUP_EVENT"}  # CONSTANTS.POPUP_ID
 
 var _funcsQueue: Array = []  # Callable
 var _funcQueueCnt := 0
@@ -538,6 +538,7 @@ func checkPopups() -> void:
 	get_tree().create_timer(0.5).timeout.connect(func():
 		if not is_instance_valid(self) or not is_inside_tree():
 			return
+		_checkEventZaloPayPopup()
 		_checkWarningPopup()
 		_checkChangelogPopup()
 		_checkEventsPopup()
@@ -554,6 +555,82 @@ func checkPopups() -> void:
 ## checkPopupSecondVN: TODO(GĐ4) the membership extend popup (MemberShipModule.canShowExtendPopup) comes first
 func checkPopupSecondVN() -> void:
 	_checkFuncsQueue()
+
+
+## _checkEventZaloPayPopup: the ZaloPay sale banner (level 50+ or reborn, offer running, at most 2 a day)
+func _checkEventZaloPayPopup() -> void:
+	var me := LobbyModule.getInstance().getMyUserInfo()
+	if int(me.get("level", 0)) < 50 and int(me.get("levelReborn", 0)) < 1:
+		return
+	if ShopModule.getInstance().getZlpOfferExpiredTime() - TimeUtil.now() <= 0:
+		return
+	var isShow := int(UserData.getNumberFromKey("ZaloPay_Popup", 0)) == ShopModule.getCurrentNumOfDays()
+	if isShow and int(UserData.getNumberFromKey("ZaloPay_Popup_Count", 0)) == 2:
+		return
+	if SystemModule.isOn("USE_EVENT_ZALOPAY"):
+		_addFuncToQueue(_popupEventZaloPay)
+
+
+func _popupEventZaloPay() -> void:
+	var type := _zaloPayOfferType()
+	if type < 0:
+		_checkFuncsQueue()
+		return
+	PopupManager.markPopup(POPUP_ID.EVT_ZALOPAY_1 if type == EventZalopayBanner.TYPE.SALE_90 else POPUP_ID.EVT_ZALOPAY_2)
+	if ShopModule.getInstance().showEventZalopayBanner(_checkFuncsQueue, type) == null:
+		_checkFuncsQueue()
+
+
+## the ZaloPay sale running: first pay (-90%) before repay (-50%), -1 when none
+func _zaloPayOfferType() -> int:
+	var sm := ShopModule.getInstance()
+	if sm.getZaloPayPromoFirstPay().size() > 0 and SystemModule.isOn("USE_EVENT_ZALOPAY_1ST"):
+		return EventZalopayBanner.TYPE.SALE_90
+	if sm.getZaloPayPromoRePay().size() > 0 and SystemModule.isOn("USE_EVENT_ZALOPAY_RE"):
+		return EventZalopayBanner.TYPE.SALE_50
+	return -1
+
+
+## refreshOfferZaloPay (ShopModule after ZALOPAY_PROMOTION): the ZaloPay sale icon in the offer column 1
+func refreshOfferZaloPay() -> void:
+	var col: Control = ui("_layoutOffer1")
+	for n in ["ZaloPayOfferFisrtPayIcon", "ZaloPayOfferRepayIcon"]:
+		var old := col.get_node_or_null(n)
+		if old:
+			old.queue_free()
+			old.name = n + "_old"
+	_initOffersZaloPay()
+
+
+func _initOffersZaloPay() -> void:
+	if not SystemModule.isOn("USE_EVENT_ZALOPAY") or ShopModule.getInstance().getZlpOfferExpiredTime() - TimeUtil.now() <= 0:
+		return
+	var type := _zaloPayOfferType()
+	if type < 0:
+		return
+	var nodeName := "ZaloPayOfferFisrtPayIcon" if type == EventZalopayBanner.TYPE.SALE_90 else "ZaloPayOfferRepayIcon"
+	var col: Control = ui("_layoutOffer1")
+	if col.get_node_or_null(nodeName):
+		return
+	var icon := EventZalopayBanner.ZaloPayOfferIcon.create(type)
+	icon.name = nodeName
+	col.add_child(icon)
+	_layoutZaloPayOfferIcon()
+
+
+## the ZaloPay icon goes last in the offer column 1 (under the offer icons)
+func _layoutZaloPayOfferIcon() -> void:
+	var col: Control = ui("_layoutOffer1")
+	var top := 10.0
+	if col.get_node_or_null("_iconRanking"):
+		top += RankingIcon.SIZE.y + 10
+	if _offerIconContainer:
+		top = _offerIconContainer.position.y + _offerIconContainer.getHeight() * _offerIconContainer.scale.y + 10
+	var w := col.size.x if col.size.x > 0 else 100.0
+	for n in ["ZaloPayOfferFisrtPayIcon", "ZaloPayOfferRepayIcon"]:
+		var icon := col.get_node_or_null(n) as Control
+		if icon:
+			icon.position = Vector2(w * 0.5, top + EventZalopayBanner.ZaloPayOfferIcon.SIZE.y * 0.5)
 
 
 ## _checkWarningPopup: the server's warning (REFUND_WARNING) once, titled "warning"
@@ -988,6 +1065,7 @@ func refreshProfile() -> void:
 	_initSurveys()  # MenuLayer._initSurveys
 	_initStreak()
 	_syncWheelX()
+	_initOffersZaloPay()
 	_initFishyBank()  # MenuLayer._initFishyBank (Event15, session bb)
 	_initOffer()  # MenuLayer._initOffer (offer session bb)
 	checkName()
@@ -1658,6 +1736,7 @@ func _syncOfferData() -> void:
 		top += h + 10
 	var w := (col.size.x if col.size.x > 0 else 100.0)
 	_offerIconContainer.position = Vector2(w * 0.5 - OfferConstant.ICON_WIDTH * 0.9 * 0.5, top)
+	_layoutZaloPayOfferIcon()  # (lobby session: the ZaloPay sale icon stays under the offers)
 
 
 func onOfferInfoResponse(r) -> void:

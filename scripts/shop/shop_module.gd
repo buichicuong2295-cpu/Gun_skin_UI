@@ -199,6 +199,13 @@ func sendGetTransRequest(flow: int, channel: int, shopType: int, price: float, p
 	sendPacket(r)
 
 
+## LobbyModule.sendZaloPayViewBanner(type): the ZaloPay banner was seen (0 first pay, 1 repay)
+func sendZaloPayViewBanner(type: int) -> void:
+	var r := ZaloPayBannerViewRequest.new()
+	r.type = type
+	sendPacket(r)
+
+
 func sendZaloPayPromoRequest() -> void:
 	if SystemModule.isOn("USE_EVENT_ZALOPAY"):
 		sendPacketId(PacketId.ZALOPAY_PROMOTION)
@@ -616,6 +623,34 @@ func getZaloPayPromoFirstPay() -> Array: return _listZaloPayPromoFirstPay
 func getZaloPayPromoRePay() -> Array: return _listZaloPayPromoRePay
 
 
+## showEventZalopayBanner(closeCallback, type): the ZaloPay sale banner (counts today's shows for the lobby popup)
+func showEventZalopayBanner(closeCallback: Callable, type: int) -> EventZalopayBanner:
+	var parent := PopupManager.getParentForPopup()
+	if parent == null:
+		return null
+	var today := getCurrentNumOfDays()
+	if int(UserData.getNumberFromKey("ZaloPay_Popup", 0)) == today:
+		UserData.setNumberFromKey("ZaloPay_Popup_Count", UserData.getNumberFromKey("ZaloPay_Popup_Count", 0) + 1)
+	else:
+		UserData.setNumberFromKey("ZaloPay_Popup", today)
+		UserData.setNumberFromKey("ZaloPay_Popup_Count", 1)
+	var banner := parent.get_node_or_null(EventZalopayBanner.NAME[type]) as EventZalopayBanner
+	if banner == null:
+		banner = EventZalopayBanner.create(type)
+		if banner == null:
+			return null
+		parent.add_child(banner)
+	banner.setHideCallback(closeCallback)
+	banner.show_popup()
+	return banner
+
+
+## Utility.getCurrentNumOfDays: local days since 1970
+static func getCurrentNumOfDays() -> int:
+	var bias := float(Time.get_time_zone_from_system().get("bias", 0)) * 60.0
+	return int(floor((TimeUtil.now() + bias) / 86400.0))
+
+
 ## the cheapest pack of the shop type's default channel costing at least price
 func getMinPackForPrice(shopType: int, price: float = 0) -> PaymentPackageInfo:
 	var d := _getCacheShopData(shopType)
@@ -727,6 +762,13 @@ class ZaloPayBannerBuyRequest extends OutPacket:
 		putByte(shopType)
 		putInt(amount)
 		putBool(isByBanner)
+
+
+## CmdZaloPayBannerView (LobbySendPacket.js)
+class ZaloPayBannerViewRequest extends OutPacket:
+	var type := -1
+	func getId() -> int: return PacketId.ZALOPAY_BANNER_VIEW
+	func writeData() -> void: putByte(type)
 
 
 ## CmdVietQRBuyInfo (LobbySendPacket.js)

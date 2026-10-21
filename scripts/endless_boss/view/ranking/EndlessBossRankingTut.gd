@@ -38,7 +38,7 @@ func _localize() -> void:
 		"txt_endless_boss_ranking_tut_power_2" if _isPower else "txt_endless_boss_ranking_tut_2")))
 	EndlessBossUi._setText(ui("_txtCallout03"), Localization.text("txt_endless_boss_ranking_tut_3"))
 	if not _isPower:
-		(ui("_txtNote02") as Label).text = Localization.text("txt_endless_boss_ranking_score_tips")
+		EndlessBossUi._setText(ui("_txtNote02"), Localization.text("txt_endless_boss_ranking_score_tips"))  # (an HtmlText)
 
 
 func showNodes() -> void:

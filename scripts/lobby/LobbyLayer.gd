@@ -518,9 +518,9 @@ func _processCheckPopups() -> void:
 		if int(UserData.getNumberFromKey(key, 0)) != 1:
 			checkPopups()
 			return
-	# TODO(GĐ4): checkPopupClaimCoupon (VipClaimCouponPopup)
 	_checkFeatureUnlocked()
 	_checkStreakUpPopup()
+	checkPopupClaimCoupon()
 	checkPlayTipsPinball()
 	get_tree().create_timer(0.5).timeout.connect(func():
 		if is_instance_valid(self) and is_inside_tree():
@@ -529,8 +529,7 @@ func _processCheckPopups() -> void:
 
 ## checkPopups: the first enter after login (0.5 s after the lobby shows)
 ## TODO(GĐ4): recommend update (native), ZaloPay event, warning message (PopupInstruction), replace items, offers /
-## first pay offer (offer session), guild popups, expired VIP coupon,
-## claim VIP coupon
+## first pay offer (offer session), guild popups
 func checkPopups() -> void:
 	get_tree().create_timer(0.5).timeout.connect(func():
 		if not is_instance_valid(self) or not is_inside_tree():
@@ -540,7 +539,9 @@ func checkPopups() -> void:
 		_checkEvent25Popup()
 		_checkCheckInPopup()
 		_checkExpiredItems()
+		_checkExpiredVipCoupon()
 		_checkNotifyPersonalRecord()
+		checkPopupClaimCoupon()
 		_checkFeatureUnlocked()
 		_checkFuncsQueue())
 
@@ -702,6 +703,41 @@ func refreshRedDotByFeature(groupId: int) -> void:
 			refreshReddotInventory()
 		F.QUEST:
 			refreshRedDotQuest()
+
+
+## _checkExpiredVipCoupon: a VIP coupon ending within 4 h (once per user)
+func _checkExpiredVipCoupon() -> void:
+	if not PopupNotiExpiredVipCoupon.canShow():
+		return
+	var now := TimeUtil.now()
+	var near := ItemVipCoupon.getInstance().getNearestExpireCoupon(VipConstants.TYPE_GOLD) - now
+	if near <= 0:
+		near = ItemVipCoupon.getInstance().getNearestExpireCoupon(VipConstants.TYPE_NONE) - now
+	_addFuncToQueue(func():
+		var popup := PopupNotiExpiredVipCoupon.showPopup(_checkFuncsQueue)
+		if popup:
+			popup.setTime(near)
+		else:
+			_checkFuncsQueue())
+
+
+## checkPopupClaimCoupon: a new gold VIP coupon (once per coupon expiry) -> the claim popup, then the gold VIP popup
+## TODO(GĐ4): JS flies the popup to the gold VIP tag of the user info (UserNodeInfo, not ported): no fly here
+func checkPopupClaimCoupon() -> void:
+	var coupon = ItemVipCoupon.getInstance().getCouponById(ItemConstants.ITEM_ID.VIP_COUPON_GOLD)
+	if coupon == null or coupon.getMinExpiredSec() <= 0:
+		return
+	var key := str(LobbyModule.getInstance().getMyUserInfo().get("userId", 0)) + "_popup_coupon_" + str(int(coupon.getMinExpiredSec()))
+	if UserData.getBoolFromKey(key, false):
+		return
+	_addFuncToQueue(func():
+		UserData.setBoolFromKey(key, true)
+		var popup := VipClaimCouponPopup.show_(null, func():
+			VipManager.getInstance().showPopup(VipConstants.TYPE_GOLD, _checkFuncsQueue))
+		if popup:
+			popup.setGift(ItemGiftData.create(ItemConstants.ITEM_ID.VIP_COUPON_GOLD, 1))
+		else:
+			_checkFuncsQueue(), true)
 
 
 ## _checkExpiredItems: items / VIP packs ending soon or just ended

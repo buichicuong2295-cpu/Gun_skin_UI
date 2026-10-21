@@ -37,7 +37,10 @@ func run() -> int:
 	_check("lobby after login", await _waitFor(func(): return get_tree().current_scene is LobbyLayer, 15.0))
 	var gm := GuildManager.getInstance()
 	_check("service info", await _waitFor(func(): return not gm.getServiceInfo().is_empty(), 6.0))
-	_check("guild connected", await _waitFor(func(): return GuildNetworkClient.getInstance().isConnected(), 8.0))
+	# the first connect sometimes hangs until GsnClient's 10 s timeout, then the 7 s retry (as JS) connects
+	var t0 := Time.get_ticks_msec()
+	_check("guild connected", await _waitFor(func(): return GuildNetworkClient.getInstance().isConnected(), 30.0))
+	print("  connected after %d ms, %d tries" % [Time.get_ticks_msec() - t0, GuildNetworkClient.getInstance().getConnectTime()])
 	_check("common info", await _waitFor(func(): return gm.getGuildCommonInfo() != null, 6.0))
 	await get_tree().create_timer(2.0).timeout
 	var c := gm.getGuildCommonInfo()

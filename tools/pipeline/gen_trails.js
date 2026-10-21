@@ -1,6 +1,7 @@
 // assets/common/config/trail_config.json — VIP bullet trails (src/game/room/logic/bullet/BulletTrail.js +
 // TrailConstants.js): for every frame-by-frame trail item, super mode 0..2 and bullet type 0..12, the frames and the
-// sprite anchor / scale BulletTrail ends with (init + setBulletType/adjust), captured in cc_sandbox.
+// sprite anchor / scale BulletTrail ends with (init + setBulletType/adjust) and the speed-up clone anchor
+// (setAsCloneTrail), captured in cc_sandbox.
 // Usage: node tools/pipeline/gen_trails.js [client_master_dir] [market]
 const fs = require("fs");
 const path = require("path");
@@ -33,7 +34,19 @@ for (const id of ids) {
 			for (let bt = 0; bt <= 12; bt++) {
 				t.setBulletType(bt);
 				const s = t.sprite.__s;
-				byBullet.push({ anchorX: s.anchorX, anchorY: s.anchorY, scaleX: s.scaleX, scaleY: s.scaleY, z: t.__s.z });
+				const b = { anchorX: s.anchorX, anchorY: s.anchorY, scaleX: s.scaleX, scaleY: s.scaleY, z: t.__s.z };
+				// Bullet.xBullet: the speed-up clone shifts the trail anchor (setAsCloneTrail)
+				// (on a fresh trail: setAsCloneTrail leaves its anchor for the next setBulletType)
+				const tc = evalExpr(`new BulletTrail(${id}, ${sm})`);
+				if (typeof tc.setAsCloneTrail === "function") {
+					tc.setBulletType(bt);
+					tc.setAsCloneTrail();
+					if (tc.sprite.__s.anchorX !== b.anchorX || tc.sprite.__s.anchorY !== b.anchorY) {
+						b.cloneAnchorX = tc.sprite.__s.anchorX;
+						b.cloneAnchorY = tc.sprite.__s.anchorY;
+					}
+				}
+				byBullet.push(b);
 			}
 			entry[sm] = { frames, byBullet };
 		} catch (e) { errs.push(`${id}/${sm}: ${e.message.split("\n")[0]}`); }

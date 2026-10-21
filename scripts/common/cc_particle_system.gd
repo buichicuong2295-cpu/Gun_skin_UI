@@ -367,3 +367,35 @@ static func _loadTexture(file: String, d: Dictionary) -> Texture2D:
 				push_warning("CCParticleSystem: embedded texture of %s is not a png" % file)
 	_texCache[file] = tex
 	return tex
+
+
+## cc.ParticleSun (CCParticleExamples): 350 particles, endless, speed 20 +- 5 all around, life 1 +- 0.5, size 30 +- 10,
+## orange (194, 64, 31) to black, additive, fire.png
+static func createSun(numberOfParticles: int = 350) -> CCParticleSystem:
+	var p := CCParticleSystem.new()
+	p._initWithTotalParticles(numberOfParticles)
+	p.duration = DURATION_INFINITY
+	p.emitterMode = MODE_GRAVITY
+	p.gravity = Vector2.ZERO
+	p.radialAccel = 0
+	p.radialAccelVar = 0
+	p.speed = 20
+	p.speedVar = 5
+	p.angle = 90
+	p.angleVar = 360
+	p.posVar = Vector2.ZERO
+	p.life = 1
+	p.lifeVar = 0.5
+	p.startSize = 30
+	p.startSizeVar = 10
+	p.endSize = START_SIZE_EQUAL_TO_END_SIZE
+	p.emissionRate = numberOfParticles / p.life
+	p.startColor = Color(194, 64, 31, 255)
+	p.startColorVar = Color(0, 0, 0, 0)
+	p.endColor = Color(0, 0, 0, 255)
+	p.endColorVar = Color(0, 0, 0, 0)
+	p.blendSrc = 770
+	p.blendDst = 1  # additive
+	p._updateBlend()
+	p.setTexture(load(Res.bullet_trail_fire_png))
+	return p

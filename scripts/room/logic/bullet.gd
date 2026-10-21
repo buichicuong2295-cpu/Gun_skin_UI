@@ -15,6 +15,8 @@ var id: int = -1
 var userId: int = 0
 var gunId: int = 0
 var catchable := false
+var botId := 0  # a client bot's bullet (negative id): it catches on the client (BotFreemodeManager)
+var power := 0
 var radius: float = 30.0
 var posX: float = 0.0
 var posY: float = 0.0
@@ -155,8 +157,8 @@ func _bulletLocal(p: Vector2, on: Sprite2D) -> Vector2:
 	return Vector2(p.x - sz.x * 0.5, sz.y * 0.5 - p.y)
 
 
-## xBullet (speed up item): a second bullet picture half a bullet behind, with the same skill look and tails
-## TODO(GĐ2): frame-by-frame VIP trails (clone trail at 0.4)
+## xBullet (speed up item): a second bullet picture half a bullet behind, with the same skill look and tails;
+## with a frame-by-frame VIP trail the clone sits 0.4 bullet behind and the trail takes its clone anchor
 func xBullet() -> void:
 	if imageBullet == null or get_node_or_null("bulletClone"):
 		return
@@ -170,6 +172,25 @@ func xBullet() -> void:
 	move_child(c, 0)
 	if haveFoxTrail():
 		createFoxTrail(c)
+	if isFrameTrail(typeTrail):
+		c.position.x = -w * 0.4
+		_setTrailAsClone()
+
+
+## BulletTrail.setAsCloneTrail: the trail sprite moves to its clone anchor (trail_config cloneAnchorX / Y)
+func _setTrailAsClone() -> void:
+	if trailList.is_empty() or not is_instance_valid(trailList[0]):
+		return
+	var cfg: Dictionary = _trailConfig.get(str(typeTrail), {}).get(str(clampi(superModeId, 0, 2)), {})
+	var bb: Array = cfg.get("byBullet", [])
+	var b: Dictionary = bb[clampi(gunId, 0, bb.size() - 1)] if not bb.is_empty() else {}
+	if not b.has("cloneAnchorX"):
+		return
+	var sp := (trailList[0] as Node).get_node_or_null("sprite") as Sprite2D
+	if sp == null or sp.texture == null:
+		return
+	var sz := sp.texture.get_size()
+	sp.offset = Vector2(-float(b["cloneAnchorX"]) * sz.x, -(1.0 - float(b["cloneAnchorY"])) * sz.y)
 
 
 var fishTarget: Fish = null  # hồng tâm: the bullet only hits this fish
@@ -300,7 +321,7 @@ func updateTypeTrail(type: int) -> void:
 
 
 ## createTrail: rainbow = a new streak per straight run (the last one is pushed 67.5 px on to the wall);
-## frame trails = one sprite following the bullet. TODO(GĐ2): EVENT_SUN particle trail, clone trails (xBullet)
+## frame trails = one sprite following the bullet; EVENT_SUN = a ParticleSun at the bullet (xBullet: _setTrailAsClone)
 func createTrail() -> void:
 	if typeTrail == -1 or trailParent == null or not toView.is_valid():
 		return
@@ -316,6 +337,22 @@ func createTrail() -> void:
 		trailParent.add_child(st)
 		st.setStreakPosition(toView.call(Vector2(posX, posY)) / scale_)
 		trailList.append(st)
+	elif typeTrail == ItemConstants.ITEM_ID.EVENT_SUN:
+		if not trailList.is_empty():
+			return
+		var sun := CCParticleSystem.createSun()
+		sun.name = "particle"
+		sun.life = 0.2
+		sun.lifeVar = 0.15
+		sun.startColor = Color(255, 180, 0, 100)
+		sun.endColor = Color(180, 180, 180, 15)
+		sun.speed = 20
+		sun.speedVar = 5
+		sun.startSize = SIZE_TRAIL_BY_BULLETS[gunId] if gunId >= 0 and gunId < SIZE_TRAIL_BY_BULLETS.size() else 100.0
+		sun.scale = Vector2.ONE * scale_
+		trailParent.add_child(sun)
+		sun.position = toView.call(Vector2(posX - 10, posY))
+		trailList.append(sun)
 	elif isFrameTrail(typeTrail):
 		if not trailList.is_empty():
 			return
@@ -358,6 +395,10 @@ func updateTrails() -> void:
 		var st: CCMotionStreak = trailList.back()
 		if is_instance_valid(st):
 			st.setStreakPosition(p / scale.x)
+	elif typeTrail == ItemConstants.ITEM_ID.EVENT_SUN:
+		var sun: Node2D = trailList[0]
+		if is_instance_valid(sun):
+			sun.position = p
 	else:
 		var t: Node2D = trailList[0]
 		if is_instance_valid(t) and t.position != p:
@@ -404,3 +445,7 @@ func powerUp(p_superModeId: int) -> void:
 	glow.scale = Vector2.ONE * 0.8
 	var sz := imageBullet.texture.get_size() if imageBullet.texture else Vector2.ZERO
 	glow.position = Vector2(sz.x * pos.x - sz.x * 0.5, sz.y * 0.5 - sz.y * pos.y)
+
+
+## Bullet.sizeTrailByBullets: the ParticleSun size per gun (1 .. 50000)
+const SIZE_TRAIL_BY_BULLETS := [90, 100, 110, 110, 100, 100, 120, 150, 150, 150, 150, 150, 150, 150, 150]

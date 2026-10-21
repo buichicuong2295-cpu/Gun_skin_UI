@@ -19,6 +19,12 @@ class Sniffer extends RootNetworkHandler:
 			got[id] = Proto.decode(PROTO_INFO[id], InPacket.new(data).getFlatBuffer())
 		elif id == PacketId.EVENT22_INFO:
 			got[id] = data.hex_encode()
+		elif id == PacketId.UPCOMING_EVENT_RESPONSE:  # CmdSystemReceiveUpcomingEvent
+			var p := InPacket.new(data)
+			var list := []
+			for i in p.getInt():
+				list.append([p.getString(), p.getInt(), p.getInt()])
+			got[id] = list
 		return false
 
 

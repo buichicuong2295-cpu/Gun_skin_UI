@@ -152,3 +152,60 @@ func checkFreemodeBuffItem(id: int) -> bool:
 
 func checkFreemodeBuffGoldItem(id: int) -> bool:
 	return id in [ID.BUFF_25, ID.BUFF_50, ID.BUFF_100]
+
+
+## getAffectedBuffForFishId(fishId): the buff item whose effect2New lists the fish (ITEM_CONSTANT_INFO buff items),
+## BUFF_DRAGON_PRIZE counted as BUFF_DRAGON_PRIZE2; 0 = none
+var _mapFishIdBuffId: Dictionary = {}
+
+
+func getAffectedBuffForFishId(fishId: int) -> int:
+	if _mapFishIdBuffId.is_empty():
+		var buffs := LobbyModule.getInstance().getBuffItemMap()
+		for id in buffs:
+			var fishIds: Array = buffs[id].get("effect2New", [])
+			if fishIds.is_empty() or not fishIds[0]:
+				continue
+			var buffId := int(id)
+			if buffId == ItemConstants.ITEM_ID.BUFF_DRAGON_PRIZE:
+				buffId = ItemConstants.ITEM_ID.BUFF_DRAGON_PRIZE2
+			for f in fishIds:
+				_mapFishIdBuffId[int(f)] = buffId
+	return _mapFishIdBuffId.get(fishId, 0)
+
+
+## getItemsBuffWithAttributeType(type): the sum of that attribute over the owned items (first match per item)
+func getItemsBuffWithAttributeType(type: int) -> float:
+	var value := 0.0
+	for itemId in _inventoryItems:
+		var d: ItemData = _inventoryItems[itemId]
+		var config := getItemConfig(itemId)
+		if config == null or not d.isAvailable():
+			continue
+		for att in config.getAttributes():
+			if int(att.get("type", -1)) == type:
+				value += float(att.get("value", 0))
+				break
+	return value
+
+
+
+## getBuffItemsForCurrentMap: my buff items, without the fish buffs whose fish are not on the active map
+## (the pegasus counts on every map once PEGASUS_ID / PEGASUS_MAP_ID are set)
+func getBuffItemsForCurrentMap() -> Array:
+	var buffItems := getItemsInventoryByCategory(ItemConstants.CATEGORY.BUFF_ITEM, true)
+	var mapData = MapSagaModule.getInstance().getActiveMapData()
+	var fishIds: Array = mapData.getFishes().duplicate() if mapData else []
+	var data: Dictionary = LobbyModule.getInstance()._data
+	if int(data.get("PEGASUS_ID", 0)) > 0 and int(data.get("PEGASUS_MAP_ID", 0)) > 0:
+		fishIds.append(int(data["PEGASUS_ID"]))
+	var buffs := LobbyModule.getInstance().getBuffItemMap()
+	return buffItems.filter(func(d: ItemData):
+		var b: Dictionary = buffs.get(d.getId(), {})
+		var affected: Array = b.get("effect2New", [])
+		if affected.is_empty() or not affected[0]:
+			return true  # the buff does not depend on a fish
+		for f in affected:
+			if fishIds.has(int(f)):
+				return true
+		return false)

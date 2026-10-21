@@ -36,6 +36,19 @@ for (const it of items) {
 		const w = evalExpr(`Wings.create(${id})`);
 		if (!w || !w.__s) { errs.push(`${id}: not a node`); continue; }
 		const entry = { name: it.name, wings: sb.tree(w), show: null };
+		// Wings.setSuperModeId(1 / 2): the spine skins that change, by child-index path in the wings tree
+		const skins = (node) => { const res = []; (function walk(n, p) { if (!n || !n.__s) return;
+			if (n.__kind === "spine" && n.__s.skin) res.push({ path: p, skin: n.__s.skin });
+			n.__children.forEach((c, i) => walk(c, p.concat([i]))); })(node, []); return res; };
+		const bySm = {};
+		for (const sm of [0, 1, 2]) {
+			try {
+				const ws = evalExpr(`(function(){ var w = Wings.create(${id}); w.setSuperModeId(${sm}); return w; })()`);
+				bySm[sm] = skins(ws);
+			} catch (e) { bySm[sm] = []; }
+		}
+		if (JSON.stringify(bySm[0]) !== JSON.stringify(bySm[1]) || JSON.stringify(bySm[0]) !== JSON.stringify(bySm[2]))
+			entry.superModeSkins = bySm;
 		try {
 			const s = evalExpr(`WingEffectShow.create(${id})`);
 			if (s && s.__s && s.__children.length) entry.show = sb.tree(s);

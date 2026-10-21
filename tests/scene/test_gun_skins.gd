@@ -41,7 +41,7 @@ func run() -> int:
 	await get_tree().create_timer(0.5).timeout
 	for g in skins:
 		g.playAnimShoot()
-	await get_tree().create_timer(0.1).timeout
+	await get_tree().process_frame  # a short shot anim may already be over after 0.1 s on a busy machine
 	var shooting := skins.filter(func(g): return g._spine.get_animation_state().get_current(0) != null \
 		and g.isShootAnimationName(g._spine.get_animation_state().get_current(0).get_animation().get_name()))
 	_check("shoot animations %d/%d" % [shooting.size(), skins.size()], shooting.size() == skins.size())
@@ -49,4 +49,8 @@ func run() -> int:
 		await RenderingServer.frame_post_draw
 		get_viewport().get_texture().get_image().save_png(shots.path_join("gun_skins.png"))
 	root.queue_free()
+	# stickers sent when I catch a boss (chat emo frames from the skin config)
+	var messi := GunSkin.create(20923, 0, 0)
+	_check("messi boss sticker", messi.getSticker(messi._cfg.get("onCaughtBoss")) == "sticker_messi.png")
+	messi.free()
 	return _fail

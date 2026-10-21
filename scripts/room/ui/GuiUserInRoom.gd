@@ -3,8 +3,9 @@
 ## head point / pointFrom for bullets, gold / level / gun power labels, canFire.
 ## The node is the Cocos layer (72 x 72, origin bottom-left in Cocos); positions below are Cocos points in the parent
 ## (imageInGame), set with _setCocosPos.
-## TODO(GĐ2): Avatar, skills / auras / stun, super mode buttons, gun list, wings, gun skins, gems, reborn, guild medal,
-##            interact sprites, gold effect labels, inventory button.
+## Also: avatar + HUDs (spine VIP), skills / auras, super mode buttons, gun list, wings, gun skins, gems, shield icon,
+## lion extra gun, interact popup / quick inventory / super mode info buttons.
+## TODO: guild medal / reborn rows (unused in the JS layout), tutorial states.
 class_name GuiUserInRoom
 extends BaseNode
 
@@ -426,6 +427,9 @@ func updateUserInRoom(info) -> void:
 	setAvatar(str(userInfo.get("avatar", "")))
 	if gun:
 		gun.setUserId(userInfo["userId"])
+	setCountry(int(userInfo.get("country", 0)))
+	updateSkill(int(userInfo.get("skillType", 0)))
+	_initReborn()
 	if userInfo.get("gunMode", 0) > 1:
 		updateSuperMode(userInfo["gunMode"])
 
@@ -456,6 +460,50 @@ func updateGold(goldDelta: float) -> void:
 		updateGoldText(userInfo["gold"])
 
 
+## updateGoldFromLuckyStar(gold): the gold label counts up to the new total (45 steps of 0.03 s, then pops 1.5x),
+## unless a buff / another count is running
+func updateGoldFromLuckyStar(gold: float) -> void:
+	if haveBuff() or inEffectGold:
+		updateGold(gold)
+		return
+	inEffectGold = true
+	goldBk += gold
+	if userInfo == null:
+		return
+	if gold <= 0:
+		inEffectGold = false
+		userInfo["gold"] = goldBk
+		updateGoldText(goldBk)
+		return
+	var step := int(gold / 45)
+	var cur: float = userInfo["gold"]
+	userInfo["gold"] = goldBk
+	labelGold.pivot_offset = labelGold.size * 0.5
+	labelGold.scale = Vector2.ONE * 1.15
+	var t := labelGold.create_tween()
+	for i in 45:
+		t.tween_callback(func():
+			if userInfo:
+				cur = minf(cur + step, minf(userInfo["gold"], goldBk))
+				updateGoldText(cur))
+		t.tween_interval(0.03)
+	t.tween_callback(func():
+		if userInfo:
+			userInfo["gold"] = goldBk
+			updateGoldText(goldBk)
+		inEffectGold = false)
+	t.tween_property(labelGold, "scale", Vector2.ONE * 1.5, 0.4)
+	t.tween_interval(0.8)
+	t.tween_property(labelGold, "scale", Vector2.ONE, 0.4)
+
+
+## earnItem(itemId, amount): "+N" with the item icon over my avatar
+func earnItem(itemId: int, amount: float) -> void:
+	if imageAvatar:
+		GameUtils.animEarnItem(itemId, amount, imageBgUserInRoom, Vector2(UIUtils.getCocosX(imageAvatar), UIUtils.getCocosY(imageAvatar)),
+			0, 1000, 0, false)
+
+
 func setGoldTotal(goldTotal: float) -> void:
 	goldTotal = maxf(goldTotal, 0)
 	goldBk = goldTotal
@@ -483,7 +531,7 @@ var isShowSelectGun := false
 
 
 ## initGunItemList(gunItemList, modeList): the other guns of the zone on the arc around the seat
-## TODO(GĐ2): super mode buttons (modeList), btnInfo
+## (+ the super mode buttons of modeList: addListSuperModeItem)
 func initGunItemList(list: Array, _modeList: Array = []) -> void:
 	gunItemList = list.duplicate()
 	RoomUtil.sortGunItemByGunPower(gunItemList)
@@ -546,7 +594,7 @@ func setShowSelectGun(isShow: bool) -> void:
 				RoomModule.getInstance().UpdateChangGun(isShowSelectGun))
 	if isMe():
 		labelLevel.visible = not isShow
-	if RoomScene.instance:  # TODO(GĐ2): not in tutorial; setGuiAccumulateVisible
+	if RoomScene.instance:  # (not in the tutorial — not ported; setGuiAccumulateVisible is empty in the JS)
 		RoomScene.instance.setGuiSkillItemListVisible(not isShow)
 		RoomScene.instance.setItemCollecterVisible(not isShow)
 
@@ -554,16 +602,23 @@ func setShowSelectGun(isShow: bool) -> void:
 func onTouchEndEvent(sender: Control) -> void:
 	if sender == ui("btnAvatar"):
 		onBtnAvatarTouched()
-	elif sender == ui("btnInfo") or sender == ui("btnInventory"):
-		PopupManager.showPopupUnavailable()  # TODO: super mode tutorial / QuickInventoryPopup
+	elif sender == ui("btnInventory"):
+		setShowSelectGun(false)
+		QuickInventoryPopup.showPopup()
+	elif sender == ui("btnInfo"):
+		RoomModule.getInstance().showGuiSuperModeTut()
 
 
-## my avatar toggles the gun list; another player's avatar opens the interact popup (TODO)
+## my avatar toggles the gun list (not while a boss skill runs); another player's opens the interact popup
 func onBtnAvatarTouched() -> void:
 	if isMe():
-		updateGunItemListAfterChangeGun()
-		setShowSelectGun(not isShowSelectGun)
-		ui("imageReddotGun").visible = false
+		if not haveBuff():
+			updateGunItemListAfterChangeGun()
+			setShowSelectGun(not isShowSelectGun)
+			ui("imageReddotGun").visible = false
+	elif userInfo:
+		RoomModule.getInstance().showGuiUseItem(userInfo)
+	RoomModule.getInstance().hideGuiChat()
 
 
 func setAvatar(url: String) -> void:
@@ -1023,8 +1078,7 @@ func startUsingItemBuff() -> void:
 	haveBuffGold = true
 
 
-## stopUsingItemBuff: also clears the skill auras (StopUsingItemBuff in the JS resets the seat's buff state)
-## TODO(GĐ2): VIP HUD / bullet / wing / gun skin / guild medal reset, avatar border
+## stopUsingItemBuff: the gold buff ring goes, the gold buff state ends
 func stopUsingItemBuff() -> void:
 	hideEffCircleBuff()
 	haveBuffGold = false
@@ -1132,6 +1186,11 @@ func getPower() -> int:
 
 func isPowerUp() -> bool:
 	return _superModeId > 0
+
+
+## the client bot id (negative) of the seat, 0 for a real player
+func getBotId() -> int:
+	return int(userInfo.get("botId", 0)) if userInfo else 0
 
 
 func isFree() -> bool:
@@ -1287,6 +1346,7 @@ func showWing() -> void:
 	wing.scale = Vector2.ONE * Wings.scaleFor(typeWing)
 	imageBg.add_child(wing)
 	imageBg.move_child(wing, 0)  # z -1: under the cannon
+	Wings.setSuperModeId(wing, typeWing, maxi(_superModeId, 0))
 
 
 func RotateWing(rot: float) -> void:
@@ -1311,13 +1371,14 @@ var _gemIDs: Array = []
 
 
 ## updateHud(hudId): the item HUD = an avatar frame + the seat base picture (-1 = the normal seat)
-## TODO(GĐ2): spine HUDs (VIP gold / platinum / diamond: Avatar with a spine border)
+## VIP gold / platinum / diamond: a new Avatar with the HUD border (it plays the VIP spine) fitting imageAvatar
 func updateHud(p_hudId: int) -> void:
 	hudId = p_hudId
 	if hudId <= 0:
 		if avatarBorder:
 			avatarBorder.queue_free()
 			avatarBorder = null
+		_replaceAvatar("")
 		_resetAvatar()
 		Utility.reloadImageTexture(imageBgUserInRoom, "room_gun_base.png")
 		return
@@ -1372,11 +1433,38 @@ func updateHud(p_hudId: int) -> void:
 		ID.MITSURI_HUD:
 			dx = 2
 			dy = 4
+	if not Avatar.checkIsSpineHUD(hudId):
+		_replaceAvatar("")
 	avatar.setBorderVisible(false)
 	avatar.position = imageAvatar.size * 0.5 + Vector2(dx, -dy)
 	var base: String = hud.get("freemodeBase", "")
 	if base != "":
 		Utility.reloadImageTexture(imageBgUserInRoom, base)
+	if Avatar.checkIsSpineHUD(hudId):
+		_replaceAvatar(frame)
+		avatarBorder.visible = false
+
+
+## new Avatar(url, CIRCLE, border): border "" = the plain avatar (scale 0.6); a HUD border fits imageAvatar
+func _replaceAvatar(borderFrame: String) -> void:
+	if avatar and avatar.borderName == (borderFrame if borderFrame != "" else "ica_avatar.png"):
+		return
+	var url := ""
+	var uid := -1
+	if avatar:
+		url = avatar.getUrl()
+		uid = avatar.getUserID()
+		imageAvatar.remove_child(avatar)
+		avatar.queue_free()
+	avatar = Avatar.create(url, Avatar.AVATAR_TYPE_CIRCLE, borderFrame)
+	avatar.name = "avatar"
+	avatar.setUserID(uid)
+	imageAvatar.add_child(avatar)
+	avatar.position = imageAvatar.size * 0.5
+	if borderFrame == "":
+		avatar.scale = Vector2(0.6, 0.6)
+	else:
+		avatar.adaptWithSize(imageAvatar.size.x * imageAvatar.scale.x, imageAvatar.size.y * imageAvatar.scale.y)
 
 
 ## resetAvatar: the plain round avatar back in the middle of imageAvatar
@@ -1418,7 +1506,7 @@ func setGems(gemIDs: Array) -> void:
 	for id in gemIDs:
 		var cfg := ItemsManager.getInstance().getItemConfig(id)
 		if cfg and index < _imgGems.size():
-			UIUtils.loadTexture(_imgGems[index], cfg.getIcon())
+			Utility.reloadImageTexture(_imgGems[index], cfg.getIcon())
 			_imgGems[index].visible = true
 			index += 1
 	_layoutLv()
@@ -1428,9 +1516,11 @@ func hasGem() -> bool:
 	return not _imgGems.is_empty() and _imgGems[0].visible
 
 
-## _layoutLv: the level label above the gems (TODO(GĐ2): rank / guild medal rows)
+## _layoutLv: the level label above the gems (+60 with the reborn badge; TODO: + 60 with the guild medal)
 func _layoutLv() -> void:
-	var extra := 140.0 if hasGem() else 0.0
+	var extra := 0.0
+	if hasGem():
+		extra = 140.0 + (60.0 if is_instance_valid(_imgRank) else 0.0)
 	match _chair:
 		CHAIR.BOTTOM_LEFT: UIUtils.setCocosPosition(labelLevel, Vector2(11.14, 118.68 + extra))
 		CHAIR.TOP_LEFT: UIUtils.setCocosPosition(labelLevel, Vector2(13.75, -85.37 - extra))
@@ -1479,6 +1569,9 @@ func updateSuperMode(newMode: int) -> void:
 	_superModeId = newID
 	updatelabelPower()
 	gun.setSuperModeId(_superModeId)
+	var wingNode := imageBg.get_node_or_null("Wing")
+	if wingNode:
+		Wings.setSuperModeId(wingNode, typeWing, _superModeId)
 	var buffFrames: Array = []
 	if _superModeId == 0:
 		if _anim_super:
@@ -1562,3 +1655,203 @@ func getSuperModeId() -> int:
 
 func getPowerOri() -> int:
 	return RoomModule.getInstance().getGunPowerByClientID(gunId)
+
+
+# ──────────────────────── Lion extra gun ────────────────────────
+
+var _extraGunLion: Lion = null
+var _extraGunFixed := false
+
+
+## a point of this seat (Godot, this layer) as a Cocos point of the board
+func _seatToCocos(q: Vector2) -> Vector2:
+	var p := _getCocosPos()
+	return Vector2(p.x + q.x, p.y + size.y - q.y)
+
+
+## addExtraGunLion(lion, callback): the caught lion takes the extra gun slot (turned like the cannon + 105 degrees);
+## after the seat moved in it flies there (2x speed) and the activation effect runs, else it is put there at once
+func addExtraGunLion(lion: Lion, callback: Callable) -> void:
+	if not is_instance_valid(lion) or lion.get_parent() == null:
+		return
+	if is_instance_valid(_extraGunLion):
+		lion.visible = false
+		return
+	lion.rotation_degrees = angleOrigin + 90 + 15
+	lion.updateRewardBoard()  # setRotation -> updateRewardBoard: the board stays upright
+	var node: Control = ui("nodeExtraGun")
+	if (_chair == CHAIR.TOP_RIGHT or _chair == CHAIR.TOP_LEFT) and not _extraGunFixed:
+		# nodeExtraGun.y = -(y - 59) when above its parent's origin (Cocos)
+		_extraGunFixed = true
+		var ph: float = (node.get_parent() as Control).size.y
+		var cy := ph - node.position.y
+		if cy > 0:
+			node.position.y = ph + (cy - 59)
+	var dest := _seatToCocos(_localPos(node))
+	var room := RoomScene.instance
+	if _finishedMoveIn and room:
+		lion.performEffectCatch(dest, 0, room.toView, func():
+			if is_instance_valid(self):
+				EffectActiveLion.create(room, self, callback), 2)
+	elif room:
+		lion.position = room.toView(dest)
+		callback.call()
+	_extraGunLion = lion
+
+
+func removeExtraGunLion(lion: Lion) -> void:
+	if is_instance_valid(_extraGunLion) and lion and _extraGunLion.hordeId != lion.hordeId and _extraGunLion != lion:
+		_extraGunLion.doBasicDisappear()
+	_extraGunLion = null
+
+
+func getExtraGunLion() -> Lion:
+	return _extraGunLion if is_instance_valid(_extraGunLion) else null
+
+
+## posSkillLion as a Cocos point of the board
+func getExtraGunPosition() -> Vector2:
+	return _seatToCocos(_posSkillLion)
+
+
+# ──────────────────────── Bankrupt shield icon ────────────────────────
+
+var iconShield: TextureRect = null
+var imageBubble: TextureRect = null
+
+
+## showIconShield: the shield (support when bankrupt) in its bubble next to my avatar, once
+func showIconShield() -> void:
+	if iconShield:
+		iconShield.visible = true
+	else:
+		_addIconShield()
+
+
+func _addIconShield() -> void:
+	iconShield = TextureRect.new()
+	iconShield.name = "icon_shield"
+	iconShield.texture = ResMgr.getFrame("room_icon_shield.png")
+	iconShield.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if iconShield.texture:
+		iconShield.size = iconShield.texture.get_size()
+	iconShield.pivot_offset = iconShield.size * 0.5
+	iconShield.scale = Vector2.ONE * 0.85
+	iconShield.rotation_degrees = _myRotation
+	iconShield.z_index = 2  # zOrder.iconShield
+	imageBubble = TextureRect.new()
+	imageBubble.name = "imageBubble"
+	imageBubble.texture = ResMgr.getFrame("room_Bubble.png")
+	imageBubble.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if imageBubble.texture:
+		imageBubble.size = imageBubble.texture.get_size()
+	imageBubble.pivot_offset = imageBubble.size * 0.5
+	imageBubble.scale = Vector2.ONE * (0.15 / 0.7)
+	imageBubble.position = iconShield.size * 0.5 - imageBubble.pivot_offset
+	iconShield.add_child(imageBubble)
+	imageBg.add_child(iconShield)
+	var dx := 42.0
+	var dy := 165.0
+	var flipX := false
+	match _chair:
+		CHAIR.BOTTOM_RIGHT:
+			dx = -dx
+			flipX = true
+		CHAIR.TOP_LEFT:
+			dy = -dy
+		CHAIR.TOP_RIGHT:
+			dy = -dy
+			flipX = true
+			dx = -dx
+	# the avatar centre in imageBg space + (dx, dy) Cocos
+	var t := Transform2D.IDENTITY
+	var c: Node = imageAvatar
+	while c and c != imageBg:
+		if c is Control:
+			t = (c as Control).get_transform() * t
+		c = c.get_parent()
+	var center := t * (imageAvatar.size * 0.5)
+	iconShield.position = center + Vector2(dx, -dy) - iconShield.pivot_offset
+	iconShield.flip_h = flipX
+	setIconShieldActive(not DailyModule.getInstance().checkAlreadyReceivedShieldSupport())
+
+
+## setIconShieldActive(v): grey (150) once today's shield support is used
+func setIconShieldActive(v: bool) -> void:
+	if iconShield == null or imageBubble == null:
+		return
+	var col := Color.WHITE if v else Color8(150, 150, 150)
+	iconShield.self_modulate = col
+	imageBubble.self_modulate = col
+	if not v:
+		iconShield.scale = Vector2.ONE
+
+
+
+## haveBuffToWaitWhenBeingCallToAnotherRoom: a skill, the gold buff or a timed item still runs
+func haveBuffToWaitWhenBeingCallToAnotherRoom() -> bool:
+	var ID := ItemConstants.ITEM_ID
+	return haveBuff() or haveBuffGold or isUsingItem(ID.FREEZE) or isUsingItem(ID.TRACKER) 		or isUsingItem(ID.SPEED_UP) or isUsingItem(ID.X2EXP)
+
+
+# ──────────────────────── Joining a table: skills running, reborn badge ────────────────────────
+
+const SKILL_DURATION_ON_JOIN := 20.0  # long enough to keep the anim; the server's deactive ends it
+var _country := 0
+var _imgRank: RebornArmorial = null
+
+
+func setCountry(country: int) -> void:
+	if country != 0:
+		_country = country
+
+
+## updateSkill(skillType): the boss skill a player already has when I see them join (bit flags); the lion comes
+## back as a new lion fish on the extra gun slot
+func updateSkill(type: int) -> void:
+	var B := RoomConstants.BuffId
+	if type & B.LION_AOE:
+		activeLionSkillWhenJoinRoomRecent()
+	elif type & B.PIRANHA:
+		activeSkill(B.PIRANHA, SKILL_DURATION_ON_JOIN)
+	elif type & B.ELECTRIC_EEL:
+		activeSkill(B.ELECTRIC_EEL, SKILL_DURATION_ON_JOIN)
+	elif type & B.FOX:
+		activeSkill(B.FOX, SKILL_DURATION_ON_JOIN)
+	elif type & B.PHOENIX:
+		activeSkill(B.PHOENIX, SKILL_DURATION_ON_JOIN)
+
+
+## activeLionSkillWhenJoinRoomRecent: 0.5 s later a lion (horde -1, orbit 220) joins the wave as this player's skill
+## (RoomModule.addLionSoul: onCatch with no gold, ask the server for its board, LION_AOE on)
+func activeLionSkillWhenJoinRoomRecent() -> void:
+	var owner: Dictionary = userInfo.duplicate() if userInfo else {}
+	get_tree().create_timer(0.5).timeout.connect(func():
+		var room := RoomScene.instance
+		if room == null or not is_instance_valid(self) or userInfo == null:
+			return
+		room.addLionSoul(owner))
+
+
+## _initReborn: the mini reborn badge of regeneratesCount above the level (turned with my side of the table)
+func _initReborn() -> void:
+	if is_instance_valid(_imgRank):
+		_imgRank.queue_free()
+	_imgRank = null
+	if userInfo == null:
+		return
+	var levelReborn := int(userInfo.get("regeneratesCount", 0))
+	if levelReborn <= 0:
+		return
+	var bgH := imageBgUserInRoom.size.y
+	var posY := bgH + 20.0  # imagePosReborn per chair
+	match _chair:
+		CHAIR.TOP_LEFT, CHAIR.TOP_RIGHT:
+			posY = -bgH + 25.0
+	_imgRank = RebornArmorial.new(levelReborn, RebornArmorial.TYPE_MINI)
+	_imgRank.name = "_imgRank"
+	imageBg.add_child(_imgRank)
+	# anchor (0, 0.5) at x = width / 2 - 10 -> its centre at width - 10
+	UIUtils.setCocosPosition(_imgRank, Vector2(_imgRank.getSize().x * _imgRank.scale.x - 10, posY))
+	_imgRank.rotation_degrees = 180 if _myRotation != 0 else 0
+	_layoutLv()

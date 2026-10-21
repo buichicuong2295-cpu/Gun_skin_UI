@@ -130,3 +130,25 @@ func getLevelRequired(featureId: int) -> int:
 		if ft["featureId"] == featureId:
 			return ft["level"]
 	return 1
+
+
+## UnlockFeatureData.FeatureConfig[featureId].icon
+const FEATURE_ICONS := {
+	FEATURE_ID.COMMUNITY: "Society_Button.png", FEATURE_ID.EVENT: "Event_Icon.png", FEATURE_ID.HOPE_STAR: "NgoisaohyVong_Icon.png",
+	FEATURE_ID.INBOX: "lobby_mail.png", FEATURE_ID.INVENTORY: "btn_inventory.png", FEATURE_ID.INVITE: "InviteFriend_Button.png",
+	FEATURE_ID.BC_GOLD: "quest_icon_bc.png", FEATURE_ID.BC_DIAMOND: "quest_icon_bc.png", FEATURE_ID.FISH_FLIP: "IconFishFlip.png",
+	FEATURE_ID.BINGO: "personal_record_icon_3.png", FEATURE_ID.OFFER: "offer_icon_002.png", FEATURE_ID.PEARL: "lobby_daily_reward.png",
+	FEATURE_ID.DAILY_GIFT: "giftIcon.png", FEATURE_ID.QUEST: "lobby_quest.png", FEATURE_ID.RANKING: "Ranking_Icon.png",
+	FEATURE_ID.SHOP: "icon_medal_shop.png", FEATURE_ID.EXP_100: "icon_exp_x2.png", FEATURE_ID.WINGS_GOLDEN: "icon_golden_wing_small.png",
+	FEATURE_ID.WINGS_BAT: "icon_bat_wing.png", FEATURE_ID.WINGS_ANGEL: "icon_fairy_wing.png", FEATURE_ID.RAINBOW_BULLET: "Item_Bullet_VIP.png",
+	FEATURE_ID.SUN_BULLET: "Item_Bullet_VIP_SUN.png", FEATURE_ID.HUD_VIP: "Item_Avatar_VIP.png", FEATURE_ID.HUD_AVATAR: "icon_hud_gold.png",
+	FEATURE_ID.SHIELD: "room_icon_shield.png", FEATURE_ID.AIM: "icon_tracker.png", FEATURE_ID.FREEZE: "icon_freeze.png",
+	FEATURE_ID.DOUBLE_BULLET: "icon_speedup.png", FEATURE_ID.WINGS_1: "icon_butterfly_wings.png", FEATURE_ID.WINGS_2: "icon_bird_wings.png",
+	FEATURE_ID.WINGS_3: "icon_dragon_wings.png", FEATURE_ID.WHEEL: "icon_wheel.png", FEATURE_ID.REBORN: "icon_reborn.png",
+	FEATURE_ID.SLOT3: "icon_slot3.png", FEATURE_ID.POKER: "icon_poker.png", FEATURE_ID.ENDLESS_BOSS: "icon_endless_boss.png",
+	FEATURE_ID.STREAK: "streak/icon_streak_lobby.png", FEATURE_ID.EVENT_23: "event13_icon.png",
+}
+
+
+func getIconFeatureById(featureId: int) -> String:
+	return FEATURE_ICONS.get(featureId, "")

@@ -32,6 +32,20 @@ func run() -> int:
 		w.scale = Vector2.ONE * 0.35
 		root.add_child(w)
 	_check("wings built %d/%d" % [built, ids.size()], built == ids.size())
+	# Azir wings: spine skin mode1 / mode2 / mode3 with the super mode
+	var az := Wings.create(ItemConstants.ITEM_ID.AZIR_WINGS)
+	root.add_child(az)
+	var azSpine: SpineSprite = az.find_children("*", "SpineSprite", true, false)[0] if az else null
+	var skinOf := func(): return azSpine.get_skeleton().get_skin().get_name() if azSpine and azSpine.get_skeleton().get_skin() else ""
+	Wings.setSuperModeId(az, ItemConstants.ITEM_ID.AZIR_WINGS, 0)
+	var s0: String = skinOf.call()
+	Wings.setSuperModeId(az, ItemConstants.ITEM_ID.AZIR_WINGS, 2)
+	_check("super mode wing skin", s0 == "mode1" and skinOf.call() == "mode3")
+	az.queue_free()
+	var atw := Wings.create(ItemConstants.ITEM_ID.ATW_WING)
+	_check("ATW wing particle", atw != null and atw.find_child("atwParticle", true, false) is CCParticleSystem)
+	if atw:
+		atw.free()
 	await get_tree().create_timer(1.0).timeout
 	var bat := root.get_child(ids.find("20004")) if ids.has("20004") else null
 	if bat:

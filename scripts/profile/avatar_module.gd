@@ -4,7 +4,7 @@
 ## Avatar URL + HUD of other users are cached per user id for a week (fr.UserData "UserAvatar_<id>"), urls also go to
 ## a global pool used for random avatars (bots, megalot placeholders).
 ## Events: EVENT_AVATAR_UPDATE (payload {url, hud, userId, time}), EVENT_MY_AVATAR_CHANGED (new avatar string).
-## TODO(GĐ4): bot avatars (BotFreemodeManager.addBotInfo for negative user ids).
+## A negative user id answer is the random player for a client bot (BotFreemodeManager.addBotInfo).
 class_name AvatarModule
 extends RootNetworkHandler
 
@@ -153,7 +153,10 @@ func sendGetAvatar(userId: int) -> void:
 
 
 func onGetAvatarResponse(cmd: ProfileAvatarResponse) -> void:
-	if cmd.userId < 0 or cmd.avatar == "":
+	if cmd.userId < 0:
+		BotFreemodeManager.getInstance().addBotInfo(cmd.userName, cmd.avatar)
+		return
+	if cmd.avatar == "":
 		return
 	var data := {"url": cmd.avatar, "hud": cmd.hudId, "userId": cmd.userId,
 		"time": SystemModule.getInstance().getTimeServer() / 1000.0}

@@ -36,13 +36,15 @@ func _ready() -> void:
 		Net.addHandler(h)
 	ScreenMgr.registerScreen(ScreenMgr.SCREEN_ID.EVENT_28, func(): return Event28Layer.new())
 	ScreenMgr.registerScreen(ScreenMgr.SCREEN_ID.WHEEL, func(): return PinballLayer.new())
+	# room session: the tutorial state (TUTORIAL_INFO / TUTORIAL_INFO_NEW)
+	Net.addHandler(TutorialData.getInstance())
 	LoginManager.getInstance()
 
 	ScreenMgr.registerScreen(ScreenMgr.SCREEN_ID.LOGIN, func(): return LoginScene.new())
 	ScreenMgr.registerScreen(ScreenMgr.SCREEN_ID.LOBBY, func(): return LobbyLayer.new())
-	# every room type opens RoomScene until the VIP / aquarium / dragon palace scenes are ported
+	# room session: every room type is a RoomScene with its variant (VIP gold / platinum / aquarium / dragon palace)
 	for id in ROOM_SCREENS:
-		ScreenMgr.registerScreen(id, func(): return RoomScene.new())
+		ScreenMgr.registerScreen(id, func(): return RoomScene.createForScreen(id))
 	Net.disconnected.connect(_onDisconnected)
 
 	ScreenMgr.viewScreenById(ScreenMgr.SCREEN_ID.LOGIN)

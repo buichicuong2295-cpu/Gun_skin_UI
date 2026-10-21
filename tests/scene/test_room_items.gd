@@ -47,6 +47,65 @@ func run() -> int:
 	_check("my level 13", room.myGun.labelLevel.text.contains("13"))
 	await get_tree().create_timer(0.8).timeout
 	await _shot(shots, "items_bar.png")
+	# a shield in my equipments: the bankrupt shield icon by my avatar; greyed once the support is used
+	room.equipments(1, [ID.SHIELD])
+	_check("shield icon", room.myGun.iconShield != null and room.myGun.iconShield.visible)
+	room.setMyShieldActive(false)
+	_check("shield icon greyed", room.myGun.iconShield.self_modulate.r < 0.7)
+	room.setMyShieldActive(true)
+	# summon boss (INGAME_SKILL SUMMON_BOSS): the summon effect, one use a wave
+	var sb := RoomPackets.CmdReceiveIngameSkill.new()
+	sb.skillType = RoomConstants.BuffId.SUMMON_BOSS
+	sb.isActive = true
+	sb.userId = 1
+	EffectSummonBoss.CURRENT_USING = 0
+	RoomModule.getInstance().onBuffResponse(sb)
+	_check("summon effect", room._skillEffectLayer.get_node_or_null("EffectSummonBoss") != null)
+	_check("summon used up for the wave", EffectSummonBoss.CURRENT_USING == 1 and not EffectSummonBoss.checkCanUse())
+	room.onNewWave()
+	_check("new wave allows the summon", EffectSummonBoss.checkCanUse())
+	_check("auto-use tip", bar.getTip() != null and bar.getTip().getMessage() == Localization.text("txt_auto_use_description"))
+	# the quick buy button opens the medal shop quick buy popup over the room
+	bar._onBtnQuickBuyClick()
+	await get_tree().process_frame
+	var qb := room.get_node_or_null("MedalShopQuickBuyPopup")
+	_check("quick buy popup", qb != null)
+	_check("quick buy target = the freeze button", room.getQuickBuyTargetPosition(ID.FREEZE) != Vector2(RoomUtil.WIN_SIZE.x * 0.5, 80))
+	if qb:
+		qb.queue_free()
+	await get_tree().process_frame
+	# an empty tracker tapped while the medal shop sells it: the quick buy again
+	var sold := MedalShopData.Item.new()
+	sold._itemId = ID.TRACKER
+	var msd := MedalShopData.getInstance()
+	var oldList: Array = msd._listItems
+	msd.setListItems([sold])
+	var tracker := bar.getSkillById(ID.TRACKER)
+	if tracker and tracker.item:
+		var keep: float = tracker.item.quantity
+		tracker.item.quantity = 0
+		tracker.useItem(false)
+		await get_tree().process_frame
+		_check("empty item -> quick buy", room.get_node_or_null("MedalShopQuickBuyPopup") != null)
+		tracker.item.quantity = keep
+		var qb2 := room.get_node_or_null("MedalShopQuickBuyPopup")
+		if qb2:
+			qb2.queue_free()
+	msd.setListItems(oldList)
+	# the auto-use tip at the room entry; the buy tip + hand after the last tracker (once per user)
+	UserData.setBoolFromKey(str(RoomModule.getInstance().myUserId) + "_play_buy_items_tips", false)
+	bar.checkPlayBuyTips(ID.TRACKER)
+	await get_tree().create_timer(0.5).timeout
+	_check("buy tip + hand", bar.getTip() != null and bar.getTip().getMessage().begins_with("Hết") and bar.getArrow() != null)
+	if shots != "":
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_png(shots.path_join("buy_tip.png"))
+	bar._onBtnQuickBuyClick()
+	await get_tree().process_frame
+	_check("tips gone with the quick buy", bar.getArrow() == null)
+	var qb3 := room.get_node_or_null("MedalShopQuickBuyPopup")
+	if qb3:
+		qb3.queue_free()
 
 	# freeze: server says OK -> using ring, amount 3 -> 2, fish clock stops
 	room.myGun.isMine = true
@@ -172,6 +231,12 @@ func run() -> int:
 	room.updateShowJackpot()
 	await get_tree().create_timer(2.0).timeout
 	_check("jackpot shown + alive", room._jackpot != null and room._jackpot.visible and room._jackpot.isAlive())
+	# an anti-bomb jackpot raises its shield at the end of a bomb board
+	LobbyModule.getInstance()._data["ANTI_BOMB_FISH_IDS"] = [RoomConstants.FishType.JACKPOT]
+	room._shieldUpAntiBombFishes(0.3)
+	await get_tree().create_timer(0.2).timeout
+	_check("jackpot shield + emo", room._jackpot.hasShield() and room._jackpot._nodeJackpot.has_node("nodeEmo"))
+	LobbyModule.getInstance()._data.erase("ANTI_BOMB_FISH_IDS")
 	await _shot(shots, "items_jackpot.png")
 	var jb := room.genBullet(room.myGun, room._jackpot.getPos(), true)
 	await get_tree().create_timer(0.6).timeout
@@ -201,6 +266,17 @@ func run() -> int:
 	await get_tree().create_timer(1.0).timeout
 	_check("gem eaten", not gem0.visible and FreemodeData.getInstance().getCollectedItem(ID.GEM) != null)
 	await _shot(shots, "items_collecter.png")
+	# the wheel button: the leave confirm (OK leaves, then asks for the wheel)
+	var scene0 := get_tree().current_scene
+	if scene0 == null:  # PopupManager shows on the current screen
+		get_tree().current_scene = get_tree().root.get_child(get_tree().root.get_child_count() - 1)
+	col.showPopupQuit()
+	await get_tree().process_frame
+	var quit := get_tree().root.find_child("leave_zone", true, false)
+	_check("wheel button: leave confirm", quit != null)
+	if quit:
+		quit.free()
+	get_tree().current_scene = scene0
 	# out of gold: a touch does not fire, the out-of-gold popup shows (no cheaper gun in this offline zone)
 	room.myGun.userInfo["gold"] = 0
 	room.myGun.goldBk = 0
@@ -213,6 +289,18 @@ func run() -> int:
 	_check("no fire without gold", not touched and room._stats["fire"] == fired0)
 	var pp := PopupManager.getParentForPopup()
 	_check("out-of-gold popup", pp == null or pp.has_node("popup_out_of_gold"))  # no popup parent without a screen
+	# leaving: the session summary (jackpot caught, the gem eaten, exp / gold of the session)
+	FreemodeData.getInstance().achievementFinished({"icon": "quest_icon_bc.png", "description": 50000})
+	FreemodeData.getInstance().achievementFinished({"icon": "quest_icon_bc.png", "description": 1})  # same icon: once
+	var gui := room.showGuiResultEndGame(1234567, 300, 50, 10, 0)
+	_check("summary achievements", gui.getAchievementItems().size() == 1)
+	await get_tree().create_timer(0.6).timeout
+	var tokenIds: Array = gui.getTokenItems().map(func(t): return t.itemId)
+	print("  summary tokens: ", tokenIds, " bosses: ", gui.getBossItems().map(func(b): return b.name))
+	_check("summary bosses", gui.getBossItems().size() == 1 and not gui._layoutNullBoss.visible)
+	_check("summary tokens (exp, gold, gem, exp bonus)", tokenIds.slice(0, 3) == [ID.EXP, ID.GOLD, ID.GEM] and tokenIds.has(ID.EXP_BONUS)
+		and not tokenIds.has(ID.RANKING_POINT))
+	await _shot(shots, "items_summary.png")
 	room.queue_free()
 	return _fail
 

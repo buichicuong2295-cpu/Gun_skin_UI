@@ -2,7 +2,8 @@
 ## room. Each milestone item slides from the right end towards the fish at the left as the accumulated score grows;
 ## the fish waits (open mouth) when an item is 75 % there and eats it at 100 % (delegate.onItemCollected).
 ## The wheel button at the right asks to leave the zone.
-## TODO(GĐ3): WheelNetworkHandler.sendWheelEnterRequest + StepTracking after leaving from the button
+## After leaving from it the wheel is asked for (WheelNetworkHandler.sendWheelEnterRequest -> SCREEN_ID.WHEEL).
+## Not ported: StepTracking.setIsNewUser (tracking).
 class_name ItemCollecter
 extends BaseNode
 
@@ -44,7 +45,7 @@ func onTouchEndEvent(sender: Control) -> void:
 
 func showPopupQuit() -> void:
 	if RoomScene.instance:
-		RoomScene.instance.onBtnQuitClicked()
+		RoomScene.instance.onBtnQuitClicked(true, func(): WheelNetworkHandler.getInstance().sendWheelEnterRequest())
 
 
 func _initCharacter() -> void:

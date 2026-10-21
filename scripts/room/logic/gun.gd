@@ -1,6 +1,6 @@
 ## Gun — ported from src/game/room/logic/Gun.js (cannon image of a seat; gun skins come later)
 ## Zero-size node: the cannon image starts at x = 0 and is centred on y = 0 (JS gunNode at (width / 2, 0), anchor 0.5).
-## Gun skins: GunSkin (spine, from gun_skin_config.json). TODO(GĐ2): super mode switch, boss / bankrupt stickers.
+## Gun skins: GunSkin (spine, from gun_skin_config.json). Boss / bankrupt stickers.
 class_name Gun
 extends Control
 
@@ -65,8 +65,12 @@ func getGunWidth() -> float:
 	return gunNode.size.x if _type == -1 or _gunSkin == null else _gunSkin.getWidth()
 
 
+## owned items with BONUS_ATTACKS_SPEED make the skinned gun shoot faster
 func getAttackSpeed() -> float:
-	return RoomUtil.BASE_ATTACK_SPEED  # TODO: gun skin bonus attack speed
+	if _type == -1:
+		return RoomUtil.BASE_ATTACK_SPEED
+	var bonus := ItemsManager.getInstance().getItemsBuffWithAttributeType(ItemConstants.ATTRIBUTE_TYPE.BONUS_ATTACKS_SPEED) / 100.0
+	return (1.0 / (1.0 + bonus)) * RoomUtil.BASE_ATTACK_SPEED
 
 
 func reset() -> void:
@@ -84,12 +88,15 @@ func setSuperModeId(id: int) -> void:
 	_superModeId = id
 
 
+## the skin's sticker (chat emo) when I catch a boss / go bankrupt
 func onCaughtBoss() -> void:
-	pass
+	if _gunSkin and is_instance_valid(_gunSkin):
+		_gunSkin.onCaughtBoss()
 
 
 func onBankrupt() -> void:
-	pass
+	if _gunSkin and is_instance_valid(_gunSkin):
+		_gunSkin.onBankrupt()
 
 
 func setUserId(userId: int) -> void:

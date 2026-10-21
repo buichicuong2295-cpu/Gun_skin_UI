@@ -2,7 +2,7 @@
 ## the normal room. A tornado brings it in (squash / spin / drop), it walks left-right with its reward board, bounces
 ## and drops coins when hit, is caught into a bubble flying to the winner, or leaves in a tornado.
 ## Lives in imageInGame (logic space, the board turn included); the crab and its board stay upright.
-## TODO(GĐ2): other skins (JackpotDragon / Turtle / Lion spine, Ship), anti-bomb shield, emo troll, electrocuted fx,
+## TODO(GĐ2): other skins (JackpotDragon / Turtle / Lion spine, Ship), electrocuted fx,
 ##            earn-gold label (InteractAni), tracker target (hồng tâm on the jackpot).
 class_name JackpotCrab
 extends BaseNode
@@ -32,6 +32,7 @@ var _boardCnt := 1
 var _boardTimer := 0.0
 var _updateTimer := 0.0
 var _counting := false
+var _blinkBoard := true  # the crab board alternates jp_reward_board_1 / 2 (not the spine jackpots)
 
 
 func _init(myRotation: int = 0) -> void:
@@ -364,9 +365,9 @@ func _process(dt: float) -> void:
 	if _isAlive:
 		# the reward board blinks (jp_reward_board_1 / 2 every 0.1 s)
 		_boardTimer += dt
-		if _boardTimer >= 0.1:
+		if _blinkBoard and _boardTimer >= 0.1:
 			_boardTimer = 0
-			UIUtils.loadTexture(_imgBoard, "jp_reward_board_%d.png" % _boardCnt)
+			Utility.reloadImageTexture(_imgBoard, "jp_reward_board_%d.png" % _boardCnt)
 			_boardCnt = 2 if _boardCnt == 1 else 1
 		# Jackpot._updateReward: ask the server for the reward every interval
 		if JackpotInfo.getInstance().canUpdateReward():
@@ -388,3 +389,58 @@ static func _killAll(n: Node) -> void:
 		if t is Tween and (t as Tween).is_valid():
 			(t as Tween).kill()
 	n.set_meta(&"tweens", [])
+
+
+# ──────────────────────── Anti-bomb (FishAntiBombBehavior on Jackpot) ────────────────────────
+
+## the jackpot is protected when its type (21) is in CONSTANTS ANTI_BOMB_FISH_IDS
+func isAntiBomb() -> bool:
+	var ids: Array = LobbyModule.getInstance()._data.get("ANTI_BOMB_FISH_IDS", [])
+	return ids.has(RoomConstants.FishType.JACKPOT)
+
+
+func isAntiShock() -> bool:
+	return isAntiBomb()
+
+
+## _getParentForShield: _nodeJackpot (the crab at its origin)
+func shieldUp() -> void:
+	AntiBombFx.shieldUp(_nodeJackpot, _sprite.position)
+
+
+func hasShield() -> bool:
+	return _nodeJackpot.get_node_or_null("nodeShield") != null
+
+
+func emoTroll() -> void:
+	AntiBombFx.emoTroll(_nodeJackpot, "emo_CuaJackpot.png", _sprite.position, 0.0, getPos().x >= RoomUtil.WIN_SIZE.x * 0.5)
+
+
+# ──────────────────────── Electrocuted (electric eel lines) ────────────────────────
+
+var effectElectrocuted: Sprite2D = null
+var _electrocutedTween: Tween = null
+
+
+## Jackpot.electrocuted(color): the ElecHit flash on the crab for 0.5 s, then it fades
+func electrocuted(color: Color) -> void:
+	if effectElectrocuted == null:
+		effectElectrocuted = Sprite2D.new()
+		effectElectrocuted.name = "effectElectrocuted"
+		var m := CanvasItemMaterial.new()
+		m.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+		effectElectrocuted.material = m
+		effectElectrocuted.z_index = 100
+		_nodeJackpot.add_child(effectElectrocuted)
+	effectElectrocuted.position = _sprite.position
+	if _electrocutedTween and _electrocutedTween.is_valid():
+		_electrocutedTween.kill()
+	effectElectrocuted.visible = true
+	effectElectrocuted.modulate = Color(color, 1.0)
+	var frames := FrameAnim.names("ElecHit_", 56, 2, 5, 2)
+	FrameAnim.play(effectElectrocuted, frames, 0.5 / maxi(frames.size(), 1), 0)
+	var t := create_tween()
+	_electrocutedTween = t
+	t.tween_interval(0.5)
+	t.tween_property(effectElectrocuted, "modulate:a", 0.0, 0.2)
+	t.tween_callback(func(): effectElectrocuted.visible = false)

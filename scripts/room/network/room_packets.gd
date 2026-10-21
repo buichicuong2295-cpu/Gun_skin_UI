@@ -387,6 +387,45 @@ const USE_ITEM := {"SUCCESS": 1, "SUCCESS_2": 2, "SUCCESS_3": 3, "FAIL": -1, "FA
 
 
 ## CmdSendIngameUseItem (1008): source 0 = tap, 1 = auto use
+## NumBotRequest (BOT_NUM): how many client bots sit in my room
+class NumBotRequest extends OutPacket:
+	var botNum := 0
+
+	func getId() -> int:
+		return PacketId.BOT_NUM
+
+	func writeData() -> void:
+		putByte(botNum)
+
+
+## CmdBotSendItemRequest (INGAME_BOT_SEND_ITEM): a bot sends me an interact item
+class CmdBotSendItemRequest extends OutPacket:
+	var itemId := 0
+	var amount := 0
+	var botId := 0
+
+	func getId() -> int:
+		return PacketId.INGAME_BOT_SEND_ITEM
+
+	func writeData() -> void:
+		putInt(itemId)
+		putInt(amount)
+		putInt(botId)
+
+
+class CmdBotSendItemResponse extends InPacket:
+	var botId := 0
+	var itemId := 0
+	var amount := 0
+	var userMoney := 0.0
+
+	func readData() -> void:
+		botId = getInt()
+		itemId = getInt()
+		amount = getInt()
+		userMoney = getDouble()
+
+
 class CmdSendIngameUseItem extends OutPacket:
 	var userId := 0
 	var itemId := 0
@@ -552,6 +591,12 @@ class CmdReceiveSuperModeChange extends InPacket:
 
 
 ## CmdSendSuperModeChange (1024): the mode value (1, 5, 25 ...)
+## InGameInactiveAllItem: turn off every item in use (before a super mode change)
+class CmdSendInactiveAllItem extends OutPacket:
+	func getId() -> int:
+		return PacketId.INGAME_INACTIVE_ALL_ITEM
+
+
 class CmdSendSuperModeChange extends OutPacket:
 	var gunMode := 0
 
@@ -592,3 +637,243 @@ class IngameFishSkinResponse extends InPacket:
 
 	func getListSkinId(myUserId: int) -> Array:
 		return listSkinByUser.get(myUserId, [])
+
+
+## CmdSendIngameChat (1004)
+class CmdSendIngameChat extends OutPacket:
+	var content := ""
+
+	func getId() -> int:
+		return PacketId.INGAME_CHAT
+
+	func writeData() -> void:
+		putString(content)
+
+
+## CmdSendIngameChatEmo (1005): the emoticon number (or a sticker frame / interrupt timestamp) as a string
+class CmdSendIngameChatEmo extends OutPacket:
+	var emo := ""
+
+	func getId() -> int:
+		return PacketId.INGAME_CHAT_EMO
+
+	func writeData() -> void:
+		putString(emo)
+
+
+## CmdSendIngameShowTitle (1033)
+class CmdSendIngameShowTitle extends OutPacket:
+	var id := 0
+	var level := 0
+	var isCountAction := false
+
+	func getId() -> int:
+		return PacketId.INGAME_SHOW_TITLE
+
+	func writeData() -> void:
+		putByte(id)
+		putByte(level)
+		putByte(1 if isCountAction else 0)
+
+
+## CmdReceiveIngameChat (INGAME_CHAT)
+class CmdReceiveIngameChat extends InPacket:
+	var userName := ""
+	var userId := 0
+	var content := ""
+
+	func readData() -> void:
+		userName = getString()
+		userId = getInt()
+		content = getString()
+
+
+## CmdReceiveIngameChatEmo (INGAME_CHAT_EMO)
+class CmdReceiveIngameChatEmo extends InPacket:
+	var userName := ""
+	var userId := 0
+	var emo := ""
+
+	func readData() -> void:
+		userName = getString()
+		userId = getInt()
+		emo = getString()
+
+
+## CmdReceiveIngameShowTitle (INGAME_SHOW_TITLE)
+class CmdReceiveIngameShowTitle extends InPacket:
+	var userName := ""
+	var userId := 0
+	var id := 0
+	var level := 0
+
+	func readData() -> void:
+		userName = getString()
+		userId = getInt()
+		id = getByte()
+		level = getByte()
+
+
+## InGameThunderCatSkillRequest (INGAME_THUNDER_CAT_SKILL): the stunned hordes
+class InGameThunderCatSkillRequest extends OutPacket:
+	var fishIds: Array = []
+
+	func getId() -> int:
+		return PacketId.INGAME_THUNDER_CAT_SKILL
+
+	func writeData() -> void:
+		putShort(fishIds.size())
+		for id in fishIds:
+			putDouble(id)
+
+
+## IngameThunderCatSkillResponse (INGAME_THUNDER_CAT_SKILL): the fish the cat caught and the total
+class IngameThunderCatSkillResponse extends InPacket:
+	var result := -1
+	var userId := -1
+	var deadFishList: Array = []  # {hordeId, reward, dead}
+	var totalReward := 0.0
+	var bonusPercent := 0.0
+
+	func readData() -> void:
+		result = getByte()
+		userId = getInt()
+		deadFishList = []
+		var n := getShort()
+		for i in n:
+			deadFishList.append({"hordeId": int(getDouble()), "reward": getDouble(), "dead": getInt()})
+		totalReward = getDouble()
+		bonusPercent = getInt()
+
+
+## InGameLionAOERequest (INGAME_LION_AOE)
+class InGameLionAOERequest extends OutPacket:
+	var hordeId := 0
+	var fishIds: Array = []
+
+	func getId() -> int:
+		return PacketId.INGAME_LION_AOE
+
+	func writeData() -> void:
+		putDouble(hordeId)
+		putShort(fishIds.size())
+		for id in fishIds:
+			putDouble(id)
+
+
+## InGameSkillUpdateRequest (INGAME_SKILL_UPDATE)
+class InGameSkillUpdateRequest extends OutPacket:
+	var userId := 0
+	var type := 0
+
+	func getId() -> int:
+		return PacketId.INGAME_SKILL_UPDATE
+
+	func writeData() -> void:
+		putInt(userId)
+		putDouble(type)
+
+
+## IngameLionAOESkillResponse (INGAME_LION_AOE): the fish the roar killed
+class IngameLionAOESkillResponse extends InPacket:
+	var userId := -1
+	var hordeId := -1  # the lion
+	var deadFishList: Array = []  # {hordeId, reward}
+
+	func readData() -> void:
+		userId = getInt()
+		hordeId = int(getDouble())
+		deadFishList = []
+		var n := getShort()
+		for i in n:
+			deadFishList.append({"hordeId": int(getDouble()), "reward": getDouble()})
+
+
+## IngameSkillUpdateResponse (INGAME_SKILL_UPDATE)
+class IngameSkillUpdateResponse extends InPacket:
+	var userId := -1
+	var skillType := -1
+	var value := -1.0
+
+	func readData() -> void:
+		userId = getInt()
+		skillType = int(getDouble())
+		value = getDouble()
+
+
+## LionBossInfoResponse (LION_BOSS_INFO): the record and how often the owner sends the AOE (gifts not read)
+class LionBossInfoResponse extends InPacket:
+	var record := 0.0
+	var timeSendAOE := 1.0
+	var gifts: Array = []  # [{id, amount}] (fr.InPacket.readGiftsInfo): what every seat gets when a lion board ends
+
+	func readData() -> void:
+		record = getDouble()
+		timeSendAOE = getDouble()
+		for i in getByte():
+			var id := getInt()
+			gifts.append({"id": id, "amount": getInt()})
+
+
+## BoardInfoResponse (INGAME_BOARD_INFO)
+class BoardInfoResponse extends InPacket:
+	var userID := 0
+	var fishID := 0
+	var boardType := 0
+	var reward := 0.0
+	var bonusPercent := 0
+	var buffItemId := 0
+	var totalGold := 0.0
+
+	func readData() -> void:
+		userID = getInt()
+		fishID = getInt()
+		boardType = getByte()
+		reward = getDouble()
+		bonusPercent = getInt()
+		buffItemId = getInt()
+		totalGold = getDouble()
+
+
+## WheelBossResultResponse (INGAME_WHEEL_BOSS_MULTIPLE): the final reward, the 8 multiples, the one drawn, the board
+class WheelBossResultResponse extends InPacket:
+	var userID := 0
+	var reward := 0.0
+	var multiples: Array = []
+	var multipleResult := 0
+	var boardId := 0
+	var bonusPercent := 0
+
+	func readData() -> void:
+		userID = getInt()
+		reward = getDouble()
+		multiples = []
+		var n := getByte()
+		for i in n:
+			multiples.append(getInt())
+		multipleResult = getInt()
+		boardId = getInt()
+		bonusPercent = getInt()
+
+
+## WheelDragonResultResponse (INGAME_DRAGON_WHEEL)
+class WheelDragonResultResponse extends InPacket:
+	var userID := 0
+	var reward := 0.0
+	var multiples: Array = []
+	var multipleResult := 0
+	var boardId := 0
+	var fishId := 0
+	var bonusPercent := 0
+
+	func readData() -> void:
+		userID = getInt()
+		reward = getDouble()
+		multiples = []
+		var n := getByte()
+		for i in n:
+			multiples.append(getInt())
+		multipleResult = getInt()
+		boardId = getInt()
+		fishId = getInt()
+		bonusPercent = getInt()

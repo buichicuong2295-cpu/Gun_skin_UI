@@ -1,7 +1,8 @@
 ## GunSkin — src/game/gun-skin (BaseGunSkin / SpineGunSkin / ConfigGunSkin): a spine cannon skin, rebuilt from
 ## gun_skin_config.json (tools/pipeline/gen_gun_skins.js runs every ConfigGunSkin per chair x super mode in
 ## cc_sandbox). Idle loops; a shot plays the shoot animation faster (time scale x attack speed) and goes back to idle.
-## TODO(GĐ2): boss / bankrupt stickers (chat emo), shop preview, endless boss time scale, super mode atlas reload.
+## (reloadAtlas skins: each super mode has its own atlas in byChair, _build recreates the spine.)
+## TODO: shop preview (inventory), endless boss time scale (endless boss module).
 class_name GunSkin
 extends Node2D
 
@@ -115,11 +116,10 @@ func playAnimIdle() -> void:
 
 
 ## playAnimShoot: time scale x (1 + item / pegasus attack speed bonus)
-## TODO(GĐ2): item attack-speed buffs (ItemsManager.getItemsBuffWithAttributeType)
 func playAnimShoot() -> void:
 	if _spine == null:
 		return
-	var bonus := 0.0
+	var bonus := ItemsManager.getInstance().getItemsBuffWithAttributeType(ItemConstants.ATTRIBUTE_TYPE.BONUS_ATTACKS_SPEED) / 100.0
 	var pegasus := SkillInfo.getPegasusInfo(_userId)
 	if pegasus and _userId == LobbyModule.getInstance().getMyUserInfo().get("userId", -2):
 		bonus += pegasus.bonusAttackSpeed * 0.01
@@ -150,3 +150,33 @@ func setSuperModeId(id: int, chair: int) -> void:
 func stopAnim() -> void:
 	if _spine:
 		_spine.get_animation_state().clear_tracks()
+
+
+
+# ──────────────────────── Stickers (GunSkinRegistry._applyStickerConfig) ────────────────────────
+
+func onCaughtBoss() -> void:
+	_applyStickerConfig(_cfg.get("onCaughtBoss"))
+
+
+func onBankrupt() -> void:
+	_applyStickerConfig(_cfg.get("onBankrupt"))
+
+
+## {value} | {byMode: {normal, super}} | {bySuperModeId: {0, 1, 2}} -> sent as a chat emo (a sticker frame)
+func getSticker(cfg) -> String:
+	if not cfg is Dictionary:
+		return ""
+	if cfg.get("value"):
+		return str(cfg["value"])
+	if cfg.get("byMode") is Dictionary:
+		return str(cfg["byMode"].get("super" if _superModeId > 0 else "normal", ""))
+	if cfg.get("bySuperModeId") is Dictionary:
+		return str(cfg["bySuperModeId"].get(str(_superModeId), ""))
+	return ""
+
+
+func _applyStickerConfig(cfg) -> void:
+	var s := getSticker(cfg)
+	if s != "":
+		RoomModule.getInstance().cmdSendChatEmo(s)

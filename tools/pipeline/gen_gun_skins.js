@@ -37,6 +37,9 @@ for (const id of Object.keys(cfgs)) {
 			rotatingShootAnims: cfg.rotatingShootAnims || null, rotateShootAnimsInAllModes: !!cfg.rotateShootAnimsInAllModes,
 			useShootSuperInSuperMode: !!cfg.useShootSuperInSuperMode,
 			shootByModeId: cfg.shootByModeId || null,
+			// stickers sent as chat emo (GunSkinRegistry._applyStickerConfig): {value} | {byMode:{normal,super}} | {bySuperModeId}
+			onCaughtBoss: cfg.onCaughtBoss ? JSON.parse(JSON.stringify(cfg.onCaughtBoss)) : null,
+			onBankrupt: cfg.onBankrupt ? JSON.parse(JSON.stringify(cfg.onBankrupt)) : null,
 			byChair: {},
 		};
 		for (let chair = 0; chair < 4; chair++) {

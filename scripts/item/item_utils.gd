@@ -26,6 +26,33 @@ static func getItemImage(id: int) -> String:
 	return _itemIcons.get(id, "icon_cup_c1.png")
 
 
+## ItemUtils.getItemImageSmall(id): the small icon of the common items, else getItemImage
+static func getItemImageSmall(id: int) -> String:
+	var I := ItemConstants.ITEM_ID
+	match id:
+		I.RANKING_POINT: return "common_small_exp.png"
+		I.GOLD: return "common_small_gold.png"
+		I.GEM: return "common_small_diamond.png"
+		I.MEDAL, I.DEFROST, I.X2EXP: return "icon_medal_small.png"
+		I.TRACKER: return "icon_tracker_small.png"
+		I.SPEED_UP: return "icon_speedup_small.png"
+		I.FREEZE: return "icon_freeze_small.png"
+		I.SHIELD: return "icon_shield_small.png"
+		I.BUFF_25: return "daily_promo_25.png"
+		I.BUFF_50: return "daily_promo_50.png"
+		I.BUFF_100: return "daily_promo_100.png"
+		I.BLIND_BOX_WHITE: return "blind_box_white_small.png"
+		I.BLIND_BOX_GREEN: return "blind_box_green_small.png"
+		I.BLIND_BOX_WINGS_WHITE: return "blind_box_white_wings_small.png"
+		I.BLIND_BOX_GEM_WHITE: return "blind_box_white_gem_small.png"
+		I.BLIND_BOX_HUD_WHITE: return "blind_box_white_hud_small.png"
+		I.BLIND_BOX_BULLET_WHITE: return "blind_box_white_bullet_small.png"
+		I.BLIND_BOX_FISH_SKIN: return "blind_box_fish_skin_small.png"
+		I.BLIND_BOX_AQUARIUM: return "blind_box_aquarium_small.png"
+		I.BLIND_BOX_GUN_SKIN_FRAGMENT: return "blind_box_piece_small.png"
+	return getItemImage(id)
+
+
 ## ItemUtils.getIconLuckyStar(fishId): fish icon frame
 static func getIconLuckyStar(id: int) -> String:
 	match id:

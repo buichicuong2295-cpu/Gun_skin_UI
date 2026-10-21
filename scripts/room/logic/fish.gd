@@ -44,6 +44,7 @@ var skinId := 0  # Fish._skinId: the fish skin item of the room theme (0 = defau
 var spriteBubble: Sprite2D = null
 var isDead := false
 var isMovingDone := false
+var blockMove := false  # the fish holds its place (shock, Megalot intro); its clock still runs
 
 
 static func loadConfig() -> void:
@@ -117,9 +118,23 @@ func setRoomScale(value: float) -> void:
 	setScale(scaleFactor * value)
 
 
+var _prize := 0.0
+var _hitRate := 0.0
+
+
+func getPrize() -> float:
+	return _prize
+
+
+func getHitRate() -> float:
+	return _hitRate
+
+
 func setScaleFactor(prize: float, hit_rate: float) -> void:
 	if prize <= 0 or hit_rate <= 0:
 		return
+	_prize = prize
+	_hitRate = hit_rate
 	var temp_scale := (hit_rate / prize) * defaultScale
 	if scaleFactor >= temp_scale:
 		return
@@ -229,6 +244,8 @@ func performEffectCatch(destination: Vector2, reward: float, to_view: Callable, 
 
 ## Fish.setRotation / setPos order from updateClock; FISH_NOT_ROTATE keeps gc.myRotation (0 in Cocos space)
 func _syncBody() -> void:
+	if blockMove:
+		return
 	body.setRotation(0.0 if meta.get("notRotate", false) else mover.rotation)
 	body.setPosition(mover.pos)
 
@@ -246,7 +263,7 @@ func getVisual(fishType: int, skinId: int = 0) -> Dictionary:
 
 
 ## loadSprite + loadAnimation / _addFishSpine with the captured visual of the skin
-## TODO(GĐ2): collision size from the skin sprite (uses the default skin size)
+## (the body circles come from the fish type, FishPhysicCircleBodyConfig, whatever the skin — as in the JS)
 func _initSprite() -> void:
 	skinId = RoomModule.getInstance().getFishSkin(type)
 	visual = getVisual(type, skinId)
@@ -450,6 +467,8 @@ func _visualNode() -> Node2D:
 
 ## Render pose: interpolated between orbit points so motion is smooth at any refresh rate.
 func updateView(current_time: float, to_view: Callable) -> void:
+	if blockMove:
+		return
 	var pose := mover.getSmoothPose(current_time)
 	position = to_view.call(pose[0])
 	scale = Vector2.ONE * _scale
@@ -459,6 +478,8 @@ func updateView(current_time: float, to_view: Callable) -> void:
 		spriteFish.scale.x = -1.0 if mover.flipDirection < 0 else 1.0
 	else:
 		rotation_degrees = pose[1]
+		if has_node("nodeEmo"):
+			updateEmoTroll()
 		if meta.get("flipX", false):
 			spriteFish.scale.x = -1.0 if pose[1] >= 0 and pose[1] <= 180 else 1.0
 
@@ -597,3 +618,137 @@ func updatePosHongTamSprite(id: int) -> void:
 func _skinFrame(sheet: String, frame: String) -> Texture2D:
 	var t := loadFrame(sheet, frame)
 	return t if t else ResMgr.getFrame(frame)
+
+
+# ──────────────────────── Shock (thunder cat) ────────────────────────
+
+var _shocked := false
+
+
+# ──────────────────────── Anti-bomb / anti-shock (FishAntiBombBehavior) ────────────────────────
+
+const EMO_TROLL := {20: "emo_Dragon.png", 23: "emo_ThunderCat.png", 65: "emo_KimLong.png", 66: "emo_MocLong.png",
+	67: "emo_ThuyLong.png", 68: "emo_HoaLong.png", 69: "emo_ThoLong.png"}
+
+
+## the fish types the server protects from bombs and the thunder cat (CONSTANTS ANTI_BOMB_FISH_IDS)
+func isAntiBomb() -> bool:
+	var ids: Array = LobbyModule.getInstance()._data.get("ANTI_BOMB_FISH_IDS", [])
+	return ids.has(type)
+
+
+func isAntiShock() -> bool:
+	return isAntiBomb()
+
+
+## where the shield / emo go: the frame sprite (hidden for spine fish, like the JS), the cat itself
+func _getParentForShield() -> Node2D:
+	return self if type == RoomConstants.FishType.THUNDER_CAT else spriteFish
+
+
+## shieldUp: three additive glows grow and fade on the fish (about 3 s)
+func shieldUp() -> void:
+	AntiBombFx.shieldUp(_getParentForShield())
+
+
+func hasShield() -> bool:
+	var p := _getParentForShield()
+	return p != null and p.get_node_or_null("nodeShield") != null
+
+
+## emoTroll: a speech bubble with the mocking emoticon of the boss (left of the fish on the right half), 4 s
+func emoTroll() -> void:
+	var parent := _getParentForShield()
+	if parent == null or not parent.is_visible_in_tree():
+		return
+	AntiBombFx.emoTroll(self, EMO_TROLL.get(type, ""), Vector2.ZERO, _emoRotation(), position.x >= RoomUtil.WIN_SIZE.x * 0.5)
+
+
+## getNodeEmoRotation: upright for my view
+func _emoRotation() -> float:
+	return -rotation_degrees + (RoomScene.instance.myRotation if RoomScene.instance else 0)
+
+
+func updateEmoTroll() -> void:
+	var node := get_node_or_null("nodeEmo") as Node2D
+	if node:
+		AntiBombFx.layout(node, _emoRotation(), position.x >= RoomUtil.WIN_SIZE.x * 0.5)
+
+
+func isLiving() -> bool:
+	return isAlive() and not isDead
+
+
+## affectShock: the fish stops, its animation runs 4x faster
+func affectShock() -> void:
+	if isAntiShock() or isDead or _shocked:
+		return
+	_shocked = true
+	blockMove = true
+	_setAnimSpeed(4.0)
+
+
+func deActiveShock() -> void:
+	if isAntiShock() or isDead or not _shocked:
+		return
+	_shocked = false
+	blockMove = false
+	_setAnimSpeed(1.0)
+
+
+func isShocked() -> bool:
+	return _shocked
+
+
+func _setAnimSpeed(f: float) -> void:
+	var sp := spineSkin as SpineSprite
+	if sp:
+		sp.get_animation_state().set_time_scale(f)
+	elif _animFrames.size() > 1:
+		var fps: float = visual.get("fps", 14)
+		var factor: float = visual.get("factorSpeedAnim", 1) * f
+		_animDelay = (1.0 / factor) / fps if fps > 0 else 0.0
+
+
+# ──────────────────────── Electrocuted (electric eel lines) ────────────────────────
+
+var effectElectrocuted: Sprite2D = null
+var _electrocutedTween: Tween = null
+
+
+## electrocuted(color): the ElecHit flash on the fish (0.5 s, then fades) and the fish wriggles x4 for 0.5 s
+func electrocuted(color: Color) -> void:
+	if effectElectrocuted == null:
+		effectElectrocuted = Sprite2D.new()
+		effectElectrocuted.name = "effectElectrocuted"
+		var m := CanvasItemMaterial.new()
+		m.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+		effectElectrocuted.material = m
+		effectElectrocuted.z_index = 100
+		add_child(effectElectrocuted)
+	if _electrocutedTween and _electrocutedTween.is_valid():
+		_electrocutedTween.kill()
+	effectElectrocuted.visible = true
+	effectElectrocuted.modulate = Color(color, 150 / 255.0)
+	var frames := FrameAnim.names("ElecHit_", 56, 2, 5, 2)
+	FrameAnim.play(effectElectrocuted, frames, 0.5 / maxi(frames.size(), 1), 0)
+	var fx := effectElectrocuted.texture
+	if fx:
+		effectElectrocuted.scale = Vector2.ONE * minf(_electrocutedFishHeight() * 1.3 / fx.get_size().y, 1.1)
+	var t := create_tween()
+	_electrocutedTween = t
+	t.tween_interval(0.5)
+	t.tween_property(effectElectrocuted, "modulate:a", 0.0, 0.2)
+	t.tween_callback(func(): effectElectrocuted.visible = false)
+	# play / stopEffectElectrocuted (factorSpeedAnim 4 then 1), not while the thunder cat shock holds it
+	if not isDead and not _shocked:
+		_setAnimSpeed(4)
+		get_tree().create_timer(0.5).timeout.connect(func():
+			if is_instance_valid(self) and not isDead and not _shocked:
+				_setAnimSpeed(1))
+
+
+func _electrocutedFishHeight() -> float:
+	if spriteFish and spriteFish.texture:
+		return spriteFish.texture.get_size().y * absf(spriteFish.scale.y)
+	return body.radius * 2 if body else 100.0

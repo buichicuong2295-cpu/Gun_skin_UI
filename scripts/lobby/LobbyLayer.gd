@@ -90,9 +90,7 @@ func _ready() -> void:
 	# MenuLayer.checkMascotClamReminder: a clam left unopened for 10 min
 	get_tree().create_timer(0.3).timeout.connect(func():
 		if is_instance_valid(self) and is_inside_tree():
-			MascotClamReminder.check(self)
-			# MenuLayer._checkStreakUpPopup: today's streak quest done in the room, not claimed
-			StreakUpPopup.check(self))
+			MascotClamReminder.check(self))
 	EventBus.addListenerToNode(self, CustomEvent.REBORN_UPDATE_INFO, func(_v): _onRebornResponse())
 	EventBus.addListenerToNode(self, CustomEvent.ACHIEVEMENT_UPDATE_INFO, func(_v): refreshRedDotAvatar())
 	EventBus.addListenerToNode(self, PersonalRecordNetworkHandler.EVENT_INFO_UPDATED, func(_v): refreshRedDotAvatar())
@@ -154,13 +152,9 @@ var _tip: NotificationItem = null
 var _arrow: Node2D = null
 
 
-## _initEventListeners: the wheel image opens the pinball too; checkPlayTipsPinball once the lobby is up
-## (MenuLayer runs it from the lobby popup queue: here after the other enter checks)
+## _initEventListeners: the wheel image opens the pinball too
 func _initWheel() -> void:
 	GameUtils.initPressableWidget(ui("_imgWheel"), onBtnWheelClicked, false)
-	get_tree().create_timer(1.0).timeout.connect(func():
-		if is_instance_valid(self) and is_inside_tree():
-			checkPlayTipsPinball())
 
 
 ## checkUnlockFeature: the wheel / mini-game panels show once their feature is unlocked
@@ -205,8 +199,9 @@ func checkPlayTipsPinball() -> void:
 	var key := str(me.get("userId", 0)) + "_tips_pinball"  # UserInfo.createKeyForSaveData
 	if UserData.getBoolFromKey(key, false):
 		return
-	UserData.setBoolFromKey(key, true)
-	playTipsPinball()
+	_addFuncToQueue(func():
+		UserData.setBoolFromKey(key, true)
+		playTipsPinball(), true)
 
 
 func playTipsPinball() -> void:
@@ -305,11 +300,132 @@ func removeTips(fromDesNode: Control = null) -> void:
 	_arrow = null
 
 
-## _checkExpiredItems (lobby popup queue in JS): items / VIP packs ending soon or just ended, once the inventory is in
-func _checkExpiredItems() -> void:
-	get_tree().create_timer(1.2).timeout.connect(func():
+# ──────────────────────── Lobby popup queue (MenuLayer checkPopups / _addFuncToQueue / _checkFuncsQueue) ────────────────────────
+# Each queued popup calls _checkFuncsQueue when it closes, so they come one after another. At most N_AUTO_POPUP counted
+# entries (skipCnt ones are not counted). The first lobby enter after login runs the full list (checkPopups), later
+# enters only the feature unlock / streak up / coupon / pinball tip ones (_processCheckPopups).
+
+const N_AUTO_POPUP := 5  # GAME_CONFIG.N_AUTO_POPUP
+const POPUP_ID := {OFFER = 1, EVT25 = 11, CHECKIN = 18, RECOMMEND_UPDATE = 19, OFFER_FIRST_PAY = 23, CHANGELOG = 25}  # CONSTANTS.POPUP_ID
+
+var _funcsQueue: Array = []  # Callable
+var _funcQueueCnt := 0
+
+
+func _addFuncToQueue(f: Callable, skipCnt: bool = false) -> void:
+	if skipCnt:
+		_funcsQueue.append(f)
+		return
+	if f.is_valid() and _funcQueueCnt < N_AUTO_POPUP:
+		_funcQueueCnt += 1
+		_funcsQueue.append(f)
+
+
+func _checkFuncsQueue() -> void:
+	if not is_instance_valid(self) or not is_inside_tree() or _funcsQueue.is_empty():
+		return
+	var f: Callable = _funcsQueue.pop_front()
+	if f.is_valid():
+		f.call()
+
+
+func getFuncsQueue() -> Array:
+	return _funcsQueue
+
+
+func _processCheckPopups() -> void:
+	if int(LobbyModule.getInstance().getData().get("timesEnterMenu", 0)) <= 0:  # isFirstTimeEnterMenu
+		var key := str(LobbyModule.getInstance().getMyUserInfo().get("userId", 0)) + "_playFeatureUnlockForNewUser"
+		if int(UserData.getNumberFromKey(key, 0)) != 1:
+			checkPopups()
+			return
+	# TODO(GĐ4): _checkFeatureUnlocked (PopupUnlockFeature), checkPopupClaimCoupon (VipClaimCouponPopup)
+	_checkStreakUpPopup()
+	checkPlayTipsPinball()
+	get_tree().create_timer(0.5).timeout.connect(func():
 		if is_instance_valid(self) and is_inside_tree():
-			PopupNotiExpiredItems.checkAndShow())
+			checkPopupSecondVN())
+
+
+## checkPopups: the first enter after login (0.5 s after the lobby shows)
+## TODO(GĐ4): recommend update (native), ZaloPay event, warning message (PopupInstruction), replace items, offers /
+## first pay offer (offer session), events banner (EventPopupBanner), guild popups, expired VIP coupon,
+## feature unlocked, claim VIP coupon
+func checkPopups() -> void:
+	get_tree().create_timer(0.5).timeout.connect(func():
+		if not is_instance_valid(self) or not is_inside_tree():
+			return
+		_checkChangelogPopup()
+		_checkEvent25Popup()
+		_checkCheckInPopup()
+		_checkExpiredItems()
+		_checkNotifyPersonalRecord()
+		_checkFuncsQueue())
+
+
+## checkPopupSecondVN: TODO(GĐ4) the membership extend popup (MemberShipModule.canShowExtendPopup) comes first
+func checkPopupSecondVN() -> void:
+	_checkFuncsQueue()
+
+
+func _checkChangelogPopup() -> void:
+	if MailData.getInstance().hasChangelogReddot() and PopupManager.canPopup(POPUP_ID.CHANGELOG):
+		_addFuncToQueue(func():
+			PopupManager.markPopup(POPUP_ID.CHANGELOG)
+			MailModule.getInstance().showChangelogPopup(_checkFuncsQueue))
+
+
+func _checkEvent25Popup() -> void:
+	if Event25Data.getInstance().isAvailable() and PopupManager.canPopup(POPUP_ID.EVT25):
+		_addFuncToQueue(func():
+			PopupManager.markPopup(POPUP_ID.EVT25)
+			if Event25Manager.getInstance().showLayer(_checkFuncsQueue, true) == null:
+				_checkFuncsQueue())
+
+
+## _checkCheckInPopup: the streak calendar when a gift waits
+func _checkCheckInPopup() -> void:
+	if StreakManager.getInstance().hasRedDot() and PopupManager.canPopup(POPUP_ID.CHECKIN):
+		_addFuncToQueue(func():
+			PopupManager.markPopup(POPUP_ID.CHECKIN)
+			var layer = StreakManager.getInstance().showView()
+			if layer == null:
+				_checkFuncsQueue()
+			else:
+				layer.setHideCallback(_checkFuncsQueue))
+
+
+## _checkStreakUpPopup: today's streak quest done in the room, not claimed (the streak-up animation once)
+func _checkStreakUpPopup() -> void:
+	var m := StreakManager.getInstance()
+	if not m.hasPendingStreakUp() or m.getData().getLastShownStreak() >= m.getData().getCurrentStreak():
+		return
+	_addFuncToQueue(func():
+		var layer := StreakUpPopup.check(self)
+		if layer == null:
+			_checkFuncsQueue()
+		else:
+			layer.setCloseCallback(_checkFuncsQueue))
+
+
+## _checkExpiredItems: items / VIP packs ending soon or just ended
+func _checkExpiredItems() -> void:
+	_addFuncToQueue(func():
+		if PopupNotiExpiredItems.checkAndShow(_checkFuncsQueue) == null:
+			_checkFuncsQueue())
+
+
+## _checkNotifyPersonalRecord: the login records that grew, then the next popup 5 s later
+func _checkNotifyPersonalRecord() -> void:
+	if not PersonalRecordNetworkHandler.getInstance().hasNotify1stLogin():
+		return
+	_addFuncToQueue(func():
+		var dtime := 0.5
+		var noti := PersonalRecordNetworkHandler.getInstance()
+		if noti.hasNotify1stLogin():
+			noti.notify1stLogin()
+			dtime = 5.0
+		get_tree().create_timer(dtime).timeout.connect(_checkFuncsQueue))
 
 
 ## onBtnMailboxClicked -> showInboxLayer
@@ -1114,9 +1230,12 @@ func _initFeatureMenu() -> void:
 ## onEnterTransitionDidFinish: loadEvents() + EventActiveListNetworkHandler.refreshOnLobbyEnter()
 func _onEnterTransitionDidFinishEvents() -> void:
 	checkUnlockFeature()
-	_checkExpiredItems()
 	loadEvents()
 	EventActiveListNetworkHandler.getInstance().refreshOnLobbyEnter()
+	# isNewAccount / in the tutorial: JS continues the tutorial instead (TODO(GĐ4): the tutorial flow is not ported)
+	if not TutorialData.getInstance().inTutorial():
+		_processCheckPopups()
+	LobbyModule.getInstance().getData()["timesEnterMenu"] = int(LobbyModule.getInstance().getData().get("timesEnterMenu", 0)) + 1
 
 
 ## MenuLayer.loadEvents: menus from EventManager, the all-events drop-down shrinks to stay above the mini-game panel

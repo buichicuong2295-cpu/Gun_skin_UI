@@ -33,9 +33,10 @@ func run() -> int:
 	UserData.setBoolFromKey("777031_tips_pinball", false)
 	lm.onConstantsResponse2({"pinball": {"ticketPerRound": 3, "minGold": 0, "minTicket": 3}})
 	_check("constants kept", int(lm.getData().get("evtWheelTicket", 0)) == 3)
+	lm.getData()["timesEnterMenu"] = 1  # the tip is in the later enters' popups (not the first one after login)
 	ScreenMgr.registerScreen(ScreenMgr.SCREEN_ID.LOBBY, func(): return LobbyLayer.new())
 	ScreenMgr.viewScreenById(ScreenMgr.SCREEN_ID.LOBBY)
-	await get_tree().create_timer(1.6).timeout
+	await get_tree().create_timer(1.8).timeout
 	var lobby: LobbyLayer = get_tree().current_scene
 	_check("wheel shown (unlocked)", lobby.ui("_imgWheel").visible)
 	var x := lobby.ui("_imgWheel").get_node_or_null("textWheelX") as Label

@@ -2,7 +2,7 @@
 ## inner Network, Event27ThemeUtils.js as the static theme helpers). One event, three themes (Happy Shark, Galaxy,
 ## Samurai = Event32): the layouts come from scenes/ccs/game/event/event27/<theme>/, the theme views override the
 ## bubble / character / quick turn animation (the JS loads view/galaxy|samurai/*.js over the prototypes).
-## TODO(GĐ3): ShopModule.openShop (gold / token bars, out of token), PopupRuleManager.popupPayForToken.
+## TODO(GĐ3): PopupRuleManager.popupPayForToken (out of token "buy more").
 class_name Event27Manager
 extends RootEventManager
 

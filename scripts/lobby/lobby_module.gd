@@ -175,7 +175,8 @@ func cmdReceiveUserInfo(cmd: CmdLobbyGetUserInfo) -> void:
 	callDelegates(&"onUserInfo", myUserInfo)
 	EventBus.dispatchCustomEvent(CustomEvent.PROFILE_UPDATED, myUserInfo)
 	if ScreenMgr.getCurScreenId() == ScreenMgr.SCREEN_ID.LOGIN:
-		ScreenMgr.viewScreenById(ScreenMgr.SCREEN_ID.LOBBY)
+		if not TutorialManager.getInstance().checkNewAccount():  # _checkNewAccount: a new account -> the tutorial room
+			ScreenMgr.viewScreenById(ScreenMgr.SCREEN_ID.LOBBY)
 
 
 func sendUpdateProfileUserInfo() -> void:

@@ -819,8 +819,10 @@ func _checkStreakUpPopup() -> void:
 
 
 ## _checkFeatureUnlocked: the features unlocked since the level saved on entering a room / mini-game
-## TODO(GĐ4): the new-user path (key <userId>_playFeatureUnlockForNewUser == 1 -> tutorial popupUnlockFeature)
+## the new-user path first (key <userId>_playFeatureUnlockForNewUser == 1 -> the tutorial's popupUnlockFeature)
 func _checkFeatureUnlocked() -> void:
+	if TutorialManager.checkFeatureUnlockForNewUser(self):
+		return
 	var ids = UnlockFeatureData.getInstance().getUnlockedFeatures(false)
 	if ids == null or ids.is_empty():
 		return
@@ -1817,8 +1819,8 @@ func _onEnterTransitionDidFinishEvents() -> void:
 	fd.resetSessionData()
 	loadEvents()
 	EventActiveListNetworkHandler.getInstance().refreshOnLobbyEnter()
-	# isNewAccount / in the tutorial: JS continues the tutorial instead (TODO(GĐ4): the tutorial flow is not ported)
-	if not TutorialData.getInstance().inTutorial():
+	# isNewAccount / in the tutorial: no lobby popups, JS continues the tutorial instead (a room again)
+	if not TutorialManager.getInstance().checkContinueInLobby(self):
 		_processCheckPopups()
 	LobbyModule.getInstance().getData()["timesEnterMenu"] = int(LobbyModule.getInstance().getData().get("timesEnterMenu", 0)) + 1
 

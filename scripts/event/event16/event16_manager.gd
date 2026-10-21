@@ -13,6 +13,7 @@ const SHEETS := {T.FRUIT: "fruit", T.XMAS: "xmas", T.TET: "tet", T.WOMAN: "woman
 	T.QIXI_FESTIVAL: "qixi", T.LAC_VIET: "lac-viet"}
 
 const EVENT16_OPEN_LAYER := "EVENT16_OPEN_LAYER"  # CUSTOM_EVENT
+const EVENT16_SHOW_ITEM_TIP := "EVENT16_SHOW_ITEM_TIP"  # {itemId, node}
 
 static var _inst: Event16Manager = null
 

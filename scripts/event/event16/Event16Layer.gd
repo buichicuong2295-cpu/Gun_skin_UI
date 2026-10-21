@@ -1,7 +1,6 @@
 ## Event16Layer — src/game/event/event16/view/Event16Layer.js (the theme's Event16Layer layout): my fruits, the
 ## exchanges list (scrolls to the first one I can afford after a new fruit), the countdown, the rare pity note, buy
 ## (the gold shop, not ported), play now (into freemode), drop rates.
-## TODO: Event16Tutorial (help), Event16TokenRatePopup (rate button), the TET ccs show animation, item tips.
 class_name Event16Layer
 extends PopupBehavior
 
@@ -13,6 +12,7 @@ var _myFruitWidgets: Array = []
 var _expiredTime := 0.0
 var _txtNote: CustomRichText = null
 var _tick := 0.0
+var _hintDelegate: ItemHintDelegate = null
 
 
 static func showLayer() -> Event16Layer:
@@ -46,7 +46,20 @@ func _init() -> void:
 	LabelStyle.setFontSize(note, 22)
 	_txtNote = CustomRichText.createFromText(note)
 	if hasUi("_btnHelp"):
-		(ui("_btnHelp") as BaseButton).pressed.connect(func(): PopupManager.showPopupUnavailable())  # TODO: Event16Tutorial
+		(ui("_btnHelp") as BaseButton).pressed.connect(_onBtnHelpClicked)
+	_hintDelegate = ItemHintDelegate.new(self)
+	_list.item_clicked.connect(_onListItemClicked)
+
+
+var _tutorial: Event16Tutorial = null
+
+
+func _onBtnHelpClicked() -> void:
+	if _tutorial == null:
+		_tutorial = Event16Tutorial.new()
+		_tutorial.name = "tutorialLayer"
+		add_child(_tutorial)
+	_tutorial.show_popup()
 
 
 func _ready() -> void:
@@ -54,6 +67,33 @@ func _ready() -> void:
 	_syncData()
 	for e in [Event16NetworkHandler.EVENT16_FRUIT_DROP, Event16NetworkHandler.EVENT16_CHANGE_FRUIT]:
 		EventBus.addListenerToNode(self, e, func(_d = null): _syncFruitAmount())
+	EventBus.addListenerToNode(self, Event16Manager.EVENT16_SHOW_ITEM_TIP, _showItemTip)
+
+
+func _showItemTip(info: Dictionary) -> void:
+	if is_instance_valid(info.get("node")):
+		_hintDelegate.showItemHintAtNode(int(info["itemId"]), 2, info["node"], 40)
+
+
+## a tap on a reward -> its tip, elsewhere in the list -> hide the tip (ListView EVENT_SELECTED_ITEM)
+func _onListItemClicked(_row: Control) -> void:
+	var p := get_global_mouse_position()
+	for mw in _milestoneWidgets:
+		for rw in mw.getRewardWidgets():
+			if rw.hitTip(p):
+				rw.onTap()
+				return
+	hideItemHint()
+
+
+func hideItemHint() -> void:
+	if _hintDelegate:
+		_hintDelegate.hideItemHint()
+
+
+func _onClose() -> void:
+	hideItemHint()
+	super()
 
 
 func _initActionButtons() -> void:
@@ -73,7 +113,8 @@ func _initActionButtons() -> void:
 		p.text = Localization.text("TXT_SHOOT_FISH")
 		TextUtils.fitTextWidth(p, (ui("_btnPlayNow") as Control).size.x * 0.85)
 	if hasUi("_btnRate"):
-		(ui("_btnRate") as BaseButton).pressed.connect(func(): PopupManager.showPopupUnavailable())  # TODO: rate popup
+		(ui("_btnRate") as BaseButton).pressed.connect(func():
+			Event16TokenRatePopup.showPopup(RoomModule.getInstance().getCurrentGunPower() if RoomScene.instance else 0))
 		var r: Label = ui("_txtRate")
 		r.text = Localization.text("txt_guide")
 		TextUtils.fitTextWidth(r, (ui("_btnRate") as Control).size.x * 0.9)
@@ -129,6 +170,8 @@ func _wrap(w: Control) -> Control:
 
 
 func show_popup() -> void:
+	if not (_isShowing or _isHiding):
+		_list.scroll_to_top()
 	super()
 	EventBus.dispatchCustomEvent(Event16Manager.EVENT16_OPEN_LAYER)
 	updateTextGacha()
@@ -139,6 +182,22 @@ func show_popup() -> void:
 		get_tree().create_timer(0.5).timeout.connect(func():
 			if is_instance_valid(self):
 				_scrollToExchangeableMilestone())
+
+
+## TET: the layout's timeline (frames 0-45, "show") instead of the zoom in
+func playShowAnimation(callback: Callable) -> void:
+	if Event16Manager.getInstance().getTheme() != Event16Constants.THEME.TET or _action == null 			or not _action.has_animation("show"):
+		super(callback)
+		return
+	var root := ovr_rootNode()
+	root.modulate.a = 1.0
+	root.scale = Vector2.ONE
+	if _bgr:
+		_bgr.modulate.a = _bgrOpacity
+	playAction("show")
+	get_tree().create_timer(_action.get_animation("show").length).timeout.connect(func():
+		if is_instance_valid(self):
+			callback.call())
 
 
 func _scrollToExchangeableMilestone() -> void:

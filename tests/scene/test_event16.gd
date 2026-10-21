@@ -137,10 +137,58 @@ func _layer(data: Event16Data) -> void:
 	if shots != "":
 		await RenderingServer.frame_post_draw
 		get_viewport().get_texture().get_image().save_png(shots.path_join("event16_layer.png"))
+	# item tip: a tap on a reward (with an item config) shows the hint, a tap elsewhere hides it
+	var tipRw = null
+	for mw in layer._milestoneWidgets:
+		for rw in mw.getRewardWidgets():
+			if tipRw == null and rw.hitTip(rw._img.get_global_rect().get_center()) 					and not ItemsManager.getInstance().checkItemGroup(rw._itemId, ItemConstants.GROUP.BLIND_BOX):
+				tipRw = rw
+	if tipRw == null:
+		print("SKIP item tip: no reward with an item config")
+	else:
+		tipRw.onTap()
+		await get_tree().create_timer(0.4).timeout
+		var hint: ItemHint = layer._hintDelegate.getHint()
+		_check("item tip shown", hint != null and hint.visible and hint.getCurrentItemID() == tipRw._itemId)
+		layer.hideItemHint()
+		await get_tree().create_timer(0.4).timeout
+	# help: the tutorial steps pop in; rates: one row per gun (super mode range merged), my gun's row
+	layer._onBtnHelpClicked()
+	await get_tree().create_timer(1.8).timeout
+	var tut: Event16Tutorial = layer._tutorial
+	_check("tutorial shown, steps in", tut != null and tut.visible and tut._stepNodes.size() == 4 and tut._stepNodes[3].scale.x > 0.9)
+	if shots != "":
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_png(shots.path_join("event16_tutorial.png"))
+	tut.hide_popup()
+	await get_tree().create_timer(0.5).timeout
+	var rp := Event16TokenRatePopup.showPopup(100)
+	await get_tree().create_timer(1.0).timeout
+	_check("rate popup: a row per gun", rp != null and rp._milestones.size() == data.getTokenRate().size() and rp._milestones.size() == 2)
+	if shots != "":
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_png(shots.path_join("event16_rates.png"))
+	rp.hide_popup()
+	await get_tree().create_timer(0.5).timeout
 	data.setCurrentFruit({F[0]: 1})
 	EventBus.dispatchCustomEvent(Event16NetworkHandler.EVENT16_CHANGE_FRUIT)
 	_check("fruits change: exchange 1 no longer affordable", not ex1.canExchange() and ex1._multiple == 1)
 	layer.hide_popup()
 	await get_tree().create_timer(0.5).timeout
+	# TET: the layout's "show" timeline plays instead of the zoom in
+	var mgr := Event16Manager.getInstance()
+	var theme0 := mgr.getTheme()
+	mgr.setTheme(Event16Constants.THEME.TET)
+	var tet := Event16Manager.getInstance().showEventLayer()
+	await get_tree().create_timer(0.3).timeout
+	_check("TET: show timeline playing", tet != null and tet._action != null and tet._action.is_playing() 		and tet._action.current_animation == "show" and tet._isShowing)
+	await get_tree().create_timer(1.0).timeout
+	_check("TET: shown", not tet._isShowing and tet.visible)
+	if shots != "":
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_png(shots.path_join("event16_tet.png"))
+	tet.hide_popup()
+	await get_tree().create_timer(0.5).timeout
+	mgr.setTheme(theme0)
 	get_tree().current_scene = scene0
 	screen.queue_free()

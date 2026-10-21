@@ -63,6 +63,9 @@ func getItemsConfigByCategories(categories: Array) -> Array:
 
 ## TODO(GĐ3): blind box pieces exchange / blind box open / card chest queue before storing
 func addItemInventory(id: int, data: ItemData, silent: bool = false) -> void:
+	# a blind box gun piece completes an exchange / a gun or wings box opens at once (BlindBoxManager): nothing kept
+	if data and BlindBoxManager.getInstance().interceptAddItem(id, data.getAmount()):
+		return
 	_inventoryItems[id] = data
 	if not silent and data:
 		_dispatchInventoryUpdated(id, _getInventoryAmountDelta(data.getAmount(), data.getExp()), data.getExp())
@@ -71,6 +74,11 @@ func addItemInventory(id: int, data: ItemData, silent: bool = false) -> void:
 func addItemInventoryAmount(id: int, amount: float = 0, exp: float = -1, silent: bool = false) -> void:
 	var amountDelta := _getInventoryAmountDelta(amount, exp)
 	var item := getItemInventory(id)
+	# blind box: the gun pieces pass the total after adding, the boxes the amount received
+	var bb := BlindBoxManager.getInstance()
+	var total := amount + (item.getAmount() if item and bb.getBlindBoxExchangeItem(id) != null else 0.0)
+	if bb.interceptAddItem(id, total if checkItemCategory(id, ItemConstants.CATEGORY.BB_GUN_PIECE) else amount):
+		return
 	if item == null:
 		item = ItemData.create(id, amount, exp)
 		addItemInventory(id, item, true)

@@ -130,8 +130,18 @@ func onTouchEndEvent(sender: Control) -> void:
 		checkBtnFriendClicked()
 	elif sender == ui("_btnMinigame"):
 		MiniGameManager.getInstance().onBtnMiniGameClicked()
+	elif sender == ui("_btnWheel"):
+		onBtnWheelClicked()
 	elif sender is BaseButton and not _isMapSagaButton(sender):
 		PopupManager.showPopupUnavailable()
+
+
+## onBtnWheelClicked: the pinball (opens on the enter answer), or maintenance
+func onBtnWheelClicked() -> void:
+	if SystemModule.isOn("USE_WHEEL"):
+		WheelNetworkHandler.getInstance().sendWheelEnterRequest()
+	else:
+		PopupManager.showPopupUnavailable()  # showPopupMaintaining
 
 
 ## onBtnMailboxClicked -> showInboxLayer

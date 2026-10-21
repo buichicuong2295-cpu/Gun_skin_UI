@@ -1,7 +1,7 @@
 ## GuiGetFreeGold — ported from src/game/daily/ui/GuiGetFreeGold.js (layout Res.guiGetFGold) + QuestFreeSlot.js
 ## (Res.QuestFSlot): "ways to get gold" list shown from the out-of-gold popup: daily gifts (-> the medal shop with
 ## the clam), the lucky wheel; each row has a go button that closes the list and goes there. A tap outside closes.
-## TODO(GĐ4): share image (Facebook) and invite friend rows, the wheel (WheelNetworkHandler).
+## TODO(GĐ4): share image (Facebook) and invite friend rows.
 class_name GuiGetFreeGold
 extends PopupBehavior
 
@@ -115,5 +115,10 @@ class QuestFreeSlot extends BaseNode:
 				MailModule.showPopup()
 			GuiGetFreeGold.DAILY_ATTENDANCE:
 				DailyModule.getInstance().showGuiDaily()
+			GuiGetFreeGold.QUEST_FREE_GOLD_JOIN_WHEEL:
+				if SystemModule.isOn("USE_WHEEL"):
+					WheelNetworkHandler.getInstance().sendWheelEnterRequest()
+				else:
+					PopupManager.showPopupUnavailable()
 			_:
 				PopupManager.showPopupUnavailable()

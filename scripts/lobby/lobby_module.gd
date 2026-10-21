@@ -66,6 +66,11 @@ func onExpiredItemsInfo(p: InPacket) -> void:
 	_data["expiredItemIds"] = ids
 
 
+## DataLobbyModule: the lobby constants (evtWheelTicket / WheelGold / WheelTicket, directWebPay, ...)
+func getData() -> Dictionary:
+	return _data
+
+
 func getExpiredItemIds() -> Array:
 	return _data.get("expiredItemIds", [])
 

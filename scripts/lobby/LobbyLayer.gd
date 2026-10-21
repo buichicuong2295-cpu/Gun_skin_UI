@@ -73,6 +73,7 @@ func _ready() -> void:
 	_initBgr()
 	_initMapSaga()
 	_initAvatar()
+	_initWheel()
 	refresh()
 	_addBroadcastLayer()
 	EventBus.addListenerToNode(self, MailConstants.EVENT_REFRESH_RED_DOT, func(_v): refreshReddotInbox())
@@ -141,8 +142,167 @@ func onTouchEndEvent(sender: Control) -> void:
 func onBtnWheelClicked() -> void:
 	if SystemModule.isOn("USE_WHEEL"):
 		WheelNetworkHandler.getInstance().sendWheelEnterRequest()
+		removeTips(ui("_btnWheel"))
 	else:
 		PopupManager.showPopupUnavailable()  # showPopupMaintaining
+
+
+# ──────────────────────── Wheel / pinball (MenuLayer) ────────────────────────
+
+var _txtWheelX: Label = null
+var _tip: NotificationItem = null
+var _arrow: Node2D = null
+
+
+## _initEventListeners: the wheel image opens the pinball too; checkPlayTipsPinball once the lobby is up
+## (MenuLayer runs it from the lobby popup queue: here after the other enter checks)
+func _initWheel() -> void:
+	GameUtils.initPressableWidget(ui("_imgWheel"), onBtnWheelClicked, false)
+	get_tree().create_timer(1.0).timeout.connect(func():
+		if is_instance_valid(self) and is_inside_tree():
+			checkPlayTipsPinball())
+
+
+## checkUnlockFeature: the wheel / mini-game panels show once their feature is unlocked
+func checkUnlockFeature() -> void:
+	var d := UnlockFeatureData.getInstance()
+	ui("_imgWheel").visible = d.isFeatureUnlocked(UnlockFeatureData.FEATURE_ID.WHEEL)
+	ui("_imgMinigame").visible = d.isFeatureUnlocked(UnlockFeatureData.FEATURE_ID.MINIGAME)
+
+
+## _syncWheelX: "X<gems per shot>" on the wheel when the pinball plays several at once and I can afford a shot
+func _syncWheelX() -> void:
+	var data := LobbyModule.getInstance().getData()
+	var me := LobbyModule.getInstance().getMyUserInfo()
+	var x := int(data.get("evtWheelTicket", 0))
+	var show := x > 1 and float(me.get("ticket", 0)) >= float(data.get("WheelTicket", 0)) 		and float(me.get("gold", 0)) >= float(data.get("WheelGold", 0))
+	if not show:
+		if _txtWheelX and is_instance_valid(_txtWheelX):
+			_txtWheelX.queue_free()
+		_txtWheelX = null
+		return
+	var img: Control = ui("_imgWheel")
+	if _txtWheelX == null or not is_instance_valid(_txtWheelX):
+		_txtWheelX = Utility.createText("", 40)  # Utility.createUTLabel (default font)
+		_txtWheelX.name = "textWheelX"
+		_txtWheelX.z_index = 1
+		var ls := Utility._settings(_txtWheelX)
+		ls.font_color = Color8(245, 240, 150)
+		ls.outline_color = Color("#D85F17")
+		ls.outline_size = 8
+		img.add_child(_txtWheelX)
+	_txtWheelX.text = "X" + str(x)
+	_txtWheelX.reset_size()
+	# setPosition(width * 0.8, height * 0.6), anchor (0.5, 0.5), Cocos y up
+	_txtWheelX.position = Vector2(img.size.x * 0.8, img.size.y * 0.4) - _txtWheelX.size * 0.5
+
+
+## checkPlayTipsPinball: once per user, a tip + a hand on the wheel when gold is low (<= 1000) and I have gems
+func checkPlayTipsPinball() -> void:
+	var me := LobbyModule.getInstance().getMyUserInfo()
+	if not UnlockFeatureData.getInstance().isFeatureUnlocked(UnlockFeatureData.FEATURE_ID.WHEEL) 			or float(me.get("gold", 0)) > 1000 or float(me.get("ticket", 0)) <= 0:
+		return
+	var key := str(me.get("userId", 0)) + "_tips_pinball"  # UserInfo.createKeyForSaveData
+	if UserData.getBoolFromKey(key, false):
+		return
+	UserData.setBoolFromKey(key, true)
+	playTipsPinball()
+
+
+func playTipsPinball() -> void:
+	if _tip == null or not is_instance_valid(_tip):
+		addTip()
+		addArrow(ui("_btnWheel"), Vector2(50, 50), -50)
+	showTip()
+
+
+## addTip: a message-only toast "play <pinball> to get gold", 15 s
+func addTip() -> void:
+	_tip = NotificationItem.new()
+	_tip.setContentSize(Vector2(360, 70))
+	_tip.setMessageFontSize(25)
+	_tip.setNameFontSize(20)
+	_tip.setMargin(15)
+	_tip.setLifeTime(15)
+	_tip.visible = false
+	_tip.setType(NotificationItem.TYPE_MESSAGE_ONLY)
+	var featureName := Localization.text("txt_title_diamond_slot")  # FeatureConfig[WHEEL].name
+	_tip.setMessage(Localization.text("TXT_TIPS_PLAY_PINBALL").replace("%s", featureName))
+	_tip.adjustSize()
+	_tip.name = "tip"
+	_tip.z_index = 100
+	add_child(_tip)
+
+
+func showTip() -> void:
+	_tip.position = size * 0.5 - _tip.pivot_offset
+	_tip.visible = true
+	_tip.modulate.a = 0
+	_tip.scale = Vector2.ONE * 0.75
+	var t := _tip.create_tween()
+	t.tween_property(_tip, "modulate:a", 1.0, 0.1)
+	t.parallel().tween_property(_tip, "scale", Vector2.ONE * 1.1, 0.2)
+	t.tween_property(_tip, "scale", Vector2.ONE, 0.2)
+	t.tween_interval(_tip.getLifeTime())
+	t.tween_property(_tip, "modulate:a", 0.0, 0.2)
+	t.parallel().tween_property(_tip, "scale", Vector2.ONE * 1.1, 0.2)
+	t.tween_callback(func():
+		if _arrow and is_instance_valid(_arrow):
+			removeTips())
+
+
+## addArrow(desNode, dpos, rotation): AnimationUtils.createHandTips("room_guideline.png", "tut_high_light.png") on the node,
+## the hand at 0.8, anchor (0.25, 0.5), rotated
+func addArrow(desNode: Control, dpos: Vector2, rot: float) -> void:
+	if _arrow and is_instance_valid(_arrow):
+		_arrow.queue_free()
+	var n := Node2D.new()
+	n.name = "_arrow"
+	n.z_index = 100
+	add_child(n)
+	n.position = get_global_transform_with_canvas().affine_inverse() * (desNode.get_global_transform_with_canvas() * (desNode.size * 0.5))
+	n.set_meta(&"desNode", desNode)
+	var glow := Sprite2D.new()
+	glow.texture = ResMgr.getFrame("tut_high_light.png")
+	glow.scale = Vector2.ZERO
+	n.add_child(glow)
+	var gt := glow.create_tween().set_loops()
+	gt.tween_interval(0.5)
+	gt.tween_callback(func():
+		glow.scale = Vector2.ZERO
+		glow.modulate.a = 1.0)
+	gt.tween_property(glow, "scale", Vector2.ONE, 0.5)
+	gt.parallel().tween_property(glow, "modulate:a", 0.0, 0.5)
+	var hand := Sprite2D.new()
+	hand.name = "hand"
+	hand.texture = ResMgr.getFrame("room_guideline.png")
+	hand.centered = false
+	if hand.texture:
+		var sz := hand.texture.get_size()
+		hand.offset = Vector2(-0.25 * sz.x, -0.5 * sz.y)
+	hand.scale = Vector2.ONE * 0.8
+	hand.rotation_degrees = rot
+	var d := Vector2(dpos.x, -dpos.y)
+	hand.position = d
+	n.add_child(hand)
+	var ht := hand.create_tween().set_loops()
+	ht.tween_property(hand, "position", Vector2.ZERO, 0.5)
+	ht.tween_property(hand, "position", d, 0.5)
+	n.scale = Vector2.ZERO
+	n.create_tween().tween_property(n, "scale", Vector2.ONE, 0.15)
+	_arrow = n
+
+
+## removeTips(fromDesNode): only the arrow of that node (any when null)
+func removeTips(fromDesNode: Control = null) -> void:
+	if fromDesNode and _arrow and is_instance_valid(_arrow) and _arrow.get_meta(&"desNode", null) != fromDesNode:
+		return
+	if _tip and is_instance_valid(_tip):
+		_tip.queue_free()
+	_tip = null
+	if _arrow and is_instance_valid(_arrow):
+		_arrow.queue_free()
+	_arrow = null
 
 
 ## onBtnMailboxClicked -> showInboxLayer
@@ -342,6 +502,8 @@ func refreshProfile() -> void:
 	_initReborn()
 	_initRanking()  # MenuLayer._initRanking
 	_initSurveys()  # MenuLayer._initSurveys
+	_syncWheelX()
+	_initFishyBank()  # MenuLayer._initFishyBank (Event15, session bb)
 	_initOffer()  # MenuLayer._initOffer (offer session bb)
 	checkName()
 
@@ -944,6 +1106,7 @@ func _initFeatureMenu() -> void:
 
 ## onEnterTransitionDidFinish: loadEvents() + EventActiveListNetworkHandler.refreshOnLobbyEnter()
 func _onEnterTransitionDidFinishEvents() -> void:
+	checkUnlockFeature()
 	loadEvents()
 	EventActiveListNetworkHandler.getInstance().refreshOnLobbyEnter()
 
@@ -990,6 +1153,10 @@ func _syncOfferData() -> void:
 	var ranking := col.get_node_or_null("_iconRanking")
 	if ranking:
 		top += RankingIcon.SIZE.y + 10
+	if is_instance_valid(_iconFishyBank):  # the piggy bank under the ranking icon, the offers under it
+		var h: float = _iconFishyBank.getDefaultSize().y * _iconFishyBank.scale.y
+		_iconFishyBank.position = Vector2((col.size.x if col.size.x > 0 else 100.0) * 0.5, top + h * 0.5)
+		top += h + 10
 	var w := (col.size.x if col.size.x > 0 else 100.0)
 	_offerIconContainer.position = Vector2(w * 0.5 - OfferConstant.ICON_WIDTH * 0.9 * 0.5, top)
 
@@ -997,3 +1164,34 @@ func _syncOfferData() -> void:
 func onOfferInfoResponse(r) -> void:
 	if r.type == OfferConstant.TYPE.MAIN_MENU:
 		_syncOfferData()
+
+
+# ──────────────────────── Event15 piggy bank (MenuLayer._initFishyBank / refreshFishyBankIcon, session bb) ────────────────────────
+
+var _iconFishyBank: Control = null
+
+
+## _initFishyBank: the piggy bank icon in the offer column 1 while Event15 runs
+func _initFishyBank() -> void:
+	if not Event15Data.getInstance().isAvailable() or is_instance_valid(_iconFishyBank):
+		return
+	var icon := Event15Views.Icon.new(Event15Views.Icon.FROM.LOBBY)
+	icon.name = "_iconFishyBank"
+	icon.scale = Vector2.ONE * 0.75
+	(ui("_layoutOffer1") as Control).add_child(icon)
+	_iconFishyBank = icon
+	_syncOfferData()  # the column again (ranking, piggy bank, offers)
+
+
+## refreshFishyBankIcon (Event15Manager after EVENT15_INFO): gone when the event ends, made / synced otherwise
+func refreshFishyBankIcon() -> void:
+	if not Event15Data.getInstance().isAvailable():
+		if is_instance_valid(_iconFishyBank):
+			_iconFishyBank.queue_free()
+		_iconFishyBank = null
+		_syncOfferData()
+		return
+	if not is_instance_valid(_iconFishyBank):
+		_initFishyBank()
+	else:
+		_iconFishyBank.syncData()

@@ -3,7 +3,7 @@
 ## walks over the bubble grid (one bubble per spent token), each bubble drops its gifts (gold -> the gold bar, chest
 ## pieces -> their chest, sub tokens -> the grand prize), full chests pay out, then the reward layer.
 ## Quick turn (all tokens): the theme animation, then the rewards.
-## TODO(GĐ3): shop (gold / token bars), inventory UI.
+## TODO(GĐ3): inventory UI.
 class_name Event27Layer
 extends BaseNode
 
@@ -125,7 +125,7 @@ func _onBtnExitClicked() -> void:
 
 
 func showShop() -> void:
-	PopupManager.showPopupUnavailable()  # TODO(GĐ3): ShopModule.openShop(SHOP_GOLD)
+	ShopModule.getInstance().openShop(ShopConstant.SHOP_TYPE.SHOP_GOLD)
 
 
 func checkTutorial() -> void:

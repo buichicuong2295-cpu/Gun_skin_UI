@@ -1,6 +1,5 @@
 ## Event13Utils — ported from src/game/event/event13/Event13Utils.js (+ EVENT13_CONFIG.MILESTONE_TYPE from
 ## Event13Constants.js): the "action" quests shared by Event13 / Event24 (icon, description, where to go).
-## TODO(GĐ3): the gold shop in gotoFeature.
 class_name Event13Utils
 extends RefCounted
 
@@ -80,7 +79,7 @@ static func gotoFeature(questId: int) -> void:
 				if offer:
 					OfferManager.getInstance().showOffer(offer.getID())
 				else:
-					PopupManager.showPopupUnavailable()  # TODO(GĐ3): ShopModule.openShop(SHOP_GOLD)
+					ShopModule.getInstance().openShop(ShopConstant.SHOP_TYPE.SHOP_GOLD)
 
 
 static func _rich(s: String, strokeColor: String, color: String) -> String:

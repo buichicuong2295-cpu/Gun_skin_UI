@@ -3,7 +3,6 @@
 ## reward is gift x multiple x the mode's reward multiple. Normal play = 1 turn, quick play (3+ turns) = the frenzy
 ## animation then the claim layer; the slots with options can be swapped (change gift popup); sub tokens fill the
 ## grand prize bar.
-## TODO(GĐ3): ShopModule.openShop (gold / diamond / token buttons).
 class_name Event33Popup
 extends PopupBehavior
 
@@ -175,11 +174,11 @@ func _onBtnHelpClicked() -> void:
 
 
 func _onBtnAddGoldClicked() -> void:
-	PopupManager.showPopupUnavailable()  # TODO(GĐ3): ShopModule.openShop(PAYMENT_SHOP_TYPE.SHOP_GOLD)
+	ShopModule.getInstance().openShop(ShopConstant.SHOP_TYPE.SHOP_GOLD)
 
 
 func _onBtnAddDiamondClicked() -> void:
-	PopupManager.showPopupUnavailable()  # TODO(GĐ3): ShopModule.openShop(PAYMENT_SHOP_TYPE.SHOP_DIAMOND)
+	ShopModule.getInstance().openShop(ShopConstant.SHOP_TYPE.SHOP_DIAMOND)
 
 
 func _onBtnInventoryClicked() -> void:

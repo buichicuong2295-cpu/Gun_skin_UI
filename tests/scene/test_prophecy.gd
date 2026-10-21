@@ -38,6 +38,42 @@ func _send(cmd: int, type: String, msg: Dictionary) -> bool:
 	return ProphecyManager.getInstance().getNetwork().onGameMessage(cmd, _proto(cmd, "prophecy." + type, msg))
 
 
+## SHOP_INFO of SHOP_PROPHECY: ATM (default) and ZaloPay, packs 20k / 50k / 100k / 200k
+static func _shopInfo() -> PackedByteArray:
+	var b := StreamPeerBuffer.new()
+	b.big_endian = true
+	b.put_8(0)
+	b.put_16(PacketId.SHOP_INFO)
+	b.put_8(0)
+	b.put_8(ShopConstant.SHOP_TYPE.SHOP_PROPHECY)
+	b.put_8(ShopConstant.CHANNEL.ATM)
+	var channels := [ShopConstant.CHANNEL.ATM, ShopConstant.CHANNEL.ZALOPAY]
+	b.put_8(channels.size())
+	for ch in channels:
+		b.put_8(ch)
+		b.put_32(0)  # bonus
+		var prices := [20000.0, 50000.0, 100000.0, 200000.0]
+		b.put_8(prices.size())
+		for i in prices.size():
+			b.put_32(i + 1)
+			b.put_double(prices[i])
+			b.put_32(7)  # carriers mask
+			b.put_32(int(prices[i]))
+			b.put_8(0)  # gifts
+	b.put_8(1)  # location
+	b.put_8(0)  # partner
+	b.put_32(1)  # location
+	b.put_8(1)  # token rates
+	b.put_8(ShopConstant.CHANNEL.ZALOPAY)
+	b.put_32(80)
+	return b.data_array
+
+
+func _showView() -> void:
+	ProphecyManager.getInstance().showView()
+	ShopModule.getInstance().onGameMessage(PacketId.SHOP_INFO, _shopInfo())
+
+
 func _waitFor(cond: Callable, timeout: float) -> bool:
 	var t := 0.0
 	while t < timeout:
@@ -103,7 +139,8 @@ func run() -> int:
 	_check("icon reddot", icon._imgReddot.visible and icon._timeText.visible)
 
 	# ── layer ──
-	manager.showView()
+	_showView()
+	_check("shop data", manager.getShopData().getListChannelsData().size() == 2)
 	var layer := manager.getView() as ProphecyLayer
 	_check("layer", layer != null)
 	if layer == null:
@@ -114,7 +151,12 @@ func run() -> int:
 	await _shot("prophecy_guide")
 	layer._guideLayer.hide_popup()
 	await get_tree().create_timer(0.5).timeout
-	_check("packs", layer._nodePay._btns.size() == 4)
+	_check("packs", layer._nodePay._btns.size() == 4 and layer._nodePay._btns[1]._txtPrice.text == "20,000 VND")
+	_check("channels", layer._layoutChannel.visible and layer._layoutChannel.getChannelCnt() == 2
+		and layer._nodePay.getChannel() == ShopConstant.CHANNEL.ATM)
+	layer._layoutChannel.onSelectChannel(ShopConstant.CHANNEL.ZALOPAY)
+	_check("channel switch", layer._nodePay.getChannel() == ShopConstant.CHANNEL.ZALOPAY
+		and layer._nodePay._btns[1].getPack().getChannel() == ShopConstant.CHANNEL.ZALOPAY)
 	_check("pack selected", not layer._selectedRollPack.is_empty() and layer._nodePayment.visible)
 	_check("milestones", layer._milestoneWidget.getCurrent() == 12 and layer._milestoneWidget._txtProgress.text == "12/20")
 	_check("gacha hint items", layer._gachaStaticHint._itemsBuff.size() == 4)
@@ -159,7 +201,7 @@ func run() -> int:
 	_send(ProtoCmd.PROPHECY_INFO, "ResponseProphecyInfo", _info(2, 1, 23, 0))
 	manager.getView().queue_free()
 	await get_tree().process_frame
-	manager.showView()
+	_showView()
 	layer = manager.getView() as ProphecyLayer
 	await get_tree().create_timer(0.6).timeout
 	_send(ProtoCmd.PROPHECY_CHANGE_BUFF, "ResponseChangeBuff", {"curBuffId": IID.BUFF_TURTLE_PRIZE})

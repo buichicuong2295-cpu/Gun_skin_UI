@@ -831,8 +831,9 @@ class GachaHintWidget extends BaseNode:
 
 # ──────────────────────── ProphecyNodePay ────────────────────────
 
-## the roll packs: the real money packs (their price; the shop is not ported) and the gem pack while gem rolls
-## remain; switching tells the layer the pack (ProphecyLayer.onSelectPricePack)
+## the roll packs of a pay channel: the real money packs (the channel's cheapest pack costing their price) and the
+## gem pack while gem rolls remain (none without the channel's shop info); switching tells the layer the pack
+## (ProphecyLayer.onSelectPricePack)
 class NodePay extends NodePayBehavior:
 	var _selectedPriceId := 0
 	var _selectedPrice := 0.0
@@ -847,17 +848,23 @@ class NodePay extends NodePayBehavior:
 
 	func _getPageTurnActionTime() -> float: return 0.3
 
-	func loadButtons(_channelId: int) -> void:
+	func loadButtons(channel: int) -> void:
+		var channelInfo := ProphecyManager.getInstance().getShopData().getChannelInfo(channel)
+		if not channelInfo:
+			return
 		var data := ProphecyManager.getInstance().getData()
 		var rollPacks := data.getRollPacks()
 		var index := 0
 		for packId in rollPacks:
 			var pack: Dictionary = rollPacks[packId]
 			if float(pack.get("price", 0)):
+				var paymentPack := channelInfo.getMinPackForPrice(float(pack["price"]))
+				if not paymentPack:
+					continue
 				var btn := _addBtn()
 				btn.setIndex(index)
 				btn.setPriceId(packId)
-				btn.setPrice(float(pack.get("price", 0)))
+				btn.setPack(paymentPack)
 				btn.setRollPack(pack)
 				index += 1
 			elif int(pack.get("gemPrice", 0)) and data.getGemRollCount() > 0:
@@ -907,6 +914,7 @@ class ButtonPay extends BaseNode:
 	var _price := 0.0
 	var _isBuyWithGem := false
 	var _rollPack: Dictionary = {}
+	var _pack: PaymentPackageInfo = null
 	var _txtPrice: Label
 	var _txtGem: Label
 	var _panelGem: Control
@@ -928,10 +936,12 @@ class ButtonPay extends BaseNode:
 	func setPriceId(v: int) -> void: _priceId = v
 	func getPriceId() -> int: return _priceId
 
-	## PaymentPackInfo.getPriceText (VN market)
-	func setPrice(price: float) -> void:
-		_price = price
-		_txtPrice.text = "đ " + MeowUtils.formatNumber(price, 9, true)
+	func getPack() -> PaymentPackageInfo: return _pack
+
+	func setPack(pack: PaymentPackageInfo) -> void:
+		_pack = pack
+		_price = pack.getPrice()
+		_txtPrice.text = pack.getPriceText()
 
 	func getRollPack() -> Dictionary: return _rollPack
 
@@ -956,7 +966,52 @@ class ButtonPay extends BaseNode:
 			else:
 				PopupManager.showPopupOutOfGem()
 			return
-		PopupManager.showPopupUnavailable()  # TODO(GĐ3): PaymentQuickPayAPI.onPay (ZaloPay confirm first)
+		if _pack == null:
+			return
+		var pack := _pack
+		var pay := func(): PaymentQuickPayAPI.onPay(ProphecyManager.getInstance().getView(), pack)
+		if pack.getChannel() != ShopConstant.CHANNEL.ZALOPAY:
+			pay.call()
+			return
+		# "do you want to pay the @shopType@ pack of @price@ with ZaloPay?"
+		var message := Localization.text("txt_zlp_confirm_payment").replace("@price@", _txtPrice.text)
+		message = message.replace(" @currency@", "").replace("@shopType@", ProphecyThemeUtils.getEventName())
+		ShopModule.getInstance().showPopupConfirmZLP(message, ProphecyThemeUtils.getIcon(), pay, pack.getPrice())
+
+
+# ──────────────────────── ProphecyPaymentChannel ────────────────────────
+
+## the pay channels of the SHOP_PROPHECY shop info (Event15ChannelPanel); the layer is the delegate
+## (onSelectChannel, updateChannelPanelVisible)
+class PaymentChannel extends Event15ChannelPanel:
+	var _delegate: Object = null
+
+	func setDelegate(d: Object) -> void:
+		_delegate = d
+
+	## clear the channel widgets, then the channels again
+	func loadChannels() -> void:
+		clearChannelsWidget()
+		_syncData()
+
+	func getChannels() -> Array:
+		return ProphecyManager.getInstance().getShopData().getChannelsHasPrice(0)
+
+	func getDefaultChannel() -> int:
+		return ProphecyManager.getInstance().getShopData().getDefaultChannel()
+
+	func updateState() -> void:
+		super()
+		if _delegate:
+			_delegate.updateChannelPanelVisible()
+
+	func onSelectChannel(channel: int) -> void:
+		if _selectedChannel == channel:
+			return
+		_selectedChannel = channel
+		updateState()
+		if _delegate:
+			_delegate.onSelectChannel(channel)
 
 
 # ──────────────────────── ProphecyIcon ────────────────────────

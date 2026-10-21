@@ -2,7 +2,7 @@
 ## layout Res.EVENT15_POPUP_CCS). The piggy bank: the piggy filling up (the selected gift's value or FULL), the bonus %
 ## of the fill, the gift carousel (swipe / tap), the event tokens a break also gives, the bank milestones, the
 ## voucher of the pack, the pack carousel with the "break now" buttons. Hiding sends the selected pack / gift.
-## TODO(GĐ3): the pay channels panel (Event15ChannelPanel, ShopModuleData), the token rate of the channel.
+## The pay channels panel (Event15ChannelPanel) under the popup; the event tokens use the channel's token rate.
 class_name Event15Popup
 extends PopupBehavior
 
@@ -129,6 +129,14 @@ func _initComponents() -> void:
 	_grandPrize.position = Vector2(10, 0)
 	_initTip()
 	_initVoucher()
+	_initPaymentChannel()
+
+
+## the pay channels under the popup
+func _initPaymentChannel() -> void:
+	var panel := Event15ChannelPanel.create()
+	_imgPopup.add_child(panel)
+	EventUiUtils.setPos(panel, Vector2(_imgPopup.size.x * 0.5, -_imgPopup.size.y * 0.1))
 
 
 ## "choose your gift" over the gift carousel, 3 s after a second
@@ -274,7 +282,7 @@ func _syncTokens() -> void:
 			t.queue_free()
 	_tokens = []
 	var price := Event15Manager.getInstance().getCurrentPayPrice()
-	var channelTokenRate := 1.0  # TODO(GĐ3): ShopModuleData.getTokenRate(channel)
+	var channelTokenRate := ShopModuleData.getInstance().getTokenRate(Event15Manager.getInstance().getCurrentPayChannel())
 	var ignoreIds := [ItemConstants.ITEM_ID.MEMBER_SHIP_TOKEN, ItemConstants.ITEM_ID.EVENT15_PIGGY_TOKEN]
 	var tokens := Event15Popup.getListTokenEvent(price)
 	tokens.append(Event15Popup.getTokenWithPrice(price))

@@ -1,8 +1,8 @@
 ## Event15Manager — ported from src/game/event/event15/Event15Manager.js (+ network/Event15NetworkHandler.js and
 ## Event15NetworkProtocol.js as the inner Network and packets: the old binary protocol, + ResponseClaimVoucherReward
 ## protobuf). The piggy bank popup, the break (reward layer with the hammer), the bank milestones.
-## TODO(GĐ3): the payment (ShopModule shop info / pay channels / PaymentQuickPayAPI, the shop pack filter),
-## EventCycleHintRefreshManager (next cycle hint), LogUtils payment tracking. Event15PopupMilestone is not ported:
+## The shop: showPopupWithShopInfo (SHOP_FISHY_BANK info first), filterShopPackPayment (ShopModule.checkAndFilterPacks).
+## TODO: EventCycleHintRefreshManager (next cycle hint), LogUtils payment tracking. Event15PopupMilestone is not ported:
 ## its layout (Event15MilestonePopup.json) does not exist and nothing opens it (no _btnGift).
 class_name Event15Manager
 extends RefCounted
@@ -88,6 +88,44 @@ func showPopup(closeCallback: Callable = Callable(), resourceId: int = 0, packId
 	popup.setHideCallback(complete)
 	parent.add_child(popup)
 	popup.show_popup()
+
+
+## the piggy bank after its shop info (the pay channels / packs): ShopModule.cmdSendShopInfo(SHOP_FISHY_BANK)
+func showPopupWithShopInfo() -> void:
+	ShopModule.getInstance().cmdSendShopInfo(ShopConstant.SHOP_TYPE.SHOP_FISHY_BANK, func(): showPopup())
+
+
+## ShopModule.checkAndFilterPacks(SHOP_FISHY_BANK): per piggy pack the cheapest shop pack costing its price (a
+## clone carrying the piggy pack id), no two of the same price
+func filterShopPackPayment(shopPacks: Array) -> Array:
+	var evtData := Event15Data.getInstance()
+	if not evtData.isAvailable() or evtData.getRewards() == null:
+		return []
+	var arr := []
+	var packs: Array = evtData.getRewards().rewards
+	for i in range(packs.size() - 1, -1, -1):
+		var pack = packs[i]
+		var found := _getPaymentPack(shopPacks, pack.price, pack.id)
+		if found and not arr.any(func(p): return p.price == found.price):
+			found.shopType = ShopConstant.SHOP_TYPE.SHOP_FISHY_BANK
+			arr.append(found)
+	arr.reverse()
+	return arr
+
+
+## Event15Utils.getPaymentPack: the cheapest pack costing at least price, cloned with the piggy pack id
+static func _getPaymentPack(packs: Array, price: float, fishyBankPackId: int) -> PaymentPackageInfo:
+	var best: PaymentPackageInfo = null
+	var maxPrice := 99999999999.0
+	for p in packs:
+		if p and p.price < maxPrice and p.price >= price:
+			best = p
+			maxPrice = p.price
+	if best == null:
+		return null
+	var result := best.clone()
+	result.setFishyBankPackId(fishyBankPackId)
+	return result
 
 
 func checkAndReqClaimReward() -> void:

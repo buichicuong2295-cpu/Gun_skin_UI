@@ -4,7 +4,7 @@
 ## - GrandPrize / SlotMilestone: Event15GrandPrize.js, Event15SlotMilestone.js (the bank milestones bar)
 ## - Icon: Event15Icon.js (lobby / room icon: the piggy filling up, the gift amount, the voucher bonus)
 ## Widgets are zero-size nodes, origin = the centre of their root container.
-## TODO(GĐ3): the pay channels (Event15ChannelPanel / PaymentChannel need ShopModuleData) and the payment itself.
+## The pay channels panel is Event15ChannelPanel.gd.
 class_name Event15Views
 extends RefCounted
 
@@ -48,6 +48,28 @@ class NodePay extends NodePayBehavior:
 	## onEnter
 	func _ready() -> void:
 		_syncData()
+		EventBus.addListenerToNode(self, Event15ChannelPanel.ON_CHANGE_CHANNEL, func(d = null): _updateBtn(d))
+
+	## the pay channel changed: the buttons of its piggy packs (the pack shown is kept)
+	func _updateBtn(d) -> void:
+		if not (d is Dictionary):
+			return
+		var packs: Array = d.get("packs", [])
+		var currentBtn = _btns[_index] if _index >= 0 and _index < _btns.size() else null
+		var currentPackId: int = currentBtn.getId() if currentBtn else 0
+		for b in _btns:
+			if is_instance_valid(b):
+				b.queue_free()
+		_btns = []
+		for i in packs.size():
+			var pack: PaymentPackageInfo = packs[i]
+			if pack:
+				var btn := _addBtn(pack.fishyBankPackId, pack.price, i)
+				btn.setLocalPaymentInfo(pack)
+		if _node.get_meta(&"_tw", null) is Tween:
+			(_node.get_meta(&"_tw") as Tween).kill()
+		EventUiUtils.setX(_node, _layout.size.x * 0.5)
+		_doLayout(currentPackId)
 
 	func _syncData() -> void:
 		var packs := Event15Data.getInstance().getRewards()
@@ -116,6 +138,7 @@ class ButtonPay extends BaseNode:
 	var _id := 0
 	var _index := 0
 	var _price := 0.0
+	var _packPaymentInfo: PaymentPackageInfo = null
 	var _btnPay: BaseButton
 	var _txt: TextWithIcon
 
@@ -138,15 +161,36 @@ class ButtonPay extends BaseNode:
 		if evtData.isMaxOpenBank():
 			Event15Manager.getInstance().showPopupLimitOpenBank()
 			return
-		var pack := evtData.getSelectedRewardPack()
-		var gift := evtData.getSelectedGift()
-		if pack and gift:
-			Event15Manager.getInstance().getNetwork().sendEvent15SelectPackRequest(pack.id, gift.id)
-		var popup = Event15Manager.getInstance().getPopup()
-		evtData.markPaymentTracking(popup.getTrackingFromFlow() if popup else null)
-		PopupManager.showPopupUnavailable()  # TODO(GĐ3): PaymentQuickPayAPI.onPay (ZaloPay confirm first)
+		# the pack of the pay channel (none yet: the cheapest pack of the default channel costing the price)
+		var payPack := _packPaymentInfo
+		if payPack == null:
+			payPack = ShopModuleData.getInstance().getMinPackForPrice(_price)
+			if payPack:
+				payPack = payPack.clone()
+				payPack.setFishyBankPackId(_id)
+				payPack.shopType = ShopConstant.SHOP_TYPE.SHOP_FISHY_BANK
+		if payPack == null:
+			PopupManager.showPopupUnavailable()
+			return
+		var processPay := func():
+			var p := evtData.getSelectedRewardPack()
+			var g := evtData.getSelectedGift()
+			if p and g:
+				Event15Manager.getInstance().getNetwork().sendEvent15SelectPackRequest(p.id, g.id)
+			var popup = Event15Manager.getInstance().getPopup()
+			evtData.markPaymentTracking(popup.getTrackingFromFlow() if popup else null)
+			PaymentQuickPayAPI.onPay(popup, payPack, payPack.channel)
+		if payPack.channel != ShopConstant.CHANNEL.ZALOPAY:
+			processPay.call()
+			return
+		var message := Localization.text("txt_zlp_confirm_payment").replace("@price@", _txt.getString())
+		message = message.replace(" @currency@", "").replace("@shopType@", Localization.text("TXT_EVENT15"))
+		ShopModule.getInstance().showPopupConfirmZLP(message, Event15Data.getIconHammerByIndex(_index), processPay, _price)
 
-	## (gc.getCurrencySymbol(ShopModuleData.getLocation()): the shop is not ported, VN market)
+	func setLocalPaymentInfo(pack: PaymentPackageInfo) -> void:
+		_packPaymentInfo = pack
+
+	## (gc.getCurrencySymbol(ShopModuleData.getLocation()): VN market)
 	func _updateView() -> void:
 		_txt.setString("đ " + MeowUtils.formatNumber(_price, 9, true))
 		_txt.setIcon(Event15Data.getIconHammerByIndex(_index))
@@ -812,7 +856,7 @@ class Icon extends EventItem:
 		_syncData()
 
 	func _onClicked() -> void:
-		Event15Manager.getInstance().showPopup()  # TODO(GĐ3): ShopModule.cmdSendShopInfo(SHOP_FISHY_BANK) first
+		Event15Manager.getInstance().showPopupWithShopInfo()
 
 	func onBtnClicked(_sender = null) -> void:
 		_onClicked()

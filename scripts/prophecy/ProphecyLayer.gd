@@ -4,8 +4,7 @@
 ## gifts hint of the pack (the gacha gift, the point per roll, the event tokens a payment gives), the roll (the stick
 ## box shakes, the result popup), the stick rewards fly to the resources / the inventory, then the tokens fly to the
 ## milestones and the milestone rewards pop out (InboxRewardLayer), the tutorial on the first open.
-## TODO(GĐ3): the pay channels panel (ProphecyPaymentChannel / Event15ChannelPanel: hidden), the shop token rate and
-## the exchange currency icon (ShopModuleData pay packs, ExchangeItemBehavior).
+## TODO: the exchange currency icon of the gifts hint (addCurrencyIcon: ExchangeItemBehavior is not ported).
 class_name ProphecyLayer
 extends PopupBehavior
 
@@ -66,7 +65,7 @@ var _layoutProphecyPoint: Control
 var _imgPoint: Control
 var _txtPointPerRoll: Label
 var _nodePayment: Control
-var _layoutChannel: Control
+var _layoutChannel: ProphecyWidgets.PaymentChannel = null
 var _layoutHelp: Control
 var _layoutBack: Control
 var _txtRollTodayCount: Node
@@ -119,7 +118,6 @@ func _build() -> void:
 	_imgPoint = _own("_imgPoint")
 	_txtPointPerRoll = _own("_txtPointPerRoll")
 	_nodePayment = _own("_nodePayment")
-	_layoutChannel = _own("_layoutChannel")
 	_layoutHelp = _own("_layoutHelp")
 	_layoutBack = _own("_layoutBack")
 	_txtRollTodayCount = _own("_txtRollTodayCount")
@@ -152,6 +150,10 @@ func _build() -> void:
 	EventUiUtils.adopt(_glowGachaGift, _own("_glowGachaGift"))
 	_glowProphecyPoint = ProphecyWidgets.RewardGlow.new()
 	EventUiUtils.adopt(_glowProphecyPoint, _own("_glowProphecyPoint"))
+	var channelHolder := _own("_layoutChannel") as Control
+	if channelHolder:
+		_layoutChannel = ProphecyWidgets.PaymentChannel.new()
+		_layoutChannel.adoptLayout(channelHolder)
 	_resultPopup = ProphecyPopups.ResultPopup.new()
 	EventUiUtils.adopt(_resultPopup, _own("_resultPopup"))
 	_resultPopup.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -248,10 +250,11 @@ func _onBtnCloseClicked() -> void:
 	_checkToClose()
 
 
-## ProphecyPaymentChannel.loadChannels: the shop channels are not ported (one default channel, the panel hidden)
+## the pay channels of the SHOP_PROPHECY shop (the layer is their delegate)
 func _initNodePayment() -> void:
 	if _layoutChannel:
-		_layoutChannel.visible = false
+		_layoutChannel.setDelegate(self)
+		_layoutChannel.loadChannels()
 
 
 func _onGachaBoxClicked() -> void:
@@ -658,9 +661,12 @@ func onSelectChannel(channel: int) -> void:
 	_nodePay.setChannel(channel)
 
 
-## the channels panel shows with 2+ channels (the shop is not ported: hidden)
+## the channels panel shows with 2+ channels
 func updateChannelPanelVisible() -> void:
-	EventUiUtils.playTimeline(self, "HideChannels")
+	if _layoutChannel and _layoutChannel.getChannelCnt() > 1:
+		EventUiUtils.playTimeline(self, "ShowChannels")
+	else:
+		EventUiUtils.playTimeline(self, "HideChannels")
 
 
 func onSelectPriceId(_priceId: int, _realPrice: float = 0) -> void:
@@ -735,7 +741,7 @@ func updateBonusToken() -> void:
 	if not price:
 		_relayoutBonusItem([_layoutGachaGift, _layoutProphecyPoint])
 		return
-	var rate := 1.0  # TODO(GĐ3): ShopModuleData.getTokenRate(channel)
+	var rate := ShopModuleData.getInstance().getTokenRate(_nodePay.getChannel())
 	var tokens := Event15Popup.getListTokenEvent(price)
 	var ignoreNerfToken := [ItemConstants.ITEM_ID.GOLD, ItemConstants.ITEM_ID.GEM, ItemConstants.ITEM_ID.MEMBER_SHIP_TOKEN, -1]
 	if tokens.is_empty():
@@ -756,7 +762,7 @@ func updateBonusToken() -> void:
 			_hintDelegate.showItemHintAtNode(itemId, 0, sender, 20))
 		_tokens.append(item)
 		_layoutGiftsHint.add_child(item)
-	# addCurrencyIcon: TODO(GĐ3) the shop pay pack value (ExchangeItemBehavior)
+	# addCurrencyIcon: TODO the currency exchange icon (ExchangeItemBehavior is not ported)
 	_relayoutBonusItem([_layoutGachaGift, _layoutProphecyPoint] + _tokens)
 
 

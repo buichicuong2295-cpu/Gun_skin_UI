@@ -1,6 +1,6 @@
 ## Event30Manager — ported from src/game/event/event30/Event30Manager.js
 ## (fakeData / fakeTurn dev helpers are in tests/scene/test_event30.gd)
-## TODO(GĐ3): PopupRuleManager.popupPayForToken (shop/offer), QuestModule.showQuestLayer, Event30QuickPlayEffect
+## TODO(GĐ3): PopupRuleManager.popupPayForToken (shop/offer), Event30QuickPlayEffect
 ## (class is not defined anywhere in client_master either).
 class_name Event30Manager
 extends RootEventManager
@@ -61,7 +61,7 @@ func showPopupOutOfToken() -> void:
 		var p = getPopup()
 		if p:
 			p.hide_popup()
-		# TODO(GĐ3): QuestModule.showQuestLayer()
+		QuestModule.getInstance().showQuestLayer()
 	)
 
 

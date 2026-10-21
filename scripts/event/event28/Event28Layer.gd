@@ -3,7 +3,7 @@
 ## then the intro (gift bubbles pop, the map scrolls) and the grand prize choice; a turn spends tokens, the train
 ## visits the rewarded stations, the dropped gifts fly to the centre, then the result popup. All stations claimed:
 ## the reset layer (pay gems to play the map again). Ranking phase: only the ranking popup.
-## TODO(GĐ3): shop (gold / token bars), PopupRuleManager.popupPayForToken, game.userData.addItemsToInventory.
+## TODO(GĐ3): PopupRuleManager.popupPayForToken, game.userData.addItemsToInventory.
 class_name Event28Layer
 extends BaseNode
 
@@ -146,7 +146,7 @@ func hideTip() -> void:
 
 
 func showShop() -> void:
-	PopupManager.showPopupUnavailable()  # TODO(GĐ3): ShopModule.openShop(SHOP_GOLD)
+	ShopModule.getInstance().openShop(ShopConstant.SHOP_TYPE.SHOP_GOLD)
 
 
 # ──────────────────────── tutorial / grand prize choice ────────────────────────

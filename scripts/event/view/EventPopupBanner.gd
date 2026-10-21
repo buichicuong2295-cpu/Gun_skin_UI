@@ -391,7 +391,7 @@ class Banner extends BaseNode:
 			EID.EVENT_01:
 				AccumulatePayModule.getInstance().checkAndShowEvt01Popup()
 			EID.EVENT_15:
-				Event15Manager.getInstance().showPopup()  # TODO(GĐ3): after the SHOP_FISHY_BANK shop info
+				Event15Manager.getInstance().showPopupWithShopInfo()
 			EID.EVENT_16:
 				Event16Manager.getInstance().showEventLayer()
 			EID.EVENT_22:

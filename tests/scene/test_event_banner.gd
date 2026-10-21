@@ -70,6 +70,17 @@ func run() -> int:
 
 	# ── play: the event opens, the popup hides without its callback ──
 	bP._onBtnPlayClicked()
+	var shop := StreamPeerBuffer.new()  # an empty SHOP_PROPHECY shop info: the layer opens
+	shop.big_endian = true
+	for v in [[8, 0], [16, PacketId.SHOP_INFO], [8, 0], [8, ShopConstant.SHOP_TYPE.SHOP_PROPHECY], [8, 0], [8, 0], [8, 1],
+			[8, 0], [32, 1], [8, 0]]:
+		if v[0] == 8:
+			shop.put_8(v[1])
+		elif v[0] == 16:
+			shop.put_16(v[1])
+		else:
+			shop.put_32(v[1])
+	ShopModule.getInstance().onGameMessage(PacketId.SHOP_INFO, shop.data_array)
 	await get_tree().create_timer(0.8).timeout
 	_check("popup closed", not is_instance_valid(popup) or not popup.is_inside_tree())
 	_check("no hide callback", not hidden[0])

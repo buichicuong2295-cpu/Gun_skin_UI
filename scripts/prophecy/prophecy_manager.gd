@@ -1,8 +1,9 @@
 ## ProphecyManager — ported from src/game/prophecy/ProphecyManager.js (+ network/ProphecyNetworkHandler.js as the
 ## inner Network). The daily fortune sticks: info / pay gem / roll / change buff (protobuf prophecy.*), the layer,
 ## the lobby feature icon. The theme resources ship with the build (no ResourceDownloader / LoaderJS groups).
-## TODO(GĐ3): the shop (ShopModule SHOP_PROPHECY info, the pay channels, PaymentQuickPayAPI, onPaySuccess from the
-## shop); EventCycleHintRefreshManager (wait for the next cycle: the icon only hides when the event ends).
+## The shop: its own SHOP_PROPHECY shop data (checkShopResponse), asked with the info and before the layer;
+## ShopModule calls onPaySuccess(gross) after a purchase.
+## TODO: EventCycleHintRefreshManager (wait for the next cycle: the icon only hides when the event ends).
 class_name ProphecyManager
 extends RootEventManager
 
@@ -12,6 +13,7 @@ const VIEW_NAME := "ProphecyLayer"
 static var _instance: ProphecyManager = null
 
 var _loadedTheme := 0
+var _shopData := ShopModuleData.new()  # SHOP_PROPHECY channels / packs
 
 
 static func getInstance() -> ProphecyManager:
@@ -49,6 +51,7 @@ func onInfoResponse(response: Dictionary) -> void:
 	var themeBefore := getData().getTheme()
 	getData().updateFromResponse(response)
 	var themeChanged := themeBefore != getData().getTheme()
+	ShopModule.getInstance().cmdSendShopInfo(ShopConstant.SHOP_TYPE.SHOP_PROPHECY)
 	var icon = getIcon()
 	if not themeChanged and icon:
 		icon.refreshReddot()
@@ -172,8 +175,25 @@ func hasRemainRollTimeToday() -> bool:
 	return _data.hasRemainRollTimeToday()
 
 
-## one layer on the running scene (shown again with the fresh data when it is kept)
+## ShopModule: the SHOP_PROPHECY shop info is mine
+func checkShopResponse(cmd) -> bool:
+	if cmd.paymentType == ShopConstant.SHOP_TYPE.SHOP_PROPHECY:
+		_shopData.parseResponse(cmd)
+		return true
+	return false
+
+
+func getShopData() -> ShopModuleData:
+	return _shopData
+
+
+## the layer after the SHOP_PROPHECY shop info (the pay channels / packs)
 func showView(closeCallback: Callable = Callable(), parent: Node = null) -> void:
+	ShopModule.getInstance().cmdSendShopInfo(ShopConstant.SHOP_TYPE.SHOP_PROPHECY, func(): _showLayer(closeCallback, parent))
+
+
+## one layer on the running scene (shown again with the fresh data when it is kept)
+func _showLayer(closeCallback: Callable = Callable(), parent: Node = null) -> void:
 	if parent == null:
 		parent = PopupManager.getParentForPopup()
 	if parent == null:

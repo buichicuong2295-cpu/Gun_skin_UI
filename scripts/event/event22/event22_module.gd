@@ -1,6 +1,5 @@
 ## Event22Module — ported from src/game/event/event22/Event22Module.js
 ## (fakeData / genExchangeGifts dev helpers live in tests/scene/test_event22.gd)
-## TODO(GĐ3): out-of-token "buy" (ShopModule.cmdSendShopInfo(SHOP_GOLD) + SHOP_SHOW_SHOP), QuestModule.showQuestLayer.
 class_name Event22Module
 extends RefCounted
 
@@ -87,12 +86,12 @@ func showPopupOutOfToken() -> void:
 	popup.setBtnFontSize(28)
 	popup.setStringYes(Localization.text("TXT_BUY_MORE"))
 	popup.setStringNo(Localization.text("TXT_FIND_MORE"))
-	popup.setYesFunc(func(): PopupManager.showPopupUnavailable())  # TODO(GĐ3): gold shop
+	popup.setYesFunc(func(): ShopModule.getInstance().openShop(ShopConstant.SHOP_TYPE.SHOP_GOLD))  # cmdSendShopInfo(SHOP_GOLD) + SHOP_SHOW_SHOP
 	popup.setNoFunc(func():
 		var p = getPopup()
 		if p:
 			p.hide_popup()
-		# TODO(GĐ3): QuestModule.showQuestLayer()
+		QuestModule.getInstance().showQuestLayer()
 	)
 
 

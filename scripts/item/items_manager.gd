@@ -150,7 +150,7 @@ static func getFindMoreFunc(fromFeature: int, itemId: int) -> Callable:
 		FF.EVENT_01:
 			return func(): AccumulatePayModule.getInstance().checkAndShowEvt01Popup()
 		FF.EVENT_15:
-			return func(): Event15Manager.getInstance().showPopup()  # TODO(GĐ4): after ShopModule SHOP_FISHY_BANK info
+			return func(): Event15Manager.getInstance().showPopupWithShopInfo()
 		FF.EVENT_16:
 			return func(): Event16Manager.getInstance().showEventLayer()
 		FF.EVENT_27:

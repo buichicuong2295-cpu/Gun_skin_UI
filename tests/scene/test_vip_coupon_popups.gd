@@ -42,6 +42,8 @@ func run() -> int:
 	await get_tree().create_timer(1.6).timeout
 	var scene := get_tree().current_scene
 	var lobby := scene as LobbyLayer
+	var info := lobby.getExtendInfo()
+	_check("tags: membership + 3 VIP", info != null and info.getTags().size() == 4 and info.getIconByTag(UserNodeInfo.Tag.TYPE.VIP_GOLD) != null)
 	var noti := scene.get_node_or_null(PopupNotiExpiredVipCoupon.POPUP_NAME) as PopupNotiExpiredVipCoupon
 	_check("expired coupon popup", noti != null)
 	_check("once per user", not PopupNotiExpiredVipCoupon.canShow())
@@ -54,7 +56,9 @@ func run() -> int:
 	await _shot("vip_coupon_claim")
 	if claim:
 		claim.toClose()
-		await get_tree().create_timer(0.8).timeout
+		await get_tree().create_timer(0.4).timeout
+		await _shot("vip_coupon_fly")
+		await get_tree().create_timer(1.0).timeout  # (flies to the gold VIP tag: 0.35 s + 0.5 s)
 	_check("claim -> the VIP popup", scene.get_children().any(func(c): return c is VipPopup))
 	_check("claim popup once per expiry", lobby.getFuncsQueue().is_empty())
 	ItemVipCoupon.getInstance().setCouponNew([])

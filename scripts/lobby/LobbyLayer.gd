@@ -75,6 +75,7 @@ func _ready() -> void:
 	_initAvatar()
 	_initWheel()
 	_initStreakIcon()
+	_initExtendInfo()
 	refresh()
 	_addBroadcastLayer()
 	EventBus.addListenerToNode(self, MailConstants.EVENT_REFRESH_RED_DOT, func(_v): refreshReddotInbox())
@@ -312,6 +313,24 @@ func removeTips(fromDesNode: Control = null) -> void:
 var _streakIcon: StreakFireIcon = null
 
 
+## _initExtendInfo: the membership / VIP tags under my name (0.9, at (68, 0.87 h) of _layoutUserExtendInfo, y up)
+var _extendInfo: UserNodeInfo = null
+
+
+func _initExtendInfo() -> void:
+	var layout: Control = ui("_layoutUserExtendInfo")
+	_extendInfo = UserNodeInfo.create()
+	_extendInfo.scale = Vector2.ONE * 0.9
+	_extendInfo.z_index = 1
+	layout.add_child(_extendInfo)
+	var h := layout.offset_bottom - layout.offset_top
+	_extendInfo.position = Vector2(68, h * (1 - 0.87))
+
+
+func getExtendInfo() -> UserNodeInfo:
+	return _extendInfo
+
+
 ## the layout's _streakIcon is a bare StreakFireIcon.tscn: a real StreakFireIcon takes its place; tap = the streak calendar
 func _initStreakIcon() -> void:
 	var holder := ui("_streakIcon") as Control
@@ -442,7 +461,10 @@ func _getItemDesNode(itemID: int) -> CanvasItem:
 			return ui("_btnMail")
 		IID.ENDLESS_BOSS_FLAME, IID.ENDLESS_BOSS_PEARL, IID.ENDLESS_BOSS_ENERGY, IID.NOC_INDEX_CANDLE:
 			return ui("_btnMinigame")
-		# TODO(GĐ4): GUILD_LEAGUE_SCORE -> the guild button, MEMBER_SHIP_TOKEN -> the membership tag (UserNodeInfo)
+		IID.MEMBER_SHIP_TOKEN:
+			var m = _extendInfo.get_node_or_null("MemberShipIcon") if _extendInfo else null
+			return m.getIconNode() if m else inventory
+		# TODO(GĐ4): GUILD_LEAGUE_SCORE -> the guild button
 	if eventOf.has(itemID):
 		var n = _eventMenu.getEventItem(eventOf[itemID]) if _eventMenu else null
 		return n if n else inventory
@@ -820,7 +842,6 @@ func _checkExpiredVipCoupon() -> void:
 
 
 ## checkPopupClaimCoupon: a new gold VIP coupon (once per coupon expiry) -> the claim popup, then the gold VIP popup
-## TODO(GĐ4): JS flies the popup to the gold VIP tag of the user info (UserNodeInfo, not ported): no fly here
 func checkPopupClaimCoupon() -> void:
 	var coupon = ItemVipCoupon.getInstance().getCouponById(ItemConstants.ITEM_ID.VIP_COUPON_GOLD)
 	if coupon == null or coupon.getMinExpiredSec() <= 0:
@@ -833,6 +854,10 @@ func checkPopupClaimCoupon() -> void:
 		var popup := VipClaimCouponPopup.show_(null, func():
 			VipManager.getInstance().showPopup(VipConstants.TYPE_GOLD, _checkFuncsQueue))
 		if popup:
+			var tag = _extendInfo.getIconByTag(UserNodeInfo.Tag.TYPE.VIP_GOLD) if _extendInfo else null
+			if tag:
+				var n: Control = tag.getIconNode()
+				popup.setPositionTo(n.get_global_transform_with_canvas() * (n.size * 0.5))
 			popup.setGift(ItemGiftData.create(ItemConstants.ITEM_ID.VIP_COUPON_GOLD, 1))
 		else:
 			_checkFuncsQueue(), true)

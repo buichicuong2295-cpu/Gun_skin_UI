@@ -94,6 +94,8 @@ func _build() -> void:
 	if glow:
 		var t := glow.create_tween().set_loops()
 		t.tween_property(glow, "rotation_degrees", 360.0, 12.0).as_relative()
+	if boardClass == "FestivalFishBoard":
+		_adjustFestival()
 
 
 ## one captured Cocos node -> Control; Cocos position is the anchor point, y up, in the parent's content
@@ -165,7 +167,10 @@ func _makeText(n: Dictionary) -> Label:
 
 # ──────────────────────── Data ────────────────────────
 
-func setIsMe(v: bool) -> void: _isMe = v
+func setIsMe(v: bool) -> void:
+	_isMe = v
+	if v and boardClass == "FestivalFishBoard":
+		_checkFestivalFruit()
 func setUserId(id: int) -> void: _userId = id
 func setHordeId(id: int) -> void: _hordeId = id
 func getLifeTime() -> float: return _lifeTime
@@ -316,3 +321,127 @@ func getBonusWidget() -> BoardBonusWidget:
 
 func getHighlightGold() -> BoardBonusWidget.HighlightGold:
 	return _nodeHighlightGold
+
+
+# ──────────────────────── FestivalFishBoard (board/FestivalFishBoard.js, Event16 themes) ────────────────────────
+
+var _attachedItemData: RewardItemData = null
+var _hasFruit := false
+
+
+## the item shown on the board that flies to its event icon afterwards (RoomScene._checkCollectTokenFromBoss)
+func getAttachedItemData() -> RewardItemData:
+	return _attachedItemData
+
+
+func setAttachedItemData(v: RewardItemData) -> void:
+	_attachedItemData = v
+
+
+## the theme's title, the avatar / name / reward places of the theme (captured with no theme: title empty, avatar at 0)
+func _adjustFestival() -> void:
+	if _board == null:
+		return
+	var mgr := Event16Manager.getInstance()
+	var cfg := mgr.getConfig()
+	var T := Event16Constants.THEME
+	var theme := mgr.getTheme()
+	var b := _board.size
+	var title: TextureRect = _roles.get("_title")
+	if title:
+		title.texture = mgr.getFrame(cfg.getCatchE16FishTitle())
+		if title.texture:
+			title.size = title.texture.get_size()
+			title.pivot_offset = title.size * 0.5
+		_placeByPercent(title, Vector2(0.5, 0.1) if theme == T.FALL else Vector2(0.5, 0.25) if theme == T.LOVE else Vector2(0.5, 0.22))
+	var av: Control = _roles.get("_avatar")
+	if av:
+		var pp := cfg.getAvatarPosPercent()
+		av.position = Vector2(b.x * pp.x, b.y * (1.0 - pp.y))
+		if theme == T.QIXI_FESTIVAL and _avatarNode:
+			_avatarNode.adaptWithSize(110, 110)
+		elif theme == T.LAC_VIET and _avatarNode:
+			_avatarNode.adaptWithSize(130, 130)
+	var namePct := Vector2(0.53, 0.6)
+	match theme:
+		T.LABOUR: namePct = Vector2(0.53, 0.5)
+		T.SUMMER: namePct = Vector2(0.5, 0.63)
+		T.MID_AUTUMN: namePct = Vector2(0.5, 0.52)
+		T.HALLOWEEN: namePct = Vector2(0.45, 0.575)
+		T.FALL: namePct = Vector2(0.5, 0.47)
+		T.LOVE: namePct = Vector2(0.5, 0.56)
+		T.QIXI_FESTIVAL: namePct = Vector2(0.5, 0.45)
+		T.LAC_VIET: namePct = Vector2(0.5, 0.55)
+	var tn: Control = _roles.get("_textName")
+	var tr: Control = _roles.get("_textReward")
+	if tn:
+		_placeByPercent(tn, namePct)
+		if tr:
+			tr.position = tn.position + tn.pivot_offset - tr.pivot_offset + Vector2(0, 50)  # name.y - 50 (Cocos)
+	if theme in [T.FALL, T.LAC_VIET]:
+		_board.position.y = size.y * (1.0 - 0.65) - _board.pivot_offset.y
+	elif theme == T.QIXI_FESTIVAL:
+		_board.position.y = size.y * (1.0 - 0.57) - _board.pivot_offset.y
+
+
+## UIUtils.setPositionByPercent inside the board (Cocos percent, y up)
+func _placeByPercent(c: Control, pct: Vector2) -> void:
+	var b := _board.size
+	c.position = Vector2(b.x * pct.x, b.y * (1.0 - pct.y)) - c.pivot_offset
+
+
+## my board: the fruit dropped with this catch (now, or when EVENT16_FRUIT_DROP arrives)
+func _checkFestivalFruit() -> void:
+	var drop := Event16Data.getInstance().getDropFruitInfo()
+	if drop:
+		_addFruitSprite(drop)
+	else:
+		EventBus.addListenerToNode(self, Event16NetworkHandler.EVENT16_FRUIT_DROP, func(d):
+			Event16Data.getInstance().getDropFruitInfo()
+			if d is RewardItemData:
+				_addFruitSprite(d))
+
+
+## the fruit (RewardItem: icon, amount, light) under the reward text; it shrinks away when the board leaves
+func _addFruitSprite(drop: RewardItemData) -> void:
+	if _hasFruit or _board == null:
+		return
+	_hasFruit = true
+	setAttachedItemData(drop)
+	var mgr := Event16Manager.getInstance()
+	var node := Control.new()
+	node.name = "_imgFruit"
+	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var light := TextureRect.new()
+	light.texture = ResMgr.getFrame("wheel_eff_congrate2.png")
+	light.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if light.texture:
+		light.size = light.texture.get_size() * 1.2 * 0.6
+		light.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		light.position = -light.size * 0.5
+		light.pivot_offset = light.size * 0.5
+		light.create_tween().set_loops().tween_property(light, "rotation_degrees", 360.0, 6.0).as_relative()
+	node.add_child(light)
+	var icon := TextureRect.new()
+	icon.texture = mgr.getFrame(ItemUtils.getItemImage(drop.getID()))
+	if icon.texture == null:
+		icon.texture = mgr.getFrame(Event16Constants.getFruitImageFromId(drop.getID()))
+	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	icon.size = Vector2(120, 120)  # RewardItem.DESIGN_SIZE
+	icon.position = -icon.size * 0.5
+	node.add_child(icon)
+	var amount := Utility.createText("x" + MeowUtils.formatNumber(drop.getAmount(), 9, true), 40)
+	amount.position = Vector2(-amount.get_minimum_size().x * 0.5, 50 - amount.get_minimum_size().y * 0.5)  # setDy(50)
+	node.add_child(amount)
+	_board.add_child(node)
+	var tr: Control = _roles.get("_textReward")
+	var y := -50.0
+	match Event16Manager.getInstance().getTheme():
+		Event16Constants.THEME.LAC_VIET: y = -70
+		Event16Constants.THEME.FALL: y = -100
+	node.position = Vector2((tr.position.x + tr.pivot_offset.x) if tr else _board.size.x * 0.5, _board.size.y - y)
+	var t := node.create_tween()
+	t.tween_interval(_lifeTime)
+	t.tween_property(node, "scale", Vector2.ZERO, 0.1)

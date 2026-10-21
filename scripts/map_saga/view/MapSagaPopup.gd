@@ -2,7 +2,6 @@
 ## Map saga overview: the map picture (scrolls, starts at the bottom) with one MapSagaButton per map on the
 ## designer's _posMap* markers. First visit plays the paper-unroll animation.
 ## The ccui.ScrollView becomes a ScrollList holding _imgBgr (cc2gd rule 9).
-## TODO(GĐ2): Pegasus.broadcast.
 class_name MapSagaPopup
 extends PopupBehavior
 
@@ -41,6 +40,7 @@ func _ready() -> void:
 	_syncData()
 	EventBus.addListenerToNode(self, MapSagaConstants.EVENT_NAME.UNLOCK_CONDITION, onUnlockCondition)
 	MapSagaModule.getInstance().setPopup(self)
+	PegasusBroadcast.broadcast()
 
 
 ## onExit

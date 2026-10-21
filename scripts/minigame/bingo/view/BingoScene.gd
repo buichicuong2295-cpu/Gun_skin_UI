@@ -3,7 +3,6 @@
 ## numbers one by one (each dish hops along the plates and flies to the tickets that have it), "wait" with 2 of 3,
 ## the tickets with all 3 share the pot (coins fly to the winners, crown, "Thắng +N").
 ## Children of _imgLayer use Cocos points of _imgLayer (y up) through _lp().
-## TODO(GĐ2): Pegasus.broadcast
 ## TODO(GĐ4): GuiConfirmAction (quit / cannot quit / cannot bet use the common confirm / inform popups)
 class_name BingoScene
 extends BaseNode
@@ -224,6 +223,7 @@ func _ready() -> void:
 func onEnter() -> void:
 	instance = self
 	Sound.playMusic(SoundEffects.soundMusic_bingo_bgm, true)
+	PegasusBroadcast.broadcast()
 	if enteredCallback.is_valid():
 		var cb := enteredCallback
 		enteredCallback = Callable()

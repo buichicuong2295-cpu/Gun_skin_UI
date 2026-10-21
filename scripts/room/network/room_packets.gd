@@ -387,6 +387,19 @@ const USE_ITEM := {"SUCCESS": 1, "SUCCESS_2": 2, "SUCCESS_3": 3, "FAIL": -1, "FA
 
 
 ## CmdSendIngameUseItem (1008): source 0 = tap, 1 = auto use
+## RatingRequest (INGAME_RATING): rated / liked or not
+class RatingRequest extends OutPacket:
+	var ratingType := 0
+	var isAccepted := false
+
+	func getId() -> int:
+		return PacketId.INGAME_RATING
+
+	func writeData() -> void:
+		putInt(ratingType)
+		putByte(1 if isAccepted else 0)
+
+
 ## NumBotRequest (BOT_NUM): how many client bots sit in my room
 class NumBotRequest extends OutPacket:
 	var botNum := 0
@@ -801,7 +814,7 @@ class IngameSkillUpdateResponse extends InPacket:
 		value = getDouble()
 
 
-## LionBossInfoResponse (LION_BOSS_INFO): the record and how often the owner sends the AOE (gifts not read)
+## LionBossInfoResponse (LION_BOSS_INFO): the record, how often the owner sends the AOE, the gifts of a lion board
 class LionBossInfoResponse extends InPacket:
 	var record := 0.0
 	var timeSendAOE := 1.0

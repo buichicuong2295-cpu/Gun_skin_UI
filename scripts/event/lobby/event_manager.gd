@@ -154,10 +154,14 @@ func getEventDataById(eventId: int) -> RootEventData:
 			return Event30Manager.getInstance().getData()
 		EID.EVENT_24:
 			return Event24Manager.getInstance().getData()
+		EID.EVENT_25:
+			return Event25Data.getInstance()
 		EID.EVENT_28:
 			return Event28Manager.getInstance().getData()
 		EID.EVENT_31:
 			return Event31Data.getInstance()
+		EID.EVENT_16:
+			return Event16Data.getInstance()
 	return null
 
 
@@ -195,6 +199,8 @@ func getEventDataByTokenId(tokenId: int) -> RootEventData:
 			return Event28Manager.getInstance().getData()
 		IID.EVENT_31_TOKEN:
 			return Event31Data.getInstance()
+		IID.EVENT16_FRUIT_BASKET:
+			return Event16Data.getInstance()
 	return null
 
 
@@ -216,5 +222,6 @@ func getEventNameByToken(tokenId: int):
 		IID.EVENT_34_TOKEN: return Localization.text("TXT_EVENT34")
 		IID.EVENT_31_TOKEN: return Localization.text("TXT_EVENT31")
 		IID.EVENT_33_TOKEN, IID.EVENT_33_SUB_TOKEN: return Localization.text("TXT_EVENT33")
-	# TODO: EVENT16_FRUIT_BASKET (Event16 config), EVENT_27/32_TOKEN, EVENT_35_TOKEN (theme name keys)
+		IID.EVENT16_FRUIT_BASKET: return Event16Manager.getInstance().getConfig().getEventName()
+	# TODO: EVENT_27/32_TOKEN, EVENT_35_TOKEN (theme name keys)
 	return null

@@ -54,6 +54,9 @@ func getAnimation() -> Array: return _animation
 func getFishType() -> int: return _fishType
 func isSkinDefault() -> bool: return _isSkinDefault
 func getSpineFile() -> String: return _spineFile
+## the secret skin item of this skin (-1 = none)
+func getSecretId() -> int: return int(data.get("secretId", -1)) if data.get("secretId") != null else -1
+func hasSecretSkin() -> bool: return getSecretId() > 0
 
 
 func addAttribute(type: int, value: float) -> void:

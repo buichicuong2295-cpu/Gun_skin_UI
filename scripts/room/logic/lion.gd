@@ -276,8 +276,9 @@ func deActiveShock() -> void:
 
 ## Lion.performEffectCatch: bubble pop, then it flies to the destination keeping its size and staying alive
 ## (the flight to the extra gun slot)
-func performEffectCatch(destination: Vector2, reward: float, to_view: Callable, callback: Callable = Callable(), timeSpeed: float = 1.0) -> void:
-	loadCatchBubble(reward)
+func performEffectCatch(destination: Vector2, reward: float, to_view: Callable, callback: Callable = Callable(), timeSpeed: float = 1.0,
+		canon: GuiUserInRoom = null, fromBomb: bool = false) -> void:
+	loadCatchBubble(reward, canon, fromBomb)
 	if spriteBubble and spriteBubble.texture and spriteFish and spriteFish.texture:
 		var fsize := spriteFish.texture.get_size() * spriteFish.scale.abs()
 		var bubbleScale := maxf(floorf(fsize.x), floorf(fsize.y)) / spriteBubble.texture.get_size().x

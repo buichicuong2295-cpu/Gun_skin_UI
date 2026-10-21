@@ -1,8 +1,9 @@
 ## MapSagaInfoPopup — ported from src/game/map-saga/view/info/MapSagaInfoPopup.js (layout Ccs.MapSagaPopupInfo)
 ## Map story, unlock conditions (MapSagaQuestMilestone), membership requirement and the map's fishes (FishCell);
 ## next / previous browse the available maps. Both ccui.ScrollViews are ScrollLists (cc2gd rule 9).
-## TODO(GĐ2): DragonPalacePersonalRecordPanel (doExtendAction), _txtNote HtmlText, membership popup,
-##            MapSagaPopup.unlockMap after an unlock.
+## An unlocked dragon palace shows the "King of the sea" record panel (doExtendAction).
+## TODO(GĐ3): membership popup (MemberShipModule.showPopup); MapSagaPopup.unlockMap after an unlock.
+## (_txtNote / _addTextNoteMapDragon is commented out in the JS.)
 class_name MapSagaInfoPopup
 extends PopupBehavior
 
@@ -169,6 +170,33 @@ func setMapInfo(info: MapSagaBase) -> void:
 	setConditions(info.getConditions(), info.isUnlocked())
 	setFishes()
 	syncBtnState()
+	doExtendAction()
+
+
+func doExtendAction() -> void:
+	if _info.getMapId() == RoomConstants.ROOM_TYPE.DRAGON_PALACE:
+		_addPersonalRecordPanelMapDragon()
+
+
+var _personalRecordPanel: MapSagaPersonalRecordPanel = null
+
+
+## DragonPalaceInfoPopup._addPersonalRecordPanelMapDragon: an unlocked dragon palace (no quest frame) shows the
+## "King of the sea" record under the description; the fish list gives it the room
+func _addPersonalRecordPanelMapDragon() -> void:
+	if (ui("_imgFrameQuest") as Control).visible:
+		return
+	var popup: Control = ui("_imgPopup")
+	var x := popup.size.x * 0.53
+	var y := UIUtils.getCocosY(ui("_imgFrameDescription")) - 30
+	_personalRecordPanel = MapSagaPersonalRecordPanel.create()
+	_personalRecordPanel.name = "_personalRecordPanel"
+	popup.add_child(_personalRecordPanel)
+	UIUtils.setCocosPosition(_personalRecordPanel, Vector2(x, y))
+	var height := _personalRecordPanel.getHeight()
+	var fish: Control = ui("_scrollViewFish")
+	UIUtils.setCocosY(fish, y - height - 5)
+	UIUtils.setCocosHeight(fish, fish.size.y - height - 5)
 
 
 func setConditions(conditions: Array, isDone: bool) -> void:

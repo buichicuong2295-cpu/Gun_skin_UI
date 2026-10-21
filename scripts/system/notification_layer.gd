@@ -356,6 +356,19 @@ func addNotifyWithWidget(widget: Node) -> NotificationItem:
 	return item
 
 
+## notifyMapSagaProgress(mapId, condition): "Map saga: <map>" over the map's first quest row (MapSagaQuestMilestone)
+func notifyMapSagaProgress(mapId: int, condition: MapSagaCondition) -> NotificationItem:
+	var sprite := MapSagaQuestMilestone.create()
+	sprite.setInfo(mapId, condition)
+	sprite.scale = Vector2.ONE * 0.8
+	var item := getItem()
+	item.setType(NotificationItem.TYPE_ONE_IMAGE)
+	item.setMessage(Localization.text("map_saga") + ": " + MapSagaUtils.getMapName(mapId))
+	item.setOneSpriteCenter(sprite)
+	addItem(item)
+	return item
+
+
 func notifyWithOneAvatar(message: String, avatar: String) -> NotificationItem:
 	return notifyWithOneSprite(message, Avatar.create(avatar, Avatar.AVATAR_TYPE_SQUARE))
 

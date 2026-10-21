@@ -1,6 +1,6 @@
 ## FishCell — ported from src/game/fish-lib/view/FishCell.js (built in code like the JS ccui.Widget)
 ## Zero-size node whose origin is the cell centre (Cocos widget anchor 0.5): position / scale it directly.
-## TODO(GĐ3): FishInfoLayer (info button), IN-market snake icon.
+## The info button opens FishInfoLayer. TODO(GĐ3): IN-market snake icon.
 class_name FishCell
 extends Control
 
@@ -183,7 +183,7 @@ func getNameColorByType() -> Color:
 func _onBtnInfoClicked() -> void:
 	if _fishConfigData == null:
 		return
-	PopupManager.showPopupUnavailable()  # TODO(GĐ3): FishInfoLayer
+	FishInfoLayer.showForFish(_fishConfigData)
 
 
 # ──────────────────────── Helpers ────────────────────────

@@ -5,7 +5,7 @@
 ## Children of pnlRoot use Cocos points of pnlRoot (y up).
 ## TODO(GĐ3): offers (MG03), ShopModule.resetFlags
 ## TODO(GĐ4): share image (btnCamera), notification layer
-## TODO(GĐ2): Pegasus.broadcast; fr.tracker.logDebugObj in _logNoWinner
+## TODO(GĐ2): fr.tracker.logDebugObj in _logNoWinner
 class_name LatCaScene
 extends BaseNode
 
@@ -113,6 +113,7 @@ func _ready() -> void:
 	if not is_inside_tree():
 		return
 	_layout()
+	PegasusBroadcast.broadcast()
 	if LatCaModule.getInstance().getData().getGemDailyReward() > 0:
 		showPopupLatCaDailyReward()
 	var eq = LatCaModule.getInstance().getListEquipment()

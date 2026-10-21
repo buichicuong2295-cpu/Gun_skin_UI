@@ -75,6 +75,7 @@ func _ready() -> void:
 	broadcast.name = "broadcastLayer"
 	add_child(broadcast)
 	Sound.playSoundEffect(SoundEffects.vao_game)  # _playEnterSound
+	PegasusBroadcast.broadcast()
 	_playMusic()
 	_room = RoomModule.getInstance()
 	_room.addDelegate(self)
@@ -1113,7 +1114,7 @@ func doCatchFishByBomb(fish: Fish, user: GuiUserInRoom, reward: float, delay: fl
 			return
 		fishManager.removeFish(fish)
 		fish.z_index = 3
-		fish.performEffectCatch(user.pointFrom, reward, toView, fish.queue_free)
+		fish.performEffectCatch(user.pointFrom, reward, toView, fish.queue_free, 1.0, user, true)
 		user.updateGold(reward))
 
 
@@ -1921,9 +1922,13 @@ func onResponseFire(res: Dictionary) -> void:
 	showExpEff(res["userId"], res["exp"], fish.getPos())
 	_checkAndAddParticleBigReward(reward, fish)
 	var fishType := fish.type
-	catchFish(user, fish, reward)
+	var board := catchFish(user, fish, reward)
+	if board and float(res.get("bonusPercent", 0)) > 0 and board.has_method(&"setBonusPercent"):
+		board.setBonusPercent(res["bonusPercent"], fishType)
 	if isMe:
 		onFishCaught(fishType)
+		if board and not board._hideCallback.is_valid():  # collectTokenFunction(tokenPos, board) when the board hides
+			board.setHideCallback(func(): if is_instance_valid(self): _checkCollectTokenFromBoss(board))
 	if fishType in [FT.THUNDER_CAT, FT.LION]:
 		return  # fishNotUpdateGoldRightNow: the skill / board brings the gold
 	if isMe and DragonGachaLayer.isDragonGacha(fishType):
@@ -1997,7 +2002,7 @@ func catchFish(user: GuiUserInRoom, fish: Fish, reward: float) -> ShareBoard:
 			_thunderCatBoardHordeIds[user.userInfo["userId"]] = fish.hordeId
 			(fish as ThunderCat).setCallback(func():
 				if is_instance_valid(fish) and is_instance_valid(user):
-					fish.performEffectCatch(user.pointFrom, reward, toView, fish.queue_free))
+					fish.performEffectCatch(user.pointFrom, reward, toView, fish.queue_free, 1.0, user))
 		T.DRAGON:
 			if user.userInfo:
 				cacheShareBoardHordeId(user.userInfo["userId"], fish.type, reward, fish.hordeId)
@@ -2025,7 +2030,7 @@ func catchFish(user: GuiUserInRoom, fish: Fish, reward: float) -> ShareBoard:
 ## fish.performEffectCatch(user, user.pointFrom, 1, reward) + setLocalZOrder(user.getLocalZOrder() + 1)
 func _flyToCannon(user: GuiUserInRoom, fish: Fish, reward: float) -> void:
 	fish.z_index = 3
-	fish.performEffectCatch(user.pointFrom, reward, toView, fish.queue_free)
+	fish.performEffectCatch(user.pointFrom, reward, toView, fish.queue_free, 1.0, user)
 
 
 ## game.DragonBoard.playSoundBoard(fishId): by the dragon palace board size of the fish
@@ -2125,6 +2130,7 @@ func spawnFish(fish_data: Dictionary) -> void:
 	_fishLayer.add_child(fish)
 	fish.setup(fish_data, getMapElementScale(), fishManager.currentTime)
 	fishManager.addToLiveFish(fish)
+	fish.appear()  # onFishAppear
 
 
 ## NetUtil.spawnNet: the net opens where the bullet hit; phoenix / fox (3 nets) / piranha pictures
@@ -2548,6 +2554,7 @@ func addRewardAfterAnimGacha(reward: float, isFromLion: bool = false) -> void:
 
 ## onFishCaught: counted bosses go to the session summary (MapSaga / tutorial hooks: TODO(GĐ2))
 func onFishCaught(fishType: int) -> void:
+	MapSagaModule.getInstance().onFishCaught(fishType)  # the aquarium / dragon palace quest progress
 	if RoomConstants.COUNTED_BOSSES.has(fishType):
 		FreemodeData.getInstance().catchFish(fishType, 1)
 		if myGun and myGun.gun:
@@ -2809,7 +2816,7 @@ func _doCatchFishByThunderCat(fish: Fish, user: GuiUserInRoom, reward: float, de
 			return
 		fishManager.removeFish(fish)
 		fish.z_index = 3
-		fish.performEffectCatch(user.pointFrom, reward, toView, fish.queue_free))
+		fish.performEffectCatch(user.pointFrom, reward, toView, fish.queue_free, 1.0, user))
 
 
 # ──────────────────────── Lion ────────────────────────
@@ -2887,7 +2894,7 @@ func _processLionCatchFish(fish: Fish, res: Dictionary) -> void:
 			board.setBonusPercent(res.get("bonusPercent", 0), fish.type)
 	else:
 		fishManager.removeFish(fish)
-		fish.performEffectCatch(_toLogicOf(lion), reward, toView, fish.queue_free, 3)
+		fish.performEffectCatch(_toLogicOf(lion), reward, toView, fish.queue_free, 3, user)
 	if isMe:
 		onFishCaught(fish.type)
 
@@ -2908,7 +2915,7 @@ func receiveLionAOE(userId: int, lionHordeId: int, deadFishList: Array) -> void:
 		if fish:
 			lion.earnGold(d["reward"])
 			fishManager.removeFish(fish)
-			fish.performEffectCatch(_toLogicOf(lion), d["reward"], toView, fish.queue_free)
+			fish.performEffectCatch(_toLogicOf(lion), d["reward"], toView, fish.queue_free, 1.0, user)
 
 
 ## onLionBoardResponse(userId, reward) (BOARD_INFO LION): the lion's total to the owner, minus the gachas it paid
@@ -3523,11 +3530,26 @@ func _initFeatureLayout() -> void:
 ## _initComponentsLayoutLeft: my icons in the column (the other modules add theirs with addFeatureNode)
 ## TODO: offer container, Event14/15/16/35, lucky star, guild quest icons (their modules)
 func _initComponentsLayoutLeft() -> void:
+	addEvent16Icon()
 	addIconQuest()
 	LuckyStarManager.getInstance().addRoomIcon(self)  # addIconLuckyStar
 
 
 var iconQuest: QuestIcon = null
+var _iconEvent16: Event16Item = null
+
+
+## addEvent16Icon: the festival fruits icon in the column while the event runs (its countdown, its red dot)
+func addEvent16Icon() -> void:
+	var data := Event16Data.getInstance()
+	if not data.isAvailable() or _iconEvent16:
+		return
+	_iconEvent16 = Event16Item.new()
+	_iconEvent16.scale = Vector2.ONE * 0.75
+	_iconEvent16.setTime(data.getTimeLeft())
+	_iconEvent16.setRedDotVisible(data.hasReddot())
+	_iconEvent16.name = "_iconEvent16"
+	addFeatureNode(_iconEvent16)
 
 
 func addIconQuest() -> void:
@@ -4008,6 +4030,29 @@ func getDesNode(itemID: int) -> CanvasItem:
 	if itemID == UnlockFeatureData.FEATURE_ID.QUEST:
 		return iconQuest
 	return myGun.avatar if myGun else null
+
+
+## _checkCollectTokenFromBoss(board): the Event16 fruit shown on my boss board flies to the Event16 icon
+func _checkCollectTokenFromBoss(board: ShareBoard) -> void:
+	if board == null or not board.has_method(&"getAttachedItemData"):
+		return
+	var attached: RewardItemData = board.getAttachedItemData()
+	if attached and Event16Constants.isFruitId(attached.getID()):
+		_collectEvent16Fruit(attached)
+
+
+## _collectEvent16Fruit: amount fruit icons (the theme's) fly to the event icon of the feature column, which pulses
+func _collectEvent16Fruit(drop: RewardItemData) -> void:
+	if TutorialData.getInstance().inTutorial() or drop == null:
+		return
+	Event16Data.getInstance().getDropFruitInfo()  # clear it once more
+	var tex := Event16Manager.getInstance().getFrame(Event16Constants.getFruitImageFromId(drop.getID()))
+	if tex == null:
+		return
+	var from := WIN * 0.5
+	var to := _cocosWorldOf(_iconEvent16) if is_instance_valid(_iconEvent16) else Vector2(WIN.x * 0.5, -100)
+	ActionUtils.collectItems(self, "AnimCollectFruit", [tex], int(drop.getAmount()), from, to,
+		func(): highlightEventIcon(_iconEvent16), 1, null, null, Callable(), Callable(), 0.0, Z_ORDER_ITEM_COLLECT)
 
 
 ## collectGuildLeagueTokens(amount, pos): up to 20 league score icons fly to my avatar, then "+N" (gold-coloured

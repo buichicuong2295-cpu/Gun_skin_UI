@@ -66,6 +66,39 @@ func run() -> int:
 	_check("aquarium button locked state", aqBtn._isLocked and (aqBtn.ui("_btnMap") as BaseButton).disabled)
 	await _shot("map_saga_lobby")
 
+	# trial map: the locked aquarium as the trial one -> the tooltip + the glow running around it
+	module.setTrialMapId(RT.AQUARIUM)
+	lobby._onBtnMapClicked(RT.AQUARIUM)
+	await get_tree().create_timer(0.6).timeout
+	lobby.updateTrialMap()
+	_check("trial tooltip + glow", lobby.ui("_imgToolTipTrial").visible and lobby._trialGlowEffect != null \
+		and lobby._trialGlowEffect.visible and lobby._trialGlowEffect._glowOut4 != null)
+	await get_tree().create_timer(0.4).timeout  # the tooltip text fades in
+	await _shot("map_saga_trial")
+	module.setTrialMapId(0)
+	lobby._onBtnMapClicked(RT.NORMAL)
+	await get_tree().create_timer(0.6).timeout
+
+	# Pegasus out on the dragon palace: its icon there, one broadcast per appearance, Pegasus fish -> that map
+	var ld: Dictionary = LobbyModule.getInstance()._data
+	ld["PEGASUS_ID"] = RoomConstants.FishType.PEGASUS_SKY
+	ld["PEGASUS_MAP_ID"] = RT.DRAGON_PALACE
+	ld["PEGASUS_NEXT_SEC"] = 12345.0
+	var bm := BroadcastManager.getInstance()
+	var n0: int = bm._broadcasts.size() if "_broadcasts" in bm else -1
+	PegasusBroadcast.broadcast()
+	PegasusBroadcast.broadcast()
+	var dpBtn: MapSagaButton = lobby._getMap(RT.DRAGON_PALACE)
+	_check("pegasus icon on its map only", dpBtn.ui("_imgPegasusBase").visible and not aqBtn.ui("_imgPegasusBase").visible)
+	if n0 >= 0:
+		_check("pegasus broadcast once", bm._broadcasts.size() == n0 + 1 \
+			and bm._broadcasts[-1].getType() == BroadcastData.TYPE.PEGASUS and bm._broadcasts[-1].getMessage() != "")
+	_check("pegasus fish -> its map", module.getSuitableMap(RoomConstants.FishType.PEGASUS_SKY).getMapId() == RT.DRAGON_PALACE)
+	await _shot("map_saga_pegasus")
+	ld.erase("PEGASUS_ID")
+	ld.erase("PEGASUS_MAP_ID")
+	lobby.updatePegasus()
+
 	module.showPopupMapInfo(RT.AQUARIUM)
 	await get_tree().create_timer(0.6).timeout
 	var popup: MapSagaInfoPopup = module.getPopupMapInfo()
@@ -150,5 +183,36 @@ func run() -> int:
 	u1.hide_popup()
 	await get_tree().create_timer(0.6).timeout
 	_check("unlock popup 2 after the first hides", parent.get_node_or_null("MapSagaUnlockPopup_%d" % RT.DRAGON_PALACE) is MapSagaUnlockPopup)
+	for c in parent.get_children():
+		if c is MapSagaUnlockPopup:
+			c.queue_free()
+
+	# an unlocked dragon palace: the "King of the sea" record panel (one row per dragon kind) above the fishes
+	var king := PersonalRecordData.Milestone.new()
+	king.setID(PersonalRecordUtils.ID.KING_OF_SEA)
+	king.setLevel(2)
+	king.setMaxLevel(5)
+	var subs := []
+	for id in [PersonalRecordUtils.ID.CATCH_METAL_DRAGON, PersonalRecordUtils.ID.CATCH_WOOD_DRAGON, PersonalRecordUtils.ID.CATCH_FIRE_DRAGON]:
+		var sa := PersonalRecordData.SubAction.new()
+		sa.setID(id)
+		sa.setCurrentAccumulate(3)
+		sa.setNextAccumulate(10)
+		subs.append(sa)
+	king.setSubActions(subs)
+	var prData := PersonalRecordData.getInstance()
+	var keepMilestones := prData.getMilestones()
+	prData.setMilestones([king])
+	dragon.setConditions([_condition(C.CATCH_DRAGON, 5, 5), _condition(C.CATCH_KING_DRAGON, 1, 1)])
+	module.showPopupMapInfo(RT.DRAGON_PALACE)
+	await get_tree().create_timer(0.6).timeout
+	var dp: MapSagaInfoPopup = module.getPopupMapInfo()
+	var panel: MapSagaPersonalRecordPanel = dp._personalRecordPanel if dp else null
+	_check("dragon palace record panel", dragon.isUnlocked() and panel != null and panel._milestones.size() == 3)
+	await _shot("map_saga_dragon_record")
+	if dp:
+		dp.hide_popup()
+		await get_tree().create_timer(0.5).timeout
+	prData.setMilestones(keepMilestones)
 	module.reset()
 	return _fail

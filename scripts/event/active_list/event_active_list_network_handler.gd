@@ -165,7 +165,7 @@ func _requestEventInfos(eventIds: Array) -> void:
 		_requestEventInfo(int(eventId))
 
 
-## TODO: 14, 16, 25, 27, 33, 34, 35 once ported
+## TODO: 14, 27, 33, 34, 35 once ported
 func _requestEventInfo(eventId: int) -> void:
 	match eventId:
 		EID.EVENT_01:
@@ -173,6 +173,9 @@ func _requestEventInfo(eventId: int) -> void:
 			return
 		EID.EVENT_22:
 			Event22NetworkHandler.getInstance().sendInfoRequest()
+			return
+		EID.EVENT_25:
+			Event25Manager.getInstance().getNetworkHandler().sendInfoRequest()
 			return
 		EID.EVENT_30:
 			Event30Manager.getInstance().getNetwork().sendInfoRequest()
@@ -182,6 +185,9 @@ func _requestEventInfo(eventId: int) -> void:
 			return
 		EID.EVENT_31:
 			Event31NetworkHandler.getInstance().sendInfoRequest()
+			return
+		EID.EVENT_16:
+			Event16NetworkHandler.getInstance().sendInfoRequest()
 			return
 	_log("request-event-info-skip", {"eventId": eventId, "reason": "no-client-handler"})
 

@@ -28,10 +28,14 @@ static func create(id: int) -> EventItem:
 			return EventItemAccumulate.new()
 		EID.EVENT_22:
 			return Event22Item.new()
+		EID.EVENT_16:
+			return Event16Item.new()
 		EID.EVENT_30:
 			return Event30Icon.new()
 		EID.EVENT_24:
 			return Event24Widgets.Icon.new()
+		EID.EVENT_25:
+			return Event25Layer.Item.new()
 		EID.EVENT_28:
 			return Event28Widgets.Icon.new()
 		EID.EVENT_31:

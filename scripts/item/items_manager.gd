@@ -175,6 +175,18 @@ func getAffectedBuffForFishId(fishId: int) -> int:
 
 
 ## getItemsBuffWithAttributeType(type): the sum of that attribute over the owned items (first match per item)
+## the skins that have a secret skin (ITEMS_ACTION_CONSTANT)
+var _skinHasSecretIds: Array = []
+
+
+func setSkinHasSecretIds(ids: Array) -> void:
+	_skinHasSecretIds = ids
+
+
+func getSkinHasSecretIds() -> Array:
+	return _skinHasSecretIds
+
+
 func getItemsBuffWithAttributeType(type: int) -> float:
 	var value := 0.0
 	for itemId in _inventoryItems:

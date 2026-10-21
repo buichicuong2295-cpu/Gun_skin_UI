@@ -205,12 +205,15 @@ func _syncBossIconic() -> void:
 		Utility.reloadImageTexture(ui("_imgBossIconic"), bossIconic)
 
 
-## DataLobbyModule.PEGASUS_MAP_ID is not ported: no Pegasus map yet
+## the Pegasus icon on the map it is out on (DataLobbyModule PEGASUS_MAP_ID / PEGASUS_ID)
 func _syncPegasusIconic() -> void:
 	var base: Control = ui("_imgPegasusBase")
 	var s := 1.7 if _isSetUpForMenu else 1.0
 	base.scale = Vector2(s, s)
-	base.visible = false
+	var isVisible := getMapId() == PegasusBroadcast.getPegasusMapId()
+	base.visible = isVisible
+	if isVisible and hasUi("_imgIconPegasus"):
+		Utility.reloadImageTexture(ui("_imgIconPegasus"), MapSagaUtils.getBossIconic(PegasusBroadcast.getPegasusId()))
 
 
 func _checkAnimUnlock() -> void:

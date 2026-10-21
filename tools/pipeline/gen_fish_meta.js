@@ -75,6 +75,11 @@ const fm = fs.readFileSync(path.join(FISH_DIR, "FishManager.js"), "utf8");
 const typeToClass = {};
 for (const m of fm.matchAll(/((?:case FishType\.\w+:\s*)+)return (\w+);/g))
 	for (const t of m[1].matchAll(/FishType\.(\w+)/g)) typeToClass[t[1]] = m[2];
+// the Pegasus kinds come from Pegasus.getFishClass(type) (FishManager returns that call, not a class name)
+const pgFile = path.join(FISH_DIR, "pegasus/Pegasus.js");
+const pgSwitch = fs.existsSync(pgFile) && /Pegasus\.getFishClass\s*=\s*function[\s\S]*?\n\}/.exec(fs.readFileSync(pgFile, "utf8"));
+if (pgSwitch)
+	for (const m of pgSwitch[0].matchAll(/case FishType\.(\w+):\s*return (\w+);/g)) typeToClass[m[1]] = m[2];
 
 // --- frame sizes from plists (market overrides common)
 const frames = {};

@@ -484,12 +484,27 @@ func updateTrialMap() -> void:
 	var tip: Control = ui("_imgToolTipTrial")
 	if _currentMapId == trialMapId and mapData and (not mapData.isUnlocked() or not mapData.canJoinByRoomType()):
 		tip.visible = true
-		# TODO(GĐ2): _initTrialGlowEffect (EffectGlowRect.highlight3)
+		_initTrialGlowEffect()
 		var txt: Control = ui("_txtTrialMap")
 		txt.modulate.a = 0
 		txt.create_tween().tween_property(txt, "modulate:a", 1.0, 0.2)
 	else:
 		tip.visible = false
+
+
+var _trialGlowEffect: EffectGlowRect = null
+
+
+## _initTrialGlowEffect: the sparkles running around the trial map tooltip (EffectGlowRect.highlight3), once
+func _initTrialGlowEffect() -> void:
+	if _trialGlowEffect or not hasUi("_layoutTrialGlow"):
+		return
+	var layout: Control = ui("_layoutTrialGlow")
+	_trialGlowEffect = EffectGlowRect.create(layout.size.x, layout.size.y)
+	_trialGlowEffect.name = "_glowEffect"
+	_trialGlowEffect.position = layout.size * 0.5
+	layout.add_child(_trialGlowEffect)
+	_trialGlowEffect.highlight3()
 
 
 func getBackgroundRes(activeMapId: int = -1) -> Dictionary:
@@ -606,6 +621,13 @@ func updateButtonState(mapId: int, duration: float) -> void:
 			button.select(duration)
 		else:
 			button.unselect(duration)
+
+
+## Pegasus.broadcast: the Pegasus icon follows its map
+func updatePegasus() -> void:
+	for button in _mapBtns:
+		if button:
+			button._syncPegasusIconic()
 
 
 func unselectAll() -> void:

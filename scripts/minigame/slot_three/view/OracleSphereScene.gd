@@ -2,7 +2,7 @@
 ## (layout Ccs.OracleSphereScene, PopupBehavior mixin). Slot 3 ("Quả cầu tiên tri"): bet with +/-, push to spin the
 ## three orbs (hold 0.5 s = auto spin), NPC speech shows the prize, jackpot board counts up, x2 exp item.
 ## Added on the lobby by SlotThreeManager.showFeature; leaving sends SLOT_THREE_LEAVE (onExit).
-## TODO(GĐ2): Pegasus.broadcast, CUSTOM_EVENT.UN_HIGH_LIGHT_USER_INFO, LobbyScene.checkExpMinigameGained
+## TODO(GĐ2): CUSTOM_EVENT.UN_HIGH_LIGHT_USER_INFO, LobbyScene.checkExpMinigameGained
 class_name OracleSphereScene
 extends PopupBehavior
 
@@ -672,6 +672,7 @@ func _ready() -> void:
 	_adjust()
 	_resultLayer.position = (ui("_pnlHud") as Control).size * 0.5
 	SlotThreeManager.getInstance().setScene(self)
+	PegasusBroadcast.broadcast()
 	_updateGoldBet()
 	updateIcons()
 	setGold(LobbyModule.getInstance().getMyUserInfo().get("gold", 0))

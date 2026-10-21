@@ -1,6 +1,6 @@
 ## MapSagaModule — ported from src/game/map-saga/MapSagaModule.js
 ## Map data (normal / aquarium / dragon / vip gold / vip platinum), active + trial map, fish lookups.
-## TODO(GĐ2): notify layer (NotifyLayer.notifyMapSagaProgress).
+## The progress of the aquarium / dragon palace quests is notified when a counted fish is caught.
 class_name MapSagaModule
 extends RefCounted
 
@@ -194,8 +194,11 @@ func getActiveMapData() -> MapSagaBase:
 	return getMapData(_activeMapId)
 
 
-## TODO(GĐ2): Pegasus (DataLobbyModule.PEGASUS_ID / PEGASUS_MAP_ID)
+## a Pegasus goes to the map it is out on
 func getSuitableMap(fishType: int) -> MapSagaBase:
+	if fishType in [FT.PEGASUS_WHITE, FT.PEGASUS_SKY, FT.PEGASUS_DIVINE] and PegasusBroadcast.getPegasusId() > 0:
+		if PegasusBroadcast.getPegasusMapId() > 0:
+			return getMapData(PegasusBroadcast.getPegasusMapId())
 	var isHavingMembershipCard := MemberShipModule.getInstance().isActive()
 	var defaultMap := getActiveMapData()
 	var isUnlocked := true if defaultMap.getMapId() == ROOM_TYPE.NORMAL else defaultMap.isUnlocked() and isHavingMembershipCard
@@ -217,9 +220,12 @@ func hasAnimVisit() -> bool:
 	return false
 
 
-## TODO(GĐ2): NotifyLayer.notifyMapSagaProgress
-func notifyCondition(_mapId: int) -> void:
-	pass
+## notifyCondition(mapId): the map's first quest progress as a notification card
+func notifyCondition(mapId: int) -> void:
+	var mapData := getMapData(mapId)
+	var condition := mapData.getFirstCondition() if mapData else null
+	if condition:
+		NotificationLayer.getInstance().notifyMapSagaProgress(mapId, condition)
 
 
 func onFishCaught(fishType: int) -> void:

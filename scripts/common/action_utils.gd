@@ -25,7 +25,8 @@ static func collectItems(parent: Node, _name: String, frames: Array, amount: int
 	var to: Variant = toPos if toPos != null else center
 	var dist := 200 if amount >= 20 else 150
 	var high := dist * 0.5
-	var firstTex := ResMgr.getFrame(str(frames[0]))
+	# a Texture2D is taken as is (frames whose names several sheets share, e.g. the Event16 theme fruits)
+	var firstTex: Texture2D = frames[0] if frames[0] is Texture2D else ResMgr.getFrame(str(frames[0]))
 	var part := 0
 	var dt := 0.02 if amount >= 10 else 0.05
 	var tree := parent.get_tree()

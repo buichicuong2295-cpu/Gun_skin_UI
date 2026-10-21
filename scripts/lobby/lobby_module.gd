@@ -36,7 +36,38 @@ func onGameMessage(id: int, data: PackedByteArray) -> bool:
 		ProtoCmd.ITEM_CONSTANT_INFO:
 			onItemInfoResponseNew(Proto.decode("item.ResponseItemsConsts", InPacket.new(data).getFlatBuffer()))
 			return true
+		ProtoCmd.CONSTANTS:
+			onConstantsResponse2(Proto.decode("profile.ResponseConstants", InPacket.new(data).getFlatBuffer()))
+			return true
+		PacketId.EXPIRED_ITEMS_INFO:
+			onExpiredItemsInfo(InPacket.new(data))
+			return true
 	return false
+
+
+## onConstantsResponse2 (protobuf CONSTANTS): the pinball's gems per shot / min gold / min gems, web pay, build
+func onConstantsResponse2(r: Dictionary) -> void:
+	var pinball: Dictionary = r.get("pinball", {}) if r.get("pinball") else {}
+	_data["evtWheelTicket"] = int(pinball.get("ticketPerRound", 0))
+	_data["WheelGold"] = float(pinball.get("minGold", 0))
+	_data["WheelTicket"] = float(pinball.get("minTicket", 0))
+	_data["directWebPay"] = bool(r.get("directWebPay", false))
+	if r.has("serverBuildVersion"):
+		_data["serverCommitHash"] = str(r["serverBuildVersion"])
+
+
+## onExpiredItemsInfo: the items that ran out (MenuLayer's expired items popup reads them once)
+## TODO(GĐ3): PopupNotiExpiredItems on the lobby queue
+func onExpiredItemsInfo(p: InPacket) -> void:
+	var ids := []
+	var n := p.getByte()
+	for i in n:
+		ids.append(p.getInt())
+	_data["expiredItemIds"] = ids
+
+
+func getExpiredItemIds() -> Array:
+	return _data.get("expiredItemIds", [])
 
 
 func sendUpdateInventory() -> void:

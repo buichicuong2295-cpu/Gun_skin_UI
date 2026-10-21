@@ -1,0 +1,184 @@
+## Offline test of EndlessBoss: every script loads (compile check), configs, utils maths / HMAC, inventory data from a
+## fake endless_boss.Inventory (stats, power, upgrade arrows, evolve red dot).
+## Run: godot --headless --path . res://tests/runner.tscn -- res://tests/scene/test_endless_boss.gd [shot_dir]
+extends Node
+
+var _fail := 0
+var _shots := ""
+
+
+func _check(name: String, ok: bool) -> void:
+	print(("PASS " if ok else "FAIL ") + name)
+	if not ok:
+		_fail += 1
+
+
+func _wait(t: float) -> void:
+	await get_tree().create_timer(t).timeout
+
+
+func _shot(name: String) -> void:
+	if _shots == "" or DisplayServer.get_name() == "headless":
+		return
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png(_shots.path_join(name + ".png"))
+
+
+func _scripts(dir: String, out: Array) -> void:
+	var d := DirAccess.open(dir)
+	if not d:
+		return
+	for f in d.get_files():
+		if f.ends_with(".gd"):
+			out.append(dir.path_join(f))
+	for sub in d.get_directories():
+		_scripts(dir.path_join(sub), out)
+
+
+func _waitFor(cond: Callable, timeout: float) -> bool:
+	var t := 0.0
+	while t < timeout:
+		if cond.call():
+			return true
+		await get_tree().create_timer(0.1).timeout
+		t += 0.1
+	return false
+
+
+func _r(type: String, d: Dictionary) -> Dictionary:
+	return Proto.decode("endless_boss." + type, Proto.encode("endless_boss." + type, d))
+
+
+func run() -> int:
+	var args := OS.get_cmdline_user_args()
+	_shots = args[1] if args.size() > 1 else ""
+	var me := LobbyModule.getInstance().getMyUserInfo()
+	me["userId"] = 50
+	me["userName"] = "Me"
+	me["level"] = 230
+	UserData.currentUserId = 50
+	var files := []
+	_scripts("res://scripts/endless_boss", files)
+	_scripts("res://scripts/ranking", files)
+	var bad := []
+	for f in files:
+		var s = load(f)
+		if s == null or not (s as GDScript).can_instantiate():
+			bad.append(f)
+	_check("scripts load (%d)" % files.size(), bad.is_empty())
+	if not bad.is_empty():
+		print("  bad: ", bad)
+		return _fail
+
+	# ── utils
+	var U := EndlessBossUtils
+	_check("rotation up = 0", is_equal_approx(U.getRotationByDirection(Vector2(0, 1)), 0))
+	_check("rotation right = 90", is_equal_approx(U.getRotationByDirection(Vector2(1, 0)), 90))
+	_check("direction of 90", U.getDirectionByRotation(90).is_equal_approx(Vector2(1, 0)))
+	_check("gear id 60203 = armor rarity 3", U.getGearAndRarityConfig(60203).gearConfig.name == "armor"
+		and U.getGearAndRarityConfig(60203).rarityConfig.type == 3)
+	_check("not a gear", U.getGearAndRarityConfig(60001) == null)
+	# HMAC-SHA256 RFC 4231 case 2: key "Jefe", data "what do ya want for nothing?"
+	_check("hmac", U.getHmac("what do ya want for nothing?".to_utf8_buffer(), "Jefe".to_utf8_buffer().hex_encode())
+		== "5bdcc146bf60754e6a042426089575c75a003f089d2739839dec58b964ec3843")
+	var n = U.normalizeProto({a = 0, b = 1, c = {d = false, e = ""}, f = [{g = 0, h = 2}]})
+	_check("normalizeProto", n == {b = 1, f = [{h = 2}]})
+	_check("stat string", U.getStrStatValue(ProtoEnum.endless_boss.BuffType.BuffCritChance, 0.125, true) == "+12.5%")
+	_check("rich -> html", HtmlText.richTextStrToHtmlStr("a <color = #ff0000>b</color> <image = x.png>0.5</image>")
+		== "a <font color=#ff0000>b</font> <img src=#x.png scale=0.5>")
+
+	# ── inventory
+	var B := ProtoEnum.endless_boss.BuffType
+	var inv := EndlessBossInventoryData.new()
+	var rarities := []
+	for r in range(1, 9):
+		rarities.append({type = r, maxLevel = 10 * r, evolveCostGear = 3, evolveCostPearl = 100 * r, evolveSuccessRate = 1})
+	var gears := [
+		{id = 1, type = 1, rarity = 2, level = 5, buffs = [{type = B.BuffAttack, value = 50}], upgradeCostPearl = 40, resetReceivePearl = 30},
+		{id = 2, type = 1, rarity = 1, level = 1, buffs = [{type = B.BuffAttack, value = 10}], upgradeCostPearl = 10, resetReceivePearl = 5},
+		{id = 3, type = 2, rarity = 1, level = 3, buffs = [{type = B.BuffHP, value = 200}], upgradeCostPearl = 500, resetReceivePearl = 20},
+		{id = 4, type = 2, rarity = 1, level = 1, buffs = [{type = B.BuffHP, value = 100}], upgradeCostPearl = 500, resetReceivePearl = 1},
+		{id = 5, type = 2, rarity = 1, level = 1, buffs = [{type = B.BuffHP, value = 100}], upgradeCostPearl = 500, resetReceivePearl = 1},
+	]
+	inv.parseProtoInventory(_r("Inventory", {
+		energyInfo = {energy = 20, timeStart = 0, unitRegenTime = 60000, energyPerUnit = 1, capacity = 30, energyCostToPlay = 5},
+		pearl = 100, flame = 7, gearRarities = rarities, gears = gears, selectedGears = {1: 1, 2: 3},
+	}))
+	inv.parseProtoPlayer(_r("PlayerConfig", {attack = 100, hp = 1000, attackSpeed = 0.5, critChance = 0.1, critDamage = 1.5,
+		buffLimits = [{type = B.BuffAttack, value = 1000}]}))
+	inv.updateStats()
+	_check("gears", inv.getGears().size() == 5 and inv.getSelectedGears().size() == 2)
+	_check("attack = 100 + 50", is_equal_approx(inv.getStat(B.BuffAttack), 150))
+	_check("hp = 1000 + 200", is_equal_approx(inv.getStat(B.BuffHP), 1200))
+	_check("power > 0", inv.getTotalPower() > 0)
+	print("  power ", inv.getTotalPower())
+	_check("upgrade arrow on the rarity 2 weapon", inv.shouldShowUpgradeArrow(inv.getGear(1)) and not inv.shouldShowUpgradeArrow(inv.getGear(2)))
+	_check("can evolve armors (3 x rarity 1, 100 pearl)", inv.hasGearToEvolve())
+	_check("currencies", inv.getCurrency(ItemConstants.ITEM_ID.ENDLESS_BOSS_FLAME) == 7 and inv.getPearl() == 100)
+	inv.removeSelectedGear(1)
+	_check("unequip weapon", is_equal_approx(inv.getStat(B.BuffAttack), 100) and inv.hasUnequippedGear())
+	# ── network: response types exist, the info response fills the data
+	var missing := []
+	for t in EndlessBossNetworkHandler.RESPONSE_TYPES.values():
+		if not Proto.hasType("endless_boss." + t):
+			missing.append(t)
+	_check("response types in the schema", missing.is_empty())
+	if not missing.is_empty():
+		print("  missing ", missing)
+	var mgr := EndlessBossManager.getInstance()
+	mgr.getNetwork().onInfoResponse(_r("ResponseInfo", {generalInfo = _generalInfo(rarities, gears)}))
+	var data := mgr.getData()
+	_check("info: scenario", data.getCurrentScenarioID() == 3 and data.getFinishedScenarioID() == 2)
+	_check("info: inventory", data.getInventory().getGears().size() == 5 and data.getInventory().getPearl() == 100)
+	_check("info: shop", data.getShop().getGearShopPacks().size() == 1 and data.getShop().canBuyEnergy())
+	_check("info: tutorial", data.stepIsFinished(1) and not data.isTutorialFinished())
+
+	# ── main layer (home tab); the tutorial counted as done
+	data.setTutorialFinished(true)
+	ScreenMgr.registerScreen(ScreenMgr.SCREEN_ID.ENDLESS_BOSS, func(): return EndlessBossLayer.new())
+	ScreenMgr.viewScreenById(ScreenMgr.SCREEN_ID.ENDLESS_BOSS)
+	_check("layer opened", await _waitFor(func(): return mgr.getLayer() != null, 3.0))
+	await _wait(2.5)
+	var layer = mgr.getLayer()
+	_check("home tab", layer and layer._getHomeTab() != null and layer._getHomeTab().visible)
+	await _shot("eb_1_home")
+
+	# ── equipment tab: gear popup, total stats, evolve tab
+	layer._onBtnTabPressed(layer._btnTabEquipment)
+	await _wait(1.0)
+	var eq = layer._getEquipmentTab()
+	_check("equipment tab", eq != null and eq.visible and eq._grid != null and eq._grid.list.get_item_count() >= 1)
+	await _shot("eb_2_equipment")
+	eq._onGearItemPressed(eq._selectedGearItems[1])
+	await _wait(0.8)
+	_check("gear popup", is_instance_valid(eq._gearPopup))
+	await _shot("eb_3_gear_popup")
+	eq._gearPopup.hide_popup()
+	await _wait(0.5)
+	eq._onTotalStatContainerPressed()
+	await _wait(0.8)
+	await _shot("eb_4_total_stat")
+	eq._totalStatPopup.hide_popup()
+	await _wait(0.5)
+	eq._onBtnMergePressed()
+	await _wait(0.8)
+	var ev = eq._evolveTab
+	ev._onGearItemPressed(ev._grid.getCells()[ev._gearsData.find(data.getInventory().getGear(3))])
+	await _wait(0.5)
+	_check("evolve chose a gear", ev._cntChosenGears == 1)
+	await _shot("eb_5_evolve")
+	return _fail
+
+
+func _generalInfo(rarities: Array, gears: Array) -> Dictionary:
+	var B := ProtoEnum.endless_boss.BuffType
+	return {
+		scenarioInfo = {currentMapID = 1, currentScenarioID = 3, finishedScenarioID = 2, recommendedPower = 500},
+		inventory = {energyInfo = {energy = 20, timeStart = 0, unitRegenTime = 60000, energyPerUnit = 1, capacity = 30,
+			energyCostToPlay = 5}, pearl = 100, flame = 7, gearRarities = rarities, gears = gears, selectedGears = {1: 1}},
+		player = {attack = 100, hp = 1000, attackSpeed = 0.5, critChance = 0.1, critDamage = 1.5},
+		shop = {gearPacks = [{packID = 1, itemID = 60101, itemAmount = 1, costItemID = 60003, costs = [10, 20], limitPerDay = 3,
+			unlockAfterScenario = 1}],
+			useGemPacks = [{packID = 9, itemID = 60002, itemAmount = 5, costItemID = -3, costs = [50], limitPerDay = 2}]},
+		tutorial = {finished = false, steps = [1]},
+	}

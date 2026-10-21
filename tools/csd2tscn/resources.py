@@ -136,6 +136,10 @@ class ResourceRegistry:
             if m:
                 sprite_filename = m.group(1)
                 frame = self._sprite_lookup.find(sprite_filename)
+            # plist sub-images keep their folders too ("endless-boss-lobby/ava_frame_power.png")
+            if frame is None and "/" in normalized:
+                sprite_filename = normalized
+                frame = self._sprite_lookup.find(sprite_filename)
             if frame is None:
                 sprite_filename = normalized.split("/")[-1]
                 frame = self._sprite_lookup.find(sprite_filename)

@@ -23,17 +23,23 @@ static func preferOwnNodes(w: BaseNode) -> void:
 	var root := w.getRootNode()
 	if not root:
 		return
-	var seen := {}
-	var queue: Array = [root]
-	while not queue.is_empty():
-		var cur: Node = queue.pop_front()
+	# the layout's own nodes are owned by its root; a nested instance's nodes are owned by that instance
+	# (runtime replacements, HtmlText of a converted label, have no owner: theirs is their parent's)
+	var owned := {}
+	var mine := {root: true}
+	var stack: Array = [root]
+	while not stack.is_empty():
+		var cur: Node = stack.pop_back()
 		for c in cur.get_children():
-			var nm := String(c.name)
-			if not seen.has(nm):
-				seen[nm] = true
-				if w._nodes.has(nm):
-					w._nodes[nm] = c
-			queue.append(c)
+			if c.owner == root or (c.owner == null and mine.has(cur)):
+				mine[c] = true
+				var nm := String(c.name)
+				if not owned.has(nm):
+					owned[nm] = c
+			stack.append(c)
+	for nm in owned:
+		if w._nodes.has(nm):
+			w._nodes[nm] = owned[nm]
 
 
 ## the widget's content size (its _panelContainer)

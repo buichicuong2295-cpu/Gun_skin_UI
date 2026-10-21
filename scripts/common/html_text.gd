@@ -314,3 +314,71 @@ static func ccColor(s: String, fallback: Color) -> Color:
 		return Color.from_string(s, fallback)
 	var c := hex.hex_to_int()
 	return Color8(c >> 16, (c >> 8) % 256, c % 256)
+
+
+## HtmlText.richTextStrToHtmlStr: CustomRichText markup (<color = #x>..</color>, <size = n>, <stroke = w;#c>,
+## <shadow = x;y;#c>, <image = path>scale</image>, <scale = s>) -> HtmlText markup (<font ..>, <img ..>)
+static func richTextStrToHtmlStr(input: String) -> String:
+	var re := RegEx.new()
+	re.compile("</([^>]+)>|<([^=]+)=([^>]+)>")
+	var root := {tags = {}, contents = []}
+	var stack: Array = []
+	var lastIndex := 0
+	for m in re.search_all(input):
+		var index := m.get_start()
+		if index > lastIndex:
+			var text := input.substr(lastIndex, index - lastIndex)
+			(stack[-1].contents if not stack.is_empty() else root.contents).append(text)
+		lastIndex = m.get_end()
+		if m.get_string(0)[1] != "/":
+			var element := {tags = {m.get_string(2).strip_edges(): m.get_string(3).strip_edges()}, contents = []}
+			(stack[-1].contents if not stack.is_empty() else root.contents).append(element)
+			stack.append(element)
+		elif not stack.is_empty():
+			stack.pop_back()
+	if lastIndex < input.length():
+		root.contents.append(input.substr(lastIndex))
+	return _richElementToHtml(root)
+
+
+static func _richElementToHtml(element) -> String:
+	if element is String:
+		return element
+	var tags: Dictionary = element.tags
+	var contents: Array = element.contents
+	while contents.size() == 1 and contents[0] is Dictionary:
+		var child: Dictionary = contents[0]
+		tags = tags.merged(child.tags, true)
+		contents = child.contents
+	var openTag := ""
+	var closeTag := ""
+	if not tags.is_empty():
+		var font: Array = []
+		var img: Array = []
+		for key in tags:
+			var value: String = tags[key]
+			match key:
+				"stroke":
+					var a := value.split(";")
+					font.append("outline=%s,%s" % [a[1] if a.size() > 1 else "", a[0]])
+				"shadow":
+					var a := value.split(";")
+					font.append("shadow=%s,%s,%s" % [a[2] if a.size() > 2 else "", a[0], a[1] if a.size() > 1 else ""])
+				"size", "color":
+					font.append(key + "=" + value)
+				"image":
+					img.append("src=#" + value)
+					if contents.size() > 0:
+						img.append("scale=" + str(contents[0]))
+						contents = []
+				"scale":
+					img.append(key + "=" + value)
+		if not font.is_empty():
+			openTag = "<font " + " ".join(font) + ">"
+			closeTag = "</font>"
+		if not img.is_empty():
+			openTag += "<img " + " ".join(img) + ">"
+	var inner := ""
+	for c in contents:
+		inner += _richElementToHtml(c)
+	return openTag + inner + closeTag

@@ -1,0 +1,145 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_close.png.tres" id="107"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/card_collection_paper_decor_2.png.tres" id="269"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/card-collection/main/AlbumRewardPanel.tscn" id="273"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/card_collection_icon_review_cards.png.tres" id="275"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1"]
+texture = ExtResource("107")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2"]
+texture = ExtResource("107")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
+texture = ExtResource("107")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
+texture = ExtResource("107")
+
+[sub_resource type="LabelSettings" id="LabelSettings_5"]
+font = ExtResource("9")
+font_size = 22
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Layer" type="Control"]
+offset_right = 640
+offset_bottom = 1136
+mouse_filter = 2
+
+[node name="_imgPopup" type="NinePatchRect" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0.5088
+anchor_bottom = 0.5088
+offset_left = -59.9966
+offset_right = 636.408
+offset_top = -525.407
+offset_bottom = 525.407
+pivot_offset = Vector2(0.0, 525.4065)
+self_modulate = Color(1, 1, 1, 0)
+mouse_filter = 2
+
+[node name="_imgDecor" type="TextureRect" parent="_imgPopup"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 375.432
+offset_right = 627.432
+offset_top = -1063.03
+offset_bottom = -1020.03
+pivot_offset = Vector2(126.0, 21.5)
+texture = ExtResource("269")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_btnClose" type="Button" parent="_imgPopup"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 627.646
+offset_right = 703.646
+offset_top = -1057.23
+offset_bottom = -978.227
+pivot_offset = Vector2(38.0, 39.5)
+theme_override_styles/normal = SubResource("StyleBoxTexture_1")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_2")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_3")
+theme_override_styles/hover = SubResource("StyleBoxTexture_4")
+mouse_filter = 0
+
+[node name="_albumPanel" parent="_imgPopup" instance=ExtResource("273")]
+anchor_left = 0.57
+anchor_right = 0.57
+anchor_top = 0.1826
+anchor_bottom = 0.1826
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_scrollView" type="ScrollContainer" parent="_imgPopup"]
+anchor_left = 0.57
+anchor_right = 0.57
+anchor_top = 0.34
+anchor_bottom = 0.34
+offset_left = -251.5
+offset_right = 251.5
+offset_top = -0
+offset_bottom = 623
+pivot_offset = Vector2(251.5, 0.0)
+clip_contents = true
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 1
+mouse_filter = 0
+
+[node name="_layoutHistory" type="TextureRect" parent="_imgPopup"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 127.656
+offset_right = 228.656
+offset_top = -89.7891
+offset_bottom = 11.2109
+pivot_offset = Vector2(50.5, 50.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgIconHistory" type="TextureRect" parent="_imgPopup/_layoutHistory"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.4109
+anchor_bottom = 0.4109
+offset_left = -28.5
+offset_right = 28.5
+offset_top = -35.5
+offset_bottom = 35.5
+pivot_offset = Vector2(28.5, 35.5)
+texture = ExtResource("275")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtHistory" type="Label" parent="_imgPopup/_layoutHistory"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -35
+offset_right = 35
+offset_top = -48.5
+offset_bottom = -13.5
+pivot_offset = Vector2(35.0, 17.5)
+text = "txt_history"
+metadata/localize_key = true
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_5")
+mouse_filter = 2

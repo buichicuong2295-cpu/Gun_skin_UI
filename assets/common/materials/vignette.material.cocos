@@ -1,0 +1,17 @@
+material ck
+{
+    technique vignette
+    {
+        pass 0
+        {
+            shader
+            {
+                vertexShader = res/shaders/BaseVsh.vsh
+                fragmentShader = res/shaders/Vignette.fsh
+                u_vignetteIntensity = 1.0
+                u_vignetteRoundness = 0.5
+                u_vignetteColor = 0.0, 0.0, 0.0, 1.0
+            }
+        }
+    }
+}

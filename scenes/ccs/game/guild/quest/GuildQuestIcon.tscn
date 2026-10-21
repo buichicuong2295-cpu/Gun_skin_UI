@@ -1,0 +1,801 @@
+[gd_scene load_steps=22 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/check_in_checkbox.png.tres" id="78"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/check_in_checkbox2.png.tres" id="79"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/common_reddot.png.tres" id="331"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/frame_time_quest.png.tres" id="2047"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/freemode/glow_highlight.png.tres" id="2192"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/guild/quest/GuildQuestTypeIcon.tscn" id="2193"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/frame_quantity.png.tres" id="2196"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_7"]
+font = ExtResource("2")
+font_size = 17
+outline_size = 1
+outline_color = Color(0, 0.2, 0.33725, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_9"]
+font = ExtResource("9")
+font_size = 20
+font_color = Color(0.60392, 0.22353, 0.058824, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_10"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="Animation" id="Anim_0"]
+resource_name = "default"
+length = 0.25
+loop_mode = 0
+step = 0.016667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("_layoutRoot/_layoutQuestIcon/_imgGlow:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.083333, 0.16667, 0.25),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("_layoutRoot/_layoutQuestIcon/_layoutResult/_imgCheck:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.16667, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("_layoutRoot/_layoutQuestIcon/_layoutResult/_imgCross:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.16667, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("_layoutRoot/_layoutQuestIcon/_layoutResult:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.083333, 0.16667, 0.25),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("_layoutRoot/_layoutQuestIcon/_layoutProgress/_layoutTimer:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.083333, 0.16667, 0.25),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, false, false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("_layoutRoot/_layoutQuestIcon/_layoutProgress:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.083333, 0.16667, 0.25),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, false, false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("_layoutRoot/_layoutQuestIcon/_imgReddot:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.083333, 0.16667, 0.25),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, true]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("_layoutRoot/_layoutQuestIcon:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.083333, 0.16667, 0.25),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [false, true, true, true]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("_layoutRoot/_layoutQuestBtn:visible")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.083333, 0.16667, 0.25),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [true, false, false, false]
+}
+
+[sub_resource type="Animation" id="Anim_1"]
+resource_name = "NoneQuest"
+length = 0
+loop_mode = 0
+step = 0.016667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("_layoutRoot/_layoutQuestIcon:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("_layoutRoot/_layoutQuestBtn:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Anim_2"]
+resource_name = "Doing"
+length = 0
+loop_mode = 0
+step = 0.016667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("_layoutRoot/_layoutQuestIcon/_imgGlow:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("_layoutRoot/_layoutQuestIcon/_layoutResult:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("_layoutRoot/_layoutQuestIcon/_layoutProgress/_layoutTimer:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("_layoutRoot/_layoutQuestIcon/_layoutProgress:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("_layoutRoot/_layoutQuestIcon/_imgReddot:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("_layoutRoot/_layoutQuestIcon:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("_layoutRoot/_layoutQuestBtn:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Anim_3"]
+resource_name = "Completed"
+length = 0
+loop_mode = 0
+step = 0.016667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("_layoutRoot/_layoutQuestIcon/_imgGlow:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("_layoutRoot/_layoutQuestIcon/_layoutResult/_imgCheck:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("_layoutRoot/_layoutQuestIcon/_layoutResult/_imgCross:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("_layoutRoot/_layoutQuestIcon/_layoutResult:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("_layoutRoot/_layoutQuestIcon/_layoutProgress/_layoutTimer:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("_layoutRoot/_layoutQuestIcon/_layoutProgress:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("_layoutRoot/_layoutQuestIcon/_imgReddot:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("_layoutRoot/_layoutQuestIcon:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("_layoutRoot/_layoutQuestBtn:visible")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Anim_4"]
+resource_name = "Failed"
+length = 0
+loop_mode = 0
+step = 0.016667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("_layoutRoot/_layoutQuestIcon/_imgGlow:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("_layoutRoot/_layoutQuestIcon/_layoutResult/_imgCheck:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("_layoutRoot/_layoutQuestIcon/_layoutResult/_imgCross:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("_layoutRoot/_layoutQuestIcon/_layoutResult:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("_layoutRoot/_layoutQuestIcon/_layoutProgress/_layoutTimer:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("_layoutRoot/_layoutQuestIcon/_layoutProgress:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("_layoutRoot/_layoutQuestIcon/_imgReddot:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("_layoutRoot/_layoutQuestIcon:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("_layoutRoot/_layoutQuestBtn:visible")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimLib_default"]
+_data = {
+"default": SubResource("Anim_0"),
+"NoneQuest": SubResource("Anim_1"),
+"Doing": SubResource("Anim_2"),
+"Completed": SubResource("Anim_3"),
+"Failed": SubResource("Anim_4")
+}
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_layoutRoot" type="Panel" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -50
+offset_right = 50
+offset_top = -51
+offset_bottom = 49
+pivot_offset = Vector2(50.0, 50.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 2
+scale = Vector2(0.98, 0.98)
+
+[node name="_layoutQuestIcon" type="Panel" parent="_layoutRoot"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(50.0, 50.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_2")
+mouse_filter = 0
+
+[node name="_imgGlow" type="Sprite2D" parent="_layoutRoot/_layoutQuestIcon"]
+position = Vector2(50, 50)
+texture = ExtResource("2192")
+visible = false
+scale = Vector2(1.37, 1.37)
+
+[node name="_questIcon" parent="_layoutRoot/_layoutQuestIcon" instance=ExtResource("2193")]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_layoutResult" type="Panel" parent="_layoutRoot/_layoutQuestIcon"]
+anchor_left = -0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 1.5
+offset_left = 50
+offset_right = 50
+offset_top = -50
+offset_bottom = -50
+pivot_offset = Vector2(50.0, 50.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_3")
+mouse_filter = 2
+visible = false
+
+[node name="_imgCheck" type="TextureRect" parent="_layoutRoot/_layoutQuestIcon/_layoutResult"]
+anchor_left = 0.7328
+anchor_right = 0.7328
+anchor_top = 0.7326
+anchor_bottom = 0.7326
+offset_left = -23
+offset_right = 23
+offset_top = -19
+offset_bottom = 19
+pivot_offset = Vector2(23.0, 19.0)
+texture = ExtResource("78")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgCross" type="TextureRect" parent="_layoutRoot/_layoutQuestIcon/_layoutResult"]
+anchor_left = 0.7328
+anchor_right = 0.7328
+anchor_top = 0.7755
+anchor_bottom = 0.7755
+offset_left = -17.5
+offset_right = 17.5
+offset_top = -19.5
+offset_bottom = 19.5
+pivot_offset = Vector2(17.5, 19.5)
+texture = ExtResource("79")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+scale = Vector2(0.7, 0.7)
+
+[node name="_layoutProgress" type="Panel" parent="_layoutRoot/_layoutQuestIcon"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(50.0, 50.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_4")
+mouse_filter = 2
+
+[node name="_layoutTimer" type="Panel" parent="_layoutRoot/_layoutQuestIcon/_layoutProgress"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(50.0, 50.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_5")
+mouse_filter = 2
+visible = false
+
+[node name="_imgTimerBg" type="TextureRect" parent="_layoutRoot/_layoutQuestIcon/_layoutProgress/_layoutTimer"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -45.5
+offset_right = 45.5
+offset_top = -45.5
+offset_bottom = 45.5
+pivot_offset = Vector2(45.5, 45.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_timer" type="TextureRect" parent="_layoutRoot/_layoutQuestIcon/_layoutProgress/_layoutTimer"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -43
+offset_right = 43
+offset_top = -43
+offset_bottom = 43
+pivot_offset = Vector2(43.0, 43.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_layoutProgressText" type="Panel" parent="_layoutRoot/_layoutQuestIcon/_layoutProgress"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.72
+anchor_bottom = 0.72
+offset_left = -43.0207
+offset_right = 43.0207
+offset_top = -9.5
+offset_bottom = 9.5
+pivot_offset = Vector2(43.0207, 9.5)
+theme_override_styles/panel = SubResource("StyleBoxFlat_6")
+mouse_filter = 2
+
+[node name="_imgProgressTextBg" type="NinePatchRect" parent="_layoutRoot/_layoutQuestIcon/_layoutProgress/_layoutProgressText"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 1.73
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(43.0207, 0.0)
+texture = ExtResource("2196")
+patch_margin_left = 30
+patch_margin_right = 30
+patch_margin_top = 6
+patch_margin_bottom = 6
+mouse_filter = 2
+
+[node name="_txtProgress" type="Label" parent="_layoutRoot/_layoutQuestIcon/_layoutProgress/_layoutProgressText"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.46
+anchor_bottom = 0.46
+offset_left = -40.5
+offset_right = 40.5
+offset_top = -13
+offset_bottom = 13
+pivot_offset = Vector2(40.5, 13.0)
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+label_settings = SubResource("LabelSettings_7")
+mouse_filter = 2
+
+[node name="_layoutTimeLeft" type="Panel" parent="_layoutRoot/_layoutQuestIcon/_layoutProgress"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.95
+anchor_bottom = 0.95
+offset_left = -42.5
+offset_right = 42.5
+offset_top = -13
+offset_bottom = 13
+pivot_offset = Vector2(42.5, 13.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_8")
+mouse_filter = 2
+
+[node name="_imgTimeLeftBg" type="TextureRect" parent="_layoutRoot/_layoutQuestIcon/_layoutProgress/_layoutTimeLeft"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -42.5
+offset_right = 42.5
+offset_top = -13
+offset_bottom = 13
+pivot_offset = Vector2(42.5, 13.0)
+texture = ExtResource("2047")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtTimeLeft" type="Label" parent="_layoutRoot/_layoutQuestIcon/_layoutProgress/_layoutTimeLeft"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.41
+anchor_bottom = 0.41
+offset_left = -24.5
+offset_right = 24.5
+offset_top = -14
+offset_bottom = 14
+pivot_offset = Vector2(24.5, 14.0)
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_9")
+mouse_filter = 2
+
+[node name="_imgReddot" type="TextureRect" parent="_layoutRoot/_layoutQuestIcon"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 67.4287
+offset_right = 98.4287
+offset_top = -98.5938
+offset_bottom = -67.5938
+pivot_offset = Vector2(15.5, 15.5)
+texture = ExtResource("331")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="_layoutQuestBtn" type="Panel" parent="_layoutRoot"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(50.0, 50.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_10")
+mouse_filter = 0
+visible = false
+
+[node name="_imgQuestIcon" type="TextureRect" parent="_layoutRoot/_layoutQuestBtn"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -45.5
+offset_right = 45.5
+offset_top = -45.5
+offset_bottom = 45.5
+pivot_offset = Vector2(45.5, 45.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimLib_default")
+}

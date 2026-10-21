@@ -1,0 +1,144 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-0-vn/txt_member_ship_benefit.png.tres" id="2439"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/dynamic-update/member_popup_leveling.png" id="2446"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/member-ship-0/btn_close_toon.png.tres" id="2447"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/member-ship-0/member_frame_title_1.png.tres" id="2448"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1"]
+texture = ExtResource("2447")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2"]
+texture = ExtResource("2447")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
+texture = ExtResource("2447")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
+texture = ExtResource("2447")
+
+[sub_resource type="LabelSettings" id="LabelSettings_5"]
+font = ExtResource("9")
+font_size = 30
+outline_size = 6
+outline_color = Color(0.30196, 0.19216, 0.14118, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_6"]
+font = ExtResource("9")
+font_size = 24
+font_color = Color(0.64706, 0.16471, 0.16471, 1)
+
+[node name="Layer" type="Control"]
+offset_right = 640
+offset_bottom = 1136
+mouse_filter = 2
+
+[node name="_imgPopup" type="TextureRect" parent="."]
+anchor_left = 0.5013
+anchor_right = 0.5013
+anchor_top = 0.5007
+anchor_bottom = 0.5007
+offset_left = -289
+offset_right = 289
+offset_top = -526
+offset_bottom = 526
+pivot_offset = Vector2(289.0, 526.0)
+texture = ExtResource("2446")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_btnClose" type="Button" parent="_imgPopup"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 499.441
+offset_right = 558.441
+offset_top = -980.579
+offset_bottom = -921.579
+pivot_offset = Vector2(29.5, 29.5)
+theme_override_styles/normal = SubResource("StyleBoxTexture_1")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_2")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_3")
+theme_override_styles/hover = SubResource("StyleBoxTexture_4")
+mouse_filter = 0
+
+[node name="_txtTitle" type="Label" parent="_imgPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.0525
+anchor_bottom = 0.0525
+offset_left = -108.5
+offset_right = 108.5
+offset_top = -23
+offset_bottom = 23
+pivot_offset = Vector2(108.5, 23.0)
+text = "UU DAI HOI VIEN"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_5")
+mouse_filter = 2
+
+[node name="_imgFramePoint" type="TextureRect" parent="_imgPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.1423
+anchor_bottom = 0.1423
+offset_left = -185.5
+offset_right = 185.5
+offset_top = -24
+offset_bottom = 24
+pivot_offset = Vector2(185.5, 24.0)
+texture = ExtResource("2448")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtPoint" type="Label" parent="_imgPopup/_imgFramePoint"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5542
+anchor_bottom = 0.5542
+offset_left = -110
+offset_right = 110
+offset_top = -16.5
+offset_bottom = 16.5
+pivot_offset = Vector2(110.0, 16.5)
+text = "Tich luy diem cac cap"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_6")
+mouse_filter = 2
+
+[node name="_scrollViewBenefit" type="ScrollContainer" parent="_imgPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5209
+anchor_bottom = 0.5209
+offset_left = -206.5
+offset_right = 206.5
+offset_top = -0
+offset_bottom = 414
+pivot_offset = Vector2(206.5, 0.0)
+clip_contents = true
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 1
+mouse_filter = 0
+
+[node name="_imgTitleBenefit" type="TextureRect" parent="_imgPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.4906
+anchor_bottom = 0.4906
+offset_left = -96
+offset_right = 96
+offset_top = -22
+offset_bottom = 22
+pivot_offset = Vector2(96.0, 22.0)
+texture = ExtResource("2439")
+expand_mode = 1
+mouse_filter = 2

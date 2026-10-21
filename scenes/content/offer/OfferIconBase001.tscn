@@ -1,0 +1,85 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/glow/wheel_eff_congrate2.png.tres" id="135"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/glow/wheel_eff_congrate.png.tres" id="393"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/offer_icon_001.png.tres" id="2700"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1"]
+font = ExtResource("2")
+font_size = 22
+font_color = Color(1, 0.98431, 0.56863, 1)
+outline_size = 6
+outline_color = Color(0.37647, 0.26275, 0.07451, 1)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_imgLight0" type="TextureRect" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -178
+offset_right = 180
+offset_top = -178
+offset_bottom = 180
+pivot_offset = Vector2(179.0, 179.0)
+texture = ExtResource("393")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.27, 0.27)
+
+[node name="_imgLight1" type="TextureRect" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -100.669
+offset_right = 101.331
+offset_top = -99.1682
+offset_bottom = 99.8318
+pivot_offset = Vector2(101.0, 99.5)
+texture = ExtResource("135")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.4, 0.4)
+
+[node name="_btnOffer" type="TextureButton" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -65
+offset_right = 65
+offset_top = -61.5
+offset_bottom = 61.5
+pivot_offset = Vector2(65.0, 61.5)
+texture_normal = ExtResource("2700")
+texture_pressed = ExtResource("2700")
+texture_disabled = ExtResource("2700")
+ignore_texture_size = true
+stretch_mode = 0
+mouse_filter = 0
+scale = Vector2(0.6, 0.6)
+
+[node name="_txtTime" type="Label" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -42.5
+offset_right = 42.5
+offset_top = 9.4993
+offset_bottom = 44.4993
+pivot_offset = Vector2(42.5, 17.5)
+text = "00:00:00"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_1")
+mouse_filter = 2

@@ -1,0 +1,122 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="3306"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/common_trans.png.tres" id="3330"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_square_yellow.png.tres" id="3394"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1"]
+font = ExtResource("3306")
+font_size = 30
+font_color = Color(0.26667, 0.36863, 0.47059, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2"]
+texture = ExtResource("3394")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
+texture = ExtResource("3394")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
+texture = ExtResource("3394")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5"]
+texture = ExtResource("3394")
+
+[sub_resource type="LabelSettings" id="LabelSettings_6"]
+font = ExtResource("3306")
+font_size = 27
+font_color = Color(0.54902, 0.1098, 0.098039, 1)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="image_Background" type="TextureRect" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 495
+offset_top = -106
+offset_bottom = -0
+pivot_offset = Vector2(0.0, 106.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="image_PannelDark" type="TextureRect" parent="image_Background"]
+anchor_left = 0.0022
+anchor_right = 1.0022
+anchor_top = 0.4943
+anchor_bottom = 0.4943
+offset_left = 0
+offset_right = 0
+offset_top = -53
+offset_bottom = 53
+pivot_offset = Vector2(247.5, 53.0)
+texture = ExtResource("3330")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="image_Avatar" type="TextureRect" parent="image_Background"]
+anchor_left = 0.1245
+anchor_right = 0.1245
+anchor_top = 0.4943
+anchor_bottom = 0.4943
+offset_left = -40.005
+offset_right = 40.005
+offset_top = -40.005
+offset_bottom = 40.005
+pivot_offset = Vector2(40.005, 40.005)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="label_Name" type="Label" parent="image_Background"]
+anchor_left = 0.2384
+anchor_right = 0.2384
+anchor_top = 0.1117
+anchor_bottom = 0.1117
+offset_left = 0
+offset_right = 205
+offset_top = -0
+offset_bottom = 66.1068
+text = "<friend_name>"
+clip_text = true
+autowrap_mode = 3
+label_settings = SubResource("LabelSettings_1")
+mouse_filter = 2
+
+[node name="btn_AddFriend" type="Button" parent="image_Background"]
+anchor_left = 0.8263
+anchor_right = 0.8263
+anchor_top = 0.5132
+anchor_bottom = 0.5132
+offset_left = -59.8561
+offset_right = 59.8561
+offset_top = -29.9165
+offset_bottom = 29.9165
+pivot_offset = Vector2(59.85605, 29.9165)
+theme_override_styles/normal = SubResource("StyleBoxTexture_2")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_3")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_4")
+theme_override_styles/hover = SubResource("StyleBoxTexture_5")
+mouse_filter = 0
+
+[node name="label_BtnAddFriend" type="Label" parent="image_Background"]
+anchor_left = 0.822
+anchor_right = 0.822
+anchor_top = 0.466
+anchor_bottom = 0.466
+offset_left = -86.5
+offset_right = 86.5
+offset_top = -19
+offset_bottom = 19
+pivot_offset = Vector2(86.5, 19.0)
+text = "txt_add_friend"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_6")
+mouse_filter = 2

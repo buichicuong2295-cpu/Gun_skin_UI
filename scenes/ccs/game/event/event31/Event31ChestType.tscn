@@ -1,0 +1,156 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/event/event31/Event31Chest.tscn" id="1594"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31/e31_btn_grey.png.tres" id="1595"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31/e31_btn_green.png.tres" id="1596"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font = ExtResource("9")
+font_size = 23
+outline_size = 1
+outline_color = Color(0.10196, 0.10196, 0.10196, 1)
+shadow_size = 1
+shadow_color = Color(0.10196, 0.10196, 0.10196, 1)
+shadow_offset = Vector2(0.0, 2.0)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
+texture = ExtResource("1595")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
+texture = ExtResource("1595")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5"]
+texture = ExtResource("1595")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6"]
+texture = ExtResource("1595")
+
+[sub_resource type="LabelSettings" id="LabelSettings_7"]
+font = ExtResource("9")
+font_size = 30
+font_color = Color(0.023529, 0.19216, 0.27843, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_8"]
+font = ExtResource("9")
+font_size = 28
+font_color = Color(0.058824, 0.28235, 0.25882, 1)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_panelContainer" type="Panel" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -175
+offset_right = 175
+offset_top = -0
+offset_bottom = 155.133
+pivot_offset = Vector2(175.0, 0.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 2
+
+[node name="_chest" parent="_panelContainer" instance=ExtResource("1594")]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 94.1616
+offset_right = 94.1616
+offset_top = -20.5358
+offset_bottom = -20.5358
+mouse_filter = 2
+scale = Vector2(0.61, 0.61)
+
+[node name="_txtName" type="Label" parent="_panelContainer"]
+anchor_left = 0.2668
+anchor_right = 0.2668
+anchor_top = 0.0681
+anchor_bottom = 0.0681
+offset_left = -89.5988
+offset_right = 89.5988
+offset_top = -17
+offset_bottom = 17
+pivot_offset = Vector2(89.5988, 17.0)
+text = "Ruong"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+label_settings = SubResource("LabelSettings_2")
+mouse_filter = 2
+
+[node name="_btnExchange" type="Button" parent="_panelContainer"]
+anchor_left = 0.7663
+anchor_right = 0.7663
+anchor_top = 0.519
+anchor_bottom = 0.519
+offset_left = -59.7831
+offset_right = 59.7831
+offset_top = -31.0468
+offset_bottom = 31.0468
+pivot_offset = Vector2(59.7831, 31.0468)
+theme_override_styles/normal = SubResource("StyleBoxTexture_3")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_4")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_5")
+theme_override_styles/hover = SubResource("StyleBoxTexture_6")
+mouse_filter = 0
+
+[node name="_txtExchange" type="Label" parent="_panelContainer/_btnExchange"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.4277
+anchor_bottom = 0.4277
+offset_left = -20.5
+offset_right = 20.5
+offset_top = -21
+offset_bottom = 21
+pivot_offset = Vector2(20.5, 21.0)
+text = "doi"
+metadata/localize_key = true
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_7")
+mouse_filter = 2
+
+[node name="_imgSelected" type="TextureRect" parent="_panelContainer"]
+anchor_left = 0.7667
+anchor_right = 0.7667
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -77
+offset_right = 77
+offset_top = -111.532
+offset_bottom = -37.5262
+pivot_offset = Vector2(77.0, 37.0029)
+texture = ExtResource("1596")
+expand_mode = 1
+mouse_filter = 0
+
+[node name="_txtSelected" type="Label" parent="_panelContainer/_imgSelected"]
+anchor_left = 0.508
+anchor_right = 0.508
+anchor_top = 0.424
+anchor_bottom = 0.424
+offset_left = -63
+offset_right = 63
+offset_top = -19.5
+offset_bottom = 19.5
+pivot_offset = Vector2(63.0, 19.5)
+text = "dang_chon"
+metadata/localize_key = true
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_8")
+mouse_filter = 2

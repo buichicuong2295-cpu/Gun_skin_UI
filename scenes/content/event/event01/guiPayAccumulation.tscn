@@ -1,0 +1,190 @@
+[gd_scene load_steps=18 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/login/common_title_bgr.png.tres" id="10"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_close.png.tres" id="20"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_orange.png.tres" id="47"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/popup_00.png" id="893"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_orange_disabled.png.tres" id="3055"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="3306"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1"]
+texture = ExtResource("47")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2"]
+texture = ExtResource("47")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
+texture = ExtResource("3055")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
+texture = ExtResource("47")
+
+[sub_resource type="LabelSettings" id="LabelSettings_5"]
+font = ExtResource("3306")
+font_size = 33
+font_color = Color(0.50196, 0.2549, 0.070588, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6"]
+texture = ExtResource("20")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7"]
+texture = ExtResource("20")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8"]
+texture = ExtResource("20")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_9"]
+texture = ExtResource("20")
+
+[sub_resource type="LabelSettings" id="LabelSettings_10"]
+font = ExtResource("3306")
+font_size = 30
+font_color = Color(0.039216, 0.32549, 0.46667, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_11"]
+font = ExtResource("3306")
+font_size = 30
+font_color = Color(0.039216, 0.32549, 0.46667, 1)
+
+[node name="Node" type="Control"]
+
+offset_right = 640
+
+offset_bottom = 1136
+
+[node name="image_Bgr" type="NinePatchRect" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.4993
+anchor_bottom = 0.4993
+offset_left = -298.015
+offset_right = 298.015
+offset_top = -460
+offset_bottom = 460
+pivot_offset = Vector2(298.015, 460.0)
+texture = ExtResource("893")
+mouse_filter = 2
+
+[node name="ListView_Accumulate" type="Control" parent="image_Bgr"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5022
+anchor_bottom = 0.5022
+offset_left = -240
+offset_right = 240
+offset_top = -240
+offset_bottom = 240
+pivot_offset = Vector2(240.0, 240.0)
+mouse_filter = 0
+
+[node name="Image_7" type="TextureRect" parent="image_Bgr"]
+anchor_left = 0.4945
+anchor_right = 0.4945
+anchor_top = 0.0838
+anchor_bottom = 0.0838
+offset_left = -284.5
+offset_right = 284.5
+offset_top = -124
+offset_bottom = 124
+pivot_offset = Vector2(284.5, 124.0)
+texture = ExtResource("10")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.85, 0.85)
+
+[node name="image_Title" type="TextureRect" parent="image_Bgr"]
+anchor_left = 0.494
+anchor_right = 0.494
+anchor_top = 0.0951
+anchor_bottom = 0.0951
+offset_left = -257
+offset_right = 257
+offset_top = -69
+offset_bottom = 69
+pivot_offset = Vector2(257.0, 69.0)
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.9, 0.9)
+
+[node name="btn_Nap" type="Button" parent="image_Bgr"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 205.633
+offset_right = 389.633
+offset_top = -207.594
+offset_bottom = -130.594
+pivot_offset = Vector2(92.0, 38.5)
+theme_override_styles/normal = SubResource("StyleBoxTexture_1")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_2")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_3")
+theme_override_styles/hover = SubResource("StyleBoxTexture_4")
+mouse_filter = 0
+
+[node name="label_Nap" type="Label" parent="image_Bgr/btn_Nap"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 11.42
+offset_right = 171.42
+offset_top = -70.0267
+offset_bottom = -25.0267
+pivot_offset = Vector2(80.0, 22.5)
+text = "Nạp ngay"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+label_settings = SubResource("LabelSettings_5")
+mouse_filter = 2
+
+[node name="btn_Close" type="Button" parent="image_Bgr"]
+anchor_left = 0.9404
+anchor_right = 0.9404
+anchor_top = 0.0674
+anchor_bottom = 0.0674
+offset_left = -38
+offset_right = 38
+offset_top = -39.5
+offset_bottom = 39.5
+pivot_offset = Vector2(38.0, 39.5)
+theme_override_styles/normal = SubResource("StyleBoxTexture_6")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_7")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_8")
+theme_override_styles/hover = SubResource("StyleBoxTexture_9")
+mouse_filter = 0
+
+[node name="label_RemainTimeTitle" type="Label" parent="image_Bgr"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -175
+offset_right = 175
+offset_top = -119.9
+offset_bottom = -79.9
+pivot_offset = Vector2(175.0, 20.0)
+text = "Thời gian còn lại"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+label_settings = SubResource("LabelSettings_10")
+mouse_filter = 2
+
+[node name="label_RemainTime" type="Label" parent="image_Bgr/label_RemainTimeTitle"]
+anchor_left = 0.4996
+anchor_right = 0.4996
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -175
+offset_right = 175
+offset_top = -1.1237
+offset_bottom = 38.8763
+pivot_offset = Vector2(175.0, 20.0)
+text = "..."
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+label_settings = SubResource("LabelSettings_11")
+mouse_filter = 2

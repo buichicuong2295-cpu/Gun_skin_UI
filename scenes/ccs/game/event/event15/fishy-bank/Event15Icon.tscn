@@ -1,0 +1,237 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/common_reddot.png.tres" id="331"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/event15_icon_gray.png.tres" id="1010"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/gift-voucher/piggy_bank_frame_process.png.tres" id="1011"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/gift-voucher/voucher_frame_bonus_1.png.tres" id="1012"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1"]
+font = ExtResource("2")
+font_size = 24
+font_color = Color(1, 0.98431, 0.56863, 1)
+outline_size = 9
+outline_color = Color(0.4, 0.28235, 0.062745, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font = ExtResource("9")
+font_size = 28
+font_color = Color(0.41569, 0.12549, 0.058824, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3"]
+font = ExtResource("9")
+font_size = 24
+font_color = Color(1, 1, 0, 1)
+
+[sub_resource type="Animation" id="Anim_0"]
+resource_name = "default"
+length = 1.6667
+loop_mode = 0
+step = 0.033333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("_imgPlay/_imgFrame:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.13333, 0.4, 0.8, 1.6, 1.6667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(10, -30.246), Vector2(12, -24.667), Vector2(12, -28), Vector2(12, -33), Vector2(12, -23.769), Vector2(12, -23)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("_imgPlay/_imgFrame:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.13333, 0.4, 0.8, 1.6, 1.6667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.04, 0.96), Vector2(1.08, 0.92), Vector2(0.96, 1.04), Vector2(1, 1), Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("_imgPlay/_imgFrame:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.13333, 0.4, 0.8, 1.6, 1.6667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0, 0, 0, 0, 0, 0]
+}
+
+[sub_resource type="Animation" id="Anim_1"]
+resource_name = "bubble"
+length = 1.6667
+loop_mode = 0
+step = 0.033333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("_imgPlay/_imgFrame:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.13333, 0.4, 0.8, 1.6, 1.6667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(10, -30.246), Vector2(12, -24.667), Vector2(12, -28), Vector2(12, -33), Vector2(12, -23.769), Vector2(12, -23)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("_imgPlay/_imgFrame:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.13333, 0.4, 0.8, 1.6, 1.6667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.04, 0.96), Vector2(1.08, 0.92), Vector2(0.96, 1.04), Vector2(1, 1), Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("_imgPlay/_imgFrame:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.13333, 0.4, 0.8, 1.6, 1.6667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0, 0, 0, 0, 0, 0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimLib_default"]
+_data = {
+"default": SubResource("Anim_0"),
+"bubble": SubResource("Anim_1")
+}
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_imgPlay" type="TextureRect" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -49.5
+offset_right = 49.5
+offset_top = -35.5
+offset_bottom = 35.5
+pivot_offset = Vector2(49.5, 35.5)
+texture = ExtResource("1010")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtTimeLeft" type="Label" parent="_imgPlay"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -43.5
+offset_right = 43.5
+offset_top = -15.5
+offset_bottom = 23.5
+pivot_offset = Vector2(43.5, 19.5)
+text = "09d 09h"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_1")
+mouse_filter = 2
+
+[node name="_imgFrame" type="NinePatchRect" parent="_imgPlay"]
+anchor_left = 0.4798
+anchor_right = 0.4798
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -37.5
+offset_right = 37.5
+offset_top = -101.246
+offset_bottom = -71.2462
+pivot_offset = Vector2(37.5, 30.0)
+texture = ExtResource("1011")
+mouse_filter = 2
+
+[node name="_txtFull" type="Label" parent="_imgPlay/_imgFrame"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.42
+anchor_bottom = 0.42
+offset_left = -26.5
+offset_right = 26.5
+offset_top = -19.5
+offset_bottom = 19.5
+pivot_offset = Vector2(26.5, 19.5)
+text = "20%"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_2")
+mouse_filter = 2
+
+[node name="_imgReddot" type="TextureRect" parent="_imgPlay"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 53.2202
+offset_right = 84.2202
+offset_top = -65.784
+offset_bottom = -34.784
+pivot_offset = Vector2(15.5, 15.5)
+texture = ExtResource("331")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+scale = Vector2(0.8, 0.8)
+
+[node name="_imgBonus" type="TextureRect" parent="_imgPlay"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 49.0818
+offset_right = 129.082
+offset_top = -65.7401
+offset_bottom = -29.7401
+pivot_offset = Vector2(40.0, 18.0)
+texture = ExtResource("1012")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtBonus" type="Label" parent="_imgPlay/_imgBonus"]
+anchor_left = 0.5429
+anchor_right = 0.5429
+anchor_top = 0.4177
+anchor_bottom = 0.4177
+offset_left = -29
+offset_right = 29
+offset_top = -16.5
+offset_bottom = 16.5
+pivot_offset = Vector2(29.0, 16.5)
+text = "+15%"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_3")
+mouse_filter = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimLib_default")
+}

@@ -1,0 +1,16 @@
+material ck
+{
+    technique pixelation
+    {
+        pass 0
+        {
+            shader
+            {
+                vertexShader = res/shaders/BaseVsh.vsh
+                fragmentShader = res/shaders/Pixelation.fsh
+                u_pixelSize = 4.0
+                u_textureSize = 256.0, 256.0
+            }
+        }
+    }
+}

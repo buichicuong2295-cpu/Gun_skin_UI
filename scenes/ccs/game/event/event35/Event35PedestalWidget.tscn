@@ -1,0 +1,92 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_item_chest_blue.png.tres" id="1751"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_info_gift_chest_board.png.tres" id="1752"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_layout" type="Panel" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -106.097
+offset_right = 106.097
+offset_top = -114.599
+offset_bottom = 114.599
+pivot_offset = Vector2(106.0966, 114.59915)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 2
+
+[node name="_imgChest" type="TextureRect" parent="_layout"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.52
+anchor_bottom = 0.52
+offset_left = -76
+offset_right = 76
+offset_top = -64.5
+offset_bottom = 64.5
+pivot_offset = Vector2(76.0, 64.5)
+texture = ExtResource("1751")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.9, 0.9)
+
+[node name="_imgChestBlack" type="TextureRect" parent="_layout/_imgChest"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -76
+offset_right = 76
+offset_top = -64.5
+offset_bottom = 64.5
+pivot_offset = Vector2(76.0, 64.5)
+texture = ExtResource("1751")
+expand_mode = 1
+modulate = Color(0.30196, 0.30196, 0.30196, 0.87843)
+mouse_filter = 2
+
+[node name="_itemBuff" type="Control" parent="_layout/_imgChest"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.23
+anchor_bottom = 0.23
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_imgBgRewards" type="TextureRect" parent="_layout"]
+anchor_left = 0.6602
+anchor_right = 0.6602
+anchor_top = 0.5047
+anchor_bottom = 0.5047
+offset_left = -108.912
+offset_right = 41.2701
+offset_top = -0
+offset_bottom = 97
+pivot_offset = Vector2(108.91213144, 0.0)
+texture = ExtResource("1752")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_items" type="Control" parent="_layout/_imgBgRewards"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5258
+anchor_bottom = 0.5258
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2

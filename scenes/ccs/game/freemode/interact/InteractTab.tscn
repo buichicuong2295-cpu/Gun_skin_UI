@@ -1,0 +1,54 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/freemode/frames/interact/interact_frame_item_container.png.tres" id="1913"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_pnlTab" type="Panel" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -241.235
+offset_right = 237.235
+offset_top = -93.7396
+offset_bottom = 293.077
+pivot_offset = Vector2(239.23515, 0.0)
+clip_contents = true
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 0
+
+[node name="_imgContainer" type="NinePatchRect" parent="_pnlTab"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -190
+offset_right = 190
+offset_top = -125
+offset_bottom = 125
+pivot_offset = Vector2(190.0, 125.0)
+texture = ExtResource("1913")
+mouse_filter = 2
+
+[node name="_scrollView" type="ScrollContainer" parent="_pnlTab/_imgContainer"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0
+anchor_bottom = 0
+offset_left = -187
+offset_right = 187
+offset_top = -0
+offset_bottom = 248
+pivot_offset = Vector2(187.0, 0.0)
+clip_contents = true
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 1
+mouse_filter = 0

@@ -1,0 +1,118 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/glow/wheel_eff_congrate2.png.tres" id="135"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/common_reddot.png.tres" id="331"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/glow/wheel_eff_congrate.png.tres" id="393"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/Icon-ChannelMission.png.tres" id="394"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font = ExtResource("2")
+font_size = 22
+font_color = Color(1, 0.98431, 0.56863, 1)
+outline_size = 6
+outline_color = Color(0.37647, 0.26275, 0.07451, 1)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_panelContainers" type="Panel" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -43.9335
+offset_right = 43.9335
+offset_top = -43.196
+offset_bottom = 43.196
+pivot_offset = Vector2(43.93345, 43.19595)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 0
+
+[node name="_imgLight0" type="TextureRect" parent="_panelContainers"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -135.208
+offset_right = 222.792
+offset_top = -220.788
+offset_bottom = 137.212
+pivot_offset = Vector2(179.0, 179.0)
+texture = ExtResource("393")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.27, 0.27)
+
+[node name="_imgLight1" type="TextureRect" parent="_panelContainers"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -57.8785
+offset_right = 144.121
+offset_top = -141.957
+offset_bottom = 57.0435
+pivot_offset = Vector2(101.0, 99.5)
+texture = ExtResource("135")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.4, 0.4)
+
+[node name="_btn" type="TextureButton" parent="_panelContainers"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -18.7104
+offset_right = 104.29
+offset_top = -108.288
+offset_bottom = 22.7122
+pivot_offset = Vector2(61.5, 65.5)
+texture_normal = ExtResource("394")
+texture_pressed = ExtResource("394")
+texture_disabled = ExtResource("394")
+ignore_texture_size = true
+stretch_mode = 0
+mouse_filter = 0
+scale = Vector2(0.6, 0.6)
+
+[node name="_txtTime" type="Label" parent="_panelContainers"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0.2909
+offset_right = 85.2909
+offset_top = -33.2883
+offset_bottom = 1.7117
+pivot_offset = Vector2(42.5, 17.5)
+text = "00:00:00"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_2")
+mouse_filter = 2
+visible = false
+
+[node name="_imgReddot" type="TextureRect" parent="_panelContainers"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 56.6364
+offset_right = 87.6364
+offset_top = -82.5338
+offset_bottom = -51.5338
+pivot_offset = Vector2(15.5, 15.5)
+texture = ExtResource("331")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.8, 0.8)

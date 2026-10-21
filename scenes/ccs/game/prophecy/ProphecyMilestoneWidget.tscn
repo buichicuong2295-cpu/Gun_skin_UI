@@ -1,0 +1,201 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/aladdin/prophecy_milestone_01.png.tres" id="2969"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/aladdin/prophecy_milestone_02.png.tres" id="2970"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/prophecy/prophecy_icon.png.tres" id="2994"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/prophecy/ProphecyMilestoneRewardWidget.tscn" id="3017"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3"]
+font = ExtResource("9")
+font_size = 25
+outline_size = 1
+outline_color = Color(0.10196, 0.10196, 0.10196, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6"]
+bg_color = Color(1, 1, 1, 0)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_layoutRoot" type="Panel" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -255
+offset_right = 255
+offset_top = -17.5
+offset_bottom = 17.5
+pivot_offset = Vector2(255.0, 17.5)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 2
+
+[node name="_layoutProgress" type="Panel" parent="_layoutRoot"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -242.536
+offset_right = 242.536
+offset_top = -11.5646
+offset_bottom = 11.5646
+pivot_offset = Vector2(242.5355, 11.56455)
+theme_override_styles/panel = SubResource("StyleBoxFlat_2")
+mouse_filter = 2
+
+[node name="_imgProgressBg" type="NinePatchRect" parent="_layoutRoot/_layoutProgress"]
+anchor_left = -0.005
+anchor_right = 1.005
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 0
+offset_right = 0
+offset_top = -21
+offset_bottom = 21
+pivot_offset = Vector2(244.96085, 21.0)
+texture = ExtResource("2969")
+mouse_filter = 2
+
+[node name="_imgProgress" type="NinePatchRect" parent="_layoutRoot/_layoutProgress"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 0
+offset_right = 0
+offset_top = -18
+offset_bottom = 18
+pivot_offset = Vector2(0.0, 18.0)
+texture = ExtResource("2970")
+mouse_filter = 2
+
+[node name="_txtProgress" type="Label" parent="_layoutRoot/_layoutProgress"]
+anchor_left = 0.2582
+anchor_right = 0.2582
+anchor_top = 0.4123
+anchor_bottom = 0.4123
+offset_left = -23.5
+offset_right = 23.5
+offset_top = -18.5
+offset_bottom = 18.5
+pivot_offset = Vector2(23.5, 18.5)
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_3")
+mouse_filter = 2
+
+[node name="_nodeGift3" type="Panel" parent="_layoutRoot"]
+anchor_left = 0.5245
+anchor_right = 0.5245
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -18.8
+offset_right = 21.2
+offset_top = -21.26
+offset_bottom = 18.74
+pivot_offset = Vector2(18.799999999999997, 21.259999999999998)
+theme_override_styles/panel = SubResource("StyleBoxFlat_4")
+mouse_filter = 0
+
+[node name="_rewardWidget3" parent="_layoutRoot/_nodeGift3" instance=ExtResource("3017")]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_nodeGift2" type="Panel" parent="_layoutRoot"]
+anchor_left = 0.7617
+anchor_right = 0.7617
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -18.8
+offset_right = 21.2
+offset_top = -21.26
+offset_bottom = 18.74
+pivot_offset = Vector2(18.799999999999997, 21.259999999999998)
+theme_override_styles/panel = SubResource("StyleBoxFlat_5")
+mouse_filter = 0
+
+[node name="_rewardWidget2" parent="_layoutRoot/_nodeGift2" instance=ExtResource("3017")]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_nodeGift1" type="Panel" parent="_layoutRoot"]
+anchor_left = 0.971
+anchor_right = 0.971
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -18.8
+offset_right = 21.2
+offset_top = -21.26
+offset_bottom = 18.74
+pivot_offset = Vector2(18.799999999999997, 21.259999999999998)
+theme_override_styles/panel = SubResource("StyleBoxFlat_6")
+mouse_filter = 0
+
+[node name="_rewardWidget1" parent="_layoutRoot/_nodeGift1" instance=ExtResource("3017")]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_imgToken" type="TextureRect" parent="_layoutRoot"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0.4447
+anchor_bottom = 0.4447
+offset_left = -65.72
+offset_right = 62.28
+offset_top = -64
+offset_bottom = 64
+pivot_offset = Vector2(64.0, 64.0)
+texture = ExtResource("2994")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.5, 0.5)
+
+[node name="_nodeClaimGift" type="Control" parent="_layoutRoot"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = 625
+offset_bottom = 625
+mouse_filter = 2

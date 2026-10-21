@@ -1,0 +1,223 @@
+[gd_scene load_steps=20 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_close.png.tres" id="107"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/member_btn_pay.png.tres" id="1940"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/member-ship-0/member_card_1.png.tres" id="2437"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/member-ship-0/member_icon_1.png.tres" id="2438"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/dynamic-update/member_popup_tut.png" id="2449"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/member-ship-0/member_frame_gold.png.tres" id="2463"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1"]
+texture = ExtResource("107")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2"]
+texture = ExtResource("107")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
+texture = ExtResource("107")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
+texture = ExtResource("107")
+
+[sub_resource type="LabelSettings" id="LabelSettings_5"]
+font = ExtResource("9")
+font_size = 30
+outline_size = 6
+outline_color = Color(0.18431, 0.18431, 0.18431, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6"]
+texture = ExtResource("1940")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7"]
+texture = ExtResource("1940")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8"]
+texture = ExtResource("1940")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_9"]
+texture = ExtResource("1940")
+
+[sub_resource type="LabelSettings" id="LabelSettings_10"]
+font = ExtResource("9")
+font_size = 45
+font_color = Color(0.30196, 0.56863, 0.26667, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_11"]
+font = ExtResource("9")
+font_size = 26
+outline_size = 6
+outline_color = Color(0.64706, 0.16471, 0.16471, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_12"]
+font = ExtResource("9")
+font_size = 28
+outline_size = 6
+outline_color = Color(0.18431, 0.18431, 0.18431, 1)
+
+[node name="Layer" type="Control"]
+offset_right = 640
+offset_bottom = 1136
+mouse_filter = 2
+
+[node name="_imgPopup" type="TextureRect" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.48
+anchor_bottom = 0.48
+offset_left = -306
+offset_right = 306
+offset_top = -427.5
+offset_bottom = 427.5
+pivot_offset = Vector2(306.0, 427.5)
+texture = ExtResource("2449")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_btnClose" type="Button" parent="_imgPopup"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 541.684
+offset_right = 617.684
+offset_top = -795.667
+offset_bottom = -716.667
+pivot_offset = Vector2(38.0, 39.5)
+theme_override_styles/normal = SubResource("StyleBoxTexture_1")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_2")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_3")
+theme_override_styles/hover = SubResource("StyleBoxTexture_4")
+mouse_filter = 0
+
+[node name="_txtTitle" type="Label" parent="_imgPopup"]
+anchor_left = 0.499
+anchor_right = 0.499
+anchor_top = 0.2253
+anchor_bottom = 0.2253
+offset_left = -126.5
+offset_right = 126.5
+offset_top = -23
+offset_bottom = 23
+pivot_offset = Vector2(126.5, 23.0)
+text = "Ban chua la hoi vien"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_5")
+mouse_filter = 2
+
+[node name="_btnAction" type="Button" parent="_imgPopup"]
+anchor_left = 0.498
+anchor_right = 0.498
+anchor_top = 0.842
+anchor_bottom = 0.842
+offset_left = -126
+offset_right = 126
+offset_top = -42.5
+offset_bottom = 42.5
+pivot_offset = Vector2(126.0, 42.5)
+theme_override_styles/normal = SubResource("StyleBoxTexture_6")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_7")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_8")
+theme_override_styles/hover = SubResource("StyleBoxTexture_9")
+mouse_filter = 0
+
+[node name="_txtAction" type="Label" parent="_imgPopup/_btnAction"]
+anchor_left = 0.4709
+anchor_right = 0.4709
+anchor_top = 0.2928
+anchor_bottom = 0.2928
+offset_left = -30.6812
+offset_right = 45.3188
+offset_top = -25.0047
+offset_bottom = 37.9953
+pivot_offset = Vector2(30.6812, 25.004700000000003)
+text = "Nap"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_10")
+mouse_filter = 2
+
+[node name="_imgCard" type="TextureRect" parent="_imgPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.4849
+anchor_bottom = 0.4849
+offset_left = -80.5
+offset_right = 80.5
+offset_top = -104
+offset_bottom = 104
+pivot_offset = Vector2(80.5, 104.0)
+texture = ExtResource("2437")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(1.4, 1.4)
+
+[node name="_imgIcon" type="TextureRect" parent="_imgPopup/_imgCard"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.47
+anchor_bottom = 0.47
+offset_left = -43
+offset_right = 43
+offset_top = -52.5
+offset_bottom = 52.5
+pivot_offset = Vector2(43.0, 52.5)
+texture = ExtResource("2438")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgFrameTime" type="TextureRect" parent="_imgPopup/_imgCard"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 29.2127
+offset_right = 213.213
+offset_top = -55.82
+offset_bottom = 7.18
+pivot_offset = Vector2(92.0, 31.5)
+texture = ExtResource("2463")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.8, 0.8)
+rotation = -0.19581372454525003
+
+[node name="_txtTime" type="Label" parent="_imgPopup/_imgCard/_imgFrameTime"]
+anchor_left = 0.3946
+anchor_right = 0.3946
+anchor_top = 0.2841
+anchor_bottom = 0.2841
+offset_left = -39
+offset_right = 39
+offset_top = -20
+offset_bottom = 20
+pivot_offset = Vector2(39.0, 20.0)
+text = "7 ngay"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_11")
+mouse_filter = 2
+
+[node name="_txtNote" type="Label" parent="_imgPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.7162
+anchor_bottom = 0.7162
+offset_left = -239.921
+offset_right = 239.921
+offset_top = -21.5
+offset_bottom = 21.5
+pivot_offset = Vector2(239.9206, 21.5)
+text = "Ban chua la hoi vien"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+label_settings = SubResource("LabelSettings_12")
+mouse_filter = 2

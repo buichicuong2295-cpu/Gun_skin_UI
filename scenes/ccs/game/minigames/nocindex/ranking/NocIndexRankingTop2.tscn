@@ -1,0 +1,171 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/icons/icon_tokennen.png.tres" id="2"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="3"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/stage_2.png.tres" id="123"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/ava_frame_2.png.tres" id="124"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/frame_token_other.png.tres" id="125"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font = ExtResource("3")
+font_size = 20
+font_color = Color(0.20784, 0.26275, 0.61176, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3"]
+font = ExtResource("3")
+font_size = 20
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_panelContainer" type="Panel" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -127.5
+offset_right = 127.5
+offset_top = -300
+offset_bottom = -0
+pivot_offset = Vector2(127.5, 300.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 2
+
+[node name="_imgStage" type="TextureRect" parent="_panelContainer"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -84.5
+offset_right = 84.5
+offset_top = -188
+offset_bottom = -0
+pivot_offset = Vector2(84.5, 188.0)
+texture = ExtResource("123")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgAvatar" type="TextureRect" parent="_panelContainer"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.3998
+anchor_bottom = 0.3998
+offset_left = -43
+offset_right = 43
+offset_top = -43
+offset_bottom = 43
+pivot_offset = Vector2(43.0, 43.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgAvatarBg" type="TextureRect" parent="_panelContainer"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.4085
+anchor_bottom = 0.4085
+offset_left = -45.5
+offset_right = 45.5
+offset_top = -50
+offset_bottom = 50
+pivot_offset = Vector2(45.5, 50.0)
+texture = ExtResource("124")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtUserName" type="Label" parent="_panelContainer"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.6183
+anchor_bottom = 0.6183
+offset_left = -96.3294
+offset_right = 96.3294
+offset_top = -16
+offset_bottom = 16
+pivot_offset = Vector2(96.32945, 16.0)
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+label_settings = SubResource("LabelSettings_2")
+mouse_filter = 2
+
+[node name="_imgScoreBg" type="NinePatchRect" parent="_panelContainer"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.735
+anchor_bottom = 0.735
+offset_left = -60.5
+offset_right = 60.5
+offset_top = -15.5
+offset_bottom = 15.5
+pivot_offset = Vector2(60.5, 15.5)
+texture = ExtResource("125")
+mouse_filter = 2
+
+[node name="_imgScoreIcon" type="TextureRect" parent="_panelContainer/_imgScoreBg"]
+anchor_left = 0.1194
+anchor_right = 0.1194
+anchor_top = 0.4881
+anchor_bottom = 0.4881
+offset_left = -29.5
+offset_right = 29.5
+offset_top = -30
+offset_bottom = 30
+pivot_offset = Vector2(29.5, 30.0)
+texture = ExtResource("2")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.6, 0.6)
+
+[node name="_txtScore" type="Label" parent="_panelContainer/_imgScoreBg"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 35.688
+offset_right = 126.295
+offset_top = -32.318
+offset_bottom = -2.318
+pivot_offset = Vector2(0.0, 15.0)
+vertical_alignment = 1
+clip_text = true
+label_settings = SubResource("LabelSettings_3")
+mouse_filter = 2
+
+[node name="_nodeGift1" type="Control" parent="_panelContainer"]
+anchor_left = 0.27
+anchor_right = 0.27
+anchor_top = 0.91
+anchor_bottom = 0.91
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_nodeGift2" type="Control" parent="_panelContainer"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.91
+anchor_bottom = 0.91
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_nodeGift3" type="Control" parent="_panelContainer"]
+anchor_left = 0.73
+anchor_right = 0.73
+anchor_top = 0.91
+anchor_bottom = 0.91
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2

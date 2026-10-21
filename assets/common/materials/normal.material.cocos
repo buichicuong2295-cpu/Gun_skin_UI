@@ -1,0 +1,14 @@
+material ck
+{
+    technique normal
+    {
+        pass 0
+        {
+            shader
+            {
+                vertexShader = res/shaders/BaseVsh.vsh
+                fragmentShader = res/shaders/Normal.fsh
+            }
+        }
+    }
+}

@@ -1,0 +1,74 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/aladdin/aladdin_pillow.png.tres" id="2992"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(0, 0, 0, 0.8)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_root" type="Control" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_imgPillow" type="TextureRect" parent="_root"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -223.5
+offset_right = 223.5
+offset_top = -129
+offset_bottom = 129
+pivot_offset = Vector2(223.5, 129.0)
+texture = ExtResource("2992")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_spineLamp" type="Control" parent="_root"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -50
+offset_bottom = -50
+mouse_filter = 2
+
+[node name="_blackBackground" type="Panel" parent="_root"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -750
+offset_right = 750
+offset_top = -1500
+offset_bottom = 1500
+pivot_offset = Vector2(750.0, 1500.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 2
+visible = false
+
+[node name="_spineResult" type="Control" parent="_root"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -50
+offset_bottom = -50
+mouse_filter = 2
+visible = false

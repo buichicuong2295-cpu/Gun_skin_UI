@@ -1,0 +1,182 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/icon_coin_pile.png.tres" id="61"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/icon_check_01.png.tres" id="826"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-0/icon_egg_small.png.tres" id="831"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/box_01.png.tres" id="840"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_lock.png.tres" id="841"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/arrow_02.png.tres" id="842"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1"]
+texture = ExtResource("840")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2"]
+texture = ExtResource("840")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
+texture = ExtResource("840")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
+texture = ExtResource("840")
+
+[sub_resource type="LabelSettings" id="LabelSettings_5"]
+font = ExtResource("2")
+font_size = 35
+font_color = Color(0.98824, 0.92549, 0.26667, 1)
+outline_size = 6
+outline_color = Color(0.57255, 0.30588, 0.015686, 1)
+shadow_size = 1
+shadow_color = Color(0.96863, 0.7451, 0.2902, 1)
+shadow_offset = Vector2(0.0, 2.0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_6"]
+font = ExtResource("2")
+font_size = 25
+font_color = Color(0.023529, 0.34902, 0, 1)
+shadow_size = 1
+shadow_color = Color(0.40784, 0.84314, 0.37647, 1)
+shadow_offset = Vector2(0.0, 1.0)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_imgIndexBgr" type="TextureRect" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -32.5
+offset_right = 32.5
+offset_top = -32
+offset_bottom = 32
+pivot_offset = Vector2(32.5, 32.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgIconGift" type="TextureRect" parent="_imgIndexBgr"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -25
+offset_right = 25
+offset_top = -25
+offset_bottom = 25
+pivot_offset = Vector2(25.0, 25.0)
+texture = ExtResource("831")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.8146, 0.8146)
+
+[node name="_btnMilestone" type="Button" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 30.98
+offset_right = 302.98
+offset_top = -58
+offset_bottom = 58
+pivot_offset = Vector2(0.0, 58.0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_1")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_2")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_3")
+theme_override_styles/hover = SubResource("StyleBoxTexture_4")
+mouse_filter = 0
+
+[node name="_imgItem" type="TextureRect" parent="_btnMilestone"]
+anchor_left = 0.75
+anchor_right = 0.75
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -50
+offset_right = 50
+offset_top = -50
+offset_bottom = 50
+pivot_offset = Vector2(50.0, 50.0)
+texture = ExtResource("61")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtItemAmount" type="Label" parent="_btnMilestone"]
+anchor_left = 0.0716
+anchor_right = 0.0716
+anchor_top = 0.6722
+anchor_bottom = 0.6722
+offset_left = 0
+offset_right = 138
+offset_top = -26.5
+offset_bottom = 26.5
+pivot_offset = Vector2(0.0, 26.5)
+text = "x100,000"
+vertical_alignment = 1
+grow_horizontal = 1
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_5")
+mouse_filter = 2
+
+[node name="_imgCheck" type="TextureRect" parent="_btnMilestone"]
+anchor_left = 0.9721
+anchor_right = 0.9721
+anchor_top = 0.8983
+anchor_bottom = 0.8983
+offset_left = -27.5
+offset_right = 27.5
+offset_top = -28
+offset_bottom = 28
+pivot_offset = Vector2(27.5, 28.0)
+texture = ExtResource("826")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgLock" type="TextureRect" parent="_btnMilestone"]
+anchor_left = 0.9686
+anchor_right = 0.9686
+anchor_top = 0.8838
+anchor_bottom = 0.8838
+offset_left = -32.5
+offset_right = 32.5
+offset_top = -37
+offset_bottom = 37
+pivot_offset = Vector2(32.5, 37.0)
+texture = ExtResource("841")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.8, 0.8)
+
+[node name="_imgArrowClaim" type="TextureRect" parent="_btnMilestone"]
+anchor_left = 1
+anchor_right = 1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 0
+offset_right = 82
+offset_top = -34.5
+offset_bottom = 34.5
+pivot_offset = Vector2(0.0, 34.5)
+texture = ExtResource("842")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.8, 0.8)
+
+[node name="_txtClaim" type="Label" parent="_btnMilestone/_imgArrowClaim"]
+anchor_left = 0.5488
+anchor_right = 0.5488
+anchor_top = 0.4565
+anchor_bottom = 0.4565
+offset_left = -30
+offset_right = 30
+offset_top = -17.5
+offset_bottom = 17.5
+pivot_offset = Vector2(30.0, 17.5)
+text = "Claim"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_6")
+mouse_filter = 2

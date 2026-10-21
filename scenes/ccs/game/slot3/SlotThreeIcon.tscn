@@ -1,0 +1,53 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_slot3.png.tres" id="914"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1"]
+font = ExtResource("9")
+font_size = 15
+font_color = Color(1, 0.98431, 0.56863, 1)
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 1
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(0.0, 1.0)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_btnSlot" type="TextureButton" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -43.5
+offset_right = 43.5
+offset_top = -40
+offset_bottom = 40
+pivot_offset = Vector2(43.5, 40.0)
+texture_normal = ExtResource("914")
+texture_pressed = ExtResource("914")
+texture_disabled = ExtResource("914")
+ignore_texture_size = true
+stretch_mode = 0
+mouse_filter = 0
+
+[node name="_txtName" type="Label" parent="_btnSlot"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -70
+offset_right = 70
+offset_top = -21.5
+offset_bottom = 1.5
+pivot_offset = Vector2(70.0, 11.5)
+text = "Vòng Xoay Đại Dương"
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_1")
+mouse_filter = 2

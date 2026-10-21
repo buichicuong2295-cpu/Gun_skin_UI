@@ -1,0 +1,240 @@
+[gd_scene load_steps=20 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_close.png.tres" id="107"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_green_1.png.tres" id="241"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/dynamic-update/event22_ranking_popup.png" id="1316"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/event/event22/ranking/Event22RankingMilestoneTop1.tscn" id="1317"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/event/event22/ranking/Event22RankingMilestoneTop2.tscn" id="1318"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/event/event22/ranking/Event22RankingMilestoneTop3.tscn" id="1319"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1"]
+font = ExtResource("9")
+font_size = 50
+font_color = Color(0.98824, 0.80784, 0, 1)
+outline_size = 9
+outline_color = Color(0.33725, 0.18431, 0.12157, 1)
+shadow_size = 1
+shadow_color = Color(0.33725, 0.18431, 0.12157, 1)
+shadow_offset = Vector2(1.0, 2.0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
+texture = ExtResource("107")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
+texture = ExtResource("107")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5"]
+texture = ExtResource("107")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6"]
+texture = ExtResource("107")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7"]
+texture = ExtResource("241")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8"]
+texture = ExtResource("241")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_9"]
+texture = ExtResource("241")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_10"]
+texture = ExtResource("241")
+
+[sub_resource type="LabelSettings" id="LabelSettings_11"]
+font = ExtResource("9")
+font_size = 34
+outline_size = 6
+outline_color = Color(0, 0.41176, 0.1098, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_12"]
+font = ExtResource("9")
+font_size = 20
+font_color = Color(0.47451, 0.19216, 0.070588, 1)
+
+[node name="Layer" type="Control"]
+offset_right = 640
+offset_bottom = 1136
+mouse_filter = 2
+
+[node name="_imgPopup" type="NinePatchRect" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5006
+anchor_bottom = 0.5006
+offset_left = -320
+offset_right = 320
+offset_top = -534
+offset_bottom = 534
+pivot_offset = Vector2(320.0, 534.0)
+texture = ExtResource("1316")
+mouse_filter = 2
+
+[node name="_txtTitle" type="Label" parent="_imgPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.1225
+anchor_bottom = 0.1225
+offset_left = -143.5
+offset_right = 143.5
+offset_top = -38
+offset_bottom = 38
+pivot_offset = Vector2(143.5, 38.0)
+text = "Xep Hang Bia"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_1")
+mouse_filter = 2
+
+[node name="_pnl" type="Panel" parent="_imgPopup"]
+anchor_left = 0.13365
+anchor_right = 0.91575
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -558.578
+offset_bottom = -110.55
+pivot_offset = Vector2(250.272, 0.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_2")
+mouse_filter = 0
+
+[node name="_btnBack" type="Button" parent="_imgPopup"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 548.094
+offset_right = 624.094
+offset_top = -970.476
+offset_bottom = -891.476
+pivot_offset = Vector2(38.0, 39.5)
+theme_override_styles/normal = SubResource("StyleBoxTexture_3")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_4")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_5")
+theme_override_styles/hover = SubResource("StyleBoxTexture_6")
+mouse_filter = 0
+
+[node name="_btnClaimGift" type="Button" parent="_imgPopup"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 216.476
+offset_right = 418.476
+offset_top = -72.5645
+offset_bottom = 18.4355
+pivot_offset = Vector2(101.0, 45.5)
+theme_override_styles/normal = SubResource("StyleBoxTexture_7")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_8")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_9")
+theme_override_styles/hover = SubResource("StyleBoxTexture_10")
+mouse_filter = 0
+
+[node name="_txtClaimGift" type="Label" parent="_imgPopup/_btnClaimGift"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.356
+anchor_bottom = 0.356
+offset_left = -70.5
+offset_right = 70.5
+offset_top = -25.5
+offset_bottom = 25.5
+pivot_offset = Vector2(70.5, 25.5)
+text = "Nhan Qua"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_11")
+mouse_filter = 2
+
+[node name="_nodeTop1" type="Control" parent="_imgPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.345
+anchor_bottom = 0.345
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_userTop1" parent="_imgPopup/_nodeTop1" instance=ExtResource("1317")]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_nodeTop2" type="Control" parent="_imgPopup"]
+anchor_left = 0.21
+anchor_right = 0.21
+anchor_top = 0.355
+anchor_bottom = 0.355
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_userTop2" parent="_imgPopup/_nodeTop2" instance=ExtResource("1318")]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_nodeTop3" type="Control" parent="_imgPopup"]
+anchor_left = 0.8
+anchor_right = 0.8
+anchor_top = 0.365
+anchor_bottom = 0.365
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_userTop3" parent="_imgPopup/_nodeTop3" instance=ExtResource("1319")]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_txtNote" type="Label" parent="_imgPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.186
+anchor_bottom = 0.186
+offset_left = -155.5
+offset_right = 155.5
+offset_top = -14
+offset_bottom = 14
+pivot_offset = Vector2(155.5, 14.0)
+text = "BXH tren 10 nguoi moi nhan duoc qua"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_12")
+mouse_filter = 2

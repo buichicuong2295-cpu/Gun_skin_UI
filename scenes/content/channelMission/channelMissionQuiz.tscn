@@ -1,0 +1,73 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/channel_mission/mission_Frame.png.tres" id="378"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/channel_mission/mission_step_1.png.tres" id="380"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1"]
+font = ExtResource("2")
+font_size = 22
+font_color = Color(0.28235, 0.4902, 0.59608, 1)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_imgBgr" type="NinePatchRect" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -231.128
+offset_right = 231.128
+offset_top = -98.9768
+offset_bottom = 98.9768
+pivot_offset = Vector2(231.12845, 98.9768)
+texture = ExtResource("378")
+mouse_filter = 2
+
+[node name="_lbQuizContent" type="Label" parent="_imgBgr"]
+anchor_left = 0.1525
+anchor_right = 0.1525
+anchor_top = 0.0358
+anchor_bottom = 0.0358
+offset_left = 0
+offset_right = 381.684
+offset_top = -0
+offset_bottom = 77.899
+text = "Chọn kênh nạp ZaloPay và gói nạp"
+clip_text = true
+autowrap_mode = 3
+label_settings = SubResource("LabelSettings_1")
+mouse_filter = 2
+
+[node name="_imgLock" type="NinePatchRect" parent="_imgBgr"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -231.128
+offset_right = 231.128
+offset_top = -98.9768
+offset_bottom = 98.9768
+pivot_offset = Vector2(231.12845, 98.9768)
+texture = ExtResource("378")
+modulate = Color(0.10196, 0.10196, 0.10196, 0.14902)
+mouse_filter = 0
+
+[node name="_imgQuizStep" type="TextureRect" parent="_imgBgr"]
+anchor_left = 0.0522
+anchor_right = 0.0522
+anchor_top = 0.1032
+anchor_bottom = 0.1032
+offset_left = -38.5
+offset_right = 38.5
+offset_top = -40
+offset_bottom = 40
+pivot_offset = Vector2(38.5, 40.0)
+texture = ExtResource("380")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.8, 0.8)

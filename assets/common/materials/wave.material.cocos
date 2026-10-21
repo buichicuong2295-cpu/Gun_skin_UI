@@ -1,0 +1,17 @@
+material ck
+{
+    technique wave
+    {
+        pass 0
+        {
+            shader
+            {
+                vertexShader = res/shaders/BaseVsh.vsh
+                fragmentShader = res/shaders/Wave.fsh
+                u_time = 0.0
+                u_waveAmount = 0.02
+                u_waveFrequency = 10.0
+            }
+        }
+    }
+}

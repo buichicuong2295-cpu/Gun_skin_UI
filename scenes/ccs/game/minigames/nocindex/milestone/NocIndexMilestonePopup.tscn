@@ -1,0 +1,274 @@
+[gd_scene load_steps=21 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="3"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="12"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/other/mls_progress_1.png.tres" id="24"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-0/other/mls_progress_2.png.tres" id="25"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/mls_frame_number.png.tres" id="27"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-0/board_frame/popup_3.png.tres" id="30"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-0-vn/txt_QuaTichLuy.png.tres" id="31"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/minigames/nocindex/milestone/NocIndexMilestoneFinalWidget.tscn" id="32"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_close_4.png.tres" id="33"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(0, 0, 0, 0.23137)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3"]
+font = ExtResource("12")
+font_size = 24
+font_color = Color(0.63137, 0.07451, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6"]
+texture = ExtResource("33")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7"]
+texture = ExtResource("33")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8"]
+texture = ExtResource("33")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_9"]
+texture = ExtResource("33")
+
+[sub_resource type="LabelSettings" id="LabelSettings_10"]
+font = ExtResource("3")
+font_size = 28
+
+[sub_resource type="LabelSettings" id="LabelSettings_11"]
+font = ExtResource("3")
+font_size = 23
+font_color = Color(1, 0.96471, 0, 1)
+
+[node name="Layer" type="Control"]
+offset_right = 640
+offset_bottom = 1136
+mouse_filter = 2
+
+[node name="_layout" type="Panel" parent="."]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(320.0, 568.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 2
+
+[node name="_panelContainers" type="Panel" parent="_layout"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -320
+offset_right = 320
+offset_top = -568
+offset_bottom = 568
+pivot_offset = Vector2(320.0, 568.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_2")
+mouse_filter = 2
+
+[node name="_imgBgr" type="NinePatchRect" parent="_layout/_panelContainers"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.48
+anchor_bottom = 0.48
+offset_left = -292
+offset_right = 292
+offset_top = -475
+offset_bottom = 475
+pivot_offset = Vector2(292.0, 475.0)
+texture = ExtResource("30")
+mouse_filter = 0
+
+[node name="_imgTitle" type="TextureRect" parent="_layout/_panelContainers"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.1382
+anchor_bottom = 0.1382
+offset_left = -126
+offset_right = 126
+offset_top = -27
+offset_bottom = 27
+pivot_offset = Vector2(126.0, 27.0)
+texture = ExtResource("31")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_scrollView" type="ScrollContainer" parent="_layout/_panelContainers"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.875
+anchor_bottom = 0.875
+offset_left = -316.5
+offset_right = 316.5
+offset_top = -460
+offset_bottom = -0
+pivot_offset = Vector2(316.5, 460.0)
+clip_contents = true
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 1
+mouse_filter = 0
+
+[node name="_scrollView_Content" type="Control" parent="_layout/_panelContainers/_scrollView"]
+custom_minimum_size = Vector2(633, 545)
+
+[node name="_imgCurrentToken" type="NinePatchRect" parent="_layout/_panelContainers/_scrollView/_scrollView_Content"]
+anchor_left = 0.1533
+anchor_right = 0.1533
+anchor_top = 0.3028
+anchor_bottom = 0.3028
+offset_left = -97
+offset_right = 0
+offset_top = -23.5
+offset_bottom = 23.5
+pivot_offset = Vector2(97.0, 23.5)
+texture = ExtResource("27")
+mouse_filter = 2
+
+[node name="_txtCurrentToken" type="Label" parent="_layout/_panelContainers/_scrollView/_scrollView_Content/_imgCurrentToken"]
+anchor_left = 0.7537
+anchor_right = 0.7537
+anchor_top = 0.471
+anchor_bottom = 0.471
+offset_left = -57
+offset_right = 0
+offset_top = -16.5
+offset_bottom = 16.5
+pivot_offset = Vector2(57.0, 16.5)
+text = "7.400"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 0
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_3")
+mouse_filter = 2
+
+[node name="_imgProgressBgr" type="NinePatchRect" parent="_layout/_panelContainers/_scrollView/_scrollView_Content"]
+anchor_left = 0.2176
+anchor_right = 0.2176
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -22.5
+offset_right = 22.5
+offset_top = -589
+offset_bottom = -0
+pivot_offset = Vector2(22.5, 589.0)
+texture = ExtResource("24")
+mouse_filter = 2
+
+[node name="_imgProgress" type="NinePatchRect" parent="_layout/_panelContainers/_scrollView/_scrollView_Content/_imgProgressBgr"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 8
+offset_right = 37
+offset_top = -87.9581
+offset_bottom = -11
+pivot_offset = Vector2(14.5, 76.9581)
+texture = ExtResource("25")
+mouse_filter = 2
+
+[node name="_panelBottom" type="Panel" parent="_layout/_panelContainers/_scrollView/_scrollView_Content"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -160.06
+offset_bottom = -0
+pivot_offset = Vector2(0.0, 160.0599)
+theme_override_styles/panel = SubResource("StyleBoxFlat_4")
+mouse_filter = 2
+
+[node name="_imgBgrTop" type="Panel" parent="_layout/_panelContainers"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.4666
+anchor_bottom = 0.4666
+offset_left = -250
+offset_right = 250
+offset_top = -271
+offset_bottom = -0
+pivot_offset = Vector2(250.0, 271.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_5")
+mouse_filter = 2
+
+[node name="_finalMilestone" parent="_layout/_panelContainers/_imgBgrTop" instance=ExtResource("32")]
+anchor_left = 0.5156
+anchor_right = 0.5156
+anchor_top = 0.6004
+anchor_bottom = 0.6004
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_btnClose" type="Button" parent="_layout/_panelContainers/_imgBgrTop"]
+anchor_left = 0.9943
+anchor_right = 0.9943
+anchor_top = -0.131
+anchor_bottom = -0.131
+offset_left = -29
+offset_right = 29
+offset_top = -31
+offset_bottom = 31
+pivot_offset = Vector2(29.0, 31.0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_6")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_7")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_8")
+theme_override_styles/hover = SubResource("StyleBoxTexture_9")
+mouse_filter = 0
+scale = Vector2(0.9, 0.9)
+
+[node name="_txtNote" type="Label" parent="_layout/_panelContainers"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.92
+anchor_bottom = 0.92
+offset_left = -307.916
+offset_right = 307.916
+offset_top = -23
+offset_bottom = 23
+pivot_offset = Vector2(307.9161, 23.0)
+text = "cach nhan phieu thuong"
+metadata/html_text = true
+metadata/html_wrap = true
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+label_settings = SubResource("LabelSettings_10")
+mouse_filter = 2
+
+[node name="_txtNoteReset" type="Label" parent="_layout/_panelContainers"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.9553
+anchor_bottom = 0.9553
+offset_left = -307.916
+offset_right = 307.916
+offset_top = -23
+offset_bottom = 23
+pivot_offset = Vector2(307.9161, 23.0)
+text = "txt_noc_index_milestone_reset_note"
+metadata/localize_key = true
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+autowrap_mode = 3
+label_settings = SubResource("LabelSettings_11")
+mouse_filter = 2

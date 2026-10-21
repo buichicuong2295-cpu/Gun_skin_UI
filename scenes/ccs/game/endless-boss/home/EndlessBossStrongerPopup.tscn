@@ -1,0 +1,279 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="21"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/stat/btn_green.png.tres" id="32"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/stat/btn_blue.png.tres" id="43"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/stat/btn_yellow.png.tres" id="81"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-stronger/glow.png.tres" id="121"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-stronger/popup.png.tres" id="122"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-2-vn/txt_endless_boss_stronger.png.tres" id="123"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(0, 0, 0, 0.69804)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_5"]
+font = ExtResource("21")
+font_size = 24
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 1
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(0.0, 1.0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_6"]
+font = ExtResource("21")
+font_size = 24
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 1
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(0.0, 1.0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_7"]
+font = ExtResource("21")
+font_size = 24
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 1
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(0.0, 1.0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_8"]
+font = ExtResource("21")
+font_size = 24
+outline_size = 6
+outline_color = Color(0.50196, 0.31765, 0.21569, 1)
+
+[node name="Layer" type="Control"]
+offset_right = 640
+offset_bottom = 1136
+mouse_filter = 2
+
+[node name="_layoutBlack" type="Panel" parent="."]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(0.0, 1136.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 0
+
+[node name="_root" type="Panel" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.457
+anchor_bottom = 0.457
+offset_left = -320
+offset_right = 320
+offset_top = -206
+offset_bottom = 206
+pivot_offset = Vector2(320.0, 206.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_2")
+mouse_filter = 0
+
+[node name="_layoutUI" type="Panel" parent="_root"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.43
+anchor_bottom = 0.43
+offset_left = -256
+offset_right = 256
+offset_top = -259.5
+offset_bottom = 259.5
+pivot_offset = Vector2(256.0, 259.5)
+theme_override_styles/panel = SubResource("StyleBoxFlat_3")
+mouse_filter = 2
+
+[node name="_imgGlow" type="TextureRect" parent="_root/_layoutUI"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.558
+anchor_bottom = 0.558
+offset_left = -320
+offset_right = 320
+offset_top = -206
+offset_bottom = 206
+pivot_offset = Vector2(320.0, 206.0)
+texture = ExtResource("121")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgPopup" type="TextureRect" parent="_root/_layoutUI"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -309
+offset_right = 309
+offset_top = -236
+offset_bottom = 236
+pivot_offset = Vector2(309.0, 236.0)
+texture = ExtResource("122")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_layoutClose" type="Panel" parent="_root/_layoutUI"]
+anchor_left = 0.978
+anchor_right = 0.978
+anchor_top = 0.36
+anchor_bottom = 0.36
+offset_left = -60
+offset_right = 60
+offset_top = -40
+offset_bottom = 40
+pivot_offset = Vector2(60.0, 40.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_4")
+mouse_filter = 0
+
+[node name="_imgTxtTitle" type="TextureRect" parent="_root/_layoutUI"]
+anchor_left = 0.6
+anchor_right = 0.6
+anchor_top = 0.292
+anchor_bottom = 0.292
+offset_left = -131.5
+offset_right = 131.5
+offset_top = -58
+offset_bottom = 58
+pivot_offset = Vector2(131.5, 58.0)
+texture = ExtResource("123")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgBtnCraftGear" type="NinePatchRect" parent="_root/_layoutUI"]
+anchor_left = 0.12
+anchor_right = 0.12
+anchor_top = 1.09
+anchor_bottom = 1.09
+offset_left = -87
+offset_right = 87
+offset_top = -42.5
+offset_bottom = 42.5
+pivot_offset = Vector2(87.0, 42.5)
+texture = ExtResource("43")
+patch_margin_left = 64
+patch_margin_right = 64
+patch_margin_top = 28
+patch_margin_bottom = 28
+mouse_filter = 2
+
+[node name="_txtCraftGear" type="Label" parent="_root/_layoutUI/_imgBtnCraftGear"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.45
+anchor_bottom = 0.45
+offset_left = -75
+offset_right = 75
+offset_top = -35
+offset_bottom = 35
+pivot_offset = Vector2(75.0, 35.0)
+text = "txt_craft_gear"
+metadata/localize_key = true
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+autowrap_mode = 3
+label_settings = SubResource("LabelSettings_5")
+mouse_filter = 2
+
+[node name="_imgBtnUpgradeGear" type="NinePatchRect" parent="_root/_layoutUI"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1.09
+anchor_bottom = 1.09
+offset_left = -87
+offset_right = 87
+offset_top = -42.5
+offset_bottom = 42.5
+pivot_offset = Vector2(87.0, 42.5)
+texture = ExtResource("32")
+patch_margin_left = 64
+patch_margin_right = 64
+patch_margin_top = 28
+patch_margin_bottom = 28
+mouse_filter = 2
+
+[node name="_txtUpgradeGear" type="Label" parent="_root/_layoutUI/_imgBtnUpgradeGear"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.45
+anchor_bottom = 0.45
+offset_left = -75
+offset_right = 75
+offset_top = -35
+offset_bottom = 35
+pivot_offset = Vector2(75.0, 35.0)
+text = "txt_upgrade_gear"
+metadata/localize_key = true
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+autowrap_mode = 3
+label_settings = SubResource("LabelSettings_6")
+mouse_filter = 2
+
+[node name="_imgBtnOwnSkin" type="NinePatchRect" parent="_root/_layoutUI"]
+anchor_left = 0.88
+anchor_right = 0.88
+anchor_top = 1.09
+anchor_bottom = 1.09
+offset_left = -87
+offset_right = 87
+offset_top = -42.5
+offset_bottom = 42.5
+pivot_offset = Vector2(87.0, 42.5)
+texture = ExtResource("81")
+patch_margin_left = 64
+patch_margin_right = 64
+patch_margin_top = 28
+patch_margin_bottom = 28
+mouse_filter = 2
+
+[node name="_txtOwnSkin" type="Label" parent="_root/_layoutUI/_imgBtnOwnSkin"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.45
+anchor_bottom = 0.45
+offset_left = -75
+offset_right = 75
+offset_top = -35
+offset_bottom = 35
+pivot_offset = Vector2(75.0, 35.0)
+text = "txt_own_skin"
+metadata/localize_key = true
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+autowrap_mode = 3
+label_settings = SubResource("LabelSettings_7")
+mouse_filter = 2
+
+[node name="_txtTips" type="Label" parent="_root/_layoutUI"]
+anchor_left = 0.38
+anchor_right = 0.38
+anchor_top = 0.52
+anchor_bottom = 0.52
+offset_left = 0
+offset_right = 285
+offset_top = -0
+offset_bottom = 148
+text = "Bạn hãy Chế tạo trang bị,\nnâng cấp Trang bị hoặc sở\nhữu thêm Ngoại trang để\nmạnh hơn nhé"
+metadata/html_text = true
+metadata/html_wrap = true
+metadata/html_outline = true
+clip_text = true
+autowrap_mode = 3
+label_settings = SubResource("LabelSettings_8")
+mouse_filter = 2

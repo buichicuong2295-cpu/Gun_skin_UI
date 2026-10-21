@@ -1,0 +1,417 @@
+[gd_scene load_steps=28 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="19"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="21"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/endless-boss/play/EndlessBossOrbTooltip.tscn" id="222"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/dynamic-update/background_endless_boss_play_1.png" id="227"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-play/frame_HP.png.tres" id="228"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-play/txt_Boss.png.tres" id="229"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-play/HP.png.tres" id="230"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/endless-boss/play/EndlessBossJoystick.tscn" id="231"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-play/frame_time.png.tres" id="232"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-play/icon_pause.png.tres" id="233"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/endless-boss/play/EndlessBossFragmentMilestone.tscn" id="234"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/endless-boss/play/EndlessBossPauseLayer.tscn" id="235"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/endless-boss/play/EndlessBossWinPopup.tscn" id="236"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/endless-boss/play/EndlessBossLosePopup.tscn" id="237"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_9"]
+font = ExtResource("21")
+font_size = 30
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_10"]
+font = ExtResource("21")
+font_size = 27
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_11"]
+font = ExtResource("21")
+font_size = 30
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_12"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_13"]
+font = ExtResource("19")
+font_size = 100
+outline_size = 9
+outline_color = Color(0, 0.05098, 0.17255, 1)
+shadow_size = 1
+shadow_color = Color(0, 0.05098, 0.17255, 1)
+shadow_offset = Vector2(0.0, 4.0)
+
+[node name="Layer" type="Control"]
+offset_right = 640
+offset_bottom = 1136
+mouse_filter = 2
+
+[node name="_bgr" type="TextureRect" parent="."]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(320.0, 568.0)
+texture = ExtResource("227")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_layoutGameplay" type="Panel" parent="."]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(320.0, 568.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 2
+
+[node name="_layoutMonsters" type="Panel" parent="_layoutGameplay"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(320.0, 568.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_2")
+mouse_filter = 2
+
+[node name="_layoutOrbs" type="Panel" parent="_layoutGameplay"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(320.0, 568.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_3")
+mouse_filter = 2
+
+[node name="_layoutPlayerBullets" type="Panel" parent="_layoutGameplay"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(320.0, 568.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_4")
+mouse_filter = 2
+
+[node name="_layoutPlayer" type="Panel" parent="_layoutGameplay"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(320.0, 568.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_5")
+mouse_filter = 2
+
+[node name="_layoutNets" type="Panel" parent="_layoutGameplay"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(320.0, 568.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_6")
+mouse_filter = 2
+
+[node name="_layoutMonsterBullets" type="Panel" parent="_layoutGameplay"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(320.0, 568.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_7")
+mouse_filter = 2
+
+[node name="_layoutHud" type="Panel" parent="."]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(320.0, 568.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_8")
+mouse_filter = 2
+
+[node name="_imgProgressBarBossHPBgr" type="TextureRect" parent="_layoutHud"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0
+anchor_bottom = 0
+offset_left = -243
+offset_right = 243
+offset_top = 11
+offset_bottom = 100
+pivot_offset = Vector2(243.0, 0.0)
+texture = ExtResource("228")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgTxtBoss" type="TextureRect" parent="_layoutHud/_imgProgressBarBossHPBgr"]
+anchor_left = 0.12
+anchor_right = 0.12
+anchor_top = 0.3
+anchor_bottom = 0.3
+offset_left = -32
+offset_right = 32
+offset_top = -9
+offset_bottom = 9
+pivot_offset = Vector2(32.0, 9.0)
+texture = ExtResource("229")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_progressBarBossHP" type="TextureProgressBar" parent="_layoutHud/_imgProgressBarBossHPBgr"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0.745
+anchor_bottom = 0.745
+offset_left = 15
+offset_right = 469
+offset_top = -10
+offset_bottom = 10
+pivot_offset = Vector2(227.0, 10.0)
+texture_progress = ExtResource("230")
+min_value = 0
+max_value = 100
+value = 100.0
+nine_patch_stretch = true
+mouse_filter = 2
+
+[node name="_txtBossHP" type="Label" parent="_layoutHud/_imgProgressBarBossHPBgr/_progressBarBossHP"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.3
+anchor_bottom = 0.3
+offset_left = -27.5
+offset_right = 27.5
+offset_top = -23
+offset_bottom = 23
+pivot_offset = Vector2(27.5, 23.0)
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_9")
+mouse_filter = 2
+
+[node name="_txtScenario" type="Label" parent="_layoutHud/_imgProgressBarBossHPBgr"]
+anchor_left = 0.9971
+anchor_right = 0.9971
+anchor_top = 0.2715
+anchor_bottom = 0.2715
+offset_left = -92
+offset_right = 0
+offset_top = -21
+offset_bottom = 21
+pivot_offset = Vector2(92.0, 21.0)
+horizontal_alignment = 2
+vertical_alignment = 1
+grow_horizontal = 0
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_10")
+mouse_filter = 2
+
+[node name="_nodeJoystick" parent="_layoutHud" instance=ExtResource("231")]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -100
+offset_bottom = -100
+mouse_filter = 2
+visible = false
+scale = Vector2(0.7, 0.7)
+
+[node name="_imgTimeLeftBgr" type="TextureRect" parent="_layoutHud"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0
+anchor_bottom = 0
+offset_left = -139
+offset_right = 139
+offset_top = -0
+offset_bottom = 47
+pivot_offset = Vector2(139.0, 0.0)
+texture = ExtResource("232")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtTimeLeft" type="Label" parent="_layoutHud/_imgTimeLeftBgr"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.44
+anchor_bottom = 0.44
+offset_left = -36.5
+offset_right = 36.5
+offset_top = -21
+offset_bottom = 21
+pivot_offset = Vector2(36.5, 21.0)
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_11")
+mouse_filter = 2
+
+[node name="_imgBtnPause" type="TextureRect" parent="_layoutHud"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0
+anchor_bottom = 0
+offset_left = 10
+offset_right = 67
+offset_top = 6
+offset_bottom = 53
+texture = ExtResource("233")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_layoutHudOrbs" type="Panel" parent="_layoutHud"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 10
+offset_right = 90
+offset_top = -350
+offset_bottom = -50
+pivot_offset = Vector2(0.0, 300.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_12")
+mouse_filter = 2
+
+[node name="_orbTooltip" parent="_layoutHud" instance=ExtResource("222")]
+anchor_left = 0.57
+anchor_right = 0.57
+anchor_top = 0.2
+anchor_bottom = 0.2
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+visible = false
+
+[node name="_nodeFragmentMilestone" parent="_layoutHud" instance=ExtResource("234")]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0
+anchor_bottom = 0
+offset_left = 30
+offset_right = 30
+offset_top = 336
+offset_bottom = 336
+mouse_filter = 2
+
+[node name="_txtCountdownStart" type="Label" parent="_layoutHud"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -26
+offset_right = 26
+offset_top = -73
+offset_bottom = 73
+pivot_offset = Vector2(26.0, 73.0)
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_13")
+mouse_filter = 2
+
+[node name="_layoutPause" parent="." instance=ExtResource("235")]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 640
+offset_top = -1136
+offset_bottom = -0
+pivot_offset = Vector2(0.0, 1136.0)
+mouse_filter = 2
+visible = false
+
+[node name="_popupWin" parent="." instance=ExtResource("236")]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 640
+offset_top = -1136
+offset_bottom = -0
+pivot_offset = Vector2(0.0, 1136.0)
+mouse_filter = 2
+visible = false
+
+[node name="_popupLose" parent="." instance=ExtResource("237")]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 640
+offset_top = -1136
+offset_bottom = -0
+pivot_offset = Vector2(0.0, 1136.0)
+mouse_filter = 2
+visible = false

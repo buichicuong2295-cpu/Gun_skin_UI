@@ -1,0 +1,94 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_rank_down_1.png.tres" id="2162"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font = ExtResource("9")
+font_size = 80
+font_color = Color(1, 1, 0.97647, 1)
+outline_size = 9
+outline_color = Color(0.36471, 0.1098, 0.031373, 1)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_root" type="Panel" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -69
+offset_right = 69
+offset_top = -69.5
+offset_bottom = 69.5
+pivot_offset = Vector2(69.0, 69.5)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 2
+
+[node name="_imgGlow" type="TextureRect" parent="_root"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -115
+offset_right = 115
+offset_top = -118
+offset_bottom = 118
+pivot_offset = Vector2(115.0, 118.0)
+expand_mode = 1
+modulate = Color(1, 1, 1, 0.29804)
+mouse_filter = 2
+scale = Vector2(1.4, 1.4)
+
+[node name="_imgShield" type="TextureRect" parent="_root"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -69
+offset_right = 69
+offset_top = -69.5
+offset_bottom = 69.5
+pivot_offset = Vector2(69.0, 69.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtShield" type="Label" parent="_root"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.42
+anchor_bottom = 0.42
+offset_left = -21.5
+offset_right = 21.5
+offset_top = -59
+offset_bottom = 59
+pivot_offset = Vector2(21.5, 59.0)
+text = "2"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_2")
+mouse_filter = 2
+
+[node name="_imgArrow" type="TextureRect" parent="_root"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 96.5
+offset_right = 131.5
+offset_top = -52
+offset_bottom = -12
+pivot_offset = Vector2(17.5, 20.0)
+texture = ExtResource("2162")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(1.4, 1.4)

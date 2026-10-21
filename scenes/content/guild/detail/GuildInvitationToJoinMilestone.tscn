@@ -1,0 +1,255 @@
+[gd_scene load_steps=23 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_square_green.png.tres" id="2013"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_square_red.png.tres" id="2014"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_square_gray.png.tres" id="2025"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild_milestone_2.png.tres" id="2046"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/frame_time_quest.png.tres" id="2047"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/guild_icon_type_1.png.tres" id="2048"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/guild_badge_3.png.tres" id="2050"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/guild/location/GuildLocationWidget.tscn" id="3418"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1"]
+font = ExtResource("9")
+font_size = 20
+font_color = Color(0.72941, 0.55294, 0.43922, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font = ExtResource("9")
+font_size = 24
+font_color = Color(0.54902, 0.1098, 0.098039, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3"]
+font = ExtResource("9")
+font_size = 21
+font_color = Color(0.83922, 0.68627, 0.58431, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
+texture = ExtResource("2013")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5"]
+texture = ExtResource("2013")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6"]
+texture = ExtResource("2025")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7"]
+texture = ExtResource("2013")
+
+[sub_resource type="LabelSettings" id="LabelSettings_8"]
+font = ExtResource("9")
+font_size = 20
+font_color = Color(0.19608, 0.32941, 0.12157, 1)
+shadow_size = 1
+shadow_color = Color(1, 1, 1, 1)
+shadow_offset = Vector2(0.0, 1.0)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_9"]
+texture = ExtResource("2014")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_10"]
+texture = ExtResource("2014")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_11"]
+texture = ExtResource("2025")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_12"]
+texture = ExtResource("2014")
+
+[sub_resource type="LabelSettings" id="LabelSettings_13"]
+font = ExtResource("9")
+font_size = 20
+font_color = Color(0.54902, 0.1098, 0.098039, 1)
+shadow_size = 1
+shadow_color = Color(1, 1, 1, 1)
+shadow_offset = Vector2(0.0, 1.0)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_imgMilestone" type="TextureRect" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -277
+offset_right = 277
+offset_top = -65
+offset_bottom = 65
+pivot_offset = Vector2(277.0, 65.0)
+texture = ExtResource("2046")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgBadge" type="TextureRect" parent="_imgMilestone"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0.35
+anchor_bottom = 0.35
+offset_left = 8.4
+offset_right = 102.4
+offset_top = -37
+offset_bottom = 37
+pivot_offset = Vector2(47.0, 37.0)
+texture = ExtResource("2050")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.9, 0.9)
+
+[node name="_imgLevelBg" type="NinePatchRect" parent="_imgMilestone"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0.762
+anchor_bottom = 0.762
+offset_left = 20.4
+offset_right = 90.4
+offset_top = -13
+offset_bottom = 13
+pivot_offset = Vector2(35.0, 13.0)
+texture = ExtResource("2047")
+mouse_filter = 2
+
+[node name="_txtLevel" type="Label" parent="_imgMilestone/_imgLevelBg"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.41
+anchor_bottom = 0.41
+offset_left = -16.5
+offset_right = 16.5
+offset_top = -14
+offset_bottom = 14
+pivot_offset = Vector2(16.5, 14.0)
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_1")
+mouse_filter = 2
+
+[node name="_txtGuildName" type="Label" parent="_imgMilestone"]
+anchor_left = 0.2
+anchor_right = 0.2
+anchor_top = 0.2
+anchor_bottom = 0.2
+offset_left = 0
+offset_right = 116
+offset_top = -16.5
+offset_bottom = 16.5
+pivot_offset = Vector2(0.0, 16.5)
+vertical_alignment = 1
+grow_horizontal = 1
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_2")
+mouse_filter = 2
+
+[node name="_txtGuildType" type="Label" parent="_imgMilestone"]
+anchor_left = 0.2
+anchor_right = 0.2
+anchor_top = 0.42
+anchor_bottom = 0.42
+offset_left = 0
+offset_right = 75
+offset_top = -14.5
+offset_bottom = 14.5
+pivot_offset = Vector2(0.0, 14.5)
+text = "Rieng tu"
+vertical_alignment = 1
+grow_horizontal = 1
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_3")
+mouse_filter = 2
+
+[node name="_imgGuildType" type="TextureRect" parent="_imgMilestone/_txtGuildType"]
+anchor_left = 1.0888
+anchor_right = 1.0888
+anchor_top = 0.482
+anchor_bottom = 0.482
+offset_left = 0
+offset_right = 19
+offset_top = -14
+offset_bottom = 14
+pivot_offset = Vector2(0.0, 14.0)
+texture = ExtResource("2048")
+expand_mode = 1
+modulate = Color(0.83922, 0.68627, 0.58431, 1)
+mouse_filter = 2
+scale = Vector2(0.8, 0.8)
+
+[node name="_locationWidget" parent="_imgMilestone" instance=ExtResource("3418")]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 194.88
+offset_right = 194.88
+offset_top = -30.708
+offset_bottom = -30.708
+mouse_filter = 2
+
+[node name="_btnJoin" type="Button" parent="_imgMilestone"]
+anchor_left = 0.8964
+anchor_right = 0.8964
+anchor_top = 0.45
+anchor_bottom = 0.45
+offset_left = -43
+offset_right = 43
+offset_top = -34
+offset_bottom = 34
+pivot_offset = Vector2(43.0, 34.0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_4")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_5")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_6")
+theme_override_styles/hover = SubResource("StyleBoxTexture_7")
+mouse_filter = 0
+
+[node name="_txtJoin" type="Label" parent="_imgMilestone/_btnJoin"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.43
+anchor_bottom = 0.43
+offset_left = -19
+offset_right = 19
+offset_top = -14
+offset_bottom = 14
+pivot_offset = Vector2(19.0, 14.0)
+horizontal_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_8")
+mouse_filter = 2
+
+[node name="_btnDecline" type="Button" parent="_imgMilestone"]
+anchor_left = 0.7046
+anchor_right = 0.7046
+anchor_top = 0.4759
+anchor_bottom = 0.4759
+offset_left = -43
+offset_right = 43
+offset_top = -35
+offset_bottom = 35
+pivot_offset = Vector2(43.0, 35.0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_9")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_10")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_11")
+theme_override_styles/hover = SubResource("StyleBoxTexture_12")
+mouse_filter = 0
+
+[node name="_txtDecline" type="Label" parent="_imgMilestone/_btnDecline"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.43
+anchor_bottom = 0.43
+offset_left = -32.5
+offset_right = 32.5
+offset_top = -14
+offset_bottom = 14
+pivot_offset = Vector2(32.5, 14.0)
+horizontal_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_13")
+mouse_filter = 2

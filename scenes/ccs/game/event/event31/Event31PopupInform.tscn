@@ -1,0 +1,230 @@
+[gd_scene load_steps=23 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31/e31_btn_grey.png.tres" id="1595"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31-ranking/e31_popup_1.png.tres" id="1597"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31/e31_title_bar.png.tres" id="1598"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31/e31_btn_close.png.tres" id="1599"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31/e31_btn_yellow.png.tres" id="1601"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1"]
+font = ExtResource("9")
+font_size = 33
+font_color = Color(0.023529, 0.19216, 0.27843, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font = ExtResource("9")
+font_size = 25
+font_color = Color(0.023529, 0.19216, 0.27843, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
+texture = ExtResource("1599")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
+texture = ExtResource("1599")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5"]
+texture = ExtResource("1599")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6"]
+texture = ExtResource("1599")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7"]
+texture = ExtResource("1595")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8"]
+texture = ExtResource("1595")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_9"]
+texture = ExtResource("1595")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_10"]
+texture = ExtResource("1595")
+
+[sub_resource type="LabelSettings" id="LabelSettings_11"]
+font = ExtResource("9")
+font_size = 32
+font_color = Color(0.4902, 0.19216, 0.098039, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_12"]
+texture = ExtResource("1601")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_13"]
+texture = ExtResource("1601")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_14"]
+texture = ExtResource("1601")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_15"]
+texture = ExtResource("1601")
+
+[sub_resource type="LabelSettings" id="LabelSettings_16"]
+font = ExtResource("9")
+font_size = 32
+font_color = Color(0.4902, 0.19216, 0.098039, 1)
+
+[node name="Layer" type="Control"]
+offset_right = 640
+offset_bottom = 1136
+mouse_filter = 2
+
+[node name="_imgPopup" type="TextureRect" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -213
+offset_right = 213
+offset_top = -267.5
+offset_bottom = 267.5
+pivot_offset = Vector2(213.0, 267.5)
+texture = ExtResource("1597")
+expand_mode = 1
+mouse_filter = 0
+
+[node name="_imgTitle" type="TextureRect" parent="_imgPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = -0.0109
+anchor_bottom = -0.0109
+offset_left = -120
+offset_right = 120
+offset_top = -45
+offset_bottom = 45
+pivot_offset = Vector2(120.0, 45.0)
+texture = ExtResource("1598")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtTitle" type="Label" parent="_imgPopup/_imgTitle"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.4623
+anchor_bottom = 0.4623
+offset_left = -85.5
+offset_right = 85.5
+offset_top = -23
+offset_bottom = 23
+pivot_offset = Vector2(85.5, 23.0)
+text = "THÔNG BÁO"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_1")
+mouse_filter = 2
+
+[node name="_txMessage" type="Label" parent="_imgPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.3284
+anchor_bottom = 0.3284
+offset_left = -158.062
+offset_right = 158.062
+offset_top = -77.2418
+offset_bottom = 77.2418
+pivot_offset = Vector2(158.0619, 77.24185)
+text = "Bạn sẽ mất tien do o @island1@ neu chon dao @island2@is"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+autowrap_mode = 3
+label_settings = SubResource("LabelSettings_2")
+mouse_filter = 2
+
+[node name="_btnClose" type="Button" parent="_imgPopup"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 378.801
+offset_right = 451.801
+offset_top = -559.877
+offset_bottom = -480.877
+pivot_offset = Vector2(36.5, 39.5)
+theme_override_styles/normal = SubResource("StyleBoxTexture_3")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_4")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_5")
+theme_override_styles/hover = SubResource("StyleBoxTexture_6")
+mouse_filter = 0
+
+[node name="_btnNo" type="Button" parent="_imgPopup"]
+anchor_left = 0.7
+anchor_right = 0.7
+anchor_top = 0.8127
+anchor_bottom = 0.8127
+offset_left = -77
+offset_right = 77
+offset_top = -41.5
+offset_bottom = 41.5
+pivot_offset = Vector2(77.0, 41.5)
+theme_override_styles/normal = SubResource("StyleBoxTexture_7")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_8")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_9")
+theme_override_styles/hover = SubResource("StyleBoxTexture_10")
+mouse_filter = 0
+
+[node name="_txtNo" type="Label" parent="_imgPopup/_btnNo"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.4584
+anchor_bottom = 0.4584
+offset_left = -48.5
+offset_right = 48.5
+offset_top = -22.5
+offset_bottom = 22.5
+pivot_offset = Vector2(48.5, 22.5)
+text = "Tu choi"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_11")
+mouse_filter = 2
+
+[node name="_btnYes" type="Button" parent="_imgPopup"]
+anchor_left = 0.3
+anchor_right = 0.3
+anchor_top = 0.8127
+anchor_bottom = 0.8127
+offset_left = -77
+offset_right = 77
+offset_top = -41.5
+offset_bottom = 41.5
+pivot_offset = Vector2(77.0, 41.5)
+theme_override_styles/normal = SubResource("StyleBoxTexture_12")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_13")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_14")
+theme_override_styles/hover = SubResource("StyleBoxTexture_15")
+mouse_filter = 0
+
+[node name="_txtYes" type="Label" parent="_imgPopup/_btnYes"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.4464
+anchor_bottom = 0.4464
+offset_left = -48.5
+offset_right = 48.5
+offset_top = -22.5
+offset_bottom = 22.5
+pivot_offset = Vector2(48.5, 22.5)
+text = "Dong y"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_16")
+mouse_filter = 2
+
+[node name="_imgEmo" type="TextureRect" parent="_imgPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.57
+anchor_bottom = 0.57
+offset_left = -50
+offset_right = 50
+offset_top = -50
+offset_bottom = 50
+pivot_offset = Vector2(50.0, 50.0)
+expand_mode = 1
+mouse_filter = 2

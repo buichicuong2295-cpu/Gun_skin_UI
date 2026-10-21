@@ -1,0 +1,189 @@
+[gd_scene load_steps=17 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_green.png.tres" id="1"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_close.png.tres" id="107"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/dynamic-update/avatar_popup.png" id="124"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/popup/bangron_xanh_1.png.tres" id="125"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1"]
+font = ExtResource("9")
+font_size = 50
+outline_size = 6
+outline_color = Color(0.070588, 0.18824, 0.61961, 1)
+shadow_size = 1
+shadow_color = Color(0.070588, 0.18824, 0.61961, 1)
+shadow_offset = Vector2(2.0, 2.0)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2"]
+texture = ExtResource("107")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
+texture = ExtResource("107")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
+texture = ExtResource("107")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5"]
+texture = ExtResource("107")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6"]
+texture = ExtResource("1")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7"]
+texture = ExtResource("1")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8"]
+texture = ExtResource("1")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_9"]
+texture = ExtResource("1")
+
+[sub_resource type="LabelSettings" id="LabelSettings_10"]
+font = ExtResource("9")
+font_size = 30
+outline_size = 1
+outline_color = Color(0.066667, 0.42353, 0, 1)
+shadow_size = 1
+shadow_color = Color(0.066667, 0.42353, 0, 1)
+shadow_offset = Vector2(2.0, 2.0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_11"]
+font = ExtResource("9")
+font_size = 20
+font_color = Color(0.53333, 0.92549, 1, 1)
+
+[node name="Layer" type="Control"]
+offset_right = 640
+offset_bottom = 1136
+mouse_filter = 2
+
+[node name="_imgPopup" type="TextureRect" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.4954
+anchor_bottom = 0.4954
+offset_left = -284
+offset_right = 284
+offset_top = -432
+offset_bottom = 432
+pivot_offset = Vector2(284.0, 432.0)
+texture = ExtResource("124")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgRibbon" type="TextureRect" parent="_imgPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.1014
+anchor_bottom = 0.1014
+offset_left = -362.5
+offset_right = 362.5
+offset_top = -112
+offset_bottom = 112
+pivot_offset = Vector2(362.5, 112.0)
+texture = ExtResource("125")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.85, 0.85)
+
+[node name="_txtTitle" type="Label" parent="_imgPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.0705
+anchor_bottom = 0.0705
+offset_left = -139.5
+offset_right = 139.5
+offset_top = -37
+offset_bottom = 37
+pivot_offset = Vector2(139.5, 37.0)
+text = "Hinh Dai Dien"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_1")
+mouse_filter = 2
+
+[node name="_btnClose" type="Button" parent="_imgPopup"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 504.51
+offset_right = 580.51
+offset_top = -831.803
+offset_bottom = -752.803
+pivot_offset = Vector2(38.0, 39.5)
+theme_override_styles/normal = SubResource("StyleBoxTexture_2")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_3")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_4")
+theme_override_styles/hover = SubResource("StyleBoxTexture_5")
+mouse_filter = 0
+
+[node name="_btnApply" type="Button" parent="_imgPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.9243
+anchor_bottom = 0.9243
+offset_left = -98
+offset_right = 98
+offset_top = -42.5
+offset_bottom = 42.5
+pivot_offset = Vector2(98.0, 42.5)
+theme_override_styles/normal = SubResource("StyleBoxTexture_6")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_7")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_8")
+theme_override_styles/hover = SubResource("StyleBoxTexture_9")
+mouse_filter = 0
+
+[node name="_txtApply" type="Label" parent="_imgPopup/_btnApply"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.3582
+anchor_bottom = 0.3582
+offset_left = -53.5
+offset_right = 53.5
+offset_top = -22
+offset_bottom = 22
+pivot_offset = Vector2(53.5, 22.0)
+text = "Ap dung"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_10")
+mouse_filter = 2
+
+[node name="_txtNote" type="Label" parent="_imgPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.8191
+anchor_bottom = 0.8191
+offset_left = -177
+offset_right = 177
+offset_top = -14
+offset_bottom = 14
+pivot_offset = Vector2(177.0, 14.0)
+text = "Dat danh hieu 2024 de mo khoa avatar nay"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_11")
+mouse_filter = 2
+
+[node name="_scrollView" type="ScrollContainer" parent="_imgPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.22
+anchor_bottom = 0.22
+offset_left = -241
+offset_right = 241
+offset_top = -0
+offset_bottom = 484
+pivot_offset = Vector2(241.0, 0.0)
+clip_contents = true
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 1
+mouse_filter = 0

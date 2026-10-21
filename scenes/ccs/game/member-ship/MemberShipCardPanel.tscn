@@ -1,0 +1,66 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/member-ship-0/member_frame_milestone_bg_1.png.tres" id="2435"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2"]
+bg_color = Color(1, 1, 1, 0)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_pnlContainer" type="Panel" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -225
+offset_right = 225
+offset_top = -211
+offset_bottom = 59
+pivot_offset = Vector2(225.0, 135.0)
+clip_contents = true
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 0
+
+[node name="_pnlCard" type="Panel" parent="_pnlContainer"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = -0.004
+anchor_bottom = 0.996
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(225.0, 135.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_2")
+mouse_filter = 0
+
+[node name="_imgProgressBg" type="NinePatchRect" parent="_pnlContainer"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.7832
+anchor_bottom = 0.7832
+offset_left = -177.5
+offset_right = 177.5
+offset_top = -4.5
+offset_bottom = 4.5
+pivot_offset = Vector2(177.5, 4.5)
+texture = ExtResource("2435")
+mouse_filter = 2
+
+[node name="_nodeCard" type="Control" parent="_pnlContainer/_imgProgressBg"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2

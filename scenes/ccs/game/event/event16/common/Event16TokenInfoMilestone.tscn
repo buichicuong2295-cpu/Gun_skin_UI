@@ -1,0 +1,139 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-info/event16_frame_token.png.tres" id="1042"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-fall/fruit_icon_20804.png.tres" id="1043"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-fall/fruit_icon_20802.png.tres" id="1044"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-fall/fruit_icon_20803.png.tres" id="1045"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-fall/fruit_icon_20805.png.tres" id="1046"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-fall/fruit_icon_20806.png.tres" id="1047"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1"]
+font = ExtResource("9")
+font_size = 28
+shadow_size = 1
+shadow_color = Color(0.21569, 0.31765, 0.55686, 1)
+shadow_offset = Vector2(2.0, 1.0)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_imgMilestone" type="TextureRect" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -250.5
+offset_right = 250.5
+offset_top = -22
+offset_bottom = 22
+pivot_offset = Vector2(250.5, 22.0)
+texture = ExtResource("1042")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgValue" type="Label" parent="_imgMilestone"]
+anchor_left = 0.1928
+anchor_right = 0.1928
+anchor_top = 0.4091
+anchor_bottom = 0.4091
+offset_left = -32
+offset_right = 32
+offset_top = -19.5
+offset_bottom = 19.5
+pivot_offset = Vector2(32.0, 19.5)
+text = "Súng"
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_1")
+mouse_filter = 2
+
+[node name="_nodeToken" type="Control" parent="_imgMilestone"]
+anchor_left = 0.68
+anchor_right = 0.68
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_imgToken3" type="TextureRect" parent="_imgMilestone/_nodeToken"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -56.5
+offset_right = 56.5
+offset_top = -54.5
+offset_bottom = 54.5
+pivot_offset = Vector2(56.5, 54.5)
+texture = ExtResource("1043")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.4, 0.4)
+
+[node name="_imgToken1" type="TextureRect" parent="_imgMilestone/_nodeToken"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -184
+offset_right = -76
+offset_top = -49
+offset_bottom = 49
+pivot_offset = Vector2(54.0, 49.0)
+texture = ExtResource("1044")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.4, 0.4)
+
+[node name="_imgToken2" type="TextureRect" parent="_imgMilestone/_nodeToken"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -115
+offset_right = -15
+offset_top = -58.3934
+offset_bottom = 57.6066
+pivot_offset = Vector2(50.0, 58.0)
+texture = ExtResource("1045")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.4, 0.4)
+
+[node name="_imgToken4" type="TextureRect" parent="_imgMilestone/_nodeToken"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 10.5
+offset_right = 119.5
+offset_top = -52.5
+offset_bottom = 52.5
+pivot_offset = Vector2(54.5, 52.5)
+texture = ExtResource("1046")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.4, 0.4)
+
+[node name="_imgToken5" type="TextureRect" parent="_imgMilestone/_nodeToken"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 75.5
+offset_right = 184.5
+offset_top = -52
+offset_bottom = 52
+pivot_offset = Vector2(54.5, 52.0)
+texture = ExtResource("1047")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.4, 0.4)

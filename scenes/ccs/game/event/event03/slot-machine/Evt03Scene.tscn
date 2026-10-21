@@ -1,0 +1,43 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/login/common_title_bgr.png.tres" id="10"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/event/event03/slot-machine/Evt03Layer.tscn" id="763"]
+
+[node name="Node" type="Control"]
+
+offset_right = 640
+
+offset_bottom = 1136
+
+[node name="bgr_island_1_1" type="Sprite2D" parent="."]
+position = Vector2(320, 568)
+
+[node name="common_title_bgr_2" type="Sprite2D" parent="."]
+position = Vector2(316.58, 147.58)
+texture = ExtResource("10")
+visible = false
+scale = Vector2(0.8, 0.8)
+
+[node name="FileNode_1" parent="." instance=ExtResource("763")]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 640
+offset_top = -1136
+offset_bottom = -0
+pivot_offset = Vector2(0.0, 1136.0)
+mouse_filter = 2
+
+[node name="FileNode_2" type="Control" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 702.444
+offset_right = 1342.44
+offset_top = -924.644
+offset_bottom = 211.357
+pivot_offset = Vector2(0.0, 1136.0)
+mouse_filter = 2

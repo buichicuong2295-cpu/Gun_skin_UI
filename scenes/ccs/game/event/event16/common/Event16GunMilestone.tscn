@@ -1,0 +1,160 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-info/event16_frame_gun_1.png.tres" id="1038"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/gun-n-bullet/new_gun_small_11.png.tres" id="1039"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-info/event16_line_1.png.tres" id="1040"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-info/icon_check_circle_green.png.tres" id="1041"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1"]
+font = ExtResource("9")
+font_size = 28
+font_color = Color(0.60784, 0.098039, 0.098039, 1)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_imgMilestone" type="TextureRect" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -240
+offset_right = 240
+offset_top = -30.4808
+offset_bottom = 29.5192
+pivot_offset = Vector2(240.0, 30.0)
+texture = ExtResource("1038")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgGun" type="TextureRect" parent="_imgMilestone"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 9.9463
+offset_right = 69.9463
+offset_top = -59.4647
+offset_bottom = -0.4647
+pivot_offset = Vector2(30.0, 29.5)
+texture = ExtResource("1039")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.8, 0.8)
+rotation = -0.7853981625
+
+[node name="_txtValue" type="Label" parent="_imgMilestone"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 74.3597
+offset_right = 142.36
+offset_top = -51.4622
+offset_bottom = -12.4622
+pivot_offset = Vector2(0.0, 19.5)
+text = "2,000"
+vertical_alignment = 1
+grow_horizontal = 1
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_1")
+mouse_filter = 2
+
+[node name="_imgLine" type="TextureRect" parent="_imgMilestone"]
+anchor_left = 0.36
+anchor_right = 0.36
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -2.5
+offset_right = 2.5
+offset_top = -27
+offset_bottom = 27
+pivot_offset = Vector2(2.5, 27.0)
+texture = ExtResource("1040")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_nodeCheck" type="Control" parent="_imgMilestone"]
+anchor_left = 0.69
+anchor_right = 0.69
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_imgCheck3" type="TextureRect" parent="_imgMilestone/_nodeCheck"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -17.5
+offset_right = 17.5
+offset_top = -17.5
+offset_bottom = 17.5
+pivot_offset = Vector2(17.5, 17.5)
+texture = ExtResource("1041")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgCheck1" type="TextureRect" parent="_imgMilestone/_nodeCheck"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -147.5
+offset_right = -112.5
+offset_top = -17.5
+offset_bottom = 17.5
+pivot_offset = Vector2(17.5, 17.5)
+texture = ExtResource("1041")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgCheck2" type="TextureRect" parent="_imgMilestone/_nodeCheck"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -82.5
+offset_right = -47.5
+offset_top = -17.5
+offset_bottom = 17.5
+pivot_offset = Vector2(17.5, 17.5)
+texture = ExtResource("1041")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgCheck4" type="TextureRect" parent="_imgMilestone/_nodeCheck"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 47.5
+offset_right = 82.5
+offset_top = -17.5
+offset_bottom = 17.5
+pivot_offset = Vector2(17.5, 17.5)
+texture = ExtResource("1041")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgCheck5" type="TextureRect" parent="_imgMilestone/_nodeCheck"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 112.5
+offset_right = 147.5
+offset_top = -17.5
+offset_bottom = 17.5
+pivot_offset = Vector2(17.5, 17.5)
+texture = ExtResource("1041")
+expand_mode = 1
+mouse_filter = 2

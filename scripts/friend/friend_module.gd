@@ -321,8 +321,13 @@ func onFriendMessageResponse(result: int) -> void:
 
 
 ## the found user (not me, not already a friend) shows in the add-friend window
-## TODO(GĐ4): RankingNewLayer.userInfoResponse when the ranking asked
 func onFriendSearchResponse(r: FriendSearchResponse) -> void:
+	# the ranking table asked (a player's detail)
+	var ranking := RankingNewLayer.getCurrent()
+	if ranking:
+		ranking.userInfoResponse(r)
+		_doCallback(PacketId.FRIEND_SEARCH)
+		return
 	var myId := int(LobbyModule.getInstance().getMyUserInfo().get("userId", 0))
 	match r.result:
 		1:

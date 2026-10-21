@@ -1,0 +1,375 @@
+[gd_scene load_steps=17 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_orange.png.tres" id="47"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/common_chat_panel.png.tres" id="2517"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/ui_line_horizontal_blue.png.tres" id="2826"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="3455"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/ui_pannel_content.png.tres" id="3518"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1"]
+font = ExtResource("3455")
+font_size = 30
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 1
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(0.0, 3.0)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2"]
+texture = ExtResource("47")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
+texture = ExtResource("47")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
+texture = ExtResource("47")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5"]
+texture = ExtResource("47")
+
+[sub_resource type="LabelSettings" id="LabelSettings_6"]
+font = ExtResource("3455")
+font_size = 35
+font_color = Color(0.50196, 0.2549, 0.070588, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_7"]
+font = ExtResource("3455")
+font_size = 30
+font_color = Color(0.17647, 0.28235, 0.4549, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_8"]
+font = ExtResource("3455")
+font_size = 25
+
+[sub_resource type="LabelSettings" id="LabelSettings_9"]
+font = ExtResource("3455")
+font_size = 25
+
+[sub_resource type="LabelSettings" id="LabelSettings_10"]
+font = ExtResource("3455")
+font_size = 25
+
+[sub_resource type="LabelSettings" id="LabelSettings_11"]
+font = ExtResource("3455")
+font_size = 25
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="imagePanel" type="NinePatchRect" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -312.689
+offset_right = 312.311
+offset_top = -335.819
+offset_bottom = 344.302
+pivot_offset = Vector2(312.5, 340.06005)
+texture = ExtResource("3518")
+mouse_filter = 2
+
+[node name="imageLine" type="TextureRect" parent="imagePanel"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.15
+anchor_bottom = 0.15
+offset_left = -302.5
+offset_right = 302.5
+offset_top = -2.5
+offset_bottom = 2.5
+pivot_offset = Vector2(302.5, 2.5)
+texture = ExtResource("2826")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="labelMessage" type="Label" parent="imagePanel"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.2
+anchor_bottom = 0.2
+offset_left = -176
+offset_right = 176
+offset_top = -23
+offset_bottom = 23
+pivot_offset = Vector2(176.0, 23.0)
+text = "Preencha suas informações"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_1")
+mouse_filter = 2
+
+[node name="btnContinue" type="Button" parent="imagePanel"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.93
+anchor_bottom = 0.93
+offset_left = -92
+offset_right = 92
+offset_top = -38.5
+offset_bottom = 38.5
+pivot_offset = Vector2(92.0, 38.5)
+theme_override_styles/normal = SubResource("StyleBoxTexture_2")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_3")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_4")
+theme_override_styles/hover = SubResource("StyleBoxTexture_5")
+mouse_filter = 0
+
+[node name="labelContinue" type="Label" parent="imagePanel/btnContinue"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.3775
+anchor_bottom = 0.3775
+offset_left = -86.4781
+offset_right = 86.4781
+offset_top = -29.4117
+offset_bottom = 29.4117
+pivot_offset = Vector2(86.47815, 29.41165)
+text = "Continuar"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+label_settings = SubResource("LabelSettings_6")
+mouse_filter = 2
+
+[node name="imagePaymentChannel" type="NinePatchRect" parent="imagePanel"]
+anchor_left = -0.0186
+anchor_right = -0.0186
+anchor_top = 0.08
+anchor_bottom = 0.08
+offset_left = 0
+offset_right = 353.458
+offset_top = -29.5
+offset_bottom = 29.5
+pivot_offset = Vector2(0.0, 29.5)
+self_modulate = Color(1, 1, 1, 0)
+mouse_filter = 2
+
+[node name="labelPayVia" type="Label" parent="imagePanel/imagePaymentChannel"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 8.4735
+offset_right = 207.474
+offset_top = -50.5327
+offset_bottom = -8.5327
+pivot_offset = Vector2(0.0, 19.8156)
+text = "PANGANDO VIA"
+grow_horizontal = 1
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_7")
+mouse_filter = 2
+
+[node name="nodeName" type="Control" parent="imagePanel"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0.285
+anchor_bottom = 0.285
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="labelName" type="Label" parent="imagePanel/nodeName"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 40.9541
+offset_right = 209.954
+offset_top = -19.4287
+offset_bottom = 15.5713
+pivot_offset = Vector2(0.0, 17.5)
+text = "Nome completo"
+grow_horizontal = 1
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_8")
+mouse_filter = 2
+
+[node name="imageBg1" type="NinePatchRect" parent="imagePanel/nodeName"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 40.9544
+offset_right = 590.698
+offset_top = 19.276
+offset_bottom = 74.276
+pivot_offset = Vector2(274.8719, 27.5)
+texture = ExtResource("2517")
+mouse_filter = 2
+
+[node name="textFieldName" type="Control" parent="imagePanel/nodeName"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 56.509
+offset_right = 575.52
+offset_top = 26.8924
+offset_bottom = 66.2196
+pivot_offset = Vector2(0.0, 19.6636)
+mouse_filter = 0
+
+[node name="nodeEmail" type="Control" parent="imagePanel"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0.4349
+anchor_bottom = 0.4349
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="labelEmail" type="Label" parent="imagePanel/nodeEmail"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 42.5608
+offset_right = 108.561
+offset_top = -21.5988
+offset_bottom = 13.4012
+pivot_offset = Vector2(0.0, 17.5)
+text = "E-mail"
+grow_horizontal = 1
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_9")
+mouse_filter = 2
+
+[node name="imageBg2" type="NinePatchRect" parent="imagePanel/nodeEmail"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 40.9546
+offset_right = 590.698
+offset_top = 19.2759
+offset_bottom = 74.2759
+pivot_offset = Vector2(274.8719, 27.5)
+texture = ExtResource("2517")
+mouse_filter = 2
+
+[node name="textFieldEmail" type="Control" parent="imagePanel/nodeEmail"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 56.5088
+offset_right = 575.52
+offset_top = 26.8919
+offset_bottom = 66.2191
+pivot_offset = Vector2(0.0, 19.6636)
+mouse_filter = 0
+
+[node name="nodePhoneNo" type="Control" parent="imagePanel"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0.5849
+anchor_bottom = 0.5849
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="labelPhoneNo" type="Label" parent="imagePanel/nodePhoneNo"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 42.5608
+offset_right = 242.561
+offset_top = -21.5985
+offset_bottom = 13.4015
+pivot_offset = Vector2(0.0, 17.5)
+text = "Número de celular"
+grow_horizontal = 1
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_10")
+mouse_filter = 2
+
+[node name="imageBg3" type="NinePatchRect" parent="imagePanel/nodePhoneNo"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 40.9546
+offset_right = 590.698
+offset_top = 19.276
+offset_bottom = 74.276
+pivot_offset = Vector2(274.8719, 27.5)
+texture = ExtResource("2517")
+mouse_filter = 2
+
+[node name="textFieldPhoneNo" type="Control" parent="imagePanel/nodePhoneNo"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 56.5088
+offset_right = 575.52
+offset_top = 26.8921
+offset_bottom = 66.2193
+pivot_offset = Vector2(0.0, 19.6636)
+mouse_filter = 0
+
+[node name="nodeRg" type="Control" parent="imagePanel"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0.7349
+anchor_bottom = 0.7349
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="labelRg" type="Label" parent="imagePanel/nodeRg"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 42.5608
+offset_right = 74.5608
+offset_top = -21.5986
+offset_bottom = 13.4014
+pivot_offset = Vector2(0.0, 17.5)
+text = "RG"
+grow_horizontal = 1
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_11")
+mouse_filter = 2
+
+[node name="imageBg4" type="NinePatchRect" parent="imagePanel/nodeRg"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 40.9546
+offset_right = 590.698
+offset_top = 19.276
+offset_bottom = 74.276
+pivot_offset = Vector2(274.8719, 27.5)
+texture = ExtResource("2517")
+mouse_filter = 2
+
+[node name="textFieldRg" type="Control" parent="imagePanel/nodeRg"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 56.5088
+offset_right = 575.52
+offset_top = 26.8921
+offset_bottom = 66.2193
+pivot_offset = Vector2(0.0, 19.6636)
+mouse_filter = 0

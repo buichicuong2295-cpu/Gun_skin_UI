@@ -1,0 +1,49 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30/event30_table.png.tres" id="1537"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_pnl" type="Panel" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -215
+offset_right = 215
+offset_top = -206.598
+offset_bottom = 206.598
+pivot_offset = Vector2(215.0, 206.5976)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 0
+
+[node name="_imgTable" type="NinePatchRect" parent="_pnl"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -215
+offset_right = 215
+offset_top = -195
+offset_bottom = 195
+pivot_offset = Vector2(215.0, 195.0)
+texture = ExtResource("1537")
+mouse_filter = 2
+
+[node name="_nodeCell" type="Control" parent="_pnl"]
+anchor_left = 0.1828
+anchor_right = 0.1828
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -347
+offset_bottom = -347
+mouse_filter = 2

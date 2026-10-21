@@ -1,0 +1,110 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_close.png.tres" id="107"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3"]
+font = ExtResource("9")
+font_size = 36
+font_color = Color(1, 0.98824, 0.46667, 1)
+outline_size = 9
+outline_color = Color(0.29412, 0.42353, 0.0039216, 1)
+
+[node name="Layer" type="Control"]
+offset_right = 640
+offset_bottom = 1136
+mouse_filter = 2
+
+[node name="_layoutPopup" type="Panel" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -308
+offset_right = 308
+offset_top = -434.5
+offset_bottom = 434.5
+pivot_offset = Vector2(308.0, 434.5)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 2
+
+[node name="_imgPopup" type="NinePatchRect" parent="_layoutPopup"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(308.0, 434.5)
+patch_margin_left = 21
+patch_margin_right = 21
+patch_margin_top = 83
+patch_margin_bottom = 46
+self_modulate = Color(1, 1, 1, 0)
+mouse_filter = 0
+
+[node name="_layoutClose" type="Panel" parent="_layoutPopup"]
+anchor_left = 0.9532
+anchor_right = 0.9532
+anchor_top = 0.02
+anchor_bottom = 0.02
+offset_left = -50
+offset_right = 50
+offset_top = -50
+offset_bottom = 50
+pivot_offset = Vector2(50.0, 50.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_2")
+mouse_filter = 0
+
+[node name="_btnClose" type="TextureRect" parent="_layoutPopup/_layoutClose"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -38
+offset_right = 38
+offset_top = -39.5
+offset_bottom = 39.5
+pivot_offset = Vector2(38.0, 39.5)
+texture = ExtResource("107")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.85, 0.85)
+
+[node name="_txtTitle" type="Label" parent="_layoutPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0
+anchor_bottom = 0
+offset_left = -239.5
+offset_right = 239.5
+offset_top = 10.5
+offset_bottom = 66.5
+pivot_offset = Vector2(239.5, 28.0)
+text = "txt_guild_weekly_top_contribute"
+metadata/localize_key = true
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+label_settings = SubResource("LabelSettings_3")
+mouse_filter = 2
+
+[node name="_listView" type="Control" parent="_layoutPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0
+anchor_bottom = 0
+offset_left = -287
+offset_right = 287
+offset_top = 93.0002
+offset_bottom = 828.347
+pivot_offset = Vector2(287.0, 0.0)
+mouse_filter = 0

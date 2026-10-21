@@ -1,0 +1,412 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-1-vn/ChucMung_11.png.tres" id="2054"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_4"]
+font = ExtResource("9")
+font_size = 30
+font_color = Color(0.66667, 0.39216, 0.22353, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_6"]
+font = ExtResource("9")
+font_size = 25
+font_color = Color(0.74118, 0.74118, 0.74118, 1)
+
+[sub_resource type="Animation" id="Anim_0"]
+resource_name = "default"
+length = 1.5
+loop_mode = 0
+step = 0.033333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("_layoutRoot/_nodeLevelUp/_imgLight:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.26667, 0.76667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.01, 0.01), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("_layoutRoot/_nodeLevelUp/_imgLight:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.26667, 0.76667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [1.5708, 1.5708, 0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("_layoutRoot/_nodeLevelUp/_imgLight:modulate:a")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.26667, 0.43333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0, 1]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("_layoutRoot/_nodeLevelUp/_layoutLevel/_txtLevel:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(53.121, -84.23), Vector2(53.121, 7.89)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("_layoutRoot/_layoutBenefit/_nodeBenefit:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.83333, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.5, 0.5), Vector2(1, 1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("_layoutRoot/_layoutBenefit/_nodeBenefit:modulate:a")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.83333, 1.1667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0, 1]
+}
+
+[sub_resource type="Animation" id="Anim_1"]
+resource_name = "Appear"
+length = 1.5
+loop_mode = 0
+step = 0.033333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("_layoutRoot/_nodeLevelUp/_imgLight:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.26667, 0.76667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.01, 0.01), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("_layoutRoot/_nodeLevelUp/_imgLight:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.26667, 0.76667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [1.5708, 1.5708, 0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("_layoutRoot/_nodeLevelUp/_imgLight:modulate:a")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.26667, 0.43333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0, 1]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("_layoutRoot/_nodeLevelUp/_layoutLevel/_txtLevel:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(53.121, -84.23), Vector2(53.121, 7.89)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("_layoutRoot/_layoutBenefit/_nodeBenefit:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.83333, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.5, 0.5), Vector2(1, 1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("_layoutRoot/_layoutBenefit/_nodeBenefit:modulate:a")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.83333, 1.1667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0, 1]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimLib_default"]
+_data = {
+"default": SubResource("Anim_0"),
+"Appear": SubResource("Anim_1")
+}
+
+[node name="Layer" type="Control"]
+offset_right = 640
+offset_bottom = 1136
+mouse_filter = 2
+
+[node name="_layoutRoot" type="Panel" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -290
+offset_right = 290
+offset_top = -307.157
+offset_bottom = 307.157
+pivot_offset = Vector2(290.0, 307.1566)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 2
+
+[node name="_layoutTouch" type="Panel" parent="_layoutRoot"]
+anchor_left = 0.5067
+anchor_right = 0.5067
+anchor_top = 0.5255
+anchor_bottom = 0.5255
+offset_left = -226.395
+offset_right = 226.395
+offset_top = -219.88
+offset_bottom = 219.88
+pivot_offset = Vector2(226.3947, 219.8796)
+theme_override_styles/panel = SubResource("StyleBoxFlat_2")
+mouse_filter = 0
+
+[node name="_imgHeader" type="TextureRect" parent="_layoutRoot"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -237
+offset_right = 237
+offset_top = -659.36
+offset_bottom = -541.36
+pivot_offset = Vector2(237.0, 59.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgTextCongrat" type="TextureRect" parent="_layoutRoot/_imgHeader"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -139
+offset_right = 139
+offset_top = -34
+offset_bottom = 34
+pivot_offset = Vector2(139.0, 34.0)
+texture = ExtResource("2054")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgPopup" type="NinePatchRect" parent="_layoutRoot"]
+anchor_left = 0.48
+anchor_right = 0.48
+anchor_top = 0.57
+anchor_bottom = 0.57
+offset_left = -290
+offset_right = 290
+offset_top = -273
+offset_bottom = 273
+pivot_offset = Vector2(290.0, 273.0)
+patch_margin_left = 58
+patch_margin_right = 58
+patch_margin_top = 75
+patch_margin_bottom = 177
+self_modulate = Color(1, 1, 1, 0)
+mouse_filter = 2
+
+[node name="_nodeLevelUp" type="Control" parent="_layoutRoot"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -355.12
+offset_bottom = -355.12
+mouse_filter = 2
+
+[node name="_imgLight" type="TextureRect" parent="_layoutRoot/_nodeLevelUp"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -179.5
+offset_right = 179.5
+offset_top = -137.5
+offset_bottom = 193.5
+pivot_offset = Vector2(179.5, 165.5)
+expand_mode = 1
+modulate = Color(1, 1, 1, 0)
+mouse_filter = 2
+scale = Vector2(0.01, 0.01)
+rotation = 1.570796325
+
+[node name="_imgFrame" type="TextureRect" parent="_layoutRoot/_nodeLevelUp"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -66
+offset_right = 66
+offset_top = -68
+offset_bottom = 68
+pivot_offset = Vector2(66.0, 68.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_layoutLevel" type="Panel" parent="_layoutRoot/_nodeLevelUp"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -70.6205
+offset_right = 70.6205
+offset_top = -55.885
+offset_bottom = 35.885
+pivot_offset = Vector2(70.62055, 45.885)
+clip_contents = true
+theme_override_styles/panel = SubResource("StyleBoxFlat_3")
+mouse_filter = 2
+
+[node name="_txtLevel" type="Control" parent="_layoutRoot/_nodeLevelUp/_layoutLevel"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -17.5
+offset_right = 17.5
+offset_top = -176
+offset_bottom = -84
+pivot_offset = Vector2(17.5, 46.0)
+mouse_filter = 2
+
+[node name="_txtMessage" type="Label" parent="_layoutRoot/_nodeLevelUp"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -180.866
+offset_right = 180.866
+offset_top = -112
+offset_bottom = -70
+pivot_offset = Vector2(180.86595, 21.0)
+text = "txt_your_guild_level_up"
+metadata/localize_key = true
+horizontal_alignment = 1
+clip_text = true
+label_settings = SubResource("LabelSettings_4")
+mouse_filter = 2
+
+[node name="_layoutBenefit" type="Panel" parent="_layoutRoot"]
+anchor_left = 0.5079
+anchor_right = 0.5079
+anchor_top = 0.6826
+anchor_bottom = 0.6826
+offset_left = -179.079
+offset_right = 179.079
+offset_top = -77.9707
+offset_bottom = 77.9707
+pivot_offset = Vector2(179.0795, 77.9707)
+theme_override_styles/panel = SubResource("StyleBoxFlat_5")
+mouse_filter = 2
+
+[node name="_imgBenefitBg" type="NinePatchRect" parent="_layoutRoot/_layoutBenefit"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(179.0795, 77.9707)
+patch_margin_left = 14
+patch_margin_right = 14
+patch_margin_top = 14
+patch_margin_bottom = 14
+self_modulate = Color(1, 1, 1, 0)
+mouse_filter = 2
+
+[node name="_nodeBenefit" type="Control" parent="_layoutRoot/_layoutBenefit"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+modulate = Color(1, 1, 1, 0)
+mouse_filter = 2
+scale = Vector2(0.5, 0.5)
+
+[node name="_txtTouchToClose" type="Label" parent="_layoutRoot"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -76.5
+offset_right = 76.5
+offset_top = -42.5
+offset_bottom = -7.5
+pivot_offset = Vector2(76.5, 17.5)
+text = "txt_touch_to_close"
+metadata/localize_key = true
+horizontal_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_6")
+mouse_filter = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimLib_default")
+}

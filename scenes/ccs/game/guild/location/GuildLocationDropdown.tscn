@@ -1,0 +1,103 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/ShapeRoundedRectangle_20px_5px.png.tres" id="428"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3"]
+bg_color = Color(0.89412, 0.8549, 0.8549, 0.89804)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4"]
+bg_color = Color(1, 1, 1, 0)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_layoutRoot" type="Panel" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -100
+offset_right = 100
+offset_top = -148.409
+offset_bottom = 148.409
+pivot_offset = Vector2(100.0, 148.409)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 2
+
+[node name="_listOptions" type="Control" parent="_layoutRoot"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(0.0, 296.818)
+mouse_filter = 0
+
+[node name="_layoutScrollTrack" type="Panel" parent="_layoutRoot"]
+anchor_left = 1
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 1
+offset_left = -15
+offset_right = 15
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(15.0, 148.409)
+theme_override_styles/panel = SubResource("StyleBoxFlat_2")
+mouse_filter = 2
+
+[node name="_layoutTrackBg" type="Panel" parent="_layoutRoot/_layoutScrollTrack"]
+anchor_left = 0.5
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(0.0, 296.818)
+theme_override_styles/panel = SubResource("StyleBoxFlat_3")
+mouse_filter = 2
+
+[node name="_layoutScrollThumb" type="Panel" parent="_layoutRoot/_layoutScrollTrack"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.2
+anchor_bottom = 0.2
+offset_left = -15
+offset_right = 15
+offset_top = -61.005
+offset_bottom = 61.005
+pivot_offset = Vector2(15.0, 61.005)
+theme_override_styles/panel = SubResource("StyleBoxFlat_4")
+mouse_filter = 2
+
+[node name="_imgScrollThumb" type="NinePatchRect" parent="_layoutRoot/_layoutScrollTrack/_layoutScrollThumb"]
+anchor_left = 0.5
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(7.5, 61.005)
+texture = ExtResource("428")
+patch_margin_left = 6
+patch_margin_right = 6
+patch_margin_top = 6
+patch_margin_bottom = 6
+modulate = Color(0.74902, 0.45882, 0.32549, 1)
+mouse_filter = 2

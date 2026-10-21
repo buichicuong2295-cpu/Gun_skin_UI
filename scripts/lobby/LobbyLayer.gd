@@ -224,6 +224,56 @@ func _initReborn() -> void:
 		node.z_index = 2
 
 
+## _initRanking: the ranking icon at the top of the offer column (ranking open + level reached)
+func _initRanking() -> void:
+	var m := RankingNewModule.getInstance()
+	if not (m.rankingIsOpen() and m.isUnlocked()):
+		return
+	var col: Control = ui("_layoutOffer1")
+	if col.get_node_or_null("_iconRanking"):
+		return
+	var icon := RankingIcon.new()
+	col.add_child(icon)
+	icon.position = Vector2(col.size.x * 0.5 if col.size.x > 0 else 50.0, 10 + RankingIcon.SIZE.y * 0.5)
+
+
+## _initSurveys: an icon per survey not expired (VIP, piggy bank voucher, world boss) in the offer column 2
+func _initSurveys() -> void:
+	for surveyId in [ProtoEnum.survey.SurveyID.VIP, ProtoEnum.survey.SurveyID.PIGGY_BANK_VOUCHER,
+			ProtoEnum.survey.SurveyID.WORLD_BOSS]:
+		_initSurveyIcon(surveyId)
+
+
+func _initSurveyIcon(surveyId: int) -> void:
+	var info := SurveyManager.getInstance().getSurveyData(surveyId)
+	if info == null or info.isExpired():
+		return
+	var col: Control = ui("_layoutOffer2")
+	for c in col.get_children():
+		if c is SurveyIcon and c.getSurveyID() == surveyId:
+			return
+	var icon := SurveyIcon.new()
+	icon.setEXP(info.getExpireTime())
+	icon.setSurveyID(surveyId)
+	col.add_child(icon)
+	relayoutOffer2()
+
+
+## relayoutOffer2: the offer column 2 is a vertical list (centred, 10 above and below each icon); icons are zero-size
+## nodes centred on their origin with a SIZE
+func relayoutOffer2() -> void:
+	var col: Control = ui("_layoutOffer2")
+	var y := 0.0
+	for c in col.get_children():
+		if not (c is Control) or c.is_queued_for_deletion() or not c.visible:
+			continue
+		var consts: Dictionary = c.get_script().get_script_constant_map() if c.get_script() else {}
+		var sz: Vector2 = consts.get("SIZE", Vector2(80, 80))
+		y += 10
+		c.position = Vector2(col.size.x * 0.5, y + sz.y * 0.5)
+		y += sz.y + 10
+
+
 ## checkBtnFriendClicked: the friends list (TODO(GĐ4): SubFriendsMenu with the invite-friend item)
 func checkBtnFriendClicked() -> void:
 	FriendModule.getInstance().showFriendLayer(self)
@@ -289,6 +339,8 @@ func refreshProfile() -> void:
 	setMedal(me["medal"])
 	setAvatar(str(me.get("avatar", "")))
 	_initReborn()
+	_initRanking()  # MenuLayer._initRanking
+	_initSurveys()  # MenuLayer._initSurveys
 	checkName()
 
 

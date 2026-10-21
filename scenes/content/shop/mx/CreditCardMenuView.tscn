@@ -1,0 +1,147 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/ui_line_horizontal_blue.png.tres" id="2826"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="3455"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/ui_pannel_content.png.tres" id="3518"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1"]
+font = ExtResource("3455")
+font_size = 30
+font_color = Color(0.17647, 0.28235, 0.4549, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font = ExtResource("3455")
+font_size = 35
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 1
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(0.0, 3.0)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="imagePanel" type="NinePatchRect" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -252.367
+offset_right = 254.538
+offset_top = -238.915
+offset_bottom = 242.53
+pivot_offset = Vector2(253.45265, 240.7227)
+texture = ExtResource("3518")
+mouse_filter = 2
+
+[node name="imagePaymentChannel" type="NinePatchRect" parent="imagePanel"]
+anchor_left = -0.0186
+anchor_right = -0.0186
+anchor_top = 0.08
+anchor_bottom = 0.08
+offset_left = 0
+offset_right = 353.458
+offset_top = -29.5
+offset_bottom = 29.5
+pivot_offset = Vector2(0.0, 29.5)
+self_modulate = Color(1, 1, 1, 0)
+mouse_filter = 2
+
+[node name="labelPayVia" type="Label" parent="imagePanel/imagePaymentChannel"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 8.4735
+offset_right = 207.474
+offset_top = -50.5327
+offset_bottom = -8.5327
+pivot_offset = Vector2(0.0, 19.8156)
+text = "PANGANDO VIA"
+grow_horizontal = 1
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_1")
+mouse_filter = 2
+
+[node name="imageLine" type="TextureRect" parent="imagePanel"]
+anchor_left = 0.0508
+anchor_right = 0.9508
+anchor_top = 0.1791
+anchor_bottom = 0.1791
+offset_left = 0
+offset_right = 0
+offset_top = -2.5
+offset_bottom = 2.5
+pivot_offset = Vector2(228.1074, 2.5)
+texture = ExtResource("2826")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="labelTitle" type="Label" parent="imagePanel"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.2538
+anchor_bottom = 0.2538
+offset_left = -170.5
+offset_right = 170.5
+offset_top = -26.5
+offset_bottom = 26.5
+pivot_offset = Vector2(170.5, 26.5)
+text = "ESCOLHA O OPERADOR"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_2")
+mouse_filter = 2
+
+[node name="btnVisa" type="Button" parent="imagePanel"]
+anchor_left = 0.25
+anchor_right = 0.25
+anchor_top = 0.4813
+anchor_bottom = 0.4813
+offset_left = -93.5
+offset_right = 93.5
+offset_top = -66.5
+offset_bottom = 66.5
+pivot_offset = Vector2(93.5, 66.5)
+mouse_filter = 0
+
+[node name="btnMastercard" type="Button" parent="imagePanel"]
+anchor_left = 0.75
+anchor_right = 0.75
+anchor_top = 0.4813
+anchor_bottom = 0.4813
+offset_left = -93.5
+offset_right = 93.5
+offset_top = -66.5
+offset_bottom = 66.5
+pivot_offset = Vector2(93.5, 66.5)
+mouse_filter = 0
+
+[node name="btnAmericaExpress" type="Button" parent="imagePanel"]
+anchor_left = 0.25
+anchor_right = 0.25
+anchor_top = 0.8013
+anchor_bottom = 0.8013
+offset_left = -93.5
+offset_right = 93.5
+offset_top = -66.5
+offset_bottom = 66.5
+pivot_offset = Vector2(93.5, 66.5)
+mouse_filter = 0
+
+[node name="btnCarnet" type="Button" parent="imagePanel"]
+anchor_left = 0.75
+anchor_right = 0.75
+anchor_top = 0.793
+anchor_bottom = 0.793
+offset_left = -90.9959
+offset_right = 90.9959
+offset_top = -63.996
+offset_bottom = 63.996
+pivot_offset = Vector2(90.99595, 63.99595)
+mouse_filter = 0

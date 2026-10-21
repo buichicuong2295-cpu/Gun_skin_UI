@@ -1,0 +1,950 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_vn.ttf" id="141"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/blue_dot.png.tres" id="997"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-0/lucky_money_icon.png.tres" id="1216"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-0/lucky_money_icon_open.png.tres" id="1218"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/common_small_gold.png.tres" id="1221"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font = ExtResource("141")
+font_size = 35
+outline_size = 9
+outline_color = Color(0.019608, 0.43137, 0.79216, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3"]
+font = ExtResource("141")
+font_size = 35
+outline_size = 9
+outline_color = Color(0.019608, 0.43137, 0.79216, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_4"]
+font = ExtResource("9")
+font_size = 35
+font_color = Color(0.98824, 0.80784, 0, 1)
+outline_size = 9
+outline_color = Color(0.23922, 0.1098, 0.0078431, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_5"]
+font = ExtResource("141")
+font_size = 35
+outline_size = 9
+outline_color = Color(0.019608, 0.43137, 0.79216, 1)
+
+[sub_resource type="Animation" id="Anim_0"]
+resource_name = "default"
+length = 3
+loop_mode = 0
+step = 0.033333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("_pnl/_nodeStep_1/_imgStep_1_0:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.1667, 2.1667, 3),
+"transitions": PackedFloat32Array(0.625, 0.625, 0.625, 0.625),
+"update": 0,
+"values": [Vector2(-181, -84.93), Vector2(-181, -84.93), Vector2(-181, -84.93), Vector2(-181, -84.93)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("_pnl/_nodeStep_1/_imgStep_1_0:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.1667, 2.1667, 3),
+"transitions": PackedFloat32Array(0.625, 0.625, 0.625, 0.625),
+"update": 0,
+"values": [Vector2(0.8, 0.8), Vector2(0.8, 0.8), Vector2(0.8, 0.8), Vector2(0.8, 0.8)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("_pnl/_nodeStep_1/_imgStep_1_0:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.1667, 2.1667, 3),
+"transitions": PackedFloat32Array(0.625, 0.625, 0.625, 0.625),
+"update": 0,
+"values": [0.2974, 0.38096, 0.18372, 0.2974]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("_pnl/_nodeStep_1/_imgStep_1:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1.1667, 2.1667, 3),
+"transitions": PackedFloat32Array(0.625, 0.625, 0.625, 0.625),
+"update": 0,
+"values": [Vector2(-181, -82.53), Vector2(-181, -82.53), Vector2(-181, -82.53), Vector2(-181, -82.53)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("_pnl/_nodeStep_1/_imgStep_1:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 1.1667, 2.1667, 3),
+"transitions": PackedFloat32Array(0.625, 0.625, 0.625, 0.625),
+"update": 0,
+"values": [Vector2(0.8, 0.8), Vector2(0.8, 0.8), Vector2(0.8, 0.8), Vector2(0.8, 0.8)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("_pnl/_nodeStep_1/_imgStep_1:rotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 1.1667, 2.1667, 3),
+"transitions": PackedFloat32Array(0.625, 0.625, 0.625, 0.625),
+"update": 0,
+"values": [-0.18867, -0.46024, -0.048084, -0.18867]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("_pnl/_nodeStep_1/_imgStep_1_1:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.83333, 1.1667, 1.8, 2.1667, 3),
+"transitions": PackedFloat32Array(1, 1.6, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-111.5, -31), Vector2(-111.5, -37), Vector2(-111.5, -31.114), Vector2(-111.5, -29), Vector2(-111.5, -31.114), Vector2(-111.5, -31)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("_pnl/_nodeStep_1/_imgStep_1_1:scale")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.83333, 1.1667, 1.8, 2.1667, 3),
+"transitions": PackedFloat32Array(1, 1.6, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.8, 0.8), Vector2(0.8143, 0.8143), Vector2(0.82, 0.82), Vector2(0.7883, 0.7883), Vector2(0.77, 0.77), Vector2(0.8, 0.8)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("_pnl/_nodeStep_1/_imgStep_1_1:rotation")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.83333, 1.1667, 1.8, 2.1667, 3),
+"transitions": PackedFloat32Array(1, 1.6, 1, 1, 1, 1),
+"update": 0,
+"values": [0.35106, 0.35106, 0.35106, 0.35106, 0.35106, 0.35106]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("_pnl/_nodeStep_2/_imgStep_2:position")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 1.5, 3),
+"transitions": PackedFloat32Array(1, 0.625, 0.625),
+"update": 0,
+"values": [Vector2(-186, -105.5), Vector2(-186, -105.5), Vector2(-186, -105.5)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("_pnl/_nodeStep_2/_imgStep_2:scale")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 1.5, 3),
+"transitions": PackedFloat32Array(1, 0.625, 0.625),
+"update": 0,
+"values": [Vector2(0.8, 0.8), Vector2(0.9, 0.9), Vector2(0.8, 0.8)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("_pnl/_nodeStep_2/_imgStep_2:rotation")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 1.5, 3),
+"transitions": PackedFloat32Array(1, 0.625, 0.625),
+"update": 0,
+"values": [0, 0, 0]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("_pnl/_nodeStep_2/_imgStep_2_0:position")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0, 1.5, 3),
+"transitions": PackedFloat32Array(-1.6, -1.6, -1.6),
+"update": 0,
+"values": [Vector2(-40, -111), Vector2(-40, -111), Vector2(-40, -111)]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("_pnl/_nodeStep_2/_imgStep_2_0:scale")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0, 1.5, 3),
+"transitions": PackedFloat32Array(-1.6, -1.6, -1.6),
+"update": 0,
+"values": [Vector2(0.8, 0.8), Vector2(0.8, 0.8), Vector2(0.8, 0.8)]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("_pnl/_nodeStep_2/_imgStep_2_0:rotation")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0, 1.5, 3),
+"transitions": PackedFloat32Array(-1.6, -1.6, -1.6),
+"update": 0,
+"values": [0.0005236, 0.22309, 0.0005236]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("_pnl/_nodeStep_2/_imgStep_2_0_0:position")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0, 1.5, 3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-108.9, 7), Vector2(-108.9, -3), Vector2(-108.9, 7)]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("_pnl/_nodeStep_2/_imgStep_2_0_0:scale")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0, 1.5, 3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.8, 0.8), Vector2(0.8, 0.8), Vector2(0.8, 0.8)]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("_pnl/_nodeStep_2/_imgStep_2_0_0:rotation")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0, 1.5, 3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.00052534, 0.00052534, 0.00052534]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("_pnl/_nodeStep_3/_imgStep_3_0:position")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0, 1, 3),
+"transitions": PackedFloat32Array(-1.6, -1.6, -1.6),
+"update": 0,
+"values": [Vector2(-156.5, -113.5), Vector2(-156.5, -121.5), Vector2(-156.5, -113.5)]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("_pnl/_nodeStep_3/_imgStep_3_0:scale")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0, 1, 3),
+"transitions": PackedFloat32Array(-1.6, -1.6, -1.6),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.02, 1.02), Vector2(1, 1)]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("_pnl/_nodeStep_3/_imgStep_3_0:rotation")
+tracks/20/interp = 1
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(0, 1, 3),
+"transitions": PackedFloat32Array(-1.6, -1.6, -1.6),
+"update": 0,
+"values": [0, 0, 0]
+}
+tracks/21/type = "value"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("_pnl/_nodeStep_3/_imgStep_3:position")
+tracks/21/interp = 1
+tracks/21/loop_wrap = true
+tracks/21/keys = {
+"times": PackedFloat32Array(0, 1.5, 3),
+"transitions": PackedFloat32Array(-1.6, -1.6, -1.6),
+"update": 0,
+"values": [Vector2(-197.5, -17.705), Vector2(-197.5, -17.705), Vector2(-197.5, -17.705)]
+}
+tracks/22/type = "value"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("_pnl/_nodeStep_3/_imgStep_3:scale")
+tracks/22/interp = 1
+tracks/22/loop_wrap = true
+tracks/22/keys = {
+"times": PackedFloat32Array(0, 1.5, 3),
+"transitions": PackedFloat32Array(-1.6, -1.6, -1.6),
+"update": 0,
+"values": [Vector2(0.98, 0.98), Vector2(1.03, 1.03), Vector2(0.98, 0.98)]
+}
+tracks/23/type = "value"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("_pnl/_nodeStep_3/_imgStep_3:rotation")
+tracks/23/interp = 1
+tracks/23/loop_wrap = true
+tracks/23/keys = {
+"times": PackedFloat32Array(0, 1.5, 3),
+"transitions": PackedFloat32Array(-1.6, -1.6, -1.6),
+"update": 0,
+"values": [0, 0, 0]
+}
+
+[sub_resource type="Animation" id="Anim_1"]
+resource_name = "animation"
+length = 3
+loop_mode = 0
+step = 0.033333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("_pnl/_nodeStep_1/_imgStep_1_0:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.1667, 2.1667, 3),
+"transitions": PackedFloat32Array(0.625, 0.625, 0.625, 0.625),
+"update": 0,
+"values": [Vector2(-181, -84.93), Vector2(-181, -84.93), Vector2(-181, -84.93), Vector2(-181, -84.93)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("_pnl/_nodeStep_1/_imgStep_1_0:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.1667, 2.1667, 3),
+"transitions": PackedFloat32Array(0.625, 0.625, 0.625, 0.625),
+"update": 0,
+"values": [Vector2(0.8, 0.8), Vector2(0.8, 0.8), Vector2(0.8, 0.8), Vector2(0.8, 0.8)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("_pnl/_nodeStep_1/_imgStep_1_0:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.1667, 2.1667, 3),
+"transitions": PackedFloat32Array(0.625, 0.625, 0.625, 0.625),
+"update": 0,
+"values": [0.2974, 0.38096, 0.18372, 0.2974]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("_pnl/_nodeStep_1/_imgStep_1:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1.1667, 2.1667, 3),
+"transitions": PackedFloat32Array(0.625, 0.625, 0.625, 0.625),
+"update": 0,
+"values": [Vector2(-181, -82.53), Vector2(-181, -82.53), Vector2(-181, -82.53), Vector2(-181, -82.53)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("_pnl/_nodeStep_1/_imgStep_1:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 1.1667, 2.1667, 3),
+"transitions": PackedFloat32Array(0.625, 0.625, 0.625, 0.625),
+"update": 0,
+"values": [Vector2(0.8, 0.8), Vector2(0.8, 0.8), Vector2(0.8, 0.8), Vector2(0.8, 0.8)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("_pnl/_nodeStep_1/_imgStep_1:rotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 1.1667, 2.1667, 3),
+"transitions": PackedFloat32Array(0.625, 0.625, 0.625, 0.625),
+"update": 0,
+"values": [-0.18867, -0.46024, -0.048084, -0.18867]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("_pnl/_nodeStep_1/_imgStep_1_1:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.83333, 1.1667, 1.8, 2.1667, 3),
+"transitions": PackedFloat32Array(1, 1.6, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-111.5, -31), Vector2(-111.5, -37), Vector2(-111.5, -31.114), Vector2(-111.5, -29), Vector2(-111.5, -31.114), Vector2(-111.5, -31)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("_pnl/_nodeStep_1/_imgStep_1_1:scale")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.83333, 1.1667, 1.8, 2.1667, 3),
+"transitions": PackedFloat32Array(1, 1.6, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.8, 0.8), Vector2(0.8143, 0.8143), Vector2(0.82, 0.82), Vector2(0.7883, 0.7883), Vector2(0.77, 0.77), Vector2(0.8, 0.8)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("_pnl/_nodeStep_1/_imgStep_1_1:rotation")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.83333, 1.1667, 1.8, 2.1667, 3),
+"transitions": PackedFloat32Array(1, 1.6, 1, 1, 1, 1),
+"update": 0,
+"values": [0.35106, 0.35106, 0.35106, 0.35106, 0.35106, 0.35106]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("_pnl/_nodeStep_2/_imgStep_2:position")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 1.5, 3),
+"transitions": PackedFloat32Array(1, 0.625, 0.625),
+"update": 0,
+"values": [Vector2(-186, -105.5), Vector2(-186, -105.5), Vector2(-186, -105.5)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("_pnl/_nodeStep_2/_imgStep_2:scale")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 1.5, 3),
+"transitions": PackedFloat32Array(1, 0.625, 0.625),
+"update": 0,
+"values": [Vector2(0.8, 0.8), Vector2(0.9, 0.9), Vector2(0.8, 0.8)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("_pnl/_nodeStep_2/_imgStep_2:rotation")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 1.5, 3),
+"transitions": PackedFloat32Array(1, 0.625, 0.625),
+"update": 0,
+"values": [0, 0, 0]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("_pnl/_nodeStep_2/_imgStep_2_0:position")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0, 1.5, 3),
+"transitions": PackedFloat32Array(-1.6, -1.6, -1.6),
+"update": 0,
+"values": [Vector2(-40, -111), Vector2(-40, -111), Vector2(-40, -111)]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("_pnl/_nodeStep_2/_imgStep_2_0:scale")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0, 1.5, 3),
+"transitions": PackedFloat32Array(-1.6, -1.6, -1.6),
+"update": 0,
+"values": [Vector2(0.8, 0.8), Vector2(0.8, 0.8), Vector2(0.8, 0.8)]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("_pnl/_nodeStep_2/_imgStep_2_0:rotation")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0, 1.5, 3),
+"transitions": PackedFloat32Array(-1.6, -1.6, -1.6),
+"update": 0,
+"values": [0.0005236, 0.22309, 0.0005236]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("_pnl/_nodeStep_2/_imgStep_2_0_0:position")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0, 1.5, 3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-108.9, 7), Vector2(-108.9, -3), Vector2(-108.9, 7)]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("_pnl/_nodeStep_2/_imgStep_2_0_0:scale")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0, 1.5, 3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.8, 0.8), Vector2(0.8, 0.8), Vector2(0.8, 0.8)]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("_pnl/_nodeStep_2/_imgStep_2_0_0:rotation")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0, 1.5, 3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.00052534, 0.00052534, 0.00052534]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("_pnl/_nodeStep_3/_imgStep_3_0:position")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0, 1, 3),
+"transitions": PackedFloat32Array(-1.6, -1.6, -1.6),
+"update": 0,
+"values": [Vector2(-156.5, -113.5), Vector2(-156.5, -121.5), Vector2(-156.5, -113.5)]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("_pnl/_nodeStep_3/_imgStep_3_0:scale")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0, 1, 3),
+"transitions": PackedFloat32Array(-1.6, -1.6, -1.6),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.02, 1.02), Vector2(1, 1)]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("_pnl/_nodeStep_3/_imgStep_3_0:rotation")
+tracks/20/interp = 1
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(0, 1, 3),
+"transitions": PackedFloat32Array(-1.6, -1.6, -1.6),
+"update": 0,
+"values": [0, 0, 0]
+}
+tracks/21/type = "value"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("_pnl/_nodeStep_3/_imgStep_3:position")
+tracks/21/interp = 1
+tracks/21/loop_wrap = true
+tracks/21/keys = {
+"times": PackedFloat32Array(0, 1.5, 3),
+"transitions": PackedFloat32Array(-1.6, -1.6, -1.6),
+"update": 0,
+"values": [Vector2(-197.5, -17.705), Vector2(-197.5, -17.705), Vector2(-197.5, -17.705)]
+}
+tracks/22/type = "value"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("_pnl/_nodeStep_3/_imgStep_3:scale")
+tracks/22/interp = 1
+tracks/22/loop_wrap = true
+tracks/22/keys = {
+"times": PackedFloat32Array(0, 1.5, 3),
+"transitions": PackedFloat32Array(-1.6, -1.6, -1.6),
+"update": 0,
+"values": [Vector2(0.98, 0.98), Vector2(1.03, 1.03), Vector2(0.98, 0.98)]
+}
+tracks/23/type = "value"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("_pnl/_nodeStep_3/_imgStep_3:rotation")
+tracks/23/interp = 1
+tracks/23/loop_wrap = true
+tracks/23/keys = {
+"times": PackedFloat32Array(0, 1.5, 3),
+"transitions": PackedFloat32Array(-1.6, -1.6, -1.6),
+"update": 0,
+"values": [0, 0, 0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimLib_default"]
+_data = {
+"default": SubResource("Anim_0"),
+"animation": SubResource("Anim_1")
+}
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_pnl" type="Panel" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -295.5
+offset_right = 295.5
+offset_top = -549.5
+offset_bottom = 549.5
+pivot_offset = Vector2(295.5, 549.5)
+clip_contents = true
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 2
+
+[node name="_nodeStep_1" type="Control" parent="_pnl"]
+anchor_left = 0.4961
+anchor_right = 0.4961
+anchor_top = 0.2991
+anchor_bottom = 0.2991
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_imgDotStep_1" type="TextureRect" parent="_pnl/_nodeStep_1"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -297.5
+offset_right = -192.5
+offset_top = -23.5
+offset_bottom = 83.5
+pivot_offset = Vector2(52.5, 53.5)
+texture = ExtResource("997")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtDot_1" type="Label" parent="_pnl/_nodeStep_1/_imgDotStep_1"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 53.0537
+offset_right = 71.0537
+offset_top = -98.7919
+offset_bottom = -41.7919
+pivot_offset = Vector2(9.0, 28.5)
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_2")
+mouse_filter = 2
+
+[node name="_imgStep_1_0" type="TextureRect" parent="_pnl/_nodeStep_1"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -181
+offset_right = -79
+offset_top = -84.93
+offset_bottom = 46.07
+pivot_offset = Vector2(51.0, 131.0)
+texture = ExtResource("1216")
+expand_mode = 1
+modulate = Color(1, 1, 1, 0.81176)
+mouse_filter = 2
+scale = Vector2(0.8, 0.8)
+rotation = 0.2974041042
+
+[node name="_imgStep_1" type="TextureRect" parent="_pnl/_nodeStep_1"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -181
+offset_right = -79
+offset_top = -82.53
+offset_bottom = 48.47
+pivot_offset = Vector2(51.0, 131.0)
+texture = ExtResource("1216")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.8, 0.8)
+rotation = -0.18867009192500003
+
+[node name="_imgStep_1_1" type="TextureRect" parent="_pnl/_nodeStep_1"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -111.5
+offset_right = -18.5
+offset_top = -31
+offset_bottom = 61
+pivot_offset = Vector2(46.5, 92.0)
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.8, 0.8)
+rotation = 0.35106250666200006
+
+[node name="_nodeStep_2" type="Control" parent="_pnl"]
+anchor_left = 0.4981
+anchor_right = 0.4981
+anchor_top = 0.53
+anchor_bottom = 0.53
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_imgDotStep_2" type="TextureRect" parent="_pnl/_nodeStep_2"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -297.5
+offset_right = -192.5
+offset_top = -23.5
+offset_bottom = 83.5
+pivot_offset = Vector2(52.5, 53.5)
+texture = ExtResource("997")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtDot_2" type="Label" parent="_pnl/_nodeStep_2/_imgDotStep_2"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 51
+offset_right = 77
+offset_top = -98.79
+offset_bottom = -41.79
+pivot_offset = Vector2(13.0, 28.5)
+text = "2"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_3")
+mouse_filter = 2
+
+[node name="_imgStep_2" type="TextureRect" parent="_pnl/_nodeStep_2"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -186
+offset_right = -84
+offset_top = -105.5
+offset_bottom = 95.5
+pivot_offset = Vector2(51.0, 100.5)
+texture = ExtResource("1218")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.8, 0.8)
+
+[node name="_imgStep_2_0" type="TextureRect" parent="_pnl/_nodeStep_2"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -40
+offset_right = 65
+offset_top = -111
+offset_bottom = -15
+pivot_offset = Vector2(0.0, 96.0)
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(-0.8, 0.8)
+rotation = 0.0005235987750000001
+
+[node name="_imgStep_2_0_0" type="TextureRect" parent="_pnl/_nodeStep_2"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -108.898
+offset_right = -27.8978
+offset_top = 7
+offset_bottom = 90
+pivot_offset = Vector2(0.0, 83.0)
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.8, 0.8)
+rotation = 0.00052534410425
+
+[node name="_txtSubStep_2" type="Label" parent="_pnl/_nodeStep_2"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -168.016
+offset_right = -49.0158
+offset_top = -10.3168
+offset_bottom = 44.6832
+pivot_offset = Vector2(59.5, 27.5)
+text = "+10.000"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_4")
+mouse_filter = 2
+
+[node name="_imgStep2Gold" type="TextureRect" parent="_pnl/_nodeStep_2/_txtSubStep_2"]
+anchor_left = 1
+anchor_right = 1
+anchor_top = 0.5364
+anchor_bottom = 0.5364
+offset_left = 0
+offset_right = 50
+offset_top = -25
+offset_bottom = 25
+pivot_offset = Vector2(0.0, 25.0)
+texture = ExtResource("1221")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.8, 0.8)
+
+[node name="_nodeStep_3" type="Control" parent="_pnl"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.78
+anchor_bottom = 0.78
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_imgDotStep_3" type="TextureRect" parent="_pnl/_nodeStep_3"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -297.5
+offset_right = -192.5
+offset_top = -23.5
+offset_bottom = 83.5
+pivot_offset = Vector2(52.5, 53.5)
+texture = ExtResource("997")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtDot_3" type="Label" parent="_pnl/_nodeStep_3/_imgDotStep_3"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 52.5009
+offset_right = 77.5009
+offset_top = -98.7935
+offset_bottom = -41.7935
+pivot_offset = Vector2(15.0675, 27.194699999999997)
+text = "3"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_5")
+mouse_filter = 2
+
+[node name="_imgStep_3_0" type="TextureRect" parent="_pnl/_nodeStep_3"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -156.5
+offset_right = -43.5
+offset_top = -113.5
+offset_bottom = 9.5
+pivot_offset = Vector2(56.5, 61.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgStep_3" type="TextureRect" parent="_pnl/_nodeStep_3"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -197.5
+offset_right = -2.5
+offset_top = -17.7051
+offset_bottom = 81.2949
+pivot_offset = Vector2(97.5, 49.5)
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.98, 0.98)
+
+[node name="_imgTitle" type="TextureRect" parent="_pnl"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.065
+anchor_bottom = 0.065
+offset_left = -159.5
+offset_right = 159.5
+offset_top = -114.5
+offset_bottom = 114.5
+pivot_offset = Vector2(159.5, 114.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimLib_default")
+}

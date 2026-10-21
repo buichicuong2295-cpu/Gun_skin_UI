@@ -1,0 +1,270 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_green_5.png.tres" id="2277"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/offer-coupon/OfferCouponParticle.tscn" id="2714"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font = ExtResource("9")
+font_size = 55
+font_color = Color(0.98431, 0.81569, 0.07451, 1)
+outline_size = 6
+outline_color = Color(0.36078, 0.25882, 0, 1)
+shadow_size = 1
+shadow_color = Color(0.75686, 0.35294, 0.21569, 1)
+shadow_offset = Vector2(0.0, 2.0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3"]
+font = ExtResource("9")
+font_size = 30
+font_color = Color(0.27451, 0.47451, 0.72941, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_4"]
+font = ExtResource("9")
+font_size = 30
+font_color = Color(0.98039, 0.75294, 0.090196, 1)
+outline_size = 6
+outline_color = Color(0.38824, 0.16471, 0.066667, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_5"]
+font = ExtResource("9")
+font_size = 20
+outline_size = 6
+outline_color = Color(0.38824, 0.16471, 0.066667, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_6"]
+font = ExtResource("9")
+font_size = 24
+outline_size = 1
+outline_color = Color(0, 0.22353, 0.46275, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_8"]
+font = ExtResource("2")
+font_size = 35
+outline_size = 1
+outline_color = Color(0.16471, 0.25882, 0, 1)
+
+[node name="Layer" type="Control"]
+offset_right = 640
+offset_bottom = 1136
+mouse_filter = 2
+
+[node name="_layoutPopup" type="Panel" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -221.001
+offset_right = 221.001
+offset_top = -317.033
+offset_bottom = 317.033
+pivot_offset = Vector2(221.00085, 317.0328)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 0
+
+[node name="_imgPopup" type="TextureRect" parent="_layoutPopup"]
+anchor_left = -0.05315
+anchor_right = 1.05315
+anchor_top = 0.06155
+anchor_bottom = 0.93845
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(244.49325, 278.00605)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtTitle" type="Label" parent="_layoutPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.13
+anchor_bottom = 0.13
+offset_left = -214.5
+offset_right = 214.5
+offset_top = -40.5
+offset_bottom = 40.5
+pivot_offset = Vector2(214.5, 40.5)
+text = "txt_congrat"
+metadata/localize_key = true
+metadata/upper_case = true
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+label_settings = SubResource("LabelSettings_2")
+mouse_filter = 2
+
+[node name="_txtYouReceive" type="Label" parent="_layoutPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.2358
+anchor_bottom = 0.2358
+offset_left = -127.5
+offset_right = 127.5
+offset_top = -21
+offset_bottom = 21
+pivot_offset = Vector2(127.5, 21.0)
+text = "TXT_TITLE_REWARD"
+metadata/localize_key = true
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_3")
+mouse_filter = 2
+
+[node name="_nodeItem" type="Control" parent="_layoutPopup"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 224.525
+offset_right = 224.525
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_couponEffect" parent="_layoutPopup/_nodeItem" instance=ExtResource("2714")]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_imgItem" type="TextureRect" parent="_layoutPopup/_nodeItem"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -110.5
+offset_right = 110.5
+offset_top = -119
+offset_bottom = 119
+pivot_offset = Vector2(110.5, 119.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgItemNameBg" type="NinePatchRect" parent="_layoutPopup/_nodeItem"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -142
+offset_right = 142
+offset_top = 55
+offset_bottom = 125
+pivot_offset = Vector2(142.0, 35.0)
+patch_margin_left = 93
+patch_margin_right = 93
+patch_margin_top = 5
+patch_margin_bottom = 4
+self_modulate = Color(1, 1, 1, 0)
+mouse_filter = 2
+
+[node name="_txtItemName" type="Label" parent="_layoutPopup/_nodeItem/_imgItemNameBg"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.31
+anchor_bottom = 0.31
+offset_left = -86
+offset_right = 86
+offset_top = -23
+offset_bottom = 23
+pivot_offset = Vector2(86.0, 23.0)
+text = "txt_offer_coupon"
+metadata/localize_key = true
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_4")
+mouse_filter = 2
+
+[node name="_txtTime" type="Label" parent="_layoutPopup/_nodeItem/_imgItemNameBg"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.7385
+anchor_bottom = 0.7385
+offset_left = -30
+offset_right = 30
+offset_top = -16
+offset_bottom = 16
+pivot_offset = Vector2(30.0, 16.0)
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_5")
+mouse_filter = 2
+
+[node name="_txtDescription" type="Label" parent="_layoutPopup"]
+anchor_left = 0.5001
+anchor_right = 0.5001
+anchor_top = 0.7963
+anchor_bottom = 0.7963
+offset_left = -204.157
+offset_right = 204.157
+offset_top = -56.9594
+offset_bottom = 56.9594
+pivot_offset = Vector2(204.15675, 56.95935)
+metadata/html_text = true
+metadata/html_wrap = true
+metadata/html_outline = true
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+autowrap_mode = 3
+label_settings = SubResource("LabelSettings_6")
+mouse_filter = 2
+
+[node name="_layoutClaim" type="Panel" parent="_layoutPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -114.815
+offset_right = 114.815
+offset_top = -51.9231
+offset_bottom = 51.9231
+pivot_offset = Vector2(114.81465, 51.92315)
+theme_override_styles/panel = SubResource("StyleBoxFlat_7")
+mouse_filter = 2
+
+[node name="_imgClaim" type="TextureRect" parent="_layoutPopup/_layoutClaim"]
+anchor_left = 0.11025
+anchor_right = 0.88975
+anchor_top = 0.15815
+anchor_bottom = 0.84185
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(89.498, 35.49985)
+texture = ExtResource("2277")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtClaim" type="Label" parent="_layoutPopup/_layoutClaim"]
+anchor_left = 0.1527
+anchor_right = 0.8473
+anchor_top = 0.46
+anchor_bottom = 0.46
+offset_left = 0
+offset_right = 0
+offset_top = -26.5
+offset_bottom = 26.5
+pivot_offset = Vector2(79.75025, 26.5)
+text = "txt_claim"
+metadata/localize_key = true
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+label_settings = SubResource("LabelSettings_8")
+mouse_filter = 2

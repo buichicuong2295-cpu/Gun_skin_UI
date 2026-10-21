@@ -1,0 +1,29 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/profile-0/Sparkle_3.png.tres" id="2961"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/profile-0/Sparkle_1.png.tres" id="2962"]
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_spriteWheel1" type="Sprite2D" parent="."]
+texture = ExtResource("2961")
+rotation = 0.00897971899125
+
+[node name="_spriteWheel2" type="Sprite2D" parent="."]
+texture = ExtResource("2962")
+
+[node name="_spriteWheel3" type="Sprite2D" parent="."]
+texture = ExtResource("2961")
+rotation = 4.061820987721
+
+[node name="_spriteWheel4" type="Sprite2D" parent="."]
+texture = ExtResource("2961")
+rotation = 2.08559340459225
+
+[node name="_spriteWheel5" type="Sprite2D" parent="."]
+texture = ExtResource("2961")
+rotation = 5.815644755180751

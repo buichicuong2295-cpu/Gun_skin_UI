@@ -1,0 +1,322 @@
+[gd_scene load_steps=20 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_help.png.tres" id="173"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/menu/base_map_normal.png.tres" id="2358"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/menu/base_map_active.png.tres" id="2359"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/map-saga/btn_map_aquarium.png.tres" id="2360"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/map-saga/btn_map_aquarium_disable.png.tres" id="2361"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/iconic_bossLan.png.tres" id="2362"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/map-saga/frame_lock_saga.png.tres" id="2363"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/map-saga/icon_lock_saga.png.tres" id="2364"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/map-saga/icon_quest_box.png.tres" id="2365"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1"]
+font = ExtResource("9")
+font_size = 17
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font = ExtResource("9")
+font_size = 26
+font_color = Color(0.64706, 0.16471, 0.16471, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3"]
+font = ExtResource("9")
+font_size = 26
+outline_size = 6
+outline_color = Color(0.14118, 0.50588, 1, 1)
+shadow_size = 1
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(2.0, 2.0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_4"]
+font = ExtResource("9")
+font_size = 26
+outline_size = 1
+outline_color = Color(0.39216, 0.39216, 0.39216, 1)
+shadow_size = 1
+shadow_color = Color(0.39216, 0.39216, 0.39216, 1)
+shadow_offset = Vector2(1.0, 1.0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_5"]
+font = ExtResource("9")
+font_size = 27
+outline_size = 6
+outline_color = Color(0.33333, 0.32549, 0.32549, 1)
+shadow_size = 1
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(2.0, 2.0)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6"]
+texture = ExtResource("173")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7"]
+texture = ExtResource("173")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8"]
+texture = ExtResource("173")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_9"]
+texture = ExtResource("173")
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_imgCircleContainer" type="TextureRect" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -64.5
+offset_right = 64.5
+offset_top = -64.5
+offset_bottom = 64.5
+pivot_offset = Vector2(64.5, 64.5)
+texture = ExtResource("2358")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+scale = Vector2(2, 2)
+
+[node name="_txtTitle1" type="Label" parent="_imgCircleContainer"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1.1
+anchor_bottom = 1.1
+offset_left = -38.5
+offset_right = 38.5
+offset_top = -12
+offset_bottom = 12
+pivot_offset = Vector2(38.5, 12.0)
+text = "Text Label"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_1")
+mouse_filter = 2
+
+[node name="_imgCircleContainerChosen" type="TextureRect" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -105
+offset_right = 105
+offset_top = -99
+offset_bottom = 129
+pivot_offset = Vector2(105.0, 114.0)
+texture = ExtResource("2359")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+scale = Vector2(1.5, 1.5)
+
+[node name="_txtTitle2" type="Label" parent="_imgCircleContainerChosen"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.8719
+anchor_bottom = 0.8719
+offset_left = -56
+offset_right = 56
+offset_top = -18
+offset_bottom = 18
+pivot_offset = Vector2(56.0, 18.0)
+text = "Text Label"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_2")
+mouse_filter = 2
+
+[node name="_btnMap" type="TextureButton" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -130
+offset_right = 130
+offset_top = -91.041
+offset_bottom = 89.959
+pivot_offset = Vector2(130.0, 90.5)
+texture_normal = ExtResource("2360")
+texture_pressed = ExtResource("2360")
+texture_disabled = ExtResource("2361")
+ignore_texture_size = true
+stretch_mode = 0
+mouse_filter = 0
+
+[node name="_txtTitle" type="Label" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -66
+offset_right = 66
+offset_top = 92.9994
+offset_bottom = 132.999
+pivot_offset = Vector2(66.0, 20.0)
+text = "Dao Thuong"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_3")
+mouse_filter = 2
+
+[node name="_imgBossIconic" type="TextureRect" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 56.1481
+offset_right = 121.148
+offset_top = -139.092
+offset_bottom = -75.0918
+pivot_offset = Vector2(32.5, 32.0)
+texture = ExtResource("2362")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_frameLock" type="TextureRect" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -112.5
+offset_right = 112.5
+offset_top = -30.5
+offset_bottom = 30.5
+pivot_offset = Vector2(112.5, 30.5)
+texture = ExtResource("2363")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="_imgLock" type="TextureRect" parent="_frameLock"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0.9294
+offset_right = 55.9294
+offset_top = -60.2664
+offset_bottom = -1.2664
+pivot_offset = Vector2(27.5, 29.5)
+texture = ExtResource("2364")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtLock" type="Label" parent="_frameLock"]
+anchor_left = 0.6
+anchor_right = 0.6
+anchor_top = 0.45
+anchor_bottom = 0.45
+offset_left = -63.5
+offset_right = 63.5
+offset_top = -19
+offset_bottom = 19
+pivot_offset = Vector2(63.5, 19.0)
+text = "Dao thuong"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_4")
+mouse_filter = 2
+
+[node name="_txtComingSoon" type="Label" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -63.5
+offset_right = 63.5
+offset_top = -21
+offset_bottom = 21
+pivot_offset = Vector2(63.5, 21.0)
+text = "Sap ra mat"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_5")
+mouse_filter = 2
+visible = false
+
+[node name="_imgShadow" type="TextureRect" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -130
+offset_right = 130
+offset_top = -90.5
+offset_bottom = 90.5
+pivot_offset = Vector2(130.0, 90.5)
+texture = ExtResource("2360")
+expand_mode = 1
+modulate = Color(1, 1, 1, 0)
+mouse_filter = 2
+visible = false
+
+[node name="_btnInfo" type="Button" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -139.342
+offset_right = -63.3421
+offset_top = -140.564
+offset_bottom = -61.5642
+pivot_offset = Vector2(38.0, 39.5)
+theme_override_styles/normal = SubResource("StyleBoxTexture_6")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_7")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_8")
+theme_override_styles/hover = SubResource("StyleBoxTexture_9")
+mouse_filter = 0
+scale = Vector2(0.8, 0.8)
+
+[node name="_nodeQuest" type="Control" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -50
+offset_bottom = -50
+mouse_filter = 2
+
+[node name="Image_1" type="TextureRect" parent="_nodeQuest"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -42.5
+offset_right = 42.5
+offset_top = -105
+offset_bottom = -0
+pivot_offset = Vector2(42.5, 105.0)
+texture = ExtResource("2365")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgIconPegasus" type="TextureRect" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 66.1481
+offset_right = 131.148
+offset_top = -129.092
+offset_bottom = -65.0918
+pivot_offset = Vector2(32.5, 32.0)
+texture = ExtResource("2362")
+expand_mode = 1
+mouse_filter = 2
+visible = false

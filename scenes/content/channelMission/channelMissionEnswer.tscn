@@ -1,0 +1,45 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/channel_mission/mission_quiz_2.png.tres" id="375"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1"]
+font = ExtResource("2")
+font_size = 23
+font_color = Color(0.58824, 0.78039, 1, 1)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_imgBgr" type="NinePatchRect" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -88
+offset_right = 88
+offset_top = -25
+offset_bottom = 25
+pivot_offset = Vector2(88.0, 25.0)
+texture = ExtResource("375")
+mouse_filter = 2
+
+[node name="_lbContent" type="Label" parent="_imgBgr"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -84.0477
+offset_right = 84.0477
+offset_top = -15.5
+offset_bottom = 15.5
+pivot_offset = Vector2(84.04775, 15.5)
+text = "Thẻ Zing"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+label_settings = SubResource("LabelSettings_1")
+mouse_filter = 2

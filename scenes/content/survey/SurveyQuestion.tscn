@@ -1,0 +1,61 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font = ExtResource("9")
+font_size = 26
+font_color = Color(0.62745, 0.44706, 0.31765, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3"]
+bg_color = Color(1, 1, 1, 0)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_pnl" type="Panel" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -203.916
+offset_right = 206.084
+offset_top = 0.0001
+offset_bottom = 340
+pivot_offset = Vector2(205.0, 0.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 0
+
+[node name="_txtQuestion" type="Label" parent="_pnl"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 0
+offset_left = 0.0002
+offset_right = 0.0002
+offset_top = -0
+offset_bottom = 109.234
+text = "1. Kênh thanh toán nào quen thuộc mà bạn đã từng sử dụng ngoài đời (được chọn nhiều đáp án):"
+clip_text = true
+autowrap_mode = 3
+label_settings = SubResource("LabelSettings_2")
+mouse_filter = 2
+
+[node name="_pnlAnswer" type="Panel" parent="_pnl"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -218.552
+offset_bottom = -0
+pivot_offset = Vector2(205.0, 218.5519)
+theme_override_styles/panel = SubResource("StyleBoxFlat_3")
+mouse_filter = 0

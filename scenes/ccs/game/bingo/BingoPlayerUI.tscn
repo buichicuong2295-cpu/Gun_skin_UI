@@ -1,0 +1,521 @@
+[gd_scene load_steps=21 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/hotpot/Star.png.tres" id="140"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/hotpot/Wait_Box.png.tres" id="142"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/Indo_Flag.png.tres" id="143"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/hotpot/hotpot_player_right.png.tres" id="165"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/hotpot/hotpot_plate.png.tres" id="166"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/hotpot/hotpot_element_7.png.tres" id="167"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/hotpot/hotpot_level_frame.png.tres" id="168"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1"]
+texture = ExtResource("165")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2"]
+texture = ExtResource("165")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
+texture = ExtResource("165")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
+texture = ExtResource("165")
+
+[sub_resource type="LabelSettings" id="LabelSettings_5"]
+font = ExtResource("9")
+font_size = 50
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_6"]
+font = ExtResource("9")
+font_size = 50
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_7"]
+font = ExtResource("9")
+font_size = 50
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_8"]
+font = ExtResource("9")
+font_size = 50
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_9"]
+font = ExtResource("9")
+font_size = 50
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_10"]
+font = ExtResource("2")
+font_size = 23
+font_color = Color(1, 1, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_11"]
+font = ExtResource("2")
+font_size = 16
+font_color = Color(0.1451, 1, 0.92157, 1)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_btnPlayer" type="Button" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -111.5
+offset_right = 111.5
+offset_top = -28.5
+offset_bottom = 28.5
+pivot_offset = Vector2(111.5, 28.5)
+theme_override_styles/normal = SubResource("StyleBoxTexture_1")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_2")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_3")
+theme_override_styles/hover = SubResource("StyleBoxTexture_4")
+mouse_filter = 0
+
+[node name="_imgPlayerBox" type="TextureRect" parent="_btnPlayer"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -111.5
+offset_right = 111.5
+offset_top = -28.5
+offset_bottom = 28.5
+pivot_offset = Vector2(111.5, 28.5)
+texture = ExtResource("165")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_btnAvatar" type="Button" parent="_btnPlayer/_imgPlayerBox"]
+anchor_left = 0.8786
+anchor_right = 0.8786
+anchor_top = 0.45
+anchor_bottom = 0.45
+offset_left = -23
+offset_right = 23
+offset_top = -23
+offset_bottom = 23
+pivot_offset = Vector2(23.0, 23.0)
+mouse_filter = 0
+
+[node name="_imgBingoBox" type="TextureRect" parent="_btnPlayer/_imgPlayerBox"]
+anchor_left = 0.38
+anchor_right = 0.38
+anchor_top = 0.43
+anchor_bottom = 0.43
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.5, 0.5)
+
+[node name="_imgBingoBox01" type="TextureRect" parent="_btnPlayer/_imgPlayerBox/_imgBingoBox"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -173
+offset_right = -107
+offset_top = -45
+offset_bottom = 45
+pivot_offset = Vector2(33.0, 45.0)
+texture = ExtResource("166")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgBingoStar01" type="TextureRect" parent="_btnPlayer/_imgPlayerBox/_imgBingoBox/_imgBingoBox01"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.45
+anchor_bottom = 0.45
+offset_left = -26
+offset_right = 26
+offset_top = -24.5
+offset_bottom = 24.5
+pivot_offset = Vector2(26.0, 24.5)
+texture = ExtResource("140")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="_imgDish01" type="TextureRect" parent="_btnPlayer/_imgPlayerBox/_imgBingoBox/_imgBingoBox01"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.45
+anchor_bottom = 0.45
+offset_left = -32
+offset_right = 32
+offset_top = -37.5
+offset_bottom = 37.5
+pivot_offset = Vector2(32.0, 37.5)
+texture = ExtResource("167")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtNumber01" type="Label" parent="_btnPlayer/_imgPlayerBox/_imgBingoBox/_imgBingoBox01"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -15
+offset_right = 15
+offset_top = -52
+offset_bottom = 22
+pivot_offset = Vector2(15.0, 37.0)
+text = "9"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_5")
+mouse_filter = 2
+
+[node name="_imgBingoBox02" type="TextureRect" parent="_btnPlayer/_imgPlayerBox/_imgBingoBox"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -103
+offset_right = -37
+offset_top = -45
+offset_bottom = 45
+pivot_offset = Vector2(33.0, 45.0)
+texture = ExtResource("166")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgBingoStar02" type="TextureRect" parent="_btnPlayer/_imgPlayerBox/_imgBingoBox/_imgBingoBox02"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.45
+anchor_bottom = 0.45
+offset_left = -26
+offset_right = 26
+offset_top = -24.5
+offset_bottom = 24.5
+pivot_offset = Vector2(26.0, 24.5)
+texture = ExtResource("140")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="_imgDish02" type="TextureRect" parent="_btnPlayer/_imgPlayerBox/_imgBingoBox/_imgBingoBox02"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.45
+anchor_bottom = 0.45
+offset_left = -32
+offset_right = 32
+offset_top = -37.5
+offset_bottom = 37.5
+pivot_offset = Vector2(32.0, 37.5)
+texture = ExtResource("167")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtNumber02" type="Label" parent="_btnPlayer/_imgPlayerBox/_imgBingoBox/_imgBingoBox02"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -15
+offset_right = 15
+offset_top = -52
+offset_bottom = 22
+pivot_offset = Vector2(15.0, 37.0)
+text = "9"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_6")
+mouse_filter = 2
+
+[node name="_imgBingoBox03" type="TextureRect" parent="_btnPlayer/_imgPlayerBox/_imgBingoBox"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -33
+offset_right = 33
+offset_top = -45
+offset_bottom = 45
+pivot_offset = Vector2(33.0, 45.0)
+texture = ExtResource("166")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgBingoStar03" type="TextureRect" parent="_btnPlayer/_imgPlayerBox/_imgBingoBox/_imgBingoBox03"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.45
+anchor_bottom = 0.45
+offset_left = -26
+offset_right = 26
+offset_top = -24.5
+offset_bottom = 24.5
+pivot_offset = Vector2(26.0, 24.5)
+texture = ExtResource("140")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgDish03" type="TextureRect" parent="_btnPlayer/_imgPlayerBox/_imgBingoBox/_imgBingoBox03"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.45
+anchor_bottom = 0.45
+offset_left = -32
+offset_right = 32
+offset_top = -37.5
+offset_bottom = 37.5
+pivot_offset = Vector2(32.0, 37.5)
+texture = ExtResource("167")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtNumber03" type="Label" parent="_btnPlayer/_imgPlayerBox/_imgBingoBox/_imgBingoBox03"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -15
+offset_right = 15
+offset_top = -52
+offset_bottom = 22
+pivot_offset = Vector2(15.0, 37.0)
+text = "9"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_7")
+mouse_filter = 2
+
+[node name="_imgBingoBox04" type="TextureRect" parent="_btnPlayer/_imgPlayerBox/_imgBingoBox"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 37
+offset_right = 103
+offset_top = -45
+offset_bottom = 45
+pivot_offset = Vector2(33.0, 45.0)
+texture = ExtResource("166")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgBingoStar04" type="TextureRect" parent="_btnPlayer/_imgPlayerBox/_imgBingoBox/_imgBingoBox04"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.45
+anchor_bottom = 0.45
+offset_left = -26
+offset_right = 26
+offset_top = -24.5
+offset_bottom = 24.5
+pivot_offset = Vector2(26.0, 24.5)
+texture = ExtResource("140")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="_imgDish04" type="TextureRect" parent="_btnPlayer/_imgPlayerBox/_imgBingoBox/_imgBingoBox04"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.45
+anchor_bottom = 0.45
+offset_left = -32
+offset_right = 32
+offset_top = -37.5
+offset_bottom = 37.5
+pivot_offset = Vector2(32.0, 37.5)
+texture = ExtResource("167")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtNumber04" type="Label" parent="_btnPlayer/_imgPlayerBox/_imgBingoBox/_imgBingoBox04"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -15
+offset_right = 15
+offset_top = -52
+offset_bottom = 22
+pivot_offset = Vector2(15.0, 37.0)
+text = "9"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_8")
+mouse_filter = 2
+
+[node name="_imgBingoBox05" type="TextureRect" parent="_btnPlayer/_imgPlayerBox/_imgBingoBox"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 107
+offset_right = 173
+offset_top = -45
+offset_bottom = 45
+pivot_offset = Vector2(33.0, 45.0)
+texture = ExtResource("166")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgBingoStar05" type="TextureRect" parent="_btnPlayer/_imgPlayerBox/_imgBingoBox/_imgBingoBox05"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.45
+anchor_bottom = 0.45
+offset_left = -26
+offset_right = 26
+offset_top = -24.5
+offset_bottom = 24.5
+pivot_offset = Vector2(26.0, 24.5)
+texture = ExtResource("140")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="_imgDish05" type="TextureRect" parent="_btnPlayer/_imgPlayerBox/_imgBingoBox/_imgBingoBox05"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.45
+anchor_bottom = 0.45
+offset_left = -32
+offset_right = 32
+offset_top = -37.5
+offset_bottom = 37.5
+pivot_offset = Vector2(32.0, 37.5)
+texture = ExtResource("167")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtNumber05" type="Label" parent="_btnPlayer/_imgPlayerBox/_imgBingoBox/_imgBingoBox05"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -15
+offset_right = 15
+offset_top = -52
+offset_bottom = 22
+pivot_offset = Vector2(15.0, 37.0)
+text = "9"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_9")
+mouse_filter = 2
+
+[node name="_imgAvatar" type="TextureRect" parent="_btnPlayer/_imgPlayerBox"]
+anchor_left = 0.8786
+anchor_right = 0.8786
+anchor_top = 0.45
+anchor_bottom = 0.45
+offset_left = -23
+offset_right = 23
+offset_top = -23
+offset_bottom = 23
+pivot_offset = Vector2(23.0, 23.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgWait" type="NinePatchRect" parent="_btnPlayer/_imgPlayerBox"]
+anchor_left = 0.7
+anchor_right = 0.7
+anchor_top = -0.2
+anchor_bottom = -0.2
+offset_left = -35
+offset_right = 35
+offset_top = -17
+offset_bottom = 17
+pivot_offset = Vector2(35.0, 17.0)
+texture = ExtResource("142")
+mouse_filter = 2
+scale = Vector2(0.65, 0.7)
+
+[node name="_labelWait" type="Label" parent="_btnPlayer/_imgPlayerBox/_imgWait"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.4412
+anchor_bottom = 0.4412
+offset_left = -19
+offset_right = 19
+offset_top = -16
+offset_bottom = 16
+pivot_offset = Vector2(19.0, 16.0)
+text = "ĐỢI"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_10")
+mouse_filter = 2
+
+[node name="_imgFlag" type="TextureRect" parent="_btnPlayer/_imgPlayerBox"]
+anchor_left = 0.8867
+anchor_right = 0.8867
+anchor_top = -0.2
+anchor_bottom = -0.2
+offset_left = -22
+offset_right = 22
+offset_top = -13.5
+offset_bottom = 13.5
+pivot_offset = Vector2(22.0, 13.5)
+texture = ExtResource("143")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.5545, 0.6)
+
+[node name="_imgLevelBox" type="TextureRect" parent="_btnPlayer/_imgPlayerBox"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 84.361
+offset_right = 201.361
+offset_top = -0.0208
+offset_bottom = 22.9792
+pivot_offset = Vector2(58.5, 11.5)
+texture = ExtResource("168")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_labelLevel" type="Label" parent="_btnPlayer/_imgPlayerBox/_imgLevelBox"]
+anchor_left = 0.05
+anchor_right = 0.05
+anchor_top = 0.45
+anchor_bottom = 0.45
+offset_left = 0
+offset_right = 73
+offset_top = -11
+offset_bottom = 11
+pivot_offset = Vector2(0.0, 11.0)
+text = "Lv. 123456"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 1
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_11")
+mouse_filter = 2
+scale = Vector2(0.9673, 1)

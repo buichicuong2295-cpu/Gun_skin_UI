@@ -1,0 +1,278 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/freemode/frames/board-dragon-1/Earth_Aura.png.tres" id="1910"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1"]
+font = ExtResource("2")
+font_size = 45
+font_color = Color(0, 0.27451, 0, 1)
+outline_size = 6
+outline_color = Color(1, 1, 1, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font = ExtResource("2")
+font_size = 45
+font_color = Color(0.031373, 0.2549, 0.34902, 1)
+outline_size = 6
+outline_color = Color(1, 1, 1, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3"]
+font = ExtResource("2")
+font_size = 45
+font_color = Color(0.39608, 0.07451, 0, 1)
+outline_size = 6
+outline_color = Color(1, 1, 1, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_4"]
+font = ExtResource("2")
+font_size = 45
+font_color = Color(0.30196, 0.17255, 0.027451, 1)
+outline_size = 6
+outline_color = Color(1, 1, 1, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_5"]
+font = ExtResource("2")
+font_size = 45
+font_color = Color(0.21569, 0.18039, 0.1451, 1)
+outline_size = 6
+outline_color = Color(1, 1, 1, 1)
+
+[sub_resource type="Animation" id="Anim_0"]
+resource_name = "default"
+length = 2
+loop_mode = 0
+step = 0.033333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("_frame1:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.33333, 0.43333, 0.5, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.1, 0.1), Vector2(1.2, 1.2), Vector2(0.8, 0.8), Vector2(1, 1), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("_frame1:modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.33333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0, 1]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("_frame2:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.36667, 0.5, 1.1667, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.1, 0.1), Vector2(1, 1), Vector2(2, 2), Vector2(1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("_frame2:modulate:a")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.5, 0.66667, 0.93333),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0, 1, 0]
+}
+
+[sub_resource type="Animation" id="Anim_1"]
+resource_name = "Run"
+length = 2
+loop_mode = 0
+step = 0.033333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("_frame1:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.33333, 0.43333, 0.5, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.1, 0.1), Vector2(1.2, 1.2), Vector2(0.8, 0.8), Vector2(1, 1), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("_frame1:modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.33333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0, 1]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("_frame2:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.36667, 0.5, 1.1667, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.1, 0.1), Vector2(1, 1), Vector2(2, 2), Vector2(1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("_frame2:modulate:a")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.5, 0.66667, 0.93333),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0, 1, 0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimLib_default"]
+_data = {
+"default": SubResource("Anim_0"),
+"Run": SubResource("Anim_1")
+}
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_frame1" type="Sprite2D" parent="."]
+texture = ExtResource("1910")
+
+[node name="_aura" type="Control" parent="_frame1"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0
+anchor_bottom = 0
+offset_left = -1.03
+offset_right = -1.03
+offset_top = -233.6
+offset_bottom = -233.6
+mouse_filter = 2
+
+[node name="_auraMove" type="Control" parent="_frame1"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0
+anchor_bottom = 0
+offset_left = 2.19
+offset_right = 2.19
+offset_top = -3.55
+offset_bottom = -3.55
+mouse_filter = 2
+
+[node name="_txtX0" type="Label" parent="_frame1"]
+anchor_left = 0
+anchor_right = 0
+offset_left = -67.68
+offset_right = 69.34
+anchor_top = 0
+anchor_bottom = 0
+offset_top = -257.79
+offset_bottom = -211.79
+pivot_offset = Vector2(68.50825, 23.0)
+text = "11K"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+label_settings = SubResource("LabelSettings_1")
+mouse_filter = 2
+
+[node name="_txtX1" type="Label" parent="_frame1"]
+anchor_left = 0
+anchor_right = 0
+offset_left = 150.94
+offset_right = 296
+anchor_top = 0
+anchor_bottom = 0
+offset_top = -111.37
+offset_bottom = -37.37
+pivot_offset = Vector2(72.5316, 37.0)
+text = "10K"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+label_settings = SubResource("LabelSettings_2")
+mouse_filter = 2
+
+[node name="_txtX2" type="Label" parent="_frame1"]
+anchor_left = 0
+anchor_right = 0
+offset_left = 93.49
+offset_right = 193.27
+anchor_top = 0
+anchor_bottom = 0
+offset_top = 157.93
+offset_bottom = 231.93
+pivot_offset = Vector2(49.88775, 37.0)
+text = "9K"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+label_settings = SubResource("LabelSettings_3")
+mouse_filter = 2
+
+[node name="_txtX3" type="Label" parent="_frame1"]
+anchor_left = 0
+anchor_right = 0
+offset_left = -195.04
+offset_right = -94.64
+anchor_top = 0
+anchor_bottom = 0
+offset_top = 157.21
+offset_bottom = 231.21
+pivot_offset = Vector2(50.1989, 37.0)
+text = "8K"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+label_settings = SubResource("LabelSettings_4")
+mouse_filter = 2
+
+[node name="_txtX4" type="Label" parent="_frame1"]
+anchor_left = 0
+anchor_right = 0
+offset_left = -270.29
+offset_right = -183.62
+anchor_top = 0
+anchor_bottom = 0
+offset_top = -110.18
+offset_bottom = -36.18
+pivot_offset = Vector2(43.3353, 37.0)
+text = "7K"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+label_settings = SubResource("LabelSettings_5")
+mouse_filter = 2
+
+[node name="_frame2" type="Sprite2D" parent="."]
+texture = ExtResource("1910")
+modulate = Color(1, 1, 1, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimLib_default")
+}

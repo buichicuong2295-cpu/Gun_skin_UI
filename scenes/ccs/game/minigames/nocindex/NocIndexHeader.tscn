@@ -1,0 +1,453 @@
+[gd_scene load_steps=31 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/icons/icon_tokennen.png.tres" id="2"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="3"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="12"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/ava_4.png.tres" id="55"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-0/board_frame/base_title_Nocindex.png.tres" id="56"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_exit_red.png.tres" id="57"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/frame_HUD.png.tres" id="58"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-0/button/button_plus_2.png.tres" id="59"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-1-vn/txt_NocIndex_1.png.tres" id="60"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-0/board_frame/frame_refresh.png.tres" id="61"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-0/icons/icon_refresh.png.tres" id="62"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-0/other/progress_bar_2.png.tres" id="63"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-0/other/progress_bar_1.png.tres" id="64"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-0/board_frame/frame_Info.png.tres" id="65"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/icons/icon_flag.png.tres" id="66"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-0/board_frame/frame_time_1.png.tres" id="67"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-0/icons/icon_time_small.png.tres" id="68"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/minigames/nocindex/NocIndexRewardBar.tscn" id="69"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/minigames/nocindex/ranking/NocIndexRankingTotalReward.tscn" id="70"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2"]
+texture = ExtResource("57")
+texture_margin_left = 20.0
+texture_margin_right = 20.0
+texture_margin_top = 20.0
+texture_margin_bottom = 20.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
+texture = ExtResource("57")
+texture_margin_left = 20.0
+texture_margin_right = 20.0
+texture_margin_top = 20.0
+texture_margin_bottom = 20.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
+texture = ExtResource("57")
+texture_margin_left = 20.0
+texture_margin_right = 20.0
+texture_margin_top = 20.0
+texture_margin_bottom = 20.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5"]
+texture = ExtResource("57")
+texture_margin_left = 20.0
+texture_margin_right = 20.0
+texture_margin_top = 20.0
+texture_margin_bottom = 20.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_6"]
+font = ExtResource("3")
+font_size = 28
+
+[sub_resource type="LabelSettings" id="LabelSettings_7"]
+font = ExtResource("3")
+font_size = 42
+outline_size = 9
+outline_color = Color(0.078431, 0.15686, 0.31373, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_8"]
+font = ExtResource("12")
+font_size = 23
+font_color = Color(0.34118, 0.61569, 0.99608, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_9"]
+font = ExtResource("12")
+font_size = 21
+
+[sub_resource type="LabelSettings" id="LabelSettings_10"]
+font = ExtResource("12")
+font_size = 23
+outline_size = 6
+outline_color = Color(0.63137, 0.07451, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_11"]
+font = ExtResource("12")
+font_size = 26
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_panelContainer" type="Panel" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -320
+offset_right = 320
+offset_top = -0
+offset_bottom = 235
+pivot_offset = Vector2(320.0, 0.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 2
+
+[node name="_imgAvatar" type="TextureRect" parent="_panelContainer"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 16.4393
+offset_right = 91.7292
+offset_top = -180.602
+offset_bottom = -99.8204
+pivot_offset = Vector2(37.64495, 40.3908)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgAvatarBG" type="TextureRect" parent="_panelContainer"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 10.02
+offset_right = 98.02
+offset_top = -184.28
+offset_bottom = -96.2795
+pivot_offset = Vector2(44.0, 44.0)
+texture = ExtResource("55")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgHeaderBg" type="NinePatchRect" parent="_panelContainer"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 0
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = 103
+pivot_offset = Vector2(320.0, 0.0)
+texture = ExtResource("56")
+patch_margin_left = 15
+patch_margin_right = 15
+patch_margin_top = 15
+patch_margin_bottom = 15
+mouse_filter = 2
+
+[node name="_btnClose" type="Button" parent="_panelContainer/_imgHeaderBg"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0.4682
+anchor_bottom = 0.4682
+offset_left = 7.37
+offset_right = 88.37
+offset_top = -41
+offset_bottom = 41
+pivot_offset = Vector2(40.5, 41.0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_2")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_3")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_4")
+theme_override_styles/hover = SubResource("StyleBoxTexture_5")
+mouse_filter = 0
+scale = Vector2(0.8, 0.8)
+
+[node name="_imgBalanceBg" type="NinePatchRect" parent="_panelContainer/_imgHeaderBg"]
+anchor_left = 0.9763
+anchor_right = 0.9763
+anchor_top = 0.4588
+anchor_bottom = 0.4588
+offset_left = -185
+offset_right = 0
+offset_top = -20.5
+offset_bottom = 20.5
+pivot_offset = Vector2(185.0, 20.5)
+texture = ExtResource("58")
+patch_margin_left = 20
+patch_margin_right = 20
+patch_margin_top = 20
+patch_margin_bottom = 20
+mouse_filter = 2
+
+[node name="_txtBalance" type="Label" parent="_panelContainer/_imgHeaderBg/_imgBalanceBg"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 28.5387
+offset_right = 175.7
+offset_top = -45.4961
+offset_bottom = -2.4961
+pivot_offset = Vector2(147.1612, 21.5)
+horizontal_alignment = 2
+vertical_alignment = 1
+clip_text = true
+label_settings = SubResource("LabelSettings_6")
+mouse_filter = 2
+
+[node name="_imgTokenSmall" type="TextureRect" parent="_panelContainer/_imgHeaderBg/_imgBalanceBg"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -7.929
+offset_right = 51.071
+offset_top = -52.4078
+offset_bottom = 7.5922
+pivot_offset = Vector2(29.5, 30.0)
+texture = ExtResource("2")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.76, 0.76)
+
+[node name="button_plus_2_2" type="Sprite2D" parent="_panelContainer/_imgHeaderBg/_imgBalanceBg"]
+position = Vector2(38.609, 32.558)
+texture = ExtResource("59")
+
+[node name="_txtTitle" type="Label" parent="_panelContainer/_imgHeaderBg"]
+anchor_left = 0.1521
+anchor_right = 0.1521
+anchor_top = 0.4726
+anchor_bottom = 0.4726
+offset_left = 0
+offset_right = 176
+offset_top = -32.5
+offset_bottom = 32.5
+pivot_offset = Vector2(0.0, 32.5)
+vertical_alignment = 1
+grow_horizontal = 1
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_7")
+mouse_filter = 2
+visible = false
+
+[node name="_imgTitle" type="TextureRect" parent="_panelContainer/_imgHeaderBg"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0.4309
+anchor_bottom = 0.4309
+offset_left = 91.71
+offset_right = 253.71
+offset_top = -18.5
+offset_bottom = 18.5
+pivot_offset = Vector2(0.0, 18.5)
+texture = ExtResource("60")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgTime" type="NinePatchRect" parent="_panelContainer"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.8728
+anchor_bottom = 0.8728
+offset_left = -233
+offset_right = 233
+offset_top = -19.5
+offset_bottom = 19.5
+pivot_offset = Vector2(233.0, 19.5)
+texture = ExtResource("61")
+patch_margin_left = 56
+patch_margin_right = 84
+patch_margin_top = 15
+patch_margin_bottom = 15
+mouse_filter = 2
+
+[node name="_txtCountdownTitle" type="Label" parent="_panelContainer/_imgTime"]
+anchor_left = 0.08
+anchor_right = 0.08
+anchor_top = 0.2697
+anchor_bottom = 0.2697
+offset_left = 0
+offset_right = 126
+offset_top = -16
+offset_bottom = 16
+pivot_offset = Vector2(0.0, 16.0)
+vertical_alignment = 1
+grow_horizontal = 1
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_8")
+mouse_filter = 2
+
+[node name="_txtCountdown" type="Label" parent="_panelContainer/_imgTime"]
+anchor_left = 0.964
+anchor_right = 0.964
+anchor_top = 0.3101
+anchor_bottom = 0.3101
+offset_left = -51
+offset_right = 0
+offset_top = -14.5
+offset_bottom = 14.5
+pivot_offset = Vector2(51.0, 14.5)
+horizontal_alignment = 2
+vertical_alignment = 1
+grow_horizontal = 0
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_9")
+mouse_filter = 2
+
+[node name="Image_6" type="TextureRect" parent="_panelContainer/_imgTime"]
+anchor_left = 0.0393
+anchor_right = 0.0393
+anchor_top = 0.51
+anchor_bottom = 0.51
+offset_left = -11
+offset_right = 11
+offset_top = -11
+offset_bottom = 11
+pivot_offset = Vector2(11.0, 11.0)
+texture = ExtResource("62")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_progressBg" type="TextureRect" parent="_panelContainer/_imgTime"]
+anchor_left = 0.0801
+anchor_right = 0.9636
+anchor_top = 0.8846
+anchor_bottom = 1.1154
+offset_left = 0
+offset_right = 0
+offset_top = -8.24
+offset_bottom = -8.24
+pivot_offset = Vector2(0.0, 4.5006)
+texture = ExtResource("63")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_progress" type="TextureProgressBar" parent="_panelContainer/_imgTime/_progressBg"]
+anchor_left = 0
+anchor_right = 0.9989
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(0.0, 4.5006)
+texture_progress = ExtResource("64")
+min_value = 0
+max_value = 100
+value = 3.0
+nine_patch_stretch = true
+mouse_filter = 2
+
+[node name="_imgHeaderBg2" type="NinePatchRect" parent="_panelContainer"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0.4129
+anchor_bottom = 0.4129
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = 80
+pivot_offset = Vector2(320.0, 0.0)
+texture = ExtResource("65")
+patch_margin_left = 154
+patch_margin_right = 58
+patch_margin_top = 41
+patch_margin_bottom = 39
+mouse_filter = 2
+
+[node name="_imgFlag" type="TextureRect" parent="_panelContainer/_imgHeaderBg2"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0.52
+anchor_bottom = 0.52
+offset_left = 0
+offset_right = 161
+offset_top = -44
+offset_bottom = 44
+pivot_offset = Vector2(0.0, 44.0)
+texture = ExtResource("66")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtSession" type="Label" parent="_panelContainer/_imgHeaderBg2/_imgFlag"]
+anchor_left = 0.44
+anchor_right = 0.44
+anchor_top = 0.2586
+anchor_bottom = 0.2586
+offset_left = -60.8906
+offset_right = 60.8906
+offset_top = -18
+offset_bottom = 18
+pivot_offset = Vector2(60.8906, 18.0)
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+label_settings = SubResource("LabelSettings_10")
+mouse_filter = 2
+
+[node name="Image_9" type="TextureRect" parent="_panelContainer/_imgHeaderBg2/_imgFlag"]
+anchor_left = 0.47
+anchor_right = 0.47
+anchor_top = 0.6129
+anchor_bottom = 0.6129
+offset_left = -47.5
+offset_right = 47.5
+offset_top = -13
+offset_bottom = 13
+pivot_offset = Vector2(47.5, 13.0)
+texture = ExtResource("67")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_10" type="TextureRect" parent="_panelContainer/_imgHeaderBg2/_imgFlag/Image_9"]
+anchor_left = 0.0644
+anchor_right = 0.0644
+anchor_top = 0.4337
+anchor_bottom = 0.4337
+offset_left = -11.5
+offset_right = 11.5
+offset_top = -13.5
+offset_bottom = 13.5
+pivot_offset = Vector2(11.5, 13.5)
+texture = ExtResource("68")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtRemainTime" type="Label" parent="_panelContainer/_imgHeaderBg2/_imgFlag"]
+anchor_left = 0.5019
+anchor_right = 0.5019
+anchor_top = 0.5875
+anchor_bottom = 0.5875
+offset_left = -38.0429
+offset_right = 38.0429
+offset_top = -18
+offset_bottom = 18
+pivot_offset = Vector2(38.04295, 18.0)
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+label_settings = SubResource("LabelSettings_11")
+mouse_filter = 2
+
+[node name="_rewardBar" parent="_panelContainer" instance=ExtResource("69")]
+anchor_left = 0.625
+anchor_right = 0.625
+anchor_top = 0.59
+anchor_bottom = 0.59
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_rankingTotal" parent="_panelContainer" instance=ExtResource("70")]
+anchor_left = 0.66
+anchor_right = 0.66
+anchor_top = 0.59
+anchor_bottom = 0.59
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+visible = false

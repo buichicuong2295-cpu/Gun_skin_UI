@@ -1,0 +1,263 @@
+[gd_scene load_steps=23 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_clock.png.tres" id="8"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_help.png.tres" id="70"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_help.png.tres" id="173"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_info_blue.png.tres" id="1531"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/open_clam/moso_shadow.png.tres" id="2718"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/open_clam/clam_02_a.png.tres" id="2719"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/open_clam/frame_time_moso.png.tres" id="2720"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/open_clam/moso_highlight.png.tres" id="2721"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/open_clam/shadow_info_moso.png.tres" id="2722"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font = ExtResource("2")
+font_size = 19
+font_color = Color(0.5451, 0.73725, 0.84314, 1)
+outline_size = 1
+outline_color = Color(0.019608, 0.17647, 0.33725, 1)
+shadow_size = 1
+shadow_color = Color(0.019608, 0.17647, 0.33725, 1)
+shadow_offset = Vector2(1.0, 1.0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3"]
+font = ExtResource("2")
+font_size = 18
+font_color = Color(0.062745, 0.98824, 1, 1)
+shadow_size = 1
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(1.0, 1.0)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
+texture = ExtResource("1531")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5"]
+texture = ExtResource("1531")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6"]
+texture = ExtResource("1531")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7"]
+texture = ExtResource("1531")
+
+[sub_resource type="LabelSettings" id="LabelSettings_8"]
+font = ExtResource("2")
+font_size = 22
+font_color = Color(0.98824, 0.80784, 0, 1)
+outline_size = 1
+outline_color = Color(0.019608, 0.17647, 0.33725, 1)
+shadow_size = 1
+shadow_color = Color(0.019608, 0.17647, 0.33725, 1)
+shadow_offset = Vector2(1.0, 1.0)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_9"]
+texture = ExtResource("173")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_10"]
+texture = ExtResource("70")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_11"]
+texture = ExtResource("70")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_12"]
+texture = ExtResource("173")
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_panel" type="Panel" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -75
+offset_right = 75
+offset_top = -90
+offset_bottom = 90
+pivot_offset = Vector2(75.0, 90.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 0
+
+[node name="_txtTimeDuration" type="Label" parent="_panel"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0.755
+anchor_bottom = 0.755
+offset_left = 12.8919
+offset_right = 136.892
+offset_top = -14.5
+offset_bottom = 14.5
+pivot_offset = Vector2(62.0, 14.5)
+text = "Mở trong 12 giờ"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_2")
+mouse_filter = 2
+
+[node name="_imgPearlShadow" type="TextureRect" parent="_panel"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.64
+anchor_bottom = 0.64
+offset_left = -60.5
+offset_right = 60.5
+offset_top = -11
+offset_bottom = 11
+pivot_offset = Vector2(60.5, 11.0)
+texture = ExtResource("2718")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgClam" type="TextureRect" parent="_panel/_imgPearlShadow"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1.65
+anchor_bottom = 1.65
+offset_left = -105
+offset_right = 105
+offset_top = -209
+offset_bottom = -0
+pivot_offset = Vector2(105.0, 209.0)
+texture = ExtResource("2719")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.8, 0.8)
+
+[node name="_bgTimer" type="TextureRect" parent="_panel/_imgPearlShadow"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.76
+anchor_bottom = 0.76
+offset_left = -53.5
+offset_right = 53.5
+offset_top = -0
+offset_bottom = 26.5816
+pivot_offset = Vector2(53.5, 0.0)
+texture = ExtResource("2720")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(1.2, 1.2)
+
+[node name="_txtTimer" type="Label" parent="_panel/_imgPearlShadow/_bgTimer"]
+anchor_left = 0.55
+anchor_right = 0.55
+anchor_top = 0.4997
+anchor_bottom = 0.4997
+offset_left = -32
+offset_right = 32
+offset_top = -12.5
+offset_bottom = 12.5
+pivot_offset = Vector2(32.0, 12.5)
+text = "00:11:22"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_3")
+mouse_filter = 2
+
+[node name="_imgClock" type="TextureRect" parent="_panel/_imgPearlShadow/_bgTimer"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -14.8413
+offset_right = 32.1587
+offset_top = -28
+offset_bottom = 28
+pivot_offset = Vector2(23.5, 28.0)
+texture = ExtResource("8")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.45, 0.45)
+
+[node name="_imgHighLight" type="TextureRect" parent="_panel"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.1678
+anchor_bottom = 0.1678
+offset_left = -94
+offset_right = 94
+offset_top = -99
+offset_bottom = 99
+pivot_offset = Vector2(94.0, 99.0)
+texture = ExtResource("2721")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="_imgPanelInfo" type="TextureRect" parent="_panel"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.4939
+anchor_bottom = 0.4939
+offset_left = -94.5
+offset_right = 94.5
+offset_top = -61.4376
+offset_bottom = 61.4376
+pivot_offset = Vector2(94.5, 61.43765)
+texture = ExtResource("2722")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+scale = Vector2(0.9, 0.9)
+
+[node name="_btnInfo" type="Button" parent="_panel"]
+anchor_left = 0.5036
+anchor_right = 0.5036
+anchor_top = 0.1091
+anchor_bottom = 0.1091
+offset_left = -80
+offset_right = 80
+offset_top = -11.5
+offset_bottom = 11.5
+pivot_offset = Vector2(80.0, 11.5)
+theme_override_styles/normal = SubResource("StyleBoxTexture_4")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_5")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_6")
+theme_override_styles/hover = SubResource("StyleBoxTexture_7")
+mouse_filter = 0
+
+[node name="_txtName" type="Label" parent="_panel"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0.0854
+anchor_bottom = 0.0854
+offset_left = 34.9306
+offset_right = 115.931
+offset_top = -16.5
+offset_bottom = 16.5
+pivot_offset = Vector2(40.5, 16.5)
+text = "Sò Vàng"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_8")
+mouse_filter = 2
+
+[node name="_btnInfo1" type="Button" parent="_panel"]
+anchor_left = 0.961
+anchor_right = 0.961
+anchor_top = 0.1055
+anchor_bottom = 0.1055
+offset_left = -38
+offset_right = 38
+offset_top = -39.5
+offset_bottom = 39.5
+pivot_offset = Vector2(38.0, 39.5)
+theme_override_styles/normal = SubResource("StyleBoxTexture_9")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_10")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_11")
+theme_override_styles/hover = SubResource("StyleBoxTexture_12")
+mouse_filter = 0
+scale = Vector2(0.3, 0.3)

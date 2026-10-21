@@ -1,0 +1,77 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_green.png.tres" id="1"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event15/frame_red_bubble.png.tres" id="1003"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1"]
+texture = ExtResource("1")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2"]
+texture = ExtResource("1")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
+texture = ExtResource("1")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
+texture = ExtResource("1")
+
+[sub_resource type="LabelSettings" id="LabelSettings_5"]
+font = ExtResource("9")
+font_size = 20
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_btnPay" type="Button" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -150
+offset_right = 150
+offset_top = -50
+offset_bottom = 50
+pivot_offset = Vector2(150.0, 50.0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_1")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_2")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_3")
+theme_override_styles/hover = SubResource("StyleBoxTexture_4")
+mouse_filter = 0
+
+[node name="_imgFrameBreak" type="TextureRect" parent="_btnPay"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.1382
+anchor_bottom = 0.1382
+offset_left = -99.5
+offset_right = 99.5
+offset_top = -41
+offset_bottom = -0
+pivot_offset = Vector2(99.5, 41.0)
+texture = ExtResource("1003")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtBreak" type="Label" parent="_btnPay/_imgFrameBreak"]
+anchor_left = 0.4995
+anchor_right = 0.4995
+anchor_top = 0.1995
+anchor_bottom = 0.1995
+offset_left = -70.4013
+offset_right = 70.5987
+offset_top = -11.7792
+offset_bottom = 20.2208
+pivot_offset = Vector2(70.4013, 11.7792)
+text = "Dap ngay voi gia"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_5")
+mouse_filter = 2

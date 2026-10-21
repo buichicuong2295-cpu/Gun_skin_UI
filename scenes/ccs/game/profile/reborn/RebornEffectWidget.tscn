@@ -1,0 +1,46 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/profile-ui/frame_hieuung.png.tres" id="2891"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1"]
+font = ExtResource("9")
+font_size = 22
+outline_size = 1
+outline_color = Color(0.31765, 0.035294, 0.46667, 1)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_imgEffectBackground" type="NinePatchRect" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -203.5
+offset_right = 203.5
+offset_top = -93.5
+offset_bottom = 93.5
+pivot_offset = Vector2(203.5, 93.5)
+texture = ExtResource("2891")
+mouse_filter = 2
+
+[node name="_labelEffectTitle" type="Label" parent="_imgEffectBackground"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.08
+anchor_bottom = 0.08
+offset_left = -88.5
+offset_right = 88.5
+offset_top = -16.5
+offset_bottom = 16.5
+pivot_offset = Vector2(88.5, 16.5)
+text = "Hiệu ứng vĩnh viễn"
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_1")
+mouse_filter = 2

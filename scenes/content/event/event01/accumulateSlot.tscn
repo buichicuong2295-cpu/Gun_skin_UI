@@ -1,0 +1,226 @@
+[gd_scene load_steps=18 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_gift.png.tres" id="1278"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/common_reddot.png.tres" id="2479"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="3306"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/daily_receive_logo.png.tres" id="3333"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/BlueBox.png.tres" id="3337"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/build_up_box_contain.png.tres" id="3338"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/chest/Chest_01.png.tres" id="3339"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/build_up_progressbox.png.tres" id="3340"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/triangle.png.tres" id="3341"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/build_up_progressbar.png.tres" id="3342"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/build_up_box_disable.png.tres" id="3343"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1"]
+texture = ExtResource("1278")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2"]
+texture = ExtResource("1278")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
+texture = ExtResource("1278")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
+texture = ExtResource("1278")
+
+[sub_resource type="LabelSettings" id="LabelSettings_5"]
+font = ExtResource("3306")
+font_size = 20
+font_color = Color(0.50196, 0, 0.50196, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_6"]
+font_size = 18
+font_color = Color(0.94902, 0.31373, 0.14902, 1)
+
+[node name="Layer" type="Control"]
+offset_right = 480
+offset_bottom = 96
+mouse_filter = 2
+
+[node name="image_Bgr" type="TextureRect" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -240
+offset_right = 240
+offset_top = -48
+offset_bottom = 48
+pivot_offset = Vector2(240.0, 48.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="image_Bg" type="TextureRect" parent="image_Bgr"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -303.5
+offset_right = 303.5
+offset_top = -57
+offset_bottom = 57
+pivot_offset = Vector2(303.5, 57.0)
+texture = ExtResource("3337")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.79, 0.8)
+
+[node name="sprite_bg" type="TextureRect" parent="image_Bgr"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0.4993
+offset_right = 388.499
+offset_top = -96.02
+offset_bottom = -0.02
+pivot_offset = Vector2(194.0, 48.0)
+texture = ExtResource("3338")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="btn_Receive" type="Button" parent="image_Bgr"]
+anchor_left = 1
+anchor_right = 1
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -90.1379
+offset_right = 3.8621
+offset_top = -86.3174
+offset_bottom = -12.3174
+pivot_offset = Vector2(47.0, 37.0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_1")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_2")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_3")
+theme_override_styles/hover = SubResource("StyleBoxTexture_4")
+mouse_filter = 0
+scale = Vector2(0.8, 0.8)
+
+[node name="image_Reddot" type="TextureRect" parent="image_Bgr/btn_Receive"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 71.1342
+offset_right = 102.134
+offset_top = -82.1309
+offset_bottom = -51.1309
+pivot_offset = Vector2(15.5, 15.5)
+texture = ExtResource("2479")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="image_Icon" type="TextureRect" parent="image_Bgr"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 23.36
+offset_right = 112.36
+offset_top = -87.3233
+offset_bottom = -12.3233
+pivot_offset = Vector2(44.5, 37.5)
+texture = ExtResource("3339")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="sprite_progressBg" type="Sprite2D" parent="image_Bgr"]
+position = Vector2(66.48, 86.952)
+texture = ExtResource("3340")
+
+[node name="sprite_Triangle" type="Sprite2D" parent="image_Bgr/sprite_progressBg"]
+position = Vector2(1.626, -13.804)
+texture = ExtResource("3341")
+
+[node name="progressBar_progress" type="TextureProgressBar" parent="image_Bgr"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 1.6872
+offset_right = 132.687
+offset_top = -13.5382
+offset_bottom = -5.5382
+pivot_offset = Vector2(65.5, 4.0)
+texture_progress = ExtResource("3342")
+min_value = 0
+max_value = 100
+value = 52.0
+nine_patch_stretch = true
+mouse_filter = 2
+
+[node name="image_PosGift" type="TextureRect" parent="image_Bgr"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 146.277
+offset_right = 206.277
+offset_top = -89.53
+offset_bottom = -29.53
+pivot_offset = Vector2(30.0, 30.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="text_Status" type="Label" parent="image_Bgr"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 142.682
+offset_right = 406.682
+offset_top = -30.78
+offset_bottom = -7.78
+pivot_offset = Vector2(132.0, 11.5)
+text = "Nạp thêm"
+vertical_alignment = 1
+clip_text = true
+label_settings = SubResource("LabelSettings_5")
+mouse_filter = 2
+
+[node name="sprite_Received" type="TextureRect" parent="image_Bgr"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 394.114
+offset_right = 477.114
+offset_top = -77.2288
+offset_bottom = -28.2288
+pivot_offset = Vector2(41.5, 24.5)
+texture = ExtResource("3333")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="label_Receive" type="Label" parent="image_Bgr/sprite_Received"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 1.7731
+offset_right = 81.7731
+offset_top = -40.2137
+offset_bottom = -10.2137
+pivot_offset = Vector2(40.0, 15.0)
+text = "Da nhan"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+label_settings = SubResource("LabelSettings_6")
+mouse_filter = 2
+rotation = -0.3316125575
+
+[node name="sprite_Disable" type="TextureRect" parent="image_Bgr"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0.0872
+offset_right = 454.087
+offset_top = -94.1552
+offset_bottom = -4.1552
+pivot_offset = Vector2(227.0, 45.0)
+texture = ExtResource("3343")
+expand_mode = 1
+mouse_filter = 2

@@ -1,0 +1,87 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font = ExtResource("9")
+font_size = 23
+font_color = Color(0.54118, 0.37647, 0.27059, 1)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_pnl" type="Panel" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -295.5
+offset_right = 295.5
+offset_top = -549.5
+offset_bottom = 549.5
+pivot_offset = Vector2(295.5, 549.5)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 2
+
+[node name="_imgProgressBg" type="TextureRect" parent="_pnl"]
+anchor_left = 0.16
+anchor_right = 0.16
+anchor_top = 0.595
+anchor_bottom = 0.595
+offset_left = -73
+offset_right = 0
+offset_top = -331.5
+offset_bottom = 331.5
+pivot_offset = Vector2(73.0, 331.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgCallout" type="TextureRect" parent="_pnl/_imgProgressBg"]
+anchor_left = 1.0096
+anchor_right = 1.0096
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 127
+offset_top = -73.0006
+offset_bottom = 6.9994
+pivot_offset = Vector2(0.0, 40.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtPlayed" type="Label" parent="_pnl/_imgProgressBg/_imgCallout"]
+anchor_left = 0.5998
+anchor_right = 0.5998
+anchor_top = 0.084
+anchor_bottom = 0.084
+offset_left = -40.2814
+offset_right = 32.7186
+offset_top = -8.7232
+offset_bottom = 23.2768
+pivot_offset = Vector2(40.2814, 8.723199999999999)
+text = "Da choi"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_2")
+mouse_filter = 2
+
+[node name="_imgTitle" type="TextureRect" parent="_pnl"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.08
+anchor_bottom = 0.08
+offset_left = -159.5
+offset_right = 159.5
+offset_top = -114.5
+offset_bottom = 114.5
+pivot_offset = Vector2(159.5, 114.5)
+expand_mode = 1
+mouse_filter = 2

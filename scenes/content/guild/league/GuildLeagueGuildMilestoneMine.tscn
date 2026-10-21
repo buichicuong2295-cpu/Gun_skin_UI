@@ -1,0 +1,130 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_rank_up_1.png.tres" id="2027"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/guild_badge_2.png.tres" id="2110"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/guild_league_my_tab.png.tres" id="2113"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild_league_user_milestone_mine.png.tres" id="3426"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild_rank_mine.png.tres" id="3427"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1"]
+font = ExtResource("9")
+font_size = 35
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font = ExtResource("9")
+font_size = 28
+font_color = Color(0.19608, 0.3098, 0.56863, 1)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_imgMilestone" type="TextureRect" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -315
+offset_right = 315
+offset_top = -116
+offset_bottom = -0
+pivot_offset = Vector2(315.0, 116.0)
+texture = ExtResource("3426")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgRankBox" type="TextureRect" parent="_imgMilestone"]
+anchor_left = 0.0705
+anchor_right = 0.0705
+anchor_top = 0.47
+anchor_bottom = 0.47
+offset_left = -30.5
+offset_right = 30.5
+offset_top = -30.5
+offset_bottom = 30.5
+pivot_offset = Vector2(30.5, 30.5)
+texture = ExtResource("3427")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtRank" type="Label" parent="_imgMilestone/_imgRankBox"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.45
+anchor_bottom = 0.45
+offset_left = -20.5
+offset_right = 20.5
+offset_top = -26.5
+offset_bottom = 26.5
+pivot_offset = Vector2(20.5, 26.5)
+text = "50"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_1")
+mouse_filter = 2
+
+[node name="_imgScoreBox" type="TextureRect" parent="_imgMilestone"]
+anchor_left = 0.821
+anchor_right = 0.821
+anchor_top = 0.4652
+anchor_bottom = 0.4652
+offset_left = -98
+offset_right = 98
+offset_top = -42.5
+offset_bottom = 42.5
+pivot_offset = Vector2(98.0, 42.5)
+texture = ExtResource("2113")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgBadge" type="TextureRect" parent="_imgMilestone"]
+anchor_left = 0.225
+anchor_right = 0.225
+anchor_top = 0.47
+anchor_bottom = 0.47
+offset_left = -47
+offset_right = 47
+offset_top = -37
+offset_bottom = 37
+pivot_offset = Vector2(47.0, 37.0)
+texture = ExtResource("2110")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgIconRank" type="TextureRect" parent="_imgMilestone/_imgBadge"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -0.6431
+offset_right = 33.3569
+offset_top = -38.6405
+offset_bottom = 1.3595
+pivot_offset = Vector2(17.0, 20.0)
+texture = ExtResource("2027")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtGuildName" type="Label" parent="_imgMilestone"]
+anchor_left = 0.3092
+anchor_right = 0.3092
+anchor_top = 0.4
+anchor_bottom = 0.4
+offset_left = 0
+offset_right = 220
+offset_top = -19.5
+offset_bottom = 19.5
+pivot_offset = Vector2(0.0, 19.5)
+text = "1234567890123456"
+vertical_alignment = 1
+grow_horizontal = 1
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_2")
+mouse_filter = 2

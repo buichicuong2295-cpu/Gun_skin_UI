@@ -1,0 +1,17 @@
+material ck
+{
+    technique scanline
+    {
+        pass 0
+        {
+            shader
+            {
+                vertexShader = res/shaders/BaseVsh.vsh
+                fragmentShader = res/shaders/Scanline.fsh
+                u_scanlineIntensity = 0.1
+                u_scanlineCount = 100.0
+                u_time = 0.0
+            }
+        }
+    }
+}

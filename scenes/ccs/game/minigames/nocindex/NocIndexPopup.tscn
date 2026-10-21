@@ -1,0 +1,189 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-0/bg/BG_main.png.tres" id="71"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/frame_navigationbar.png.tres" id="72"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/login/rating.png.tres" id="73"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/minigames/nocindex/trade/NocIndexMarketTab.tscn" id="74"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/minigames/nocindex/news/NocIndexNewsTab.tscn" id="75"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/minigames/nocindex/ranking/NocIndexRankingTab.tscn" id="76"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/minigames/nocindex/funding/NocIndexFundingTab.tscn" id="77"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/minigames/nocindex/NocIndexTabBar.tscn" id="78"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/minigames/nocindex/NocIndexHeader.tscn" id="79"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/minigames/nocindex/news/NocIndexNewsNotify.tscn" id="80"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2"]
+bg_color = Color(0.10196, 0.10196, 0.10196, 0.74118)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3"]
+bg_color = Color(1, 1, 1, 0)
+
+[node name="Layer" type="Control"]
+offset_right = 640
+offset_bottom = 1136
+mouse_filter = 2
+
+[node name="_panelContainer" type="Panel" parent="."]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(320.0, 568.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 0
+
+[node name="_imgBgr" type="TextureRect" parent="_panelContainer"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(320.0, 568.0)
+texture = ExtResource("71")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_panelBlack" type="Panel" parent="_panelContainer/_imgBgr"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(320.0, 568.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_2")
+mouse_filter = 2
+
+[node name="_imgBg" type="NinePatchRect" parent="_panelContainer"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -170
+offset_bottom = -0
+pivot_offset = Vector2(320.0, 170.0)
+texture = ExtResource("72")
+patch_margin_left = 225
+patch_margin_right = 225
+patch_margin_top = 20
+patch_margin_bottom = 20
+mouse_filter = 2
+
+[node name="_imgRating" type="TextureRect" parent="_panelContainer"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 231
+offset_top = -202
+offset_bottom = -150
+pivot_offset = Vector2(0.0, 52.0)
+texture = ExtResource("73")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_layoutBody" type="Panel" parent="_panelContainer"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0.205
+anchor_bottom = 0.7826
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(320.0, 0.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_3")
+mouse_filter = 2
+
+[node name="_market" parent="_panelContainer/_layoutBody" instance=ExtResource("74")]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+visible = false
+
+[node name="_news" parent="_panelContainer/_layoutBody" instance=ExtResource("75")]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_ranking" parent="_panelContainer/_layoutBody" instance=ExtResource("76")]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = -0.07
+anchor_bottom = -0.07
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+visible = false
+
+[node name="_funding" parent="_panelContainer/_layoutBody" instance=ExtResource("77")]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.44
+anchor_bottom = 0.44
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_tabBar" parent="_panelContainer" instance=ExtResource("78")]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_header" parent="_panelContainer" instance=ExtResource("79")]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0
+anchor_bottom = 0
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_notify" parent="." instance=ExtResource("80")]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.8375
+anchor_bottom = 0.8375
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2

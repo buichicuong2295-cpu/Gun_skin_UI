@@ -1,0 +1,66 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/glow/green_circle_glow_2.png.tres" id="1"]
+
+[node name="Layer" type="Control"]
+offset_right = 160
+offset_bottom = 154
+mouse_filter = 2
+
+[node name="bullet" type="TextureRect" parent="."]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(80.0, 77.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="circle_0" type="TextureRect" parent="bullet"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -103
+offset_right = 197
+offset_top = -207
+offset_bottom = 93
+pivot_offset = Vector2(150.0, 150.0)
+texture = ExtResource("1")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.25, 0.25)
+
+[node name="circle_0_0" type="TextureRect" parent="bullet"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -111
+offset_right = 269
+offset_top = -287
+offset_bottom = 93
+pivot_offset = Vector2(190.0, 190.0)
+texture = ExtResource("1")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.25, 0.25)
+
+[node name="circle_0_1" type="TextureRect" parent="bullet"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -38
+offset_right = 262
+offset_top = -205
+offset_bottom = 95
+pivot_offset = Vector2(150.0, 150.0)
+texture = ExtResource("1")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.25, 0.25)

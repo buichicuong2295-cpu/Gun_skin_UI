@@ -145,6 +145,17 @@ class RewardWidget extends Control:
 		_adjustTheme()
 		updateMultiple(1)
 
+	## _initTip: the list taps (Event16Layer, ScrollList.item_clicked) land here
+	func hitTip(globalPos: Vector2) -> bool:
+		return ItemsManager.getInstance().getItemConfig(_itemId) != null and _img.get_global_rect().has_point(globalPos)
+
+	## a blind box -> its info popup, else Event16Layer shows the item hint
+	func onTap() -> void:
+		if ItemsManager.getInstance().checkItemGroup(_itemId, ItemConstants.GROUP.BLIND_BOX):
+			BlindBoxManager.getInstance().showBlindBoxInfoPopup(_itemId)
+		else:
+			EventBus.dispatchCustomEvent(Event16Manager.EVENT16_SHOW_ITEM_TIP, {"itemId": _itemId, "node": _img})
+
 	func getWidth() -> float:
 		return _width
 
@@ -181,6 +192,9 @@ class MilestoneWidget extends BaseNode:
 	var _holdDir := 0
 	var _holdStep := 1
 	var _holdTimer := 0.0
+
+	func getRewardWidgets() -> Array:
+		return _rewardWidgets
 
 	func _init() -> void:
 		super()

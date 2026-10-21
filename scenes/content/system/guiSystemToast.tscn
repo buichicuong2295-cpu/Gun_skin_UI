@@ -1,0 +1,42 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/system_toast_bg.png.tres" id="3052"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1"]
+font_size = 22
+
+[node name="Layer" type="Control"]
+offset_right = 450
+offset_bottom = 90
+mouse_filter = 2
+
+[node name="image_Bgr" type="NinePatchRect" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -200
+offset_right = 200
+offset_top = -31
+offset_bottom = 31
+pivot_offset = Vector2(200.0, 31.0)
+texture = ExtResource("3052")
+mouse_filter = 2
+
+[node name="label_Info" type="Label" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -190
+offset_right = 190
+offset_top = -30
+offset_bottom = 30
+pivot_offset = Vector2(190.0, 30.0)
+text = "Text Label"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+autowrap_mode = 3
+label_settings = SubResource("LabelSettings_1")
+mouse_filter = 2

@@ -1,0 +1,216 @@
+[gd_scene load_steps=19 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_green.png.tres" id="1"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/btn_inventory.png.tres" id="238"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30/event30_popup_gift.png.tres" id="1560"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30/event30_glow.png.tres" id="1561"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30/event30_ribbon_congratulation_2.png.tres" id="1562"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1"]
+font = ExtResource("9")
+font_size = 38
+font_color = Color(1, 1, 0, 1)
+outline_size = 6
+outline_color = Color(0.82353, 0.10196, 0.2, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
+texture = ExtResource("1")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
+texture = ExtResource("1")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5"]
+texture = ExtResource("1")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6"]
+texture = ExtResource("1")
+
+[sub_resource type="LabelSettings" id="LabelSettings_7"]
+font = ExtResource("2")
+font_size = 30
+font_color = Color(0, 0.33725, 0, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8"]
+texture = ExtResource("238")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_9"]
+texture = ExtResource("238")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_10"]
+texture = ExtResource("238")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_11"]
+texture = ExtResource("238")
+
+[node name="Layer" type="Control"]
+offset_right = 640
+offset_bottom = 1136
+mouse_filter = 2
+
+[node name="_imgPopup" type="NinePatchRect" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.6241
+anchor_bottom = 0.6241
+offset_left = -306
+offset_right = 306
+offset_top = -216.5
+offset_bottom = 216.5
+pivot_offset = Vector2(306.0, 216.5)
+texture = ExtResource("1560")
+mouse_filter = 2
+
+[node name="_imgGlow" type="TextureRect" parent="_imgPopup"]
+anchor_left = 0.5102
+anchor_right = 0.5102
+anchor_top = -0.227
+anchor_bottom = -0.227
+offset_left = -237.5
+offset_right = 237.5
+offset_top = -237.5
+offset_bottom = 237.5
+pivot_offset = Vector2(237.5, 237.5)
+texture = ExtResource("1561")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(2, 2)
+
+[node name="_imgRibbon" type="TextureRect" parent="_imgPopup"]
+anchor_left = 0.5289
+anchor_right = 0.5289
+anchor_top = -0.4833
+anchor_bottom = -0.4833
+offset_left = -229
+offset_right = 229
+offset_top = -173
+offset_bottom = 173
+pivot_offset = Vector2(229.0, 173.0)
+texture = ExtResource("1562")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtTitle" type="Label" parent="_imgPopup/_imgRibbon"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.7119
+anchor_bottom = 0.7119
+offset_left = -95.5
+offset_right = 95.5
+offset_top = -28.5
+offset_bottom = 28.5
+pivot_offset = Vector2(95.5, 28.5)
+text = "txt_congrat"
+metadata/localize_key = true
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_1")
+mouse_filter = 2
+
+[node name="_imgHistoryContainer" type="Panel" parent="_imgPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.8239
+anchor_bottom = 0.8239
+offset_left = -230.937
+offset_right = 230.937
+offset_top = -68.7511
+offset_bottom = 68.7511
+pivot_offset = Vector2(230.93695, 68.75105)
+theme_override_styles/panel = SubResource("StyleBoxFlat_2")
+mouse_filter = 0
+
+[node name="_scrollViewHistory" type="ScrollContainer" parent="_imgPopup/_imgHistoryContainer"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0.0121
+anchor_bottom = 1.0121
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(0.0, 68.75105)
+clip_contents = true
+horizontal_scroll_mode = 1
+vertical_scroll_mode = 0
+mouse_filter = 0
+
+[node name="_spineParticle" type="Control" parent="_imgPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.6085
+anchor_bottom = 0.6085
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+visible = false
+
+[node name="_btnClaim" type="Button" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.8968
+anchor_bottom = 0.8968
+offset_left = -98
+offset_right = 98
+offset_top = -42.5
+offset_bottom = 42.5
+pivot_offset = Vector2(98.0, 42.5)
+theme_override_styles/normal = SubResource("StyleBoxTexture_3")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_4")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_5")
+theme_override_styles/hover = SubResource("StyleBoxTexture_6")
+mouse_filter = 0
+
+[node name="_txtClaim" type="Label" parent="_btnClaim"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.3947
+anchor_bottom = 0.3947
+offset_left = -58.5
+offset_right = 58.5
+offset_top = -21
+offset_bottom = 21
+pivot_offset = Vector2(58.5, 21.0)
+text = "txt_claim"
+metadata/localize_key = true
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_7")
+mouse_filter = 2
+
+[node name="_btnInventory" type="Button" parent="."]
+anchor_left = 0.9168
+anchor_right = 0.9168
+anchor_top = 0.9467
+anchor_bottom = 0.9467
+offset_left = -45.5
+offset_right = 45.5
+offset_top = -45.5
+offset_bottom = 45.5
+pivot_offset = Vector2(45.5, 45.5)
+theme_override_styles/normal = SubResource("StyleBoxTexture_8")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_9")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_10")
+theme_override_styles/hover = SubResource("StyleBoxTexture_11")
+mouse_filter = 0
+
+[node name="_nodeGifts" type="Control" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.6
+anchor_bottom = 0.6
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2

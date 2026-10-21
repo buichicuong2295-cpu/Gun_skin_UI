@@ -1,0 +1,526 @@
+[gd_scene load_steps=20 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/glow/wheel_eff_congrate2.png.tres" id="253"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/poker/poker_Thang_Board.png.tres" id="2784"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-2-vn/Thang_txt.png.tres" id="2785"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/poker/poker_Noc_Win.png.tres" id="2786"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/poker/poker_Thua_Board.png.tres" id="2787"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-2-vn/Thua_txt.png.tres" id="2788"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/poker/poker_Noc_Lose.png.tres" id="2789"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2"]
+bg_color = Color(0, 0, 0, 0.6)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_4"]
+font = ExtResource("2")
+font_size = 35
+outline_size = 1
+outline_color = Color(0, 0.43529, 0.35686, 1)
+shadow_size = 1
+shadow_color = Color(0, 0.43529, 0.35686, 1)
+shadow_offset = Vector2(0.0, 3.0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_6"]
+font = ExtResource("2")
+font_size = 30
+shadow_size = 1
+shadow_color = Color(0.18431, 0.18431, 0.18431, 1)
+shadow_offset = Vector2(0.0, 3.0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_9"]
+font = ExtResource("2")
+font_size = 30
+shadow_size = 1
+shadow_color = Color(0.18431, 0.18431, 0.18431, 1)
+shadow_offset = Vector2(0.0, 3.0)
+
+[sub_resource type="Animation" id="Anim_0"]
+resource_name = "default"
+length = 3.3333
+loop_mode = 0
+step = 0.033333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("_layoutContainer/_layoutWin/_nodeWinEmo/_layoutWinEmo:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.66667, 1.3333),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-333, -100), Vector2(-333, -112), Vector2(-333, -100)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("_layoutContainer/_layoutWin/_txtTapToClaim:modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.66667, 1.3333),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [1, 0.34902, 1]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("_layoutContainer/_layoutLose/_nodeLoseEmo/_layoutLoseEmo:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(1.3333, 2.3333, 3.3333),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-320, -100), Vector2(-320, -108), Vector2(-320, -100)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("_layoutContainer/_layoutLose/_txtTapToClose:modulate:a")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(1.3333, 1.8333, 2.3333, 2.8333, 3.3333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [1, 0.49804, 1, 0.49804, 1]
+}
+
+[sub_resource type="Animation" id="Anim_1"]
+resource_name = "AnimWin"
+length = 1.3333
+loop_mode = 0
+step = 0.033333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("_layoutContainer/_layoutWin/_nodeWinEmo/_layoutWinEmo:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.66667, 1.3333),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-333, -100), Vector2(-333, -112), Vector2(-333, -100)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("_layoutContainer/_layoutWin/_txtTapToClaim:modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.66667, 1.3333),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [1, 0.34902, 1]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("_layoutContainer/_layoutLose/_nodeLoseEmo/_layoutLoseEmo:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(1.3333),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-320, -100)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("_layoutContainer/_layoutLose/_txtTapToClose:modulate:a")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(1.3333),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1]
+}
+
+[sub_resource type="Animation" id="Anim_2"]
+resource_name = "AnimLose"
+length = 2
+loop_mode = 0
+step = 0.033333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("_layoutContainer/_layoutWin/_nodeWinEmo/_layoutWinEmo:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-333, -100)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("_layoutContainer/_layoutWin/_txtTapToClaim:modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("_layoutContainer/_layoutLose/_nodeLoseEmo/_layoutLoseEmo:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-320, -100), Vector2(-320, -108), Vector2(-320, -100)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("_layoutContainer/_layoutLose/_txtTapToClose:modulate:a")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [1, 0.49804, 1, 0.49804, 1]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimLib_default"]
+_data = {
+"default": SubResource("Anim_0"),
+"AnimWin": SubResource("Anim_1"),
+"AnimLose": SubResource("Anim_2")
+}
+
+[node name="Layer" type="Control"]
+offset_right = 640
+offset_bottom = 1136
+mouse_filter = 2
+
+[node name="_layoutContainer" type="Panel" parent="."]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(320.0, 568.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 0
+
+[node name="_layoutTouch" type="Panel" parent="_layoutContainer"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(320.0, 568.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_2")
+mouse_filter = 2
+
+[node name="_layoutWin" type="Panel" parent="_layoutContainer"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(320.0, 568.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_3")
+mouse_filter = 2
+
+[node name="_imgLight1" type="TextureRect" parent="_layoutContainer/_layoutWin"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.45
+anchor_bottom = 0.45
+offset_left = -101
+offset_right = 101
+offset_top = -99.5
+offset_bottom = 99.5
+pivot_offset = Vector2(101.0, 99.5)
+texture = ExtResource("253")
+expand_mode = 1
+modulate = Color(1, 1, 1, 0.29804)
+mouse_filter = 2
+scale = Vector2(2, 2)
+
+[node name="_imgLight2" type="TextureRect" parent="_layoutContainer/_layoutWin"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.45
+anchor_bottom = 0.45
+offset_left = -101
+offset_right = 101
+offset_top = -99.5
+offset_bottom = 99.5
+pivot_offset = Vector2(101.0, 99.5)
+texture = ExtResource("253")
+expand_mode = 1
+modulate = Color(1, 1, 1, 0.29804)
+mouse_filter = 2
+scale = Vector2(2, 2)
+
+[node name="_imgFrameWin" type="TextureRect" parent="_layoutContainer/_layoutWin"]
+anchor_left = 0.0008
+anchor_right = 0.9992
+anchor_top = 0.45
+anchor_bottom = 0.45
+offset_left = 0
+offset_right = 0
+offset_top = -123
+offset_bottom = 123
+pivot_offset = Vector2(319.488, 123.0)
+texture = ExtResource("2784")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgWin" type="TextureRect" parent="_layoutContainer/_layoutWin/_imgFrameWin"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.0325
+anchor_bottom = 0.0325
+offset_left = -125.5
+offset_right = 125.5
+offset_top = -106
+offset_bottom = -0
+pivot_offset = Vector2(125.5, 106.0)
+texture = ExtResource("2785")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtPrize" type="Label" parent="_layoutContainer/_layoutWin/_imgFrameWin"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.1347
+anchor_bottom = 0.1347
+offset_left = -307.803
+offset_right = 307.803
+offset_top = -31.5
+offset_bottom = 31.5
+pivot_offset = Vector2(307.8034, 31.5)
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+label_settings = SubResource("LabelSettings_4")
+mouse_filter = 2
+
+[node name="_nodeWinEmo" type="Control" parent="_layoutContainer/_layoutWin"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.44
+anchor_bottom = 0.44
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_layoutWinEmo" type="Panel" parent="_layoutContainer/_layoutWin/_nodeWinEmo"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -333
+offset_right = 333
+offset_top = -100
+offset_bottom = 100
+pivot_offset = Vector2(333.0, 100.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_5")
+mouse_filter = 2
+
+[node name="_imgWinEmo1" type="TextureRect" parent="_layoutContainer/_layoutWin/_nodeWinEmo/_layoutWinEmo"]
+anchor_left = 0.15
+anchor_right = 0.15
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -106
+offset_right = 106
+offset_top = -165
+offset_bottom = -0
+pivot_offset = Vector2(106.0, 165.0)
+texture = ExtResource("2786")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.9, 0.9)
+
+[node name="_imgWinEmo2" type="TextureRect" parent="_layoutContainer/_layoutWin/_nodeWinEmo/_layoutWinEmo"]
+anchor_left = 0.85
+anchor_right = 0.85
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -106
+offset_right = 106
+offset_top = -165
+offset_bottom = -0
+pivot_offset = Vector2(106.0, 165.0)
+texture = ExtResource("2786")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(-0.9, 0.9)
+
+[node name="_txtTapToClaim" type="Label" parent="_layoutContainer/_layoutWin"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.7
+anchor_bottom = 0.7
+offset_left = -76
+offset_right = 76
+offset_top = -21
+offset_bottom = 21
+pivot_offset = Vector2(76.0, 21.0)
+text = "Tap to claim"
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_6")
+mouse_filter = 2
+
+[node name="_layoutLose" type="Panel" parent="_layoutContainer"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(320.0, 568.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_7")
+mouse_filter = 2
+
+[node name="_imgFrameLose" type="TextureRect" parent="_layoutContainer/_layoutLose"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.47
+anchor_bottom = 0.47
+offset_left = -318
+offset_right = 318
+offset_top = -123
+offset_bottom = 123
+pivot_offset = Vector2(318.0, 123.0)
+texture = ExtResource("2787")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgLose" type="TextureRect" parent="_layoutContainer/_layoutLose/_imgFrameLose"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.0325
+anchor_bottom = 0.0325
+offset_left = -90.5
+offset_right = 90.5
+offset_top = -73
+offset_bottom = -0
+pivot_offset = Vector2(90.5, 73.0)
+texture = ExtResource("2788")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_nodeLoseEmo" type="Control" parent="_layoutContainer/_layoutLose"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.45
+anchor_bottom = 0.45
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_layoutLoseEmo" type="Panel" parent="_layoutContainer/_layoutLose/_nodeLoseEmo"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -320
+offset_right = 320
+offset_top = -100
+offset_bottom = 100
+pivot_offset = Vector2(320.0, 100.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_8")
+mouse_filter = 2
+
+[node name="_imgLoseEmo1" type="TextureRect" parent="_layoutContainer/_layoutLose/_nodeLoseEmo/_layoutLoseEmo"]
+anchor_left = 0.15
+anchor_right = 0.15
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -124
+offset_right = 124
+offset_top = -194
+offset_bottom = -0
+pivot_offset = Vector2(124.0, 194.0)
+texture = ExtResource("2789")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(-0.9, 0.9)
+
+[node name="_imgLoseEmo2" type="TextureRect" parent="_layoutContainer/_layoutLose/_nodeLoseEmo/_layoutLoseEmo"]
+anchor_left = 0.85
+anchor_right = 0.85
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -124
+offset_right = 124
+offset_top = -194
+offset_bottom = -0
+pivot_offset = Vector2(124.0, 194.0)
+texture = ExtResource("2789")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.9, 0.9)
+
+[node name="_txtTapToClose" type="Label" parent="_layoutContainer/_layoutLose"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.7
+anchor_bottom = 0.7
+offset_left = -77
+offset_right = 77
+offset_top = -21
+offset_bottom = 21
+pivot_offset = Vector2(77.0, 21.0)
+text = "Tap to close"
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_9")
+mouse_filter = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimLib_default")
+}

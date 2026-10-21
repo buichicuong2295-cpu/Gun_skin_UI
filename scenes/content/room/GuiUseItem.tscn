@@ -1,0 +1,388 @@
+[gd_scene load_steps=21 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_close.png.tres" id="20"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_orange.png.tres" id="47"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_orange_disabled.png.tres" id="3055"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/common_toast_bg.png.tres" id="3401"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="3455"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_green.png.tres" id="3478"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_orange_disabled.png.tres" id="3479"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/guild_medal_4.png.tres" id="3481"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/member-ship-0/frame_member_ship_5.png.tres" id="3482"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1"]
+font = ExtResource("3455")
+font_size = 26
+outline_size = 1
+outline_color = Color(0, 0.50196, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font = ExtResource("3455")
+font_size = 28
+font_color = Color(0.33333, 0.070588, 0.011765, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3"]
+font = ExtResource("3455")
+font_size = 28
+font_color = Color(0.086275, 0.24706, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_4"]
+font = ExtResource("3455")
+font_size = 28
+font_color = Color(0.086275, 0.24706, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_6"]
+font = ExtResource("3455")
+font_size = 23
+outline_size = 6
+outline_color = Color(0.039216, 0.32549, 0.46667, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_7"]
+font = ExtResource("3455")
+font_size = 28
+outline_size = 6
+outline_color = Color(0.039216, 0.32549, 0.46667, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8"]
+texture = ExtResource("20")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_9"]
+texture = ExtResource("20")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_10"]
+texture = ExtResource("20")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_11"]
+texture = ExtResource("20")
+
+[node name="Layer" type="Control"]
+offset_right = 640
+offset_bottom = 1136
+mouse_filter = 2
+
+[node name="_imgBg" type="NinePatchRect" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -239.5
+offset_right = 239.5
+offset_top = -821.682
+offset_bottom = -171.682
+pivot_offset = Vector2(239.5, 0.0)
+self_modulate = Color(1, 1, 1, 0)
+mouse_filter = 2
+
+[node name="_imgAvatar" type="TextureRect" parent="_imgBg"]
+anchor_left = 0.2119
+anchor_right = 0.2119
+anchor_top = 0.1221
+anchor_bottom = 0.1221
+offset_left = -50
+offset_right = 50
+offset_top = -50
+offset_bottom = 50
+pivot_offset = Vector2(50.0, 50.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtUserName" type="Label" parent="_imgBg"]
+anchor_left = 0.3704
+anchor_right = 0.3704
+anchor_top = 0.0705
+anchor_bottom = 0.0705
+offset_left = 0
+offset_right = 200
+offset_top = -30
+offset_bottom = 30
+pivot_offset = Vector2(0.0, 30.0)
+text = "Text Label"
+vertical_alignment = 1
+clip_text = true
+autowrap_mode = 3
+label_settings = SubResource("LabelSettings_1")
+mouse_filter = 2
+
+[node name="_btnAddFriend" type="TextureButton" parent="_imgBg"]
+anchor_left = 0.4781
+anchor_right = 0.4781
+anchor_top = 0.17
+anchor_bottom = 0.17
+offset_left = -92
+offset_right = 92
+offset_top = -38.5
+offset_bottom = 38.5
+pivot_offset = Vector2(92.0, 38.5)
+texture_normal = ExtResource("47")
+texture_pressed = ExtResource("47")
+texture_disabled = ExtResource("3055")
+ignore_texture_size = true
+stretch_mode = 0
+mouse_filter = 0
+scale = Vector2(0.75, 0.75)
+
+[node name="_txtAddFriend" type="Label" parent="_imgBg/_btnAddFriend"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.3849
+anchor_bottom = 0.3849
+offset_left = -100
+offset_right = 100
+offset_top = -30
+offset_bottom = 30
+pivot_offset = Vector2(100.0, 30.0)
+text = "Text Label"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+autowrap_mode = 3
+label_settings = SubResource("LabelSettings_2")
+mouse_filter = 2
+
+[node name="_imgFlag" type="TextureRect" parent="_imgBg"]
+anchor_left = 0.3681
+anchor_right = 0.3681
+anchor_top = 0.0747
+anchor_bottom = 0.0747
+offset_left = -22
+offset_right = 22
+offset_top = -13.5
+offset_bottom = 13.5
+pivot_offset = Vector2(22.0, 13.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Node_1" type="Control" parent="_imgBg"]
+anchor_left = 0.5025
+anchor_right = 0.5025
+anchor_top = 0.7231
+anchor_bottom = 0.7231
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_btnInviteGuild" type="TextureButton" parent="_imgBg"]
+anchor_left = 0.7812
+anchor_right = 0.7812
+anchor_top = 0.17
+anchor_bottom = 0.17
+offset_left = -98
+offset_right = 98
+offset_top = -42.5
+offset_bottom = 42.5
+pivot_offset = Vector2(98.0, 42.5)
+texture_normal = ExtResource("3478")
+texture_pressed = ExtResource("3478")
+texture_disabled = ExtResource("3479")
+ignore_texture_size = true
+stretch_mode = 0
+mouse_filter = 0
+visible = false
+scale = Vector2(0.75, 0.75)
+
+[node name="_txtInviteGuild" type="Label" parent="_imgBg/_btnInviteGuild"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.3849
+anchor_bottom = 0.3849
+offset_left = -100
+offset_right = 100
+offset_top = -30
+offset_bottom = 30
+pivot_offset = Vector2(100.0, 30.0)
+text = "Moi Guild"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+autowrap_mode = 3
+label_settings = SubResource("LabelSettings_3")
+mouse_filter = 2
+
+[node name="_btnJoinGuild" type="TextureButton" parent="_imgBg"]
+anchor_left = 0.7812
+anchor_right = 0.7812
+anchor_top = 0.17
+anchor_bottom = 0.17
+offset_left = -98
+offset_right = 98
+offset_top = -42.5
+offset_bottom = 42.5
+pivot_offset = Vector2(98.0, 42.5)
+texture_normal = ExtResource("3478")
+texture_pressed = ExtResource("3478")
+texture_disabled = ExtResource("3479")
+ignore_texture_size = true
+stretch_mode = 0
+mouse_filter = 0
+visible = false
+scale = Vector2(0.75, 0.75)
+
+[node name="_txtJoinGuild" type="Label" parent="_imgBg/_btnJoinGuild"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.3849
+anchor_bottom = 0.3849
+offset_left = -100
+offset_right = 100
+offset_top = -30
+offset_bottom = 30
+pivot_offset = Vector2(100.0, 30.0)
+text = "Moi Guild"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+autowrap_mode = 3
+label_settings = SubResource("LabelSettings_4")
+mouse_filter = 2
+
+[node name="_pnlInfo" type="Panel" parent="_imgBg"]
+anchor_left = 0.4981
+anchor_right = 0.4981
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -198.071
+offset_right = 198.071
+offset_top = -501.836
+offset_bottom = -301.836
+pivot_offset = Vector2(198.07065, 100.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_5")
+mouse_filter = 0
+
+[node name="_imgRebornBox" type="TextureRect" parent="_imgBg/_pnlInfo"]
+anchor_left = 0.4939
+anchor_right = 0.4939
+anchor_top = 0.5449
+anchor_bottom = 0.5449
+offset_left = -146
+offset_right = 146
+offset_top = -31
+offset_bottom = 31
+pivot_offset = Vector2(146.0, 31.0)
+texture = ExtResource("3401")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.8, 0.8)
+
+[node name="_txtReborn" type="Label" parent="_imgBg/_pnlInfo/_imgRebornBox"]
+anchor_left = 0.7
+anchor_right = 0.7
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -70
+offset_right = 70
+offset_top = -18
+offset_bottom = 18
+pivot_offset = Vector2(70.0, 18.0)
+text = "Hong Ngoc 33"
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_6")
+mouse_filter = 2
+
+[node name="_imgReborn" type="TextureRect" parent="_imgBg/_pnlInfo/_imgRebornBox"]
+anchor_left = 0.25
+anchor_right = 0.25
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -27.5
+offset_right = 27.5
+offset_top = -27.5
+offset_bottom = 27.5
+pivot_offset = Vector2(27.5, 27.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgGuild" type="TextureRect" parent="_imgBg/_pnlInfo"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.8591
+anchor_bottom = 0.8591
+offset_left = -225
+offset_right = 225
+offset_top = -35
+offset_bottom = 35
+pivot_offset = Vector2(225.0, 35.0)
+texture = ExtResource("3401")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.8, 0.8)
+
+[node name="_txtGuild" type="Label" parent="_imgBg/_pnlInfo/_imgGuild"]
+anchor_left = 0.7
+anchor_right = 0.7
+anchor_top = 0.47
+anchor_bottom = 0.47
+offset_left = -86
+offset_right = 86
+offset_top = -21.5
+offset_bottom = 21.5
+pivot_offset = Vector2(86.0, 21.5)
+text = "Hong Ngoc 33"
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_7")
+mouse_filter = 2
+
+[node name="_imgGuildBadge" type="TextureRect" parent="_imgBg/_pnlInfo/_imgGuild"]
+anchor_left = 0.25
+anchor_right = 0.25
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -27.5
+offset_right = 27.5
+offset_top = -27.5
+offset_bottom = 27.5
+pivot_offset = Vector2(27.5, 27.5)
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.75, 0.75)
+
+[node name="_imgGuildRank" type="TextureRect" parent="_imgBg/_pnlInfo/_imgGuild"]
+anchor_left = 0.1
+anchor_right = 0.1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -58
+offset_right = 58
+offset_top = -58.5
+offset_bottom = 58.5
+pivot_offset = Vector2(58.0, 58.5)
+texture = ExtResource("3481")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.5, 0.5)
+
+[node name="_imgFrameMemberShip" type="NinePatchRect" parent="_imgBg"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = -0.1914
+anchor_bottom = -0.1914
+offset_left = -259.5
+offset_right = 259.5
+offset_top = -0
+offset_bottom = 838.324
+pivot_offset = Vector2(259.5, 0.0)
+texture = ExtResource("3482")
+mouse_filter = 2
+scale = Vector2(1, 0.96)
+
+[node name="_btnClose" type="Button" parent="_imgBg"]
+anchor_left = 0.9435
+anchor_right = 0.9435
+anchor_top = 0.0104
+anchor_bottom = 0.0104
+offset_left = -38
+offset_right = 38
+offset_top = -39.5
+offset_bottom = 39.5
+pivot_offset = Vector2(38.0, 39.5)
+theme_override_styles/normal = SubResource("StyleBoxTexture_8")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_9")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_10")
+theme_override_styles/hover = SubResource("StyleBoxTexture_11")
+mouse_filter = 0

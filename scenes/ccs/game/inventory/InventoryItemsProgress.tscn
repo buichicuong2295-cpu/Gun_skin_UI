@@ -1,0 +1,93 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/item/ItemCell.tscn" id="425"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/progressbar_greenBG.png.tres" id="2255"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/progressbar_green.png.tres" id="2256"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font = ExtResource("9")
+font_size = 30
+outline_size = 1
+outline_color = Color(0.43922, 0.43922, 0.94118, 1)
+shadow_size = 1
+shadow_color = Color(0, 0, 1, 1)
+shadow_offset = Vector2(0.0, 1.0)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_containers" type="Panel" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -173.5
+offset_right = 173.5
+offset_top = -25
+offset_bottom = 25
+pivot_offset = Vector2(173.5, 25.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 2
+
+[node name="_imgProgressBg" type="NinePatchRect" parent="_containers"]
+anchor_left = 0.0072
+anchor_right = 0.0072
+anchor_top = 0.5224
+anchor_bottom = 0.5224
+offset_left = 0
+offset_right = 294
+offset_top = -17.5
+offset_bottom = 17.5
+pivot_offset = Vector2(0.0, 17.5)
+texture = ExtResource("2255")
+mouse_filter = 2
+
+[node name="_progressBar" type="NinePatchRect" parent="_containers/_imgProgressBg"]
+anchor_left = 0.0171
+anchor_right = 0.0171
+anchor_top = 0.4331
+anchor_bottom = 0.4331
+offset_left = 0
+offset_right = 282.42
+offset_top = -11.5
+offset_bottom = 11.5
+pivot_offset = Vector2(0.0, 11.5)
+texture = ExtResource("2256")
+mouse_filter = 2
+
+[node name="_txtProgress" type="Label" parent="_containers/_imgProgressBg"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.3485
+anchor_bottom = 0.3485
+offset_left = -20
+offset_right = 20
+offset_top = -22
+offset_bottom = 22
+pivot_offset = Vector2(20.0, 22.0)
+text = "3/5"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_2")
+mouse_filter = 2
+
+[node name="_item" parent="_containers" instance=ExtResource("425")]
+anchor_left = 0.895
+anchor_right = 0.895
+anchor_top = 0.43
+anchor_bottom = 0.43
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+scale = Vector2(0.7, 0.7)

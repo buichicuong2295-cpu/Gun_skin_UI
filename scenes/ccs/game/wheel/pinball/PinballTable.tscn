@@ -1,0 +1,2324 @@
+[gd_scene load_steps=25 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/wheel/PinballTableBg.png.tres" id="3294"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/wheel/PinballBall.png.tres" id="3295"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/wheel/PinballBoundary.png.tres" id="3296"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/wheel/PinballPeg.png.tres" id="3297"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/wheel/PinballSpring.png.tres" id="3298"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/wheel/PinballSpringDisc.png.tres" id="3299"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/wheel/PinballGun.png.tres" id="3300"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_9"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_10"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_11"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_12"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_13"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_14"]
+bg_color = Color(0, 0, 0, 0.6)
+
+[sub_resource type="LabelSettings" id="LabelSettings_15"]
+font = ExtResource("9")
+font_size = 25
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_16"]
+bg_color = Color(1, 1, 1, 0)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_layoutContainer" type="Panel" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -275
+offset_right = 275
+offset_top = -450
+offset_bottom = 450
+pivot_offset = Vector2(275.0, 450.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 2
+
+[node name="_imgTableBg" type="TextureRect" parent="_layoutContainer"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 2
+offset_right = 560
+offset_top = -825.5
+offset_bottom = 16.5
+pivot_offset = Vector2(279.0, 842.0)
+texture = ExtResource("3294")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_layoutPhysic" type="Panel" parent="_layoutContainer"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(0.0, 900.0)
+clip_contents = true
+theme_override_styles/panel = SubResource("StyleBoxFlat_2")
+mouse_filter = 2
+
+[node name="_imgBall" type="TextureRect" parent="_layoutContainer/_layoutPhysic"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 496.42
+offset_right = 536.42
+offset_top = -98
+offset_bottom = -58
+pivot_offset = Vector2(20.0, 20.0)
+texture = ExtResource("3295")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_layoutBoudaries" type="Panel" parent="_layoutContainer/_layoutPhysic"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(0.0, 900.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_3")
+mouse_filter = 2
+
+[node name="_boundary_long" type="Panel" parent="_layoutContainer/_layoutPhysic/_layoutBoudaries"]
+anchor_left = 0.89
+anchor_right = 0.89
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -3.5
+offset_right = 3.5
+offset_top = -606
+offset_bottom = -0
+pivot_offset = Vector2(3.5, 606.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_4")
+mouse_filter = 2
+
+[node name="_b_long_0" type="NinePatchRect" parent="_layoutContainer/_layoutPhysic/_layoutBoudaries/_boundary_long"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 6.5
+offset_right = 13.5
+offset_top = 4
+offset_bottom = 4
+pivot_offset = Vector2(3.5, 606.0)
+texture = ExtResource("3296")
+patch_margin_left = 2
+patch_margin_right = 2
+patch_margin_top = 5
+patch_margin_bottom = 5
+modulate = Color(0, 0, 0, 0.24706)
+mouse_filter = 2
+
+[node name="_b_long" type="NinePatchRect" parent="_layoutContainer/_layoutPhysic/_layoutBoudaries/_boundary_long"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0
+anchor_bottom = 1
+offset_left = -3.5
+offset_right = 3.5
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(3.5, 606.0)
+texture = ExtResource("3296")
+patch_margin_left = 2
+patch_margin_right = 2
+patch_margin_top = 5
+patch_margin_bottom = 5
+mouse_filter = 2
+
+[node name="_boundary1" type="Panel" parent="_layoutContainer/_layoutPhysic/_layoutBoudaries"]
+anchor_left = 0.15
+anchor_right = 0.15
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -5
+offset_right = 5
+offset_top = -75
+offset_bottom = -0
+pivot_offset = Vector2(5.0, 75.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_5")
+mouse_filter = 2
+
+[node name="_b_1_0" type="NinePatchRect" parent="_layoutContainer/_layoutPhysic/_layoutBoudaries/_boundary1"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 6.5
+offset_right = 13.5
+offset_top = 4
+offset_bottom = 4
+pivot_offset = Vector2(3.5, 75.0)
+texture = ExtResource("3296")
+patch_margin_left = 2
+patch_margin_right = 2
+patch_margin_top = 5
+patch_margin_bottom = 5
+modulate = Color(0, 0, 0, 0.24706)
+mouse_filter = 2
+
+[node name="_b_1" type="NinePatchRect" parent="_layoutContainer/_layoutPhysic/_layoutBoudaries/_boundary1"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0
+anchor_bottom = 1
+offset_left = -3.5
+offset_right = 3.5
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(3.5, 75.0)
+texture = ExtResource("3296")
+patch_margin_left = 2
+patch_margin_right = 2
+patch_margin_top = 5
+patch_margin_bottom = 5
+mouse_filter = 2
+
+[node name="_boundary2" type="Panel" parent="_layoutContainer/_layoutPhysic/_layoutBoudaries"]
+anchor_left = 0.305
+anchor_right = 0.305
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -5
+offset_right = 5
+offset_top = -75
+offset_bottom = -0
+pivot_offset = Vector2(5.0, 75.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_6")
+mouse_filter = 2
+
+[node name="_b_2_0" type="NinePatchRect" parent="_layoutContainer/_layoutPhysic/_layoutBoudaries/_boundary2"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 6.5
+offset_right = 13.5
+offset_top = 4
+offset_bottom = 4
+pivot_offset = Vector2(3.5, 75.0)
+texture = ExtResource("3296")
+patch_margin_left = 2
+patch_margin_right = 2
+patch_margin_top = 5
+patch_margin_bottom = 5
+modulate = Color(0, 0, 0, 0.24706)
+mouse_filter = 2
+
+[node name="_b_2" type="NinePatchRect" parent="_layoutContainer/_layoutPhysic/_layoutBoudaries/_boundary2"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 1.5
+offset_right = 8.5
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(3.5, 75.0)
+texture = ExtResource("3296")
+patch_margin_left = 2
+patch_margin_right = 2
+patch_margin_top = 5
+patch_margin_bottom = 5
+mouse_filter = 2
+
+[node name="_boundary3" type="Panel" parent="_layoutContainer/_layoutPhysic/_layoutBoudaries"]
+anchor_left = 0.45
+anchor_right = 0.45
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -5
+offset_right = 5
+offset_top = -75
+offset_bottom = -0
+pivot_offset = Vector2(5.0, 75.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_7")
+mouse_filter = 2
+
+[node name="_b_3_0" type="NinePatchRect" parent="_layoutContainer/_layoutPhysic/_layoutBoudaries/_boundary3"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 6.5
+offset_right = 13.5
+offset_top = 4
+offset_bottom = 4
+pivot_offset = Vector2(3.5, 75.0)
+texture = ExtResource("3296")
+patch_margin_left = 2
+patch_margin_right = 2
+patch_margin_top = 5
+patch_margin_bottom = 5
+modulate = Color(0, 0, 0, 0.24706)
+mouse_filter = 2
+
+[node name="_b_3" type="NinePatchRect" parent="_layoutContainer/_layoutPhysic/_layoutBoudaries/_boundary3"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 1.5
+offset_right = 8.5
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(3.5, 75.0)
+texture = ExtResource("3296")
+patch_margin_left = 2
+patch_margin_right = 2
+patch_margin_top = 5
+patch_margin_bottom = 5
+mouse_filter = 2
+
+[node name="_boundary4" type="Panel" parent="_layoutContainer/_layoutPhysic/_layoutBoudaries"]
+anchor_left = 0.605
+anchor_right = 0.605
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -5
+offset_right = 5
+offset_top = -75
+offset_bottom = -0
+pivot_offset = Vector2(5.0, 75.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_8")
+mouse_filter = 2
+
+[node name="_b_4_0" type="NinePatchRect" parent="_layoutContainer/_layoutPhysic/_layoutBoudaries/_boundary4"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 6.5
+offset_right = 13.5
+offset_top = 4
+offset_bottom = 4
+pivot_offset = Vector2(3.5, 75.0)
+texture = ExtResource("3296")
+patch_margin_left = 2
+patch_margin_right = 2
+patch_margin_top = 5
+patch_margin_bottom = 5
+modulate = Color(0, 0, 0, 0.24706)
+mouse_filter = 2
+
+[node name="_b_4" type="NinePatchRect" parent="_layoutContainer/_layoutPhysic/_layoutBoudaries/_boundary4"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 1.5
+offset_right = 8.5
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(3.5, 75.0)
+texture = ExtResource("3296")
+patch_margin_left = 2
+patch_margin_right = 2
+patch_margin_top = 5
+patch_margin_bottom = 5
+mouse_filter = 2
+
+[node name="_boundary5" type="Panel" parent="_layoutContainer/_layoutPhysic/_layoutBoudaries"]
+anchor_left = 0.76
+anchor_right = 0.76
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -5
+offset_right = 5
+offset_top = -75
+offset_bottom = -0
+pivot_offset = Vector2(5.0, 75.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_9")
+mouse_filter = 2
+
+[node name="_b_5_0" type="NinePatchRect" parent="_layoutContainer/_layoutPhysic/_layoutBoudaries/_boundary5"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 6.5
+offset_right = 13.5
+offset_top = 4
+offset_bottom = 4
+pivot_offset = Vector2(3.5, 75.0)
+texture = ExtResource("3296")
+patch_margin_left = 2
+patch_margin_right = 2
+patch_margin_top = 5
+patch_margin_bottom = 5
+modulate = Color(0, 0, 0, 0.24706)
+mouse_filter = 2
+
+[node name="_b_5" type="NinePatchRect" parent="_layoutContainer/_layoutPhysic/_layoutBoudaries/_boundary5"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 1.5
+offset_right = 8.5
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(3.5, 75.0)
+texture = ExtResource("3296")
+patch_margin_left = 2
+patch_margin_right = 2
+patch_margin_top = 5
+patch_margin_bottom = 5
+mouse_filter = 2
+
+[node name="_layoutPegsShadow" type="Panel" parent="_layoutContainer/_layoutPhysic"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 5
+offset_right = 5
+offset_top = 4
+offset_bottom = 4
+pivot_offset = Vector2(0.0, 900.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_10")
+modulate = Color(0, 0, 0, 0.24706)
+mouse_filter = 2
+
+[node name="_peg_2_0" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegsShadow"]
+anchor_left = 0.0738
+anchor_right = 0.0738
+anchor_top = 0.2802
+anchor_bottom = 0.2802
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_2_1" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegsShadow"]
+anchor_left = 0.2237
+anchor_right = 0.2237
+anchor_top = 0.2802
+anchor_bottom = 0.2802
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_2_2" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegsShadow"]
+anchor_left = 0.4036
+anchor_right = 0.4036
+anchor_top = 0.2802
+anchor_bottom = 0.2802
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_2_3" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegsShadow"]
+anchor_left = 0.5858
+anchor_right = 0.5858
+anchor_top = 0.2802
+anchor_bottom = 0.2802
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_2_4" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegsShadow"]
+anchor_left = 0.768
+anchor_right = 0.768
+anchor_top = 0.2802
+anchor_bottom = 0.2802
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_3_0" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegsShadow"]
+anchor_left = 0.1349
+anchor_right = 0.1349
+anchor_top = 0.335
+anchor_bottom = 0.335
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_3_1" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegsShadow"]
+anchor_left = 0.3195
+anchor_right = 0.3195
+anchor_top = 0.3341
+anchor_bottom = 0.3341
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_3_2" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegsShadow"]
+anchor_left = 0.4994
+anchor_right = 0.4994
+anchor_top = 0.3341
+anchor_bottom = 0.3341
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_3_3" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegsShadow"]
+anchor_left = 0.6793
+anchor_right = 0.6793
+anchor_top = 0.3341
+anchor_bottom = 0.3341
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_3_4" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegsShadow"]
+anchor_left = 0.859
+anchor_right = 0.859
+anchor_top = 0.335
+anchor_bottom = 0.335
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_4_0" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegsShadow"]
+anchor_left = 0.0438
+anchor_right = 0.0438
+anchor_top = 0.3881
+anchor_bottom = 0.3881
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_4_1" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegsShadow"]
+anchor_left = 0.2237
+anchor_right = 0.2237
+anchor_top = 0.3881
+anchor_bottom = 0.3881
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_4_2" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegsShadow"]
+anchor_left = 0.4036
+anchor_right = 0.4036
+anchor_top = 0.3881
+anchor_bottom = 0.3881
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_4_3" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegsShadow"]
+anchor_left = 0.5858
+anchor_right = 0.5858
+anchor_top = 0.3881
+anchor_bottom = 0.3881
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_4_4" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegsShadow"]
+anchor_left = 0.768
+anchor_right = 0.768
+anchor_top = 0.3881
+anchor_bottom = 0.3881
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_5_0" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegsShadow"]
+anchor_left = 0.1348
+anchor_right = 0.1348
+anchor_top = 0.4387
+anchor_bottom = 0.4387
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_5_1" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegsShadow"]
+anchor_left = 0.3195
+anchor_right = 0.3195
+anchor_top = 0.4387
+anchor_bottom = 0.4387
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_5_2" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegsShadow"]
+anchor_left = 0.4994
+anchor_right = 0.4994
+anchor_top = 0.4387
+anchor_bottom = 0.4387
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_5_3" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegsShadow"]
+anchor_left = 0.6793
+anchor_right = 0.6793
+anchor_top = 0.4387
+anchor_bottom = 0.4387
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_5_4" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegsShadow"]
+anchor_left = 0.8592
+anchor_right = 0.8592
+anchor_top = 0.4387
+anchor_bottom = 0.4387
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_6_0" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegsShadow"]
+anchor_left = 0.0438
+anchor_right = 0.0438
+anchor_top = 0.4938
+anchor_bottom = 0.4938
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_6_1" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegsShadow"]
+anchor_left = 0.4036
+anchor_right = 0.4036
+anchor_top = 0.4938
+anchor_bottom = 0.4938
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_6_2" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegsShadow"]
+anchor_left = 0.5858
+anchor_right = 0.5858
+anchor_top = 0.4938
+anchor_bottom = 0.4938
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_7_0" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegsShadow"]
+anchor_left = 0.1348
+anchor_right = 0.1348
+anchor_top = 0.5456
+anchor_bottom = 0.5456
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_7_1" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegsShadow"]
+anchor_left = 0.3195
+anchor_right = 0.3195
+anchor_top = 0.5456
+anchor_bottom = 0.5456
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_7_2" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegsShadow"]
+anchor_left = 0.6793
+anchor_right = 0.6793
+anchor_top = 0.5456
+anchor_bottom = 0.5456
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_7_3" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegsShadow"]
+anchor_left = 0.8592
+anchor_right = 0.8592
+anchor_top = 0.5456
+anchor_bottom = 0.5456
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_8_0" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegsShadow"]
+anchor_left = 0.0438
+anchor_right = 0.0438
+anchor_top = 0.5985
+anchor_bottom = 0.5985
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_8_1" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegsShadow"]
+anchor_left = 0.2237
+anchor_right = 0.2237
+anchor_top = 0.5985
+anchor_bottom = 0.5985
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_8_2" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegsShadow"]
+anchor_left = 0.768
+anchor_right = 0.768
+anchor_top = 0.5985
+anchor_bottom = 0.5985
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_9_0" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegsShadow"]
+anchor_left = 0.0438
+anchor_right = 0.0438
+anchor_top = 0.7053
+anchor_bottom = 0.7053
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_9_1" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegsShadow"]
+anchor_left = 0.2237
+anchor_right = 0.2237
+anchor_top = 0.7053
+anchor_bottom = 0.7053
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_9_2" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegsShadow"]
+anchor_left = 0.768
+anchor_right = 0.768
+anchor_top = 0.7053
+anchor_bottom = 0.7053
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_10_0" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegsShadow"]
+anchor_left = 0.1348
+anchor_right = 0.1348
+anchor_top = 0.7593
+anchor_bottom = 0.7593
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_10_1" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegsShadow"]
+anchor_left = 0.3195
+anchor_right = 0.3195
+anchor_top = 0.7593
+anchor_bottom = 0.7593
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_10_2" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegsShadow"]
+anchor_left = 0.6793
+anchor_right = 0.6793
+anchor_top = 0.7593
+anchor_bottom = 0.7593
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_10_3" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegsShadow"]
+anchor_left = 0.8592
+anchor_right = 0.8592
+anchor_top = 0.7593
+anchor_bottom = 0.7593
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_11_0" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegsShadow"]
+anchor_left = 0.0438
+anchor_right = 0.0438
+anchor_top = 0.811
+anchor_bottom = 0.811
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_11_1" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegsShadow"]
+anchor_left = 0.2237
+anchor_right = 0.2237
+anchor_top = 0.811
+anchor_bottom = 0.811
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_11_2" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegsShadow"]
+anchor_left = 0.4036
+anchor_right = 0.4036
+anchor_top = 0.811
+anchor_bottom = 0.811
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_11_3" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegsShadow"]
+anchor_left = 0.5858
+anchor_right = 0.5858
+anchor_top = 0.811
+anchor_bottom = 0.811
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_11_4" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegsShadow"]
+anchor_left = 0.768
+anchor_right = 0.768
+anchor_top = 0.811
+anchor_bottom = 0.811
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_12_0" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegsShadow"]
+anchor_left = 0.1348
+anchor_right = 0.1348
+anchor_top = 0.8662
+anchor_bottom = 0.8662
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_12_1" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegsShadow"]
+anchor_left = 0.3195
+anchor_right = 0.3195
+anchor_top = 0.8662
+anchor_bottom = 0.8662
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_12_2" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegsShadow"]
+anchor_left = 0.4994
+anchor_right = 0.4994
+anchor_top = 0.8662
+anchor_bottom = 0.8662
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_12_3" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegsShadow"]
+anchor_left = 0.6793
+anchor_right = 0.6793
+anchor_top = 0.8662
+anchor_bottom = 0.8662
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_13_0" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegsShadow"]
+anchor_left = 0.4458
+anchor_right = 0.4458
+anchor_top = 0.7053
+anchor_bottom = 0.7053
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_13_1" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegsShadow"]
+anchor_left = 0.5474
+anchor_right = 0.5474
+anchor_top = 0.7053
+anchor_bottom = 0.7053
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_13_2" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegsShadow"]
+anchor_left = 0.5858
+anchor_right = 0.5858
+anchor_top = 0.6893
+anchor_bottom = 0.6893
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_13_3" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegsShadow"]
+anchor_left = 0.4994
+anchor_right = 0.4994
+anchor_top = 0.7053
+anchor_bottom = 0.7053
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_13_4" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegsShadow"]
+anchor_left = 0.5858
+anchor_right = 0.5858
+anchor_top = 0.6536
+anchor_bottom = 0.6536
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_13_5" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegsShadow"]
+anchor_left = 0.4036
+anchor_right = 0.4036
+anchor_top = 0.6536
+anchor_bottom = 0.6536
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_13_6" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegsShadow"]
+anchor_left = 0.4036
+anchor_right = 0.4036
+anchor_top = 0.6893
+anchor_bottom = 0.6893
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_13_7" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegsShadow"]
+anchor_left = 0.4036
+anchor_right = 0.4036
+anchor_top = 0.6178
+anchor_bottom = 0.6178
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_13_8" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegsShadow"]
+anchor_left = 0.5858
+anchor_right = 0.5858
+anchor_top = 0.6178
+anchor_bottom = 0.6178
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_13_9" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegsShadow"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0.5985
+anchor_bottom = 0.5985
+offset_left = 239.23
+offset_right = 251.23
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_13_10" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegsShadow"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0.5985
+anchor_bottom = 0.5985
+offset_left = 295.06
+offset_right = 307.06
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_layoutPegs" type="Panel" parent="_layoutContainer/_layoutPhysic"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(0.0, 900.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_11")
+mouse_filter = 2
+
+[node name="_peg_2_0" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegs"]
+anchor_left = 0.0738
+anchor_right = 0.0738
+anchor_top = 0.2802
+anchor_bottom = 0.2802
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_2_1" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegs"]
+anchor_left = 0.2237
+anchor_right = 0.2237
+anchor_top = 0.2802
+anchor_bottom = 0.2802
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_2_2" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegs"]
+anchor_left = 0.4036
+anchor_right = 0.4036
+anchor_top = 0.2802
+anchor_bottom = 0.2802
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_2_3" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegs"]
+anchor_left = 0.5858
+anchor_right = 0.5858
+anchor_top = 0.2802
+anchor_bottom = 0.2802
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_2_4" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegs"]
+anchor_left = 0.768
+anchor_right = 0.768
+anchor_top = 0.2802
+anchor_bottom = 0.2802
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_3_0" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegs"]
+anchor_left = 0.1349
+anchor_right = 0.1349
+anchor_top = 0.335
+anchor_bottom = 0.335
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_3_1" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegs"]
+anchor_left = 0.3195
+anchor_right = 0.3195
+anchor_top = 0.3341
+anchor_bottom = 0.3341
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_3_2" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegs"]
+anchor_left = 0.4994
+anchor_right = 0.4994
+anchor_top = 0.3341
+anchor_bottom = 0.3341
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_3_3" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegs"]
+anchor_left = 0.6793
+anchor_right = 0.6793
+anchor_top = 0.3341
+anchor_bottom = 0.3341
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_3_4" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegs"]
+anchor_left = 0.859
+anchor_right = 0.859
+anchor_top = 0.335
+anchor_bottom = 0.335
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_4_0" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegs"]
+anchor_left = 0.0438
+anchor_right = 0.0438
+anchor_top = 0.3881
+anchor_bottom = 0.3881
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_4_1" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegs"]
+anchor_left = 0.2237
+anchor_right = 0.2237
+anchor_top = 0.3881
+anchor_bottom = 0.3881
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_4_2" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegs"]
+anchor_left = 0.4036
+anchor_right = 0.4036
+anchor_top = 0.3881
+anchor_bottom = 0.3881
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_4_3" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegs"]
+anchor_left = 0.5858
+anchor_right = 0.5858
+anchor_top = 0.3881
+anchor_bottom = 0.3881
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_4_4" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegs"]
+anchor_left = 0.768
+anchor_right = 0.768
+anchor_top = 0.3881
+anchor_bottom = 0.3881
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_5_0" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegs"]
+anchor_left = 0.1348
+anchor_right = 0.1348
+anchor_top = 0.4387
+anchor_bottom = 0.4387
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_5_1" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegs"]
+anchor_left = 0.3195
+anchor_right = 0.3195
+anchor_top = 0.4387
+anchor_bottom = 0.4387
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_5_2" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegs"]
+anchor_left = 0.4994
+anchor_right = 0.4994
+anchor_top = 0.4387
+anchor_bottom = 0.4387
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_5_3" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegs"]
+anchor_left = 0.6793
+anchor_right = 0.6793
+anchor_top = 0.4387
+anchor_bottom = 0.4387
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_5_4" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegs"]
+anchor_left = 0.8592
+anchor_right = 0.8592
+anchor_top = 0.4387
+anchor_bottom = 0.4387
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_6_0" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegs"]
+anchor_left = 0.0438
+anchor_right = 0.0438
+anchor_top = 0.4938
+anchor_bottom = 0.4938
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_6_1" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegs"]
+anchor_left = 0.4036
+anchor_right = 0.4036
+anchor_top = 0.4938
+anchor_bottom = 0.4938
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_6_2" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegs"]
+anchor_left = 0.5858
+anchor_right = 0.5858
+anchor_top = 0.4938
+anchor_bottom = 0.4938
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_7_0" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegs"]
+anchor_left = 0.1348
+anchor_right = 0.1348
+anchor_top = 0.5456
+anchor_bottom = 0.5456
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_7_1" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegs"]
+anchor_left = 0.3195
+anchor_right = 0.3195
+anchor_top = 0.5456
+anchor_bottom = 0.5456
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_7_2" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegs"]
+anchor_left = 0.6793
+anchor_right = 0.6793
+anchor_top = 0.5456
+anchor_bottom = 0.5456
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_7_3" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegs"]
+anchor_left = 0.8592
+anchor_right = 0.8592
+anchor_top = 0.5456
+anchor_bottom = 0.5456
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_8_0" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegs"]
+anchor_left = 0.0438
+anchor_right = 0.0438
+anchor_top = 0.5985
+anchor_bottom = 0.5985
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_8_1" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegs"]
+anchor_left = 0.2237
+anchor_right = 0.2237
+anchor_top = 0.5985
+anchor_bottom = 0.5985
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_8_2" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegs"]
+anchor_left = 0.768
+anchor_right = 0.768
+anchor_top = 0.5985
+anchor_bottom = 0.5985
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_9_0" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegs"]
+anchor_left = 0.0438
+anchor_right = 0.0438
+anchor_top = 0.7053
+anchor_bottom = 0.7053
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_9_1" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegs"]
+anchor_left = 0.2237
+anchor_right = 0.2237
+anchor_top = 0.7053
+anchor_bottom = 0.7053
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_9_2" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegs"]
+anchor_left = 0.768
+anchor_right = 0.768
+anchor_top = 0.7053
+anchor_bottom = 0.7053
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_10_0" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegs"]
+anchor_left = 0.1348
+anchor_right = 0.1348
+anchor_top = 0.7593
+anchor_bottom = 0.7593
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_10_1" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegs"]
+anchor_left = 0.3195
+anchor_right = 0.3195
+anchor_top = 0.7593
+anchor_bottom = 0.7593
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_10_2" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegs"]
+anchor_left = 0.6793
+anchor_right = 0.6793
+anchor_top = 0.7593
+anchor_bottom = 0.7593
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_10_3" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegs"]
+anchor_left = 0.8592
+anchor_right = 0.8592
+anchor_top = 0.7593
+anchor_bottom = 0.7593
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_11_0" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegs"]
+anchor_left = 0.0438
+anchor_right = 0.0438
+anchor_top = 0.811
+anchor_bottom = 0.811
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_11_1" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegs"]
+anchor_left = 0.2237
+anchor_right = 0.2237
+anchor_top = 0.811
+anchor_bottom = 0.811
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_11_2" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegs"]
+anchor_left = 0.4036
+anchor_right = 0.4036
+anchor_top = 0.811
+anchor_bottom = 0.811
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_11_3" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegs"]
+anchor_left = 0.5858
+anchor_right = 0.5858
+anchor_top = 0.811
+anchor_bottom = 0.811
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_11_4" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegs"]
+anchor_left = 0.768
+anchor_right = 0.768
+anchor_top = 0.811
+anchor_bottom = 0.811
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_12_0" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegs"]
+anchor_left = 0.1348
+anchor_right = 0.1348
+anchor_top = 0.8662
+anchor_bottom = 0.8662
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_12_1" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegs"]
+anchor_left = 0.3195
+anchor_right = 0.3195
+anchor_top = 0.8662
+anchor_bottom = 0.8662
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_12_2" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegs"]
+anchor_left = 0.4994
+anchor_right = 0.4994
+anchor_top = 0.8662
+anchor_bottom = 0.8662
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_12_3" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegs"]
+anchor_left = 0.6793
+anchor_right = 0.6793
+anchor_top = 0.8662
+anchor_bottom = 0.8662
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_13_0" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegs"]
+anchor_left = 0.4458
+anchor_right = 0.4458
+anchor_top = 0.7053
+anchor_bottom = 0.7053
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_13_1" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegs"]
+anchor_left = 0.5474
+anchor_right = 0.5474
+anchor_top = 0.7053
+anchor_bottom = 0.7053
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_13_2" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegs"]
+anchor_left = 0.5858
+anchor_right = 0.5858
+anchor_top = 0.6893
+anchor_bottom = 0.6893
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_13_3" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegs"]
+anchor_left = 0.4994
+anchor_right = 0.4994
+anchor_top = 0.7053
+anchor_bottom = 0.7053
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_13_4" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegs"]
+anchor_left = 0.5858
+anchor_right = 0.5858
+anchor_top = 0.6536
+anchor_bottom = 0.6536
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_13_5" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegs"]
+anchor_left = 0.4036
+anchor_right = 0.4036
+anchor_top = 0.6536
+anchor_bottom = 0.6536
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_13_6" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegs"]
+anchor_left = 0.4036
+anchor_right = 0.4036
+anchor_top = 0.6893
+anchor_bottom = 0.6893
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_13_7" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegs"]
+anchor_left = 0.4036
+anchor_right = 0.4036
+anchor_top = 0.6178
+anchor_bottom = 0.6178
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_13_8" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegs"]
+anchor_left = 0.5858
+anchor_right = 0.5858
+anchor_top = 0.6178
+anchor_bottom = 0.6178
+offset_left = -6
+offset_right = 6
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_13_9" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegs"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0.5985
+anchor_bottom = 0.5985
+offset_left = 239.23
+offset_right = 251.23
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_peg_13_10" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutPegs"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0.5985
+anchor_bottom = 0.5985
+offset_left = 295.06
+offset_right = 307.06
+offset_top = -6
+offset_bottom = 6
+pivot_offset = Vector2(6.0, 6.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_layoutRewards" type="Panel" parent="_layoutContainer/_layoutPhysic"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(0.0, 900.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_12")
+mouse_filter = 2
+
+[node name="_reward1" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutRewards"]
+anchor_left = 0.4965
+anchor_right = 0.4965
+anchor_top = 0.3862
+anchor_bottom = 0.3862
+offset_left = -25
+offset_right = 25
+offset_top = -25
+offset_bottom = 25
+pivot_offset = Vector2(25.0, 25.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_reward2" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutRewards"]
+anchor_left = 0.2239
+anchor_right = 0.2239
+anchor_top = 0.4803
+anchor_bottom = 0.4803
+offset_left = -25
+offset_right = 25
+offset_top = -25
+offset_bottom = 25
+pivot_offset = Vector2(25.0, 25.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_reward3" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutRewards"]
+anchor_left = 0.7671
+anchor_right = 0.7671
+anchor_top = 0.4805
+anchor_bottom = 0.4805
+offset_left = -25
+offset_right = 25
+offset_top = -25
+offset_bottom = 25
+pivot_offset = Vector2(25.0, 25.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_reward4" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutRewards"]
+anchor_left = 0.1357
+anchor_right = 0.1357
+anchor_top = 0.6387
+anchor_bottom = 0.6387
+offset_left = -25
+offset_right = 25
+offset_top = -25
+offset_bottom = 25
+pivot_offset = Vector2(25.0, 25.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_reward5" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutRewards"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.6537
+anchor_bottom = 0.6537
+offset_left = -25
+offset_right = 25
+offset_top = -25
+offset_bottom = 25
+pivot_offset = Vector2(25.0, 25.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_reward6" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutRewards"]
+anchor_left = 0.8385
+anchor_right = 0.8385
+anchor_top = 0.6388
+anchor_bottom = 0.6388
+offset_left = -25
+offset_right = 25
+offset_top = -25
+offset_bottom = 25
+pivot_offset = Vector2(25.0, 25.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_reward7" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutRewards"]
+anchor_left = 0.0875
+anchor_right = 0.0875
+anchor_top = 0.95
+anchor_bottom = 0.95
+offset_left = -25
+offset_right = 25
+offset_top = -25
+offset_bottom = 25
+pivot_offset = Vector2(25.0, 25.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_reward8" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutRewards"]
+anchor_left = 0.2325
+anchor_right = 0.2325
+anchor_top = 0.95
+anchor_bottom = 0.95
+offset_left = -25
+offset_right = 25
+offset_top = -25
+offset_bottom = 25
+pivot_offset = Vector2(25.0, 25.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_reward9" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutRewards"]
+anchor_left = 0.3875
+anchor_right = 0.3875
+anchor_top = 0.95
+anchor_bottom = 0.95
+offset_left = -25
+offset_right = 25
+offset_top = -25
+offset_bottom = 25
+pivot_offset = Vector2(25.0, 25.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_reward10" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutRewards"]
+anchor_left = 0.5425
+anchor_right = 0.5425
+anchor_top = 0.95
+anchor_bottom = 0.95
+offset_left = -25
+offset_right = 25
+offset_top = -25
+offset_bottom = 25
+pivot_offset = Vector2(25.0, 25.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_reward11" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutRewards"]
+anchor_left = 0.6975
+anchor_right = 0.6975
+anchor_top = 0.95
+anchor_bottom = 0.95
+offset_left = -25
+offset_right = 25
+offset_top = -25
+offset_bottom = 25
+pivot_offset = Vector2(25.0, 25.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_reward12" type="TextureRect" parent="_layoutContainer/_layoutPhysic/_layoutRewards"]
+anchor_left = 0.83
+anchor_right = 0.83
+anchor_top = 0.95
+anchor_bottom = 0.95
+offset_left = -25
+offset_right = 25
+offset_top = -25
+offset_bottom = 25
+pivot_offset = Vector2(25.0, 25.0)
+texture = ExtResource("3297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_layoutUI" type="Panel" parent="_layoutContainer"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0.4958
+offset_bottom = -0.4958
+pivot_offset = Vector2(0.0, 900.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_13")
+mouse_filter = 2
+
+[node name="_layoutCheat" type="Panel" parent="_layoutContainer/_layoutUI"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 477.655
+offset_right = 577.655
+offset_top = -821.865
+offset_bottom = -731.865
+pivot_offset = Vector2(50.0, 45.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_14")
+mouse_filter = 2
+
+[node name="_txtCheat" type="Label" parent="_layoutContainer/_layoutUI/_layoutCheat"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(50.0, 45.0)
+text = "CHEAT"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+autowrap_mode = 3
+label_settings = SubResource("LabelSettings_15")
+mouse_filter = 2
+
+[node name="_layoutGun" type="Panel" parent="_layoutContainer/_layoutUI"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 489.2
+offset_right = 545.2
+offset_top = -130.702
+offset_bottom = -0.7016
+pivot_offset = Vector2(28.0, 130.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_16")
+mouse_filter = 2
+
+[node name="_imgSpring" type="TextureRect" parent="_layoutContainer/_layoutUI/_layoutGun"]
+anchor_left = 0.55
+anchor_right = 0.55
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -21.5
+offset_right = 21.5
+offset_top = -47.2148
+offset_bottom = -3
+pivot_offset = Vector2(21.5, 44.2148)
+texture = ExtResource("3298")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgDisc" type="TextureRect" parent="_layoutContainer/_layoutUI/_layoutGun"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 8.6743
+offset_right = 53.6743
+offset_top = -57.0608
+offset_bottom = -41.0608
+pivot_offset = Vector2(22.5, 11.0608)
+texture = ExtResource("3299")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgGun" type="TextureRect" parent="_layoutContainer/_layoutUI/_layoutGun"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -28
+offset_right = 28
+offset_top = -130
+offset_bottom = -0
+pivot_offset = Vector2(28.0, 130.0)
+texture = ExtResource("3300")
+expand_mode = 1
+mouse_filter = 2

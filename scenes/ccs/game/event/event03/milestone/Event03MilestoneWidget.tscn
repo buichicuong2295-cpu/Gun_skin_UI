@@ -1,0 +1,229 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_orange.png.tres" id="47"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30/event30_sub_token.png.tres" id="738"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30/event30_milestone_normal.png.tres" id="744"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/icon_tracker.png.tres" id="745"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30/event30_milestone_shadow.png.tres" id="746"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30/event30_milestone_check.png.tres" id="747"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30/event30_milestone_dot_1.png.tres" id="748"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font = ExtResource("9")
+font_size = 32
+font_color = Color(0.98431, 1, 0.73725, 1)
+outline_size = 9
+outline_color = Color(0.65098, 0.15686, 0.13725, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3"]
+font = ExtResource("9")
+font_size = 24
+font_color = Color(0.61176, 0.46667, 0.21569, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_4"]
+font = ExtResource("9")
+font_size = 34
+font_color = Color(0.59608, 0.058824, 0.058824, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_5"]
+font = ExtResource("9")
+font_size = 24
+outline_size = 9
+outline_color = Color(0.65098, 0.15686, 0.13725, 1)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_layout" type="Panel" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 292.647
+offset_top = -62.2306
+offset_bottom = 62.2306
+pivot_offset = Vector2(0.0, 62.23065)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 0
+
+[node name="_imgMilestone" type="TextureRect" parent="_layout"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0.497
+anchor_bottom = 0.497
+offset_left = 121
+offset_right = 399
+offset_top = -73
+offset_bottom = 73
+pivot_offset = Vector2(139.0, 73.0)
+texture = ExtResource("744")
+expand_mode = 1
+mouse_filter = 0
+
+[node name="_imgItem" type="TextureRect" parent="_layout/_imgMilestone"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.6764
+anchor_bottom = 0.6764
+offset_left = -35
+offset_right = 35
+offset_top = -70
+offset_bottom = -0
+pivot_offset = Vector2(35.0, 70.0)
+texture = ExtResource("745")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(1.2, 1.2)
+
+[node name="_txtItemAmount" type="Label" parent="_layout/_imgMilestone"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.6302
+anchor_bottom = 0.6302
+offset_left = -90.7953
+offset_right = 90.7953
+offset_top = -25.5
+offset_bottom = 25.5
+pivot_offset = Vector2(90.7953, 25.5)
+text = "7 Ngay"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+label_settings = SubResource("LabelSettings_2")
+mouse_filter = 2
+
+[node name="_imgCheck" type="TextureRect" parent="_layout/_imgMilestone"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.4863
+anchor_bottom = 0.4863
+offset_left = -139
+offset_right = 139
+offset_top = -71
+offset_bottom = 71
+pivot_offset = Vector2(139.0, 71.0)
+texture = ExtResource("746")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="_txtClaimed" type="Label" parent="_layout/_imgMilestone/_imgCheck"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.45
+anchor_bottom = 0.45
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_3")
+mouse_filter = 2
+visible = false
+
+[node name="_imgIconCheck" type="TextureRect" parent="_layout/_imgMilestone/_imgCheck"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.3929
+anchor_bottom = 0.3929
+offset_left = -37.5
+offset_right = 37.5
+offset_top = -36.5
+offset_bottom = 36.5
+pivot_offset = Vector2(37.5, 36.5)
+texture = ExtResource("747")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgClaim" type="TextureRect" parent="_layout/_imgMilestone"]
+anchor_left = 0.496
+anchor_right = 0.496
+anchor_top = 0.9489
+anchor_bottom = 0.9489
+offset_left = -92
+offset_right = 92
+offset_top = -38.5
+offset_bottom = 38.5
+pivot_offset = Vector2(92.0, 38.5)
+texture = ExtResource("47")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+scale = Vector2(0.7, 0.7)
+
+[node name="_txtClaim" type="Label" parent="_layout/_imgMilestone/_imgClaim"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.4
+anchor_bottom = 0.4
+offset_left = -82
+offset_right = 82
+offset_top = -23.5
+offset_bottom = 23.5
+pivot_offset = Vector2(82.0, 23.5)
+text = "TXT_CLAIM"
+metadata/localize_key = true
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_4")
+mouse_filter = 2
+
+[node name="_imgTokenBg" type="TextureRect" parent="_layout"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -37
+offset_right = 37
+offset_top = -37
+offset_bottom = 37
+pivot_offset = Vector2(37.0, 37.0)
+texture = ExtResource("748")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgToken" type="TextureRect" parent="_layout/_imgTokenBg"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.45
+anchor_bottom = 0.45
+offset_left = -28.5
+offset_right = 28.5
+offset_top = -28
+offset_bottom = 28
+pivot_offset = Vector2(28.5, 28.0)
+texture = ExtResource("738")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.8, 0.8)
+
+[node name="_txtToken" type="Label" parent="_layout/_imgTokenBg"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.8108
+anchor_bottom = 0.8108
+offset_left = -29.5
+offset_right = 29.5
+offset_top = -19.5
+offset_bottom = 19.5
+pivot_offset = Vector2(29.5, 19.5)
+text = "7.500"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_5")
+mouse_filter = 2

@@ -1,0 +1,86 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/vip/vip_board.png.tres" id="3235"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/vip/vip_board_shadow.png.tres" id="3236"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1"]
+font = ExtResource("9")
+font_size = 20
+font_color = Color(1, 1, 0, 1)
+outline_size = 6
+outline_color = Color(0.60784, 0.16078, 0.023529, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font = ExtResource("9")
+font_size = 20
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_imgBox" type="TextureRect" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -240
+offset_right = 240
+offset_top = -50
+offset_bottom = 50
+pivot_offset = Vector2(240.0, 50.0)
+texture = ExtResource("3235")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgShadow" type="TextureRect" parent="_imgBox"]
+anchor_left = 0.6711
+anchor_right = 0.6711
+anchor_top = 0.4831
+anchor_bottom = 0.4831
+offset_left = -150
+offset_right = 150
+offset_top = -42
+offset_bottom = 42
+pivot_offset = Vector2(150.0, 42.0)
+texture = ExtResource("3236")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtVip" type="Label" parent="_imgBox"]
+anchor_left = 0.6743
+anchor_right = 0.6743
+anchor_top = 0.225
+anchor_bottom = 0.225
+offset_left = -58.5
+offset_right = 58.5
+offset_top = -16
+offset_bottom = 16
+pivot_offset = Vector2(58.5, 16.0)
+text = "Quyen loi VIP"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_1")
+mouse_filter = 2
+
+[node name="_txtNote" type="Label" parent="_imgBox"]
+anchor_left = 0.3904
+anchor_right = 0.3904
+anchor_top = 0.5957
+anchor_bottom = 0.5957
+offset_left = 0
+offset_right = 151
+offset_top = -14
+offset_bottom = 14
+pivot_offset = Vector2(0.0, 14.0)
+text = "+ 500% qua Mo So"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 1
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_2")
+mouse_filter = 2

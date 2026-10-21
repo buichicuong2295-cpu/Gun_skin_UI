@@ -1,0 +1,115 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/common_gold.png.tres" id="65"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/glow/penalty_light_circle.png.tres" id="1243"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_frame_circle.png.tres" id="3185"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/wheel/PinballGrandReward.png.tres" id="3287"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font = ExtResource("2")
+font_size = 26
+font_color = Color(1, 1, 0, 1)
+outline_size = 6
+outline_color = Color(0.094118, 0.094118, 0.094118, 1)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_layoutRoot" type="Panel" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -25
+offset_right = 25
+offset_top = -25
+offset_bottom = 25
+pivot_offset = Vector2(25.0, 25.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 2
+
+[node name="_imgLight" type="TextureRect" parent="_layoutRoot"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -179
+offset_right = 179
+offset_top = -179
+offset_bottom = 179
+pivot_offset = Vector2(179.0, 179.0)
+texture = ExtResource("1243")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+scale = Vector2(0.27, 0.27)
+
+[node name="_imgGrandRewardBg" type="TextureRect" parent="_layoutRoot"]
+anchor_left = 0.5502
+anchor_right = 0.5502
+anchor_top = 0.5657
+anchor_bottom = 0.5657
+offset_left = -32.5
+offset_right = 32.5
+offset_top = -32.5
+offset_bottom = 32.5
+pivot_offset = Vector2(32.5, 32.5)
+texture = ExtResource("3287")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="_imgBg" type="TextureRect" parent="_layoutRoot"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(25.0, 25.0)
+texture = ExtResource("3185")
+expand_mode = 1
+modulate = Color(0.56471, 0.93333, 0.56471, 1)
+mouse_filter = 2
+visible = false
+
+[node name="_imgIcon" type="TextureRect" parent="_layoutRoot"]
+anchor_left = 0.01
+anchor_right = 1.01
+anchor_top = -0.04
+anchor_bottom = 0.96
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(25.0, 25.0)
+texture = ExtResource("65")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtAmount" type="Label" parent="_layoutRoot"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -22
+offset_right = 22
+offset_top = -16.5099
+offset_bottom = 23.4901
+pivot_offset = Vector2(22.0, 20.0)
+text = "10K"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_2")
+mouse_filter = 2

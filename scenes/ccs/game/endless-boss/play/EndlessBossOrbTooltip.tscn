@@ -1,0 +1,114 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="21"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-play/pause/frame_info.png.tres" id="216"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-play/pause/line2.png.tres" id="217"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font = ExtResource("21")
+font_size = 24
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 1
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(0.0, 1.0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3"]
+font = ExtResource("21")
+font_size = 22
+font_color = Color(0.2549, 0.3098, 0.54902, 1)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_layoutRoot" type="Panel" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -186.5
+offset_right = 186.5
+offset_top = -70
+offset_bottom = 70
+pivot_offset = Vector2(186.5, 70.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 2
+
+[node name="_imgBgr" type="TextureRect" parent="_layoutRoot"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -195
+offset_right = 195
+offset_top = -73.5
+offset_bottom = 73.5
+pivot_offset = Vector2(195.0, 73.5)
+texture = ExtResource("216")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgLine" type="TextureRect" parent="_layoutRoot/_imgBgr"]
+anchor_left = 0.3131
+anchor_right = 0.3131
+anchor_top = 0.2839
+anchor_bottom = 0.2839
+offset_left = 0
+offset_right = 257.367
+offset_top = -1.5
+offset_bottom = 1.5
+pivot_offset = Vector2(0.0, 1.5)
+texture = ExtResource("217")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtName" type="Label" parent="_layoutRoot/_imgBgr"]
+anchor_left = 0.32
+anchor_right = 0.32
+anchor_top = 0.14
+anchor_bottom = 0.14
+offset_left = 0
+offset_right = 181
+offset_top = -17.5
+offset_bottom = 17.5
+pivot_offset = Vector2(0.0, 17.5)
+text = "Quả cầu tấn công"
+vertical_alignment = 1
+grow_horizontal = 1
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_2")
+mouse_filter = 2
+
+[node name="_txtDesc" type="Label" parent="_layoutRoot/_imgBgr"]
+anchor_left = 0.312
+anchor_right = 0.312
+anchor_top = 0.3036
+anchor_bottom = 0.3036
+offset_left = 0
+offset_right = 261.373
+offset_top = -0
+offset_bottom = 89.6277
+text = "+50% Công"
+metadata/html_text = true
+metadata/html_wrap = true
+clip_text = true
+autowrap_mode = 3
+label_settings = SubResource("LabelSettings_3")
+mouse_filter = 2
+
+[node name="_nodeOrb" type="Control" parent="_layoutRoot/_imgBgr"]
+anchor_left = 0.17
+anchor_right = 0.17
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2

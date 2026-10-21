@@ -1,0 +1,96 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/glow/green_circle_glow_2.png.tres" id="1"]
+
+[node name="Layer" type="Control"]
+offset_right = 141
+offset_bottom = 411
+mouse_filter = 2
+
+[node name="tien_ca_hong" type="TextureRect" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -70.5
+offset_right = 70.5
+offset_top = -205.5
+offset_bottom = 205.5
+pivot_offset = Vector2(70.5, 205.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="circle_0_0" type="TextureRect" parent="tien_ca_hong"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -104.669
+offset_right = 245.331
+offset_top = -458.984
+offset_bottom = -108.984
+pivot_offset = Vector2(175.0, 175.0)
+texture = ExtResource("1")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.25, 0.25)
+
+[node name="circle_0_1" type="TextureRect" parent="tien_ca_hong"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -80.4911
+offset_right = 219.509
+offset_top = -348.26
+offset_bottom = -48.2605
+pivot_offset = Vector2(150.0, 150.0)
+texture = ExtResource("1")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.25, 0.25)
+
+[node name="circle_0_1_0_0" type="TextureRect" parent="tien_ca_hong"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -49.4673
+offset_right = 200.533
+offset_top = -253.754
+offset_bottom = -3.7543
+pivot_offset = Vector2(125.0, 125.0)
+texture = ExtResource("1")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.25, 0.25)
+
+[node name="circle_0_1_0" type="TextureRect" parent="tien_ca_hong"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -73.7795
+offset_right = 226.221
+offset_top = -203.608
+offset_bottom = 96.3925
+pivot_offset = Vector2(150.0, 150.0)
+texture = ExtResource("1")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.25, 0.25)
+
+[node name="circle_0" type="TextureRect" parent="tien_ca_hong"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -78.9811
+offset_right = 221.019
+offset_top = -513.823
+offset_bottom = -213.823
+pivot_offset = Vector2(150.0, 150.0)
+texture = ExtResource("1")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.25, 0.25)

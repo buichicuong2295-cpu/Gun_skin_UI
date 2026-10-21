@@ -1,0 +1,117 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/wheel-boss/WheelBossGoldBar.png.tres" id="2703"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/wheel-boss/WheelBossArrow.png.tres" id="2704"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/glow/animation_glow_01.png.tres" id="3305"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2"]
+bg_color = Color(1, 1, 1, 0)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_imgGlow" type="TextureRect" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -250.625
+offset_right = 250.375
+offset_top = -237.596
+offset_bottom = 263.404
+pivot_offset = Vector2(251.20139999999998, 239.6784)
+texture = ExtResource("3305")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_root" type="Control" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_nodeReward" type="Control" parent="_root"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -230
+offset_bottom = -230
+mouse_filter = 2
+
+[node name="_imgRewardBg" type="NinePatchRect" parent="_root/_nodeReward"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -232.01
+offset_right = 232.01
+offset_top = -78.4998
+offset_bottom = 78.5002
+pivot_offset = Vector2(232.01005, 78.5)
+texture = ExtResource("2703")
+mouse_filter = 2
+
+[node name="_layoutContainer" type="Panel" parent="_root"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -189
+offset_right = 189
+offset_top = -200.5
+offset_bottom = 200.5
+pivot_offset = Vector2(189.0, 200.5)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 2
+
+[node name="_nodeItemsControl" type="Control" parent="_root/_layoutContainer"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -189
+offset_bottom = -189
+mouse_filter = 2
+
+[node name="_imgBorder" type="TextureRect" parent="_root/_layoutContainer"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -189
+offset_right = 189
+offset_top = -401
+offset_bottom = -0
+pivot_offset = Vector2(189.0, 401.0)
+texture = ExtResource("2704")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_layoutNeedle" type="Panel" parent="_root/_layoutContainer"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0
+anchor_bottom = 0
+offset_left = -10
+offset_right = 10
+offset_top = -10
+offset_bottom = 10
+pivot_offset = Vector2(10.0, 10.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_2")
+mouse_filter = 2

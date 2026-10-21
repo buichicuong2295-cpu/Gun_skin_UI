@@ -1,0 +1,488 @@
+[gd_scene load_steps=20 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/common_diamond.png.tres" id="33"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_orange.png.tres" id="47"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event29-forest/event29_bg_wall.png.tres" id="1506"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event29-forest/event29_pedestal.png.tres" id="1507"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event29-forest/event29_gift_fx.png.tres" id="1508"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event29-forest/event29_bg_text_violet.png.tres" id="1509"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event29-forest/event29_lock.png.tres" id="1510"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event29-forest/event29_final_slot.png.tres" id="1511"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event29-forest/event29_progress_bar_milestone_final.png.tres" id="1512"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/event29_token_0.png.tres" id="1513"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-0-vn/txt_event29_title.png.tres" id="1514"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font = ExtResource("9")
+font_size = 38
+outline_size = 9
+outline_color = Color(0.52941, 0.039216, 0.28235, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3"]
+font = ExtResource("9")
+font_size = 34
+outline_size = 9
+outline_color = Color(0.52941, 0.039216, 0.28235, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_4"]
+font = ExtResource("9")
+font_size = 34
+font_color = Color(0.59608, 0.058824, 0.058824, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_5"]
+font = ExtResource("9")
+font_size = 32
+outline_size = 6
+outline_color = Color(0.047059, 0.35686, 0.19216, 1)
+
+[sub_resource type="Animation" id="Anim_0"]
+resource_name = "default"
+length = 6.0024
+loop_mode = 0
+step = 0.20008
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("_layout/_imgWall/_imgPedestal/_imgGlow1:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3.0012, 6.0024),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(62, -100.5), Vector2(62, -100.5), Vector2(62, -100.5)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("_layout/_imgWall/_imgPedestal/_imgGlow1:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 3.0012, 6.0024),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1.2, 1.2), Vector2(1.2, 1.2), Vector2(1.2, 1.2)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("_layout/_imgWall/_imgPedestal/_imgGlow1:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 3.0012, 6.0024),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0, 6.2832, 0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("_layout/_imgWall/_imgPedestal/_imgGlow2:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 3.0012, 6.0024),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(62, -100.5), Vector2(62, -100.5), Vector2(62, -100.5)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("_layout/_imgWall/_imgPedestal/_imgGlow2:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 3.0012, 6.0024),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1.2, 1.2), Vector2(1.2, 1.2), Vector2(1.2, 1.2)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("_layout/_imgWall/_imgPedestal/_imgGlow2:rotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 3.0012, 6.0024),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0, -6.2832, 0]
+}
+
+[sub_resource type="Animation" id="Anim_1"]
+resource_name = "idle"
+length = 6.0024
+loop_mode = 0
+step = 0.20008
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("_layout/_imgWall/_imgPedestal/_imgGlow1:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3.0012, 6.0024),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(62, -100.5), Vector2(62, -100.5), Vector2(62, -100.5)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("_layout/_imgWall/_imgPedestal/_imgGlow1:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 3.0012, 6.0024),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1.2, 1.2), Vector2(1.2, 1.2), Vector2(1.2, 1.2)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("_layout/_imgWall/_imgPedestal/_imgGlow1:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 3.0012, 6.0024),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0, 6.2832, 0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("_layout/_imgWall/_imgPedestal/_imgGlow2:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 3.0012, 6.0024),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(62, -100.5), Vector2(62, -100.5), Vector2(62, -100.5)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("_layout/_imgWall/_imgPedestal/_imgGlow2:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 3.0012, 6.0024),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1.2, 1.2), Vector2(1.2, 1.2), Vector2(1.2, 1.2)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("_layout/_imgWall/_imgPedestal/_imgGlow2:rotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 3.0012, 6.0024),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0, -6.2832, 0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimLib_default"]
+_data = {
+"default": SubResource("Anim_0"),
+"idle": SubResource("Anim_1")
+}
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_layout" type="Panel" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -304.5
+offset_right = 304.5
+offset_top = -226.162
+offset_bottom = 224.838
+pivot_offset = Vector2(304.5, 225.5)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 0
+
+[node name="_imgWall" type="TextureRect" parent="_layout"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5974
+anchor_bottom = 0.5974
+offset_left = -230.5
+offset_right = 230.5
+offset_top = -95.5
+offset_bottom = 95.5
+pivot_offset = Vector2(230.5, 95.5)
+texture = ExtResource("1506")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgPedestal" type="TextureRect" parent="_layout/_imgWall"]
+anchor_left = 0.7099
+anchor_right = 0.7099
+anchor_top = 0.7253
+anchor_bottom = 0.7253
+offset_left = -208.202
+offset_right = 115.798
+offset_top = -59.2456
+offset_bottom = 43.7544
+pivot_offset = Vector2(208.20239999999998, 59.245599999999996)
+texture = ExtResource("1507")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgGlow1" type="TextureRect" parent="_layout/_imgWall/_imgPedestal"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0
+anchor_bottom = 0
+offset_left = -100
+offset_right = 100
+offset_top = -100.5
+offset_bottom = 100.5
+pivot_offset = Vector2(100.0, 100.5)
+texture = ExtResource("1508")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(1.2, 1.2)
+
+[node name="_imgGlow2" type="TextureRect" parent="_layout/_imgWall/_imgPedestal"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0
+anchor_bottom = 0
+offset_left = -100
+offset_right = 100
+offset_top = -100.5
+offset_bottom = 100.5
+pivot_offset = Vector2(100.0, 100.5)
+texture = ExtResource("1508")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(1.2, 1.2)
+
+[node name="_imgAmountBg" type="TextureRect" parent="_layout/_imgWall/_imgPedestal"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -168
+offset_right = 168
+offset_top = -57.6582
+offset_bottom = -14.6582
+pivot_offset = Vector2(168.0, 21.5)
+texture = ExtResource("1509")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtItemAmount" type="Label" parent="_layout/_imgWall/_imgPedestal/_imgAmountBg"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.45
+anchor_bottom = 0.45
+offset_left = -96.5
+offset_right = 96.5
+offset_top = -29.5
+offset_bottom = 29.5
+pivot_offset = Vector2(96.5, 29.5)
+text = "x60.000.000"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_2")
+mouse_filter = 2
+
+[node name="_imgCheck" type="TextureRect" parent="_layout/_imgWall/_imgPedestal"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -168
+offset_right = 168
+offset_top = -57.5
+offset_bottom = -14.5
+pivot_offset = Vector2(168.0, 21.5)
+texture = ExtResource("1509")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="_txtClaimed" type="Label" parent="_layout/_imgWall/_imgPedestal/_imgCheck"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.4267
+anchor_bottom = 0.4267
+offset_left = -145
+offset_right = 145
+offset_top = -26.5
+offset_bottom = 26.5
+pivot_offset = Vector2(145.0, 26.5)
+text = "daily_received_text"
+metadata/localize_key = true
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_3")
+mouse_filter = 2
+
+[node name="_imgItem" type="TextureRect" parent="_layout/_imgWall/_imgPedestal"]
+anchor_left = 0.506
+anchor_right = 0.506
+anchor_top = -0.073
+anchor_bottom = -0.073
+offset_left = -50
+offset_right = 50
+offset_top = -50
+offset_bottom = 50
+pivot_offset = Vector2(50.0, 50.0)
+texture = ExtResource("33")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgLock" type="TextureRect" parent="_layout/_imgWall"]
+anchor_left = 0.8892
+anchor_right = 0.8892
+anchor_top = 0.8594
+anchor_bottom = 0.8594
+offset_left = -24.5
+offset_right = 24.5
+offset_top = -32.5
+offset_bottom = 32.5
+pivot_offset = Vector2(24.5, 32.5)
+texture = ExtResource("1510")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+scale = Vector2(0.8, 0.8)
+rotation = 0.19700403909375003
+
+[node name="_imgMilestone" type="TextureRect" parent="_layout"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -304.5
+offset_right = 304.5
+offset_top = -225.5
+offset_bottom = 225.5
+pivot_offset = Vector2(304.5, 225.5)
+texture = ExtResource("1511")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgClaim" type="TextureRect" parent="_layout"]
+anchor_left = 0.6
+anchor_right = 0.6
+anchor_top = 0.8936
+anchor_bottom = 0.8936
+offset_left = -92
+offset_right = 92
+offset_top = -38.5
+offset_bottom = 38.5
+pivot_offset = Vector2(92.0, 38.5)
+texture = ExtResource("47")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtClaim" type="Label" parent="_layout/_imgClaim"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.4
+anchor_bottom = 0.4
+offset_left = -82
+offset_right = 82
+offset_top = -23.5
+offset_bottom = 23.5
+pivot_offset = Vector2(82.0, 23.5)
+text = "TXT_CLAIM"
+metadata/localize_key = true
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_4")
+mouse_filter = 2
+
+[node name="_imgTokenBg" type="TextureRect" parent="_layout"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0.6976
+anchor_bottom = 0.6976
+offset_left = 24.0002
+offset_right = 157
+offset_top = -67
+offset_bottom = 67
+pivot_offset = Vector2(0.0, 67.0)
+texture = ExtResource("1512")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgToken" type="TextureRect" parent="_layout/_imgTokenBg"]
+anchor_left = 0.5467
+anchor_right = 0.5467
+anchor_top = 0.4387
+anchor_bottom = 0.4387
+offset_left = -34
+offset_right = 34
+offset_top = -48.5
+offset_bottom = 48.5
+pivot_offset = Vector2(34.0, 48.5)
+texture = ExtResource("1513")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtToken" type="Label" parent="_layout/_imgTokenBg"]
+anchor_left = 0.4899
+anchor_right = 0.4899
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -38
+offset_right = 38
+offset_top = -65.1348
+offset_bottom = -16.1348
+pivot_offset = Vector2(38.0, 24.5)
+text = "7.500"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_5")
+mouse_filter = 2
+
+[node name="_imgTitle" type="TextureRect" parent="_layout"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.3443
+anchor_bottom = 0.3443
+offset_left = -163
+offset_right = 163
+offset_top = -24.5
+offset_bottom = 24.5
+pivot_offset = Vector2(163.0, 24.5)
+texture = ExtResource("1514")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimLib_default")
+}

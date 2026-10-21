@@ -1,0 +1,497 @@
+[gd_scene load_steps=23 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_elipse_yellow.png.tres" id="984"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_elipse_yellow_disable.png.tres" id="985"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/freemode/frames/interact/interact_frame_3.png.tres" id="1927"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/freemode/frames/interact/interact_frame_2.png.tres" id="1928"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/freemode/frames/interact/interact_frame_1.png.tres" id="1929"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/freemode/frames/interact/interact_frame_vip.png.tres" id="1930"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/freemode/frames/interact/interact_frame_VIP_glow.png.tres" id="1931"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/guild_badge_6.png.tres" id="1932"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-0/Guild_Medal_6_1.png.tres" id="1933"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/freemode/frames/interact/interact_frame_ngoaitrang2.png.tres" id="1934"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/freemode/frames/interact/interact_line.png.tres" id="1935"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/freemode/frames/interact/interact_frame_ngoaitrang1.png.tres" id="1936"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/freemode/frames/interact/interact_frame_medal.png.tres" id="1937"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font = ExtResource("9")
+font_size = 20
+outline_size = 1
+outline_color = Color(0, 0.61569, 1, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3"]
+font = ExtResource("9")
+font_size = 38
+outline_size = 6
+outline_color = Color(1, 0, 0.84706, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_4"]
+font = ExtResource("9")
+font_size = 20
+outline_size = 1
+outline_color = Color(0, 0.61569, 1, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_5"]
+font = ExtResource("9")
+font_size = 28
+font_color = Color(0.64706, 0.16471, 0.16471, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_6"]
+font = ExtResource("9")
+font_size = 28
+font_color = Color(0.64706, 0.16471, 0.16471, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_7"]
+font = ExtResource("9")
+font_size = 23
+outline_size = 6
+outline_color = Color(0.10196, 0.10196, 0.10196, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_8"]
+font = ExtResource("9")
+font_size = 23
+outline_size = 6
+outline_color = Color(0.10196, 0.10196, 0.10196, 1)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_scrollView" type="ScrollContainer" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -257.5
+offset_right = 257.5
+offset_top = -0
+offset_bottom = 457
+pivot_offset = Vector2(257.5, 0.0)
+clip_contents = true
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 1
+mouse_filter = 0
+
+[node name="_scrollView_Content" type="Control" parent="_scrollView"]
+custom_minimum_size = Vector2(515, 457)
+
+[node name="_pnl" type="Panel" parent="_scrollView/_scrollView_Content"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(257.5, 0.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 0
+
+[node name="_imgBaseRebornGuild" type="NinePatchRect" parent="_scrollView/_scrollView_Content/_pnl"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0
+anchor_bottom = 0
+offset_left = -254.965
+offset_right = 253.035
+offset_top = -0
+offset_bottom = 206
+pivot_offset = Vector2(254.9652, 0.0)
+texture = ExtResource("1927")
+patch_margin_left = 47
+patch_margin_right = 47
+patch_margin_top = 20
+patch_margin_bottom = 20
+mouse_filter = 2
+
+[node name="_imgBaseReborn" type="TextureRect" parent="_scrollView/_scrollView_Content/_pnl/_imgBaseRebornGuild"]
+anchor_left = 0.4839
+anchor_right = 0.4839
+anchor_top = 0.52
+anchor_bottom = 0.52
+offset_left = -67.5
+offset_right = 67.5
+offset_top = -76
+offset_bottom = 76
+pivot_offset = Vector2(67.5, 76.0)
+texture = ExtResource("1928")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtReborn" type="Label" parent="_scrollView/_scrollView_Content/_pnl/_imgBaseRebornGuild/_imgBaseReborn"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.1
+anchor_bottom = 0.1
+offset_left = -31.5
+offset_right = 31.5
+offset_top = -15
+offset_bottom = 15
+pivot_offset = Vector2(31.5, 15.0)
+text = "txt_reborn"
+metadata/localize_key = true
+horizontal_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_2")
+mouse_filter = 2
+
+[node name="_imgBaseVIP" type="NinePatchRect" parent="_scrollView/_scrollView_Content/_pnl/_imgBaseRebornGuild"]
+anchor_left = 0.18
+anchor_right = 0.18
+anchor_top = 0.52
+anchor_bottom = 0.52
+offset_left = -73.5
+offset_right = 73.5
+offset_top = -76
+offset_bottom = 76
+pivot_offset = Vector2(73.5, 76.0)
+texture = ExtResource("1929")
+patch_margin_left = 47
+patch_margin_right = 47
+patch_margin_top = 20
+patch_margin_bottom = 20
+mouse_filter = 2
+
+[node name="Image_39" type="TextureRect" parent="_scrollView/_scrollView_Content/_pnl/_imgBaseRebornGuild/_imgBaseVIP"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -80.5
+offset_right = 80.5
+offset_top = -80.5
+offset_bottom = 80.5
+pivot_offset = Vector2(80.5, 80.5)
+texture = ExtResource("1930")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgVIPGlow" type="TextureRect" parent="_scrollView/_scrollView_Content/_pnl/_imgBaseRebornGuild/_imgBaseVIP"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -81.5
+offset_right = 81.5
+offset_top = -81.5
+offset_bottom = 81.5
+pivot_offset = Vector2(81.5, 81.5)
+texture = ExtResource("1931")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtVIP" type="Label" parent="_scrollView/_scrollView_Content/_pnl/_imgBaseRebornGuild/_imgBaseVIP"]
+anchor_left = 0.2918
+anchor_right = 0.2918
+anchor_top = 0.4863
+anchor_bottom = 0.4863
+offset_left = -30.5
+offset_right = 30.5
+offset_top = -28.5
+offset_bottom = 28.5
+pivot_offset = Vector2(30.5, 28.5)
+text = "VIP"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_3")
+mouse_filter = 2
+
+[node name="_vip1" type="Control" parent="_scrollView/_scrollView_Content/_pnl/_imgBaseRebornGuild/_imgBaseVIP"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.1302
+anchor_bottom = 0.1302
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_vip2" type="Control" parent="_scrollView/_scrollView_Content/_pnl/_imgBaseRebornGuild/_imgBaseVIP"]
+anchor_left = 0.87
+anchor_right = 0.87
+anchor_top = 0.5103
+anchor_bottom = 0.5103
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_vip3" type="Control" parent="_scrollView/_scrollView_Content/_pnl/_imgBaseRebornGuild/_imgBaseVIP"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.87
+anchor_bottom = 0.87
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_imgBaseGuild" type="NinePatchRect" parent="_scrollView/_scrollView_Content/_pnl/_imgBaseRebornGuild"]
+anchor_left = 0.8041
+anchor_right = 0.8041
+anchor_top = 0.52
+anchor_bottom = 0.52
+offset_left = -82.5
+offset_right = 82.5
+offset_top = -76
+offset_bottom = 76
+pivot_offset = Vector2(82.5, 76.0)
+texture = ExtResource("1928")
+patch_margin_left = 67
+patch_margin_right = 7
+patch_margin_top = 20
+patch_margin_bottom = 20
+mouse_filter = 2
+
+[node name="_txtGuild" type="Label" parent="_scrollView/_scrollView_Content/_pnl/_imgBaseRebornGuild/_imgBaseGuild"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.1
+anchor_bottom = 0.1
+offset_left = -23
+offset_right = 23
+offset_top = -15
+offset_bottom = 15
+pivot_offset = Vector2(23.0, 15.0)
+text = "txt_guild"
+metadata/localize_key = true
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_4")
+mouse_filter = 2
+
+[node name="_imgGuildBadge" type="TextureRect" parent="_scrollView/_scrollView_Content/_pnl/_imgBaseRebornGuild/_imgBaseGuild"]
+anchor_left = 0.2743
+anchor_right = 0.2743
+anchor_top = 0.5843
+anchor_bottom = 0.5843
+offset_left = -47
+offset_right = 47
+offset_top = -37
+offset_bottom = 37
+pivot_offset = Vector2(47.0, 37.0)
+texture = ExtResource("1932")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.8, 0.8)
+
+[node name="_imgGuildRank" type="TextureRect" parent="_scrollView/_scrollView_Content/_pnl/_imgBaseRebornGuild/_imgBaseGuild"]
+anchor_left = 0.75
+anchor_right = 0.75
+anchor_top = 0.5443
+anchor_bottom = 0.5443
+offset_left = -62.5
+offset_right = 62.5
+offset_top = -63.5
+offset_bottom = 63.5
+pivot_offset = Vector2(62.5, 63.5)
+texture = ExtResource("1933")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.5, 0.5)
+
+[node name="_btnJoinGuild" type="TextureButton" parent="_scrollView/_scrollView_Content/_pnl/_imgBaseRebornGuild/_imgBaseGuild"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -92.5
+offset_right = 92.5
+offset_top = -31.5
+offset_bottom = 31.5
+pivot_offset = Vector2(92.5, 31.5)
+texture_normal = ExtResource("984")
+texture_pressed = ExtResource("984")
+texture_disabled = ExtResource("985")
+ignore_texture_size = true
+stretch_mode = 0
+mouse_filter = 0
+visible = false
+scale = Vector2(0.6, 0.6)
+
+[node name="_txtJoinGuild" type="Label" parent="_scrollView/_scrollView_Content/_pnl/_imgBaseRebornGuild/_imgBaseGuild/_btnJoinGuild"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.45
+anchor_bottom = 0.45
+offset_left = -102.5
+offset_right = 102.5
+offset_top = -19.5
+offset_bottom = 19.5
+pivot_offset = Vector2(102.5, 19.5)
+text = "txt_guild_join_request"
+metadata/localize_key = true
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_5")
+mouse_filter = 2
+
+[node name="_btnInviteGuild" type="TextureButton" parent="_scrollView/_scrollView_Content/_pnl/_imgBaseRebornGuild/_imgBaseGuild"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -92.5
+offset_right = 92.5
+offset_top = -31.5
+offset_bottom = 31.5
+pivot_offset = Vector2(92.5, 31.5)
+texture_normal = ExtResource("984")
+texture_pressed = ExtResource("984")
+texture_disabled = ExtResource("985")
+ignore_texture_size = true
+stretch_mode = 0
+mouse_filter = 0
+visible = false
+scale = Vector2(0.6, 0.6)
+
+[node name="_txtInviteGuild" type="Label" parent="_scrollView/_scrollView_Content/_pnl/_imgBaseRebornGuild/_imgBaseGuild/_btnInviteGuild"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.45
+anchor_bottom = 0.45
+offset_left = -65
+offset_right = 65
+offset_top = -19.5
+offset_bottom = 19.5
+pivot_offset = Vector2(65.0, 19.5)
+text = "txt_invite_guild"
+metadata/localize_key = true
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_6")
+mouse_filter = 2
+
+[node name="_imgFrameSkin" type="NinePatchRect" parent="_scrollView/_scrollView_Content/_pnl"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.84
+anchor_bottom = 0.84
+offset_left = -252.5
+offset_right = 252.5
+offset_top = -0
+offset_bottom = 380
+pivot_offset = Vector2(252.5, 0.0)
+texture = ExtResource("1934")
+patch_margin_left = 159
+patch_margin_right = 132
+patch_margin_top = 133
+patch_margin_bottom = 114
+mouse_filter = 2
+
+[node name="_imgLine1" type="TextureRect" parent="_scrollView/_scrollView_Content/_pnl/_imgFrameSkin"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = -0.135
+anchor_bottom = -0.135
+offset_left = -215
+offset_right = 215
+offset_top = -9.5
+offset_bottom = 9.5
+pivot_offset = Vector2(215.0, 9.5)
+texture = ExtResource("1935")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgFrameSkinTitle" type="TextureRect" parent="_scrollView/_scrollView_Content/_pnl/_imgFrameSkin"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = -0.03
+anchor_bottom = -0.03
+offset_left = -105
+offset_right = 105
+offset_top = -26.5
+offset_bottom = 26.5
+pivot_offset = Vector2(105.0, 26.5)
+texture = ExtResource("1936")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtSkin" type="Label" parent="_scrollView/_scrollView_Content/_pnl/_imgFrameSkin/_imgFrameSkinTitle"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.3889
+anchor_bottom = 0.3889
+offset_left = -51.5
+offset_right = 51.5
+offset_top = -18
+offset_bottom = 18
+pivot_offset = Vector2(51.5, 18.0)
+text = "TXT_SKIN"
+metadata/localize_key = true
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_7")
+mouse_filter = 2
+
+[node name="_imgFrameMedal" type="NinePatchRect" parent="_scrollView/_scrollView_Content/_pnl"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.78
+anchor_bottom = 0.78
+offset_left = -236
+offset_right = 236
+offset_top = -0
+offset_bottom = 271
+pivot_offset = Vector2(236.0, 0.0)
+texture = ExtResource("1937")
+patch_margin_left = 106
+patch_margin_right = 106
+patch_margin_top = 54
+patch_margin_bottom = 19
+mouse_filter = 2
+
+[node name="_txtMedal" type="Label" parent="_scrollView/_scrollView_Content/_pnl/_imgFrameMedal"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.0724
+anchor_bottom = 0.0724
+offset_left = -59
+offset_right = 59
+offset_top = -18
+offset_bottom = 18
+pivot_offset = Vector2(59.0, 18.0)
+text = "TXT_MEDAL"
+metadata/localize_key = true
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_8")
+mouse_filter = 2
+
+[node name="_imgLine2" type="TextureRect" parent="_scrollView/_scrollView_Content/_pnl/_imgFrameMedal"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = -0.0837
+anchor_bottom = -0.0837
+offset_left = -215
+offset_right = 215
+offset_top = -9.5
+offset_bottom = 9.5
+pivot_offset = Vector2(215.0, 9.5)
+texture = ExtResource("1935")
+expand_mode = 1
+mouse_filter = 2

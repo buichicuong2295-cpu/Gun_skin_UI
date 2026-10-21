@@ -1,0 +1,118 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/Box_Info_01.png.tres" id="21"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/Box_Info_02.png.tres" id="22"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1"]
+font = ExtResource("2")
+font_size = 20
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font = ExtResource("2")
+font_size = 17
+
+[sub_resource type="LabelSettings" id="LabelSettings_3"]
+font = ExtResource("2")
+font_size = 17
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_imgBackground" type="TextureRect" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -144.5
+offset_right = 144.5
+offset_top = -69
+offset_bottom = 69
+pivot_offset = Vector2(144.5, 69.0)
+texture = ExtResource("21")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgItem" type="TextureRect" parent="_imgBackground"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 20
+offset_right = 120
+offset_top = -119
+offset_bottom = -19
+pivot_offset = Vector2(50.0, 50.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_labelItemName" type="Label" parent="_imgBackground"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 154.5
+offset_right = 255.5
+offset_top = -135
+offset_bottom = -105
+pivot_offset = Vector2(50.5, 15.0)
+text = "Label Name"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_1")
+mouse_filter = 2
+
+[node name="_labelDescription" type="Label" parent="_imgBackground"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 124.551
+offset_right = 286.551
+offset_top = -111.484
+offset_bottom = -39.8518
+pivot_offset = Vector2(81.0, 35.8161)
+text = "Label Description\nLabel Description"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+autowrap_mode = 3
+label_settings = SubResource("LabelSettings_2")
+mouse_filter = 2
+
+[node name="_imgBackgroundDay" type="TextureRect" parent="_imgBackground"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 149
+offset_right = 261
+offset_top = -43.9209
+offset_bottom = 1.0791
+pivot_offset = Vector2(56.0, 22.5)
+texture = ExtResource("22")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_labelDay" type="Label" parent="_imgBackground/_imgBackgroundDay"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 22
+offset_right = 90
+offset_top = -39
+offset_bottom = -15
+pivot_offset = Vector2(34.0, 12.0)
+text = "+10 ngày"
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_3")
+mouse_filter = 2

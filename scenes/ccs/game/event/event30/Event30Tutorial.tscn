@@ -1,0 +1,466 @@
+[gd_scene load_steps=23 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_orange.png.tres" id="106"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30/event30_number_bg.png.tres" id="1564"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30/event30_guide_4.png.tres" id="1565"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30/event30_guide_3.png.tres" id="1566"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30/event30_guide_2.png.tres" id="1567"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30/event30_guide_1.png.tres" id="1568"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30/event30_title_bar_2.png.tres" id="1569"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1"]
+font = ExtResource("9")
+font_size = 27
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font = ExtResource("9")
+font_size = 45
+font_color = Color(0.43922, 1, 0.79608, 1)
+outline_size = 6
+outline_color = Color(0.12157, 0.38431, 0.38824, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3"]
+font = ExtResource("9")
+font_size = 27
+
+[sub_resource type="LabelSettings" id="LabelSettings_4"]
+font = ExtResource("9")
+font_size = 45
+font_color = Color(0.43922, 1, 0.79608, 1)
+outline_size = 6
+outline_color = Color(0.12157, 0.38431, 0.38824, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_5"]
+font = ExtResource("9")
+font_size = 45
+font_color = Color(0.43922, 1, 0.79608, 1)
+outline_size = 6
+outline_color = Color(0.12157, 0.38431, 0.38824, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_6"]
+font = ExtResource("9")
+font_size = 27
+
+[sub_resource type="LabelSettings" id="LabelSettings_7"]
+font = ExtResource("9")
+font_size = 45
+font_color = Color(0.43922, 1, 0.79608, 1)
+outline_size = 6
+outline_color = Color(0.12157, 0.38431, 0.38824, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_8"]
+font = ExtResource("9")
+font_size = 27
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_9"]
+texture = ExtResource("106")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_10"]
+texture = ExtResource("106")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_11"]
+texture = ExtResource("106")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_12"]
+texture = ExtResource("106")
+
+[sub_resource type="LabelSettings" id="LabelSettings_13"]
+font = ExtResource("9")
+font_size = 30
+outline_size = 9
+outline_color = Color(0.33725, 0.18431, 0.12157, 1)
+shadow_size = 1
+shadow_color = Color(0.33725, 0.18431, 0.12157, 1)
+shadow_offset = Vector2(0.0, 1.0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_14"]
+font = ExtResource("9")
+font_size = 50
+font_color = Color(0.43922, 1, 0.79608, 1)
+outline_size = 12
+outline_color = Color(0.12157, 0.38431, 0.38824, 1)
+
+[node name="Layer" type="Control"]
+offset_right = 640
+offset_bottom = 1136
+mouse_filter = 2
+
+[node name="_nodeStep_4" type="Control" parent="."]
+anchor_left = 0.1
+anchor_right = 0.1
+anchor_top = 0.76
+anchor_bottom = 0.76
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_txtStep_4" type="Label" parent="_nodeStep_4"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 60
+offset_right = 559.525
+offset_top = -11.389
+offset_bottom = 127.908
+pivot_offset = Vector2(249.76225, 69.6484)
+text = "Hoàn thành tat ca nhiem vu hoac Nap de nhan chia khoa"
+metadata/html_text = true
+metadata/html_wrap = true
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+autowrap_mode = 3
+label_settings = SubResource("LabelSettings_1")
+mouse_filter = 2
+
+[node name="_imgStep_4" type="TextureRect" parent="_nodeStep_4"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -45.711
+offset_right = 21.289
+offset_top = -62.3224
+offset_bottom = 5.6776
+pivot_offset = Vector2(35.711, 27.322400000000002)
+texture = ExtResource("1564")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Text_13" type="Label" parent="_nodeStep_4/_imgStep_4"]
+anchor_left = 0.4841
+anchor_right = 0.4841
+anchor_top = 0.4143
+anchor_bottom = 0.4143
+offset_left = -14.5
+offset_right = 14.5
+offset_top = -33.5
+offset_bottom = 33.5
+pivot_offset = Vector2(14.5, 33.5)
+text = "4"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_2")
+mouse_filter = 2
+
+[node name="Image_43" type="TextureRect" parent="_nodeStep_4"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 58.7837
+offset_right = 536.784
+offset_top = -119.278
+offset_bottom = 2.7225
+pivot_offset = Vector2(239.0, 61.0)
+texture = ExtResource("1565")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.9, 0.9)
+
+[node name="_nodeStep_3" type="Control" parent="."]
+anchor_left = 0.1
+anchor_right = 0.1
+anchor_top = 0.6
+anchor_bottom = 0.6
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_txtStep_3" type="Label" parent="_nodeStep_3"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 192.98
+offset_right = 561.613
+offset_top = -80.253
+offset_bottom = 32.2556
+pivot_offset = Vector2(184.31645, 56.2543)
+text = "Hoàn thành tat ca nhiem vu hoac Nap de nhan chia khoa"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+autowrap_mode = 3
+label_settings = SubResource("LabelSettings_3")
+mouse_filter = 2
+
+[node name="_imgStep3" type="TextureRect" parent="_nodeStep_3"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -12.6236
+offset_right = 208.376
+offset_top = -80.1789
+offset_bottom = 26.8211
+pivot_offset = Vector2(110.5, 53.5)
+texture = ExtResource("1566")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.7, 0.7)
+
+[node name="_imgStep_3" type="TextureRect" parent="_nodeStep_3"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -45.711
+offset_right = 21.289
+offset_top = -62.3224
+offset_bottom = 5.6776
+pivot_offset = Vector2(35.711, 27.322400000000002)
+texture = ExtResource("1564")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Text_13" type="Label" parent="_nodeStep_3/_imgStep_3"]
+anchor_left = 0.514
+anchor_right = 0.514
+anchor_top = 0.4143
+anchor_bottom = 0.4143
+offset_left = -13
+offset_right = 13
+offset_top = -33.5
+offset_bottom = 33.5
+pivot_offset = Vector2(13.0, 33.5)
+text = "3"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_4")
+mouse_filter = 2
+
+[node name="_nodeStep_2" type="Control" parent="."]
+anchor_left = 0.1
+anchor_right = 0.1
+anchor_top = 0.44
+anchor_bottom = 0.44
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_imgStep_2" type="TextureRect" parent="_nodeStep_2"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -45.711
+offset_right = 21.289
+offset_top = -63.4002
+offset_bottom = 4.5998
+pivot_offset = Vector2(35.711, 27.322400000000002)
+texture = ExtResource("1564")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Text_13" type="Label" parent="_nodeStep_2/_imgStep_2"]
+anchor_left = 0.4841
+anchor_right = 0.4841
+anchor_top = 0.4047
+anchor_bottom = 0.4047
+offset_left = -13
+offset_right = 13
+offset_top = -33.5
+offset_bottom = 33.5
+pivot_offset = Vector2(13.0, 33.5)
+text = "2"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_5")
+mouse_filter = 2
+
+[node name="_txtStep_2" type="Label" parent="_nodeStep_2"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 164.923
+offset_right = 560.749
+offset_top = -100.647
+offset_bottom = 19.2995
+pivot_offset = Vector2(197.913, 59.97345)
+text = "Hoàn thành tat ca nhiem vu hoac Nap de nhan chia khoa"
+metadata/html_text = true
+metadata/html_wrap = true
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+autowrap_mode = 3
+label_settings = SubResource("LabelSettings_6")
+mouse_filter = 2
+
+[node name="_imgStep_2" type="TextureRect" parent="_nodeStep_2"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -38.2317
+offset_right = 248.768
+offset_top = -181.344
+offset_bottom = 105.656
+pivot_offset = Vector2(143.5, 143.5)
+texture = ExtResource("1567")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.5, 0.5)
+
+[node name="_nodeStep_1" type="Control" parent="."]
+anchor_left = 0.1
+anchor_right = 0.1
+anchor_top = 0.26
+anchor_bottom = 0.26
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_imgStep_1" type="TextureRect" parent="_nodeStep_1"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -45.711
+offset_right = 21.289
+offset_top = -62.3224
+offset_bottom = 5.6776
+pivot_offset = Vector2(35.711, 27.322400000000002)
+texture = ExtResource("1564")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Text_13" type="Label" parent="_nodeStep_1/_imgStep_1"]
+anchor_left = 0.4204
+anchor_right = 0.4204
+anchor_top = 0.4573
+anchor_bottom = 0.4573
+offset_left = -7.896
+offset_right = 13.104
+offset_top = -36.9706
+offset_bottom = 30.0294
+pivot_offset = Vector2(7.896, 36.970600000000005)
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_7")
+mouse_filter = 2
+
+[node name="_txtStep_1" type="Label" parent="_nodeStep_1"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 160
+offset_right = 545.576
+offset_top = -89.3684
+offset_bottom = 50.3019
+pivot_offset = Vector2(192.78785, 69.83515)
+text = "Hoàn thành tat ca nhiem vu hoac Nap de nhan chia khoa"
+metadata/html_text = true
+metadata/html_wrap = true
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+autowrap_mode = 3
+label_settings = SubResource("LabelSettings_8")
+mouse_filter = 2
+
+[node name="_imgStep_1" type="TextureRect" parent="_nodeStep_1"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 52.9538
+offset_right = 144.954
+offset_top = -73.8276
+offset_bottom = 10.1724
+pivot_offset = Vector2(46.0, 42.0)
+texture = ExtResource("1568")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_btnOk" type="Button" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.9374
+anchor_bottom = 0.9374
+offset_left = -92
+offset_right = 92
+offset_top = -38.5
+offset_bottom = 38.5
+pivot_offset = Vector2(92.0, 38.5)
+theme_override_styles/normal = SubResource("StyleBoxTexture_9")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_10")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_11")
+theme_override_styles/hover = SubResource("StyleBoxTexture_12")
+mouse_filter = 0
+scale = Vector2(1.1, 1.1)
+
+[node name="_txtOk" type="Label" parent="_btnOk"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.4
+anchor_bottom = 0.4
+offset_left = -43.5
+offset_right = 43.5
+offset_top = -24
+offset_bottom = 24
+pivot_offset = Vector2(43.5, 24.0)
+text = "txt_ok"
+metadata/localize_key = true
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_13")
+mouse_filter = 2
+
+[node name="_frameTitle" type="TextureRect" parent="."]
+anchor_left = 0.5156
+anchor_right = 0.5156
+anchor_top = 0.0859
+anchor_bottom = 0.0859
+offset_left = -192.5
+offset_right = 192.5
+offset_top = -45
+offset_bottom = 45
+pivot_offset = Vector2(192.5, 45.0)
+texture = ExtResource("1569")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtGuide" type="Label" parent="_frameTitle"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.45
+anchor_bottom = 0.45
+offset_left = -102.5
+offset_right = 102.5
+offset_top = -39
+offset_bottom = 39
+pivot_offset = Vector2(102.5, 39.0)
+text = "txt_guide"
+metadata/localize_key = true
+metadata/upper_case = true
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_14")
+mouse_filter = 2

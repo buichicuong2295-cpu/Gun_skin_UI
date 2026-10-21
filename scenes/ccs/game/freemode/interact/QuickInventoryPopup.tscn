@@ -1,0 +1,239 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/inventory/InventoryItemSlotUI.tscn" id="716"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/freemode/frames/interact/interact_base_inventory_fitting_room.png.tres" id="1915"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/freemode/frames/interact/interact_base_inventory.png.tres" id="1942"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_accept_green.png.tres" id="1943"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
+texture = ExtResource("1943")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
+texture = ExtResource("1943")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5"]
+texture = ExtResource("1943")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6"]
+texture = ExtResource("1943")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_7"]
+font = ExtResource("9")
+font_size = 33
+outline_size = 6
+outline_color = Color(0.015686, 0.44314, 0.070588, 1)
+
+[node name="Layer" type="Control"]
+offset_right = 640
+offset_bottom = 1136
+mouse_filter = 2
+
+[node name="_imgPopup" type="NinePatchRect" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.45
+anchor_bottom = 0.45
+offset_left = -310
+offset_right = 310
+offset_top = -352.5
+offset_bottom = 352.5
+pivot_offset = Vector2(310.0, 352.5)
+texture = ExtResource("1942")
+patch_margin_left = 270
+patch_margin_right = 309
+patch_margin_top = 232
+patch_margin_bottom = 232
+mouse_filter = 2
+
+[node name="_imgContainer" type="Panel" parent="_imgPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.0397
+anchor_bottom = 0.0397
+offset_left = -300.188
+offset_right = 300.188
+offset_top = -0
+offset_bottom = 415
+pivot_offset = Vector2(300.18775, 0.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 0
+
+[node name="_scrollView" type="ScrollContainer" parent="_imgPopup/_imgContainer"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0.005
+anchor_bottom = 1.005
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(300.18775, 0.0)
+clip_contents = true
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 1
+mouse_filter = 0
+
+[node name="_pnlBtns" type="Panel" parent="_imgPopup/_imgContainer"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = -0.0678
+anchor_bottom = -0.0678
+offset_left = -0.9997
+offset_right = 601.051
+offset_top = -55
+offset_bottom = -0
+pivot_offset = Vector2(0.0, 55.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_2")
+mouse_filter = 0
+
+[node name="_imgFittingRoomBg" type="TextureRect" parent="_imgPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.7867
+anchor_bottom = 0.7867
+offset_left = -295.566
+offset_right = 295.566
+offset_top = -115.235
+offset_bottom = 115.235
+pivot_offset = Vector2(295.5656, 115.2349)
+texture = ExtResource("1915")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_slotGun" parent="_imgPopup/_imgFittingRoomBg" instance=ExtResource("716")]
+anchor_left = 0.2
+anchor_right = 0.2
+anchor_top = 0.32
+anchor_bottom = 0.32
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_slotWings" parent="_imgPopup/_imgFittingRoomBg" instance=ExtResource("716")]
+anchor_left = 0.4
+anchor_right = 0.4
+anchor_top = 0.32
+anchor_bottom = 0.32
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_slotTrail" parent="_imgPopup/_imgFittingRoomBg" instance=ExtResource("716")]
+anchor_left = 0.8
+anchor_right = 0.8
+anchor_top = 0.32
+anchor_bottom = 0.32
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_slotHUD" parent="_imgPopup/_imgFittingRoomBg" instance=ExtResource("716")]
+anchor_left = 0.6
+anchor_right = 0.6
+anchor_top = 0.32
+anchor_bottom = 0.32
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_slotGem00" parent="_imgPopup/_imgFittingRoomBg" instance=ExtResource("716")]
+anchor_left = 0.35
+anchor_right = 0.35
+anchor_top = 0.75
+anchor_bottom = 0.75
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+scale = Vector2(0.6, 0.6)
+
+[node name="_slotGem01" parent="_imgPopup/_imgFittingRoomBg" instance=ExtResource("716")]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.75
+anchor_bottom = 0.75
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+scale = Vector2(0.6, 0.6)
+
+[node name="_slotGem02" parent="_imgPopup/_imgFittingRoomBg" instance=ExtResource("716")]
+anchor_left = 0.65
+anchor_right = 0.65
+anchor_top = 0.75
+anchor_bottom = 0.75
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+scale = Vector2(0.6, 0.6)
+
+[node name="_btnAccept" type="Button" parent="_imgPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1.0397
+anchor_bottom = 1.0397
+offset_left = -137.5
+offset_right = 137.5
+offset_top = -54
+offset_bottom = 54
+pivot_offset = Vector2(137.5, 54.0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_3")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_4")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_5")
+theme_override_styles/hover = SubResource("StyleBoxTexture_6")
+mouse_filter = 0
+
+[node name="_txtAccept" type="Label" parent="_imgPopup/_btnAccept"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.45
+anchor_bottom = 0.45
+offset_left = -76.5
+offset_right = 76.5
+offset_top = -25
+offset_bottom = 25
+pivot_offset = Vector2(76.5, 25.0)
+text = "txt_accept"
+metadata/localize_key = true
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_7")
+mouse_filter = 2

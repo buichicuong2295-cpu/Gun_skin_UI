@@ -1,0 +1,225 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="3"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/mls_tab_gift_2.png.tres" id="34"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/button/btn_skip.png.tres" id="163"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(0, 0, 0, 0.78431)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3"]
+font = ExtResource("3")
+font_size = 28
+font_color = Color(0.38824, 0.24314, 0.12941, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_4"]
+font = ExtResource("3")
+font_size = 24
+outline_size = 6
+outline_color = Color(0.078431, 0.11765, 0.19608, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_6"]
+font = ExtResource("3")
+font_size = 30
+font_color = Color(0.38824, 0.24314, 0.12941, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7"]
+texture = ExtResource("163")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8"]
+texture = ExtResource("163")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_9"]
+texture = ExtResource("163")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_10"]
+texture = ExtResource("163")
+
+[sub_resource type="LabelSettings" id="LabelSettings_11"]
+font = ExtResource("3")
+font_size = 20
+
+[node name="Layer" type="Control"]
+offset_right = 640
+offset_bottom = 1136
+mouse_filter = 2
+
+[node name="_panelDim" type="Panel" parent="."]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(320.0, 568.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 2
+
+[node name="_panelTooltip" type="Panel" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.6831
+anchor_bottom = 0.6831
+offset_left = -280
+offset_right = 280
+offset_top = -75
+offset_bottom = 75
+pivot_offset = Vector2(280.0, 75.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_2")
+mouse_filter = 2
+
+[node name="_imgContainers" type="NinePatchRect" parent="_panelTooltip"]
+anchor_left = 0.5685
+anchor_right = 0.5685
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -248.944
+offset_right = 248.944
+offset_top = -182.27
+offset_bottom = 5.94145
+pivot_offset = Vector2(248.94395, 94.10595)
+texture = ExtResource("34")
+mouse_filter = 2
+
+[node name="_nodeChar1" type="Control" parent="_panelTooltip"]
+anchor_left = 0.1338
+anchor_right = 0.1338
+anchor_top = 0.8721
+anchor_bottom = 0.8721
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_txtTooltip" type="Label" parent="_panelTooltip"]
+anchor_left = 0.3407
+anchor_right = 0.3407
+anchor_top = -0.0318
+anchor_bottom = -0.0318
+offset_left = 0
+offset_right = 340.994
+offset_top = -0
+offset_bottom = 130
+text = "Tooltip hướng dẫn tutorial"
+metadata/html_text = true
+metadata/html_wrap = true
+clip_text = true
+autowrap_mode = 3
+label_settings = SubResource("LabelSettings_3")
+mouse_filter = 2
+
+[node name="_txtTapHint" type="Label" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.7923
+anchor_bottom = 0.7923
+offset_left = -200
+offset_right = 200
+offset_top = -18
+offset_bottom = 18
+pivot_offset = Vector2(200.0, 18.0)
+text = "txt_noc_tut_tap_hint"
+metadata/localize_key = true
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+label_settings = SubResource("LabelSettings_4")
+mouse_filter = 2
+
+[node name="_panelWelcome" type="Panel" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.58
+anchor_bottom = 0.58
+offset_left = -290
+offset_right = 290
+offset_top = -210
+offset_bottom = 210
+pivot_offset = Vector2(290.0, 210.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_5")
+mouse_filter = 2
+
+[node name="_imgBox" type="NinePatchRect" parent="_panelWelcome"]
+anchor_left = 0.5654
+anchor_right = 0.5654
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -248.944
+offset_right = 248.944
+offset_top = -367.063
+offset_bottom = -178.851
+pivot_offset = Vector2(248.94395, 0.0)
+texture = ExtResource("34")
+mouse_filter = 2
+
+[node name="_nodeChar2" type="Control" parent="_panelWelcome"]
+anchor_left = 0.1456
+anchor_right = 0.1456
+anchor_top = 0.504
+anchor_bottom = 0.504
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_txtWelcome" type="Label" parent="_panelWelcome"]
+anchor_left = 0.3159
+anchor_right = 0.3159
+anchor_top = 0.1624
+anchor_bottom = 0.1624
+offset_left = 0
+offset_right = 370.95
+offset_top = -0
+offset_bottom = 151.529
+text = "Chào mừng đến Sàn Buôn Cá Mập! Mua thấp, bán cao, gia tăng tài sản!"
+metadata/html_text = true
+metadata/html_wrap = true
+clip_text = true
+autowrap_mode = 3
+label_settings = SubResource("LabelSettings_6")
+mouse_filter = 2
+
+[node name="_btnSkip" type="Button" parent="_panelWelcome"]
+anchor_left = 0.8896
+anchor_right = 0.8896
+anchor_top = 1.4537
+anchor_bottom = 1.4537
+offset_left = -60
+offset_right = 60
+offset_top = -43.5
+offset_bottom = 43.5
+pivot_offset = Vector2(60.0, 43.5)
+theme_override_styles/normal = SubResource("StyleBoxTexture_7")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_8")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_9")
+theme_override_styles/hover = SubResource("StyleBoxTexture_10")
+modulate = Color(0.78431, 0.78431, 0.78431, 1)
+mouse_filter = 0
+
+[node name="_txtSkip" type="Label" parent="_panelWelcome/_btnSkip"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.6494
+anchor_bottom = 0.6494
+offset_left = -80
+offset_right = 80
+offset_top = -18
+offset_bottom = 18
+pivot_offset = Vector2(80.0, 18.0)
+text = "txt_skip"
+metadata/localize_key = true
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+label_settings = SubResource("LabelSettings_11")
+mouse_filter = 2

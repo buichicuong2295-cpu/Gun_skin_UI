@@ -1,0 +1,183 @@
+material ck
+{
+    technique normal
+    {
+        pass 0
+        {
+            shader
+            {
+                vertexShader = res/shaders/BaseVsh.vsh
+                fragmentShader = res/shaders/Normal.fsh
+            }
+        }
+    }
+    technique blur
+    {
+        pass 0
+        {
+            shader
+            {
+                vertexShader = res/shaders/BaseVsh.vsh
+                fragmentShader = res/shaders/Blur.fsh
+                // Custom uniforms
+                blurRadius = 8
+                sampleNum = 5
+                resolution = 100,100
+            }
+        }
+    }
+    technique clipping_ellipse
+    {
+        pass 0
+        {
+            shader
+            {
+                vertexShader = res/shaders/BaseVsh.vsh
+                fragmentShader = res/shaders/ClippingEllipse.fsh
+            }
+        }
+    }
+    technique light_sweep
+    {
+        pass 0
+        {
+            shader
+            {
+                vertexShader = res/shaders/BaseVsh.vsh
+                fragmentShader = res/shaders/LightSweep.fsh
+            }
+        }
+    }
+    technique gray_scale
+    {
+        pass 0
+        {
+            shader
+            {
+                vertexShader = res/shaders/BaseVsh.vsh
+                fragmentShader = res/shaders/GrayScale.fsh
+                u_wr = 0.3333
+                u_wg = 0.3333
+                u_wb = 0.3333
+            }
+        }
+    }
+    technique clipping_horizontal
+    {
+        pass 0
+        {
+            shader
+            {
+                vertexShader = res/shaders/BaseVsh.vsh
+                fragmentShader = res/shaders/ClippingHorizontal.fsh
+            }
+        }
+    }
+    technique flat_color
+    {
+        pass 0
+        {
+            shader
+            {
+                vertexShader = res/shaders/BaseVsh.vsh
+                fragmentShader = res/shaders/FlatColor.fsh
+                // Custom uniforms
+                u_targetColorR = 1.0  // Red component
+                u_targetColorG = 0.0  // Green component
+                u_targetColorB = 0.0  // Blue component
+                u_targetColorA = 1.0  // Alpha component
+            }
+        }
+    }
+    technique dissolve
+    {
+        pass 0
+        {
+            shader 
+            {
+                vertexShader = res/shaders/BaseVsh.vsh
+                fragmentShader = res/shaders/Dissolve.fsh
+                u_dissolveAmount = 0.0
+            }
+        }
+    }
+    technique pixelation
+    {
+        pass 0
+        {
+            shader
+            {
+                vertexShader = res/shaders/BaseVsh.vsh
+                fragmentShader = res/shaders/Pixelation.fsh
+                u_pixelSize = 4.0
+                u_textureSize = 256.0, 256.0
+            }
+        }
+    }
+    technique wave
+    {
+        pass 0
+        {
+            shader
+            {
+                vertexShader = res/shaders/BaseVsh.vsh
+                fragmentShader = res/shaders/Wave.fsh
+                u_time = 0.0
+                u_waveAmount = 0.02
+                u_waveFrequency = 10.0
+            }
+        }
+    }
+    technique color_overlay
+    {
+        pass 0
+        {
+            shader
+            {
+                vertexShader = res/shaders/BaseVsh.vsh
+                fragmentShader = res/shaders/ColorOverlay.fsh
+                u_overlayColor = 1.0, 0.0, 0.0, 0.5
+                u_blendMode = 0.0
+            }
+        }
+    }
+    technique vignette
+    {
+        pass 0
+        {
+            shader
+            {
+                vertexShader = res/shaders/BaseVsh.vsh
+                fragmentShader = res/shaders/Vignette.fsh
+                u_vignetteIntensity = 1.0
+                u_vignetteRoundness = 0.5
+                u_vignetteColor = 0.0, 0.0, 0.0, 1.0
+            }
+        }
+    }
+    technique scanline
+    {
+        pass 0
+        {
+            shader
+            {
+                vertexShader = res/shaders/BaseVsh.vsh
+                fragmentShader = res/shaders/Scanline.fsh
+                u_scanlineIntensity = 0.1
+                u_scanlineCount = 100.0
+                u_time = 0.0
+            }
+        }
+    }
+    technique outline
+        {
+            pass 0
+            {
+                shader
+                {
+                    vertexShader = res/shaders/BaseVsh.vsh
+                    fragmentShader = res/shaders/Outline.fsh
+                }
+            }
+        }
+}

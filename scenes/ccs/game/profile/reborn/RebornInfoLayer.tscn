@@ -1,0 +1,1655 @@
+[gd_scene load_steps=96 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_close.png.tres" id="20"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/currency/ui_icon_diamond_4.png.tres" id="1686"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_level_up.png.tres" id="2291"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/Ranking_Icon.png.tres" id="2745"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/profile-1/popup_reborn_1.png.tres" id="2892"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/profile-ui/frame_title_reborn.png.tres" id="2893"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-2-vn/title_reborn.png.tres" id="2894"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/profile-1/board_text.png.tres" id="2895"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/reborn-1/Mini_Elite.png.tres" id="2896"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/reborn-1/Mini_SuperMaster.png.tres" id="2897"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/reborn-0/Mini_SuperChallenger.png.tres" id="2898"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/reborn-0/Mini_Mythology.png.tres" id="2899"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/reborn-1/Mini_Eternal_0.png.tres" id="2900"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/reborn-0/Mini_Eternal_1.png.tres" id="2901"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/reborn-0/Mini_Eternal.png.tres" id="2902"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/reborn-0/Mini_Eternal_9.png.tres" id="2903"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/reborn-0/Mini_Eternal_6.png.tres" id="2904"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/reborn-1/Mini_Immortal.png.tres" id="2905"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/reborn-0/Mini_Gold_9.png.tres" id="2906"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/reborn-0/Mini_Gold_1.png.tres" id="2907"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/reborn-1/Mini_Suzerain.png.tres" id="2908"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/reborn-0/Mini_Diamond_8.png.tres" id="2909"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/reborn-1/Mini_Diamond_6.png.tres" id="2910"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/reborn-1/Mini_Legend.png.tres" id="2911"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/reborn-0/Mini_Elite_8.png.tres" id="2912"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/reborn-1/Mini_Elite_1.png.tres" id="2913"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/reborn-1/Mini_Champion.png.tres" id="2914"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/reborn-1/Mini_Diamond_7.png.tres" id="2915"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/reborn-0/Mini_SuperStar.png.tres" id="2916"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/reborn-1/Mini_Gold_7.png.tres" id="2917"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/reborn-0/SuperChallenger.png.tres" id="2918"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/reborn-0/Mini_Gold_6.png.tres" id="2919"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/reborn-0/Challenger.png.tres" id="2920"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/reborn-0/Mini_Challenger_6.png.tres" id="2921"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/reborn-0/Mini_Challenger_1.png.tres" id="2922"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/reborn-0/SuperMaster.png.tres" id="2923"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/reborn-1/Mini_SuperMaster_5.png.tres" id="2924"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/reborn-1/Mini_SuperMaster_6.png.tres" id="2925"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/reborn-0/Grandmaster.png.tres" id="2926"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/reborn-0/Mini_Grandmaster_5.png.tres" id="2927"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/reborn-0/Mini_Grandmaster_1.png.tres" id="2928"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/reborn-0/Master.png.tres" id="2929"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/reborn-0/Mini_Master_4.png.tres" id="2930"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/reborn-0/Mini_Master_6.png.tres" id="2931"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/reborn-1/Elite.png.tres" id="2932"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/reborn-0/Mini_Elite_4.png.tres" id="2933"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/reborn-1/Diamond.png.tres" id="2934"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/reborn-0/Mini_Diamond_3.png.tres" id="2935"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/reborn-1/Crystal.png.tres" id="2936"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/reborn-1/Mini_Diamond_2.png.tres" id="2937"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/reborn-0/Ruby.png.tres" id="2938"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/reborn-0/Mini_Ruby_3.png.tres" id="2939"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/reborn-0/Mini_Ruby_1.png.tres" id="2940"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/reborn-0/Platinum.png.tres" id="2941"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/reborn-1/Mini_Platinum_2.png.tres" id="2942"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/reborn-0/Mini_Platinum_1.png.tres" id="2943"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/reborn-0/Gold.png.tres" id="2944"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/reborn-1/Silver.png.tres" id="2945"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/reborn-0/Mini_Silver_1.png.tres" id="2946"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/reborn-1/Bronze.png.tres" id="2947"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/reborn-0/Mini_Bronze_6.png.tres" id="2948"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/reborn-0/Iron.png.tres" id="2949"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/reborn-0/Mini_Iron_1.png.tres" id="2950"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1"]
+texture = ExtResource("20")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2"]
+texture = ExtResource("20")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
+texture = ExtResource("20")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
+texture = ExtResource("20")
+
+[sub_resource type="LabelSettings" id="LabelSettings_5"]
+font = ExtResource("9")
+font_size = 25
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_6"]
+font = ExtResource("9")
+font_size = 20
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_7"]
+font = ExtResource("9")
+font_size = 25
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_8"]
+font = ExtResource("9")
+font_size = 20
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_9"]
+font = ExtResource("9")
+font_size = 20
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_10"]
+font = ExtResource("9")
+font_size = 30
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_11"]
+font = ExtResource("9")
+font_size = 23
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_12"]
+font = ExtResource("9")
+font_size = 23
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_13"]
+font = ExtResource("9")
+font_size = 23
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_14"]
+font = ExtResource("9")
+font_size = 23
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_15"]
+font = ExtResource("9")
+font_size = 23
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_16"]
+font = ExtResource("9")
+font_size = 23
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_17"]
+font = ExtResource("9")
+font_size = 23
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_18"]
+font = ExtResource("9")
+font_size = 20
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_19"]
+font = ExtResource("9")
+font_size = 21
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_20"]
+font = ExtResource("9")
+font_size = 22
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_21"]
+font = ExtResource("9")
+font_size = 23
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_22"]
+font = ExtResource("9")
+font_size = 23
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_23"]
+font = ExtResource("9")
+font_size = 23
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_24"]
+font = ExtResource("9")
+font_size = 23
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_25"]
+font = ExtResource("9")
+font_size = 23
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_26"]
+font = ExtResource("9")
+font_size = 23
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_27"]
+font = ExtResource("9")
+font_size = 23
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_28"]
+font = ExtResource("9")
+font_size = 23
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_29"]
+font = ExtResource("9")
+font_size = 23
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_30"]
+font = ExtResource("9")
+font_size = 23
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_31"]
+font = ExtResource("9")
+font_size = 23
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Layer" type="Control"]
+offset_right = 640
+offset_bottom = 1136
+mouse_filter = 2
+
+[node name="_imgPopup" type="NinePatchRect" parent="."]
+anchor_left = 0.4992
+anchor_right = 0.4992
+anchor_top = 0.5097
+anchor_bottom = 0.5097
+offset_left = -270
+offset_right = 270
+offset_top = -485
+offset_bottom = 485
+pivot_offset = Vector2(270.0, 485.0)
+texture = ExtResource("2892")
+mouse_filter = 2
+
+[node name="_imgBanner" type="TextureRect" parent="_imgPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.01
+anchor_bottom = 0.01
+offset_left = -272.5
+offset_right = 272.5
+offset_top = -80.5
+offset_bottom = 80.5
+pivot_offset = Vector2(272.5, 80.5)
+texture = ExtResource("2893")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgTitle" type="TextureRect" parent="_imgPopup/_imgBanner"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.44
+anchor_bottom = 0.44
+offset_left = -98.5
+offset_right = 98.5
+offset_top = -22.5
+offset_bottom = 22.5
+pivot_offset = Vector2(98.5, 22.5)
+texture = ExtResource("2894")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_btnClose" type="Button" parent="_imgPopup"]
+anchor_left = 0.95
+anchor_right = 0.95
+anchor_top = 0.05
+anchor_bottom = 0.05
+offset_left = -38
+offset_right = 38
+offset_top = -39.5
+offset_bottom = 39.5
+pivot_offset = Vector2(38.0, 39.5)
+theme_override_styles/normal = SubResource("StyleBoxTexture_1")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_2")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_3")
+theme_override_styles/hover = SubResource("StyleBoxTexture_4")
+mouse_filter = 0
+
+[node name="_imgBox" type="TextureRect" parent="_imgPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.8424
+anchor_bottom = 0.8424
+offset_left = -215
+offset_right = 215
+offset_top = -115
+offset_bottom = 115
+pivot_offset = Vector2(215.0, 115.0)
+texture = ExtResource("2895")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_nodeNote1" type="Control" parent="_imgPopup/_imgBox"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.45
+anchor_bottom = 0.45
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="Ranking_Icon_11" type="Sprite2D" parent="_imgPopup/_imgBox/_nodeNote1"]
+position = Vector2(-74, 3)
+texture = ExtResource("2745")
+scale = Vector2(0.5, 0.5)
+
+[node name="icon_level_up_10" type="Sprite2D" parent="_imgPopup/_imgBox/_nodeNote1"]
+position = Vector2(-143.41, 8.6593)
+offset = Vector2(2.7435, -5.044)
+texture = ExtResource("2291")
+scale = Vector2(0.9, 0.9)
+
+[node name="Text_12" type="Label" parent="_imgPopup/_imgBox/_nodeNote1"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -115.466
+offset_right = -96.4658
+offset_top = -24.1668
+offset_bottom = 14.8332
+pivot_offset = Vector2(10.3094, 22.514699999999998)
+text = "+"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_5")
+mouse_filter = 2
+
+[node name="_txtBenefit1" type="Label" parent="_imgPopup/_imgBox/_nodeNote1"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -30
+offset_right = 153
+offset_top = -15
+offset_bottom = 15
+pivot_offset = Vector2(0.0, 15.0)
+text = "Tăng % exp vĩnh viễn"
+grow_horizontal = 1
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_6")
+mouse_filter = 2
+
+[node name="_nodeNote2" type="Control" parent="_imgPopup/_imgBox"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.65
+anchor_bottom = 0.65
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="ui_icon_diamond_04_14" type="Sprite2D" parent="_imgPopup/_imgBox/_nodeNote2"]
+position = Vector2(-88.97, 0)
+texture = ExtResource("1686")
+scale = Vector2(0.5, 0.5)
+
+[node name="Text_12_0" type="Label" parent="_imgPopup/_imgBox/_nodeNote2"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -139.211
+offset_right = -120.211
+offset_top = -20.2829
+offset_bottom = 18.7171
+pivot_offset = Vector2(9.5, 19.5)
+text = "+"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_7")
+mouse_filter = 2
+
+[node name="_txtBenefit2" type="Label" parent="_imgPopup/_imgBox/_nodeNote2"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -30
+offset_right = 132
+offset_top = -15
+offset_bottom = 15
+pivot_offset = Vector2(0.0, 15.0)
+text = "Làm mới thành tựu"
+grow_horizontal = 1
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_8")
+mouse_filter = 2
+
+[node name="_nodeNote3" type="Control" parent="_imgPopup/_imgBox"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.85
+anchor_bottom = 0.85
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="Medium_Master_16" type="Sprite2D" parent="_imgPopup/_imgBox/_nodeNote3"]
+position = Vector2(-133.28, 6.4769)
+texture = ExtResource("2896")
+scale = Vector2(0.75, 0.75)
+rotation = -0.771945164641
+
+[node name="Medium_Grandmaster_18" type="Sprite2D" parent="_imgPopup/_imgBox/_nodeNote3"]
+position = Vector2(-66.042, 6.0316)
+texture = ExtResource("2897")
+scale = Vector2(0.8, 0.8)
+rotation = 0.5236005203292501
+
+[node name="Medium_Challenger_17" type="Sprite2D" parent="_imgPopup/_imgBox/_nodeNote3"]
+position = Vector2(-100, 0)
+texture = ExtResource("2898")
+scale = Vector2(0.8, 0.8)
+
+[node name="_txtBenefit3" type="Label" parent="_imgPopup/_imgBox/_nodeNote3"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -30
+offset_right = 168
+offset_top = -15
+offset_bottom = 15
+pivot_offset = Vector2(0.0, 15.0)
+text = "Nhận huy hiệu lung linh"
+grow_horizontal = 1
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_9")
+mouse_filter = 2
+
+[node name="_txtTitle" type="Label" parent="_imgPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.0689
+anchor_bottom = 0.0689
+offset_left = -59.5
+offset_right = 59.5
+offset_top = -22
+offset_bottom = 22
+pivot_offset = Vector2(59.5, 22.0)
+text = "Huy Hiệu"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_10")
+mouse_filter = 2
+
+[node name="_scrollView" type="ScrollContainer" parent="_imgPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.1
+anchor_bottom = 0.1
+offset_left = -250
+offset_right = 250
+offset_top = -0
+offset_bottom = 601
+pivot_offset = Vector2(250.0, 0.0)
+clip_contents = true
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 1
+mouse_filter = 0
+
+[node name="_scrollView_Content" type="Control" parent="_imgPopup/_scrollView"]
+custom_minimum_size = Vector2(500, 800)
+
+[node name="_imgMythology" type="TextureRect" parent="_imgPopup/_scrollView/_scrollView_Content"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -38.5
+offset_right = 38.5
+offset_top = -798.862
+offset_bottom = -710.862
+pivot_offset = Vector2(38.5, 44.0)
+texture = ExtResource("2899")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Mini_Eternal_0_2" type="Sprite2D" parent="_imgPopup/_scrollView/_scrollView_Content/_imgMythology"]
+position = Vector2(37.799, 41.514)
+texture = ExtResource("2900")
+
+[node name="Mini_Eternal_1_1" type="Sprite2D" parent="_imgPopup/_scrollView/_scrollView_Content/_imgMythology"]
+position = Vector2(18.2, 42.172)
+texture = ExtResource("2901")
+
+[node name="Mini_Eternal_0_2_0" type="Sprite2D" parent="_imgPopup/_scrollView/_scrollView_Content/_imgMythology"]
+position = Vector2(56.459, 41.596)
+texture = ExtResource("2901")
+
+[node name="_txtMythology" type="Label" parent="_imgPopup/_scrollView/_scrollView_Content/_imgMythology"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1.0854
+anchor_bottom = 1.0854
+offset_left = -54
+offset_right = 54
+offset_top = -17
+offset_bottom = 17
+pivot_offset = Vector2(54.0, 17.0)
+text = "Than Thoai"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_11")
+mouse_filter = 2
+
+[node name="_imgEternal" type="TextureRect" parent="_imgPopup/_scrollView/_scrollView_Content"]
+anchor_left = 0.12
+anchor_right = 0.12
+anchor_top = 0.2
+anchor_bottom = 0.2
+offset_left = -42.5
+offset_right = 42.5
+offset_top = -40
+offset_bottom = 40
+pivot_offset = Vector2(42.5, 40.0)
+texture = ExtResource("2902")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Mini_Eternal_1_1" type="Sprite2D" parent="_imgPopup/_scrollView/_scrollView_Content/_imgEternal"]
+position = Vector2(32.16, 38.022)
+texture = ExtResource("2903")
+
+[node name="Mini_Eternal_0_2_0" type="Sprite2D" parent="_imgPopup/_scrollView/_scrollView_Content/_imgEternal"]
+position = Vector2(52.683, 37.929)
+texture = ExtResource("2904")
+
+[node name="_txtEternal" type="Label" parent="_imgPopup/_scrollView/_scrollView_Content/_imgEternal"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1.0854
+anchor_bottom = 1.0854
+offset_left = -51
+offset_right = 51
+offset_top = -17
+offset_bottom = 17
+pivot_offset = Vector2(51.0, 17.0)
+text = "Vinh Hang"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_12")
+mouse_filter = 2
+
+[node name="_imgImmortal" type="TextureRect" parent="_imgPopup/_scrollView/_scrollView_Content"]
+anchor_left = 0.38
+anchor_right = 0.38
+anchor_top = 0.2
+anchor_bottom = 0.2
+offset_left = -38
+offset_right = 38
+offset_top = -39
+offset_bottom = 39
+pivot_offset = Vector2(38.0, 39.0)
+texture = ExtResource("2905")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Mini_Eternal_1_1" type="Sprite2D" parent="_imgPopup/_scrollView/_scrollView_Content/_imgImmortal"]
+position = Vector2(27.16, 36.022)
+texture = ExtResource("2906")
+
+[node name="Mini_Eternal_0_2_0" type="Sprite2D" parent="_imgPopup/_scrollView/_scrollView_Content/_imgImmortal"]
+position = Vector2(47.683, 35.929)
+texture = ExtResource("2907")
+
+[node name="_txtImmortal" type="Label" parent="_imgPopup/_scrollView/_scrollView_Content/_imgImmortal"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1.111
+anchor_bottom = 1.111
+offset_left = -31.5
+offset_right = 31.5
+offset_top = -17
+offset_bottom = 17
+pivot_offset = Vector2(31.5, 17.0)
+text = "Bat Tu"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_13")
+mouse_filter = 2
+
+[node name="_imgSuzerain" type="TextureRect" parent="_imgPopup/_scrollView/_scrollView_Content"]
+anchor_left = 0.64
+anchor_right = 0.64
+anchor_top = 0.2
+anchor_bottom = 0.2
+offset_left = -40
+offset_right = 40
+offset_top = -39
+offset_bottom = 39
+pivot_offset = Vector2(40.0, 39.0)
+texture = ExtResource("2908")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Mini_Eternal_1_1" type="Sprite2D" parent="_imgPopup/_scrollView/_scrollView_Content/_imgSuzerain"]
+position = Vector2(29.16, 36.022)
+texture = ExtResource("2909")
+
+[node name="Mini_Eternal_0_2_0" type="Sprite2D" parent="_imgPopup/_scrollView/_scrollView_Content/_imgSuzerain"]
+position = Vector2(49.683, 35.929)
+texture = ExtResource("2910")
+
+[node name="_txtSuzerain" type="Label" parent="_imgPopup/_scrollView/_scrollView_Content/_imgSuzerain"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1.111
+anchor_bottom = 1.111
+offset_left = -35
+offset_right = 35
+offset_top = -17
+offset_bottom = 17
+pivot_offset = Vector2(35.0, 17.0)
+text = "Ba Chu"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_14")
+mouse_filter = 2
+
+[node name="_imgLegend" type="TextureRect" parent="_imgPopup/_scrollView/_scrollView_Content"]
+anchor_left = 0.88
+anchor_right = 0.88
+anchor_top = 0.2037
+anchor_bottom = 0.2037
+offset_left = -38
+offset_right = 38
+offset_top = -40.5
+offset_bottom = 40.5
+pivot_offset = Vector2(38.0, 40.5)
+texture = ExtResource("2911")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtLegend" type="Label" parent="_imgPopup/_scrollView/_scrollView_Content/_imgLegend"]
+anchor_left = 0.4957
+anchor_right = 0.4957
+anchor_top = 1.0571
+anchor_bottom = 1.0571
+offset_left = -62.175
+offset_right = 62.825
+offset_top = -18.5776
+offset_bottom = 15.4224
+pivot_offset = Vector2(62.175000000000004, 18.5776)
+text = "Huyền Thoại"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_15")
+mouse_filter = 2
+
+[node name="Image_2_1_0_0_0_0_0_0_0_0_0_0" type="TextureRect" parent="_imgPopup/_scrollView/_scrollView_Content/_imgLegend"]
+anchor_left = 0.3831
+anchor_right = 0.3831
+anchor_top = 0.45
+anchor_bottom = 0.45
+offset_left = -9.5
+offset_right = 9.5
+offset_top = -11.5
+offset_bottom = 11.5
+pivot_offset = Vector2(9.5, 11.5)
+texture = ExtResource("2912")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_2_0_0_0_0_0_0_0_0_0_0_0_0" type="TextureRect" parent="_imgPopup/_scrollView/_scrollView_Content/_imgLegend"]
+anchor_left = 0.6054
+anchor_right = 0.6054
+anchor_top = 0.45
+anchor_bottom = 0.45
+offset_left = -5.49
+offset_right = 6.51
+offset_top = -12.1704
+offset_bottom = 11.8296
+pivot_offset = Vector2(5.49, 12.1704)
+texture = ExtResource("2913")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgChampion" type="TextureRect" parent="_imgPopup/_scrollView/_scrollView_Content"]
+anchor_left = 0.12
+anchor_right = 0.12
+anchor_top = 0.35
+anchor_bottom = 0.35
+offset_left = -38
+offset_right = 38
+offset_top = -38.5
+offset_bottom = 38.5
+pivot_offset = Vector2(38.0, 38.5)
+texture = ExtResource("2914")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtChampion" type="Label" parent="_imgPopup/_scrollView/_scrollView_Content/_imgChampion"]
+anchor_left = 0.4957
+anchor_right = 0.4957
+anchor_top = 1.1637
+anchor_bottom = 1.1637
+offset_left = -39.2946
+offset_right = 39.7054
+offset_top = -18.5776
+offset_bottom = 15.4224
+pivot_offset = Vector2(39.2946, 18.5776)
+text = "Vô Địch"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_16")
+mouse_filter = 2
+
+[node name="Image_2_1_0_0_0_0_0_0_0_0_0_0" type="TextureRect" parent="_imgPopup/_scrollView/_scrollView_Content/_imgChampion"]
+anchor_left = 0.3568
+anchor_right = 0.3568
+anchor_top = 0.4954
+anchor_bottom = 0.4954
+offset_left = -8.5
+offset_right = 8.5
+offset_top = -12
+offset_bottom = 12
+pivot_offset = Vector2(8.5, 12.0)
+texture = ExtResource("2915")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_2_0_0_0_0_0_0_0_0_0_0_0_0" type="TextureRect" parent="_imgPopup/_scrollView/_scrollView_Content/_imgChampion"]
+anchor_left = 0.572
+anchor_right = 0.572
+anchor_top = 0.4942
+anchor_bottom = 0.4942
+offset_left = -9.15
+offset_right = 10.85
+offset_top = -12.1704
+offset_bottom = 11.8296
+pivot_offset = Vector2(9.15, 12.1704)
+texture = ExtResource("2910")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgSuperStar" type="TextureRect" parent="_imgPopup/_scrollView/_scrollView_Content"]
+anchor_left = 0.38
+anchor_right = 0.38
+anchor_top = 0.35
+anchor_bottom = 0.35
+offset_left = -40
+offset_right = 40
+offset_top = -33.5
+offset_bottom = 33.5
+pivot_offset = Vector2(40.0, 33.5)
+texture = ExtResource("2916")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtSuperStar" type="Label" parent="_imgPopup/_scrollView/_scrollView_Content/_imgSuperStar"]
+anchor_left = 0.4957
+anchor_right = 0.4957
+anchor_top = 1.2678
+anchor_bottom = 1.2678
+offset_left = -43.2738
+offset_right = 43.7262
+offset_top = -18.5776
+offset_bottom = 15.4224
+pivot_offset = Vector2(43.2738, 18.5776)
+text = "Siêu Sao"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_17")
+mouse_filter = 2
+
+[node name="Image_2_1_0_0_0_0_0_0_0_0_0_0" type="TextureRect" parent="_imgPopup/_scrollView/_scrollView_Content/_imgSuperStar"]
+anchor_left = 0.4094
+anchor_right = 0.4094
+anchor_top = 0.4954
+anchor_bottom = 0.4954
+offset_left = -8.5
+offset_right = 8.5
+offset_top = -12
+offset_bottom = 12
+pivot_offset = Vector2(8.5, 12.0)
+texture = ExtResource("2917")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_2_0_0_0_0_0_0_0_0_0_0_0_0" type="TextureRect" parent="_imgPopup/_scrollView/_scrollView_Content/_imgSuperStar"]
+anchor_left = 0.5659
+anchor_right = 0.5659
+anchor_top = 0.4974
+anchor_bottom = 0.4974
+offset_left = -5.9475
+offset_right = 7.0525
+offset_top = -11.1562
+offset_bottom = 10.8438
+pivot_offset = Vector2(5.9475, 11.1562)
+texture = ExtResource("2907")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgSuperChallenger" type="TextureRect" parent="_imgPopup/_scrollView/_scrollView_Content"]
+anchor_left = 0.64
+anchor_right = 0.64
+anchor_top = 0.3487
+anchor_bottom = 0.3487
+offset_left = -42.5
+offset_right = 42.5
+offset_top = -32
+offset_bottom = 32
+pivot_offset = Vector2(42.5, 32.0)
+texture = ExtResource("2918")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtSuperChallenger" type="Label" parent="_imgPopup/_scrollView/_scrollView_Content/_imgSuperChallenger"]
+anchor_left = 0.5076
+anchor_right = 0.5076
+anchor_top = 1.3253
+anchor_bottom = 1.3253
+offset_left = -68.4855
+offset_right = 66.5145
+offset_top = -17.274
+offset_bottom = 12.726
+pivot_offset = Vector2(68.4855, 17.274)
+text = "Siêu Thách Đấu"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_18")
+mouse_filter = 2
+
+[node name="Image_2_1_0_0_0_0_0_0_0_0_0_0" type="TextureRect" parent="_imgPopup/_scrollView/_scrollView_Content/_imgSuperChallenger"]
+anchor_left = 0.3694
+anchor_right = 0.3694
+anchor_top = 0.4954
+anchor_bottom = 0.4954
+offset_left = -9.5
+offset_right = 9.5
+offset_top = -12
+offset_bottom = 12
+pivot_offset = Vector2(9.5, 12.0)
+texture = ExtResource("2919")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.95, 0.95)
+
+[node name="Image_2_0_0_0_0_0_0_0_0_0_0_0_0" type="TextureRect" parent="_imgPopup/_scrollView/_scrollView_Content/_imgSuperChallenger"]
+anchor_left = 0.6059
+anchor_right = 0.6059
+anchor_top = 0.4974
+anchor_bottom = 0.4974
+offset_left = -8.6925
+offset_right = 10.3075
+offset_top = -12.1704
+offset_bottom = 11.8296
+pivot_offset = Vector2(8.6925, 12.1704)
+texture = ExtResource("2919")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.95, 0.95)
+
+[node name="_imgChallenger" type="TextureRect" parent="_imgPopup/_scrollView/_scrollView_Content"]
+anchor_left = 0.88
+anchor_right = 0.88
+anchor_top = 0.3475
+anchor_bottom = 0.3475
+offset_left = -45
+offset_right = 45
+offset_top = -30
+offset_bottom = 30
+pivot_offset = Vector2(45.0, 30.0)
+texture = ExtResource("2920")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtChallenger" type="Label" parent="_imgPopup/_scrollView/_scrollView_Content/_imgChallenger"]
+anchor_left = 0.5298
+anchor_right = 0.5298
+anchor_top = 1.3963
+anchor_bottom = 1.3963
+offset_left = -49.7154
+offset_right = 48.2846
+offset_top = -17.8498
+offset_bottom = 13.1502
+pivot_offset = Vector2(49.715399999999995, 17.8498)
+text = "Thách Đấu"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_19")
+mouse_filter = 2
+
+[node name="Image_2_1_0_0_0_0_0_0_0_0_0" type="TextureRect" parent="_imgPopup/_scrollView/_scrollView_Content/_imgChallenger"]
+anchor_left = 0.3907
+anchor_right = 0.3907
+anchor_top = 0.5256
+anchor_bottom = 0.5256
+offset_left = -9.5
+offset_right = 9.5
+offset_top = -11.5
+offset_bottom = 11.5
+pivot_offset = Vector2(9.5, 11.5)
+texture = ExtResource("2921")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_2_0_0_0_0_0_0_0_0_0_0_0" type="TextureRect" parent="_imgPopup/_scrollView/_scrollView_Content/_imgChallenger"]
+anchor_left = 0.5794
+anchor_right = 0.5794
+anchor_top = 0.5172
+anchor_bottom = 0.5172
+offset_left = -6.405
+offset_right = 7.595
+offset_top = -11.1562
+offset_bottom = 10.8438
+pivot_offset = Vector2(6.405, 11.1562)
+texture = ExtResource("2922")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgSuperMaster" type="TextureRect" parent="_imgPopup/_scrollView/_scrollView_Content"]
+anchor_left = 0.12
+anchor_right = 0.12
+anchor_top = 0.4975
+anchor_bottom = 0.4975
+offset_left = -41
+offset_right = 41
+offset_top = -28.5
+offset_bottom = 28.5
+pivot_offset = Vector2(41.0, 28.5)
+texture = ExtResource("2923")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtSuperMaster" type="Label" parent="_imgPopup/_scrollView/_scrollView_Content/_imgSuperMaster"]
+anchor_left = 0.5219
+anchor_right = 0.5219
+anchor_top = 1.2716
+anchor_bottom = 1.2716
+offset_left = -62.3979
+offset_right = 60.6021
+offset_top = -19.0014
+offset_bottom = 13.9986
+pivot_offset = Vector2(62.3979, 19.0014)
+text = "Siêu Cao Thủ"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_20")
+mouse_filter = 2
+
+[node name="Image_2_1_0_0_0_0_0_0_0_0" type="TextureRect" parent="_imgPopup/_scrollView/_scrollView_Content/_imgSuperMaster"]
+anchor_left = 0.3743
+anchor_right = 0.3743
+anchor_top = 0.5236
+anchor_bottom = 0.5236
+offset_left = -9
+offset_right = 9
+offset_top = -11.5
+offset_bottom = 11.5
+pivot_offset = Vector2(9.0, 11.5)
+texture = ExtResource("2924")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.8, 0.8)
+
+[node name="Image_2_0_0_0_0_0_0_0_0_0_0" type="TextureRect" parent="_imgPopup/_scrollView/_scrollView_Content/_imgSuperMaster"]
+anchor_left = 0.5739
+anchor_right = 0.5739
+anchor_top = 0.5151
+anchor_bottom = 0.5151
+offset_left = -8.235
+offset_right = 9.765
+offset_top = -12.1704
+offset_bottom = 11.8296
+pivot_offset = Vector2(8.235, 12.1704)
+texture = ExtResource("2925")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.8, 0.8)
+
+[node name="_imgGrandMaster" type="TextureRect" parent="_imgPopup/_scrollView/_scrollView_Content"]
+anchor_left = 0.384
+anchor_right = 0.384
+anchor_top = 0.4975
+anchor_bottom = 0.4975
+offset_left = -35
+offset_right = 35
+offset_top = -33
+offset_bottom = 33
+pivot_offset = Vector2(35.0, 33.0)
+texture = ExtResource("2926")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtGrandMaster" type="Label" parent="_imgPopup/_scrollView/_scrollView_Content/_imgGrandMaster"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1.1227
+anchor_bottom = 1.1227
+offset_left = -59.5
+offset_right = 59.5
+offset_top = -17
+offset_bottom = 17
+pivot_offset = Vector2(59.5, 17.0)
+text = "Đại Cao Thủ"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_21")
+mouse_filter = 2
+
+[node name="Image_2_1_0_0_0_0_0_0_0" type="TextureRect" parent="_imgPopup/_scrollView/_scrollView_Content/_imgGrandMaster"]
+anchor_left = 0.3596
+anchor_right = 0.3596
+anchor_top = 0.517
+anchor_bottom = 0.517
+offset_left = -9
+offset_right = 9
+offset_top = -11.5
+offset_bottom = 11.5
+pivot_offset = Vector2(9.0, 11.5)
+texture = ExtResource("2927")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_2_0_0_0_0_0_0_0_0_0" type="TextureRect" parent="_imgPopup/_scrollView/_scrollView_Content/_imgGrandMaster"]
+anchor_left = 0.6299
+anchor_right = 0.6299
+anchor_top = 0.5077
+anchor_bottom = 0.5077
+offset_left = -7.1498
+offset_right = 6.8502
+offset_top = -11.0726
+offset_bottom = 10.9274
+pivot_offset = Vector2(7.149800000000001, 11.072600000000001)
+texture = ExtResource("2928")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgMaster" type="TextureRect" parent="_imgPopup/_scrollView/_scrollView_Content"]
+anchor_left = 0.64
+anchor_right = 0.64
+anchor_top = 0.4937
+anchor_bottom = 0.4937
+offset_left = -34
+offset_right = 34
+offset_top = -34.5
+offset_bottom = 34.5
+pivot_offset = Vector2(34.0, 34.5)
+texture = ExtResource("2929")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtMaster" type="Label" parent="_imgPopup/_scrollView/_scrollView_Content/_imgMaster"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1.1555
+anchor_bottom = 1.1555
+offset_left = -40.5
+offset_right = 40.5
+offset_top = -17
+offset_bottom = 17
+pivot_offset = Vector2(40.5, 17.0)
+text = "Cao Thủ"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_22")
+mouse_filter = 2
+
+[node name="Image_2_1_0_0_0_0_0_0" type="TextureRect" parent="_imgPopup/_scrollView/_scrollView_Content/_imgMaster"]
+anchor_left = 0.3205
+anchor_right = 0.3205
+anchor_top = 0.5209
+anchor_bottom = 0.5209
+offset_left = -9.5
+offset_right = 9.5
+offset_top = -12.5
+offset_bottom = 12.5
+pivot_offset = Vector2(9.5, 12.5)
+texture = ExtResource("2930")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_2_0_0_0_0_0_0_0_0" type="TextureRect" parent="_imgPopup/_scrollView/_scrollView_Content/_imgMaster"]
+anchor_left = 0.6431
+anchor_right = 0.6431
+anchor_top = 0.5219
+anchor_bottom = 0.5219
+offset_left = -9.1926
+offset_right = 8.8074
+offset_top = -12.0792
+offset_bottom = 11.9208
+pivot_offset = Vector2(9.1926, 12.079200000000002)
+texture = ExtResource("2931")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgElite" type="TextureRect" parent="_imgPopup/_scrollView/_scrollView_Content"]
+anchor_left = 0.88
+anchor_right = 0.88
+anchor_top = 0.4937
+anchor_bottom = 0.4937
+offset_left = -33
+offset_right = 33
+offset_top = -35
+offset_bottom = 35
+pivot_offset = Vector2(33.0, 35.0)
+texture = ExtResource("2932")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtElite" type="Label" parent="_imgPopup/_scrollView/_scrollView_Content/_imgElite"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1.144
+anchor_bottom = 1.144
+offset_left = -43.5
+offset_right = 43.5
+offset_top = -17
+offset_bottom = 17
+pivot_offset = Vector2(43.5, 17.0)
+text = "Tinh Anh"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_23")
+mouse_filter = 2
+
+[node name="Image_2_1_0_0_0_0_0" type="TextureRect" parent="_imgPopup/_scrollView/_scrollView_Content/_imgElite"]
+anchor_left = 0.3458
+anchor_right = 0.3458
+anchor_top = 0.561
+anchor_bottom = 0.561
+offset_left = -9.5
+offset_right = 9.5
+offset_top = -12.5
+offset_bottom = 12.5
+pivot_offset = Vector2(9.5, 12.5)
+texture = ExtResource("2933")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_2_0_0_0_0_0_0_0" type="TextureRect" parent="_imgPopup/_scrollView/_scrollView_Content/_imgElite"]
+anchor_left = 0.5865
+anchor_right = 0.5865
+anchor_top = 0.561
+anchor_bottom = 0.561
+offset_left = -6
+offset_right = 6
+offset_top = -12
+offset_bottom = 12
+pivot_offset = Vector2(6.0, 12.0)
+texture = ExtResource("2913")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgDiamond" type="TextureRect" parent="_imgPopup/_scrollView/_scrollView_Content"]
+anchor_left = 0.12
+anchor_right = 0.12
+anchor_top = 0.64
+anchor_bottom = 0.64
+offset_left = -33.5
+offset_right = 33.5
+offset_top = -33
+offset_bottom = 33
+pivot_offset = Vector2(33.5, 33.0)
+texture = ExtResource("2934")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtDiamond" type="Label" parent="_imgPopup/_scrollView/_scrollView_Content/_imgDiamond"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1.154
+anchor_bottom = 1.154
+offset_left = -53.5
+offset_right = 53.5
+offset_top = -17
+offset_bottom = 17
+pivot_offset = Vector2(53.5, 17.0)
+text = "Kim Cương"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_24")
+mouse_filter = 2
+
+[node name="Image_2_1_0_0_0_0" type="TextureRect" parent="_imgPopup/_scrollView/_scrollView_Content/_imgDiamond"]
+anchor_left = 0.3535
+anchor_right = 0.3535
+anchor_top = 0.536
+anchor_bottom = 0.536
+offset_left = -10
+offset_right = 10
+offset_top = -11.5
+offset_bottom = 11.5
+pivot_offset = Vector2(10.0, 11.5)
+texture = ExtResource("2935")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_2_0_0_0_0_0_0" type="TextureRect" parent="_imgPopup/_scrollView/_scrollView_Content/_imgDiamond"]
+anchor_left = 0.6397
+anchor_right = 0.6397
+anchor_top = 0.536
+anchor_bottom = 0.536
+offset_left = -10
+offset_right = 10
+offset_top = -12
+offset_bottom = 12
+pivot_offset = Vector2(10.0, 12.0)
+texture = ExtResource("2910")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgCrystal" type="TextureRect" parent="_imgPopup/_scrollView/_scrollView_Content"]
+anchor_left = 0.64
+anchor_right = 0.64
+anchor_top = 0.6387
+anchor_bottom = 0.6387
+offset_left = -38.5
+offset_right = 38.5
+offset_top = -35
+offset_bottom = 35
+pivot_offset = Vector2(38.5, 35.0)
+texture = ExtResource("2936")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtCrystal" type="Label" parent="_imgPopup/_scrollView/_scrollView_Content/_imgCrystal"]
+anchor_left = 0.4935
+anchor_right = 0.4935
+anchor_top = 1.1513
+anchor_bottom = 1.1513
+offset_left = -34
+offset_right = 34
+offset_top = -17
+offset_bottom = 17
+pivot_offset = Vector2(34.0, 17.0)
+text = "Pha Lê"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_25")
+mouse_filter = 2
+
+[node name="Image_2_1_0_0" type="TextureRect" parent="_imgPopup/_scrollView/_scrollView_Content/_imgCrystal"]
+anchor_left = 0.381
+anchor_right = 0.381
+anchor_top = 0.5548
+anchor_bottom = 0.5548
+offset_left = -10
+offset_right = 10
+offset_top = -12
+offset_bottom = 12
+pivot_offset = Vector2(10.0, 12.0)
+texture = ExtResource("2937")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_2_0_0_0_0" type="TextureRect" parent="_imgPopup/_scrollView/_scrollView_Content/_imgCrystal"]
+anchor_left = 0.6312
+anchor_right = 0.6312
+anchor_top = 0.5548
+anchor_bottom = 0.5548
+offset_left = -10
+offset_right = 10
+offset_top = -12
+offset_bottom = 12
+pivot_offset = Vector2(10.0, 12.0)
+texture = ExtResource("2910")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgRuby" type="TextureRect" parent="_imgPopup/_scrollView/_scrollView_Content"]
+anchor_left = 0.38
+anchor_right = 0.38
+anchor_top = 0.64
+anchor_bottom = 0.64
+offset_left = -33
+offset_right = 33
+offset_top = -33.5
+offset_bottom = 33.5
+pivot_offset = Vector2(33.0, 33.5)
+texture = ExtResource("2938")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtRuby" type="Label" parent="_imgPopup/_scrollView/_scrollView_Content/_imgRuby"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1.1526
+anchor_bottom = 1.1526
+offset_left = -26
+offset_right = 26
+offset_top = -17
+offset_bottom = 17
+pivot_offset = Vector2(26.0, 17.0)
+text = "Ruby"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_26")
+mouse_filter = 2
+
+[node name="Image_2_1_0_0_0" type="TextureRect" parent="_imgPopup/_scrollView/_scrollView_Content/_imgRuby"]
+anchor_left = 0.3896
+anchor_right = 0.3896
+anchor_top = 0.5191
+anchor_bottom = 0.5191
+offset_left = -10
+offset_right = 10
+offset_top = -11.5
+offset_bottom = 11.5
+pivot_offset = Vector2(10.0, 11.5)
+texture = ExtResource("2939")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_2_0_0_0_0_0" type="TextureRect" parent="_imgPopup/_scrollView/_scrollView_Content/_imgRuby"]
+anchor_left = 0.6147
+anchor_right = 0.6147
+anchor_top = 0.5191
+anchor_bottom = 0.5191
+offset_left = -6
+offset_right = 6
+offset_top = -12
+offset_bottom = 12
+pivot_offset = Vector2(6.0, 12.0)
+texture = ExtResource("2940")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgPlatinum" type="TextureRect" parent="_imgPopup/_scrollView/_scrollView_Content"]
+anchor_left = 0.88
+anchor_right = 0.88
+anchor_top = 0.64
+anchor_bottom = 0.64
+offset_left = -31.5
+offset_right = 31.5
+offset_top = -34.5
+offset_bottom = 34.5
+pivot_offset = Vector2(31.5, 34.5)
+texture = ExtResource("2941")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtPlatinum" type="Label" parent="_imgPopup/_scrollView/_scrollView_Content/_imgPlatinum"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1.148
+anchor_bottom = 1.148
+offset_left = -47.5
+offset_right = 47.5
+offset_top = -17
+offset_bottom = 17
+pivot_offset = Vector2(47.5, 17.0)
+text = "Bạch Kim"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_27")
+mouse_filter = 2
+
+[node name="Image_2_1_0" type="TextureRect" parent="_imgPopup/_scrollView/_scrollView_Content/_imgPlatinum"]
+anchor_left = 0.4054
+anchor_right = 0.4054
+anchor_top = 0.5054
+anchor_bottom = 0.5054
+offset_left = -10
+offset_right = 10
+offset_top = -12
+offset_bottom = 12
+pivot_offset = Vector2(10.0, 12.0)
+texture = ExtResource("2942")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_2_0_0_0" type="TextureRect" parent="_imgPopup/_scrollView/_scrollView_Content/_imgPlatinum"]
+anchor_left = 0.6382
+anchor_right = 0.6382
+anchor_top = 0.5054
+anchor_bottom = 0.5054
+offset_left = -7
+offset_right = 7
+offset_top = -11
+offset_bottom = 11
+pivot_offset = Vector2(7.0, 11.0)
+texture = ExtResource("2943")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgGold" type="TextureRect" parent="_imgPopup/_scrollView/_scrollView_Content"]
+anchor_left = 0.12
+anchor_right = 0.12
+anchor_top = 0.78
+anchor_bottom = 0.78
+offset_left = -32.5
+offset_right = 32.5
+offset_top = -35
+offset_bottom = 35
+pivot_offset = Vector2(32.5, 35.0)
+texture = ExtResource("2944")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtGold" type="Label" parent="_imgPopup/_scrollView/_scrollView_Content/_imgGold"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1.1236
+anchor_bottom = 1.1236
+offset_left = -26
+offset_right = 26
+offset_top = -17
+offset_bottom = 17
+pivot_offset = Vector2(26.0, 17.0)
+text = "Vàng"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_28")
+mouse_filter = 2
+
+[node name="Image_2_1" type="TextureRect" parent="_imgPopup/_scrollView/_scrollView_Content/_imgGold"]
+anchor_left = 0.3645
+anchor_right = 0.3645
+anchor_top = 0.4914
+anchor_bottom = 0.4914
+offset_left = -6.5
+offset_right = 6.5
+offset_top = -11
+offset_bottom = 11
+pivot_offset = Vector2(6.5, 11.0)
+texture = ExtResource("2907")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_2_0_0" type="TextureRect" parent="_imgPopup/_scrollView/_scrollView_Content/_imgGold"]
+anchor_left = 0.5788
+anchor_right = 0.5788
+anchor_top = 0.4914
+anchor_bottom = 0.4914
+offset_left = -9.5
+offset_right = 9.5
+offset_top = -12
+offset_bottom = 12
+pivot_offset = Vector2(9.5, 12.0)
+texture = ExtResource("2919")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgSilver" type="TextureRect" parent="_imgPopup/_scrollView/_scrollView_Content"]
+anchor_left = 0.38
+anchor_right = 0.38
+anchor_top = 0.7775
+anchor_bottom = 0.7775
+offset_left = -31.5
+offset_right = 31.5
+offset_top = -36
+offset_bottom = 36
+pivot_offset = Vector2(31.5, 36.0)
+texture = ExtResource("2945")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtSilver" type="Label" parent="_imgPopup/_scrollView/_scrollView_Content/_imgSilver"]
+anchor_left = 0.4865
+anchor_right = 0.4865
+anchor_top = 1.1479
+anchor_bottom = 1.1479
+offset_left = -20
+offset_right = 20
+offset_top = -17
+offset_bottom = 17
+pivot_offset = Vector2(20.0, 17.0)
+text = "Bạc"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_29")
+mouse_filter = 2
+
+[node name="Image_2" type="TextureRect" parent="_imgPopup/_scrollView/_scrollView_Content/_imgSilver"]
+anchor_left = 0.37
+anchor_right = 0.37
+anchor_top = 0.48
+anchor_bottom = 0.48
+offset_left = -7
+offset_right = 7
+offset_top = -11
+offset_bottom = 11
+pivot_offset = Vector2(7.0, 11.0)
+texture = ExtResource("2946")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_2_0" type="TextureRect" parent="_imgPopup/_scrollView/_scrollView_Content/_imgSilver"]
+anchor_left = 0.5843
+anchor_right = 0.5843
+anchor_top = 0.48
+anchor_bottom = 0.48
+offset_left = -7
+offset_right = 7
+offset_top = -11
+offset_bottom = 11
+pivot_offset = Vector2(7.0, 11.0)
+texture = ExtResource("2946")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgBronze" type="TextureRect" parent="_imgPopup/_scrollView/_scrollView_Content"]
+anchor_left = 0.6439
+anchor_right = 0.6439
+anchor_top = 0.7782
+anchor_bottom = 0.7782
+offset_left = -31.932
+offset_right = 28.068
+offset_top = -35.5504
+offset_bottom = 32.4496
+pivot_offset = Vector2(31.932000000000002, 35.550399999999996)
+texture = ExtResource("2947")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtBronze" type="Label" parent="_imgPopup/_scrollView/_scrollView_Content/_imgBronze"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1.2025
+anchor_bottom = 1.2025
+offset_left = -27
+offset_right = 27
+offset_top = -17
+offset_bottom = 17
+pivot_offset = Vector2(27.0, 17.0)
+text = "Đồng"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_30")
+mouse_filter = 2
+
+[node name="Image_1" type="TextureRect" parent="_imgPopup/_scrollView/_scrollView_Content/_imgBronze"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -10
+offset_right = 10
+offset_top = -12.5
+offset_bottom = 12.5
+pivot_offset = Vector2(10.0, 12.5)
+texture = ExtResource("2948")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(1.1, 1.1)
+
+[node name="_imgIron" type="TextureRect" parent="_imgPopup/_scrollView/_scrollView_Content"]
+anchor_left = 0.88
+anchor_right = 0.88
+anchor_top = 0.7775
+anchor_bottom = 0.7775
+offset_left = -30
+offset_right = 30
+offset_top = -34
+offset_bottom = 34
+pivot_offset = Vector2(30.0, 34.0)
+texture = ExtResource("2949")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtIron" type="Label" parent="_imgPopup/_scrollView/_scrollView_Content/_imgIron"]
+anchor_left = 0.51
+anchor_right = 0.51
+anchor_top = 1.2222
+anchor_bottom = 1.2222
+offset_left = -18.5
+offset_right = 18.5
+offset_top = -17
+offset_bottom = 17
+pivot_offset = Vector2(18.5, 17.0)
+text = "Sắt"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_31")
+mouse_filter = 2
+scale = Vector2(0.9316, 1)
+
+[node name="Mini_Iron_1_1" type="Sprite2D" parent="_imgPopup/_scrollView/_scrollView_Content/_imgIron"]
+position = Vector2(28.8, 34)
+texture = ExtResource("2950")
+scale = Vector2(1.1, 1.1)

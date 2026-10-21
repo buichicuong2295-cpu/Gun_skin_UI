@@ -1,0 +1,1195 @@
+[gd_scene load_steps=21 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/event/event28/Event28Building.tscn" id="1454"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/skip_btn.png.tres" id="1455"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/skip_icon.png.tres" id="1456"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(0.54118, 0.6549, 0.23137, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_9"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_10"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_11"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_12"]
+texture = ExtResource("1455")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_13"]
+texture = ExtResource("1455")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_14"]
+texture = ExtResource("1455")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_15"]
+texture = ExtResource("1455")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_16"]
+font = ExtResource("9")
+font_size = 23
+
+[node name="Layer" type="Control"]
+offset_right = 640
+offset_bottom = 1136
+mouse_filter = 2
+
+[node name="_layoutRoot" type="Panel" parent="."]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(320.0, 568.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 0
+
+[node name="_scrollMap" type="ScrollContainer" parent="_layoutRoot"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(320.0, 568.0)
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 1
+mouse_filter = 0
+
+[node name="_scrollMap_Content" type="Control" parent="_layoutRoot/_scrollMap"]
+custom_minimum_size = Vector2(640, 3650)
+
+[node name="_layoutMap" type="Panel" parent="_layoutRoot/_scrollMap/_scrollMap_Content"]
+anchor_left = 0.55
+anchor_right = 0.55
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -320
+offset_right = 320
+offset_top = -3529
+offset_bottom = -279
+pivot_offset = Vector2(320.0, 3250.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_2")
+mouse_filter = 2
+
+[node name="_layoutRailway" type="Panel" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap"]
+anchor_left = -0.0003
+anchor_right = 0.9997
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = 0.0002
+offset_bottom = 0.0002
+pivot_offset = Vector2(320.0, 3250.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_3")
+mouse_filter = 2
+
+[node name="_nodeRailway0" type="Control" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutRailway"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = 648
+offset_bottom = 648
+mouse_filter = 2
+
+[node name="_spriteRailway" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutRailway/_nodeRailway0"]
+position = Vector2(0, -180)
+offset = Vector2(-111.5, 0)
+
+[node name="_spriteRailway2" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutRailway/_nodeRailway0"]
+position = Vector2(-2, -504)
+offset = Vector2(111.5, 0)
+scale = Vector2(-1, 1)
+
+[node name="_nodeRailway1" type="Control" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutRailway"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_spriteRailway" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutRailway/_nodeRailway1"]
+position = Vector2(0, -180)
+offset = Vector2(-111.5, 0)
+
+[node name="_spriteRailway2" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutRailway/_nodeRailway1"]
+position = Vector2(-2, -504)
+offset = Vector2(111.5, 0)
+scale = Vector2(-1, 1)
+
+[node name="_nodeRailway2" type="Control" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutRailway"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -648
+offset_bottom = -648
+mouse_filter = 2
+
+[node name="_spriteRailway" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutRailway/_nodeRailway2"]
+position = Vector2(0, -180)
+offset = Vector2(-111.5, 0)
+
+[node name="_spriteRailway2_0" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutRailway/_nodeRailway2"]
+position = Vector2(-2, -504)
+offset = Vector2(111.5, 0)
+scale = Vector2(-1, 1)
+
+[node name="_nodeRailway3" type="Control" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutRailway"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -1296
+offset_bottom = -1296
+mouse_filter = 2
+
+[node name="_spriteRailway" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutRailway/_nodeRailway3"]
+position = Vector2(0, -180)
+offset = Vector2(-111.5, 0)
+
+[node name="_spriteRailway2_0_0" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutRailway/_nodeRailway3"]
+position = Vector2(-2, -504)
+offset = Vector2(111.5, 0)
+scale = Vector2(-1, 1)
+
+[node name="_nodeRailway4" type="Control" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutRailway"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -1944
+offset_bottom = -1944
+mouse_filter = 2
+
+[node name="_spriteRailway" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutRailway/_nodeRailway4"]
+position = Vector2(0, -180)
+offset = Vector2(-111.5, 0)
+
+[node name="_spriteRailway2_0_0_0" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutRailway/_nodeRailway4"]
+position = Vector2(-2, -504)
+offset = Vector2(111.5, 0)
+scale = Vector2(-1, 1)
+
+[node name="_nodeRailway5" type="Control" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutRailway"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -2592
+offset_bottom = -2592
+mouse_filter = 2
+
+[node name="_spriteRailway" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutRailway/_nodeRailway5"]
+position = Vector2(0, -180)
+offset = Vector2(-111.5, 0)
+
+[node name="_spriteRailway2_0_0_0_0" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutRailway/_nodeRailway5"]
+position = Vector2(-2, -504)
+offset = Vector2(111.5, 0)
+scale = Vector2(-1, 1)
+
+[node name="_nodeRailway6" type="Control" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutRailway"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -3240.15
+offset_bottom = -3240.15
+mouse_filter = 2
+
+[node name="_spriteRailway" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutRailway/_nodeRailway6"]
+position = Vector2(0, -180)
+offset = Vector2(-111.5, 0)
+
+[node name="_spriteRailway2_0_0_0_0" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutRailway/_nodeRailway6"]
+position = Vector2(-2, -504)
+offset = Vector2(111.5, 0)
+scale = Vector2(-1, 1)
+
+[node name="_layoutElements" type="Panel" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(0.0, 3250.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_4")
+mouse_filter = 2
+
+[node name="_layoutGrass" type="Panel" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutElements"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(0.0, 3250.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_5")
+mouse_filter = 0
+
+[node name="_grass1" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutElements/_layoutGrass"]
+position = Vector2(446.56, 3019.9)
+
+[node name="_grass2" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutElements/_layoutGrass"]
+position = Vector2(12.044, 2995.8)
+
+[node name="_grass3" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutElements/_layoutGrass"]
+position = Vector2(131.04, 2565.2)
+
+[node name="_grass4" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutElements/_layoutGrass"]
+position = Vector2(623.5, 2183.2)
+
+[node name="_grass5" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutElements/_layoutGrass"]
+position = Vector2(360.28, 2065.1)
+
+[node name="_grass6" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutElements/_layoutGrass"]
+position = Vector2(495.31, 1582.6)
+
+[node name="_grass7" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutElements/_layoutGrass"]
+position = Vector2(168.8, 911.89)
+
+[node name="_grass8" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutElements/_layoutGrass"]
+position = Vector2(458.2, 299.8)
+
+[node name="_layoutFlower" type="Panel" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutElements"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(0.0, 3250.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_6")
+mouse_filter = 0
+
+[node name="_flower1" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutElements/_layoutFlower"]
+position = Vector2(179.35, 2662.6)
+
+[node name="_flower2" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutElements/_layoutFlower"]
+position = Vector2(536.41, 2571.8)
+
+[node name="_flower3" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutElements/_layoutFlower"]
+position = Vector2(460.84, 2913.2)
+
+[node name="_flower4" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutElements/_layoutFlower"]
+position = Vector2(118.12, 2000.6)
+
+[node name="_flower5" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutElements/_layoutFlower"]
+position = Vector2(275.47, 1985.9)
+
+[node name="_flower6" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutElements/_layoutFlower"]
+position = Vector2(151.15, 2253.1)
+
+[node name="_flower7" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutElements/_layoutFlower"]
+position = Vector2(548.29, 1843.6)
+
+[node name="_flower8" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutElements/_layoutFlower"]
+position = Vector2(539.61, 1928.9)
+
+[node name="_flower9" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutElements/_layoutFlower"]
+position = Vector2(523.93, 1699.2)
+
+[node name="_flower10" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutElements/_layoutFlower"]
+position = Vector2(85.794, 1389.4)
+
+[node name="_flower11" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutElements/_layoutFlower"]
+position = Vector2(21.335, 1254.5)
+
+[node name="_flower12" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutElements/_layoutFlower"]
+position = Vector2(488.28, 1010.4)
+
+[node name="_flower13" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutElements/_layoutFlower"]
+position = Vector2(18.379, 1074.7)
+
+[node name="_flower14" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutElements/_layoutFlower"]
+position = Vector2(105.26, 626.86)
+
+[node name="_flower15" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutElements/_layoutFlower"]
+position = Vector2(534, 635.36)
+
+[node name="_flower13_0" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutElements/_layoutFlower"]
+position = Vector2(153.78, 72.064)
+
+[node name="_flower14_0" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutElements/_layoutFlower"]
+position = Vector2(82.443, -11.233)
+
+[node name="_flower15_0" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutElements/_layoutFlower"]
+position = Vector2(480.7, -44.927)
+
+[node name="_flower15_0_0" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutElements/_layoutFlower"]
+position = Vector2(552.82, 3.7502)
+
+[node name="_flower15_0_1" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutElements/_layoutFlower"]
+position = Vector2(26.596, 136.19)
+
+[node name="_layoutTreeLower" type="Panel" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(0.0, 3250.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_7")
+mouse_filter = 2
+
+[node name="_node3Tree" type="Control" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTreeLower"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 540.758
+offset_right = 540.758
+offset_top = -272.517
+offset_bottom = -272.517
+mouse_filter = 2
+
+[node name="_tree" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTreeLower/_node3Tree"]
+position = Vector2(-58.215, -28.36)
+
+[node name="_tree" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTreeLower/_node3Tree"]
+position = Vector2(34.331, -28.358)
+
+[node name="_tree" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTreeLower/_node3Tree"]
+
+[node name="_nodeNTree" type="Control" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTreeLower"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 660.404
+offset_right = 660.404
+offset_top = -904.771
+offset_bottom = -904.771
+mouse_filter = 2
+
+[node name="_tree" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTreeLower/_nodeNTree"]
+position = Vector2(3.7505, -69.081)
+
+[node name="_tree_2" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTreeLower/_nodeNTree"]
+position = Vector2(-148.54, -13.122)
+
+[node name="_tree_4" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTreeLower/_nodeNTree"]
+position = Vector2(-50.674, -13.961)
+
+[node name="_tree_8" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTreeLower/_nodeNTree"]
+position = Vector2(-178.64, 27.021)
+
+[node name="_tree_11" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTreeLower/_nodeNTree"]
+position = Vector2(68.925, 67.169)
+
+[node name="_tree_12_0" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTreeLower/_nodeNTree"]
+position = Vector2(-144.3, 89.456)
+
+[node name="_tree_12_1" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTreeLower/_nodeNTree"]
+position = Vector2(-66.121, 99.227)
+
+[node name="_node3Tree_0" type="Control" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTreeLower"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 32.0283
+offset_right = 32.0283
+offset_top = -509.161
+offset_bottom = -509.161
+mouse_filter = 2
+
+[node name="_node3Tree_0_0" type="Control" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTreeLower"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 96.7725
+offset_right = 96.7725
+offset_top = -1152.47
+offset_bottom = -1152.47
+mouse_filter = 2
+
+[node name="_tree" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTreeLower/_node3Tree_0_0"]
+position = Vector2(-58.215, -28.36)
+
+[node name="_tree" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTreeLower/_node3Tree_0_0"]
+
+[node name="_node3Tree_0_1_0" type="Control" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTreeLower"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 156.042
+offset_right = 156.042
+offset_top = -1924.93
+offset_bottom = -1924.93
+mouse_filter = 2
+
+[node name="_tree" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTreeLower/_node3Tree_0_1_0"]
+position = Vector2(-3.8172, -16.827)
+
+[node name="_node3Tree_0_1_1" type="Control" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTreeLower"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 26.9332
+offset_right = 26.9332
+offset_top = -2465.94
+offset_bottom = -2465.94
+mouse_filter = 2
+
+[node name="_tree" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTreeLower/_node3Tree_0_1_1"]
+position = Vector2(-58.215, -28.36)
+
+[node name="_tree_0" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTreeLower/_node3Tree_0_1_1"]
+position = Vector2(54.462, -7.6012)
+
+[node name="_tree" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTreeLower/_node3Tree_0_1_1"]
+position = Vector2(-4.6322, 29.329)
+
+[node name="_node3Tree_0_1_1_0_0" type="Control" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTreeLower"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 550.094
+offset_right = 550.094
+offset_top = -2926.24
+offset_bottom = -2926.24
+mouse_filter = 2
+
+[node name="_tree" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTreeLower/_node3Tree_0_1_1_0_0"]
+position = Vector2(-58.215, -28.36)
+
+[node name="_tree" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTreeLower/_node3Tree_0_1_1_0_0"]
+position = Vector2(8.7104, -44.117)
+
+[node name="_tree_0" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTreeLower/_node3Tree_0_1_1_0_0"]
+position = Vector2(54.462, -7.6012)
+
+[node name="_tree" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTreeLower/_node3Tree_0_1_1_0_0"]
+position = Vector2(-4.6322, 29.329)
+
+[node name="_layoutBuildingLower" type="Panel" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -1.0902
+offset_bottom = -1.0902
+pivot_offset = Vector2(0.0, 3250.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_8")
+mouse_filter = 2
+
+[node name="_buildingInit" type="Control" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutBuildingLower"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 263.038
+offset_right = 263.038
+offset_top = -3293.72
+offset_bottom = -3293.72
+mouse_filter = 2
+
+[node name="_station" type="Control" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutBuildingLower/_buildingInit"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_building0" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutBuildingLower" instance=ExtResource("1454")]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 343.003
+offset_right = 343.003
+offset_top = -3058.31
+offset_bottom = -3058.31
+mouse_filter = 2
+
+[node name="_station" type="Control" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutBuildingLower/_building0"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 70.915
+offset_right = 70.915
+offset_top = 66.4052
+offset_bottom = 66.4052
+mouse_filter = 2
+
+[node name="_building1" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutBuildingLower" instance=ExtResource("1454")]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 163.633
+offset_right = 163.633
+offset_top = -2953.57
+offset_bottom = -2953.57
+mouse_filter = 2
+
+[node name="_station" type="Control" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutBuildingLower/_building1"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 83.4369
+offset_right = 83.4369
+offset_top = 63.1247
+offset_bottom = 63.1247
+mouse_filter = 2
+
+[node name="_building2" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutBuildingLower" instance=ExtResource("1454")]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 325.783
+offset_right = 325.783
+offset_top = -2721.82
+offset_bottom = -2721.82
+mouse_filter = 2
+
+[node name="_station" type="Control" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutBuildingLower/_building2"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -105.759
+offset_right = -105.759
+offset_top = 51.5769
+offset_bottom = 51.5769
+mouse_filter = 2
+
+[node name="_building3" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutBuildingLower" instance=ExtResource("1454")]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 349.559
+offset_right = 349.559
+offset_top = -2414.23
+offset_bottom = -2414.23
+mouse_filter = 2
+
+[node name="_station" type="Control" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutBuildingLower/_building3"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 84.9537
+offset_right = 84.9537
+offset_top = 61.7835
+offset_bottom = 61.7835
+mouse_filter = 2
+
+[node name="_building4" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutBuildingLower" instance=ExtResource("1454")]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 141.573
+offset_right = 141.573
+offset_top = -2291.96
+offset_bottom = -2291.96
+mouse_filter = 2
+
+[node name="_station" type="Control" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutBuildingLower/_building4"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 83.6568
+offset_right = 83.6568
+offset_top = 64.9573
+offset_bottom = 64.9573
+mouse_filter = 2
+
+[node name="_building5" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutBuildingLower" instance=ExtResource("1454")]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 322.497
+offset_right = 322.497
+offset_top = -2078.04
+offset_bottom = -2078.04
+mouse_filter = 2
+
+[node name="_station" type="Control" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutBuildingLower/_building5"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -103.311
+offset_right = -103.311
+offset_top = 53.5034
+offset_bottom = 53.5034
+mouse_filter = 2
+
+[node name="_building6" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutBuildingLower" instance=ExtResource("1454")]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 318.307
+offset_right = 318.307
+offset_top = -1754.46
+offset_bottom = -1754.46
+mouse_filter = 2
+
+[node name="_station" type="Control" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutBuildingLower/_building6"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 91.3257
+offset_right = 91.3257
+offset_top = 64.3971
+offset_bottom = 64.3971
+mouse_filter = 2
+
+[node name="_building7" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutBuildingLower" instance=ExtResource("1454")]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 129.473
+offset_right = 129.473
+offset_top = -1643.59
+offset_bottom = -1643.59
+mouse_filter = 2
+
+[node name="_station" type="Control" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutBuildingLower/_building7"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 95.2175
+offset_right = 95.2175
+offset_top = 59.6553
+offset_bottom = 59.6553
+mouse_filter = 2
+
+[node name="_building8" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutBuildingLower" instance=ExtResource("1454")]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 314.239
+offset_right = 314.239
+offset_top = -1434.01
+offset_bottom = -1434.01
+mouse_filter = 2
+
+[node name="_station" type="Control" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutBuildingLower/_building8"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -89.7173
+offset_right = -89.7173
+offset_top = 62.3237
+offset_bottom = 62.3237
+mouse_filter = 2
+
+[node name="_building9" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutBuildingLower" instance=ExtResource("1454")]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 342.774
+offset_right = 342.774
+offset_top = -1113.62
+offset_bottom = -1113.62
+mouse_filter = 2
+
+[node name="_station" type="Control" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutBuildingLower/_building9"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 86.5198
+offset_right = 86.5198
+offset_top = 61.6727
+offset_bottom = 61.6727
+mouse_filter = 2
+
+[node name="_building10" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutBuildingLower" instance=ExtResource("1454")]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 125.548
+offset_right = 125.548
+offset_top = -985.174
+offset_bottom = -985.174
+mouse_filter = 2
+
+[node name="_station" type="Control" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutBuildingLower/_building10"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 84.906
+offset_right = 84.906
+offset_top = 63.9546
+offset_bottom = 63.9546
+mouse_filter = 2
+
+[node name="_building11" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutBuildingLower" instance=ExtResource("1454")]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 342.759
+offset_right = 342.759
+offset_top = -776.797
+offset_bottom = -776.797
+mouse_filter = 2
+
+[node name="_station" type="Control" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutBuildingLower/_building11"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -99.5499
+offset_right = -99.5499
+offset_top = 61.6711
+offset_bottom = 61.6711
+mouse_filter = 2
+
+[node name="_building12" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutBuildingLower" instance=ExtResource("1454")]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 309.051
+offset_right = 309.051
+offset_top = -450.468
+offset_bottom = -450.468
+mouse_filter = 2
+
+[node name="_station" type="Control" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutBuildingLower/_building12"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 87.8167
+offset_right = 87.8167
+offset_top = 63.6201
+offset_bottom = 63.6201
+mouse_filter = 2
+
+[node name="_building13" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutBuildingLower" instance=ExtResource("1454")]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 130.914
+offset_right = 130.914
+offset_top = -334.871
+offset_bottom = -334.871
+mouse_filter = 2
+
+[node name="_station" type="Control" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutBuildingLower/_building13"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 75.4338
+offset_right = 75.4338
+offset_top = 58.4676
+offset_bottom = 58.4676
+mouse_filter = 2
+
+[node name="_building14" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutBuildingLower" instance=ExtResource("1454")]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 347.446
+offset_right = 347.446
+offset_top = -103.733
+offset_bottom = -103.733
+mouse_filter = 2
+
+[node name="_station" type="Control" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutBuildingLower/_building14"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -99.699
+offset_right = -99.699
+offset_top = 40.0692
+offset_bottom = 40.0692
+mouse_filter = 2
+
+[node name="_nodeTrain" type="Control" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_layoutBuildingUpper" type="Panel" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(0.0, 3250.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_9")
+mouse_filter = 2
+
+[node name="_layoutTree" type="Panel" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(0.0, 3250.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_10")
+mouse_filter = 2
+
+[node name="_node3Tree" type="Control" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 121.183
+offset_right = 121.183
+offset_top = 42.7459
+offset_bottom = 42.7459
+mouse_filter = 2
+
+[node name="_tree" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_node3Tree"]
+position = Vector2(-58.215, -28.36)
+
+[node name="_tree" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_node3Tree"]
+position = Vector2(34.331, -28.358)
+
+[node name="_nodeNTree" type="Control" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -114.381
+offset_right = -114.381
+offset_top = -672.985
+offset_bottom = -672.985
+mouse_filter = 2
+
+[node name="_tree" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_nodeNTree"]
+position = Vector2(3.7505, -69.081)
+
+[node name="_tree_1" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_nodeNTree"]
+position = Vector2(155.9, -63.301)
+
+[node name="_tree_3" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_nodeNTree"]
+position = Vector2(236.19, -65.812)
+
+[node name="_tree_6" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_nodeNTree"]
+position = Vector2(123.29, 7.785)
+
+[node name="_tree_10" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_nodeNTree"]
+position = Vector2(-8.0201, 46.259)
+
+[node name="_tree_11" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_nodeNTree"]
+position = Vector2(68.925, 67.169)
+
+[node name="_tree_12" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_nodeNTree"]
+position = Vector2(190.85, 60.749)
+
+[node name="_node3Tree_0_0" type="Control" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 43.6132
+offset_right = 43.6132
+offset_top = -911.739
+offset_bottom = -911.739
+mouse_filter = 2
+
+[node name="_tree" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_node3Tree_0_0"]
+position = Vector2(-58.215, -28.36)
+
+[node name="_tree" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_node3Tree_0_0"]
+
+[node name="_nodeNTree_0" type="Control" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -180.019
+offset_right = -180.019
+offset_top = -1474.67
+offset_bottom = -1474.67
+mouse_filter = 2
+
+[node name="_tree" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_nodeNTree_0"]
+position = Vector2(3.7506, -94.331)
+
+[node name="_tree_0" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_nodeNTree_0"]
+position = Vector2(75.928, -102.66)
+
+[node name="_tree_1" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_nodeNTree_0"]
+position = Vector2(170.04, -78.448)
+
+[node name="_tree_3" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_nodeNTree_0"]
+position = Vector2(224.24, -62.754)
+
+[node name="_tree_4" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_nodeNTree_0"]
+position = Vector2(-50.674, -13.961)
+
+[node name="_tree_5" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_nodeNTree_0"]
+position = Vector2(37.142, -1.4156)
+
+[node name="_tree_6" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_nodeNTree_0"]
+position = Vector2(174.79, 1.7245)
+
+[node name="_tree_10" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_nodeNTree_0"]
+position = Vector2(19.247, 63.427)
+
+[node name="_tree_11" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_nodeNTree_0"]
+position = Vector2(105.28, 58.079)
+
+[node name="_tree_12" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_nodeNTree_0"]
+position = Vector2(234.16, 68.525)
+
+[node name="_tree_12_2" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_nodeNTree_0"]
+position = Vector2(50.582, 135.49)
+
+[node name="_tree_12_4" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_nodeNTree_0"]
+position = Vector2(169.4, 146.33)
+
+[node name="_node3Tree_0_1" type="Control" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 670.29
+offset_right = 670.29
+offset_top = -1871.47
+offset_bottom = -1871.47
+mouse_filter = 2
+
+[node name="_tree" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_node3Tree_0_1"]
+position = Vector2(-58.215, -28.36)
+
+[node name="_tree" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_node3Tree_0_1"]
+position = Vector2(55.94, -59.23)
+
+[node name="_tree" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_node3Tree_0_1"]
+position = Vector2(-4.6322, 29.329)
+
+[node name="_tree_0" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_node3Tree_0_1"]
+position = Vector2(85.634, 8.4565)
+
+[node name="_node3Tree_0_1_0" type="Control" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 94.0677
+offset_right = 94.0677
+offset_top = -1995.23
+offset_bottom = -1995.23
+mouse_filter = 2
+
+[node name="_tree" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_node3Tree_0_1_0"]
+position = Vector2(-3.8172, -16.827)
+
+[node name="_node3Tree_0_1_1_0" type="Control" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -36.9025
+offset_right = -36.9025
+offset_top = -2712.63
+offset_bottom = -2712.63
+mouse_filter = 2
+
+[node name="_tree" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_node3Tree_0_1_1_0"]
+position = Vector2(-58.215, -28.36)
+
+[node name="_tree" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_node3Tree_0_1_1_0"]
+position = Vector2(8.7104, -44.117)
+
+[node name="_tree_0" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_node3Tree_0_1_1_0"]
+position = Vector2(54.462, -7.6012)
+
+[node name="_tree" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_node3Tree_0_1_1_0"]
+position = Vector2(-4.6322, 30.33)
+
+[node name="_node3Tree_1" type="Control" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 162.821
+offset_right = 162.821
+offset_top = 109.001
+offset_bottom = 109.001
+mouse_filter = 2
+
+[node name="_tree" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_node3Tree_1"]
+position = Vector2(-58.215, -28.36)
+
+[node name="_tree" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_node3Tree_1"]
+position = Vector2(34.331, -28.358)
+
+[node name="_layoutQuickFinish" type="Panel" parent="_layoutRoot"]
+anchor_left = 0.8609
+anchor_right = 0.8609
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -82.8517
+offset_right = 82.8517
+offset_top = -286.613
+offset_bottom = -225.003
+pivot_offset = Vector2(82.85165, 30.805)
+theme_override_styles/panel = SubResource("StyleBoxFlat_11")
+mouse_filter = 0
+
+[node name="_btnSkip" type="Button" parent="_layoutRoot/_layoutQuickFinish"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0.04555
+anchor_bottom = 0.95445
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(82.85165, 27.99865)
+theme_override_styles/normal = SubResource("StyleBoxTexture_12")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_13")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_14")
+theme_override_styles/hover = SubResource("StyleBoxTexture_15")
+mouse_filter = 2
+
+[node name="_txtSkip" type="Label" parent="_layoutRoot/_layoutQuickFinish"]
+anchor_left = 0.4039
+anchor_right = 0.4039
+anchor_top = 0.4838
+anchor_bottom = 0.4838
+offset_left = -61.5
+offset_right = 61.5
+offset_top = -16
+offset_bottom = 16
+pivot_offset = Vector2(61.5, 16.0)
+text = "txt_event28_quick_finish"
+metadata/localize_key = true
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+label_settings = SubResource("LabelSettings_16")
+mouse_filter = 2
+
+[node name="_imgIcon" type="TextureRect" parent="_layoutRoot/_layoutQuickFinish"]
+anchor_left = 0.8547
+anchor_right = 0.8547
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -10.5
+offset_right = 10.5
+offset_top = -9.5
+offset_bottom = 9.5
+pivot_offset = Vector2(10.5, 9.5)
+texture = ExtResource("1456")
+expand_mode = 1
+mouse_filter = 2

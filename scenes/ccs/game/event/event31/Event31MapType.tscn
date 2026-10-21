@@ -1,0 +1,132 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31/e31_btn_map_grey.png.tres" id="1613"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31/e31_btn_map_green.png.tres" id="1614"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31-ranking/e31_chest_gold_4.png.tres" id="1615"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/event/event31/Event31MapCost.tscn" id="1616"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font = ExtResource("9")
+font_size = 23
+font_color = Color(1, 1, 0, 1)
+outline_size = 6
+outline_color = Color(0.10196, 0.10196, 0.10196, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3"]
+font = ExtResource("9")
+font_size = 30
+font_color = Color(1, 1, 0, 1)
+outline_size = 6
+outline_color = Color(0.10196, 0.10196, 0.10196, 1)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_panelContainer" type="Panel" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -228
+offset_right = 228
+offset_top = -0
+offset_bottom = 110.78
+pivot_offset = Vector2(228.0, 0.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 2
+
+[node name="_imgBg" type="NinePatchRect" parent="_panelContainer"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 0.95
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(228.0, 0.0)
+texture = ExtResource("1613")
+mouse_filter = 2
+
+[node name="_imgTick" type="NinePatchRect" parent="_panelContainer"]
+anchor_left = -0.015
+anchor_right = 1.015
+anchor_top = -0.0041
+anchor_bottom = 0.9459
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(234.84, 52.6205)
+texture = ExtResource("1614")
+mouse_filter = 2
+
+[node name="_imgItem" type="TextureRect" parent="_panelContainer"]
+anchor_left = 0.9046
+anchor_right = 0.9046
+anchor_top = 0.8842
+anchor_bottom = 0.8842
+offset_left = -90
+offset_right = 90
+offset_top = -180
+offset_bottom = -0
+pivot_offset = Vector2(90.0, 180.0)
+texture = ExtResource("1615")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.49, 0.49)
+
+[node name="_txtRewards" type="Label" parent="_panelContainer"]
+anchor_left = 0.6419
+anchor_right = 0.6419
+anchor_top = 0.3303
+anchor_bottom = 0.3303
+offset_left = -33.5
+offset_right = 33.5
+offset_top = -18
+offset_bottom = 18
+pivot_offset = Vector2(33.5, 18.0)
+text = "Qua x1"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_2")
+mouse_filter = 2
+
+[node name="_txtItemAmount" type="Label" parent="_panelContainer"]
+anchor_left = 0.647
+anchor_right = 0.647
+anchor_top = 0.598
+anchor_bottom = 0.598
+offset_left = -77
+offset_right = 77
+offset_top = -23
+offset_bottom = 23
+pivot_offset = Vector2(77.0, 23.0)
+text = "x60.000.000"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_3")
+mouse_filter = 2
+
+[node name="_cost" parent="_panelContainer" instance=ExtResource("1616")]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 108.736
+offset_right = 108.736
+offset_top = -58.812
+offset_bottom = -58.812
+mouse_filter = 2
+scale = Vector2(0.73, 0.73)

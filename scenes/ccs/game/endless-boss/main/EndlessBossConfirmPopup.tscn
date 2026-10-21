@@ -1,0 +1,256 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="19"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-shop/btn_yellow.png.tres" id="35"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-shop/popup1.png.tres" id="124"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-shop/frame_info.png.tres" id="125"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-shop/btn_cancel.png.tres" id="129"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/emoticon/emo_endless_boss_01.png.tres" id="130"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(0, 0, 0, 0.69804)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3"]
+font = ExtResource("19")
+font_size = 24
+font_color = Color(0, 0.90588, 0.91373, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_4"]
+font = ExtResource("19")
+font_size = 24
+font_color = Color(0, 0.90588, 0.91373, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_5"]
+font = ExtResource("19")
+font_size = 30
+font_color = Color(0.96471, 0.96471, 0.96078, 1)
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 1
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(0.0, 2.0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_6"]
+font = ExtResource("19")
+font_size = 30
+font_color = Color(0.96471, 0.96471, 0.96078, 1)
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 1
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(0.0, 2.0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7"]
+bg_color = Color(1, 1, 1, 0)
+
+[node name="Layer" type="Control"]
+offset_right = 640
+offset_bottom = 1136
+mouse_filter = 2
+
+[node name="_layoutBlack" type="Panel" parent="."]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(0.0, 1136.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 0
+
+[node name="_root" type="Panel" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -256
+offset_right = 256
+offset_top = -234.5
+offset_bottom = 234.5
+pivot_offset = Vector2(256.0, 234.5)
+theme_override_styles/panel = SubResource("StyleBoxFlat_2")
+mouse_filter = 0
+
+[node name="_imgPopup" type="NinePatchRect" parent="_root"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -256
+offset_right = 256
+offset_top = -234.5
+offset_bottom = 234.5
+pivot_offset = Vector2(256.0, 234.5)
+texture = ExtResource("124")
+patch_margin_left = 193
+patch_margin_right = 193
+patch_margin_top = 206
+patch_margin_bottom = 206
+mouse_filter = 2
+
+[node name="_imgInfoBgr" type="NinePatchRect" parent="_root"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.4225
+anchor_bottom = 0.4225
+offset_left = -207.5
+offset_right = 207.5
+offset_top = -141.5
+offset_bottom = 141.5
+pivot_offset = Vector2(207.5, 141.5)
+texture = ExtResource("125")
+patch_margin_left = 35
+patch_margin_right = 35
+patch_margin_top = 32
+patch_margin_bottom = 32
+mouse_filter = 2
+
+[node name="_txtMessage" type="Label" parent="_root"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.22
+anchor_bottom = 0.22
+offset_left = -180
+offset_right = 180
+offset_top = -33
+offset_bottom = 33
+pivot_offset = Vector2(180.0, 33.0)
+text = "Bạn có trang bị chưa gắn vào, hãy\ngắn vào nhé"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+autowrap_mode = 3
+label_settings = SubResource("LabelSettings_3")
+mouse_filter = 2
+
+[node name="_htmlTxtMessage" type="Label" parent="_root"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.22
+anchor_bottom = 0.22
+offset_left = -180
+offset_right = 180
+offset_top = -33
+offset_bottom = 33
+pivot_offset = Vector2(180.0, 33.0)
+text = "Bạn có trang bị chưa gắn vào, hãy\ngắn vào nhé"
+metadata/html_text = true
+metadata/html_wrap = true
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+autowrap_mode = 3
+label_settings = SubResource("LabelSettings_4")
+mouse_filter = 2
+visible = false
+
+[node name="_imgEmo" type="TextureRect" parent="_root"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.53
+anchor_bottom = 0.53
+offset_left = -84.5
+offset_right = 84.5
+offset_top = -107.5
+offset_bottom = 107.5
+pivot_offset = Vector2(84.5, 107.5)
+texture = ExtResource("130")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgBtnYes" type="TextureRect" parent="_root"]
+anchor_left = 0.28
+anchor_right = 0.28
+anchor_top = 0.98
+anchor_bottom = 0.98
+offset_left = -97
+offset_right = 97
+offset_top = -35
+offset_bottom = 35
+pivot_offset = Vector2(97.0, 35.0)
+texture = ExtResource("35")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtYes" type="Label" parent="_root/_imgBtnYes"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.4
+anchor_bottom = 0.4
+offset_left = -18.5
+offset_right = 18.5
+offset_top = -22
+offset_bottom = 22
+pivot_offset = Vector2(18.5, 22.0)
+text = "Có"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_5")
+mouse_filter = 2
+
+[node name="_imgBtnNo" type="TextureRect" parent="_root"]
+anchor_left = 0.72
+anchor_right = 0.72
+anchor_top = 0.98
+anchor_bottom = 0.98
+offset_left = -97
+offset_right = 97
+offset_top = -35
+offset_bottom = 35
+pivot_offset = Vector2(97.0, 35.0)
+texture = ExtResource("35")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtNo" type="Label" parent="_root/_imgBtnNo"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.4
+anchor_bottom = 0.4
+offset_left = -43
+offset_right = 43
+offset_top = -22
+offset_bottom = 22
+pivot_offset = Vector2(43.0, 22.0)
+text = "Không"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_6")
+mouse_filter = 2
+
+[node name="_layoutClose" type="Panel" parent="_root"]
+anchor_left = 0.925
+anchor_right = 0.925
+anchor_top = 0.08
+anchor_bottom = 0.08
+offset_left = -28.5
+offset_right = 28.5
+offset_top = -28.5
+offset_bottom = 28.5
+pivot_offset = Vector2(28.5, 28.5)
+theme_override_styles/panel = SubResource("StyleBoxFlat_7")
+mouse_filter = 0
+
+[node name="_imgBtnClose" type="TextureRect" parent="_root/_layoutClose"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -27
+offset_right = 27
+offset_top = -27
+offset_bottom = 27
+pivot_offset = Vector2(27.0, 27.0)
+texture = ExtResource("129")
+expand_mode = 1
+mouse_filter = 2

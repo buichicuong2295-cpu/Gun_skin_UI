@@ -1,0 +1,192 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/card_collection_back.png.tres" id="295"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/card_collection_outline_vip.png.tres" id="296"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/ribbon_card_black.png.tres" id="297"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/card_collection_icon_card_common_1.png.tres" id="298"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/card_collection_tag_orange.png.tres" id="299"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/card_collection_tag_violet.png.tres" id="300"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1"]
+font = ExtResource("9")
+font_size = 20
+outline_size = 6
+outline_color = Color(0.76078, 0.18824, 0.12157, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font = ExtResource("9")
+font_size = 22
+outline_size = 6
+outline_color = Color(0.76078, 0.18824, 0.12157, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3"]
+font = ExtResource("9")
+font_size = 30
+outline_size = 1
+outline_color = Color(0.68235, 0.10196, 0.094118, 1)
+shadow_size = 1
+shadow_color = Color(0.68235, 0.10196, 0.094118, 1)
+shadow_offset = Vector2(0.0, 2.0)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_imgCard" type="TextureRect" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -79
+offset_right = 79
+offset_top = -102.5
+offset_bottom = 102.5
+pivot_offset = Vector2(79.0, 102.5)
+texture = ExtResource("295")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgOutline" type="TextureRect" parent="_imgCard"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -79
+offset_right = 79
+offset_top = -104
+offset_bottom = 104
+pivot_offset = Vector2(79.0, 104.0)
+texture = ExtResource("296")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgRibbon" type="TextureRect" parent="_imgCard"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -73.5
+offset_right = 73.5
+offset_top = -46
+offset_bottom = -9
+pivot_offset = Vector2(73.5, 37.0)
+texture = ExtResource("297")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtCardName" type="Label" parent="_imgCard/_imgRibbon"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.473
+anchor_bottom = 0.473
+offset_left = -37
+offset_right = 37
+offset_top = -16
+offset_bottom = 16
+pivot_offset = Vector2(37.0, 16.0)
+text = "Summer"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_1")
+mouse_filter = 2
+
+[node name="_nodeStar" type="Control" parent="_imgCard"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0
+anchor_bottom = 0
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_imgAmount" type="TextureRect" parent="_imgCard"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 128.741
+offset_right = 174.741
+offset_top = -86.5274
+offset_bottom = -29.5274
+pivot_offset = Vector2(23.0, 28.5)
+texture = ExtResource("298")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+rotation = 0.174532925
+
+[node name="_txtAmount" type="Label" parent="_imgCard/_imgAmount"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.43
+anchor_bottom = 0.43
+offset_left = -20
+offset_right = 20
+offset_top = -17.5
+offset_bottom = 17.5
+pivot_offset = Vector2(20.0, 17.5)
+text = "+55"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_2")
+mouse_filter = 2
+rotation = -0.174532925
+
+[node name="_imgNew" type="TextureRect" parent="_imgCard"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 115.793
+offset_right = 190.793
+offset_top = -99.3817
+offset_bottom = -26.3817
+pivot_offset = Vector2(37.5, 36.5)
+texture = ExtResource("299")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+rotation = 0.19919093664400003
+
+[node name="_txtNew" type="Label" parent="_imgCard/_imgNew"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.4152
+anchor_bottom = 0.4152
+offset_left = -29
+offset_right = 29
+offset_top = -22
+offset_bottom = 22
+pivot_offset = Vector2(29.0, 22.0)
+text = "txt_new"
+metadata/localize_key = true
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_3")
+mouse_filter = 2
+
+[node name="_tagGifts" type="TextureRect" parent="_imgCard"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -5.7306
+offset_right = 103.269
+offset_top = -99.2971
+offset_bottom = -40.2971
+pivot_offset = Vector2(54.5, 29.5)
+texture = ExtResource("300")
+expand_mode = 1
+mouse_filter = 2
+visible = false

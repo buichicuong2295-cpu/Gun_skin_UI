@@ -1,0 +1,50 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-payment/new-chest/wood_chest_light.png.tres" id="158"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-payment/new-chest/wood_chest.png.tres" id="159"]
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_root" type="Control" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_imgGlow" type="TextureRect" parent="_root"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -43
+offset_right = 43
+offset_top = -41
+offset_bottom = 41
+pivot_offset = Vector2(43.0, 41.0)
+texture = ExtResource("158")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(3.99, 3.99)
+
+[node name="_imgChest" type="TextureRect" parent="_root"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -120.5
+offset_right = 120.5
+offset_top = -117.5
+offset_bottom = 117.5
+pivot_offset = Vector2(120.5, 117.5)
+texture = ExtResource("159")
+expand_mode = 1
+mouse_filter = 2

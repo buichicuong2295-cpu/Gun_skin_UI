@@ -1,0 +1,71 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/member-ship-0/frame_member_ship_1.png.tres" id="2429"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1"]
+font = ExtResource("9")
+font_size = 22
+font_color = Color(1, 1, 0, 1)
+outline_size = 6
+outline_color = Color(0.60784, 0.16078, 0.023529, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font = ExtResource("9")
+font_size = 22
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_imgBox" type="NinePatchRect" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -214
+offset_right = 214
+offset_top = -53
+offset_bottom = 53
+pivot_offset = Vector2(214.0, 53.0)
+texture = ExtResource("2429")
+mouse_filter = 2
+
+[node name="_txtBenefit" type="Label" parent="_imgBox"]
+anchor_left = 0.2454
+anchor_right = 0.2454
+anchor_top = 0.4658
+anchor_bottom = 0.4658
+offset_left = 0
+offset_right = 106
+offset_top = -28.6359
+offset_bottom = 28.6359
+pivot_offset = Vector2(0.0, 28.6359)
+text = "txt_benefit"
+metadata/localize_key = true
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+autowrap_mode = 3
+label_settings = SubResource("LabelSettings_1")
+mouse_filter = 2
+
+[node name="_txtNote" type="Label" parent="_imgBox"]
+anchor_left = 0.5248
+anchor_right = 0.5248
+anchor_top = 0.4606
+anchor_bottom = 0.4606
+offset_left = 0
+offset_right = 170
+offset_top = -28.1719
+offset_bottom = 28.1719
+pivot_offset = Vector2(0.0, 28.1719)
+text = "+ 500% qua Mo So"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+autowrap_mode = 3
+label_settings = SubResource("LabelSettings_2")
+mouse_filter = 2

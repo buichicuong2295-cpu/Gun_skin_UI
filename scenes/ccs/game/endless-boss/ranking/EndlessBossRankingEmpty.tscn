@@ -1,0 +1,211 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="21"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-lobby/btn_yellow.png.tres" id="112"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/box_chat.png.tres" id="246"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_green.png.tres" id="247"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2"]
+texture = ExtResource("247")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
+texture = ExtResource("247")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
+texture = ExtResource("247")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5"]
+texture = ExtResource("247")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_6"]
+font = ExtResource("21")
+font_size = 35
+outline_size = 6
+outline_color = Color(0.062745, 0.40392, 0, 1)
+shadow_size = 1
+shadow_color = Color(0.062745, 0.40392, 0, 1)
+shadow_offset = Vector2(1.0, 1.0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_7"]
+font = ExtResource("21")
+font_size = 30
+font_color = Color(0.015686, 0.14118, 0.47059, 1)
+outline_size = 9
+outline_color = Color(1, 1, 1, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_8"]
+font = ExtResource("21")
+font_size = 35
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 1
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(0.0, 2.0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_9"]
+font = ExtResource("21")
+font_size = 28
+font_color = Color(0.52549, 0.25882, 0.090196, 1)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_layoutPopup" type="Panel" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -291.141
+offset_right = 291.141
+offset_top = -366.8
+offset_bottom = 366.8
+pivot_offset = Vector2(291.14055, 366.8001)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 2
+
+[node name="Image_12" type="NinePatchRect" parent="_layoutPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.0984
+anchor_bottom = 0.0984
+offset_left = -244.581
+offset_right = 244.581
+offset_top = -0
+offset_bottom = 650.053
+pivot_offset = Vector2(244.58125, 0.0)
+texture = ExtResource("246")
+patch_margin_left = 50
+patch_margin_right = 50
+patch_margin_top = 30
+patch_margin_bottom = 30
+mouse_filter = 2
+
+[node name="_btnPlay" type="Button" parent="_layoutPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.84
+anchor_bottom = 0.84
+offset_left = -98
+offset_right = 98
+offset_top = -42.5
+offset_bottom = 42.5
+pivot_offset = Vector2(98.0, 42.5)
+theme_override_styles/normal = SubResource("StyleBoxTexture_2")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_3")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_4")
+theme_override_styles/hover = SubResource("StyleBoxTexture_5")
+mouse_filter = 0
+visible = false
+scale = Vector2(1.3, 1.3)
+
+[node name="_txtPlay" type="Label" parent="_layoutPopup/_btnPlay"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.3682
+anchor_bottom = 0.3682
+offset_left = -68
+offset_right = 68
+offset_top = -26.5
+offset_bottom = 26.5
+pivot_offset = Vector2(68.0, 26.5)
+text = "txt_play_now"
+metadata/localize_key = true
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_6")
+mouse_filter = 2
+
+[node name="_labelTip" type="Label" parent="_layoutPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.2186
+anchor_bottom = 0.2186
+offset_left = -227.467
+offset_right = 227.467
+offset_top = -83.9566
+offset_bottom = 83.9566
+pivot_offset = Vector2(227.4673, 83.9566)
+text = "txt_endless_boss_empty_tips"
+metadata/localize_key = true
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+autowrap_mode = 3
+label_settings = SubResource("LabelSettings_7")
+mouse_filter = 2
+
+[node name="_imgBtnPlay" type="TextureRect" parent="_layoutPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.8322
+anchor_bottom = 0.8322
+offset_left = -127.5
+offset_right = 127.5
+offset_top = -50
+offset_bottom = 50
+pivot_offset = Vector2(127.5, 50.0)
+texture = ExtResource("112")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtBtnPlay" type="Label" parent="_layoutPopup/_imgBtnPlay"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.25
+anchor_bottom = 0.25
+offset_left = -68
+offset_right = 68
+offset_top = -25.5
+offset_bottom = 25.5
+pivot_offset = Vector2(68.0, 25.5)
+text = "txt_play_now"
+metadata/localize_key = true
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_8")
+mouse_filter = 2
+
+[node name="_txtBtnPlayCost" type="Label" parent="_layoutPopup/_imgBtnPlay"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.675
+anchor_bottom = 0.675
+offset_left = -14
+offset_right = 14
+offset_top = -19.5
+offset_bottom = 19.5
+pivot_offset = Vector2(14.0, 19.5)
+text = "txt_10"
+metadata/localize_key = true
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_9")
+mouse_filter = 2

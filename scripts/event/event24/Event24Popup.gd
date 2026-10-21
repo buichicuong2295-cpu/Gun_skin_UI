@@ -2,7 +2,7 @@
 ## (+ ck.CountdownTimer, ck.TableViewDelegate): action quests (ccui.ListView -> vertical ScrollList), the level
 ## progress, the milestone track (ck.TableView -> horizontal ScrollList with every level), buy pass / claim all.
 ## Claiming an action flies gold to the inventory icon and action points to the level icon.
-## TODO(GĐ3): MemberShip refresh after a membership card.
+## A membership card / token from a milestone refreshes the membership info when the popup hides.
 class_name Event24Popup
 extends PopupBehavior
 
@@ -366,8 +366,8 @@ func claimMilestone(_milestoneType: int, claimedMilestoneId: int, rewards: Array
 
 func hide_popup() -> void:
 	super()
-	if _hasReceiveMembershipCard and MemberShipModule.getInstance().has_method("sendMemberShipInfoRequest"):
-		MemberShipModule.getInstance().call("sendMemberShipInfoRequest")
+	if _hasReceiveMembershipCard:
+		MemberShipModule.getInstance().sendMemberShipInfoRequest()
 
 
 func claimAll(gifts: Array) -> void:

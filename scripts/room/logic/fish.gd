@@ -189,18 +189,32 @@ func takeHit(_userId: int = -1) -> void:
 
 # ──────────────────────── Catch effect ────────────────────────
 
-## Fish.DEFAULT_BUBBLES (FishBubbleFiles.js); VIP bullet bubbles come with the bullet skins
-const DEFAULT_BUBBLES := {"small": "room_Bubble.png", "big": "room_Bubble2.png", "type": 3}
-
-
-## loadCatchBubble: big bubble when the reward is over 100 x the smallest gun of the zone
-func loadCatchBubble(reward: float) -> void:
+## loadCatchBubble(reward, canon, isFromBomb): the bubble of the catcher's VIP bullet (FishBubbleFiles), big when the
+## reward is over 100 x the smallest gun of the zone, its super mode one when powered up; a lion (not by a bomb) gets
+## the big default bubble
+func loadCatchBubble(reward: float, canon: GuiUserInRoom = null, isFromBomb: bool = false) -> void:
 	removeCatchBubble()
-	var file: String = DEFAULT_BUBBLES["big"] if reward > RoomModule.getInstance().getGunMinCurChannel() * 100 else DEFAULT_BUBBLES["small"]
+	var type_ := 3
+	var file := "room_Bubble2.png"
+	if not (self is Lion and not isFromBomb):
+		var vip: int = canon.bulletVIPType if canon else -1
+		var config: Dictionary = FishBubbleFiles.BUBBLE_FILES.get(vip, FishBubbleFiles.DEFAULT_BUBBLES)
+		type_ = int(config.get("type", 3))
+		file = config["big"] if reward > RoomModule.getInstance().getGunMinCurChannel() * 100 else config["small"]
+		if canon and canon._superModeId > 0 and config.has("super"):
+			file = config["super2"] if canon._superModeId == 2 and config.has("super2") else config["super"]
 	spriteBubble = Sprite2D.new()
 	spriteBubble.name = "bubble"
 	spriteBubble.texture = ResMgr.getTexture(file)
+	if spriteBubble.texture == null:
+		spriteBubble.texture = ResMgr.getTexture(FishBubbleFiles.DEFAULT_BUBBLES["small"])
 	spriteBubble.position = spriteFish.position if spriteFish else Vector2.ZERO
+	if type_ == 1:
+		var mat := CanvasItemMaterial.new()
+		mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+		spriteBubble.material = mat
+	elif type_ == 4:
+		spriteBubble.modulate = Color8(0xFE, 0xF9, 0x1B)
 	add_child(spriteBubble)
 	move_child(spriteBubble, 0)
 
@@ -213,12 +227,15 @@ func removeCatchBubble() -> void:
 
 ## performEffectCatch(canon, destination, count, reward, callback, timeSpeed): the fish is wrapped in a bubble that
 ## pops (0.5 s), then it flies to the cannon (destination, Cocos point) shrinking to 0.1 in 1.5 s
-func performEffectCatch(destination: Vector2, reward: float, to_view: Callable, callback: Callable = Callable(), timeSpeed: float = 1.0) -> void:
+func performEffectCatch(destination: Vector2, reward: float, to_view: Callable, callback: Callable = Callable(), timeSpeed: float = 1.0,
+		canon: GuiUserInRoom = null, fromBomb: bool = false) -> void:
+	if spriteShadow:
+		spriteShadow.visible = false
 	if isDead:
 		return
 	isDead = true
 	mover.isDead = true
-	loadCatchBubble(reward)
+	loadCatchBubble(reward, canon, fromBomb)
 	if spriteBubble and spriteBubble.texture and spriteFish and spriteFish.texture:
 		var fsize := spriteFish.texture.get_size() * spriteFish.scale.abs()
 		var bubbleScale := maxf(floorf(fsize.x), floorf(fsize.y)) / spriteBubble.texture.get_size().x
@@ -262,6 +279,20 @@ func getVisual(fishType: int, skinId: int = 0) -> Dictionary:
 	return v
 
 
+## setUpForReview(fishType): the fish's picture only (spine / animated frames), no path, no body — the fish-lib
+## info popup and other previews
+func setUpForReview(fishType: int) -> void:
+	type = fishType
+	meta = getMeta(type)
+	spriteScale = meta.get("spriteScale", 1.0)
+	_initSprite()
+	if _isPegasus():  # Pegasus.setUpForReview: upright
+		if spineSkin:
+			spineSkin.rotation_degrees = 0
+		if pegasusParticle:
+			pegasusParticle.rotation_degrees = 0
+
+
 ## loadSprite + loadAnimation / _addFishSpine with the captured visual of the skin
 ## (the body circles come from the fish type, FishPhysicCircleBodyConfig, whatever the skin — as in the JS)
 func _initSprite() -> void:
@@ -293,8 +324,10 @@ func _initSprite() -> void:
 	if spineSkin and (sp.is_empty() or spineSkin.get_meta(&"atlas", "") != sp["atlas"]):
 		spineSkin.queue_free()  # another skin: the JS replaces the spine when the atlas differs
 		spineSkin = null
+	if type == RoomConstants.FishType.FESTIVAL_FISH and not sp.is_empty():
+		sp = _festivalSpine(sp)
 	if not sp.is_empty() and spineSkin == null:
-		var path := SpineUtils.resolveAtlas(sp["atlas"])
+		var path: String = sp["atlas"] if str(sp["atlas"]).begins_with("res://") else SpineUtils.resolveAtlas(sp["atlas"])
 		var s := SpineUtils.createFromAtlas(path) if path != "" else null
 		if s:
 			spineSkin = s
@@ -307,10 +340,20 @@ func _initSprite() -> void:
 			s.get_animation_state().set_animation(anim["name"] if anim else "idle", anim["loop"] if anim else true, 0)
 			if sp.get("timeScale") != null:
 				s.get_animation_state().set_time_scale(sp["timeScale"])
+			if sp.get("skin"):  # spine.setSkin (the Pegasus kinds share one atlas)
+				s.get_skeleton().set_skin_by_name(str(sp["skin"]))
 	if spineSkin:
 		spriteFish.visible = false  # the spine replaces the frame sprite (kept for its size)
 	if type == RoomConstants.FishType.FISH_FOX:
 		_addFoxAura()
+	_addPegasusParticle()
+	_initShadow()
+	if type == RoomConstants.FishType.FISH_COC:
+		_loadAuraAnimation()
+	elif type == RoomConstants.FishType.DRAGON:
+		_addDragonEffect()
+	elif type == RoomConstants.FishType.FESTIVAL_FISH:
+		_initFestivalRewards()
 
 
 # ──────────────────────── Fox (Fox in Fish.js) ────────────────────────
@@ -367,6 +410,8 @@ func disappear(action: bool, onDone: Callable = Callable()) -> void:
 	isDead = true
 	mover.isDead = true
 	hordeId = -1
+	if _isPegasus() and spineSkin:
+		spineSkin.get_animation_state().set_animation("move_out", false, 0)
 	if not action:
 		return
 	var node := _visualNode()
@@ -455,9 +500,13 @@ func _addSoul(file: String, s: float, turnWithBoard: bool) -> void:
 
 
 func _process(dt: float) -> void:
+	_updateDragonEffect(dt)
+	_updateFestival(dt)
 	if _animFrames.size() > 1 and _animDelay > 0 and spriteFish.visible:
 		_animTime += dt
 		spriteFish.texture = _animFrames[int(_animTime / _animDelay) % _animFrames.size()]
+		if spriteShadow:
+			spriteShadow.texture = spriteFish.texture
 
 
 ## the node that shows the fish (spine skin or frame sprite)
@@ -471,17 +520,20 @@ func updateView(current_time: float, to_view: Callable) -> void:
 		return
 	var pose := mover.getSmoothPose(current_time)
 	position = to_view.call(pose[0])
+	if spriteShadow:  # updateShadow: away from the light, in the fish's own space (it turns with the fish)
+		var t := Transform2D(deg_to_rad(pose[1]) if not meta.get("notRotate", false) else 0.0, Vector2.ONE * _scale, 0, position)
+		spriteShadow.position = t.affine_inverse() * (to_view.call(pose[0] * SHADOW_K) as Vector2)
 	scale = Vector2.ONE * _scale
 	# setRotation / setFlipX: only spriteFish is flipped, scaleX = +-1 like the JS (spine skins are not)
 	if meta.get("notRotate", false):
 		rotation_degrees = 0.0
-		spriteFish.scale.x = -1.0 if mover.flipDirection < 0 else 1.0
+		spriteFish.scale.x = absf(spriteFish.scale.x) * (-1.0 if mover.flipDirection < 0 else 1.0)
 	else:
 		rotation_degrees = pose[1]
 		if has_node("nodeEmo"):
 			updateEmoTroll()
 		if meta.get("flipX", false):
-			spriteFish.scale.x = -1.0 if pose[1] >= 0 and pose[1] <= 180 else 1.0
+			spriteFish.scale.x = absf(spriteFish.scale.x) * (-1.0 if pose[1] >= 0 and pose[1] <= 180 else 1.0)
 
 
 # ──────────────────────── Target lock (hồng tâm / auto aim) ────────────────────────
@@ -752,3 +804,254 @@ func _electrocutedFishHeight() -> float:
 	if spriteFish and spriteFish.texture:
 		return spriteFish.texture.get_size().y * absf(spriteFish.scale.y)
 	return body.radius * 2 if body else 100.0
+
+
+# ──────────────────────── Appear, buffed outline, Pegasus (Fish.appear / Pegasus.js) ────────────────────────
+
+const OUTLINE_SHADER := preload("res://shaders/outline.gdshader")
+var _buffListenId := 0
+var pegasusParticle: CCParticleSystem = null
+
+
+## appear (RoomScene.onFishAppear): the outline when a buff that boosts this fish is on, and its toggle from now on;
+## the Pegasus plays its "init" entry before idling
+func appear() -> void:
+	visible = true
+	if type == RoomConstants.FishType.FESTIVAL_FISH:
+		_festivalAppear()
+	checkBuffedIcon()
+	var buffId := ItemsManager.getInstance().getAffectedBuffForFishId(type)
+	if buffId and _buffListenId != buffId:
+		_buffListenId = buffId
+		EventBus.addListenerToNode(self, CustomEvent.ITEM_BUFF_TOGGLE_STATE + str(buffId), func(on): setIsBuffedEnabled(bool(on)))
+	if _isPegasus() and spineSkin:
+		var st = spineSkin.get_animation_state()
+		st.set_animation("init", false, 0)
+		st.add_animation("idle", 0, true, 0)
+
+
+func checkBuffedIcon() -> void:
+	var buffId := ItemsManager.getInstance().getAffectedBuffForFishId(type)
+	if buffId:
+		setIsBuffedEnabled(FreemodeData.getInstance().isUsingBuffs([buffId]))
+
+
+## ShaderUtils.yellowOutline / clearOutlineShader on the spine (all its attachments) or the frame sprite
+func setIsBuffedEnabled(isActive: bool) -> void:
+	var mat: ShaderMaterial = null
+	if isActive:
+		mat = ShaderMaterial.new()
+		mat.shader = OUTLINE_SHADER
+	if spineSkin:
+		spineSkin.set("normal_material", mat)
+	elif spriteFish:
+		spriteFish.material = mat
+
+
+func isBuffedOutlined() -> bool:
+	if spineSkin:
+		return spineSkin.get("normal_material") != null
+	return spriteFish != null and spriteFish.material != null
+
+
+func _isPegasus() -> bool:
+	var T := RoomConstants.FishType
+	return type in [T.PEGASUS_WHITE, T.PEGASUS_SKY, T.PEGASUS_DIVINE]
+
+
+## Sky / Divine Pegasus: the yellow / blue particle trail (addParticleEffect at the fish, turned 180)
+func _addPegasusParticle() -> void:
+	var T := RoomConstants.FishType
+	if pegasusParticle or not type in [T.PEGASUS_SKY, T.PEGASUS_DIVINE]:
+		return
+	pegasusParticle = CCParticleSystem.create(Res.particle_pegasus_yellow if type == T.PEGASUS_SKY else Res.particle_pegasus_blue)
+	if pegasusParticle == null:
+		return
+	pegasusParticle.name = "pegasusParticle"
+	pegasusParticle.rotation_degrees = 180
+	add_child(pegasusParticle)
+
+
+# ──────────────────────── Shadow (loadSprite / haveShadow / updateShadow, native only in the JS) ────────────────────────
+
+## light at the board origin, LIGHT_POS_Z 150 above, the fish FISH_DEPTH 5 under: the shadow point = pos x 150 / 145
+const SHADOW_K := 150.0 / (150.0 - 5.0)
+var spriteShadow: Sprite2D = null
+
+
+func haveShadow() -> bool:
+	var T := RoomConstants.FishType
+	return type in [T.FISH_NEMO, T.FISH_CAXANH, T.FISH_CABACHTUOC, T.FISH_CACHIM, T.FISH_CADENLONG, T.FISH_CAXANHDAI,
+		T.FISH_RUA, T.FISH_STARFISH, T.FISH_CAXANHTENLUA, T.FISH_CADUOI, T.FISH_TIENCADO, T.FISH_TIENCAHONG,
+		T.FISH_TIENCAHOCSINH, T.FISH_CADENPIN]
+
+
+## the same frame, dark (20, 20, 20), 150 alpha, 0.9 x the fish, behind it
+func _initShadow() -> void:
+	if not haveShadow() or spriteFish == null or spineSkin:
+		return
+	if spriteShadow == null:
+		spriteShadow = Sprite2D.new()
+		spriteShadow.name = "spriteShadow"
+		add_child(spriteShadow)
+		move_child(spriteShadow, 0)
+	spriteShadow.texture = spriteFish.texture
+	spriteShadow.scale = Vector2.ONE * absf(spriteFish.scale.y) * 0.9
+	spriteShadow.modulate = Color8(20, 20, 20, 150)
+
+
+# ──────────────────────── Gold toad aura (Coc) / VIP room dragon effect (Dragon._addEffect) ────────────────────────
+
+var spriteAura: Sprite2D = null
+var _spriteEffectBuff: Sprite2D = null
+var _effectFrames: Array = []
+var _effectTime := 0.0
+
+
+## Coc.loadAuraAnimation: the aura behind the toad (turns -15 degrees in 1.3 s, waits 0.5 s, again), the toad at 1.4
+func _loadAuraAnimation() -> void:
+	if spriteAura or spriteFish == null:
+		return
+	spriteFish.scale = Vector2.ONE * 1.4
+	spriteAura = Sprite2D.new()
+	spriteAura.name = "spriteAura"
+	spriteAura.texture = ResMgr.getFrame("aura_00000.png")
+	spriteAura.show_behind_parent = true
+	spriteFish.add_child(spriteAura)
+	var t := spriteAura.create_tween().set_loops()
+	t.tween_property(spriteAura, "rotation_degrees", -15.0, 1.3).as_relative()
+	t.tween_interval(0.5)
+
+
+## Dragon._addEffect: in the VIP gold / VIP royal rooms the dragon carries the DragonAnim_ frames (14 frames in 1 s)
+func _addDragonEffect() -> void:
+	var sid: int = RoomScene.instance.screenId if RoomScene.instance else ScreenMgr.getCurScreenId()
+	if not sid in [ScreenMgr.SCREEN_ID.ROOM_VIP, ScreenMgr.SCREEN_ID.ROOM_VIP_ROYAL]:
+		if _spriteEffectBuff:
+			_spriteEffectBuff.queue_free()
+			_spriteEffectBuff = null
+		return
+	if _spriteEffectBuff or spriteFish == null:
+		return
+	_effectFrames = []
+	for i in range(0, 28, 2):
+		var tex := ResMgr.getFrame("DragonAnim_%05d.png" % i)
+		if tex:
+			_effectFrames.append(tex)
+	if _effectFrames.is_empty():
+		return
+	_spriteEffectBuff = Sprite2D.new()
+	_spriteEffectBuff.name = "_spriteEffectBuff"
+	_spriteEffectBuff.texture = _effectFrames[0]
+	_spriteEffectBuff.scale = Vector2.ONE * 0.9
+	var fs := spriteFish.texture.get_size() if spriteFish.texture else Vector2.ZERO
+	_spriteEffectBuff.position = Vector2(0, fs.y * 0.1)  # (w / 2, h * 0.4) of the sprite, Cocos y up -> 0.1 h below centre
+	spriteFish.add_child(_spriteEffectBuff)
+
+
+func _updateDragonEffect(dt: float) -> void:
+	if _spriteEffectBuff == null or _effectFrames.is_empty():
+		return
+	_effectTime += dt
+	_spriteEffectBuff.texture = _effectFrames[int(_effectTime * _effectFrames.size()) % _effectFrames.size()]
+
+
+# ──────────────────────── Festival fish (FestivalFish.js, Event16) ────────────────────────
+
+var _imgBubble: Sprite2D = null
+var _imgFruit: Sprite2D = null
+var _fruitPool: Array = []
+var _currentFruitId := -1
+var _currentFruitIndex := 0
+var _fruitTimer := 0.0
+
+
+## the theme's spine (captured with the default theme; Lac Viet sits 15 lower: +45 instead of +60)
+func _festivalSpine(sp: Dictionary) -> Dictionary:
+	var mgr := Event16Manager.getInstance()
+	var s := sp.duplicate()
+	s["atlas"] = mgr.getFishSpineAtlas()
+	if mgr.getTheme() == Event16Constants.THEME.LAC_VIET:
+		s["y"] = float(s.get("y", 0)) - 15
+	return s
+
+
+## _initRewards: the bubble above the fish holding the fruit my gun can win
+func _initFestivalRewards() -> void:
+	if _imgBubble:
+		return
+	var mgr := Event16Manager.getInstance()
+	_imgBubble = Sprite2D.new()
+	_imgBubble.name = "_imgBubble"
+	_imgBubble.texture = mgr.getFrame("festival_fish_bubble.png")
+	_imgBubble.scale = Vector2.ONE * 0.4
+	_imgBubble.position = Vector2(0, -205 if mgr.getTheme() == Event16Constants.THEME.HALLOWEEN else -190)
+	add_child(_imgBubble)
+	_imgFruit = Sprite2D.new()
+	_imgFruit.name = "_imgFruit"
+	_imgFruit.show_behind_parent = true
+	_imgBubble.add_child(_imgFruit)
+	_fruitPool = []
+	_currentFruitId = -1
+	_currentFruitIndex = 0
+
+
+func _festivalAppear() -> void:
+	setFruitByGunPower(RoomModule.getInstance().getCurrentGunPower())
+	for e in [CustomEvent.ON_GUN_CHANGED, CustomEvent.ON_SUPER_MODE_CHANGED]:
+		EventBus.addListenerToNode(self, e, func(_d = null): setFruitByGunPower(RoomModule.getInstance().getCurrentGunPower()))
+
+
+## the fruits of my gun power (Event16 ingame drops); one after the other every second
+func setFruitByGunPower(gunPower: int) -> void:
+	if _imgFruit == null:
+		return
+	var pool: Array = Event16Data.getInstance().getFruitsWithGunId(gunPower)
+	if pool == _fruitPool:
+		return
+	_fruitPool = pool
+	if _fruitPool.is_empty():
+		_imgFruit.visible = false
+	else:
+		_imgFruit.visible = true
+		_currentFruitIndex = 0
+		_changeFruit()
+
+
+func _changeFruit() -> void:
+	if _currentFruitIndex >= _fruitPool.size():
+		_currentFruitIndex = 0
+		if _fruitPool.size() == 1:
+			var t := _imgFruit.create_tween().set_parallel()  # _hideFruit
+			t.tween_property(_imgFruit, "rotation_degrees", _imgFruit.rotation_degrees + 720, 0.1).set_ease(Tween.EASE_IN)
+			t.tween_property(_imgFruit, "scale", Vector2.ZERO, 0.1)
+			return
+	if not _fruitPool.is_empty():
+		setFruit(int(_fruitPool[_currentFruitIndex]))
+	_currentFruitIndex += 1
+
+
+## the fruit spins out (0.1 s), changes, spins back in
+func setFruit(fruitId: int) -> void:
+	if fruitId <= 0 or _imgFruit == null or isDead or _currentFruitId == fruitId:
+		return
+	_currentFruitId = fruitId
+	var tex := Event16Manager.getInstance().getFrame(Event16Constants.getFruitImageFromId(fruitId))
+	var t := _imgFruit.create_tween()
+	t.set_parallel()
+	t.tween_property(_imgFruit, "rotation_degrees", _imgFruit.rotation_degrees + 720, 0.1).set_ease(Tween.EASE_IN)
+	t.tween_property(_imgFruit, "scale", Vector2.ONE * 0.3, 0.1)
+	t.chain().tween_callback(func():
+		_imgFruit.texture = tex
+		_imgFruit.rotation_degrees = -720)
+	t.chain().tween_property(_imgFruit, "rotation_degrees", 0.0, 0.1).set_ease(Tween.EASE_OUT)
+	t.parallel().tween_property(_imgFruit, "scale", Vector2.ONE, 0.1)
+
+
+func _updateFestival(dt: float) -> void:
+	if _imgFruit == null or _fruitPool.is_empty() or isDead:
+		return
+	_fruitTimer += dt
+	if _fruitTimer >= 1.0:  # schedule(_changeFruit, 1)
+		_fruitTimer = 0
+		_changeFruit()

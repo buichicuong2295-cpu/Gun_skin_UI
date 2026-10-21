@@ -36,8 +36,10 @@ func _ready() -> void:
 		Net.addHandler(h)
 	ScreenMgr.registerScreen(ScreenMgr.SCREEN_ID.EVENT_28, func(): return Event28Layer.new())
 	ScreenMgr.registerScreen(ScreenMgr.SCREEN_ID.WHEEL, func(): return PinballLayer.new())
-	# room session: the tutorial state (TUTORIAL_INFO / TUTORIAL_INFO_NEW)
+	# room session: the tutorial state (TUTORIAL_INFO / TUTORIAL_INFO_NEW), the item attributes (ITEMS_ACTION_CONSTANT)
 	Net.addHandler(TutorialData.getInstance())
+	Net.addHandler(ItemsNetworkHandler.getInstance())
+	Net.addHandler(Event16NetworkHandler.getInstance())  # the festival fruits event (room drops)
 	LoginManager.getInstance()
 
 	ScreenMgr.registerScreen(ScreenMgr.SCREEN_ID.LOGIN, func(): return LoginScene.new())

@@ -51,6 +51,7 @@ function recorder(kind, extra = {}) {
 		setFlippedX: (v) => { r.flippedX = v; }, setFlippedY: (v) => { r.flippedY = v; },
 		setAnimation: (track, name, loop) => { r.anim = { name, loop: !!loop }; },
 		setTimeScale: (v) => { r.timeScale = v; },
+		setSkin: (v) => { r.skin = v; },
 	};
 	const getters = { getPosition: () => ({ x: r.x, y: r.y }), getPositionX: () => r.x, getPositionY: () => r.y,
 		getRotation: () => r.rotation, getScale: () => r.scaleX, getScaleX: () => r.scaleX, getScaleY: () => r.scaleY,
@@ -74,7 +75,7 @@ function recorder(kind, extra = {}) {
 	});
 }
 const stateOf = (r) => ({ x: r.x, y: r.y, rotation: r.rotation, scaleX: r.scaleX, scaleY: r.scaleY, opacity: r.opacity,
-	visible: r.visible, flippedX: r.flippedX, anim: r.anim, timeScale: r.timeScale });
+	visible: r.visible, flippedX: r.flippedX, anim: r.anim, timeScale: r.timeScale, ...(r.skin ? { skin: r.skin } : {}) });
 function plain(v) {
 	if (v === STUB) return null;
 	if (v && typeof v === "object") {
@@ -205,6 +206,11 @@ const fm = fs.readFileSync(path.join(FISH_DIR, "FishManager.js"), "utf8");
 const typeToClass = {};
 for (const m of fm.matchAll(/((?:case FishType\.\w+:\s*)+)return (\w+);/g))
 	for (const t of m[1].matchAll(/FishType\.(\w+)/g)) typeToClass[t[1]] = m[2];
+// the Pegasus kinds come from Pegasus.getFishClass(type) (FishManager returns that call, not a class name)
+const pg = fs.readFileSync(path.join(FISH_DIR, "pegasus/Pegasus.js"), "utf8");
+const pgSwitch = /Pegasus\.getFishClass\s*=\s*function[\s\S]*?\n\}/.exec(pg);
+if (pgSwitch)
+	for (const m of pgSwitch[0].matchAll(/case FishType\.(\w+):\s*return (\w+);/g)) typeToClass[m[1]] = m[2];
 
 // fish skin items (items_config FISH_SKIN): type -> skin ids; each skin is captured with `new C(skinId)`
 const itemsConfig = JSON.parse(fs.readFileSync(path.join(ROOT, "assets/common/config/common/items_config.json"), "utf8"));

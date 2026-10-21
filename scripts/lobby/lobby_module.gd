@@ -165,6 +165,7 @@ func onConstantsResponse(response: ConstantsResponse) -> void:
 	var nb: int = response.values.get("NUM_BOUNCING_PIRANHA", -1)
 	if nb >= 0 and nb <= 3:
 		Bullet.BULLET_PIRANHA_MAX_BOUNCING = nb  # PhysicConstant.BULLET_PIRANHA_MAX_BOUNCING
+	Event16Manager.getInstance().setTheme(int(response.values.get("EVENT16_THEME", 0)))
 	MapSagaModule.getInstance().setTrialMapId(response.values["TRIAL_MAP_ID"])
 	MapSagaModule.getInstance().setTrialMapCount(response.values["TRIAL_MAP_COUNT"])
 

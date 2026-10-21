@@ -54,4 +54,23 @@ func run() -> int:
 	nl.notify("Reused")
 	await get_tree().create_timer(0.3).timeout
 	_check("pooled card reused", nl.getShowingItems().size() == 1 and nl._pool.size() >= 2)
+	# a counted fish caught: the dragon palace quest card (MapSagaModule.onFishCaught -> notifyMapSagaProgress)
+	var module := MapSagaModule.getInstance()
+	module.reset()
+	var dragon := module.getMapData(RoomConstants.ROOM_TYPE.DRAGON_PALACE)
+	var c := MapSagaCondition.new()
+	c.setCondition(MapSagaConstants.CONDITION.CATCH_DRAGON)
+	c.setCurrentValue(1)
+	c.setUnlockValue(5)
+	c.setUnlockCurrency(MapSagaCondition.UnlockCurrency.new())  # the server always sends one
+	dragon.setConditions([c])
+	await get_tree().create_timer(3.0).timeout
+	module.onFishCaught(RoomConstants.FishType.DRAGON)
+	await get_tree().create_timer(0.6).timeout
+	var cards := nl.getShowingItems()
+	_check("map saga progress card", c.getCurrentValue() == 2 and cards.size() == 1 and cards[0]._leftSprite is MapSagaQuestMilestone)
+	if shots != "":
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_png(shots.path_join("notification_map_saga.png"))
+	module.reset()
 	return _fail

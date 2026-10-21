@@ -49,6 +49,8 @@ func onGameMessage(id: int, data: PackedByteArray) -> bool:
 			var gc := RoomPackets.CmdReceiveIngameChangeGun.new(data)
 			if gc.getError() == 0:
 				callDelegates(&"onUserChangeGun", gc)
+				if gc.userId == myUserId:
+					EventBus.dispatchCustomEvent(CustomEvent.ON_GUN_CHANGED)
 			return true
 		PacketId.INGAME_JOIN_ZONE:
 			callDelegates(&"onJoinZone", RoomPackets.CmdReceiveIngameJoinZone.new(data))
@@ -76,6 +78,12 @@ func onGameMessage(id: int, data: PackedByteArray) -> bool:
 			return true
 		ProtoCmd.INGAME_FIRE:
 			onResponseFire(data)
+			return true
+		PacketId.INGAME_RATING:  # onRatingResponse: rating type, ask "do you like it?" first, delay
+			var rp := InPacket.new(data)
+			var ratingType := rp.getInt()
+			var askFirst := rp.getBool()
+			onRatingResponse(ratingType, askFirst, rp.getInt())
 			return true
 		PacketId.INGAME_BOT_SEND_ITEM:
 			var bs := RoomPackets.CmdBotSendItemResponse.new(data)
@@ -540,6 +548,27 @@ func getRandomGunPowerForBot(botGold: float) -> int:
 	return guns[int(BotConstants.random(maxi(0, guns.size() - 3), guns.size() - 1))]
 
 
+## onRatingResponse: the "do you like this game?" question (yes -> the Google Play / fanpage popup) or the popup now
+func onRatingResponse(ratingType: int, askFirst: bool, delay: float) -> void:
+	if askFirst:
+		PopupRating.showDoYouLikeThisGame(ratingType, delay)
+	elif ratingType == PopupRating.TYPE_GOOGLEPLAY or ratingType == PopupRating.TYPE_FACEBOOK:
+		PopupRating.showPopup(ratingType, delay)
+
+
+## RatingRequest (INGAME_RATING): the player's answer
+func sendRatingRequest(ratingType: int, isAccepted: bool) -> void:
+	var c := RoomPackets.RatingRequest.new()
+	c.ratingType = ratingType
+	c.isAccepted = isAccepted
+	sendPacket(c)
+
+
+## LionBossInfoRequest (LION_BOSS_INFO, no body): asked with every GAME_FUNCTION refresh
+func sendLionBossInfoRequest() -> void:
+	sendPacketId(PacketId.LION_BOSS_INFO)
+
+
 func sendNumBot(numBot: int) -> void:
 	var c := RoomPackets.NumBotRequest.new()
 	c.botNum = numBot
@@ -556,6 +585,12 @@ func sendBotSendItemRequest(itemId: int, amount: int, botId: int) -> void:
 
 ## the gun the lobby asks for (LuckyStar play button) before joining; used once at the zone info
 var gunPowerSuggest := -1
+
+
+## my gun power x my super mode value (RoomScene.getCurrentGunPower)
+func getCurrentGunPower() -> int:
+	var room := RoomScene.instance
+	return room.myGun.getPower() if room and room.myGun else 0
 
 
 func setGunPowerSuggest(gunPower: int) -> void:
@@ -1714,6 +1749,7 @@ func onUseBuffResponse(r: Dictionary) -> void:
 		var info: Dictionary = _useBuffRequestInfo.get(buff.getId(), {})
 		if RoomScene.instance:
 			RoomScene.instance.useBuffItem(myUserId, buff, info.get("isAutoUse", false))
+		EventBus.dispatchCustomEvent(CustomEvent.ITEM_BUFF_TOGGLE_STATE + str(buff.getId()), true)  # the boosted fish outline
 	elif RoomScene.instance:
 		RoomScene.instance.useBuffItemFail(myUserId, FreemodeData.ItemBuff.parse(buffDict))
 
@@ -1722,6 +1758,7 @@ func onBuffTimeExpired(itemId: int) -> void:
 	FreemodeData.getInstance().removeBuffInfo(itemId)
 	if RoomScene.instance:
 		RoomScene.instance.onBuffTimeExpired(itemId)
+	EventBus.dispatchCustomEvent(CustomEvent.ITEM_BUFF_TOGGLE_STATE + str(itemId), false)
 
 
 ## my free roses from GET_HORDES (kept for the interact popup made later)

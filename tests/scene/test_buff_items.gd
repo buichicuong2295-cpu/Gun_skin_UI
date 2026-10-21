@@ -27,7 +27,22 @@ func run() -> int:
 	var z := RoomPackets.CmdReceiveIngameZoneInfoNew.new()
 	z.userList = [{"userId": 1, "seat": RoomUtil.CHAIR.BOTTOM_LEFT, "gold": 50000, "gunPower": 1, "level": 12}]
 	room.onZoneInfo(z)
+	# the mermaid buff boosts the golden mermaid (effect2New): that fish gets the yellow outline while it runs
+	lobby._buffItemMap[ID.BUFF_MERMAID] = {"id": ID.BUFF_MERMAID, "effect2New": [RoomConstants.FishType.FISH_TIENCAVANG]}
+	im._mapFishIdBuffId.clear()
+	var orbit: int = OrbitConfig.orbitList.keys()[0]
+	var n := OrbitConfig.getOrbitById(orbit).size()
+	var fd := func(h: int, t: int) -> Dictionary:
+		return {"hordeId": h, "fishId": t, "orbitId": orbit, "appearSecond": -n / 60.0 * 0.5,
+			"transform": {"transformType": 0, "angle": 0.0, "translate": Vector2.ZERO, "center": 0, "params": []}}
+	room.addFishToWave(fd.call(801, RoomConstants.FishType.FISH_TIENCAVANG))
+	room.addFishToWave(fd.call(802, RoomConstants.FishType.PEGASUS_SKY))
+	room.addFishToWave(fd.call(803, RoomConstants.FishType.FISH_NEMO))
 	await get_tree().create_timer(0.5).timeout
+	var golden: Fish = room.fishManager.getFishByHordeId(801)
+	var pegasus: Fish = room.fishManager.getFishByHordeId(802)
+	_check("no outline before the buff", golden != null and not golden.isBuffedOutlined())
+	_check("sky pegasus: its skin + particle", pegasus != null and pegasus.spineSkin != null and pegasus.pegasusParticle != null 		and pegasus.spineSkin.get_skeleton().get_skin() != null and pegasus.spineSkin.get_skeleton().get_skin().get_name() == "horse_02")
 	var list := room.getBuffItemLayout()
 	_check("buff list shown", list != null and list.visible and list.getItemWidgets().size() == 5)
 	var mermaid := list.getItemWidget(ID.BUFF_MERMAID)
@@ -41,6 +56,7 @@ func run() -> int:
 	rm.onUseBuffResponse({"result": 0, "buff": {"id": ID.BUFF_MERMAID, "amount": 4, "duration": 2,
 		"expiredSecond": SystemModule.getInstance().getTimeServer() * 0.001 + 2, "effect1": 30}})
 	_check("buff kept", FreemodeData.getInstance().getBuffInfo(ID.BUFF_MERMAID) != null)
+	_check("boosted fish outlined", golden.isBuffedOutlined() and not room.fishManager.getFishByHordeId(803).isBuffedOutlined())
 	_check("buff in use", mermaid.isUsing() and mermaid.getItemAmount() == 4 and im.getItemAmount(ID.BUFF_MERMAID) == 4)
 	await get_tree().create_timer(0.4).timeout
 	var fx := room.imageBgr.get_node_or_null("availableEffect") as ItemBuffEffect
@@ -50,6 +66,7 @@ func run() -> int:
 		get_viewport().get_texture().get_image().save_png(shots.path_join("buff_using.png"))
 	await get_tree().create_timer(2.2).timeout
 	_check("buff time over", not mermaid.isUsing() and FreemodeData.getInstance().getBuffInfo(ID.BUFF_MERMAID) == null)
+	_check("outline off with the buff", is_instance_valid(golden) and not golden.isBuffedOutlined())
 	# fold to 2 items / unfold
 	list._toggleVisible()
 	_check("folded to 2", not list.isShown() and list.getItemWidgets().filter(func(w): return w.visible).size() == 2)
@@ -64,5 +81,7 @@ func run() -> int:
 	_check("refused buff notice", room.get_children().any(func(c): return c is Label and c.name.begins_with("label")))
 	for id in [ID.BUFF_EXP, ID.BUFF_ITEM_COST, ID.BUFF_MERMAID, ID.BUFF_PEGASUS, 10030]:
 		im._inventoryItems.erase(id)
+	lobby._buffItemMap.erase(ID.BUFF_MERMAID)
+	im._mapFishIdBuffId.clear()
 	room.queue_free()
 	return _fail

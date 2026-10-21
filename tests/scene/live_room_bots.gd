@@ -36,13 +36,30 @@ func run() -> int:
 	var login: LoginScene = get_tree().current_scene
 	login._popupIDLogin()
 	await get_tree().create_timer(0.3).timeout
-	login._idLoginLayer._editbox.text = str(GC.LOGIN_USER_ID if GC.LOGIN_USER_ID > 0 else 7)
+	login._idLoginLayer._editbox.text = "32"  # the room session's sandbox user (not the shared flow test's)
 	login._idLoginLayer._onBtnLoginClicked()
 	_check("lobby", await _waitFor(func(): return get_tree().current_scene is LobbyLayer, 15.0))
 	if not get_tree().current_scene is LobbyLayer:
 		return _fail
 	await _waitFor(func(): return SystemModule.GAME_FUNCTION.has("USE_BOT_CLIENT"), 5.0)
 	print("USE_BOT_CLIENT = ", SystemModule.isOn("USE_BOT_CLIENT"))
+	# LION_BOSS_INFO is asked with the game functions: the AOE pace comes from the server
+	await get_tree().create_timer(1.0).timeout
+	print("LION_BOSS_INFO timeSendAOE=", Lion.timeSendServer, " gifts=", Lion.caughtGifts)
+	# (dev server, 2026-10-21: timeSendAOE 1.0, no gifts — the same as the defaults)
+	# ITEMS_ACTION_CONSTANT: the item attributes (skin bonuses) come from the server
+	var withAtt := 0
+	for id in ItemsManager.getInstance()._configs:
+		if not ItemsManager.getInstance().getItemConfig(id).getAttributes().is_empty():
+			withAtt += 1
+	print("ITEMS_ACTION_CONSTANT items with attributes: ", withAtt, " secret skins: ", ItemsManager.getInstance().getSkinHasSecretIds().size())
+	_check("item attributes received", withAtt > 0)
+	# Event16 (festival fruits, live on dev): the active list asks EVENT_16_INFO, then ENTER gives my fruits
+	var e16 := Event16Data.getInstance()
+	await _waitFor(func(): return e16.isEnabled(), 8.0)
+	print("EVENT16 theme=", Event16Manager.getInstance().getTheme(), " exchanges=", e16.getMilestones().size(),
+		" gunMap=", e16._fruitGunMap.keys().size(), " fruits=", e16.getCurrentFruit(), " timeLeft=", e16.getTimeLeft())
+	_check("event16 info", e16.isEnabled() and not e16.getMilestones().is_empty())
 	var lobby: LobbyLayer = get_tree().current_scene
 	lobby._onBtnMapClicked(RoomConstants.ROOM_TYPE.NORMAL)
 	await get_tree().create_timer(0.6).timeout

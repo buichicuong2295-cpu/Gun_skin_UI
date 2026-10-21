@@ -183,6 +183,9 @@ func _requestEventInfo(eventId: int) -> void:
 		EID.EVENT_31:
 			Event31NetworkHandler.getInstance().sendInfoRequest()
 			return
+		EID.EVENT_16:
+			Event16NetworkHandler.getInstance().sendInfoRequest()
+			return
 	_log("request-event-info-skip", {"eventId": eventId, "reason": "no-client-handler"})
 
 

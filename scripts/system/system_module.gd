@@ -82,6 +82,7 @@ func sendGameFunctionsRequest() -> void:
 func onGameFunctionsResponse(response: GameFunctionResponse) -> void:
 	for f in response.gameFunctions:
 		GAME_FUNCTION[f["key"]] = f["value"]
+	RoomModule.getInstance().sendLionBossInfoRequest()  # GAME_FUNCTION.refresh: the lion boss record / AOE pace / gifts
 	callDelegates(&"onGameFunctionsResponse", response)
 
 

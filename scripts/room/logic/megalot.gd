@@ -51,7 +51,6 @@ var _remainTick := -1.0
 var _blinkTween: Tween = null
 var _pulseTween: Tween = null
 var _viewPos := Vector2.ZERO  # the last shown position (kept while blockMove)
-var _appeared := false
 
 
 ## SpineFish ctor + _initCCSChildren + _addFishSpine + _adjust, then appear (onFishAppear)
@@ -83,9 +82,6 @@ func _initSprite() -> void:
 			add_child(s)
 			move_child(s, _ccs.get_index())  # under the board
 			s.animation_completed.connect(_onSpineCompleted)
-	if not _appeared:
-		_appeared = true
-		appear()
 
 
 ## _spineGacha: a TextureRect placeholder in the layout -> the gacha spine at its centre (0, 100) Cocos

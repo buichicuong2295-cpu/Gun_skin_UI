@@ -1,6 +1,6 @@
 ## BroadcastData — ported from src/game/broadcast/data/BroadcastData.js (+ BroadcastConstant.js)
 ## One message of the scrolling broadcast bar (big catch, slot jackpot, poker prize, pegasus).
-## TODO(GĐ5): initTypePoker (PokerConfig) with the poker mini-game, initTypePegasus (MapSagaUtils.getMapName)
+## TODO(GĐ5): initTypePoker (PokerConfig) with the poker mini-game
 class_name BroadcastData
 extends RefCounted
 
@@ -45,6 +45,12 @@ func initTypeFish(playerName: String, fishType: int, reward: float, roomType: in
 	else:
 		_message = StrUtils.formatStr(format, [playerName, fishName, amount])
 	_type = TYPE.FISH
+
+
+## "<pegasus> appears in <map>" (txt_pegasus_broadcast)
+func initTypePegasus(pegasusId: int, mapId: int) -> void:
+	_message = Localization.text("txt_pegasus_broadcast").replace("@pegasusName@", Localization.text("fish_name_%d" % pegasusId)) 		.replace("@mapName@", MapSagaUtils.getMapName(mapId))
+	_type = TYPE.PEGASUS
 
 
 func initTypeSlot3(playerName: String, reward: float) -> void:

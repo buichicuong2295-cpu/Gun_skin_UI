@@ -101,6 +101,24 @@ func run() -> int:
 		get_viewport().get_texture().get_image().save_png(shots.path_join("eel_lines.png"))
 	await get_tree().create_timer(0.8).timeout
 	_check("lines gone", room._effectLayer.get_children().filter(func(c): return c.name.begins_with("line")).is_empty())
+	# small frame fish have a dark shadow, pushed away from the light at the board origin
+	room.addFishToWave(_fishData(3401, T.FISH_NEMO, orbitId, 0.5))
+	await get_tree().create_timer(0.2).timeout
+	var nemo: Fish = room.fishManager.getFishByHordeId(3401)
+	if nemo and nemo.spineSkin:  # play it as a frame fish (another market): the shadow comes with the frame sprite
+		nemo.spineSkin.queue_free()
+		nemo.spineSkin = null
+		nemo.spriteFish.visible = true
+		nemo._initShadow()
+		await get_tree().create_timer(0.2).timeout
+	var sh := nemo.spriteShadow if nemo else null
+	var away: Vector2 = Vector2.ZERO
+	if sh:
+		var g := sh.global_position - nemo.global_position
+		var dirScreen: Vector2 = nemo.global_position - room.imageInGame.get_global_transform() * room.toView(Vector2.ZERO)
+		away = Vector2(g.dot(dirScreen), 0)
+	# (the vn small fish are spine skins: like the JS, no shadow then; a frame fish would get one)
+	_check("fish shadow only without a spine skin", nemo != null and ((nemo.spineSkin != null and sh == null) 		or (nemo.spineSkin == null and sh != null and sh.texture == nemo.spriteFish.texture and away.x > 0)))
 	# the gold toad hit (not dead): a coin jumps out and my gold goes up; a big catch: the fire burst under the fish
 	room.addFishToWave(_fishData(3400, T.FISH_COC, orbitId, 0.5))
 	await get_tree().create_timer(0.2).timeout
@@ -110,6 +128,8 @@ func run() -> int:
 		"exp": 0, "prize": 0, "hitRate": 0, "jackpotReward": 0})
 	_check("gold toad coin", toad != null and room.imageBgr.get_children().any(func(c): return c is Sprite2D and c.name.begins_with("item")))
 	_check("gold toad gold", room.myGun.userInfo["gold"] == g0 + 500)
+	_check("no shadow on the toad", toad.spriteShadow == null)
+	_check("toad aura, toad at 1.4", toad.spriteAura != null and is_equal_approx(absf(toad.spriteFish.scale.y), 1.4))
 	room.onResponseFire({"userId": 1, "hordeId": 3400, "amountDead": 1, "reward": 10000000, "goldBonus": 0, "gold": g0 + 10000500,
 		"exp": 10, "prize": 0, "hitRate": 0, "jackpotReward": 0})
 	_check("big reward fire burst", room.imageInGame.get_children().any(func(c): return c is CCParticleSystem and c.name == "particle"))
@@ -197,6 +217,17 @@ func run() -> int:
 	if shots != "":
 		await RenderingServer.frame_post_draw
 		get_viewport().get_texture().get_image().save_png(shots.path_join("board_other_room.png"))
+	# the catch bubble follows the catcher's VIP bullet (FishBubbleFiles): sun = additive bubble_sun_*
+	room.addFishToWave(_fishData(3402, T.FISH_NEMO, orbitId, 0.4))
+	await get_tree().create_timer(0.2).timeout
+	var bf: Fish = room.fishManager.getFishByHordeId(3402)
+	var vip0 := room.myGun.bulletVIPType
+	room.myGun.bulletVIPType = 20003
+	if bf:
+		room.fishManager.removeFish(bf)
+		bf.performEffectCatch(room.myGun.pointFrom, 10, room.toView, bf.queue_free, 1.0, room.myGun)
+	_check("VIP catch bubble", bf != null and bf.spriteBubble != null and bf.spriteBubble.texture != null 		and bf.spriteBubble.material is CanvasItemMaterial and bf.spriteBubble.texture.resource_path.contains("bubble_sun"))
+	room.myGun.bulletVIPType = vip0
 	room.queue_free()
 	return _fail
 

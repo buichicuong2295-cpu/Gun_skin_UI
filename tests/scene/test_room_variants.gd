@@ -46,6 +46,13 @@ func run() -> int:
 		get_tree().current_scene = get_tree().root.get_child(get_tree().root.get_child_count() - 1)
 	var vip := RoomScene.createForScreen(S.ROOM_VIP)
 	add_child(vip)
+	# a dragon in a VIP room carries the DragonAnim_ effect (not in the normal room)
+	var orbitN := OrbitConfig.getOrbitById(OrbitConfig.orbitList.keys()[0]).size()
+	var dragonData := {"hordeId": 901, "fishId": RoomConstants.FishType.DRAGON, "orbitId": OrbitConfig.orbitList.keys()[0],
+		"appearSecond": -orbitN / 60.0 * 0.5, "transform": {"transformType": 0, "angle": 0.0, "translate": Vector2.ZERO, "center": 0, "params": []}}
+	vip.addFishToWave(dragonData)
+	var vipDragon: Fish = vip.fishManager.getFishByHordeId(901)
+	_check("VIP room dragon effect", vipDragon != null and vipDragon._spriteEffectBuff != null)
 	vip.setLeaveTime(Time.get_unix_time_from_system() + 0.5)
 	await get_tree().create_timer(0.9).timeout
 	_check("VIP room closes: the leave confirm", get_tree().current_scene.find_child("leave_zone", true, false) != null)

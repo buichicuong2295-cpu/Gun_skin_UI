@@ -156,6 +156,8 @@ func getEventDataById(eventId: int) -> RootEventData:
 			return Event24Manager.getInstance().getData()
 		EID.EVENT_25:
 			return Event25Data.getInstance()
+		EID.EVENT_27:
+			return Event27Manager.getInstance().getData()
 		EID.EVENT_28:
 			return Event28Manager.getInstance().getData()
 		EID.EVENT_31:
@@ -195,6 +197,8 @@ func getEventDataByTokenId(tokenId: int) -> RootEventData:
 			return Event22Data.getInstance()
 		IID.EVENT_30_TOKEN:
 			return Event30Manager.getInstance().getData()
+		IID.EVENT_27_TOKEN, IID.EVENT_32_TOKEN:
+			return Event27Manager.getInstance().getData()
 		IID.EVENT_28_TOKEN:
 			return Event28Manager.getInstance().getData()
 		IID.EVENT_31_TOKEN:
@@ -217,11 +221,12 @@ func getEventNameByToken(tokenId: int):
 		IID.EVENT_21_TOKEN: return Localization.text("TXT_EVENT21")
 		IID.EVENT_22_TOKEN: return Localization.text("TXT_EVENT22")
 		IID.EVENT_24_TICKET: return Localization.text("TXT_EVENT24")
+		IID.EVENT_27_TOKEN, IID.EVENT_32_TOKEN: return Localization.text(Event27Manager.getInstance().getEventNameKey())
 		IID.EVENT_28_TOKEN: return Localization.text("TXT_EVENT28")
 		IID.EVENT_30_TOKEN, IID.EVENT_30_SUB_TOKEN: return Localization.text("TXT_EVENT30")
 		IID.EVENT_34_TOKEN: return Localization.text("TXT_EVENT34")
 		IID.EVENT_31_TOKEN: return Localization.text("TXT_EVENT31")
 		IID.EVENT_33_TOKEN, IID.EVENT_33_SUB_TOKEN: return Localization.text("TXT_EVENT33")
 		IID.EVENT16_FRUIT_BASKET: return Event16Manager.getInstance().getConfig().getEventName()
-	# TODO: EVENT_27/32_TOKEN, EVENT_35_TOKEN (theme name keys)
+	# TODO: EVENT_35_TOKEN (theme name key)
 	return null

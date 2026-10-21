@@ -165,7 +165,7 @@ func _requestEventInfos(eventIds: Array) -> void:
 		_requestEventInfo(int(eventId))
 
 
-## TODO: 14, 27, 33, 34, 35 once ported
+## TODO: 14, 33, 35 once ported
 func _requestEventInfo(eventId: int) -> void:
 	match eventId:
 		EID.EVENT_01:
@@ -180,6 +180,9 @@ func _requestEventInfo(eventId: int) -> void:
 		EID.EVENT_30:
 			Event30Manager.getInstance().getNetwork().sendInfoRequest()
 			return
+		EID.EVENT_27:
+			Event27Manager.getInstance().getNetwork().sendInfoRequest()
+			return
 		EID.EVENT_28:
 			Event28Manager.getInstance().getNetwork().sendInfoRequest()
 			return
@@ -192,9 +195,26 @@ func _requestEventInfo(eventId: int) -> void:
 	_log("request-event-info-skip", {"eventId": eventId, "reason": "no-client-handler"})
 
 
-## TODO: EVENT_27 / EVENT_33 collect milestones (FreemodeData.removeMilestone) once those events are ported
-func _cleanupEventCollectMilestones(_eventIds: Array) -> void:
-	pass
+## the room's item collector loses the milestones of the events that stopped
+func _cleanupEventCollectMilestones(eventIds: Array) -> void:
+	for itemId in _getCollectMilestoneItemIds(eventIds):
+		_log("remove-collect-milestone", {"itemId": itemId})
+		FreemodeData.getInstance().removeMilestone(itemId)
+
+
+func _getCollectMilestoneItemIds(eventIds: Array) -> Array:
+	var itemIds := []
+	for eventId in eventIds:
+		var ids := []
+		match int(eventId):
+			EID.EVENT_27:
+				ids = [ItemConstants.ITEM_ID.EVENT_27_TOKEN, ItemConstants.ITEM_ID.EVENT_32_TOKEN]
+			EID.EVENT_33:
+				ids = [ItemConstants.ITEM_ID.EVENT_33_TOKEN]
+		for id in ids:
+			if not itemIds.has(id):
+				itemIds.append(id)
+	return itemIds
 
 
 func _scheduleLobbyMenuRefresh() -> void:

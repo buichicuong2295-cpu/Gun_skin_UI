@@ -197,9 +197,18 @@ func getCurrentRankingType() -> int: return _currentRankingType
 func getCurrentRanking() -> RankingDataBehavior: return _data.getRankingData(_currentRankingType)
 
 
+## the views loaded by path (not referenced by class name while they are being ported)
+const PLAY_LAYER_SCRIPT := "res://scripts/endless_boss/view/play/EndlessBossPlayLayer.gd"
+const TUT_LAYER_SCRIPT := "res://scripts/endless_boss/view/tutorial/EndlessBossTutLayer.gd"
+
+
+static func _loadView(path: String):
+	return load(path) if ResourceLoader.exists(path) else null
+
+
 ## the play screen (EndlessBossPlayLayer.showLayer)
 func showPlayLayer():
-	var cls = load("res://scripts/endless_boss/view/play/EndlessBossPlayLayer.gd")
+	var cls = _loadView(PLAY_LAYER_SCRIPT)
 	return cls.showLayer() if cls else null
 
 
@@ -310,7 +319,7 @@ func playTutorial(stageID: int, stepID: int = TSTEP.STEP_1) -> void:
 	if stageIsFinished(stageID):
 		return
 	if not is_instance_valid(_tutorialLayer):
-		var cls = load("res://scripts/endless_boss/view/tutorial/EndlessBossTutLayer.gd")
+		var cls = _loadView(TUT_LAYER_SCRIPT)
 		_tutorialLayer = cls.showLayer() if cls else null
 	if not _tutorialLayer:
 		return

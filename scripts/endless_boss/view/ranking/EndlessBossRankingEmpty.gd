@@ -13,8 +13,12 @@ static func adoptFrom(placeholder: Control) -> EndlessBossRankingEmpty:
 	return e
 
 
+## an adopted part of the ranking layout: not stretched to the screen (PopupBehavior._ready), no black layer
+func _ready() -> void:
+	pass
+
+
 func _initEmpty() -> void:
-	_initPopup(0)
 	removeEventListeners()
 	_addSpine.call_deferred()
 	GameUtils.initPressableWidget(ui("_imgBtnPlay"), _onBtnPlay)
@@ -22,13 +26,18 @@ func _initEmpty() -> void:
 	btn.visible = false
 	var data := EndlessBossManager.getInstance().getData()
 	if data and data.getInventory():
-		var energyCost := data.getInventory().getEnergyData().getEnergyCostToPlay()
-		var lbl: Label = ui("_txtBtnPlayCost")
-		lbl.text = MeowUtils.formatNumber(energyCost, 13)
 		btn.visible = true
-		var t := EndlessBossUi.textWithIconFromLabel(lbl, EndlessBossUtils.getEnergyImgPath())
-		EndlessBossUi.fitIconHeight(t)
-		_txtBtnPlayCost = t
+		_initCost.call_deferred(data.getInventory().getEnergyData().getEnergyCostToPlay())
+
+
+## the cost text with the energy icon: the label has its place once in the tree
+func _initCost(energyCost: float) -> void:
+	var lbl: Label = ui("_txtBtnPlayCost")
+	lbl.text = MeowUtils.formatNumber(energyCost, 13)
+	var t := EndlessBossUi.textWithIconFromLabel(lbl, EndlessBossUtils.getEnergyImgPath())
+	EndlessBossUi.fitIconHeight(t)
+	_txtBtnPlayCost = t
+	t.visible = not EndlessBossManager.getInstance().isPlayInProgress()
 
 
 func _close() -> void:

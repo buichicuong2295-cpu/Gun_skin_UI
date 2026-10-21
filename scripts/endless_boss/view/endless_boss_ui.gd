@@ -181,7 +181,10 @@ class Countdown extends RefCounted:
 			_timer.wait_time = 0.5
 			_timer.timeout.connect(_updateTime)
 			_owner.add_child(_timer)
-		_timer.start()
+		if _timer.is_inside_tree():
+			_timer.start()
+		else:
+			_timer.autostart = true  # starts when it enters the tree
 
 	func stopUpdateTime() -> void:
 		if is_instance_valid(_timer):

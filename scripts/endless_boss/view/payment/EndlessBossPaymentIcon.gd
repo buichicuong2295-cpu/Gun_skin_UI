@@ -65,7 +65,10 @@ func refreshIcon() -> void:
 		_idleTimer.wait_time = IDLE_EVERY
 		_idleTimer.timeout.connect(scheduleIdle)
 		add_child(_idleTimer)
-	_idleTimer.start()
+	if _idleTimer.is_inside_tree():
+		_idleTimer.start()
+	else:
+		_idleTimer.autostart = true  # starts when it enters the tree
 	scheduleIdle()
 
 

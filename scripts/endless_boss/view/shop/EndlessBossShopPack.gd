@@ -23,6 +23,7 @@ static func create() -> EndlessBossShopPack:
 	p._inventory = mgr.getData().getInventory()
 	p._payment = mgr.getData().getPayment()
 	EndlessBossUi.setContainer(p, p.ui("_root"))
+	UIUtils.setPositionByPercent(p.ui("_nodeRequire"), 0.5, 0.5)  # alignCenter
 	p._gearItem = EndlessBossGearItem.adoptFrom(p.ui("_gearItem"))
 	p._chestItem = EndlessBossGearChestNew.adoptFrom(p.ui("_chestItem"))
 	GameUtils.initPressableWidget(p.ui("_root"), p._onBuyPressed)

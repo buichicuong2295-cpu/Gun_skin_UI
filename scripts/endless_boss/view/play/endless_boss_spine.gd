@@ -1,11 +1,9 @@
-## EndlessBossSpine — the ck.Spine / sp.SkeletonAnimation calls of the boss mode play on an EventSpine:
-## time scale, pause / resume, mixes per animation pair (applied on the new track entry), callbacks per animation,
-## runAnimation, changeSkin, jumpToAnimationPercent, clearTracks.
+## EndlessBossSpine — the ck.Spine calls of the boss mode play on an EventSpine (which has setAnimation with the mixes,
+## setMix, setTimeScale, clearTracks): pause / resume, setAnimationsMix, callbacks per animation, runAnimation,
+## changeSkin, jumpToAnimationPercent.
 class_name EndlessBossSpine
 extends EventSpine
 
-## "from|to" -> seconds
-var _mixes := {}
 ## animation name -> Callable (ck.Spine.setAnimationCallback)
 var _animCallbacks := {}
 var _timeScale := 1.0
@@ -31,26 +29,6 @@ func _hasAnim(anim: String) -> bool:
 	return _sprite != null and _sprite.skeleton_data_res != null and _sprite.skeleton_data_res.find_animation(anim) != null
 
 
-func getCurrentAnimationName() -> String:
-	var st := _state()
-	if not st:
-		return ""
-	var e = st.get_current(0)
-	if e and e.get_animation():
-		return e.get_animation().get_name()
-	return ""
-
-
-func setAnimation(track: int, anim: String, loop: bool) -> void:
-	if not _hasAnim(anim):
-		return
-	var from := getCurrentAnimationName()
-	var entry = _state().set_animation(anim, loop, track)
-	var key := from + "|" + anim
-	if entry and _mixes.has(key):
-		entry.set_mix_duration(_mixes[key])
-
-
 ## ck.Spine.runAnimation(name, loop = false)
 func runAnimation(anim: String, loop: bool = false) -> void:
 	setAnimation(0, anim, loop)
@@ -58,10 +36,6 @@ func runAnimation(anim: String, loop: bool = false) -> void:
 
 func changeSkin(skin: String) -> void:
 	setSkin(skin)
-
-
-func setMix(from: String, to: String, duration: float) -> void:
-	_mixes[from + "|" + to] = duration
 
 
 ## ck.Spine.setAnimationsMix(from (name or names), to (name or names), duration)
@@ -92,12 +66,6 @@ func pauseAnimation() -> void:
 func resumeAnimation() -> void:
 	_paused = false
 	setTimeScale(_timeScale)
-
-
-func clearTracks() -> void:
-	var st := _state()
-	if st:
-		st.clear_tracks()
 
 
 ## seconds of the animation on track 0

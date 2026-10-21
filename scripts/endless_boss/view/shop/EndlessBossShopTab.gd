@@ -42,6 +42,8 @@ static func create() -> EndlessBossShopTab:
 
 
 func _ready() -> void:
+	# the tabs layout (anchored) has no width before the tree: centre the tabs again on its real width
+	EndlessBossUi.alignCenterNodes(_btnTabs, 20)
 	await get_tree().process_frame
 	if not is_inside_tree():
 		return

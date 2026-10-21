@@ -46,6 +46,12 @@ func _init() -> void:
 	_hintDelegate = ItemHintDelegate.new(_getHintParent(), Z_ORDER_HINT)
 
 
+## the grid goes to (width * 0.5, height * 0.4) once the stretched layout has a size (out of the tree it has none)
+func _ready() -> void:
+	if _grid:
+		_grid.position = Vector2(_rootNode.size.x * 0.5, _rootNode.size.y * 0.6)
+
+
 func _getHintParent() -> Node:
 	return self
 

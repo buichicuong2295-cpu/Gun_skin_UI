@@ -32,7 +32,7 @@ func _ready() -> void:
 	for h in [EventActiveListNetworkHandler.getInstance(), AccumulatePayModule.getInstance(),
 			Event22NetworkHandler.getInstance(), Event30Manager.getInstance().getNetwork(),
 			Event31NetworkHandler.getInstance(), Event28Manager.getInstance().getNetwork(),
-			Event24Manager.getInstance().getNetworkHandler()]:
+			Event24Manager.getInstance().getNetworkHandler(), Event25Manager.getInstance().getNetworkHandler()]:
 		Net.addHandler(h)
 	ScreenMgr.registerScreen(ScreenMgr.SCREEN_ID.EVENT_28, func(): return Event28Layer.new())
 	ScreenMgr.registerScreen(ScreenMgr.SCREEN_ID.WHEEL, func(): return PinballLayer.new())

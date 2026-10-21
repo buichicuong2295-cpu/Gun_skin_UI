@@ -1,7 +1,7 @@
 ## FishInfoLayer — src/game/fish-lib/view/FishInfoLayer.js (layout Ccs.FishInfoLayer): a fish's picture (its swimming
 ## spine / frames for the bosses), name and description; "Catch" joins the map the fish lives in (or shows that the
 ## map is locked). Opened by the info button of a FishCell, one at a time ("popup_fish_info").
-## Not ported: the jackpot skins' spines (their avatar picture stays), FESTIVAL_FISH event token names (Event16).
+## The jackpot skins (dragon / lion / turtle) show their idle spine. Not ported: FESTIVAL_FISH event token names (Event16).
 class_name FishInfoLayer
 extends PopupBehavior
 
@@ -11,6 +11,9 @@ const SHADOW_PADDING := 140.0
 const INFO_PADDING := 10.0
 const T := RoomConstants.FishType
 ## the review fish: [scale, rotation, dy] (createFishSpine / addFishSpine / createFishFrames)
+## the jackpot skins: their JackpotSpine spine, Cocos dy of the jackpot node (addFishSpine)
+const JACKPOT_REVIEW := {T.JACKPOT_DRAGON: [JackpotInfo.SKIN.DRAGON, -50.0], T.JACKPOT_LION: [JackpotInfo.SKIN.LION, 0.0],
+	T.JACKPOT_TURTLE: [JackpotInfo.SKIN.TURTLE, 0.0]}
 const REVIEW := {
 	T.THUNDER_CAT: [1.5, 180, 0], T.FESTIVAL_FISH: [1.7, 0, 0], T.PIRANHA: [1.5, -30, 0], T.WHEEL_BOSS: [1.5, 0, 0],
 	T.OCTOPUS_MERMAID: [1.5, 0, 0], T.GOLDEN_CARP: [1.5, 0, 0], T.ELECTRIC_EEL: [1.0, 0, -100],
@@ -153,6 +156,9 @@ func _addReviewFish(img: Control) -> void:
 	if is_instance_valid(_review):
 		_review.queue_free()
 	_review = null
+	if JACKPOT_REVIEW.has(_fishID):
+		_addReviewJackpot(img)
+		return
 	if not REVIEW.has(_fishID):
 		return
 	var fish: Fish
@@ -174,3 +180,19 @@ func _addReviewFish(img: Control) -> void:
 	fish.position = img.position + img.pivot_offset + Vector2(0, -float(r[2]))  # Cocos dy (y up)
 	img.visible = false
 	_review = fish
+
+
+## JackpotDragon / Lion / Turtle in the panel: the idle spine where the jackpot node puts it (JackpotSpine._adjust)
+func _addReviewJackpot(img: Control) -> void:
+	var r: Array = JACKPOT_REVIEW[_fishID]
+	var cfg: Dictionary = JackpotSpine.CONFIG[r[0]]
+	var spine := SpineUtils.createFromAtlas(cfg["spine"])
+	if spine == null:
+		return
+	spine.name = "_reviewJackpot"
+	spine.get_animation_state().set_animation("idle", true, 0)
+	spine.scale = Vector2.ONE * float(cfg["scale"])
+	(ui("_imgPanel") as Control).add_child(spine)
+	spine.position = img.position + img.pivot_offset + Vector2(0, -float(cfg["spineY"]) - float(r[1]))  # Cocos y up
+	_review = spine
+	img.visible = false

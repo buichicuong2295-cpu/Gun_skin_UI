@@ -1241,14 +1241,14 @@ func _newMoveTween() -> Tween:
 # ──────────────────────── Tracker (hồng tâm) ────────────────────────
 
 var useHongTam := false
-var fishTarget: Fish = null
+var fishTarget = null  # Fish, or the jackpot (JackpotCrab answers the same calls)
 
 
-func setFishTarget(f: Fish) -> void:
+func setFishTarget(f) -> void:
 	fishTarget = f
 
 
-func getFishTarget() -> Fish:
+func getFishTarget():
 	return fishTarget if is_instance_valid(fishTarget) else null
 
 

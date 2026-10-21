@@ -27,6 +27,7 @@ func _build() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var root: Control = ui("_layoutRoot")
 	size = root.size
+	pivot_offset = size * 0.5  # the orb's anchor is its centre
 	_spineLevelUp = _attachSpine("_spineLevelUp", "fx_orb", 0.8)
 	_spineLevelMax = _attachSpine("_spineLevelMax", "fx_max", 0.6)
 	(ui("_imgFrame") as Control).visible = false
@@ -60,6 +61,12 @@ func setData(id: int, type: int) -> void:
 ## endless_boss.OrbConfig
 func setServerConfig(serverConfig) -> void:
 	setBodyId(int(serverConfig.get("bodyID", 0)))
+
+
+## the orb's centre at p (Cocos)
+func setPosition(p: Vector2) -> void:
+	_cpos = p
+	position = toView(p) - pivot_offset
 
 
 func getID() -> int: return _id

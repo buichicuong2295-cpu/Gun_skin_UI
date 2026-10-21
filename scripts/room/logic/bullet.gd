@@ -193,18 +193,18 @@ func _setTrailAsClone() -> void:
 	sp.offset = Vector2(-float(b["cloneAnchorX"]) * sz.x, -(1.0 - float(b["cloneAnchorY"])) * sz.y)
 
 
-var fishTarget: Fish = null  # hồng tâm: the bullet only hits this fish
+var fishTarget = null  # hồng tâm: the bullet only hits this fish (or the jackpot)
 
 
 func haveTarget() -> bool:
 	return fishTarget != null
 
 
-func setFishTarget(f: Fish) -> void:
+func setFishTarget(f) -> void:
 	fishTarget = f
 
 
-func getFishTarget() -> Fish:
+func getFishTarget():
 	return fishTarget
 
 
@@ -212,6 +212,9 @@ func getFishTarget() -> Fish:
 func updateTarget() -> void:
 	if not is_instance_valid(fishTarget):
 		fishTarget = null
+	elif fishTarget is JackpotCrab:
+		if not fishTarget.isAlive():
+			fishTarget = null
 	elif fishTarget.isMovingDone or fishTarget.mover.isMovingDone or fishTarget.isDead or not fishTarget.visible:
 		fishTarget = null
 

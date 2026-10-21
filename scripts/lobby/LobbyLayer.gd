@@ -109,6 +109,7 @@ func _localize() -> void:
 
 func _exit_tree() -> void:
 	LobbyModule.getInstance().removeDelegate(self)
+	OfferNetworkManager.getInstance().removeDelegate(self)
 
 
 func onTouchEndEvent(sender: Control) -> void:
@@ -341,6 +342,7 @@ func refreshProfile() -> void:
 	_initReborn()
 	_initRanking()  # MenuLayer._initRanking
 	_initSurveys()  # MenuLayer._initSurveys
+	_initOffer()  # MenuLayer._initOffer (offer session bb)
 	checkName()
 
 
@@ -959,3 +961,39 @@ func loadEvents() -> void:
 		var k := (posEvent.y - posMiniGame.y) / eventHeight if eventHeight > 0 else 1.0
 		if k < 1.0:
 			_eventMenu.scale = Vector2(k, k)
+
+
+# ──────────────────────── Offers (MenuLayer._initOffer / _syncOfferData, session bb) ────────────────────────
+
+const OFFER_MENU_TYPES := [OfferConstant.TYPE.MAIN_MENU, OfferConstant.TYPE.ZALO_PAY, OfferConstant.TYPE.WHEEL]
+var _offerIconContainer: OfferIconContainer = null
+
+
+## the offer icons (main menu / ZaloPay / wheel offers) in the offer column 1, under the ranking icon
+func _initOffer() -> void:
+	if _offerIconContainer:
+		return
+	var col: Control = ui("_layoutOffer1")
+	_offerIconContainer = OfferIconContainer.new()
+	_offerIconContainer.scale = Vector2.ONE * 0.9
+	col.add_child(_offerIconContainer)
+	OfferNetworkManager.getInstance().addDelegate(self)
+	_syncOfferData()
+
+
+func _syncOfferData() -> void:
+	if _offerIconContainer == null:
+		return
+	_offerIconContainer.setIcons(OfferManager.getInstance().createIcons(OFFER_MENU_TYPES, false, 1.1, self))
+	var col: Control = ui("_layoutOffer1")
+	var top := 10.0
+	var ranking := col.get_node_or_null("_iconRanking")
+	if ranking:
+		top += RankingIcon.SIZE.y + 10
+	var w := (col.size.x if col.size.x > 0 else 100.0)
+	_offerIconContainer.position = Vector2(w * 0.5 - OfferConstant.ICON_WIDTH * 0.9 * 0.5, top)
+
+
+func onOfferInfoResponse(r) -> void:
+	if r.type == OfferConstant.TYPE.MAIN_MENU:
+		_syncOfferData()

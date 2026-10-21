@@ -201,6 +201,7 @@ func onGameMessage(id: int, data: PackedByteArray) -> bool:
 
 ## sendIngameJoinRoom(zoneID = -1)
 func sendIngameJoinRoom(zone_id: int = -1) -> void:
+	OfferData.getInstance().removeOffersByType(OfferConstant.TYPE.FREEMODE)  # the room sends its own
 	if zone_id == -1:
 		sendPacket(RoomPackets.CmdSendIngameJoinRoom.new())
 	else:
@@ -381,6 +382,7 @@ func sendIngameJoinExtendRoom(roomType: int) -> bool:
 
 ## CmdSendJoinRoom (INGAME_JOIN_ROOM_VIP + roomType); the answer is INGAME_JOIN_ROOM
 func sendRequestJoinRoom(roomType: int) -> void:
+	OfferData.getInstance().removeOffersByType(OfferConstant.TYPE.FREEMODE)
 	var request := RoomPackets.CmdSendJoinRoom.new()
 	request.roomType = roomType
 	sendPacket(request)
@@ -395,6 +397,7 @@ func sendIngameJoinZone(zone_id: int) -> void:
 func sendIngameLeaveZone(ignoreSummary: bool = false) -> void:
 	ignoreGuiSummary = ignoreSummary
 	sendPacket(RoomPackets.CmdSendIngameLeaveZone.new())
+	OfferData.getInstance().setCurrType(OfferConstant.TYPE.MAIN_MENU)
 
 
 func cmdSendUpdateHordesAfterInterrupt() -> void:
@@ -878,7 +881,7 @@ func updateBuffItemAfterUsed(itemId: int) -> void:
 
 
 ## cmdReceiveIngameUseItem: the item starts (activeItem) or a notice explains why not; auto use retries buffs
-## interact items -> receiveUsingReactItem; refusals -> notifyBot. TODO: the summon boss limit notice needs the Event16 theme fish name (event module)
+## interact items -> receiveUsingReactItem; refusals -> notifyBot
 func cmdReceiveIngameUseItem(cmd: RoomPackets.CmdReceiveIngameUseItem) -> void:
 	var room := RoomScene.instance
 	if room == null:
@@ -899,6 +902,8 @@ func cmdReceiveIngameUseItem(cmd: RoomPackets.CmdReceiveIngameUseItem) -> void:
 				if cmd.itemId == ID.FREEZE or cmd.itemId == ID.DEFROST:
 					var config := ItemsManager.getInstance().getItemConfig(cmd.itemId)
 					str_ = Localization.text("txt_limit_item_membership") 						.replace("{2}", config.getName() if config else "") 						.replace("{1}", str(int(MemberShipData.getInstance().getCurrentBenefitBuff2(ProtoEnum.membership.CardBenefit.Freeze))))
+				elif cmd.itemId == ID.SUMMON_BOSS:  # per day limit, the Event16 theme's fish
+					str_ = Localization.text("notice_limit_summon_boss").replace("@num@", str(EffectSummonBoss.getLimitPerDay())) 						.replace("@fishName@", Event16Manager.getInstance().getConfig().getFishName()) 						.replace("@item@", Localization.text("item_%d_name" % cmd.itemId))
 				else:
 					str_ = str_.replace("@item@", Localization.text("item_%d_name" % cmd.itemId))
 				NotificationLayer.getInstance().notifyBot(str_)

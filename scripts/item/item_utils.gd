@@ -209,3 +209,18 @@ static func getIconLuckyStar(id: int) -> String:
 		FT.MEGALOT:
 			return "icon_megalot.png"
 	return ""
+
+
+## ItemUtils.getIconBox / hasIconBox / getName (the item config's)
+static func getIconBox(id: int) -> String:
+	var c := ItemsManager.getInstance().getItemConfig(id)
+	return c.getIconBox() if c else ""
+
+
+static func hasIconBox(id: int) -> bool:
+	return getIconBox(id) != ""
+
+
+static func getName(id: int) -> String:
+	var c := ItemsManager.getInstance().getItemConfig(id)
+	return c.getName() if c else ""

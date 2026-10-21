@@ -25,7 +25,8 @@ func run() -> int:
 	FishConfigManager.getInstance().loadConfig()
 	var cfgs := FishConfigManager.getInstance()
 	var cases := [[T.FISH_NEMO, false], [T.FISH_COC, false], [T.ELECTRIC_EEL, true], [T.METAL_DRAGON, true],
-		[T.FIRE_DRAGON, true], [T.PEGASUS_SKY, true], [T.LION, true], [T.THUNDER_CAT, true]]
+		[T.FIRE_DRAGON, true], [T.PEGASUS_SKY, true], [T.LION, true], [T.THUNDER_CAT, true],
+		[T.JACKPOT_DRAGON, true], [T.JACKPOT_LION, true], [T.JACKPOT_TURTLE, true]]
 	var first: FishInfoLayer = null
 	for c in cases:
 		var cfg := cfgs.getConfigByID(c[0])

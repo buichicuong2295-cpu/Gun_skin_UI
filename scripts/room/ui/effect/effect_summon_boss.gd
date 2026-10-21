@@ -13,6 +13,12 @@ static func getLimitPerWave() -> int:
 	return int(inv.get("val2", 1)) if not inv.is_empty() else 1
 
 
+## LIMIT_USING_PER_DAY: the summon item's val3, 1 by default
+static func getLimitPerDay() -> int:
+	var inv := LobbyModule.getInstance().getInventoryItem(ItemConstants.ITEM_ID.SUMMON_BOSS)
+	return int(inv.get("val3", 1)) if not inv.is_empty() else 1
+
+
 static func checkCanUse() -> bool:
 	return CURRENT_USING < getLimitPerWave()
 

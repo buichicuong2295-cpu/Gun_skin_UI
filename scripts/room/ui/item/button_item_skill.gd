@@ -153,7 +153,7 @@ func enableAutoUse(enable: bool) -> void:
 
 ## useItem(isActiveFromAuto): bombs open, timed items / buffs go to the server
 ## an empty item tapped: the medal shop quick buy when it sells it, else the "not enough" notice
-## TODO(GĐ2): summon boss (Event16), auto shoot popup, tutorial hint
+## TODO(GĐ2): auto shoot popup, tutorial hint
 func useItem(isActiveFromAuto: bool) -> void:
 	var room := RoomScene.instance
 	if item == null:
@@ -184,7 +184,13 @@ func useItem(isActiveFromAuto: bool) -> void:
 				if g.haveBuff() or haveBuffGold or g.isUsingItem(ID.SPEED_UP):
 					return
 			sendUseItem(source, isActiveFromAuto)
-		ID.SUMMON_BOSS, ID.AUTO_SHOOT:
+		ID.SUMMON_BOSS:  # once per wave (item val2), the Event16 theme's fish
+			if EffectSummonBoss.checkCanUse():
+				sendUseItem(source, isActiveFromAuto)
+			elif room:
+				var s := Localization.text("notice_summon_boss_limit_using").replace("@num@", str(EffectSummonBoss.getLimitPerWave())) 					.replace("@fishName@", Event16Manager.getInstance().getConfig().getFishName())
+				room.toastNotifyMess(s, Vector2(RoomUtil.WIN_SIZE.x * 0.5, RoomUtil.WIN_SIZE.y * 0.87), 1.0)
+		ID.AUTO_SHOOT:
 			PopupManager.showPopupUnavailable()
 
 

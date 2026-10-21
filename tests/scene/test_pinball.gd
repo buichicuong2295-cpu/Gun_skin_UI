@@ -86,6 +86,18 @@ func run() -> int:
 	await _shot("pinball_milestones")
 	if popup:
 		popup.queue_free()
+	# progress inside the final milestone: the current-token badge stays on the final widget's bar
+	var saved := d.getCurrentAccumulate()
+	d.setCurrentAccumulate(550)
+	await get_tree().process_frame
+	layer.showMilestonesPopup()
+	await get_tree().create_timer(1.0).timeout
+	popup = get_tree().current_scene.get_node_or_null("PinballMsPopup")
+	_check("milestone popup (final progress)", popup != null)
+	await _shot("pinball_milestones_final")
+	if popup:
+		popup.queue_free()
+	d.setCurrentAccumulate(saved)
 	_send(ProtoCmd.PINBALL_LEAVE, "ResponsePinballLeave", {"ticket": 950, "gold": 60000})
 	await get_tree().create_timer(0.5).timeout
 	_check("left to the lobby", ScreenMgr.getCurScreenId() == ScreenMgr.SCREEN_ID.LOBBY)

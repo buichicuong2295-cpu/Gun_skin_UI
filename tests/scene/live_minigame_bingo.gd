@@ -66,7 +66,14 @@ func run() -> int:
 	_check("my ticket", await _waitFor(func(): return data.user.getTicket().getValue().any(func(v): return v > 0), 60.0))
 	print("  ticket ", data.user.getTicket().getValue())
 	await _shot("live_bingo_2_ticket")
-	_check("result came", await _waitFor(func(): return manager.getCmdResult() != null, 90.0))
+	var resulted := await _waitFor(func(): return manager.getCmdResult() != null, 90.0)
+	# the server deals a round only with 2+ bettors: alone (no other bettor) it never starts -> skip, not a failure
+	# (run a second client with UserId 60 betting at the same time to see the result part)
+	var others: int = data.getListPlayer().filter(func(p): return p.userId > 0 and p.userId != data.user.userId and p.haveBet()).size()
+	if not resulted and others == 0:
+		print("SKIP result: no other bettor in the room (the server needs 2 bettors to deal a round)")
+		return _fail
+	_check("result came", resulted)
 	var cmd := manager.getCmdResult()
 	if cmd == null:
 		return _fail

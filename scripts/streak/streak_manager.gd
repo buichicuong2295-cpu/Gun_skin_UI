@@ -4,7 +4,6 @@
 ## (missed days: restore with gems or accept the lost streak). Events: CustomEvent.STREAK_UPDATE_DAY (streak),
 ## EVENT_REFRESH_RED_DOT. The lobby event icon registers itself with setIcon (setRedDotVisible / refreshSpine).
 ## StreakManager.getInstance().getData().getCurrentStreak() / showView() / hasRedDot().
-## TODO(GĐ3): VIP daily gifts in the red dot.
 class_name StreakManager
 extends RefCounted
 
@@ -240,13 +239,20 @@ func sendClaimMilestoneRequest() -> void:
 	_network.sendProtobuf(ProtoCmd.STREAK_CLAIM_MILESTONE)
 
 
+func getDataForMP() -> EventGrandPrizeData:
+	return _data.getDataForMP()
+
+
 func sendInfoRequest() -> void:
 	_network.sendProtobuf(ProtoCmd.STREAK_INFO)
 
 
-## missed days, lost streak, quest / milestone to claim
+## missed days, lost streak, quest / milestone to claim, VIP daily gifts to claim
 func hasRedDot() -> bool:
-	return isStreakFreeze() or isLostStreak() or _data.hasRedDot()
+	if isStreakFreeze() or isLostStreak() or _data.hasRedDot():
+		return true
+	var dataVip := VipData.getInstance()
+	return dataVip.isAvailable() and dataVip.canClaimDailyGifts()
 
 
 func refreshRedDot() -> void:

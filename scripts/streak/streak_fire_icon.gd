@@ -1,6 +1,6 @@
 ## StreakFireIcon — ported from src/game/streak/ui/StreakFireIcon.js (layout StreakFireIcon.tscn): the streak fire
 ## with the streak day count; tap -> setPressedCallback. The node's origin is the icon centre.
-## TODO: CUSTOM_EVENT.STREAK_UPDATE_DAY (the number follows my streak day) once StreakManager exists
+## CustomEvent.STREAK_UPDATE_DAY: the number follows my streak day (listener bound while in the tree).
 class_name StreakFireIcon
 extends BaseNode
 
@@ -27,6 +27,15 @@ func _init() -> void:
 	root.gui_input.connect(func(e):
 		if e is InputEventMouseButton and not e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
 			onPressed())
+
+
+## _initEvents: the listener goes with the node (EventBus drops it when the node leaves the tree)
+func _enter_tree() -> void:
+	EventBus.addListenerToNode(self, CustomEvent.STREAK_UPDATE_DAY, _onUpdateStreakDay)
+
+
+func _onUpdateStreakDay(day = null) -> void:
+	_txt.text = str(day if day != null else 0)
 
 
 func setPressedCallback(cb: Callable) -> void:

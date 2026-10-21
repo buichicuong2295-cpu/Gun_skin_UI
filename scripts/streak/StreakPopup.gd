@@ -6,7 +6,7 @@
 ## restore box (gems to keep the streak, or fall back to the checkpoint) or the lost-streak box.
 ## Membership: the hint over the milestones (card name, gold login buff; tap = the membership popup) and the restore
 ## count out of the card's CardBenefit.StreakKeep days.
-## TODO(GĐ3): StreakMPPopup (all milestones).
+## Tapping the milestone bar opens StreakMPPopup (all milestones); a milestone claim hides it.
 class_name StreakPopup
 extends PopupBehavior
 
@@ -19,6 +19,7 @@ var restoreLayout: RestoreLayout = null
 var lostLayout: LostLayout = null
 var vipDailyGift: VipDailyGiftBox = null
 var _hasStreakUpAnim := false
+var _streakMPPopup: StreakMPPopup = null
 
 
 func _init() -> void:
@@ -36,6 +37,14 @@ func _init() -> void:
 	lostLayout = LostLayout.new(ui("_lostLayout"), self)
 	restoreLayout.root.visible = false
 	lostLayout.root.visible = false
+	_initEvents()
+
+
+func _initEvents() -> void:
+	milestoneLayout.setPressedCallback(func():
+		_streakMPPopup = PopupManager.showLayerClass(StreakMPPopup) as StreakMPPopup
+		if _streakMPPopup:
+			_streakMPPopup.setHideCallback(func(): _streakMPPopup = null))
 
 
 func _ready() -> void:
@@ -181,6 +190,8 @@ func claimQuest(reward: RewardItemData) -> void:
 func claimMilestones(_rewards: Array) -> void:
 	var data := StreakManager.getInstance().getData()
 	milestoneLayout.updateMilestoneStatus(data.getClaimedDay(), data.getCurrentStreak())
+	if is_instance_valid(_streakMPPopup):
+		_streakMPPopup.hide_popup()
 
 
 func onRestoreResponse(r: Dictionary) -> void:
@@ -331,10 +342,14 @@ class MilestoneLayout extends Part:
 	var _streakValueFloat := -1.0
 	var _tween: Tween = null
 	var _btnMembershipHint: Control = null
+	var _pressedCallback := Callable()
 
 	func _init(r: Control, o: BaseNode = null) -> void:
 		super(r, o)
 		n("_imgThumbFreeze").visible = false
+		GameUtils.initPressableWidget(n("_root"), func():
+			if _pressedCallback.is_valid():
+				_pressedCallback.call())
 		_initHint()
 		setUseDiamondCnt(0)
 
@@ -459,6 +474,9 @@ class MilestoneLayout extends Part:
 		if day <= streak:
 			return StreakMilestoneWidget.STATUS_COMPLETED
 		return StreakMilestoneWidget.STATUS_NEXT
+
+	func setPressedCallback(callback: Callable) -> void:
+		_pressedCallback = callback
 
 	func setIsFreeze(b: bool) -> void:
 		n("_imgThumbFreeze").visible = b

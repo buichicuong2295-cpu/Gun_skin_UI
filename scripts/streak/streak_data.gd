@@ -19,6 +19,7 @@ var _useDiamondCnt := 0
 var _lastUpdatedQuestProgress = null
 var _topPercent := 0
 var _dailyRewardAnimPlayed := false
+var _grandPrize: EventGrandPrizeData = null  # getDataForMP (StreakMPPopup)
 
 
 func reset() -> void:
@@ -30,12 +31,16 @@ func reset() -> void:
 	_lastShownStreak = null
 	_topPercent = 0
 	_dailyRewardAnimPlayed = false
+	_grandPrize = null
 
 
 func isDailyRewardAnimPlayed() -> bool: return _dailyRewardAnimPlayed
 func markDailyRewardAnimPlayed() -> void: _dailyRewardAnimPlayed = true
 func getCurrentStreak() -> int: return _currentStreak
-func setCurrentStreak(v: int) -> void: _currentStreak = v
+func setCurrentStreak(v: int) -> void:
+	_currentStreak = v
+	if _grandPrize:
+		_grandPrize.setCurrentAccumulate(v)
 func getMilestones() -> Array: return _milestones
 func setMilestones(v: Array) -> void: _milestones = v
 func getClaimedDay() -> int: return _claimedDay
@@ -118,6 +123,24 @@ func hasRedDot() -> bool:
 		if m.getDay() > _claimedDay and m.getDay() <= _currentStreak:
 			return true
 	return false
+
+
+## the milestones as event milestone data (id = index, accumulate = day) for StreakMPPopup; built once (as JS)
+func getDataForMP() -> EventGrandPrizeData:
+	if _grandPrize == null:
+		var grandPrize := EventGrandPrizeData.new()
+		grandPrize.setCurrentAccumulate(_currentStreak)
+		var list := []
+		for index in _milestones.size():
+			var milestone: MilestoneInfo = _milestones[index]
+			var eventMilestoneData := EventMilestoneData.new()
+			eventMilestoneData.setID(index)
+			eventMilestoneData.setGifts(milestone.getRewards().map(func(e): return EventGiftData.createWithData(e.getID(), e.getAmount())))
+			eventMilestoneData.setAccumulate(milestone.getDay())
+			list.append(eventMilestoneData)
+		grandPrize.setMilestones(list)
+		_grandPrize = grandPrize
+	return _grandPrize
 
 
 class MilestoneInfo extends RefCounted:

@@ -116,10 +116,12 @@ func setListFeature(featureIds: Array) -> void:
 		iconFeature.setNameColor(Color.WHITE)
 		panel.add_child(iconFeature)
 		_listIcon.append(iconFeature)
-	# _panelFeatures.y = _txtUnlocks.y - its rendered height - dx (Cocos, y up; the text's anchor is its top)
+	# _panelFeatures.y = _txtUnlocks.y - its renderer height - dx (Cocos, y up; the text's anchor is its top).
+	# _txtUnlocks is a custom-size Text (IsCustomSize): its renderer takes the text box as dimensions, so
+	# getVirtualRendererSize().height is the box height (101), not the height of the rendered lines
 	var txt := ui("_txtUnlocks") as Label
 	var txtTopY := EventUiUtils.getPos(txt).y
-	var txtH: float = float(txt.get_line_count() * txt.get_line_height())  # getVirtualRendererSize().height
+	var txtH: float = txt.size.y
 	EventUiUtils.setPos(panel, Vector2(EventUiUtils.getPos(panel).x, txtTopY - txtH - dx))
 	EventUiUtils.layoutGrid(_listIcon, panel.size * 0.5, dx, dx, 4)
 

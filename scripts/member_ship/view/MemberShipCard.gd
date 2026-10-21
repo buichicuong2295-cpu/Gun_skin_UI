@@ -104,10 +104,13 @@ func setCardInfo(cardId: int) -> void:
 	_txt().text = Localization.text("txt_member_ship_card_" + str(cardId))
 	(ui("_txtMilestone") as Label).text = str(cardId)
 	var card := ui("_imgCard") as Control
+	var icon := ui("_imgIcon") as Control
+	var iconX := UIUtils.getCocosX(icon)  # Cocos keeps the icon's x when the card is resized (no doLayout)
 	Utility.reloadImageTexture(card, "member_card_small_%d.png" % cardId)
-	Utility.reloadImageTexture(ui("_imgIcon"), "member_icon_small_%d.png" % cardId)
+	Utility.reloadImageTexture(icon, "member_icon_small_%d.png" % cardId)
 	_cardId = cardId
-	UIUtils.setCocosY(ui("_imgIcon"), card.size.y * (0.475 if cardId == 4 else 0.5))
+	UIUtils.setCocosX(icon, iconX)
+	UIUtils.setCocosY(icon, card.size.y * (0.475 if cardId == 4 else 0.5))
 
 
 func setTouchedCallback(callback: Callable) -> void:

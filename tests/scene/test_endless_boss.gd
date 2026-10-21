@@ -167,6 +167,38 @@ func run() -> int:
 	await _wait(0.5)
 	_check("evolve chose a gear", ev._cntChosenGears == 1)
 	await _shot("eb_5_evolve")
+
+	# ── shop tab: packs, buy popup, chest open, buy result
+	eq._evolveTab.visible = false
+	layer._onBtnTabPressed(layer._btnTabShop)
+	await _wait(1.0)
+	var shop = layer._getShopTab()
+	_check("shop tab", shop != null and shop.visible and shop._grid != null and shop._grid.getCells().size() == 1)
+	await _shot("eb_6_shop")
+	shop._onBuyItemPressed(shop._grid.getCells()[0])
+	await _wait(0.8)
+	_check("shop buy popup", is_instance_valid(shop._popupShopBuy))
+	await _shot("eb_7_shop_buy")
+	shop._popupShopBuy.hide_popup()
+	await _wait(0.5)
+	var chest := EndlessBossChestOpenPopup.showPopup(null, [{chestID = 60051, inventoryID = 1}])
+	await _wait(0.8)
+	await _shot("eb_8_chest_idle")
+	chest._onRootClicked()
+	await _wait(1.5)
+	_check("chest opened", chest._canUpdateChest)
+	await _shot("eb_9_chest_open")
+	chest._onRootClicked()
+	await _wait(0.6)
+	var result := EndlessBossShopBuyResultPopup.showPopup(null, {chestRewards = [{chestID = 60051, inventoryID = 1}],
+		rewards = [{itemId = 60051, amount = 1}, {itemId = ItemConstants.ITEM_ID.ENDLESS_BOSS_PEARL, amount = 50}]})
+	await _wait(1.2)
+	# the chest ids come from the payment info (none offline): the chest reward counts as an item here
+	_check("buy result: 1 gear + the items", result.getGearItems().size() == 1
+		and result.getRewardWidgets().size() == 1 + result.getNormalItems().size())
+	await _shot("eb_10_buy_result")
+	result.hide_popup()
+	await _wait(0.4)
 	return _fail
 
 

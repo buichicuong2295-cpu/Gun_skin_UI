@@ -50,6 +50,8 @@ static func create(id: int) -> EventItem:
 			return Event33Views.Icon.new()
 		EID.EVENT_35:
 			return Event35Widgets.Icon.new()
+		EID.PROPHECY:
+			return ProphecyManager.getInstance().createIcon() as EventItem
 		EID.EVENT_ALL:
 			return AllEventItem.new()
 	return EventItem.new()

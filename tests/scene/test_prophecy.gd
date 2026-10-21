@@ -1,0 +1,178 @@
+## Prophecy offline: protobuf INFO / PAY_GEM / ROLL / CHANGE_BUFF packets -> ProphecyData, the lobby icon, the
+## ProphecyLayer of the theme (roll packs, gifts hint, milestones), a gem pay, a roll (the stick box animation, the
+## result popup), the claim (the rewards fly, the tokens fill the milestones, a milestone reward pops), the guide,
+## the variant 2 buff choice, the max of the day.
+## Run: godot --path . res://tests/runner.tscn -- res://tests/scene/test_prophecy.gd [shot_dir|-] [theme 0|1|2]
+extends Node
+
+const IID := ItemConstants.ITEM_ID
+
+var _fail := 0
+var _shots := ""
+var _theme := 0
+
+
+func _check(name: String, ok: bool) -> void:
+	print(("PASS " if ok else "FAIL ") + name)
+	if not ok:
+		_fail += 1
+
+
+func _shot(name: String) -> void:
+	if _shots == "" or DisplayServer.get_name() == "headless":
+		return
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png(_shots.path_join(name + "_t" + str(_theme) + ".png"))
+
+
+static func _proto(cmd: int, type: String, msg: Dictionary) -> PackedByteArray:
+	var body := Proto.encode(type, msg)
+	var data := PackedByteArray([1, (cmd >> 8) & 0xFF, cmd & 0xFF, 0])
+	var n := body.size()
+	data.append_array(PackedByteArray([n & 0xFF, (n >> 8) & 0xFF, (n >> 16) & 0xFF, (n >> 24) & 0xFF]))
+	data.append_array(body)
+	return data
+
+
+func _send(cmd: int, type: String, msg: Dictionary) -> bool:
+	return ProphecyManager.getInstance().getNetwork().onGameMessage(cmd, _proto(cmd, "prophecy." + type, msg))
+
+
+func _waitFor(cond: Callable, timeout: float) -> bool:
+	var t := 0.0
+	while t < timeout:
+		if cond.call():
+			return true
+		await get_tree().create_timer(0.1).timeout
+		t += 0.1
+	return cond.call()
+
+
+func _info(variant: int, todayCount: int, accumulate: int, gemRollCount: int) -> Dictionary:
+	var buffIds := [IID.BUFF_FISH_PRIZE, IID.BUFF_DRAGON_PRIZE, IID.BUFF_TURTLE_PRIZE, IID.BUFF_KYLIN_PRIZE]
+	var buffs := []
+	for i in buffIds.size():
+		buffs.append({"id": buffIds[i], "type": i + 1, "effect1": 10, "duration": 3600 * (i + 1)})
+	var rewards := [{"itemId": IID.GOLD, "minAmountFactor": 1000, "maxAmountFactor": 5000}]
+	for id in buffIds:
+		rewards.append({"itemId": id, "minAmountFactor": 1, "maxAmountFactor": 3})
+	var ms := []
+	for i in 5:
+		ms.append({"id": i + 1, "itemId": IID.GEM if i % 2 == 0 else IID.GOLD, "amount": (i + 1) * (10 if i % 2 == 0 else 50000),
+			"accumulateReq": (i + 1) * 10})
+	var packs := {
+		0: {"gemPrice": 50, "pointPerRoll": 1, "bonusFactor2": 1.0, "minBuffType": 1, "maxBuffType": 1},
+		1: {"price": 20000.0, "pointPerRoll": 2, "bonusFactor2": 1.5, "minBuffType": 1, "maxBuffType": 2},
+		2: {"price": 50000.0, "pointPerRoll": 5, "bonusFactor2": 3.0, "minBuffType": 2, "maxBuffType": 3},
+		3: {"price": 100000.0, "pointPerRoll": 10, "bonusFactor2": 6.0, "minBuffType": 2, "maxBuffType": 4},
+	}
+	return {"limitPerDay": 3, "todayCount": todayCount, "gemRollCount": gemRollCount, "defaultRollId": 1,
+		"currentAccumulate": accumulate, "milestones": ms, "buffs": buffs, "canRoll": true,
+		"timeEnd": int(TimeUtil.now()) + 86400 * 3, "rollPacks": packs, "theme": _theme, "rewards": rewards,
+		"currencyId": 0, "variant": variant, "currentBuffSelected": IID.BUFF_DRAGON_PRIZE}
+
+
+func run() -> int:
+	var args := OS.get_cmdline_user_args()
+	_shots = args[1] if args.size() > 1 and args[1] != "-" else ""
+	_theme = int(args[2]) if args.size() > 2 else 0
+	var manager := ProphecyManager.getInstance()
+	var data := manager.getData()
+	LobbyModule.getInstance().getMyUserInfo()["ticket"] = 1000.0
+	LobbyModule.getInstance().getMyUserInfo()["gold"] = 123456.0
+	UserData.setBoolFromKey("Prophecy_Tut_" + str(LobbyModule.getInstance().getMyUserInfo().get("userId", 0)), false)
+	var scene := Control.new()
+	scene.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	await get_tree().process_frame
+	get_tree().root.add_child(scene)
+	get_tree().current_scene = scene
+
+	# ── INFO ──
+	_check("info handled", _send(ProtoCmd.PROPHECY_INFO, "ResponseProphecyInfo", _info(1, 0, 12, 1)))
+	_check("data", data.isAvailable() and data.getLimitPerDay() == 3 and data.getRollPacks().size() == 4
+		and data.getMilestones().size() == 5 and data.getBuffs().size() == 4 and data.getTheme() == _theme)
+	_check("milestone claimed", data.getMilestones()[0].isClaimed() and not data.getMilestones()[1].isClaimed())
+	_check("reddot (gem pack)", data.hasReddot() and data.getPaidPriceIds().is_empty())
+	_check("event info", EventManager.getInstance().getEventInfo(EventConstant.EVENT_ID.PROPHECY) != null)
+	_check("has item", data.hasItem(IID.BUFF_KYLIN_PRIZE))
+	var icon = EventItem.create(EventConstant.EVENT_ID.PROPHECY)
+	_check("lobby icon", icon is ProphecyWidgets.Icon)
+	scene.add_child(icon)
+	icon.position = Vector2(500, 900)
+	await get_tree().process_frame
+	_check("icon reddot", icon._imgReddot.visible and icon._timeText.visible)
+
+	# ── layer ──
+	manager.showView()
+	var layer := manager.getView() as ProphecyLayer
+	_check("layer", layer != null)
+	if layer == null:
+		return 1
+	await get_tree().create_timer(0.5).timeout
+	_check("guide on first open", is_instance_valid(layer._guideLayer) and layer._guideLayer.visible)
+	await get_tree().create_timer(1.8).timeout
+	await _shot("prophecy_guide")
+	layer._guideLayer.hide_popup()
+	await get_tree().create_timer(0.5).timeout
+	_check("packs", layer._nodePay._btns.size() == 4)
+	_check("pack selected", not layer._selectedRollPack.is_empty() and layer._nodePayment.visible)
+	_check("milestones", layer._milestoneWidget.getCurrent() == 12 and layer._milestoneWidget._txtProgress.text == "12/20")
+	_check("gacha hint items", layer._gachaStaticHint._itemsBuff.size() == 4)
+	await _shot("prophecy_layer")
+
+	# ── the gem pack: pay ──
+	layer._nodePay.selectIndex(0)
+	layer._nodePay._onSwitchButton()
+	_check("gem pack", int(layer._selectedRollPack.get("gemPrice", 0)) == 50 and layer._nodePay.getPrice() == 0)
+	_send(ProtoCmd.PROPHECY_PAY_GEM, "ResponseProphecyPayGem", {"gemRollCount": 0, "paid": {0: 1}})
+	_check("paid roll", data.getPaidPriceIds() == [0] and layer._layoutBtnRoll.visible and not layer._nodePayment.visible
+		and layer._txtRollAmount.text == "1")
+	await get_tree().create_timer(0.3).timeout
+	await _shot("prophecy_can_roll")
+
+	# ── roll ──
+	_send(ProtoCmd.PROPHECY_ROLL, "ResponseProphecyRoll", {"result": 0, "rollType": 2, "currentAccumulate": 23, "rollId": 0,
+		"itemRewards": [{"itemId": IID.GOLD, "amount": 30000}, {"itemId": IID.BUFF_DRAGON_PRIZE, "amount": 1}],
+		"milestoneRewards": [{"itemId": IID.GOLD, "amount": 100000}], "paid": {}, "gemRollCount": 0})
+	_check("roll data", data.getTodayCnt() == 1 and data.getPaidPriceIds().is_empty() and data.getCurrentAccumulate() == 23)
+	_check("rolling", not layer._btnRollEnabled and layer._rollResult != null and layer._rollResult.number % 3 == 2 % 3)
+	await get_tree().create_timer(1.5).timeout
+	await _shot("prophecy_rolling")
+	var shown := await _waitFor(func(): return layer._resultPopup.visible and not layer._resultPopup._isShowing, 12.0)
+	_check("result popup", shown and layer._resultPopup.getRewardWidgets().size() == 2)
+	await get_tree().create_timer(2.5).timeout
+	await _shot("prophecy_result")
+
+	# ── claim: the rewards fly, the tokens fill the milestones ──
+	layer._resultPopup._onClaimPressed()
+	var popped := await _waitFor(func(): return PopupManager.getParentForPopup().get_node_or_null("InboxRewardLayer") != null, 8.0)
+	_check("milestone reward popup", popped)
+	_check("milestones moved", layer._milestoneWidget.getCurrent() == 23 and layer._btnRollEnabled)
+	await get_tree().create_timer(1.0).timeout
+	await _shot("prophecy_milestone")
+	var inbox = PopupManager.getParentForPopup().get_node_or_null("InboxRewardLayer")
+	if inbox:
+		inbox.queue_free()
+	await get_tree().process_frame
+
+	# ── variant 2: the buff choice ──
+	_send(ProtoCmd.PROPHECY_INFO, "ResponseProphecyInfo", _info(2, 1, 23, 0))
+	manager.getView().queue_free()
+	await get_tree().process_frame
+	manager.showView()
+	layer = manager.getView() as ProphecyLayer
+	await get_tree().create_timer(0.6).timeout
+	_send(ProtoCmd.PROPHECY_CHANGE_BUFF, "ResponseChangeBuff", {"curBuffId": IID.BUFF_TURTLE_PRIZE})
+	var selected = layer._gachaStaticHint._itemsBuff.filter(func(w): return w._imgSelected.visible)
+	_check("buff chosen", data.getCurrentBuffSelected() == IID.BUFF_TURTLE_PRIZE and selected.size() == 1
+		and selected[0].getItemID() == IID.BUFF_TURTLE_PRIZE)
+	await _shot("prophecy_variant2")
+
+	# ── the max of the day ──
+	_send(ProtoCmd.PROPHECY_INFO, "ResponseProphecyInfo", _info(1, 3, 23, 0))
+	layer.setData(data)
+	_check("max today", layer._isMax and not layer._nodePayment.visible and not data.hasRemainRollTimeToday())
+	await get_tree().process_frame
+	await _shot("prophecy_max")
+	print("RESULT " + ("OK" if _fail == 0 else "FAIL %d" % _fail))
+	return 0 if _fail == 0 else 1

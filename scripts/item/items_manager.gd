@@ -110,7 +110,7 @@ func getItemInventory(id: int) -> ItemData:
 
 
 ## getItemFromFeature(id): where more of the item can be found (medal shop, VIP, quest, events), NONE when nowhere
-## TODO(GĐ4): GUILD_QUEST (offer coupons, guild), PROPHECY (event session)
+## TODO(GĐ4): GUILD_QUEST (offer coupons, guild)
 func getItemFromFeature(id: int) -> int:
 	var FF := ItemConstants.FROM_FEATURE
 	if MedalShopData.getInstance().hasItemId(id):
@@ -135,6 +135,9 @@ func getItemFromFeature(id: int) -> int:
 	var e28 := Event28Manager.getInstance().getData()
 	if e28.isAvailable() and e28.hasItem(id):
 		return FF.EVENT_28
+	var prophecyData := ProphecyManager.getInstance().getData()
+	if prophecyData.isAvailable() and prophecyData.hasItem(id):
+		return FF.PROPHECY
 	return FF.NONE
 
 
@@ -160,6 +163,8 @@ static func getFindMoreFunc(fromFeature: int, itemId: int) -> Callable:
 				MedalShopModule.getInstance().showMedalShop(itemId)
 		FF.WHEEL:
 			return func(): WheelNetworkHandler.getInstance().sendWheelEnterRequest()
+		FF.PROPHECY:
+			return func(): ProphecyManager.getInstance().showView()
 		FF.VIP:
 			return func(): VipManager.getInstance().showPopup(VipUtils.getVipTypeMapWithAvatarHud(itemId))
 	return Callable()

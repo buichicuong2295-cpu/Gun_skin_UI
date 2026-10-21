@@ -2,7 +2,8 @@
 ## Daily quests (QuestItemWidget rows in a ScrollList over listViewItems), "all done" state with renew (gems,
 ## remaining refreshes), quick finish, weekly progress bar + chest (hint of the random gifts, weekly gift effect).
 ## Black layer (150) / tap outside / back key close it.
-## TODO(GĐ3): MemberShipBenefitContainer (REFRESH_QUEST) and VipFeatureBox panels, TipUI of btnLevelReward,
+## Membership box (MemberShipBenefitContainer, REFRESH_QUEST) shown with the "all done" state.
+## TODO(GĐ3): VipFeatureBox panel, TipUI of btnLevelReward,
 ##            VIP / reborn bonus in amounts, item hints, event 13 refresh on exit, unlock-feature red dot.
 class_name QuestLayer
 extends PopupBehavior
@@ -22,6 +23,7 @@ var curSpriteButton := ""
 var nodeGifts: Array = []
 var _effectWeeklyGiftFinished := false
 var allowSkip := false
+var _pnlMemberShip: MemberShipBenefitContainer = null
 
 
 func _init() -> void:
@@ -35,6 +37,7 @@ func _init() -> void:
 	localize()
 	alignTitle()
 	alignShowGift()
+	checkAndMemberShipPanel()
 	(ui("imagePannel") as Control).mouse_filter = Control.MOUSE_FILTER_STOP
 	ui("labelHint").visible = false
 	updateQuestProgress()
@@ -177,9 +180,26 @@ func removeAllItems() -> void:
 	setEmpty(true)
 
 
+func checkAndMemberShipPanel() -> void:
+	var imagePannel: Control = ui("imagePannel")
+	_pnlMemberShip = MemberShipBenefitContainer.create()
+	_pnlMemberShip.visible = false
+	_pnlMemberShip.scale = Vector2(0.8, 0.8)
+	_pnlMemberShip.setBenefitID(MemberShipConstants.BENEFIT.REFRESH_QUEST)
+	_pnlMemberShip.position = Vector2(imagePannel.size.x * 0.5, imagePannel.size.y * (1 - 0.78))  # cocos y up
+	imagePannel.add_child(_pnlMemberShip)
+
+
 func setEmpty(empty: bool) -> void:
 	ui("imageFinishAll").visible = empty
 	_tableViewItems.visible = not empty
+	updateMemberShip(empty)
+
+
+## TODO(GĐ3): _pnlVip.y (0.68 / 0.77 of the panel height) once VipFeatureBox is ported
+func updateMemberShip(empty: bool) -> void:
+	if _pnlMemberShip:
+		_pnlMemberShip.visible = empty
 
 
 func updatePrice(price: int) -> void:

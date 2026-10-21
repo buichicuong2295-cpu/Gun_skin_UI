@@ -374,8 +374,7 @@ func _initExtendInfo() -> void:
 	var layout: Control = ui("_layoutUserExtendInfo")
 	_extendInfo = UserNodeInfo.create()
 	_extendInfo.scale = Vector2.ONE * 0.9
-	_extendInfo.z_index = 1
-	layout.add_child(_extendInfo)
+	layout.add_child(_extendInfo)  # last child: above the user panel (no z_index: popups must cover it)
 	var h := layout.offset_bottom - layout.offset_top
 	_extendInfo.position = Vector2(68, h * (1 - 0.87))
 
@@ -664,8 +663,12 @@ func checkPopups() -> void:
 		ReplaceItemsManager.getInstance().showPendingExchange())  # LobbyModule.runListLazyFunc
 
 
-## checkPopupSecondVN: TODO(GĐ4) the membership extend popup (MemberShipModule.canShowExtendPopup) comes first
+## checkPopupSecondVN: the membership extend popup (end of the month, twice a day) comes first; as the JS it does
+## not go on with the queue
 func checkPopupSecondVN() -> void:
+	if MemberShipModule.getInstance().canShowExtendPopup():
+		MemberShipExtendPopup.showPopup()
+		return
 	_checkFuncsQueue()
 
 

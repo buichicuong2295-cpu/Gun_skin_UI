@@ -2,7 +2,7 @@
 ## The tags under my name in the lobby: membership card, then VIP gold / platinum / diamond (grey when I don't have it),
 ## 58 apart; tap a VIP tag = that VIP's popup. Rebuilt on LOBBY_EXTEND_INFO_UPDATE (VIP / membership / reborn info).
 ## Zero-size node; each tag hangs from its point (anchor (0.5, 1)).
-## TODO(GĐ4): the membership popup on its tag (MemberShipModule.showPopup, not ported).
+## Tap the membership tag = the membership popup (MemberShipModule.showPopup).
 class_name UserNodeInfo
 extends Control
 
@@ -143,7 +143,7 @@ class Tag extends Control:
 			TYPE.VIP_GOLD: VipManager.getInstance().showPopup(VipConstants.TYPE_GOLD)
 			TYPE.VIP_PLATINUM: VipManager.getInstance().showPopup(VipConstants.TYPE_PLATINUM)
 			TYPE.VIP_DIAMOND: VipManager.getInstance().showPopup(VipConstants.TYPE_DIAMOND)
-			TYPE.MEMBER_SHIP: PopupManager.showPopupUnavailable()  # TODO(GĐ4): MemberShipModule.showPopup
+			TYPE.MEMBER_SHIP: MemberShipModule.getInstance().showPopup()
 
 	## setGrayScale(has): grey when I don't have it
 	func setGrayScale(has: bool) -> void:

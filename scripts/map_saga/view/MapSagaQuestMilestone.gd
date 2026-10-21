@@ -1,6 +1,6 @@
 ## MapSagaQuestMilestone — ported from src/game/map-saga/view/info/MapSagaQuestMilestone.js
 ## One unlock condition row of the map info popup (layout Ccs.MapSagaQuestMilestone); origin = row centre.
-## TODO(GĐ3): membership popups (MemberShipModule.showPopup / showNotAvailablePopup).
+## VIP gold / platinum conditions open the membership popup (MemberShipModule; not available without a card).
 class_name MapSagaQuestMilestone
 extends BaseNode
 
@@ -71,7 +71,11 @@ func redirectToFeature() -> void:
 	match questId:
 		CONDITION.VIP_GOLD_AT_LEAST, CONDITION.VIP_PLATINUM_AT_LEAST:
 			module.hideAllPopups()
-			PopupManager.showPopupUnavailable()  # TODO(GĐ3): MemberShipModule popups
+			var memberShipModule := MemberShipModule.getInstance()
+			if memberShipModule.isActive():
+				memberShipModule.showPopup()
+			else:
+				memberShipModule.showNotAvailablePopup()
 		CONDITION.CATCH_WEALTH_FISH, CONDITION.CATCH_DRAGON, CONDITION.CATCH_FOX, CONDITION.CATCH_PHOENIX:
 			RoomModule.getInstance().sendIngameJoinRoom()
 		CONDITION.CATCH_BOSS_LION:

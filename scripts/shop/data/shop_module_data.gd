@@ -2,7 +2,8 @@
 ## The shop info last received (channels + packs, default channel, location, token rates), the pack being bought,
 ## the carriers / ATM banks the server allows, the SMS number / message, the ATM redirect url.
 ## getInstance() is the current shop; ShopModule keeps a copy per shop type (gold / gems / VIP).
-## TODO(GĐ4): Google IAP transactions (native), the membership event-token buff in getTokenRate.
+## getTokenRate adds the membership card's BUFF_EVENT_TOKEN % (the current level's card, like the JS).
+## TODO(GĐ4): Google IAP transactions (native).
 class_name ShopModuleData
 extends RefCounted
 
@@ -80,8 +81,11 @@ func setTokenRateMap(m: Dictionary) -> void: _tokenRateMap = m
 
 ## the event-token rate of a channel (x1 by default)
 func getTokenRate(channel: int) -> float:
+	var memberShipData := MemberShipData.getInstance().getCurrentMemberShipCardInfo()
+	var memberShipBuff := memberShipData.getBenefitValue(MemberShipConstants.BENEFIT.BUFF_EVENT_TOKEN) / 100.0 if memberShipData else 0.0
 	var rate = _tokenRateMap.get(channel, 1.0)
-	return float(rate) if (rate is float or rate is int) else 1.0
+	rate = float(rate) if (rate is float or rate is int) else 1.0
+	return rate + memberShipBuff
 
 
 func setPartner(p: int) -> void: partner = p

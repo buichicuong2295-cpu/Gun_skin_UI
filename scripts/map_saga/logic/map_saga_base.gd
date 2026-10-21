@@ -105,9 +105,8 @@ func showPopupConditions() -> void:
 	MapSagaModule.getInstance().showPopupMapInfo(getMapId())
 
 
-## TODO(GĐ3): MemberShipModule.showNotAvailablePopup
 func showPopupBuyMemberShip() -> void:
-	PopupManager.showPopupUnavailable()
+	MemberShipModule.getInstance().showNotAvailablePopup()
 
 
 func getHighlightFishType() -> int:

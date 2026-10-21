@@ -50,6 +50,7 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	name = "RoomLayer"
 	instance = self
+	OfferData.getInstance().setCurrType(OfferConstant.TYPE.FREEMODE)
 	OrbitConfig.loadDefault(WIN, WIN)
 	Fish.loadConfig()
 	initBackgrounds()
@@ -93,12 +94,20 @@ func _exit_tree() -> void:
 	BotFreemodeManager.getInstance().removeAllBot()  # (the bots' leave packets still reach this room)
 	BotFreemodeManager.getInstance().clear()
 	_room.removeDelegate(self)
+	OfferNetworkManager.getInstance().removeDelegate(self)
 	if instance == self:
 		instance = null
 
 
+## the room's background, or the background skin I own and wear (fish skin of type BACKGROUND)
 func initBackgrounds() -> void:
-	firstBackground = RoomBackground.new(getDefaultBgrIndex())
+	var backgroundIndex := getDefaultBgrIndex()
+	var skinId := ItemSet.getMine().getFishSkinByType(RoomConstants.FishType.BACKGROUND)
+	if skinId >= 0:
+		var config := ItemsManager.getInstance().getItemConfig(skinId)
+		if ItemsManager.getInstance().getItemInventory(skinId) and config and config.getBackgroundIndex() > 0:
+			backgroundIndex = config.getBackgroundIndex() - 1
+	firstBackground = RoomBackground.new(backgroundIndex)
 	firstBackground.name = "firstBackground"
 	add_child(firstBackground)
 	move_child(firstBackground, 0)
@@ -1383,8 +1392,16 @@ func _onTouchBegan(screen: Vector2) -> bool:
 	if myGun.isShowSelectGun:
 		myGun.setShowSelectGun(false)
 	if myGun.useHongTam:
+		if jackpotIsAvailableHit() and _jackpot.isTouchOn(location):
+			showFishSpriteHongTam(myGun.getFishTarget(), false)
+			resetAutoFire(AUTO_FIRE_TYPE.AUTO_AIM)
+			myGun.setFishTarget(_jackpot)
+			showFishSpriteHongTam(_jackpot, true)
+			showSpriteHongTam(myGun, location, false)
+			myGun.rotateGun(location)
+			return true
 		var fish := selectFishTarget(location)
-		var oldFish := myGun.getFishTarget()
+		var oldFish = myGun.getFishTarget()
 		if fish:
 			showFishSpriteHongTam(oldFish, false)
 			resetAutoFire(AUTO_FIRE_TYPE.AUTO_AIM)
@@ -1435,13 +1452,20 @@ func selectFishTarget(pos: Vector2) -> Fish:
 
 
 ## autoSelectFishTarget: the tracker picks the best fish on the table (the last one again on auto re-use)
-## TODO(GĐ2): auto shoot priorities, jackpot
+## (no fish to continue: the jackpot while it can be hit, then the best fish). TODO(GĐ3): auto shoot priorities
 func autoSelectFishTarget() -> void:
 	var fish: Fish = null
 	if _isAutoUseTracker and _lastTrackingFishId >= 0:
 		fish = fishManager.getFishByHordeId(_lastTrackingFishId)
 		_lastTrackingFishId = -1
 	if fish == null:
+		if jackpotIsAvailableHit():
+			myGun.setFishTarget(_jackpot)
+			typeAutoFire = AUTO_FIRE_TYPE.AUTO_AIM
+			targetAutoFire = _jackpot.getTrackerPos()
+			showFishSpriteHongTam(_jackpot, true)
+			showSpriteHongTam(myGun, targetAutoFire, false)
+			return
 		fish = fishManager.getFishTarget(_rect, [], true, isFreeze)
 	if fish:
 		myGun.setFishTarget(fish)
@@ -1463,7 +1487,7 @@ func autoFire(dt: float) -> void:
 	if typeAutoFire == AUTO_FIRE_TYPE.NULL:
 		return
 	if myGun and myGun.useHongTam:
-		var fish := myGun.getFishTarget()
+		var fish = myGun.getFishTarget()
 		if fish and fish.isValid(_rect) and fish.canTarget(isFreeze):
 			var p = fish.getPosAutoFire2(_rect, isFreeze)
 			if p != null:
@@ -1524,7 +1548,7 @@ func fire(target: Vector2) -> void:
 func genBullet(gun: GuiUserInRoom, target: Vector2, is_mine: bool, hordeId: int = -1) -> Bullet:
 	var b := Bullet.new()
 	_bulletLayer.add_child(b)
-	var lockFish: Fish = null
+	var lockFish = null  # a fish or the jackpot
 	if is_mine:
 		if gun.useHongTam:
 			lockFish = gun.getFishTarget()
@@ -1627,7 +1651,7 @@ func _updateLineTargets() -> void:
 		if not p.isReady or not p.useHongTam:
 			continue
 		var line := _lineFor(p._chair)
-		var fish := p.getFishTarget()
+		var fish = p.getFishTarget()
 		if fish and fish.isValid(_rect):
 			var pos = fish.getPosLineAutoFire(_rect)
 			if pos == null:
@@ -1653,7 +1677,7 @@ func checkCollision(fish: Fish) -> void:
 	if not fish.isAlive():
 		return
 	for b in bullets.duplicate():
-		if not b.isValid:
+		if not b.isValid or (b.haveTarget() and b.getFishTarget() == _jackpot):
 			continue
 		var bp := Vector2(b.posX, b.posY)
 		var hit := false
@@ -1735,21 +1759,21 @@ func deactiveHongTam(userId: int) -> void:
 			typeAutoFire = AUTO_FIRE_TYPE.NULL
 		showSpriteHongTam(myGun, WIN * 0.5, false)
 		_lineFor(myGun._chair).visible = false
-		var fish := myGun.getFishTarget()
+		var fish = myGun.getFishTarget()
 		if fish:
-			_lastTrackingFishId = fish.hordeId  # re-used tracker aims at the same fish
+			_lastTrackingFishId = fish.hordeId if fish is Fish else -1  # re-used tracker aims at the same fish
 			showFishSpriteHongTam(fish, false)
 		myGun.setFishTarget(null)
 	else:
 		_lineFor(user._chair).visible = false
-		var mine := myGun.getFishTarget()
-		var fish := user.getFishTarget()
+		var mine = myGun.getFishTarget()
+		var fish = user.getFishTarget()
 		if fish and fish != mine:
 			showFishSpriteHongTam(fish, false)
 
 
 ## showFishSpriteHongTam(fish, show, location): the marker on the fish (location = touched board point)
-func showFishSpriteHongTam(fish: Fish, b: bool, location = null) -> void:
+func showFishSpriteHongTam(fish, b: bool, location = null) -> void:
 	if fish == null or not is_instance_valid(fish):
 		return
 	fish.showSpriteHongTam(b, location)
@@ -1847,16 +1871,29 @@ func onHordes(cmd: RoomPackets.CmdReceiveIngameGetHordes) -> void:
 		onNewWave()
 	if cmd.jackpot != null:
 		jackpotData = cmd.jackpot
-		# appear time in wall-clock seconds (TODO(GĐ2): + remaining freeze of the wave)
+		# appear time in wall-clock seconds, + the remaining freeze of the wave
+		var freezeRemain := 0.0
+		if cmd.extendedTime > 0 and cmd.beginFreeze >= 0:
+			freezeRemain = getRemainFreeze(cmd.beginFreeze, cmd.waveDt / 1000.0)
 		var info := JackpotInfo.getInstance()
 		info.setId(cmd.jackpot["hordeId"])
-		info.setAppearTime(cmd.jackpot["appearSecond"] - fishManager.currentTime + JackpotInfo.now())
+		info.setAppearTime(cmd.jackpot["appearSecond"] - fishManager.currentTime + JackpotInfo.now() + freezeRemain)
 		updateShowJackpot()
 	if cmd.isNewWave:
 		fishManager.removeAllTempFishNewWave()
 		for f in fishManager.resetAllLiveFishToNewGame():
 			f.queue_free()
-		fishManager.startCountTime(cmd.waveDt / 1000.0)
+		var waveDt: float = cmd.waveDt / 1000.0
+		# joined during a freeze: the fish stay frozen for what is left, the wave clock skips the frozen part
+		if cmd.extendedTime > 0 and not isFreeze:
+			if cmd.beginFreeze >= 0:
+				var remain := getRemainFreeze(cmd.beginFreeze, waveDt)
+				if remain > 0:
+					freeze(remain)
+				waveDt -= cmd.extendedTime - remain
+			elif waveDt >= cmd.extendedTime:
+				waveDt -= cmd.extendedTime
+		fishManager.startCountTime(waveDt)
 	for fd in cmd.fishList:
 		if fd["appearSecond"] <= fishManager.currentTime:
 			addFishToWave(fd)
@@ -1866,6 +1903,13 @@ func onHordes(cmd: RoomPackets.CmdReceiveIngameGetHordes) -> void:
 		if p["userId"] == myUserId:
 			_room.guiUsingItemUpdateRoseAmount(p["roseAmount"], p["roseBonusAt"])
 			break
+
+
+## RoomModule.getRemainFreeze: the freeze started at beginFreeze (wave s) lasts the freeze item's time (TIME_FREEZE_ONE)
+func getRemainFreeze(beginFreezeSec: float, joinTime: float) -> float:
+	if beginFreezeSec <= 0:
+		return 0.0
+	return beginFreezeSec + float(LobbyModule.getInstance().getInventoryItem(ItemConstants.ITEM_ID.FREEZE).get("time", 0)) - joinTime
 
 
 ## receiveOpenFire: other players' bullets; everyone's gold
@@ -2352,7 +2396,7 @@ func _checkJackpotCollision() -> void:
 	var jr := _jackpot.getRadius()
 	var jid := JackpotInfo.getInstance().getId()
 	for b in bullets.duplicate():
-		if not b.isValid or b.haveTarget():
+		if not b.isValid or (b.haveTarget() and b.getFishTarget() != _jackpot):
 			continue
 		var bp := Vector2(b.posX, b.posY)
 		if bp.distance_to(jp) > b.radius + jr:
@@ -3528,14 +3572,38 @@ func _initFeatureLayout() -> void:
 
 
 ## _initComponentsLayoutLeft: my icons in the column (the other modules add theirs with addFeatureNode)
-## TODO: offer container, Event14/15/16/35, lucky star, guild quest icons (their modules)
+## TODO: Event14/15/35, guild quest icons (their modules)
 func _initComponentsLayoutLeft() -> void:
+	_initOffer()
 	addEvent16Icon()
 	addIconQuest()
 	LuckyStarManager.getInstance().addRoomIcon(self)  # addIconLuckyStar
 
 
 var iconQuest: QuestIcon = null
+var _offerIconContainer: OfferIconContainer = null
+
+
+## _initOffer: the freemode offers' icons (one per offer group) at the top of the column, kept in sync with OFFER_INFO
+func _initOffer() -> void:
+	_offerIconContainer = OfferIconContainer.new()
+	_offerIconContainer.scale = Vector2.ONE * 0.83
+	_offerIconContainer.setDY(15)
+	_syncOfferData()
+	OfferNetworkManager.getInstance().addDelegate(self)
+	addFeatureNode(_offerIconContainer, true)
+
+
+func _syncOfferData() -> void:
+	if _offerIconContainer:
+		_offerIconContainer.setIcons(OfferManager.getInstance().createIcons([OfferConstant.TYPE.FREEMODE], true, 1.0, self))
+
+
+## OFFER_INFO of the freemode type: the icons again
+func onOfferInfoResponse(r) -> void:
+	if r.type == OfferConstant.TYPE.FREEMODE and _offerIconContainer:
+		_syncOfferData()
+		_featureLayout.layoutNodes()
 var _iconEvent16: Event16Item = null
 
 

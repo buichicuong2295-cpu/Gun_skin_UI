@@ -2,8 +2,9 @@
 ## the normal room. A tornado brings it in (squash / spin / drop), it walks left-right with its reward board, bounces
 ## and drops coins when hit, is caught into a bubble flying to the winner, or leaves in a tornado.
 ## Lives in imageInGame (logic space, the board turn included); the crab and its board stay upright.
-## TODO(GĐ2): other skins (JackpotDragon / Turtle / Lion spine, Ship), electrocuted fx,
-##            earn-gold label (InteractAni), tracker target (hồng tâm on the jackpot).
+## As a tracker (hồng tâm) target it answers the fish calls the room makes (Jackpot.js: getHordeId, isValid,
+## getPosAutoFire2, getPosLineAutoFire, canTarget, showSpriteHongTam, isTouchOn).
+## TODO(GĐ2): Ship skin, earn-gold label (InteractAni).
 class_name JackpotCrab
 extends BaseNode
 
@@ -102,6 +103,64 @@ func isAlive() -> bool:
 
 func isAvailableHit() -> bool:
 	return visible and _sprite.visible
+
+
+# ──────────────────────── Tracker target (Jackpot.js, the fish API of the room) ────────────────────────
+
+var spriteHongTam: Sprite2D = null
+var idPosTarget := 0
+## Jackpot.getHordeId: the jackpot horde of the wave
+var hordeId: int:
+	get:
+		return JackpotInfo.getInstance().getId()
+
+
+func isValid(_rect: Rect2 = Rect2()) -> bool:
+	return isAlive()
+
+
+func canTarget(_inFreeze: bool = false) -> bool:
+	return true
+
+
+func getPosAutoFire2(_rect: Rect2 = Rect2(), _inFreeze: bool = false) -> Variant:
+	return getTrackerPos()
+
+
+func getPosLineAutoFire(_rect: Rect2 = Rect2()) -> Variant:
+	return getTrackerPos()
+
+
+## the marker spins and pulses on the crab (child of the crab node: it follows the walk)
+func showSpriteHongTam(value: bool, _touchPoint = null, _s: float = 1.0) -> void:
+	if spriteHongTam:
+		spriteHongTam.visible = value
+	elif value:
+		spriteHongTam = Sprite2D.new()
+		spriteHongTam.name = "spriteHongTam"
+		spriteHongTam.texture = ResMgr.getFrame("common_icon_HongTam.png")
+		spriteHongTam.scale = Vector2.ONE * 0.8
+		spriteHongTam.position = _sprite.position
+		_nodeJackpot.add_child(spriteHongTam)
+		var spin := spriteHongTam.create_tween().set_loops()
+		spin.tween_property(spriteHongTam, "rotation_degrees", 180.0, 2.0).as_relative()
+		var pulse := spriteHongTam.create_tween().set_loops()
+		pulse.tween_property(spriteHongTam, "scale", Vector2.ONE * 1.2, 1.0)
+		pulse.tween_property(spriteHongTam, "scale", Vector2.ONE * 0.8, 1.0)
+
+
+## isTouchOn(location): the touch (logic space) in the box around the crab picture (wider than tall, more above)
+func isTouchOn(location) -> bool:
+	if location == null or not isAvailableHit():
+		return false
+	var sz := _sprite.texture.get_size() * _sprite.scale if _sprite.texture else Vector2.ONE * getRadius()
+	var p := getTrackerPos()
+	var minY := p.y - sz.y * 0.3
+	var maxY := minY + sz.y * 1.3
+	if _myRotation != 0:  # the board turned: the box mirrored in logic space
+		maxY = p.y + sz.y * 0.6
+		minY = maxY - sz.y * 1.4
+	return location.x >= p.x - sz.x * 0.65 and location.x <= p.x + sz.x * 0.65 and location.y >= minY and location.y <= maxY
 
 
 # ──────────────────────── Show / hide ────────────────────────

@@ -173,6 +173,21 @@ func run() -> int:
 	r.itemId = ID.X2EXP
 	RoomModule.getInstance().cmdReceiveIngameUseItem(r)
 	_check("refused item not started", not bar.getSkillById(ID.X2EXP).isUsing())
+	# summon boss: shown only while Event16 is on; the per day limit notice names the theme's fish
+	var e16 := Event16Data.getInstance()
+	ItemsManager.getInstance().addItemInventoryAmount(ID.SUMMON_BOSS, 1, -1, true)
+	var summon := ItemsManager.getInstance().getItemInventory(ID.SUMMON_BOSS)
+	e16.setEnabled(false)
+	var hasSummon := func() -> bool: return bar.prepareItemsForDisplay([summon]).any(func(i): return i.getId() == ID.SUMMON_BOSS)
+	_check("summon hidden without Event16", summon != null and not hasSummon.call())
+	e16.setEnabled(true)
+	e16.setEXP(TimeUtil.now() + 3600)
+	_check("summon shown with Event16", hasSummon.call())
+	e16.setEnabled(false)
+	r.itemId = ID.SUMMON_BOSS
+	RoomModule.getInstance().cmdReceiveIngameUseItem(r)
+	var fishName := Event16Manager.getInstance().getConfig().getFishName()
+	_check("summon limit notice: theme fish", fishName != "" and NotificationLayer.getInstance()._botItem.getMessage().contains(fishName))
 
 	# equipments (INGAME_EQUIMENTS): gun skin, dragon knight HUD, 2 gems, bat wings on my seat
 	var eq := RoomPackets.IngameEquipmentsResponse.new()
@@ -193,7 +208,7 @@ func run() -> int:
 	bar.updateItems()
 	_useItem(room, ID.TRACKER)
 	_check("tracker on my seat", room.myGun.useHongTam)
-	var locked := room.myGun.getFishTarget()
+	var locked = room.myGun.getFishTarget()
 	_check("tracker locked the boss", locked != null and locked.hordeId == 9002)
 	var fired: int = room._stats["fire"]
 	await get_tree().create_timer(1.0).timeout
@@ -301,6 +316,25 @@ func run() -> int:
 	_check("summary tokens (exp, gold, gem, exp bonus)", tokenIds.slice(0, 3) == [ID.EXP, ID.GOLD, ID.GEM] and tokenIds.has(ID.EXP_BONUS)
 		and not tokenIds.has(ID.RANKING_POINT))
 	await _shot(shots, "items_summary.png")
+	# a new wave joined during a freeze (freeze 10 s from 100 s, wave clock 105 s): 5 s frozen left, clock 100 s
+	var lm := LobbyModule.getInstance()
+	var invFreeze = lm._inventoryItemsMap.get(ID.FREEZE)
+	lm._inventoryItemsMap[ID.FREEZE] = {"itemId": ID.FREEZE, "time": 10}
+	if room.isFreeze:
+		room.unFreeze()
+	var hz := RoomPackets.CmdReceiveIngameGetHordes.new()
+	hz.isNewWave = true
+	hz.waveDt = 105000.0
+	hz.extendedTime = 10
+	hz.beginFreeze = 100.0
+	room.onHordes(hz)
+	_check("wave freeze: frozen for the rest", room.isFreeze and is_equal_approx(room.timeFreeze, 5.0))
+	_check("wave freeze: clock skips the frozen part", is_equal_approx(room.fishManager.currentTime, 100.0))
+	room.unFreeze()
+	if invFreeze == null:
+		lm._inventoryItemsMap.erase(ID.FREEZE)
+	else:
+		lm._inventoryItemsMap[ID.FREEZE] = invFreeze
 	room.queue_free()
 	return _fail
 

@@ -1,0 +1,219 @@
+## OfferPremiumLayer — src/offer/view/layer/OfferPremiumLayer.js + OfferPremiumLayer1.js (themes PREMIUM_NEW_1..3,
+## layout offer_premium_layer_1_ccs): the two offers of an OfferPremium side by side, each with its main item, its
+## bonus items (3 per row), its bonus percent stamp and its buy button (the offer's price); one countdown, the name.
+## TODO(GĐ3): payment channel panel (OfferChannelPanel), the packs' price / tokens per channel (ShopModule),
+## gold <-> gem exchange, coupons. A buy says "unavailable" until the payment is ported.
+class_name OfferPremiumLayer
+extends PopupBehavior
+
+## theme -> [banner, time frame, name colour or null, time / panel 1 / panel 2 percent positions or null, name y]
+const THEMES := {
+	19: ["offer_popup_014.png", "offer_premium_frame_time_1vs3.png", null, null, null, null, -1.0],
+	20: ["offer_popup_015.png", "offer_premium_frame_time_2.png", "#C8EC58", Vector2(0.5, 0.8124), Vector2(0.2465, 0.54),
+		Vector2(0.6923, 0.54), 0.91],
+	21: ["offer_popup_016.png", "offer_premium_frame_time_1vs3.png", "#FFC613", Vector2(0.5, 0.8187), Vector2(0.2465, 0.52),
+		Vector2(0.6923, 0.52), 0.9195],
+}
+
+var _theme := 21
+var _offer: Offer.Premium = null
+var _offers: Array = []
+var _panels: Array = []
+var _exp := -1.0
+var _tick := 0.0
+var _isAuto := true
+var _hintDelegate: ItemHintDelegate = null
+
+
+static func createTheme(theme: int) -> OfferPremiumLayer:
+	var l := OfferPremiumLayer.new()
+	l._theme = theme if THEMES.has(theme) else 21
+	l._build()
+	return l
+
+
+func _build() -> void:
+	syncAllChild(Res.offer_premium_layer_1_ccs)
+	_initPopup(200)
+	var cfg: Array = THEMES[_theme]
+	var banner: TextureRect = ui("_imgBanner")
+	var tex := load(GC.marketPath("texture/particular/" + cfg[0])) as Texture2D
+	if tex:
+		banner.texture = tex
+	banner.mouse_filter = Control.MOUSE_FILTER_STOP
+	banner.gui_input.connect(func(e: InputEvent):
+		if e is InputEventMouseButton and not e.pressed:
+			_hintDelegate.hideItemHint())
+	Utility._settings(ui("_txtTime")).font = Utility.getNumberFont()
+	if hasUi("_txtNote"):
+		(ui("_txtNote") as Label).text = Localization.text("KEY_TXT_OFFER_NOTE")
+	(ui("_imgItemHint") as Control).visible = false
+	_panels = [banner.get_node("_panelOffer1"), banner.get_node("_panelOffer2")]
+	for p: Control in _panels:
+		(p.get_node("_btnBuy/_iconChannel") as Control).visible = false  # no payment channel yet
+		var btn: BaseButton = p.get_node("_btnBuy")
+		btn.pressed.connect(_onBuy.bind(p))
+	_hintDelegate = ItemHintDelegate.new(self)
+
+
+## the theme's time frame, name colour and the places (percent of the banner, Cocos y up)
+func _adjust(cfg: Array) -> void:
+	var imgTime: TextureRect = ui("_imgTime")
+	Utility.reloadImageTexture(imgTime, cfg[1])
+	var banner: Control = ui("_imgBanner")
+	var txtName: Label = ui("_txtName")
+	if cfg[2] != null:
+		Utility.setTextColor(txtName, Color(cfg[2]))
+	if _theme == 21:
+		Utility.setOutline(txtName, Color.TRANSPARENT, 0)  # disableEffect
+		TextUtils.fitTextWidth(txtName, 315)
+	var place := func(n: Control, pp: Vector2) -> void:
+		n.position = Vector2(banner.size.x * pp.x, banner.size.y * (1 - pp.y)) - n.size * 0.5
+	if cfg[3] != null:
+		place.call(imgTime, cfg[3])
+		place.call(_panels[0], cfg[4])
+		place.call(_panels[1], cfg[5])
+	if float(cfg[6]) > 0:
+		place.call(txtName, Vector2(0.5, cfg[6]))
+
+
+func _ready() -> void:
+	super()
+	OfferNetworkManager.getInstance().addDelegate(self)
+	OfferManager.getInstance().setPopup(self)
+
+
+func _exit_tree() -> void:
+	OfferNetworkManager.getInstance().removeDelegate(self)
+
+
+func onOfferInfoResponse(_r) -> void:
+	hide_popup()
+
+
+func setIsAuto(v: bool) -> void:
+	_isAuto = v
+
+
+func getPackPrice() -> float:
+	return _offers[0].getPrice() if not _offers.is_empty() else 0.0
+
+
+## setData(OfferPremium): its first two offers in the two panels
+func setData(offer: Offer) -> void:
+	if not offer is Offer.Premium:
+		return
+	_offer = offer
+	_adjust(THEMES[_theme])  # in the tree: the layout's rects are real
+	_offers = _offer.getOffers()
+	if _offers.size() < 2:
+		return
+	var txtName: Label = ui("_txtName")
+	txtName.text = _offers[0].getName().to_upper()
+	txtName.visible = txtName.text != ""
+	if _theme == 21:
+		TextUtils.fitTextWidth(txtName, 315)
+	for i in 2:
+		_fillPanel(_panels[i], _offers[i])
+	_exp = _offers[0].getEXP()
+	(ui("_txtTime") as Label).visible = _exp >= 0
+	_updateRemainTime()
+
+
+func _fillPanel(panel: Control, offer: Offer) -> void:
+	var box: Control = panel.get_node("_imgItemContainer")
+	var items := offer.getItems()
+	if not items.is_empty():
+		_addMainItem(box, items[0])
+	var pnl: Control = box.get_node("_imgRewardsBg/_pnlBonusItems")
+	var cells := []
+	for i in range(1, items.size()):
+		var it: Offer.Item = items[i]
+		var cell := ItemCell.create()
+		cell.setID(it.getID())
+		cell.setAmount(ceilf(it.getAmount()))
+		pnl.add_child(cell)
+		cell.setItemSize(Vector2(55, 55))
+		var itemId := it.getID()
+		var img := cell.getImgItem()
+		img.mouse_filter = Control.MOUSE_FILTER_STOP
+		img.gui_input.connect(func(e: InputEvent):
+			if e is InputEventMouseButton and e.pressed:
+				_hintDelegate.showItemHintAtNode(itemId, 5, img, 30))
+		cells.append(cell)
+	# layoutGrid: 3 per row, 60 x 65 apart, centred at (0.5, 0.45) of the panel (Cocos y up)
+	var n := cells.size()
+	var rows := ceili(n / 3.0)
+	var center := Vector2(pnl.size.x * 0.5, pnl.size.y * (1 - 0.45))
+	for i in n:
+		var r := i / 3
+		var inRow := mini(3, n - r * 3)
+		var c := i % 3
+		cells[i].position = center + Vector2((c - (inRow - 1) * 0.5) * 60, (r - (rows - 1) * 0.5) * 65)
+	_setBonusPercentage(box, offer.getBonusPercentage())
+	var txtBuy: Label = panel.get_node("_btnBuy/_txtBuy")
+	var symbol := str(GC.MARKET.get("currencySymbol", Offer.getCurrencyCode()))
+	txtBuy.text = MeowUtils.formatNumber(offer.getPrice(), 9, true) + " " + symbol  # pack.getPriceText()
+	TextUtils.fitTextWidth(txtBuy, (panel.get_node("_btnBuy") as Control).size.x * 0.8)
+
+
+## the main item: amount + picture (33), 0.81 up the item box
+func _addMainItem(box: Control, item: Offer.Item) -> void:
+	var itemId := item.getID()
+	var strAmount := GameUtils.formatTextAmountItem(itemId, item.getAmount(), 13, true)
+	if item.getType() == OfferConstant.ITEM_TYPE.PERCENT:
+		strAmount = "+" + GameUtils.formatTextAmountItem(itemId, item.getAmount(), 13, false) + "%"
+	var text := TextWithIcon.create(strAmount, Utility.getNumberFont(), 33, item.getMainImageName())
+	text.name = "_mainItem"
+	box.add_child(text)
+	text.position = Vector2(box.size.x * 0.5, box.size.y * (1 - 0.81))
+	text.setColor(Color8(243, 255, 47))
+	text.enableOutline(Color8(110, 47, 8), 3)
+	text.fitIconHeight()
+
+
+func _setBonusPercentage(box: Control, percent: int) -> void:
+	var bg: Control = box.get_node("_imgBonusBg")
+	if percent < OfferLayer.MIN_PERCENT_TO_SHOW_BONUS:
+		bg.visible = false
+		return
+	bg.visible = true
+	var title: Label = bg.get_node("_txtBonusTitle")
+	var pc: Label = bg.get_node("_txtBonusPercentage")
+	title.text = Localization.text("txt_bonus")
+	pc.text = "%d%%" % percent
+	TextUtils.fitTextWidth(title, bg.size.x - 10)
+	TextUtils.fitTextWidth(pc, bg.size.x - 10)
+
+
+func _onBuy(_panel: Control) -> void:
+	PopupManager.showPopupUnavailable()  # PaymentQuickPayAPI.onPay(parent, panel pack, channel)
+
+
+func _process(dt: float) -> void:
+	_tick += dt
+	if _tick >= 0.5:
+		_tick = 0
+		_updateRemainTime()
+
+
+func _updateRemainTime() -> void:
+	if _exp < 0:
+		return
+	var remain := _exp - Time.get_unix_time_from_system()
+	if remain <= 0:
+		if visible and not _isHiding:
+			hide_popup()
+	else:
+		(ui("_txtTime") as Label).text = TimeUtil.formatCountdownTime(remain)
+
+
+func hide_popup() -> void:
+	if _hintDelegate:
+		_hintDelegate.hideItemHint()
+	super()
+
+
+func _onClose() -> void:
+	OfferManager.getInstance().setPopup(null)
+	super()

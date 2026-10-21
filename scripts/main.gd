@@ -43,6 +43,7 @@ func _ready() -> void:
 	Net.addHandler(TutorialData.getInstance())
 	Net.addHandler(ItemsNetworkHandler.getInstance())
 	Net.addHandler(Event16NetworkHandler.getInstance())  # the festival fruits event (room drops)
+	Net.addHandler(OfferNetworkManager.getInstance())  # OFFER_INFO (offer icons in the lobby / room, bankrupt offers)
 	LoginManager.getInstance()
 
 	ScreenMgr.registerScreen(ScreenMgr.SCREEN_ID.LOGIN, func(): return LoginScene.new())

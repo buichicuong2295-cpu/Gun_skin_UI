@@ -89,6 +89,12 @@ func setIconScale(s: float) -> void:
 	_alignCenterText()
 
 
+## fitIconHeight: the icon 0.8 of the text height
+func fitIconHeight() -> void:
+	if _icon.size.y > 0:
+		setIconScale(_text.get_minimum_size().y * 0.8 / _icon.size.y)
+
+
 func setDx(dx: float) -> void:
 	_dx = dx
 	_alignCenterText()

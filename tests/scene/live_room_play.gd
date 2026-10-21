@@ -2,7 +2,7 @@
 ## use the freeze / tracker / x2 exp items when owned — then leave. Prints the catches, the boards seen and the
 ## packets nobody handled (Net.unhandled); the runner output is grepped for SCRIPT ERROR by the caller.
 ## Needs network + config_env.json (sandbox). Skipped (OK) when config_env.json is missing or points to live.
-## Run: godot --headless --path . res://tests/runner.tscn -- res://tests/scene/live_room_play.gd [seconds] [mapId]
+## Run: godot --headless --path . res://tests/runner.tscn -- res://tests/scene/live_room_play.gd [seconds] [mapId] [shot_dir]
 extends Node
 
 var _fail := 0
@@ -61,6 +61,12 @@ func run() -> int:
 		return _fail
 	await _waitFor(func(): return room.myGun != null and room.fishManager.liveFish.size() > 0, 20.0)
 	await get_tree().create_timer(1.5).timeout
+	var oc = room._offerIconContainer
+	print("OFFER ICONS in the room column: ", oc.getNIcons() if oc else -1, " / freemode offers ",
+		OfferData.getInstance().getOffersByType(OfferConstant.TYPE.FREEMODE).size())
+	if args.size() > 3 and DisplayServer.get_name() != "headless":
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_png(args[3].path_join("offer_room.png"))
 	var t := 0.0
 	var usedItems := {}
 	var boards := {}
@@ -95,6 +101,10 @@ func run() -> int:
 				print("  board ", c.boardClass)
 		await get_tree().create_timer(0.1).timeout
 		t += 0.1
+	if not is_instance_valid(room) or not room.is_inside_tree():
+		_check("room still open (kicked / disconnected?)", false)
+		Net.disconnectServer()
+		return _fail
 	room._touching = false
 	print("PLAY fired=%d dead=%d reward=%d boards=%s gold=%s" % [room._stats["fire"], room._stats["dead"], room._stats["rewardSum"],
 		boards.values(), room.myGun.labelGold.text if room.myGun else "?"])

@@ -42,6 +42,18 @@ func run() -> int:
 		get_viewport().get_texture().get_image().save_png(shots.path_join("room_dragon_palace.png"))
 	dp.queue_free()
 	await get_tree().process_frame
+	# a background skin I own and wear (7003, backgroundIndex 3) replaces the room's background
+	var mine := ItemSet.getMine()
+	ItemsManager.getInstance().addItemInventory(7003, ItemData.create(7003, 1, -1), true)
+	mine.addFishSkin(ItemData.create(7003, 1, -1))
+	var skinned := RoomScene.createForScreen(S.ROOM_NORMAL)
+	add_child(skinned)
+	await get_tree().process_frame
+	_check("background skin worn", skinned.firstBackground != null and skinned.firstBackground.lastIndex == 2)
+	skinned.queue_free()
+	mine.useFishSkinDefault(RoomConstants.FishType.BACKGROUND)
+	ItemsManager.getInstance()._inventoryItems.erase(7003)
+	await get_tree().process_frame
 	if get_tree().current_scene == null:
 		get_tree().current_scene = get_tree().root.get_child(get_tree().root.get_child_count() - 1)
 	var vip := RoomScene.createForScreen(S.ROOM_VIP)

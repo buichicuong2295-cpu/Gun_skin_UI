@@ -165,11 +165,11 @@ func isAlwaysVisibleItem(itemId: int) -> bool:
 	return ALWAYS_VISIBLE_ITEM_IDS.has(itemId)
 
 
-## TODO(GĐ2): summon boss only while Event16 is on, tutorial hides the empty ones
+## the summon boss only while Event16 is on. TODO(GĐ2): tutorial hides the empty ones
 func _isItemAvailableForDisplay(item: ItemData) -> bool:
 	if item == null:
 		return false
-	if item.getId() == ID.SUMMON_BOSS:
+	if item.getId() == ID.SUMMON_BOSS and not Event16Data.getInstance().isAvailable():
 		return false
 	if isAlwaysVisibleItem(item.getId()):
 		return true

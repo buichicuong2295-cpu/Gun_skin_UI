@@ -19,6 +19,7 @@ var data: Dictionary = {}  # the raw json entry
 var _fishType := 0
 var _isSkinDefault := false
 var _spineFile := ""
+var _backgroundIndex := 0  # ItemBackgroundSkinConfigData (fishType BACKGROUND): 1-based Background.NORMAL_BACKGROUNDS
 
 
 static func create(id: int, d: Dictionary) -> ItemConfigData:
@@ -38,6 +39,8 @@ static func create(id: int, d: Dictionary) -> ItemConfigData:
 		c._fishType = int(d.get("fishType", 0))
 		c._isSkinDefault = bool(d.get("isSkinDefault", false))
 		c._spineFile = str(d.get("spine", "")) if d.get("spine") else ""
+		if c._fishType == RoomConstants.FishType.BACKGROUND:
+			c._backgroundIndex = int(d.get("backgroundIndex", 1)) if d.get("backgroundIndex") != null else 1
 	return c
 
 
@@ -54,6 +57,7 @@ func getAnimation() -> Array: return _animation
 func getFishType() -> int: return _fishType
 func isSkinDefault() -> bool: return _isSkinDefault
 func getSpineFile() -> String: return _spineFile
+func getBackgroundIndex() -> int: return _backgroundIndex
 ## the secret skin item of this skin (-1 = none)
 func getSecretId() -> int: return int(data.get("secretId", -1)) if data.get("secretId") != null else -1
 func hasSecretSkin() -> bool: return getSecretId() > 0

@@ -41,6 +41,11 @@ func updatePath(url: String) -> void:
 			texture = tex
 			_finish(true)
 			return
+	if not is_inside_tree():  # an HTTPRequest needs the tree: load once added (the latest url only)
+		tree_entered.connect(func():
+			if _url == url:
+				updatePath(url), CONNECT_ONE_SHOT)
+		return
 	if _http == null:
 		_http = HTTPRequest.new()
 		_http.timeout = 25

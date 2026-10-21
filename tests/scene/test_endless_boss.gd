@@ -32,9 +32,6 @@ func _scripts(dir: String, out: Array) -> void:
 		if f.ends_with(".gd"):
 			out.append(dir.path_join(f))
 	for sub in d.get_directories():
-		# TODO: the play view is being ported (not wired yet)
-		if dir.path_join(sub) == "res://scripts/endless_boss/view/play":
-			continue
 		_scripts(dir.path_join(sub), out)
 
 

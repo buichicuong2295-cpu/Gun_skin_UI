@@ -77,6 +77,8 @@ func _ready() -> void:
 	_initStreakIcon()
 	_initExtendInfo()
 	_initAssistant()
+	_initMedalTip()
+	_checkPlayingTime()
 	refresh()
 	_addBroadcastLayer()
 	EventBus.addListenerToNode(self, MailConstants.EVENT_REFRESH_RED_DOT, func(_v): refreshReddotInbox())
@@ -316,6 +318,56 @@ var _streakIcon: StreakFireIcon = null
 
 ## _initExtendInfo: the membership / VIP tags under my name (0.9, at (68, 0.87 h) of _layoutUserExtendInfo, y up)
 var _extendInfo: UserNodeInfo = null
+var _medalTip: GuiCallOut = null
+
+
+## _initMedalTip: hold the shell counter = what shells are for (a callout under it)
+func _initMedalTip() -> void:
+	var icon: Control = ui("_imgIconShell")
+	_medalTip = GuiCallOut.create(Localization.text("txt_medal_tip"), GuiCallOut.TYPE_BOT_LEFT)
+	_medalTip.setFontSize(18)
+	_medalTip.setFrameOpacity(255)
+	_medalTip.visible = false
+	_medalTip.name = "_medalTip"
+	_medalTip.z_index = 20
+	add_child(_medalTip)
+	var frame: Control = ui("_imgFrameShell")
+	frame.mouse_filter = Control.MOUSE_FILTER_STOP
+	frame.gui_input.connect(func(e: InputEvent):
+		if not (e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT):
+			return
+		if e.pressed:
+			_medalTip.position = get_global_transform_with_canvas().affine_inverse() * (icon.get_global_transform_with_canvas() * (icon.size * 0.5))
+			showMedalTip()
+			Sound.playSoundEffect(SoundEffects.button_click)
+		else:
+			hideMedalTip())
+
+
+func showMedalTip() -> void:
+	_medalTip.show_callout()
+
+
+func hideMedalTip() -> void:
+	if _medalTip.visible:
+		_medalTip.hide_callout()
+
+
+## _checkPlayingTime: over today's allowed playing time (PROFILE_DAILY_ONLINE) -> the limit popup, OK ends the game
+func _checkPlayingTime() -> void:
+	var d := LobbyModule.getInstance().getData()
+	var limit := float(d.get("limitTime", 0))
+	if limit <= 0:
+		return
+	var dmin := (Time.get_ticks_msec() - float(d.get("timeServerResponse", 0))) / 60000.0
+	if dmin + float(d.get("onlineTime", 0)) >= limit:
+		showPopupLimitPlayingTime()
+
+
+func showPopupLimitPlayingTime() -> void:
+	var popup := PopupManager.inform(Localization.text("TXT_LIMIT_PLAYING_TIME"), "emo_2.png", func(): get_tree().quit())
+	if popup:
+		popup.name = "popup_limit_playingTime"
 
 
 func _initExtendInfo() -> void:
@@ -491,6 +543,20 @@ func _getItemDesNode(itemID: int) -> CanvasItem:
 		var n = _eventMenu.getEventItem(eventOf[itemID]) if _eventMenu else null
 		return n if n else inventory
 	return inventory
+
+
+## checkExpMinigameGained: the ranking points won in the mini-games fly from the mini-game button
+func checkExpMinigameGained() -> void:
+	var em := ExpMinigameDataModule.getInstance()
+	var M := MiniGameConstants.MINIGAME_ID
+	var exp := 0.0
+	for id in [M.DICE_GAME_GEM, M.DICE_GAME_GOLD, M.FLIP_FISH, M.BINGO, M.SLOT_THREE]:
+		exp += em.getSessionExp(id, true)
+	if exp > 0:
+		var itemId := ItemConstants.ITEM_ID.RANKING_POINT
+		var des := _getItemDesNode(itemId)
+		if des:
+			GameUtils.collectItem(itemId, exp, GameUtils.getWorldPosition(ui("_btnMinigame")), des, self, 0)
 
 
 ## achievements finished in the room: each icon rises from the play button then flies (shrinking) into my avatar,
@@ -1046,6 +1112,17 @@ func relayoutOffer2() -> void:
 ## checkBtnFriendClicked: the friends list (TODO(GĐ4): SubFriendsMenu with the invite-friend item)
 func checkBtnFriendClicked() -> void:
 	FriendModule.getInstance().showFriendLayer(self)
+	checkSuggestClearFriend()
+
+
+## checkSuggestClearFriend: the server suggests removing inactive friends (once)
+func checkSuggestClearFriend() -> void:
+	var d := FriendModule.getInstance().getData()
+	if d == null or not d.haveSuggestClearFriend():
+		return
+	PopupManager.showPopupConfirm("popup_friend_clear_suggestion", d.getSuggestClearFriendMessage(), "emo_2.png",
+		func(): FriendModule.getInstance().sendFriendClearRequest(), Callable())
+	d.setSuggestClearFriendMessage("")
 
 
 ## refreshReddotFriend: gifts from friends + friend requests (count on the dot)
@@ -1721,6 +1798,7 @@ func _onEnterTransitionDidFinishEvents() -> void:
 	checkAndAddIconMedalShopSale()
 	# back from the room: the achievements fly to my avatar, the collected items to their buttons; then the session is over
 	var fd := FreemodeData.getInstance()
+	checkExpMinigameGained()
 	checkAchievedAchievement(fd.getAllAchievementFinished().duplicate())
 	var collected := fd.getCollectedItems().duplicate(true)
 	get_tree().create_timer(0.2).timeout.connect(func():

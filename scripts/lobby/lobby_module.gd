@@ -45,6 +45,10 @@ func onGameMessage(id: int, data: PackedByteArray) -> bool:
 		PacketId.REFUND_WARNING:
 			onRefundWarning(InPacket.new(data))
 			return true
+		PacketId.PROFILE_DAILY_ONLINE:
+			var p := InPacket.new(data)
+			updateDailyTime(p.getInt(), p.getInt())
+			return true
 	return false
 
 
@@ -67,6 +71,13 @@ func onExpiredItemsInfo(p: InPacket) -> void:
 	for i in n:
 		ids.append(p.getInt())
 	_data["expiredItemIds"] = ids
+
+
+## DataLobbyModule.updateDailyTime(limitTime, onlineTime) (minutes; PROFILE_DAILY_ONLINE): the lobby's playing-time limit
+func updateDailyTime(limitTime: int, onlineTime: int) -> void:
+	_data["limitTime"] = limitTime
+	_data["onlineTime"] = onlineTime
+	_data["timeServerResponse"] = Time.get_ticks_msec()
 
 
 ## onRefundWarning (RefundWarningResponse: a string): the warning the lobby shows on the next first enter

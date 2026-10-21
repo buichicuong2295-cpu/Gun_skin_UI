@@ -57,6 +57,7 @@ func requestAfterLogin() -> void:
 	RankingNewModule.getInstance().checkAndReqInfo()  # MenuLayer.reqFeaturesInfo
 	ShopModule.getInstance().reset()  # LoginManager (a new login: the shop caches start over)
 	ShopModule.getInstance().sendZaloPayPromoRequest()  # MenuLayer.reqFeaturesInfo
+	ReplaceItemsManager.getInstance().requestExchangeSkinInfo()  # LoginManager
 	OfferNetworkManager.getInstance().sendOfferInfoRequest(OfferConstant.TYPE.MAIN_MENU)  # LoginManager (offers)
 	LobbyModule.getInstance().sendUpdateProfileUserInfo()
 	LobbyModule.getInstance().sendItemInfoRequest()

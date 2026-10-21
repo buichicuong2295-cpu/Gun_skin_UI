@@ -642,7 +642,7 @@ func _processCheckPopups() -> void:
 
 
 ## checkPopups: the first enter after login (0.5 s after the lobby shows)
-## TODO(GĐ4): recommend update (native), ZaloPay event, replace items, offers /
+## TODO(GĐ4): recommend update (native), offers /
 ## first pay offer (offer session), guild popups
 func checkPopups() -> void:
 	get_tree().create_timer(0.5).timeout.connect(func():
@@ -651,6 +651,7 @@ func checkPopups() -> void:
 		_checkEventZaloPayPopup()
 		_checkWarningPopup()
 		_checkChangelogPopup()
+		_checkShowReplaceItemsPopup()
 		_checkEventsPopup()
 		_checkEvent25Popup()
 		_checkCheckInPopup()
@@ -659,7 +660,8 @@ func checkPopups() -> void:
 		_checkNotifyPersonalRecord()
 		checkPopupClaimCoupon()
 		_checkFeatureUnlocked()
-		_checkFuncsQueue())
+		_checkFuncsQueue()
+		ReplaceItemsManager.getInstance().showPendingExchange())  # LobbyModule.runListLazyFunc
 
 
 ## checkPopupSecondVN: TODO(GĐ4) the membership extend popup (MemberShipModule.canShowExtendPopup) comes first
@@ -757,6 +759,14 @@ func _checkWarningPopup() -> void:
 			popup.setHideCallback(_checkFuncsQueue)
 		else:
 			_checkFuncsQueue())
+
+
+## _checkShowReplaceItemsPopup: items the server replaced (old -> new), once
+func _checkShowReplaceItemsPopup() -> void:
+	if ReplaceItemsManager.getInstance().canPopup():
+		_addFuncToQueue(func():
+			if ReplaceItemsPopup.showPopup(self, _checkFuncsQueue) == null:
+				_checkFuncsQueue())
 
 
 func _checkChangelogPopup() -> void:

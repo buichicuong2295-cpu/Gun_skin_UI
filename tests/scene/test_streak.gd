@@ -115,8 +115,17 @@ func run() -> int:
 	await get_tree().create_timer(0.5).timeout
 	_check("milestones claimed, no red dot", ml._widgets[1].getStatus() == StreakMilestoneWidget.STATUS_CLAIMED \
 		and ml._widgets[2].getStatus() == StreakMilestoneWidget.STATUS_CLAIMED and not m.hasRedDot())
+	var rp: StreakRewardPopup = null
 	for c in scene.get_children():
-		if c is ClaimItemLayer:
+		if c is StreakRewardPopup:
+			rp = c
+	_check("reward popup: 2 items, top text", rp != null and rp.getRewardWidgets().size() == 2 and rp.ui("_txtTop").visible)
+	await _shot("streak_milestone_reward")
+	if rp:
+		rp._close()
+		await get_tree().create_timer(2.5).timeout
+	for c in scene.get_children():
+		if c is ClaimItemLayer or c is StreakRewardPopup:
 			c.queue_free()
 	view._onBtnCloseClicked()
 	await get_tree().create_timer(0.6).timeout

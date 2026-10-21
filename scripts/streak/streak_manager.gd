@@ -159,7 +159,9 @@ func onStreakClaimMilestoneResponse(r: Dictionary) -> void:
 	_data.setClaimedDay(int(r.get("claimedDay", 0)))
 	var rewards := _mergeItems(RewardItemData.createFromProtoObjectArr(r.get("rewards", [])))
 	_addItemsToInventory(rewards)
-	RewardManager.showClaimItemLayer(rewards)
+	var rewardPopup := StreakRewardPopup.create()
+	rewardPopup.setRewards(rewards, int(r.get("topPercent", 0)), _data.getCurrentStreak())
+	PopupManager.showLayer(rewardPopup, "StreakRewardPopup")
 	if getView():
 		_view.claimMilestones(rewards)
 	refreshRedDot()

@@ -1,6 +1,6 @@
 ## Event13Utils — ported from src/game/event/event13/Event13Utils.js (+ EVENT13_CONFIG.MILESTONE_TYPE from
 ## Event13Constants.js): the "action" quests shared by Event13 / Event24 (icon, description, where to go).
-## TODO(GĐ3): wheel (WheelNetworkHandler), offers (OfferManager) and the gold shop in gotoFeature.
+## TODO(GĐ3): offers (OfferManager) and the gold shop in gotoFeature.
 class_name Event13Utils
 extends RefCounted
 
@@ -57,7 +57,7 @@ static func gotoFeature(questId: int) -> void:
 		MILESTONE_TYPE.LOGIN:
 			pass
 		MILESTONE_TYPE.SPENT_DIAMOND, MILESTONE_TYPE.SPIN_SLOT_MACHINE:
-			PopupManager.showPopupUnavailable()  # TODO(GĐ3): WheelNetworkHandler.sendWheelEnterRequest()
+			WheelNetworkHandler.getInstance().sendWheelEnterRequest()
 		MILESTONE_TYPE.GIFT_FRIEND:
 			FriendModule.getInstance().showFriendLayer()
 		MILESTONE_TYPE.COMPLETE_QUEST:

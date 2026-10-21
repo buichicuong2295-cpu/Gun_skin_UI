@@ -94,9 +94,10 @@ func getCurrentChannel() -> int:
 	return 0
 
 
-## "<price> <currency symbol>", fitted in 180
+## "<price> <currency symbol>", fitted in 180. A price under 1 only asks the cheapest pack (Event25: 0.1): with no
+## shop data yet, "pay now" instead of the raw number
 func _updateView() -> void:
 	var symbol := str(GC.MARKET.get("currencySymbol", Offer.getCurrencyCode()))
-	_txtPrice.text = MeowUtils.formatNumber(_price, 9, true) + " " + symbol
+	_txtPrice.text = MeowUtils.formatNumber(_price, 9, true) + " " + symbol if _price >= 1 		else Localization.text("shop_title_pay_now")
 	LabelStyle.setFontSize(_txtPrice, 35)
 	TextUtils.fitTextWidth(_txtPrice, 180)

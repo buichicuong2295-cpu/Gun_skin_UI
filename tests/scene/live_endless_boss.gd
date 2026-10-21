@@ -74,4 +74,63 @@ func run() -> int:
 		await _shot("live_eb_%s" % t[0])
 	layer._onBtnTabPressed(layer._btnTabHome)
 	await get_tree().create_timer(1.0).timeout
+	# ── a play: start, move around for a while, leave
+	if "--play" in args or OS.get_environment("EB_PLAY") == "1":
+		# the lobby tutorial first (taps, the play button's hand tap)
+		var g := 0
+		while mgr.getTutorialLayer() != null and g < 30:
+			await _shot("live_eb_lobbytut_%d" % g)
+			EventBus.dispatchCustomEvent(CustomEvent.ENDLESS_BOSS_TAP, null)
+			EventBus.dispatchCustomEvent(CustomEvent.ENDLESS_BOSS_HAND_TAP, null)
+			await get_tree().create_timer(1.0).timeout
+			g += 1
+		mgr.play()
+		_check("play layer", await _waitFor(func(): return mgr.getPlayLayer() != null, 15.0))
+		var pl = mgr.getPlayLayer()
+		if pl == null:
+			return _fail
+		_check("playing", await _waitFor(func(): return pl._updating, 15.0))
+		await _shot("live_eb_play_1")
+		var win := EndlessBossUtils.visibleSize()
+		var tutShots := 0
+		for i in 40:
+			# a tutorial stage: tapped through (shots of the first steps)
+			var guard := 0
+			while mgr.getTutorialLayer() != null and guard < 40:
+				if tutShots < 4:
+					await _shot("live_eb_tut_%d" % tutShots)
+					tutShots += 1
+				EventBus.dispatchCustomEvent(CustomEvent.ENDLESS_BOSS_TAP, null)
+				await get_tree().create_timer(1.0).timeout
+				guard += 1
+			if not is_instance_valid(pl):
+				break
+			pl._isTouching = true
+			pl._touchPosition = Vector2(win.x * (0.3 + 0.4 * (i % 2)), win.y * 0.25)
+			await get_tree().create_timer(0.5).timeout
+			if i == 20:
+				await _shot("live_eb_play_2")
+			if pl._endedGame:
+				break
+		if not is_instance_valid(pl):
+			_check("play layer kept", false)
+			return _fail
+		pl._isTouching = false
+		print("  time ", pl._time, " actions ", pl._actionID, " boss hp ", pl._boss.getHP() if pl._boss else -1,
+			" player hp ", pl._player.getHP(), " monsters ", pl._monsters.size())
+		await _shot("live_eb_play_3")
+		# the end game tutorial (a win in the tutorial map) before the result
+		var g2 := 0
+		await get_tree().create_timer(2.0).timeout
+		while mgr.getTutorialLayer() != null and g2 < 30:
+			if g2 < 3:
+				await _shot("live_eb_endtut_%d" % g2)
+			EventBus.dispatchCustomEvent(CustomEvent.ENDLESS_BOSS_TAP, null)
+			await get_tree().create_timer(1.0).timeout
+			g2 += 1
+		if not pl._endedGame:
+			pl._onBtnExitPressed()
+		_check("result shown", await _waitFor(func(): return pl._popupWin.visible or pl._popupLose.visible, 15.0))
+		await get_tree().create_timer(0.5).timeout
+		await _shot("live_eb_play_4_result")
 	return _fail

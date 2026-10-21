@@ -224,6 +224,19 @@ func _initReborn() -> void:
 		node.z_index = 2
 
 
+## _initRanking: the ranking icon at the top of the offer column (ranking open + level reached)
+func _initRanking() -> void:
+	var m := RankingNewModule.getInstance()
+	if not (m.rankingIsOpen() and m.isUnlocked()):
+		return
+	var col: Control = ui("_layoutOffer1")
+	if col.get_node_or_null("_iconRanking"):
+		return
+	var icon := RankingIcon.new()
+	col.add_child(icon)
+	icon.position = Vector2(col.size.x * 0.5 if col.size.x > 0 else 50.0, 10 + RankingIcon.SIZE.y * 0.5)
+
+
 ## checkBtnFriendClicked: the friends list (TODO(GĐ4): SubFriendsMenu with the invite-friend item)
 func checkBtnFriendClicked() -> void:
 	FriendModule.getInstance().showFriendLayer(self)
@@ -289,6 +302,7 @@ func refreshProfile() -> void:
 	setMedal(me["medal"])
 	setAvatar(str(me.get("avatar", "")))
 	_initReborn()
+	_initRanking()  # MenuLayer._initRanking
 	checkName()
 
 

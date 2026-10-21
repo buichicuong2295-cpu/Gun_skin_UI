@@ -20,6 +20,8 @@ var _tickAcc := 0.0
 
 static func create(id: int) -> EventItem:
 	match id:
+		EID.STREAK:
+			return EventItemStreak.new()
 		EID.EVENT_01:
 			return EventItemAccumulate.new()
 		EID.EVENT_22:

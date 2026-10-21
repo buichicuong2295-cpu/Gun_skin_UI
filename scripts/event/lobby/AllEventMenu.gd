@@ -169,10 +169,12 @@ func refreshEvent(id: int) -> void:
 		var data := EventManager.getInstance().getEventDataById(id)
 		if data:
 			reddot = data.isAvailable() and data.hasReddot()
+		elif id == EventConstant.EVENT_ID.STREAK:
+			reddot = StreakManager.getInstance().hasRedDot()
 		elif id == EventConstant.EVENT_ID.EVENT_01:
 			var acc := AccumulatePayModule.getInstance()
 			reddot = acc.haveAccumulate() and acc.haveReddot()
-		# TODO: STREAK / CARD_COLLECTION red dots
+		# TODO: CARD_COLLECTION red dots
 		item.setRedDotVisible(reddot)
 
 

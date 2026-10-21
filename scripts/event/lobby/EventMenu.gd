@@ -110,6 +110,8 @@ func refreshEvent(id: int) -> void:
 		var data := EventManager.getInstance().getEventDataById(id)
 		if data:
 			reddot = data.isAvailable() and data.hasReddot()
+		elif id == EID.STREAK:
+			reddot = StreakManager.getInstance().hasRedDot()
 		elif id == EID.EVENT_01:
 			var acc := AccumulatePayModule.getInstance()
 			reddot = acc.haveAccumulate() and acc.haveReddot()
@@ -117,7 +119,7 @@ func refreshEvent(id: int) -> void:
 			var info = EventManager.getInstance().getLastEventInfo()
 			reddot = info["reddot"] if info else false
 			item.refreshEvent(id)
-		# TODO: STREAK / CARD_COLLECTION
+		# TODO: CARD_COLLECTION
 		item.setRedDotVisible(reddot)
 	else:
 		var lastEventInfo = EventManager.getInstance().getLastEventInfo()

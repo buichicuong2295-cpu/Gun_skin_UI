@@ -44,6 +44,8 @@ static func create(id: int) -> EventItem:
 			return Event31Views.Item.new()
 		EID.EVENT_33:
 			return Event33Views.Icon.new()
+		EID.EVENT_35:
+			return Event35Widgets.Icon.new()
 		EID.EVENT_ALL:
 			return AllEventItem.new()
 	return EventItem.new()

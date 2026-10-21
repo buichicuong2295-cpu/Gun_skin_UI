@@ -34,7 +34,8 @@ func _ready() -> void:
 			Event22NetworkHandler.getInstance(), Event30Manager.getInstance().getNetwork(),
 			Event31NetworkHandler.getInstance(), Event28Manager.getInstance().getNetwork(),
 			Event24Manager.getInstance().getNetworkHandler(), Event25Manager.getInstance().getNetworkHandler(),
-			Event27Manager.getInstance().getNetwork(), Event33Manager.getInstance().getNetwork()]:
+			Event27Manager.getInstance().getNetwork(), Event33Manager.getInstance().getNetwork(),
+			Event35Manager.getInstance().getNetwork()]:
 		Net.addHandler(h)
 	ScreenMgr.registerScreen(ScreenMgr.SCREEN_ID.EVENT_27, func(): return Event27Layer.new())
 	ScreenMgr.registerScreen(ScreenMgr.SCREEN_ID.EVENT_28, func(): return Event28Layer.new())

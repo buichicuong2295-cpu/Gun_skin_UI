@@ -2,7 +2,8 @@
 ## (+ AchievementNetworkProtocol.js as inner classes; field order = wire format).
 ## Events: CustomEvent.ACHIEVEMENT_UPDATE_INFO, ACHIEVEMENT_CLAIM_GRAND_ACHIEVEMENT (RewardItemData[]),
 ## ACHIEVEMENT_CLAIM_MILESTONE_WITH_ID ({items, id}), ACHIEVEMENT_CLAIMING_MILESTONE.
-## TODO(GĐ3): in-room "achievement complete" notification and FreemodeData.achievementFinished.
+## A finished achievement (not the grand one): NotificationLayer.notifyAchievementComplete + FreemodeData.achievementFinished
+## (the room summary's session achievements).
 class_name AchievementNetworkHandler
 extends RootNetworkHandler
 
@@ -49,6 +50,12 @@ func onAchievementFinish(r: AchievementFinishResponse) -> void:
 	var item := AchievementData.getInstance().getAchievementById(r.achievementId)
 	if item:
 		item.updateData(r.claimedMilestone, r.finishedMilestone, r.currentAccumulate)
+		var grand := AchievementData.getInstance().getAchievementGrand()
+		if grand == null or r.achievementId != grand.id:
+			NotifyUtil.call_layer(&"notifyAchievementComplete", [item])
+			var freemode = FreemodeData.getInstance()
+			if freemode.has_method(&"achievementFinished"):
+				freemode.achievementFinished({"icon": item.getIcon(), "description": item.getFinishedAccumulate()})
 		EventBus.dispatchCustomEvent(CustomEvent.ACHIEVEMENT_UPDATE_INFO)
 
 

@@ -42,6 +42,9 @@ func onGameMessage(id: int, data: PackedByteArray) -> bool:
 		PacketId.EXPIRED_ITEMS_INFO:
 			onExpiredItemsInfo(InPacket.new(data))
 			return true
+		PacketId.REFUND_WARNING:
+			onRefundWarning(InPacket.new(data))
+			return true
 	return false
 
 
@@ -64,6 +67,11 @@ func onExpiredItemsInfo(p: InPacket) -> void:
 	for i in n:
 		ids.append(p.getInt())
 	_data["expiredItemIds"] = ids
+
+
+## onRefundWarning (RefundWarningResponse: a string): the warning the lobby shows on the next first enter
+func onRefundWarning(p: InPacket) -> void:
+	_data["warningMessage"] = p.getString()
 
 
 ## DataLobbyModule: the lobby constants (evtWheelTicket / WheelGold / WheelTicket, directWebPay, ...)

@@ -528,12 +528,13 @@ func _processCheckPopups() -> void:
 
 
 ## checkPopups: the first enter after login (0.5 s after the lobby shows)
-## TODO(GĐ4): recommend update (native), ZaloPay event, warning message (PopupInstruction), replace items, offers /
+## TODO(GĐ4): recommend update (native), ZaloPay event, replace items, offers /
 ## first pay offer (offer session), guild popups
 func checkPopups() -> void:
 	get_tree().create_timer(0.5).timeout.connect(func():
 		if not is_instance_valid(self) or not is_inside_tree():
 			return
+		_checkWarningPopup()
 		_checkChangelogPopup()
 		_checkEventsPopup()
 		_checkEvent25Popup()
@@ -549,6 +550,22 @@ func checkPopups() -> void:
 ## checkPopupSecondVN: TODO(GĐ4) the membership extend popup (MemberShipModule.canShowExtendPopup) comes first
 func checkPopupSecondVN() -> void:
 	_checkFuncsQueue()
+
+
+## _checkWarningPopup: the server's warning (REFUND_WARNING) once, titled "warning"
+func _checkWarningPopup() -> void:
+	if str(LobbyModule.getInstance().getData().get("warningMessage", "")) == "":
+		return
+	_addFuncToQueue(func():
+		var data := LobbyModule.getInstance().getData()
+		var message := str(data.get("warningMessage", ""))
+		data["warningMessage"] = ""
+		var popup := PopupInstruction.showPopup(message)
+		if popup:
+			popup.setTitle(Localization.text("txt_warning"))
+			popup.setHideCallback(_checkFuncsQueue)
+		else:
+			_checkFuncsQueue())
 
 
 func _checkChangelogPopup() -> void:

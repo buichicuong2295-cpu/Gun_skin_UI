@@ -94,6 +94,8 @@ func loadEvents(events: Array, showAnim: bool) -> void:
 			item.call("setEXP", event.get("time", 0) + TimeUtil.now())
 		item.setTime(event.get("time", 0))
 		item.setRedDotVisible(event["reddot"])
+		if event["id"] == EID.LUCKY_STAR and item.has_method("setActive"):
+			item.setActive(event.get("active", false))
 		if event["id"] == EID.EVENT_ALL and item.has_method("refreshEvents"):
 			item.refreshEvents(EventManager.getInstance().getEvents())
 		item.visible = not showAnim

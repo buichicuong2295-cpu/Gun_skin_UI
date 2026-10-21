@@ -157,6 +157,8 @@ func refreshEvents(events: Array) -> void:
 			item.call("setEXP", event.get("time", 0) + TimeUtil.now())
 		item.setTime(event.get("time", 0))
 		item.setRedDotVisible(event["reddot"])
+		if event["id"] == EventConstant.EVENT_ID.LUCKY_STAR and item.has_method("setActive"):
+			item.setActive(event.get("active", false))
 		item.scale = Vector2(0.9, 0.9)
 		addItem(item)
 	layoutItems()

@@ -46,11 +46,27 @@ func getEventInfo(eventId: int):
 		EID.STREAK:
 			if StreakManager.getInstance().isEnabled():
 				return {"id": EID.STREAK, "reddot": StreakManager.getInstance().hasRedDot()}
+		EID.LUCKY_STAR:
+			var ls := LuckyStarManager.getInstance()
+			var reddot := UnlockFeatureData.getInstance().checkRedDotFeature(UnlockFeatureData.FEATURE_ID.HOPE_STAR)
+			var info := ls.getLuckyStarInfo()
+			var serverTime := SystemModule.getInstance().getTimeServer() / 1000.0
+			if info:
+				info.updateStatus()
+				if info.getStatus() in [LuckyStarConstants.STATUS_WAITING, LuckyStarConstants.STATUS_IN_PROGRESS]:
+					var remain := -1.0
+					if info.isStarted():
+						remain = info.getExpireTime() - serverTime
+					return {"id": eventId, "time": remain, "reddot": reddot, "active": true}
+			else:
+				var nextInfo := ls.getLuckyStarNextInfo()
+				if nextInfo:
+					return {"id": eventId, "time": nextInfo.getCoolDown() - serverTime, "reddot": reddot, "active": false}
 		EID.EVENT_01:
 			var acc := AccumulatePayModule.getInstance()
 			if acc.haveAccumulate():
 				return {"id": eventId, "time": acc.getRemainTime(), "reddot": acc.haveReddot()}
-	# TODO: CARD_COLLECTION / LUCKY_STAR branches (modules not ported yet)
+	# TODO: CARD_COLLECTION branch (module not ported yet)
 	return null
 
 

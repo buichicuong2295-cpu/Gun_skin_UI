@@ -1,7 +1,7 @@
 ## Event25Layer — ported from src/game/event/event25/view/Event25Layer.js (layout Res.EVENT25_LAYER_CCS)
 ## (+ Event25Slot.js, Event25Gift.js, Event25HintGift.js as inner classes): one row per day (ccui.ScrollView ->
 ## ScrollList), free / paid rewards, claim, the average bonus, the time left. Tapping outside closes it.
-## TODO(GĐ3): OfferNodePay (the pay button under the popup) and the auto popup tracking; Event25NotiPopup
+## TODO(GĐ3): the auto popup tracking (LogUtils), payment itself (OfferNodePay answers "unavailable"); Event25NotiPopup
 ## (only opened by an EVENT25_SHOW_NOTI_DIALOG event nothing dispatches).
 class_name Event25Layer
 extends PopupBehavior
@@ -16,6 +16,7 @@ var _imgBackground: Control
 var _txtHint: Label
 var _txtTimeLeft: Label
 var _tickAcc := 0.0
+var _nodePay: OfferNodePay = null
 
 
 func _init() -> void:
@@ -30,11 +31,23 @@ func _init() -> void:
 	_txtHint.text = Localization.text("txt_evt11_hint")
 	Utility.reloadImageTexture(ui("image_title"), "event_25_title.png")
 	_imgBackground.mouse_filter = Control.MOUSE_FILTER_STOP  # swallow touches
+	_initNodePay()
 	_updateRemainTime()
+
+
+## the pay button under the popup (price 0.1: the smallest pack of the shop)
+func _initNodePay() -> void:
+	_nodePay = OfferNodePay.create()
+	_nodePay.setLogCallback(func(): pass)  # Event25Manager.sendAutoPopupTracking(PopupClickPay): TODO(GĐ3)
+	_nodePay.setPrice(0.1)
+	_nodePay.setParentNode(self)
+	_imgBackground.add_child(_nodePay)
+	EventUiUtils.setLocalZOrder(_nodePay, 100)
 
 
 func _ready() -> void:
 	super()
+	EventUiUtils.setPos(_nodePay, Vector2(_imgBackground.size.x * 0.5, -40))
 	EventBus.addListenerToNode(self, CustomEvent.EVENT25_SHOW_HINT, _onShowHint)
 	EventBus.addListenerToNode(self, CustomEvent.EVENT25_REMOVE_HINT, func(_d = null): _onRemoveHint())
 	Event25Manager.getInstance().setPopup(self)
@@ -84,8 +97,10 @@ func setTrackingFromFlow(fromFlow) -> void: _trackingFromFlow = fromFlow if from
 
 func updatePaymentState() -> void:
 	var data := Event25Data.getInstance()
-	# TODO(GĐ3): _nodePay.visible = canPurchase (and hidden when all claimed / all unlocked)
-	if not data.canPurchaseToday():
+	var canPurchase := data.canPurchaseToday()
+	if _nodePay:
+		_nodePay.visible = canPurchase and not data.isClaimedAll() and not data.isUnlockedFullMilestone()
+	if not canPurchase:
 		if data.isClaimedAll():
 			_txtHint.text = Localization.text("txt_e11_full")
 		elif data.isUnlockedFullMilestone():
@@ -100,7 +115,8 @@ func updatePaymentState() -> void:
 
 func _onBuy() -> void:
 	if Event25Data.getInstance().isTransactionReady():
-		PopupManager.showPopupUnavailable()  # TODO(GĐ3): _nodePay.buyCurrentPack()
+		if _nodePay:
+			_nodePay.buyCurrentPack()
 	else:
 		toastNotifyMess(Localization.text("txt_evt11_comeback_tomorrow"))
 

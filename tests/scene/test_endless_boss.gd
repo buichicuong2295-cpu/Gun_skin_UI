@@ -199,6 +199,23 @@ func run() -> int:
 	await _shot("eb_10_buy_result")
 	result.hide_popup()
 	await _wait(0.4)
+
+	# ── skin tab: owned gun skins / wings, equip by tap, unequip by the slot
+	var im := ItemsManager.getInstance()
+	var guns := im.getItemsConfigByCategories([ItemConstants.CATEGORY.GUN_SKIN]).filter(func(c): return GunSkin.has(c.getId()))
+	var wings := im.getItemsConfigByCategories([ItemConstants.CATEGORY.WING]).filter(func(c): return Wings.has(c.getId()))
+	for c in guns.slice(0, 3) + wings.slice(0, 2):
+		im.addItemInventory(c.getId(), ItemData.create(c.getId(), 0, 86400 * 30), true)
+	layer._onBtnTabPressed(layer._btnTabSkin)
+	await _wait(1.0)
+	var sk = layer.getSkinTab()
+	_check("skin tab", sk != null and sk.visible and sk._skinsData.size() >= mini(3, guns.size()))
+	if not sk._skinsData.is_empty():
+		var first = sk._grid.getCells()[0].get_meta(&"item")
+		sk._onSkinItemPressed(first)
+		_check("skin equipped", data.getInventory().isSelectedSkin(first.getId()))
+	await _wait(0.5)
+	await _shot("eb_11_skin")
 	return _fail
 
 

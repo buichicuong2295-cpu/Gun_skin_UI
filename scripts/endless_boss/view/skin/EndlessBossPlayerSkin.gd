@@ -78,6 +78,9 @@ func setGunSkin(skinID: int) -> void:
 			if superMode == 0 and EndlessBossUtils.isEternalConfig(config):
 				superMode = 1
 		_gunSkin = GunSkin.create(skinID, 0, superMode)
+		# UIUtils.alignCenter(getSpriteObject()): the sprite at the skin's origin, not at its gun base place
+		if _gunSkin and is_instance_valid(_gunSkin._spine):
+			_gunSkin._spine.position = Vector2.ZERO
 	if not _gunSkin:
 		return
 	if _isIngame:

@@ -518,7 +518,8 @@ func _processCheckPopups() -> void:
 		if int(UserData.getNumberFromKey(key, 0)) != 1:
 			checkPopups()
 			return
-	# TODO(GĐ4): _checkFeatureUnlocked (PopupUnlockFeature), checkPopupClaimCoupon (VipClaimCouponPopup)
+	# TODO(GĐ4): checkPopupClaimCoupon (VipClaimCouponPopup)
+	_checkFeatureUnlocked()
 	_checkStreakUpPopup()
 	checkPlayTipsPinball()
 	get_tree().create_timer(0.5).timeout.connect(func():
@@ -529,7 +530,7 @@ func _processCheckPopups() -> void:
 ## checkPopups: the first enter after login (0.5 s after the lobby shows)
 ## TODO(GĐ4): recommend update (native), ZaloPay event, warning message (PopupInstruction), replace items, offers /
 ## first pay offer (offer session), guild popups, expired VIP coupon,
-## feature unlocked, claim VIP coupon
+## claim VIP coupon
 func checkPopups() -> void:
 	get_tree().create_timer(0.5).timeout.connect(func():
 		if not is_instance_valid(self) or not is_inside_tree():
@@ -540,6 +541,7 @@ func checkPopups() -> void:
 		_checkCheckInPopup()
 		_checkExpiredItems()
 		_checkNotifyPersonalRecord()
+		_checkFeatureUnlocked()
 		_checkFuncsQueue())
 
 
@@ -595,6 +597,111 @@ func _checkStreakUpPopup() -> void:
 			_checkFuncsQueue()
 		else:
 			layer.setCloseCallback(_checkFuncsQueue))
+
+
+## _checkFeatureUnlocked: the features unlocked since the level saved on entering a room / mini-game
+## TODO(GĐ4): the new-user path (key <userId>_playFeatureUnlockForNewUser == 1 -> tutorial popupUnlockFeature)
+func _checkFeatureUnlocked() -> void:
+	var ids = UnlockFeatureData.getInstance().getUnlockedFeatures(false)
+	if ids == null or ids.is_empty():
+		return
+	_addFuncToQueue(checkFeatureUnlocked)
+
+
+## checkFeatureUnlocked: the popup; on close each icon lights up, rises and flies (shrinking) to its lobby button,
+## which pulses and gets its red dot; the queue goes on 1 s later
+func checkFeatureUnlocked() -> void:
+	var ids = UnlockFeatureData.getInstance().getUnlockedFeatures(true)
+	var parent := PopupManager.getParentForPopup()
+	if ids == null or ids.is_empty() or parent == null:
+		_checkFuncsQueue()
+		return
+	var popup := PopupUnlockFeature.new()
+	parent.add_child(popup)
+	popup.setListFeature(ids)
+	popup.setCloseCallback(func():
+		var icons: Array = popup.getListIconFeature()
+		for index in icons.size():
+			var icon: Control = icons[index]
+			if not is_instance_valid(icon):
+				continue
+			var featureId: int = icon.getFeatureId()
+			var nodeDes := getDestinationNodeOfFeature(featureId)
+			var from := _centreOf(icon)
+			icon.reparent(self, false)
+			icon.position = from
+			icon.z_index = 60
+			if nodeDes == null or not is_instance_valid(nodeDes):
+				icon.queue_free()
+				continue
+			icon.showLight()
+			var des := _centreOf(nodeDes)
+			var currentScale := nodeDes.scale
+			var t := icon.create_tween()
+			t.tween_interval(index * 0.1)
+			t.tween_property(icon, "position", from - Vector2(0, 25), 0.3)
+			t.tween_property(icon, "position", des, 0.4)
+			t.parallel().tween_property(icon, "scale", Vector2.ONE * 0.3, 0.4)
+			t.tween_callback(func():
+				if is_instance_valid(nodeDes):
+					nodeDes.pivot_offset = nodeDes.size * 0.5
+					var p := nodeDes.create_tween()
+					p.tween_property(nodeDes, "scale", currentScale * 1.2, 0.2)
+					p.tween_property(nodeDes, "scale", currentScale, 0.2)
+				UnlockFeatureData.getInstance().enableRedDotByFeatureId(featureId))
+			t.tween_callback(icon.queue_free)
+		get_tree().create_timer(1.0).timeout.connect(_checkFuncsQueue))
+
+
+## getDestinationNodeOfFeature: the lobby button a feature's icon flies to (by its FeatureConfig group)
+func getDestinationNodeOfFeature(featureId: int) -> Control:
+	var F := UnlockFeatureData.FEATURE_ID
+	if featureId == F.STREAK:
+		return _featureMenu.getItem(EventConstant.EVENT_ID.STREAK) if _featureMenu else null
+	if featureId == F.EVENT_23:
+		return _eventMenu.getEventItem(EventConstant.EVENT_ID.EVENT_23) if _eventMenu else null
+	match UnlockFeatureData.getInstance().getGroupById(featureId):
+		F.SHOP:
+			return ui("_btnMedalShop")
+		F.COMMUNITY, F.INVITE:
+			return ui("_btnFriend")
+		F.INBOX:
+			return ui("_btnMail")
+		F.INVENTORY:
+			return ui("_btnInventory")
+		F.QUEST:
+			return ui("_btnQuest")
+		F.WHEEL:
+			return ui("_btnWheel")
+		F.SLOT3, F.MINIGAME:
+			return ui("_btnMinigame")
+		F.PEARL:
+			return _featureMenu.getItem(EventConstant.EVENT_ID.STREAK) if _featureMenu else null
+		F.EVENT:
+			return _eventMenu
+		F.RANKING:
+			return ui("_layoutOffer1").get_node_or_null("_iconRanking") as Control
+		F.OFFER:
+			return _offerIconContainer
+		F.REBORN:
+			return ui("_imgAvatar")
+	return null
+
+
+## UnlockFeatureData.enableRedDotByFeatureId -> the button of that group refreshes its dot
+func refreshRedDotByFeature(groupId: int) -> void:
+	var F := UnlockFeatureData.FEATURE_ID
+	match groupId:
+		F.SHOP:
+			refreshRedDotMedalShop()
+		F.COMMUNITY:
+			refreshReddotFriend()
+		F.INBOX:
+			refreshReddotInbox()
+		F.INVENTORY:
+			refreshReddotInventory()
+		F.QUEST:
+			refreshRedDotQuest()
 
 
 ## _checkExpiredItems: items / VIP packs ending soon or just ended

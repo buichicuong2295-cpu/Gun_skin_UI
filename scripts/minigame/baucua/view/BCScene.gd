@@ -4,7 +4,7 @@
 ## Children of imageBgr are placed with Cocos points of imageBgr (y up, origin bottom-left = the screen).
 ## TODO(GĐ3): offers (OfferIconContainer MG02), ShopModule.resetFlags
 ## TODO(GĐ4): share image (btnCamera, share hint), notification layer
-## TODO(GĐ2): Pegasus.broadcast, UnlockFeatureData.saveCurrentLevel hook in the lobby
+## TODO(GĐ2): UnlockFeatureData.saveCurrentLevel hook in the lobby
 class_name BCScene
 extends BaseNode
 
@@ -97,6 +97,7 @@ func _ready() -> void:
 	if not is_inside_tree():
 		return
 	_layout()
+	PegasusBroadcast.broadcast()
 	if guiBCBetTable:
 		guiBCBetTable.addHighLightLayer()
 	if guiBCResultEffect:

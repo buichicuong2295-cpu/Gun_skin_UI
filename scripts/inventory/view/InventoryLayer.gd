@@ -43,11 +43,9 @@ static func showInventoryUI() -> InventoryLayer:
 
 
 ## ItemsManager.getFindMoreFunc(getItemFromFeature(id), id): where to get more of an item
-## TODO(GĐ3): shop / VIP / guild quest / events
+## TODO(GĐ4): guild quest / prophecy (see ItemsManager.getItemFromFeature)
 static func getFindMoreFunc(itemId: int) -> Callable:
-	if QuestModuleData.getInstance().hasReward(itemId):
-		return func(): QuestModule.getInstance().showQuestLayer()
-	return Callable()
+	return ItemsManager.getFindMoreFunc(ItemsManager.getInstance().getItemFromFeature(itemId), itemId)
 
 
 func _init() -> void:

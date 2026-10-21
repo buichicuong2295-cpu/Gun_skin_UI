@@ -305,6 +305,13 @@ func removeTips(fromDesNode: Control = null) -> void:
 	_arrow = null
 
 
+## _checkExpiredItems (lobby popup queue in JS): items / VIP packs ending soon or just ended, once the inventory is in
+func _checkExpiredItems() -> void:
+	get_tree().create_timer(1.2).timeout.connect(func():
+		if is_instance_valid(self) and is_inside_tree():
+			PopupNotiExpiredItems.checkAndShow())
+
+
 ## onBtnMailboxClicked -> showInboxLayer
 func onBtnMailboxClicked() -> void:
 	MailModule.showPopup()
@@ -1107,6 +1114,7 @@ func _initFeatureMenu() -> void:
 ## onEnterTransitionDidFinish: loadEvents() + EventActiveListNetworkHandler.refreshOnLobbyEnter()
 func _onEnterTransitionDidFinishEvents() -> void:
 	checkUnlockFeature()
+	_checkExpiredItems()
 	loadEvents()
 	EventActiveListNetworkHandler.getInstance().refreshOnLobbyEnter()
 

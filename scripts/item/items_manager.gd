@@ -109,6 +109,84 @@ func getItemInventory(id: int) -> ItemData:
 	return _inventoryItems.get(id)
 
 
+## getItemFromFeature(id): where more of the item can be found (medal shop, VIP, quest, events), NONE when nowhere
+## TODO(GĐ4): GUILD_QUEST (offer coupons, guild), PROPHECY (event session)
+func getItemFromFeature(id: int) -> int:
+	var FF := ItemConstants.FROM_FEATURE
+	if MedalShopData.getInstance().hasItemId(id):
+		return FF.SHOP
+	var vipData := VipData.getInstance()
+	if vipData.isAvailable() and (vipData.hasItem(id) or id == ItemConstants.ITEM_ID.VIP_COUPON):
+		return FF.VIP
+	if QuestModuleData.getInstance().hasReward(id):
+		return FF.QUEST
+	var e01 := AccumulatePayModule.getInstance()
+	if e01.haveAccumulate() and e01.hasItem(id):
+		return FF.EVENT_01
+	var e15 := Event15Data.getInstance()
+	if e15.isAvailable() and e15.hasItem(id):
+		return FF.EVENT_15
+	var e16 := Event16Manager.getInstance().getData()
+	if e16.isAvailable() and e16.hasItem(id):
+		return FF.EVENT_16
+	var e27 := Event27Manager.getInstance().getData()
+	if e27.isAvailable() and e27.hasItem(id):
+		return FF.EVENT_27
+	var e28 := Event28Manager.getInstance().getData()
+	if e28.isAvailable() and e28.hasItem(id):
+		return FF.EVENT_28
+	return FF.NONE
+
+
+## ItemsManager.getFindMoreFunc(fromFeature, itemId): what "find more" opens for the item (invalid when nothing)
+static func getFindMoreFunc(fromFeature: int, itemId: int) -> Callable:
+	var FF := ItemConstants.FROM_FEATURE
+	match fromFeature:
+		FF.QUEST:
+			return func(): QuestModule.getInstance().showQuestLayer()
+		FF.EVENT_01:
+			return func(): AccumulatePayModule.getInstance().checkAndShowEvt01Popup()
+		FF.EVENT_15:
+			return func(): Event15Manager.getInstance().showPopup()  # TODO(GĐ4): after ShopModule SHOP_FISHY_BANK info
+		FF.EVENT_16:
+			return func(): Event16Manager.getInstance().showEventLayer()
+		FF.EVENT_27:
+			return func(): Event27Manager.getInstance().getNetwork().sendEnterRequest()
+		FF.EVENT_28:
+			return func(): Event28Manager.getInstance().getNetwork().sendEnterRequest()
+		FF.SHOP:
+			return func():
+				MedalShopModule.getInstance().sendMedalShopInfoRequest(MedalShopData.FROM_INVENTORY)
+				MedalShopModule.getInstance().showMedalShop(itemId)
+		FF.WHEEL:
+			return func(): WheelNetworkHandler.getInstance().sendWheelEnterRequest()
+		FF.VIP:
+			return func(): VipManager.getInstance().showPopup(VipUtils.getVipTypeMapWithAvatarHud(itemId))
+	return Callable()
+
+
+## getNearExpiredItems(maxRemainSeconds): items with a time left in (0, max] that can be found again
+func getNearExpiredItems(maxRemainSeconds: float) -> Array:
+	var res := []
+	if maxRemainSeconds <= 0:
+		return res
+	for itemId in _inventoryItems:
+		var d: ItemData = _inventoryItems[itemId]
+		if d.getExp() > 0 and d.getExp() <= maxRemainSeconds:
+			res.append(d)
+	return filterItemNotAvailable(res)
+
+
+func filterItemNotAvailable(items: Array) -> Array:
+	var ids := filterItemIdNotAvailable(items.map(func(it): return it.getId()))
+	return items.filter(func(it): return ids.has(it.getId()))
+
+
+## filterItemIdNotAvailable(itemIds): only the ids some feature still gives
+func filterItemIdNotAvailable(itemIds: Array) -> Array:
+	return itemIds.filter(func(id): return getItemFromFeature(id) != ItemConstants.FROM_FEATURE.NONE)
+
+
 ## getItemsInventoryByCategory(category, checkAvailable, sort): JS sorts by exp (no-op comparator) then by amount desc
 func getItemsInventoryByCategory(category: String, checkAvailable: bool, sort: bool = true) -> Array:
 	var arr := []

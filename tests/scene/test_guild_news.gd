@@ -106,12 +106,15 @@ func _fillGuild(g: GuildData) -> void:
 		GuildMessage.create("n5", 900003, "Ngư Dân Già", _now - 7700, T.PROMOTE),
 		GuildMessage.create("n6", 900004, "Thuyền Trưởng", _now - 7600, T.DEMOTE),
 	])
+	# requests expire at local midnight: shrink their ages right after midnight so r1..r3 stay today's (same order)
+	var secsToday := fmod(_now + float(Time.get_time_zone_from_system()["bias"]) * 60, 86400.0)
+	var k := clampf((secsToday - 120) / 5000.0, 0.01, 1.0)
 	g.setRequests([
-		GuildRequestGift.createRequest("r1", 900002, "Cá Mập Con", _now - 5000, T.REQUEST,
+		GuildRequestGift.createRequest("r1", 900002, "Cá Mập Con", _now - 5000 * k, T.REQUEST,
 			[GuildRequestGift.createHelper(900003, "Ngư Dân Già")]),
-		GuildRequestGift.createRequest("r2", 900003, "Ngư Dân Già", _now - 4500, T.REQUEST,
+		GuildRequestGift.createRequest("r2", 900003, "Ngư Dân Già", _now - 4500 * k, T.REQUEST,
 			[GuildRequestGift.createHelper(ME, "Tôi Đây")]),
-		GuildRequestGift.createRequest("r3", ME, "Tôi Đây", _now - 4000, T.REQUEST,
+		GuildRequestGift.createRequest("r3", ME, "Tôi Đây", _now - 4000 * k, T.REQUEST,
 			[GuildRequestGift.createHelper(900002, "Cá Mập Con"), GuildRequestGift.createHelper(900003, "Ngư Dân Già")]),
 		GuildRequestGift.createRequest("r4", 900004, "Thuyền Trưởng", _now - 86400 * 2, T.REQUEST, []),
 	])
@@ -211,7 +214,12 @@ func run() -> int:
 	var r4 := _findWidget(popup, "r4") as GuildRequestMessageOther
 	_check("r1 helpable: help enabled, 1/3", r1 and not r1._btnHelp.disabled and r1._txtProgress.text == "1/3")
 	_check("r2 helped by me: help disabled", r2 and r2._btnHelp.disabled)
-	_check("r3 mine: 2/3, time left shown", r3 and r3._txtProgress.text == "2/3" and r3._txtRemainTime.visible)
+	# the JS end-of-day formula (UTC day end + timezone offset) is already past from local 00:00 to the zone's offset
+	# hour (00-07 in UTC+7): the time left is hidden then, as in JS
+	var r3Time: float = g.getRequest("r3").getTime()
+	var r3End := r3Time - fmod(r3Time, 86400.0) + 86400 - float(Time.get_time_zone_from_system()["bias"]) * 60
+	_check("r3 mine: 2/3, time left shown (until the JS end of day)", r3 and r3._txtProgress.text == "2/3"
+		and r3._txtRemainTime.visible == (r3End > TimeUtil.now()))
 	_check("r4 expired: stamp, no help", r4 and r4._imgExpired.visible and not r4._btnHelp.visible)
 	_check("quick help visible (r1)", popup._btnQuickHelp.visible and popup.getRequestCanHelpIds() == ["r1"])
 	_check("request gift button enabled", not popup._btnRequestGift.disabled and popup._btnRequestGift.visible

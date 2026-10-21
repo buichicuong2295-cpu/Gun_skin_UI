@@ -74,6 +74,7 @@ func _ready() -> void:
 	_initMapSaga()
 	_initAvatar()
 	_initWheel()
+	_initStreakIcon()
 	refresh()
 	_addBroadcastLayer()
 	EventBus.addListenerToNode(self, MailConstants.EVENT_REFRESH_RED_DOT, func(_v): refreshReddotInbox())
@@ -81,7 +82,9 @@ func _ready() -> void:
 	EventBus.addListenerToNode(self, QuestConstants.EVENT_UPDATE_REDDOT, func(_v): refreshRedDotQuest())
 	refreshRedDotQuest()
 	refreshReddotInventory()
-	EventBus.addListenerToNode(self, MedalShopModule.EVENT_INFO_UPDATED, func(_v): refreshRedDotMedalShop())
+	EventBus.addListenerToNode(self, MedalShopModule.EVENT_INFO_UPDATED, func(_v):
+		refreshRedDotMedalShop()
+		checkAndAddIconMedalShopSale())
 	EventBus.addListenerToNode(self, DailyModule.EVENT_REFRESH_RED_DOT, func(_v): refreshRedDotMedalShop())
 	refreshRedDotMedalShop()
 	EventBus.addListenerToNode(self, AvatarModule.EVENT_MY_AVATAR_CHANGED, func(url): setAvatar(url))
@@ -298,6 +301,92 @@ func removeTips(fromDesNode: Control = null) -> void:
 	if _arrow and is_instance_valid(_arrow):
 		_arrow.queue_free()
 	_arrow = null
+
+
+# ──────────────────────── Streak icon, medal shop sale stamp, music (MenuLayer) ────────────────────────
+
+var _streakIcon: StreakFireIcon = null
+
+
+## the layout's _streakIcon is a bare StreakFireIcon.tscn: a real StreakFireIcon takes its place; tap = the streak calendar
+func _initStreakIcon() -> void:
+	var holder := ui("_streakIcon") as Control
+	if holder == null:
+		return
+	holder.visible = false
+	_streakIcon = StreakFireIcon.create()
+	_streakIcon.name = "streakFireIcon"
+	holder.get_parent().add_child(_streakIcon)
+	for k in ["anchor_left", "anchor_right", "anchor_top", "anchor_bottom", "offset_left", "offset_right", "offset_top",
+			"offset_bottom", "scale"]:
+		_streakIcon.set(k, holder.get(k))
+	_streakIcon.setPressedCallback(func(_icon): onStreakIconClicked())
+	EventBus.addListenerToNode(_streakIcon, CustomEvent.STREAK_UPDATE_DAY, func(day = null): _streakIcon.setNumber(int(day if day != null else 0)))
+
+
+## _initStreak: my streak day count on the fire
+func _initStreak() -> void:
+	if _streakIcon:
+		_streakIcon.setNumber(StreakManager.getInstance().getData().getCurrentStreak())
+
+
+func onStreakIconClicked() -> void:
+	StreakManager.getInstance().showView(self)
+
+
+func playMusic() -> void:
+	Sound.playMusic(SoundEffects.soundMusic_bgm_lobby_1, true)
+
+
+func clearMedalShopHotDeal() -> void:
+	var img := ui("_btnMedalShop").get_node_or_null("imgHotDealMedalShop")
+	if img:
+		img.queue_free()
+		img.name = "imgHotDealMedalShop_old"
+
+
+## checkAndAddIconMedalShopSale: a red "-x%" stamp bouncing on the medal shop button while a hot deal runs
+func checkAndAddIconMedalShopSale() -> void:
+	clearMedalShopHotDeal()
+	var bestDeal := MedalShopData.getInstance().getBestHotDeal()
+	if bestDeal == null:
+		return
+	var btn: Control = ui("_btnMedalShop")
+	var img := TextureRect.new()
+	img.name = "imgHotDealMedalShop"
+	img.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	img.texture = ResMgr.getFrame("stamp_red.png")
+	if img.texture:
+		img.size = img.texture.get_size()
+	img.pivot_offset = img.size * 0.5
+	btn.add_child(img)
+	# setPosition(width * 0.88, height * 0.85) Cocos y up, anchor (0.5, 0.5); rotated 7
+	var base := Vector2(btn.size.x * 0.88, btn.size.y * 0.15) - img.pivot_offset
+	img.position = base
+	img.rotation_degrees = 7
+	# LobbyAction.getActionButtonScale(0.04, 0.006) + getActionButtonMove(3)
+	var ts := img.create_tween().set_loops()
+	ts.tween_interval(17 / 30.0)
+	ts.tween_property(img, "scale", Vector2(1.04, 0.96), 5 / 30.0)
+	ts.tween_property(img, "scale", Vector2(0.994, 1.006), 13 / 30.0)
+	ts.tween_property(img, "scale", Vector2.ONE, 15 / 30.0)
+	var tm := img.create_tween().set_loops()
+	tm.tween_property(img, "position:y", base.y - 3, 22 / 30.0)
+	tm.tween_property(img, "position:y", base.y, 28 / 30.0)
+	var txt := Utility.createText("-" + str(bestDeal.getDiscountPercent()) + "%", 25)
+	txt.rotation_degrees = 2
+	var ls := Utility._settings(txt)
+	ls.outline_color = Color("#C1013E")
+	ls.outline_size = 4
+	img.add_child(txt)
+	txt.reset_size()
+	txt.pivot_offset = txt.size * 0.5
+	txt.position = Vector2(img.size.x * 0.5, img.size.y * 0.45) - txt.size * 0.5
+	var remainTime := bestDeal.getEndTime() - TimeUtil.now()
+	if remainTime > 0 and remainTime < 60 * 5:
+		get_tree().create_timer(remainTime).timeout.connect(func():
+			if is_instance_valid(self) and is_inside_tree():
+				checkAndAddIconMedalShopSale())
 
 
 # ──────────────────────── Lobby popup queue (MenuLayer checkPopups / _addFuncToQueue / _checkFuncsQueue) ────────────────────────
@@ -625,6 +714,7 @@ func refreshProfile() -> void:
 	_initReborn()
 	_initRanking()  # MenuLayer._initRanking
 	_initSurveys()  # MenuLayer._initSurveys
+	_initStreak()
 	_syncWheelX()
 	_initFishyBank()  # MenuLayer._initFishyBank (Event15, session bb)
 	_initOffer()  # MenuLayer._initOffer (offer session bb)
@@ -1230,6 +1320,8 @@ func _initFeatureMenu() -> void:
 ## onEnterTransitionDidFinish: loadEvents() + EventActiveListNetworkHandler.refreshOnLobbyEnter()
 func _onEnterTransitionDidFinishEvents() -> void:
 	checkUnlockFeature()
+	playMusic()
+	checkAndAddIconMedalShopSale()
 	loadEvents()
 	EventActiveListNetworkHandler.getInstance().refreshOnLobbyEnter()
 	# isNewAccount / in the tutorial: JS continues the tutorial instead (TODO(GĐ4): the tutorial flow is not ported)

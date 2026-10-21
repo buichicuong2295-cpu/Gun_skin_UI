@@ -33,6 +33,13 @@ func run() -> int:
 	UserData.setBoolFromKey("777031_tips_pinball", false)
 	lm.onConstantsResponse2({"pinball": {"ticketPerRound": 3, "minGold": 0, "minTicket": 3}})
 	_check("constants kept", int(lm.getData().get("evtWheelTicket", 0)) == 3)
+	var deal := MedalShopData.HotDeal.new()
+	deal.setItemID(ItemConstants.ITEM_ID.FREEZE)
+	deal.setAvailableAmount(3)
+	deal.setDiscountPercent(30)
+	deal.setEndTime(int(TimeUtil.now()) + 3600)
+	MedalShopData.getInstance()._listItemsHotDeal[ItemConstants.ITEM_ID.FREEZE] = deal
+	StreakManager.getInstance().getData().setCurrentStreak(7)
 	lm.getData()["timesEnterMenu"] = 1  # the tip is in the later enters' popups (not the first one after login)
 	ScreenMgr.registerScreen(ScreenMgr.SCREEN_ID.LOBBY, func(): return LobbyLayer.new())
 	ScreenMgr.viewScreenById(ScreenMgr.SCREEN_ID.LOBBY)
@@ -42,6 +49,9 @@ func run() -> int:
 	var x := lobby.ui("_imgWheel").get_node_or_null("textWheelX") as Label
 	_check("X3 on the wheel", x != null and x.text == "X3")
 	_check("pinball tip + hand", lobby._tip != null and is_instance_valid(lobby._tip) and lobby._arrow != null)
+	_check("streak fire: 7", lobby._streakIcon != null and lobby._streakIcon.getNumber() == "7")
+	var stamp := lobby.ui("_btnMedalShop").get_node_or_null("imgHotDealMedalShop")
+	_check("medal shop sale stamp -30%", stamp != null and (stamp.get_child(0) as Label).text == "-30%")
 	_check("tip once per user", UserData.getBoolFromKey("777031_tips_pinball", false))
 	await get_tree().create_timer(0.5).timeout
 	await _shot("lobby_wheel_tip")

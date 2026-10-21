@@ -89,7 +89,9 @@ func _ready() -> void:
 	# MenuLayer.checkMascotClamReminder: a clam left unopened for 10 min
 	get_tree().create_timer(0.3).timeout.connect(func():
 		if is_instance_valid(self) and is_inside_tree():
-			MascotClamReminder.check(self))
+			MascotClamReminder.check(self)
+			# MenuLayer._checkStreakUpPopup: today's streak quest done in the room, not claimed
+			StreakUpPopup.check(self))
 	EventBus.addListenerToNode(self, CustomEvent.REBORN_UPDATE_INFO, func(_v): _onRebornResponse())
 	EventBus.addListenerToNode(self, CustomEvent.ACHIEVEMENT_UPDATE_INFO, func(_v): refreshRedDotAvatar())
 	EventBus.addListenerToNode(self, PersonalRecordNetworkHandler.EVENT_INFO_UPDATED, func(_v): refreshRedDotAvatar())

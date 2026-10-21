@@ -4,7 +4,7 @@
 ## The streak: the mascot (spine npc_noc_streak: idle / active / freeze / melt) with the streak number, 5 milestones
 ## on a progress bar (tap a completed one = claim), today's quest (progress, claim), and when days were missed the
 ## restore box (gems to keep the streak, or fall back to the checkpoint) or the lost-streak box.
-## TODO(GĐ3): VIP daily gift box, StreakMPPopup (all milestones), membership hint / restore count (MemberShipData).
+## TODO(GĐ3): StreakMPPopup (all milestones), membership hint / restore count (MemberShipData).
 class_name StreakPopup
 extends PopupBehavior
 
@@ -15,6 +15,7 @@ var milestoneLayout: MilestoneLayout = null
 var questWidget: QuestWidget = null
 var restoreLayout: RestoreLayout = null
 var lostLayout: LostLayout = null
+var vipDailyGift: VipDailyGiftBox = null
 var _hasStreakUpAnim := false
 
 
@@ -25,7 +26,7 @@ func _init() -> void:
 	_initPopup()
 	(ui("_layoutPopup") as Control).mouse_filter = Control.MOUSE_FILTER_STOP
 	ui("_imgInventory").visible = false
-	ui("_vipDailyGift").visible = false  # TODO(GĐ3): VipDailyGiftBox
+	vipDailyGift = VipDailyGiftBox.new(ui("_vipDailyGift"))
 	character = Character.new(ui("_mainCharacterWidget"), self)
 	milestoneLayout = MilestoneLayout.new(ui("_milestoneLayout"), self)
 	questWidget = QuestWidget.new(ui("_questWidget"), self)
@@ -60,6 +61,22 @@ func _ready() -> void:
 	elif m.isLostStreak():
 		m.setIsLostStreak(false)
 		setLostStreakState()
+
+
+## DailyHUD.onCollectVipDailyGifts: the claimed VIP gifts fly from the gift box to the lobby's currency icons
+func onCollectVipDailyGifts(gifts: Array) -> void:
+	if not VipData.getInstance().canClaimDailyGifts() or vipDailyGift == null:
+		return
+	var lobby := StreakRewardPopup._lobbyLayer()
+	var i := 0
+	for g in gifts:
+		var from := vipDailyGift.getItemPosition(g.getID())
+		var des: CanvasItem = StreakRewardPopup._lobbyItemDesNode(lobby, g.getID()) if lobby else null
+		if des == null:
+			des = ui("_btnClose")
+		GameUtils.collectItem(g.getID(), g.getAmount(), from, des, null, i * 0.3, func():
+			LobbyModule.getInstance().sendUpdateProfileUserInfo())
+		i += 1
 
 
 func _exit_tree() -> void:

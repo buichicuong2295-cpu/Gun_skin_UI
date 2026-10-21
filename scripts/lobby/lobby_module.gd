@@ -48,7 +48,7 @@ func sendItemInfoRequest() -> void:
 
 
 ## cmdReceiveInventory(ResponseInventoryList): consumables (quantity) and timed items (remain seconds)
-## TODO(GĐ3): red dot on new items, vip coupons, skin state, bullet reset / room refresh while in a room
+## TODO(GĐ3): red dot on new items, skin state, bullet reset / room refresh while in a room
 func cmdReceiveInventory(r: Dictionary) -> void:
 	_data["levelUnlockInventory"] = r.get("levelUnlockFt", 0)
 	var im := ItemsManager.getInstance()
@@ -58,6 +58,9 @@ func cmdReceiveInventory(r: Dictionary) -> void:
 	var now := SystemModule.getInstance().getTimeServer() / 1000.0
 	for item in r.get("expiredItems", []):
 		im.addItemInventory(item["itemId"], ItemData.create(item["itemId"], 0, item.get("expiredSec", 0) - now), true)
+	# vip coupons
+	if r.get("vipCouponsNew") is Array:
+		ItemVipCoupon.getInstance().setCouponNew(ItemVipCoupon.Coupon.createFromArrayObject(r["vipCouponsNew"]))
 	# set (_updateItemSet)
 	if r.get("equipIds") is Array:
 		ItemSet.getMine().updateFromIds(r["equipIds"])
@@ -73,7 +76,7 @@ var _buffItemMap := {}
 
 
 ## onItemInfoResponseNew(ResponseItemsConsts)
-## TODO(GĐ3): interact menu refresh, ItemsManager.updateConfig, vip coupon data, buff id -> fish id map
+## TODO(GĐ3): interact menu refresh, ItemsManager.updateConfig, buff id -> fish id map
 func onItemInfoResponseNew(r: Dictionary) -> void:
 	_inventoryItemsMap.clear()
 	for inv in r.get("inventories", []):
@@ -86,6 +89,7 @@ func onItemInfoResponseNew(r: Dictionary) -> void:
 	_listGameItems = r.get("items", [])
 	for b in r.get("buffs", []):
 		_buffItemMap[b.get("id", 0)] = b
+	ItemVipCoupon.getInstance().updateData()
 
 
 ## getData().getInventoryItem(id): the InventoryItem fields, or {} when the server sent none

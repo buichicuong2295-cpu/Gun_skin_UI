@@ -14,7 +14,8 @@ func _ready() -> void:
 			MedalShopModule.getInstance(), DailyModule.getInstance(), AvatarModule.getInstance(), ProfileModule.getInstance(),
 			AchievementNetworkHandler.getInstance(), RebornNetworkHandler.getInstance(),
 			PersonalRecordNetworkHandler.getInstance(), FriendModule.getInstance(),
-			InviteFriendToBoardModule.getInstance(), StreakManager.getInstance().getNetworkHandler()]:
+			InviteFriendToBoardModule.getInstance(), StreakManager.getInstance().getNetworkHandler(),
+			VipNetworkHandler.getInstance()]:
 		Net.addHandler(h)
 	# mini-game session: broadcast, unlock feature levels, mini-games
 	for h in [BroadcastNetworkManager.getInstance(), UnlockFeatureNetworkHandler.getInstance(),

@@ -152,6 +152,8 @@ func getEventDataById(eventId: int) -> RootEventData:
 			return Event22Data.getInstance()
 		EID.EVENT_30:
 			return Event30Manager.getInstance().getData()
+		EID.EVENT_15:
+			return Event15Data.getInstance()
 		EID.EVENT_23:
 			return Event23Manager.getInstance().getData()
 		EID.EVENT_24:

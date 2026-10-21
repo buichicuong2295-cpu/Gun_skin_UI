@@ -1,0 +1,282 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/ui_line_horizontal_blue.png.tres" id="2825"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/Ranking_Icon.png.tres" id="2888"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font = ExtResource("2")
+font_size = 35
+font_color = Color(0.039216, 0.32549, 0.46667, 1)
+outline_size = 6
+outline_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_7"]
+font = ExtResource("2")
+font_size = 35
+font_color = Color(0.039216, 0.32549, 0.46667, 1)
+outline_size = 6
+outline_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_9"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_10"]
+font = ExtResource("2")
+font_size = 20
+outline_size = 6
+outline_color = Color(0.039216, 0.32549, 0.46667, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_11"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_12"]
+bg_color = Color(1, 1, 1, 0)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_listViewMain" type="Control" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -255
+offset_right = 255
+offset_top = -305
+offset_bottom = 305
+pivot_offset = Vector2(255.0, 305.0)
+mouse_filter = 0
+
+[node name="_layoutTitleVip" type="Panel" parent="_listViewMain"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 510
+offset_top = -668
+offset_bottom = -618
+pivot_offset = Vector2(0.0, 50.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 0
+
+[node name="_txtTitleVip" type="Label" parent="_listViewMain/_layoutTitleVip"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.34
+anchor_bottom = 0.34
+offset_left = -28.5
+offset_right = 28.5
+offset_top = -26.5
+offset_bottom = 26.5
+pivot_offset = Vector2(28.5, 26.5)
+text = "VIP"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_2")
+mouse_filter = 2
+
+[node name="_layoutVip" type="Panel" parent="_listViewMain"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 510
+offset_top = -618
+offset_bottom = -448
+pivot_offset = Vector2(0.0, 170.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_3")
+mouse_filter = 0
+
+[node name="_layoutVipBonus" type="Panel" parent="_listViewMain"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 510
+offset_top = -448
+offset_bottom = -400
+pivot_offset = Vector2(0.0, 48.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_4")
+mouse_filter = 0
+
+[node name="_layoutLineVip" type="Panel" parent="_listViewMain"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 525
+offset_top = -400
+offset_bottom = -375
+pivot_offset = Vector2(0.0, 25.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_5")
+mouse_filter = 0
+
+[node name="_imgLine02" type="TextureRect" parent="_listViewMain/_layoutLineVip"]
+anchor_left = 0.075
+anchor_right = 0.925
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 0
+offset_right = 0
+offset_top = -1.5
+offset_bottom = 1.5
+pivot_offset = Vector2(223.125, 1.5)
+texture = ExtResource("2825")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_layoutTitleMedals" type="Panel" parent="_listViewMain"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 510
+offset_top = -375
+offset_bottom = -295
+pivot_offset = Vector2(0.0, 80.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_6")
+mouse_filter = 0
+
+[node name="_txtTitleMedals" type="Label" parent="_listViewMain/_layoutTitleMedals"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -97
+offset_right = 97
+offset_top = -26.5
+offset_bottom = 26.5
+pivot_offset = Vector2(97.0, 26.5)
+text = "TXT_MEDALS"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_7")
+mouse_filter = 2
+
+[node name="_layoutMedals" type="Panel" parent="_listViewMain"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 510
+offset_top = -295
+offset_bottom = -145
+pivot_offset = Vector2(0.0, 150.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_8")
+mouse_filter = 0
+
+[node name="_layoutNoMedal" type="Panel" parent="_listViewMain/_layoutMedals"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(255.0, 75.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_9")
+mouse_filter = 0
+
+[node name="_imgNoMedal" type="TextureRect" parent="_listViewMain/_layoutMedals/_layoutNoMedal"]
+anchor_left = 0.15
+anchor_right = 0.15
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -50
+offset_right = 50
+offset_top = -50
+offset_bottom = 50
+pivot_offset = Vector2(50.0, 50.0)
+texture = ExtResource("2888")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtNoMedal" type="Label" parent="_listViewMain/_layoutMedals/_layoutNoMedal"]
+anchor_left = 0.28
+anchor_right = 0.28
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 0
+offset_right = 244
+offset_top = -32
+offset_bottom = 32
+pivot_offset = Vector2(0.0, 32.0)
+text = "Chưa có Huy Chương nào\nTham gia Xếp Hạng để nhận!"
+vertical_alignment = 1
+grow_horizontal = 1
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_10")
+mouse_filter = 2
+
+[node name="_layoutLine02" type="Panel" parent="_listViewMain"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 525
+offset_top = -145
+offset_bottom = -120
+pivot_offset = Vector2(0.0, 25.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_11")
+mouse_filter = 0
+
+[node name="_imgLine02" type="TextureRect" parent="_listViewMain/_layoutLine02"]
+anchor_left = 0.075
+anchor_right = 0.925
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 0
+offset_right = 0
+offset_top = -1.5
+offset_bottom = 1.5
+pivot_offset = Vector2(223.125, 1.5)
+texture = ExtResource("2825")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Panel_35" type="Panel" parent="_listViewMain"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 510
+offset_top = -120
+offset_bottom = -0
+pivot_offset = Vector2(0.0, 120.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_12")
+mouse_filter = 0

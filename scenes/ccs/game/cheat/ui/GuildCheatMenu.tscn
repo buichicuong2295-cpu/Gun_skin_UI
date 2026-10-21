@@ -1,0 +1,1276 @@
+[gd_scene load_steps=62 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/SubItem_Ingame.png.tres" id="427"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(0.24706, 0.24706, 0.24706, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2"]
+bg_color = Color(0.17647, 0.17647, 0.17647, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3"]
+font = ExtResource("2")
+font_size = 30
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4"]
+bg_color = Color(1, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_5"]
+font_size = 30
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7"]
+bg_color = Color(0.58824, 0.78431, 1, 0.4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8"]
+bg_color = Color(0.43529, 0.43529, 0.43529, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_9"]
+font = ExtResource("2")
+font_size = 22
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_10"]
+bg_color = Color(0.43529, 0.43529, 0.43529, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_11"]
+font = ExtResource("2")
+font_size = 22
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_12"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_13"]
+font = ExtResource("2")
+font_size = 25
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_14"]
+bg_color = Color(0.17647, 0.17647, 0.17647, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_15"]
+bg_color = Color(0.17647, 0.17647, 0.17647, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_16"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_17"]
+bg_color = Color(0.1451, 0.1451, 0.1451, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_18"]
+font = ExtResource("2")
+font_size = 22
+font_color = Color(0.49804, 0.49804, 0.49804, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_19"]
+bg_color = Color(0.43529, 0.43529, 0.43529, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_20"]
+font = ExtResource("2")
+font_size = 22
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_21"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_22"]
+font = ExtResource("2")
+font_size = 22
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_23"]
+bg_color = Color(0.1451, 0.1451, 0.1451, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_24"]
+font = ExtResource("2")
+font_size = 22
+font_color = Color(0.49804, 0.49804, 0.49804, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_25"]
+bg_color = Color(0.43529, 0.43529, 0.43529, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_26"]
+font = ExtResource("2")
+font_size = 22
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_27"]
+bg_color = Color(0.43529, 0.43529, 0.43529, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_28"]
+font = ExtResource("2")
+font_size = 18
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_29"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_30"]
+font = ExtResource("2")
+font_size = 22
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_31"]
+bg_color = Color(0.1451, 0.1451, 0.1451, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_32"]
+font = ExtResource("2")
+font_size = 22
+font_color = Color(0.49804, 0.49804, 0.49804, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_33"]
+bg_color = Color(0.43529, 0.43529, 0.43529, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_34"]
+font = ExtResource("2")
+font_size = 22
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_35"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_36"]
+font = ExtResource("2")
+font_size = 25
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_37"]
+bg_color = Color(0.17647, 0.17647, 0.17647, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_38"]
+bg_color = Color(0.17647, 0.17647, 0.17647, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_39"]
+bg_color = Color(0.58824, 0.78431, 1, 0.4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_40"]
+bg_color = Color(0.43529, 0.43529, 0.43529, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_41"]
+font = ExtResource("2")
+font_size = 22
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_42"]
+bg_color = Color(0.43529, 0.43529, 0.43529, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_43"]
+font = ExtResource("2")
+font_size = 22
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_44"]
+bg_color = Color(0.43529, 0.43529, 0.43529, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_45"]
+font = ExtResource("2")
+font_size = 22
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_46"]
+bg_color = Color(0.43529, 0.43529, 0.43529, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_47"]
+font = ExtResource("2")
+font_size = 22
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_48"]
+bg_color = Color(0.43529, 0.43529, 0.43529, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_49"]
+font = ExtResource("2")
+font_size = 22
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_50"]
+bg_color = Color(0.43529, 0.43529, 0.43529, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_51"]
+font = ExtResource("2")
+font_size = 22
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_52"]
+bg_color = Color(0.43529, 0.43529, 0.43529, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_53"]
+font = ExtResource("2")
+font_size = 22
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_54"]
+bg_color = Color(0.43529, 0.43529, 0.43529, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_55"]
+font = ExtResource("2")
+font_size = 22
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_56"]
+bg_color = Color(0.43529, 0.43529, 0.43529, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_57"]
+font = ExtResource("2")
+font_size = 22
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_58"]
+bg_color = Color(0.43529, 0.43529, 0.43529, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_59"]
+font = ExtResource("2")
+font_size = 22
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_layoutPopup" type="Panel" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -250
+offset_right = 250
+offset_top = -500
+offset_bottom = 500
+pivot_offset = Vector2(250.0, 500.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 2
+
+[node name="_layoutHeader" type="Panel" parent="_layoutPopup"]
+anchor_left = -0.5
+anchor_right = 0.5
+anchor_top = -0.0498
+anchor_bottom = -0.0498
+offset_left = 249.809
+offset_right = 249.809
+offset_top = -0
+offset_bottom = 60
+pivot_offset = Vector2(250.0, 0.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_2")
+mouse_filter = 2
+
+[node name="_txtHeader" type="Label" parent="_layoutPopup/_layoutHeader"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 15
+offset_right = 167
+offset_top = -21
+offset_bottom = 21
+pivot_offset = Vector2(0.0, 21.0)
+text = "GUILD TOOL"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 1
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_3")
+mouse_filter = 2
+
+[node name="_layoutClose" type="Panel" parent="_layoutPopup/_layoutHeader"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 451.746
+offset_right = 491.746
+offset_top = -20
+offset_bottom = 20
+pivot_offset = Vector2(20.104000000000003, 20.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_4")
+mouse_filter = 0
+
+[node name="_txtX" type="Label" parent="_layoutPopup/_layoutHeader/_layoutClose"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 10.5
+offset_right = 29.5
+offset_top = -37.5
+offset_bottom = -2.5
+pivot_offset = Vector2(9.5, 17.5)
+text = "X"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_5")
+mouse_filter = 2
+
+[node name="_layoutContent" type="Panel" parent="_layoutPopup"]
+anchor_left = -0.5
+anchor_right = 0.5
+anchor_top = 0.05
+anchor_bottom = 1
+offset_left = 250
+offset_right = 250
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(250.0, 950.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_6")
+mouse_filter = 0
+
+[node name="_listView" type="Control" parent="_layoutPopup/_layoutContent"]
+anchor_left = -0.5
+anchor_right = 0.5
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 250
+offset_right = 250
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(250.0, 0.0)
+mouse_filter = 0
+
+[node name="_layoutTutorial" type="Panel" parent="_layoutPopup/_layoutContent/_listView"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 500
+offset_top = -950
+offset_bottom = -867
+pivot_offset = Vector2(250.0, 41.5)
+theme_override_styles/panel = SubResource("StyleBoxFlat_7")
+mouse_filter = 0
+
+[node name="_gridTutorial" type="Control" parent="_layoutPopup/_layoutContent/_listView/_layoutTutorial"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 0
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = 80.67
+pivot_offset = Vector2(250.0, 0.0)
+mouse_filter = 2
+
+[node name="_quick1" type="Control" parent="_layoutPopup/_layoutContent/_listView/_layoutTutorial/_gridTutorial"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 500
+offset_top = -80.67
+offset_bottom = -10.67
+pivot_offset = Vector2(0.0, 70.0)
+mouse_filter = 2
+
+[node name="_layoutTutorialFreemode" type="Panel" parent="_layoutPopup/_layoutContent/_listView/_layoutTutorial/_gridTutorial/_quick1"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 200
+offset_top = -60
+offset_bottom = -10
+pivot_offset = Vector2(100.0, 25.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_8")
+mouse_filter = 0
+
+[node name="_txtFreemode" type="Label" parent="_layoutPopup/_layoutContent/_listView/_layoutTutorial/_gridTutorial/_quick1/_layoutTutorialFreemode"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -85.5
+offset_right = 85.5
+offset_top = -40.5
+offset_bottom = -9.5
+pivot_offset = Vector2(85.5, 15.5)
+text = "skip Tut Freemode"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_9")
+mouse_filter = 2
+
+[node name="_layoutEndlessBoss" type="Panel" parent="_layoutPopup/_layoutContent/_listView/_layoutTutorial/_gridTutorial/_quick1"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 210
+offset_right = 410
+offset_top = -60
+offset_bottom = -10
+pivot_offset = Vector2(100.0, 25.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_10")
+mouse_filter = 0
+
+[node name="_txtEndlessBoss" type="Label" parent="_layoutPopup/_layoutContent/_listView/_layoutTutorial/_gridTutorial/_quick1/_layoutEndlessBoss"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -96
+offset_right = 96
+offset_top = -40.5
+offset_bottom = -9.5
+pivot_offset = Vector2(96.0, 15.5)
+text = "skip Tut endlessBoss"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_11")
+mouse_filter = 2
+
+[node name="_layoutCmdHeader" type="Panel" parent="_layoutPopup/_layoutContent/_listView"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 500
+offset_top = -862
+offset_bottom = -822
+pivot_offset = Vector2(250.0, 20.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_12")
+mouse_filter = 0
+
+[node name="_txtCmdHeader" type="Label" parent="_layoutPopup/_layoutContent/_listView/_layoutCmdHeader"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 35
+offset_right = 142
+offset_top = -38.5
+offset_bottom = -1.5
+pivot_offset = Vector2(0.0, 18.5)
+text = "Command"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 1
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_13")
+mouse_filter = 2
+
+[node name="_lineBot" type="Panel" parent="_layoutPopup/_layoutContent/_listView/_layoutCmdHeader"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 7.5
+offset_right = 492.5
+offset_top = -1.5
+offset_bottom = 1.5
+pivot_offset = Vector2(242.5, 1.5)
+theme_override_styles/panel = SubResource("StyleBoxFlat_14")
+mouse_filter = 2
+
+[node name="_lineTop" type="Panel" parent="_layoutPopup/_layoutContent/_listView/_layoutCmdHeader"]
+anchor_left = -0.485
+anchor_right = 0.485
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 250
+offset_right = 250
+offset_top = -41.5
+offset_bottom = -38.5
+pivot_offset = Vector2(242.5, 1.5)
+theme_override_styles/panel = SubResource("StyleBoxFlat_15")
+mouse_filter = 2
+
+[node name="_imgExpand" type="TextureRect" parent="_layoutPopup/_layoutContent/_listView/_layoutCmdHeader"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -16
+offset_right = 56
+offset_top = -55
+offset_bottom = 15
+pivot_offset = Vector2(36.0, 35.0)
+texture = ExtResource("427")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.4, -0.4)
+rotation = -1.570796325
+
+[node name="_imgCollapse" type="TextureRect" parent="_layoutPopup/_layoutContent/_listView/_layoutCmdHeader"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -16
+offset_right = 56
+offset_top = -55
+offset_bottom = 15
+pivot_offset = Vector2(36.0, 35.0)
+texture = ExtResource("427")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.4, -0.4)
+rotation = 3.14159265
+
+[node name="_layoutCmd" type="Panel" parent="_layoutPopup/_layoutContent/_listView"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 500
+offset_top = -817
+offset_bottom = -757
+pivot_offset = Vector2(250.0, 30.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_16")
+mouse_filter = 0
+
+[node name="_layoutBoxCmd" type="Panel" parent="_layoutPopup/_layoutContent/_listView/_layoutCmd"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 15
+offset_right = 376.845
+offset_top = -25
+offset_bottom = 25
+pivot_offset = Vector2(0.0, 25.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_17")
+mouse_filter = 0
+
+[node name="_txtCmd" type="Label" parent="_layoutPopup/_layoutContent/_listView/_layoutCmd/_layoutBoxCmd"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 10.8554
+offset_right = 10.8554
+offset_top = -25
+offset_bottom = -25
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 1
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_18")
+mouse_filter = 2
+
+[node name="_layoutSendCmd" type="Panel" parent="_layoutPopup/_layoutContent/_listView/_layoutCmd"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 385
+offset_right = 485
+offset_top = -25
+offset_bottom = 25
+pivot_offset = Vector2(100.0, 25.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_19")
+mouse_filter = 0
+
+[node name="_txtSendCmd" type="Label" parent="_layoutPopup/_layoutContent/_listView/_layoutCmd/_layoutSendCmd"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 25
+offset_right = 75
+offset_top = -40.5
+offset_bottom = -9.5
+pivot_offset = Vector2(25.0, 15.5)
+text = "Send"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_20")
+mouse_filter = 2
+
+[node name="_layoutAddPoint" type="Panel" parent="_layoutPopup/_layoutContent/_listView"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 500
+offset_top = -752
+offset_bottom = -692
+pivot_offset = Vector2(250.0, 30.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_21")
+mouse_filter = 2
+
+[node name="_txtAddPointTitle" type="Label" parent="_layoutPopup/_layoutContent/_listView/_layoutAddPoint"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 20.8349
+offset_right = 99.8349
+offset_top = -15.5
+offset_bottom = 15.5
+pivot_offset = Vector2(39.5, 15.5)
+text = "Guild XP"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_22")
+mouse_filter = 2
+
+[node name="_layoutBoxAddPoint" type="Panel" parent="_layoutPopup/_layoutContent/_listView/_layoutAddPoint"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 114.249
+offset_right = 269.624
+offset_top = -25
+offset_bottom = 25
+pivot_offset = Vector2(0.0, 25.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_23")
+mouse_filter = 0
+
+[node name="_textAddPoint" type="Label" parent="_layoutPopup/_layoutContent/_listView/_layoutAddPoint/_layoutBoxAddPoint"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 10.8554
+offset_right = 10.8554
+offset_top = -25
+offset_bottom = -25
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 1
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_24")
+mouse_filter = 2
+
+[node name="_layoutSendAddPoint" type="Panel" parent="_layoutPopup/_layoutContent/_listView/_layoutAddPoint"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 275.612
+offset_right = 375.612
+offset_top = -25
+offset_bottom = 25
+pivot_offset = Vector2(100.0, 25.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_25")
+mouse_filter = 0
+
+[node name="_txtSendAddPoint" type="Label" parent="_layoutPopup/_layoutContent/_listView/_layoutAddPoint/_layoutSendAddPoint"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 30
+offset_right = 70
+offset_top = -40.5
+offset_bottom = -9.5
+pivot_offset = Vector2(20.0, 15.5)
+text = "Add"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_26")
+mouse_filter = 2
+
+[node name="_layoutCalcPoint" type="Panel" parent="_layoutPopup/_layoutContent/_listView/_layoutAddPoint"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0.5047
+anchor_bottom = 0.5047
+offset_left = 379.523
+offset_right = 479.523
+offset_top = -25
+offset_bottom = 25
+pivot_offset = Vector2(100.0, 25.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_27")
+mouse_filter = 0
+
+[node name="_txtCalcPoint" type="Label" parent="_layoutPopup/_layoutContent/_listView/_layoutAddPoint/_layoutCalcPoint"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 22.5
+offset_right = 77.5
+offset_top = -50
+offset_bottom = -0
+pivot_offset = Vector2(27.5, 25.0)
+text = "Calc to\nnext lv"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_28")
+mouse_filter = 2
+
+[node name="_layoutAddLeagueScore" type="Panel" parent="_layoutPopup/_layoutContent/_listView"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 500
+offset_top = -687
+offset_bottom = -627
+pivot_offset = Vector2(250.0, 30.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_29")
+mouse_filter = 2
+
+[node name="_txtAddLeagueScoreTitle" type="Label" parent="_layoutPopup/_layoutContent/_listView/_layoutAddLeagueScore"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 25.8349
+offset_right = 94.8349
+offset_top = -31
+offset_bottom = 31
+pivot_offset = Vector2(34.5, 31.0)
+text = "League\nScore"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_30")
+mouse_filter = 2
+
+[node name="_layoutBoxAddLeagueScore" type="Panel" parent="_layoutPopup/_layoutContent/_listView/_layoutAddLeagueScore"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 114.249
+offset_right = 269.624
+offset_top = -25
+offset_bottom = 25
+pivot_offset = Vector2(0.0, 25.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_31")
+mouse_filter = 0
+
+[node name="_txtAddLeagueScore" type="Label" parent="_layoutPopup/_layoutContent/_listView/_layoutAddLeagueScore/_layoutBoxAddLeagueScore"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 10.8554
+offset_right = 10.8554
+offset_top = -25
+offset_bottom = -25
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 1
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_32")
+mouse_filter = 2
+
+[node name="_layoutSendAddLeagueScore" type="Panel" parent="_layoutPopup/_layoutContent/_listView/_layoutAddLeagueScore"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 275.612
+offset_right = 375.612
+offset_top = -25
+offset_bottom = 25
+pivot_offset = Vector2(100.0, 25.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_33")
+mouse_filter = 0
+
+[node name="_txtSendAddLeagueScore" type="Label" parent="_layoutPopup/_layoutContent/_listView/_layoutAddLeagueScore/_layoutSendAddLeagueScore"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 30
+offset_right = 70
+offset_top = -40.5
+offset_bottom = -9.5
+pivot_offset = Vector2(20.0, 15.5)
+text = "Add"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_34")
+mouse_filter = 2
+
+[node name="_layoutLeagueHeader" type="Panel" parent="_layoutPopup/_layoutContent/_listView"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 500
+offset_top = -622
+offset_bottom = -582
+pivot_offset = Vector2(250.0, 20.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_35")
+mouse_filter = 0
+
+[node name="_txtLeague" type="Label" parent="_layoutPopup/_layoutContent/_listView/_layoutLeagueHeader"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 35
+offset_right = 167
+offset_top = -38.5
+offset_bottom = -1.5
+pivot_offset = Vector2(0.0, 18.5)
+text = "Quick Cheat"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 1
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_36")
+mouse_filter = 2
+
+[node name="_lineBot" type="Panel" parent="_layoutPopup/_layoutContent/_listView/_layoutLeagueHeader"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 7.5
+offset_right = 492.5
+offset_top = -1.5
+offset_bottom = 1.5
+pivot_offset = Vector2(242.5, 1.5)
+theme_override_styles/panel = SubResource("StyleBoxFlat_37")
+mouse_filter = 2
+
+[node name="_lineTop" type="Panel" parent="_layoutPopup/_layoutContent/_listView/_layoutLeagueHeader"]
+anchor_left = -0.485
+anchor_right = 0.485
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 250
+offset_right = 250
+offset_top = -41.5
+offset_bottom = -38.5
+pivot_offset = Vector2(242.5, 1.5)
+theme_override_styles/panel = SubResource("StyleBoxFlat_38")
+mouse_filter = 2
+
+[node name="_imgExpand" type="TextureRect" parent="_layoutPopup/_layoutContent/_listView/_layoutLeagueHeader"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -16
+offset_right = 56
+offset_top = -55
+offset_bottom = 15
+pivot_offset = Vector2(36.0, 35.0)
+texture = ExtResource("427")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.4, -0.5)
+rotation = -1.570796325
+
+[node name="_imgCollapse" type="TextureRect" parent="_layoutPopup/_layoutContent/_listView/_layoutLeagueHeader"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -16
+offset_right = 56
+offset_top = -55
+offset_bottom = 15
+pivot_offset = Vector2(36.0, 35.0)
+texture = ExtResource("427")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.4, -0.4)
+rotation = 3.14159265
+
+[node name="_layoutLeague" type="Panel" parent="_layoutPopup/_layoutContent/_listView"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 500
+offset_top = -577
+offset_bottom = -197
+pivot_offset = Vector2(250.0, 190.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_39")
+mouse_filter = 0
+
+[node name="_gridLeague" type="Control" parent="_layoutPopup/_layoutContent/_listView/_layoutLeague"]
+anchor_left = -0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 249.995
+offset_right = 249.995
+offset_top = -370
+offset_bottom = -289.331
+pivot_offset = Vector2(250.0, 0.0)
+mouse_filter = 2
+
+[node name="_quick1" type="Control" parent="_layoutPopup/_layoutContent/_listView/_layoutLeague/_gridLeague"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 500
+offset_top = -350
+offset_bottom = -280
+pivot_offset = Vector2(0.0, 70.0)
+mouse_filter = 2
+
+[node name="_layoutAddGuildLeague" type="Panel" parent="_layoutPopup/_layoutContent/_listView/_layoutLeague/_gridLeague/_quick1"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 200
+offset_top = -60
+offset_bottom = -10
+pivot_offset = Vector2(100.0, 25.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_40")
+mouse_filter = 0
+
+[node name="_txt" type="Label" parent="_layoutPopup/_layoutContent/_listView/_layoutLeague/_gridLeague/_quick1/_layoutAddGuildLeague"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -89
+offset_right = 89
+offset_top = -40.5
+offset_bottom = -9.5
+pivot_offset = Vector2(89.0, 15.5)
+text = "Thêm Guild League"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_41")
+mouse_filter = 2
+
+[node name="_layoutEndLeague" type="Panel" parent="_layoutPopup/_layoutContent/_listView/_layoutLeague/_gridLeague/_quick1"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 210
+offset_right = 410
+offset_top = -60
+offset_bottom = -10
+pivot_offset = Vector2(100.0, 25.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_42")
+mouse_filter = 0
+
+[node name="_txt" type="Label" parent="_layoutPopup/_layoutContent/_listView/_layoutLeague/_gridLeague/_quick1/_layoutEndLeague"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -78
+offset_right = 78
+offset_top = -40.5
+offset_bottom = -9.5
+pivot_offset = Vector2(78.0, 15.5)
+text = "Kết thúc League"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_43")
+mouse_filter = 2
+
+[node name="_quick2" type="Control" parent="_layoutPopup/_layoutContent/_listView/_layoutLeague/_gridLeague"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 500
+offset_top = -280
+offset_bottom = -210
+pivot_offset = Vector2(0.0, 70.0)
+mouse_filter = 2
+
+[node name="_layoutNewDay" type="Panel" parent="_layoutPopup/_layoutContent/_listView/_layoutLeague/_gridLeague/_quick2"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 100
+offset_top = -60
+offset_bottom = -10
+pivot_offset = Vector2(50.0, 25.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_44")
+mouse_filter = 0
+
+[node name="_txt" type="Label" parent="_layoutPopup/_layoutContent/_listView/_layoutLeague/_gridLeague/_quick2/_layoutNewDay"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -40
+offset_right = 40
+offset_top = -40.5
+offset_bottom = -9.5
+pivot_offset = Vector2(40.0, 15.5)
+text = "NewDay"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_45")
+mouse_filter = 2
+
+[node name="_layoutGenFishes" type="Panel" parent="_layoutPopup/_layoutContent/_listView/_layoutLeague/_gridLeague/_quick2"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 110
+offset_right = 275
+offset_top = -60
+offset_bottom = -10
+pivot_offset = Vector2(82.5, 25.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_46")
+mouse_filter = 0
+
+[node name="_txt" type="Label" parent="_layoutPopup/_layoutContent/_listView/_layoutLeague/_gridLeague/_quick2/_layoutGenFishes"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -67.5
+offset_right = 67.5
+offset_top = -40.5
+offset_bottom = -9.5
+pivot_offset = Vector2(67.5, 15.5)
+text = "Đổi cá mỏ neo"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_47")
+mouse_filter = 2
+
+[node name="_layoutResetCooldown" type="Panel" parent="_layoutPopup/_layoutContent/_listView/_layoutLeague/_gridLeague/_quick2"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 285
+offset_right = 450
+offset_top = -60
+offset_bottom = -10
+pivot_offset = Vector2(82.5, 25.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_48")
+mouse_filter = 0
+
+[node name="_txt" type="Label" parent="_layoutPopup/_layoutContent/_listView/_layoutLeague/_gridLeague/_quick2/_layoutResetCooldown"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -76
+offset_right = 76
+offset_top = -40.5
+offset_bottom = -9.5
+pivot_offset = Vector2(76.0, 15.5)
+text = "Reset Cooldown"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_49")
+mouse_filter = 2
+
+[node name="_quick3" type="Control" parent="_layoutPopup/_layoutContent/_listView/_layoutLeague/_gridLeague"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 500
+offset_top = -210
+offset_bottom = -140
+pivot_offset = Vector2(0.0, 70.0)
+mouse_filter = 2
+
+[node name="_layoutNewWeekContribute" type="Panel" parent="_layoutPopup/_layoutContent/_listView/_layoutLeague/_gridLeague/_quick3"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 224
+offset_top = -60
+offset_bottom = -10
+pivot_offset = Vector2(112.0, 25.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_50")
+mouse_filter = 0
+
+[node name="_txt" type="Label" parent="_layoutPopup/_layoutContent/_listView/_layoutLeague/_gridLeague/_quick3/_layoutNewWeekContribute"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -102.5
+offset_right = 102.5
+offset_top = -40.5
+offset_bottom = -9.5
+pivot_offset = Vector2(102.5, 15.5)
+text = "New Week Contribute"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_51")
+mouse_filter = 2
+
+[node name="_layoutLastdayWeekContribute" type="Panel" parent="_layoutPopup/_layoutContent/_listView/_layoutLeague/_gridLeague/_quick3"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 234
+offset_right = 492
+offset_top = -60
+offset_bottom = -10
+pivot_offset = Vector2(129.0, 25.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_52")
+mouse_filter = 0
+
+[node name="_txt" type="Label" parent="_layoutPopup/_layoutContent/_listView/_layoutLeague/_gridLeague/_quick3/_layoutLastdayWeekContribute"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -118
+offset_right = 118
+offset_top = -40.5
+offset_bottom = -9.5
+pivot_offset = Vector2(118.0, 15.5)
+text = "Last day week contribute"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_53")
+mouse_filter = 2
+
+[node name="_quick4" type="Control" parent="_layoutPopup/_layoutContent/_listView/_layoutLeague/_gridLeague"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 500
+offset_top = -140
+offset_bottom = -70
+pivot_offset = Vector2(0.0, 70.0)
+mouse_filter = 2
+
+[node name="_layoutDeleteByWeekContribute" type="Panel" parent="_layoutPopup/_layoutContent/_listView/_layoutLeague/_gridLeague/_quick4"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 286
+offset_top = -60
+offset_bottom = -10
+pivot_offset = Vector2(143.0, 25.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_54")
+mouse_filter = 0
+
+[node name="_txt" type="Label" parent="_layoutPopup/_layoutContent/_listView/_layoutLeague/_gridLeague/_quick4/_layoutDeleteByWeekContribute"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -134
+offset_right = 134
+offset_top = -40.5
+offset_bottom = -9.5
+pivot_offset = Vector2(134.0, 15.5)
+text = "Xoá làng do week contribute"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_55")
+mouse_filter = 2
+
+[node name="_layoutOpenWeekContribute" type="Panel" parent="_layoutPopup/_layoutContent/_listView/_layoutLeague/_gridLeague/_quick4"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 296
+offset_right = 495
+offset_top = -60
+offset_bottom = -10
+pivot_offset = Vector2(99.5, 25.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_56")
+mouse_filter = 0
+
+[node name="_txt" type="Label" parent="_layoutPopup/_layoutContent/_listView/_layoutLeague/_gridLeague/_quick4/_layoutOpenWeekContribute"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -93
+offset_right = 93
+offset_top = -40.5
+offset_bottom = -9.5
+pivot_offset = Vector2(93.0, 15.5)
+text = "Mở week contribute"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_57")
+mouse_filter = 2
+
+[node name="_quick5" type="Control" parent="_layoutPopup/_layoutContent/_listView/_layoutLeague/_gridLeague"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 500
+offset_top = -70
+offset_bottom = -0
+pivot_offset = Vector2(0.0, 70.0)
+mouse_filter = 2
+
+[node name="_layoutTestWeekContributeWarning" type="Panel" parent="_layoutPopup/_layoutContent/_listView/_layoutLeague/_gridLeague/_quick5"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 286
+offset_top = -60
+offset_bottom = -10
+pivot_offset = Vector2(143.0, 25.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_58")
+mouse_filter = 0
+
+[node name="_txt" type="Label" parent="_layoutPopup/_layoutContent/_listView/_layoutLeague/_gridLeague/_quick5/_layoutTestWeekContributeWarning"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -139
+offset_right = 139
+offset_top = -40.5
+offset_bottom = -9.5
+pivot_offset = Vector2(139.0, 15.5)
+text = "Test week contribute Warning"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_59")
+mouse_filter = 2

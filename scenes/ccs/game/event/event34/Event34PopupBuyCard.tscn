@@ -1,0 +1,238 @@
+[gd_scene load_steps=20 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_close.png.tres" id="107"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_orange.png.tres" id="819"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/box_notify.png.tres" id="870"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event34/popup_reward.png.tres" id="887"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event34/e12_title_board.png.tres" id="888"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/icon_plus.png.tres" id="889"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1"]
+font = ExtResource("9")
+font_size = 100
+outline_size = 12
+outline_color = Color(0.38824, 0.13725, 0.035294, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font = ExtResource("9")
+font_size = 28
+font_color = Color(1, 0.90588, 0.094118, 1)
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
+texture = ExtResource("819")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5"]
+texture = ExtResource("819")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6"]
+texture = ExtResource("819")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7"]
+texture = ExtResource("819")
+
+[sub_resource type="LabelSettings" id="LabelSettings_8"]
+font = ExtResource("9")
+font_size = 35
+font_color = Color(0.38824, 0.13725, 0.035294, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_9"]
+texture = ExtResource("107")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_10"]
+texture = ExtResource("107")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_11"]
+texture = ExtResource("107")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_12"]
+texture = ExtResource("107")
+
+[node name="Layer" type="Control"]
+offset_right = 640
+offset_bottom = 1136
+mouse_filter = 2
+
+[node name="_imgPopup" type="TextureRect" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -320
+offset_right = 320
+offset_top = -328.5
+offset_bottom = 328.5
+pivot_offset = Vector2(320.0, 328.5)
+texture = ExtResource("887")
+expand_mode = 1
+mouse_filter = 0
+
+[node name="_imgTitleBg" type="TextureRect" parent="_imgPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = -0.0604
+anchor_bottom = -0.0604
+offset_left = -313.5
+offset_right = 313.5
+offset_top = -105.5
+offset_bottom = 105.5
+pivot_offset = Vector2(313.5, 105.5)
+texture = ExtResource("888")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtLevel" type="Label" parent="_imgPopup/_imgTitleBg"]
+anchor_left = 0.4968
+anchor_right = 0.4968
+anchor_top = 0.4097
+anchor_bottom = 0.4097
+offset_left = -51.5
+offset_right = 51.5
+offset_top = -74
+offset_bottom = 74
+pivot_offset = Vector2(51.5, 74.0)
+text = "30"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_1")
+mouse_filter = 2
+
+[node name="_nodeRemindBuyTicket" type="Control" parent="_imgPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.15
+anchor_bottom = 0.15
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_txtRemindBuyTicket" type="Label" parent="_imgPopup/_nodeRemindBuyTicket"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -253.5
+offset_right = 253.5
+offset_top = -21.5
+offset_bottom = 21.5
+pivot_offset = Vector2(253.5, 21.5)
+text = "Mua Thẻ Kinh Nghiệm để mở khóa quà VIP"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_2")
+mouse_filter = 2
+
+[node name="_imgTokenBanner" type="NinePatchRect" parent="_imgPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.6023
+anchor_bottom = 0.6023
+offset_left = -232.957
+offset_right = 232.957
+offset_top = -60.8991
+offset_bottom = 60.8991
+pivot_offset = Vector2(232.95715, 60.8991)
+texture = ExtResource("870")
+mouse_filter = 2
+
+[node name="_panelTokens" type="Panel" parent="_imgPopup/_imgTokenBanner"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0.54
+anchor_bottom = 0.54
+offset_left = 0
+offset_right = 0
+offset_top = -44.565
+offset_bottom = 44.565
+pivot_offset = Vector2(232.95715, 44.56505)
+theme_override_styles/panel = SubResource("StyleBoxFlat_3")
+mouse_filter = 2
+
+[node name="_imgPlus" type="TextureRect" parent="_imgPopup/_imgTokenBanner"]
+anchor_left = 0.0135
+anchor_right = 0.0135
+anchor_top = 0.0477
+anchor_bottom = 0.0477
+offset_left = -30
+offset_right = 30
+offset_top = -34
+offset_bottom = 34
+pivot_offset = Vector2(30.0, 34.0)
+texture = ExtResource("889")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.7, 0.7)
+
+[node name="_btnBuyTicket" type="Button" parent="_imgPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.9585
+anchor_bottom = 0.9585
+offset_left = -92
+offset_right = 92
+offset_top = -38.5
+offset_bottom = 38.5
+pivot_offset = Vector2(92.0, 38.5)
+theme_override_styles/normal = SubResource("StyleBoxTexture_4")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_5")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_6")
+theme_override_styles/hover = SubResource("StyleBoxTexture_7")
+mouse_filter = 0
+
+[node name="_txtBuyTicket" type="Label" parent="_imgPopup/_btnBuyTicket"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.4
+anchor_bottom = 0.4
+offset_left = -58
+offset_right = 58
+offset_top = -24.5
+offset_bottom = 24.5
+pivot_offset = Vector2(58.0, 24.5)
+text = "Mua thẻ"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_8")
+mouse_filter = 2
+
+[node name="_imgChannel" type="TextureRect" parent="_imgPopup"]
+anchor_left = 0.29
+anchor_right = 0.29
+anchor_top = 0.9503
+anchor_bottom = 0.9503
+offset_left = -27.5
+offset_right = 27.5
+offset_top = -27.5
+offset_bottom = 27.5
+pivot_offset = Vector2(27.5, 27.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_btnClose" type="Button" parent="_imgPopup"]
+anchor_left = 0.9319
+anchor_right = 0.9319
+anchor_top = -0.0788
+anchor_bottom = -0.0788
+offset_left = -38
+offset_right = 38
+offset_top = -39.5
+offset_bottom = 39.5
+pivot_offset = Vector2(38.0, 39.5)
+theme_override_styles/normal = SubResource("StyleBoxTexture_9")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_10")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_11")
+theme_override_styles/hover = SubResource("StyleBoxTexture_12")
+mouse_filter = 0

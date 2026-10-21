@@ -1,0 +1,18 @@
+material ck
+{
+    technique blur
+    {
+        pass 0
+        {
+            shader
+            {
+                vertexShader = res/shaders/BaseVsh.vsh
+                fragmentShader = res/shaders/Blur.fsh
+                // Custom uniforms
+                blurRadius = 8
+                sampleNum = 5
+                resolution = 100,100
+            }
+        }
+    }
+}

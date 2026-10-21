@@ -1,0 +1,128 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/trophy_c1.png.tres" id="2963"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/room_item_bg_bar.png.tres" id="2964"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/room_item_green_bar.png.tres" id="2965"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_4"]
+font = ExtResource("2")
+font_size = 20
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_layoutBgr" type="Panel" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -100
+offset_right = 100
+offset_top = -225
+offset_bottom = 225
+pivot_offset = Vector2(100.0, 225.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 0
+
+[node name="_imgTrophy" type="TextureRect" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -95.5
+offset_right = 95.5
+offset_top = -184.5
+offset_bottom = 184.5
+pivot_offset = Vector2(95.5, 184.5)
+texture = ExtResource("2963")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_layoutStars" type="Panel" parent="_imgTrophy"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.92
+anchor_bottom = 0.92
+offset_left = -88.537
+offset_right = 88.537
+offset_top = -26.309
+offset_bottom = 26.309
+pivot_offset = Vector2(88.53695, 26.309)
+theme_override_styles/panel = SubResource("StyleBoxFlat_2")
+mouse_filter = 0
+
+[node name="_layoutProgress" type="Panel" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -50.0033
+offset_right = 49.9967
+offset_top = 186.999
+offset_bottom = 221.999
+pivot_offset = Vector2(50.0, 0.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_3")
+mouse_filter = 0
+
+[node name="_imgProgress" type="TextureRect" parent="_layoutProgress"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.6
+anchor_bottom = 0.6
+offset_left = -57
+offset_right = 57
+offset_top = -22.5
+offset_bottom = 22.5
+pivot_offset = Vector2(57.0, 22.5)
+texture = ExtResource("2964")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.75, 0.75)
+
+[node name="_loadingBarProgress" type="TextureProgressBar" parent="_layoutProgress/_imgProgress"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -58
+offset_right = 58
+offset_top = -23.5
+offset_bottom = 23.5
+pivot_offset = Vector2(58.0, 23.5)
+texture_progress = ExtResource("2965")
+min_value = 0
+max_value = 100
+value = 50.0
+nine_patch_stretch = true
+mouse_filter = 2
+
+[node name="_txtProgress" type="Label" parent="_layoutProgress"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -29
+offset_right = 29
+offset_top = -15
+offset_bottom = 15
+pivot_offset = Vector2(29.0, 15.0)
+text = "50/100"
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_4")
+mouse_filter = 2

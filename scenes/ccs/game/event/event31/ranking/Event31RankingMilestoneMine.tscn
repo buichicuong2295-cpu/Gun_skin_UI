@@ -1,0 +1,151 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-0/e31_sub_token.png.tres" id="1607"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31/e31_number_bar.png.tres" id="1612"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31-ranking/event31_user_ml_2.png.tres" id="1650"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31-ranking/e31_frame_user_bar.png.tres" id="1651"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1"]
+font = ExtResource("9")
+font_size = 35
+outline_size = 6
+outline_color = Color(0.098039, 0.21176, 0.31373, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font = ExtResource("9")
+font_size = 24
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3"]
+font = ExtResource("9")
+font_size = 26
+font_color = Color(0.098039, 0.21176, 0.31373, 1)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_imgMilestone" type="TextureRect" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -281.5
+offset_right = 281.5
+offset_top = -54
+offset_bottom = 54
+pivot_offset = Vector2(281.5, 54.0)
+texture = ExtResource("1650")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtRank" type="Label" parent="_imgMilestone"]
+anchor_left = 0.0587
+anchor_right = 0.0587
+anchor_top = 0.4742
+anchor_bottom = 0.4742
+offset_left = -20.5
+offset_right = 20.5
+offset_top = -26.5
+offset_bottom = 26.5
+pivot_offset = Vector2(20.5, 26.5)
+text = "50"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_1")
+mouse_filter = 2
+
+[node name="_imgScoreBox" type="TextureRect" parent="_imgMilestone"]
+anchor_left = 0.397
+anchor_right = 0.397
+anchor_top = 0.6396
+anchor_bottom = 0.6396
+offset_left = -63
+offset_right = 63
+offset_top = -15.5
+offset_bottom = 15.5
+pivot_offset = Vector2(63.0, 15.5)
+texture = ExtResource("1612")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1" type="TextureRect" parent="_imgMilestone/_imgScoreBox"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -44.7086
+offset_right = 55.2914
+offset_top = -66.7198
+offset_bottom = 33.2802
+pivot_offset = Vector2(50.0, 50.0)
+texture = ExtResource("1607")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.4, 0.4)
+
+[node name="_txtScore" type="Label" parent="_imgMilestone/_imgScoreBox"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 39.784
+offset_right = 91.784
+offset_top = -35.2918
+offset_bottom = -0.2918
+pivot_offset = Vector2(26.0, 17.5)
+text = "9999"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_2")
+mouse_filter = 2
+
+[node name="_imgAvatar" type="TextureRect" parent="_imgMilestone"]
+anchor_left = 0.1865
+anchor_right = 0.1865
+anchor_top = 0.4724
+anchor_bottom = 0.4724
+offset_left = -42.5
+offset_right = 42.5
+offset_top = -44.5
+offset_bottom = 44.5
+pivot_offset = Vector2(42.5, 44.5)
+texture = ExtResource("1651")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtUserName" type="Label" parent="_imgMilestone"]
+anchor_left = 0.28
+anchor_right = 0.28
+anchor_top = 0.2467
+anchor_bottom = 0.2467
+offset_left = 0
+offset_right = 109
+offset_top = -18
+offset_bottom = 18
+pivot_offset = Vector2(0.0, 18.0)
+text = "Bo may la"
+vertical_alignment = 1
+grow_horizontal = 1
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_3")
+mouse_filter = 2
+
+[node name="_nodeGift" type="Control" parent="_imgMilestone"]
+anchor_left = 0.907
+anchor_right = 0.907
+anchor_top = 0.4756
+anchor_bottom = 0.4756
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2

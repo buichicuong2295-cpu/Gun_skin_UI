@@ -1,0 +1,272 @@
+[gd_scene load_steps=27 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/common_input.png.tres" id="126"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_green.png.tres" id="131"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/common_chat_panel.png.tres" id="132"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_next.png.tres" id="133"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1"]
+texture = ExtResource("133")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2"]
+texture = ExtResource("133")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
+texture = ExtResource("133")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
+texture = ExtResource("133")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5"]
+texture = ExtResource("131")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6"]
+texture = ExtResource("131")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7"]
+texture = ExtResource("131")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8"]
+texture = ExtResource("131")
+
+[sub_resource type="LabelSettings" id="LabelSettings_9"]
+font = ExtResource("2")
+font_size = 27
+font_color = Color(0, 0.3451, 0.070588, 1)
+shadow_size = 1
+shadow_color = Color(0.52941, 0.87059, 0.31373, 1)
+shadow_offset = Vector2(2.0, 2.0)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_10"]
+texture = ExtResource("131")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_11"]
+texture = ExtResource("131")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_12"]
+texture = ExtResource("131")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_13"]
+texture = ExtResource("131")
+
+[sub_resource type="LabelSettings" id="LabelSettings_14"]
+font = ExtResource("2")
+font_size = 27
+font_color = Color(0, 0.3451, 0.070588, 1)
+shadow_size = 1
+shadow_color = Color(0.52941, 0.87059, 0.31373, 1)
+shadow_offset = Vector2(2.0, 2.0)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_15"]
+texture = ExtResource("131")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_16"]
+texture = ExtResource("131")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_17"]
+texture = ExtResource("131")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_18"]
+texture = ExtResource("131")
+
+[sub_resource type="LabelSettings" id="LabelSettings_19"]
+font = ExtResource("2")
+font_size = 27
+font_color = Color(0, 0.3451, 0.070588, 1)
+shadow_size = 1
+shadow_color = Color(0.52941, 0.87059, 0.31373, 1)
+shadow_offset = Vector2(2.0, 2.0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_20"]
+font = ExtResource("9")
+font_size = 30
+font_color = Color(0.98824, 0.80784, 0, 1)
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_imgBgr" type="NinePatchRect" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -250
+offset_right = 250
+offset_top = -250
+offset_bottom = 250
+pivot_offset = Vector2(250.0, 250.0)
+texture = ExtResource("132")
+mouse_filter = 2
+
+[node name="_imgBgrChatText" type="TextureRect" parent="_imgBgr"]
+anchor_left = 0.07
+anchor_right = 0.67
+anchor_top = 0.04585
+anchor_bottom = 0.17915
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(150.0, 33.325)
+texture = ExtResource("126")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_btnChat" type="Button" parent="_imgBgr"]
+anchor_left = 0.7014
+anchor_right = 1.0014
+anchor_top = 0.00605
+anchor_bottom = 0.21715
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(75.0, 52.775)
+theme_override_styles/normal = SubResource("StyleBoxTexture_1")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_2")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_3")
+theme_override_styles/hover = SubResource("StyleBoxTexture_4")
+mouse_filter = 0
+scale = Vector2(0.6, 0.6)
+
+[node name="_btnTextC" type="Button" parent="_imgBgr"]
+anchor_left = -0.0478
+anchor_right = 0.3878
+anchor_top = 0.215
+anchor_bottom = 0.385
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(108.9, 42.5)
+theme_override_styles/normal = SubResource("StyleBoxTexture_5")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_6")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_7")
+theme_override_styles/hover = SubResource("StyleBoxTexture_8")
+mouse_filter = 0
+scale = Vector2(0.75, 0.75)
+
+[node name="_labelTextC" type="Label" parent="_imgBgr/_btnTextC"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.4
+anchor_bottom = 0.4
+offset_left = -59.5
+offset_right = 59.5
+offset_top = -19
+offset_bottom = 19
+pivot_offset = Vector2(59.5, 19.0)
+text = "Text Label"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_9")
+mouse_filter = 2
+
+[node name="_btnEmo" type="Button" parent="_imgBgr"]
+anchor_left = 0.2822
+anchor_right = 0.7178
+anchor_top = 0.215
+anchor_bottom = 0.385
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(108.9, 42.5)
+theme_override_styles/normal = SubResource("StyleBoxTexture_10")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_11")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_12")
+theme_override_styles/hover = SubResource("StyleBoxTexture_13")
+mouse_filter = 0
+scale = Vector2(0.75, 0.75)
+
+[node name="_labelEmo" type="Label" parent="_imgBgr/_btnEmo"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.4
+anchor_bottom = 0.4
+offset_left = -59.5
+offset_right = 59.5
+offset_top = -19
+offset_bottom = 19
+pivot_offset = Vector2(59.5, 19.0)
+text = "Text Label"
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_14")
+mouse_filter = 2
+
+[node name="_btnPersonalRecord" type="Button" parent="_imgBgr"]
+anchor_left = 0.6122
+anchor_right = 1.0478
+anchor_top = 0.215
+anchor_bottom = 0.385
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(108.9, 42.5)
+theme_override_styles/normal = SubResource("StyleBoxTexture_15")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_16")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_17")
+theme_override_styles/hover = SubResource("StyleBoxTexture_18")
+mouse_filter = 0
+scale = Vector2(0.75, 0.75)
+
+[node name="_labelPersonalRecord" type="Label" parent="_imgBgr/_btnPersonalRecord"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.4
+anchor_bottom = 0.4
+offset_left = -59.5
+offset_right = 59.5
+offset_top = -19
+offset_bottom = 19
+pivot_offset = Vector2(59.5, 19.0)
+text = "Text Label"
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_19")
+mouse_filter = 2
+
+[node name="_scrollViewTitle" type="ScrollContainer" parent="_imgBgr"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.35
+anchor_bottom = 0.35
+offset_left = -247.5
+offset_right = 247.5
+offset_top = -0
+offset_bottom = 318
+pivot_offset = Vector2(247.5, 0.0)
+clip_contents = true
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 1
+mouse_filter = 0
+visible = false
+
+[node name="_txtNoTitle" type="Label" parent="_imgBgr"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.6
+anchor_bottom = 0.6
+offset_left = -213
+offset_right = 213
+offset_top = -23
+offset_bottom = 23
+pivot_offset = Vector2(213.0, 23.0)
+text = "Ban chua co danh hieu nao het :(("
+horizontal_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_20")
+mouse_filter = 2
+visible = false

@@ -1,0 +1,206 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/gift-voucher/voucher_container.png.tres" id="1974"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/gift-voucher/voucher_frame_time.png.tres" id="1975"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/gift-voucher/voucher_standard.png.tres" id="1976"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/gift-voucher/voucher_frame_bonus.png.tres" id="1977"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/gift-voucher/voucher_icon_check.png.tres" id="1978"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/event15_icon_gojo.png.tres" id="1979"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font = ExtResource("9")
+font_size = 22
+outline_size = 1
+outline_color = Color(0, 0.32157, 0.63922, 1)
+shadow_size = 1
+shadow_color = Color(0, 0.32157, 0.63922, 1)
+shadow_offset = Vector2(1.0, 1.0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3"]
+font = ExtResource("9")
+font_size = 22
+font_color = Color(0.031373, 0.27059, 0.031373, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_4"]
+font = ExtResource("9")
+font_size = 40
+font_color = Color(1, 1, 0, 1)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_pnl" type="Panel" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -133.5
+offset_right = 133.5
+offset_top = -66.5
+offset_bottom = 66.5
+pivot_offset = Vector2(133.5, 66.5)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 0
+
+[node name="_imgGlow" type="TextureRect" parent="_pnl"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -133.5
+offset_right = 133.5
+offset_top = -66.5
+offset_bottom = 66.5
+pivot_offset = Vector2(133.5, 66.5)
+texture = ExtResource("1974")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="_imgFrameTime" type="TextureRect" parent="_pnl"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 3.3636
+offset_right = 230.364
+offset_top = -67.6303
+offset_bottom = -1.6303
+pivot_offset = Vector2(113.5, 33.0)
+texture = ExtResource("1975")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtRemainTime" type="Label" parent="_pnl/_imgFrameTime"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.6667
+anchor_bottom = 0.6667
+offset_left = -56
+offset_right = 56
+offset_top = -16.5
+offset_bottom = 16.5
+pivot_offset = Vector2(56.0, 16.5)
+text = "Còn 22d 11h"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_2")
+mouse_filter = 2
+
+[node name="_imgVoucher" type="TextureRect" parent="_pnl"]
+anchor_left = 0.5075
+anchor_right = 0.5075
+anchor_top = 0.4023
+anchor_bottom = 0.4023
+offset_left = -123.5
+offset_right = 123.5
+offset_top = -46.5
+offset_bottom = 46.5
+pivot_offset = Vector2(123.5, 46.5)
+texture = ExtResource("1976")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtDescription" type="Label" parent="_pnl/_imgVoucher"]
+anchor_left = 0.5044
+anchor_right = 0.5044
+anchor_top = 0.7448
+anchor_bottom = 0.7448
+offset_left = 0
+offset_right = 109
+offset_top = -15.5
+offset_bottom = 15.5
+pivot_offset = Vector2(0.0, 15.5)
+metadata/html_text = true
+vertical_alignment = 1
+grow_horizontal = 1
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_3")
+mouse_filter = 2
+
+[node name="_imgBonusContainer" type="TextureRect" parent="_pnl/_imgVoucher"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 124.618
+offset_right = 231.618
+offset_top = -86.4876
+offset_bottom = -35.4876
+pivot_offset = Vector2(53.5, 25.5)
+texture = ExtResource("1977")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtBonus" type="Label" parent="_pnl/_imgVoucher/_imgBonusContainer"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.4108
+anchor_bottom = 0.4108
+offset_left = -46.5
+offset_right = 46.5
+offset_top = -28
+offset_bottom = 28
+pivot_offset = Vector2(46.5, 28.0)
+text = "+15%"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_4")
+mouse_filter = 2
+
+[node name="_imgCheck" type="TextureRect" parent="_pnl/_imgVoucher"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 227.506
+offset_right = 265.506
+offset_top = -110.261
+offset_bottom = -72.2608
+pivot_offset = Vector2(19.0, 19.0)
+texture = ExtResource("1978")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="_imgIconShopType" type="TextureRect" parent="_pnl/_imgVoucher"]
+anchor_left = 0.2209
+anchor_right = 0.2209
+anchor_top = 0.4
+anchor_bottom = 0.4
+offset_left = -50
+offset_right = 50
+offset_top = -50
+offset_bottom = 50
+pivot_offset = Vector2(50.0, 50.0)
+texture = ExtResource("1979")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgMask" type="TextureRect" parent="_pnl"]
+anchor_left = 0.4949
+anchor_right = 0.4949
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -135
+offset_right = 135
+offset_top = -63.5
+offset_bottom = 63.5
+pivot_offset = Vector2(135.0, 63.5)
+texture = ExtResource("1974")
+expand_mode = 1
+modulate = Color(0, 0, 0, 0.48627)
+mouse_filter = 2
+visible = false
+scale = Vector2(0.94, 0.94)

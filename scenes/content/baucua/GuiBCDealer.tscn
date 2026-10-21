@@ -1,0 +1,115 @@
+[gd_scene load_steps=1 format=3]
+
+[node name="Layer" type="Control"]
+offset_right = 1
+offset_bottom = 1
+mouse_filter = 2
+
+[node name="image_RootNode" type="TextureRect" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -0.5
+offset_right = 0.5
+offset_top = -0.5
+offset_bottom = 0.5
+pivot_offset = Vector2(0.5, 0.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="image_DiskShadow" type="TextureRect" parent="image_RootNode"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -226
+offset_right = 226
+offset_top = -402.6
+offset_bottom = 201.4
+pivot_offset = Vector2(226.0, 392.6)
+expand_mode = 1
+modulate = Color(0, 0, 0, 0.2902)
+mouse_filter = 2
+
+[node name="image_Disk" type="TextureRect" parent="image_RootNode"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -226
+offset_right = 226
+offset_top = -416.6
+offset_bottom = 187.4
+pivot_offset = Vector2(226.0, 392.6)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="image_Result00" type="TextureRect" parent="image_RootNode/image_Disk"]
+anchor_left = 0.5855
+anchor_right = 0.5855
+anchor_top = 0.6067
+anchor_bottom = 0.6067
+offset_left = -45.5
+offset_right = 45.5
+offset_top = -49.5
+offset_bottom = 49.5
+pivot_offset = Vector2(45.5, 49.5)
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.8, 0.8)
+
+[node name="image_Result01" type="TextureRect" parent="image_RootNode/image_Disk"]
+anchor_left = 0.4079
+anchor_right = 0.4079
+anchor_top = 0.6121
+anchor_bottom = 0.6121
+offset_left = -50
+offset_right = 50
+offset_top = -55.5
+offset_bottom = 55.5
+pivot_offset = Vector2(50.0, 55.5)
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.8, 0.8)
+
+[node name="image_Result02" type="TextureRect" parent="image_RootNode/image_Disk"]
+anchor_left = 0.5043
+anchor_right = 0.5043
+anchor_top = 0.7154
+anchor_bottom = 0.7154
+offset_left = -50.5
+offset_right = 50.5
+offset_top = -57
+offset_bottom = 57
+pivot_offset = Vector2(50.5, 57.0)
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.8, 0.8)
+
+[node name="image_BoxShadow" type="TextureRect" parent="image_RootNode"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -226
+offset_right = 226
+offset_top = -400.2
+offset_bottom = 203.8
+pivot_offset = Vector2(226.0, 483.20000000000005)
+expand_mode = 1
+modulate = Color(0, 0, 0, 0.2902)
+mouse_filter = 2
+
+[node name="image_Box" type="TextureRect" parent="image_RootNode"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -226
+offset_right = 226
+offset_top = -416.6
+offset_bottom = 187.4
+pivot_offset = Vector2(226.0, 392.6)
+expand_mode = 1
+mouse_filter = 2

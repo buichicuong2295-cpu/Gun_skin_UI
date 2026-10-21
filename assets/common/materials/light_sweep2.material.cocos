@@ -1,0 +1,19 @@
+material ck
+{
+    technique light_sweep2
+    {
+        pass 0
+        {
+            shader
+            {
+                vertexShader = res/shaders/BaseVsh.vsh
+                fragmentShader = res/shaders/LightSweep2.fsh
+                    // Custom uniforms
+                    u_pivot = 1.0
+                    u_angle = 60.0
+                    u_width = 1.0
+                    u_bright = 0.7
+            }
+        }
+    }
+}

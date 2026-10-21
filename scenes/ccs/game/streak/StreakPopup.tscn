@@ -1,0 +1,178 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/btn_inventory.png.tres" id="708"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/member-ship-0/btn_close_toon.png.tres" id="2447"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/BG.png" id="3145"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/streak/StreakCharacterWidget.tscn" id="3146"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/streak/daily-reward/StreakDailyQuestWidget.tscn" id="3147"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/vip/VipDailyGiftBox.tscn" id="3148"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/streak/StreakMilestoneLayout.tscn" id="3149"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-1-vn/streak.png.tres" id="3150"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/streak/StreakRestorePopup.tscn" id="3151"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/streak/StreakLostPopup.tscn" id="3152"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2"]
+bg_color = Color(1, 1, 1, 0)
+
+[node name="Layer" type="Control"]
+offset_right = 640
+offset_bottom = 1136
+mouse_filter = 2
+
+[node name="_layoutPopup" type="Panel" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -320
+offset_right = 320
+offset_top = -568
+offset_bottom = 568
+pivot_offset = Vector2(320.0, 568.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 2
+
+[node name="_layoutTouch" type="Panel" parent="_layoutPopup"]
+anchor_left = 0.05435
+anchor_right = 0.94565
+anchor_top = 0.1416
+anchor_bottom = 0.9313
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(285.216, 897.0992)
+theme_override_styles/panel = SubResource("StyleBoxFlat_2")
+mouse_filter = 0
+
+[node name="_imgBackgroundOcean" type="NinePatchRect" parent="_layoutPopup"]
+anchor_left = 0.2586
+anchor_right = 0.7414
+anchor_top = 0.20535
+anchor_bottom = 0.49585
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(154.496, 165.004)
+texture = ExtResource("3145")
+modulate = Color(0.36078, 0.72157, 1, 1)
+mouse_filter = 2
+scale = Vector2(2, 2)
+
+[node name="_mainCharacterWidget" parent="_layoutPopup" instance=ExtResource("3146")]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.1637
+anchor_bottom = 0.1637
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_questWidget" parent="_layoutPopup" instance=ExtResource("3147")]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.355
+anchor_bottom = 0.355
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_vipDailyGift" parent="_layoutPopup" instance=ExtResource("3148")]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -222.99
+offset_bottom = -222.99
+mouse_filter = 2
+
+[node name="_milestoneLayout" parent="_layoutPopup" instance=ExtResource("3149")]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.55
+anchor_bottom = 0.55
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_btnClose" type="TextureButton" parent="_layoutPopup"]
+anchor_left = 0.9074
+anchor_right = 0.9074
+anchor_top = 0.0695
+anchor_bottom = 0.0695
+offset_left = -29.5
+offset_right = 29.5
+offset_top = -29.5
+offset_bottom = 29.5
+pivot_offset = Vector2(29.5, 29.5)
+texture_normal = ExtResource("2447")
+texture_pressed = ExtResource("2447")
+texture_disabled = ExtResource("2447")
+ignore_texture_size = true
+stretch_mode = 0
+mouse_filter = 0
+scale = Vector2(1.4, 1.4)
+
+[node name="_imgTitle" type="TextureRect" parent="_layoutPopup"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0
+anchor_bottom = 0
+offset_left = 10.9734
+offset_right = 330.973
+offset_top = 35.27
+offset_bottom = 144.27
+pivot_offset = Vector2(0.0, 54.5)
+texture = ExtResource("3150")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_restoreLayout" parent="_layoutPopup" instance=ExtResource("3151")]
+anchor_left = 0.4984
+anchor_right = 0.4984
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -727
+offset_bottom = -727
+mouse_filter = 2
+
+[node name="_lostLayout" parent="_layoutPopup" instance=ExtResource("3152")]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -594.54
+offset_bottom = -594.54
+mouse_filter = 2
+visible = false
+
+[node name="_imgInventory" type="TextureRect" parent="_layoutPopup"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 546.838
+offset_right = 637.838
+offset_top = -877.798
+offset_bottom = -786.798
+pivot_offset = Vector2(45.5, 45.5)
+texture = ExtResource("708")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.6, 0.6)

@@ -1,0 +1,62 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/icon_tracker.png.tres" id="745"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font = ExtResource("2")
+font_size = 22
+outline_size = 6
+outline_color = Color(0.16078, 0.24706, 0.38431, 1)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_root" type="Panel" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -36.9736
+offset_right = 36.9736
+offset_top = -43.975
+offset_bottom = 43.975
+pivot_offset = Vector2(36.97365, 43.975)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 0
+
+[node name="_txtGiftLabel" type="Label" parent="_root"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -38
+offset_right = 38
+offset_top = -30.6517
+offset_bottom = 4.3483
+pivot_offset = Vector2(38.0, 17.5)
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+label_settings = SubResource("LabelSettings_2")
+mouse_filter = 2
+
+[node name="_imgGiftIcon" type="TextureRect" parent="_root"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -30
+offset_right = 30
+offset_top = -85.7212
+offset_bottom = -25.7212
+pivot_offset = Vector2(30.0, 30.0)
+texture = ExtResource("745")
+expand_mode = 1
+mouse_filter = 2

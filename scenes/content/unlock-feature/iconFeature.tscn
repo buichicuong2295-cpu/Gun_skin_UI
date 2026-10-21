@@ -1,0 +1,61 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/glow/wheel_eff_congrate2.png.tres" id="135"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/InviteFriend_Button.png.tres" id="3219"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1"]
+font = ExtResource("2")
+font_size = 21
+font_color = Color(0.039216, 0.32549, 0.46667, 1)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_imgLight" type="TextureRect" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -101
+offset_right = 101
+offset_top = -99.5
+offset_bottom = 99.5
+pivot_offset = Vector2(101.0, 99.5)
+texture = ExtResource("135")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtName" type="Label" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -79.9597
+offset_right = 77.0403
+offset_top = 42.0952
+offset_bottom = 71.0952
+pivot_offset = Vector2(78.5, 14.5)
+text = "Ngôi sao hy vọng"
+horizontal_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_1")
+mouse_filter = 2
+
+[node name="_imgIcon" type="TextureRect" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -36.8664
+offset_right = 35.1336
+offset_top = -40.5996
+offset_bottom = 40.4004
+pivot_offset = Vector2(36.0, 40.5)
+texture = ExtResource("3219")
+expand_mode = 1
+mouse_filter = 2

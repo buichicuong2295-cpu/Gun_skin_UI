@@ -1,0 +1,527 @@
+[gd_scene load_steps=22 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_calendar.png.tres" id="3123"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3"]
+font = ExtResource("2")
+font_size = 60
+font_color = Color(1, 0.99216, 0, 1)
+outline_size = 15
+outline_color = Color(0.9451, 0.32549, 0.043137, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_4"]
+font = ExtResource("2")
+font_size = 60
+font_color = Color(1, 0.99608, 0.25882, 1)
+outline_size = 15
+outline_color = Color(0.9451, 0.32549, 0.043137, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_5"]
+font = ExtResource("2")
+font_size = 60
+font_color = Color(0.9451, 0.32549, 0.043137, 1)
+outline_size = 15
+outline_color = Color(0.9451, 0.32549, 0.043137, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_6"]
+font = ExtResource("9")
+font_size = 32
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_7"]
+font = ExtResource("9")
+font_size = 25
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 1
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(1.0, 1.0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_8"]
+font = ExtResource("9")
+font_size = 25
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 1
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(1.0, 1.0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_9"]
+bg_color = Color(0.58824, 0.78431, 1, 0.6)
+
+[sub_resource type="LabelSettings" id="LabelSettings_10"]
+font = ExtResource("9")
+font_size = 25
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 1
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(1.0, 1.0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_11"]
+bg_color = Color(0.58824, 0.78431, 1, 0.6)
+
+[sub_resource type="LabelSettings" id="LabelSettings_12"]
+font = ExtResource("9")
+font_size = 25
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 1
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(1.0, 1.0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_13"]
+bg_color = Color(0.58824, 0.78431, 1, 0.6)
+
+[sub_resource type="LabelSettings" id="LabelSettings_14"]
+font = ExtResource("9")
+font_size = 25
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 1
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(1.0, 1.0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_15"]
+bg_color = Color(0.58824, 0.78431, 1, 0.6)
+
+[sub_resource type="LabelSettings" id="LabelSettings_16"]
+font = ExtResource("9")
+font_size = 25
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 1
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(1.0, 1.0)
+
+[sub_resource type="Animation" id="Anim_0"]
+resource_name = "default"
+length = 0.80003
+loop_mode = 0
+step = 0.020001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("_root/_nodeStreakNumber/_pnlStreakNumber/_nodeStreakNumAnim/_txtStreakNumberNext:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.20001, 0.40002, 0.60002, 0.80003),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0, 0, 1, 1]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("_root/_nodeStreakNumber/_pnlStreakNumber/_nodeStreakNumAnim/_txtStreakNumberNext1:modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.20001, 0.50002, 0.70003, 0.80003),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [1, 1, 0, 0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("_root/_nodeStreakNumber/_pnlStreakNumber/_nodeStreakNumAnim:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.20001, 0.80003),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(54.613, 29.805), Vector2(54.613, 117.8)]
+}
+
+[sub_resource type="Animation" id="Anim_1"]
+resource_name = "StreakUp"
+length = 0.60002
+loop_mode = 0
+step = 0.020001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("_root/_nodeStreakNumber/_pnlStreakNumber/_nodeStreakNumAnim/_txtStreakNumberNext:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.20001, 0.40002, 0.60002),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0, 0, 1, 1]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("_root/_nodeStreakNumber/_pnlStreakNumber/_nodeStreakNumAnim/_txtStreakNumberNext1:modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.30001, 0.50002, 0.60002),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [1, 1, 0, 0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("_root/_nodeStreakNumber/_pnlStreakNumber/_nodeStreakNumAnim:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.60002),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(54.613, 29.805), Vector2(54.613, 117.8)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimLib_default"]
+_data = {
+"default": SubResource("Anim_0"),
+"StreakUp": SubResource("Anim_1")
+}
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_root" type="Panel" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -320
+offset_right = 320
+offset_top = -135.443
+offset_bottom = 135.443
+pivot_offset = Vector2(320.0, 135.44275)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 2
+
+[node name="_spineCharacter" type="Control" parent="_root"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 460
+offset_right = 460
+offset_top = -40
+offset_bottom = -40
+mouse_filter = 2
+
+[node name="_nodeStreakNumber" type="Control" parent="_root"]
+anchor_left = 0.2281
+anchor_right = 0.2281
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -105.933
+offset_bottom = -105.933
+mouse_filter = 2
+
+[node name="_imgStreakNumberBg" type="NinePatchRect" parent="_root/_nodeStreakNumber"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -68
+offset_right = 68
+offset_top = -56.5
+offset_bottom = 56.5
+pivot_offset = Vector2(68.0, 56.5)
+texture = ExtResource("3123")
+mouse_filter = 2
+
+[node name="_pnlStreakNumber" type="Panel" parent="_root/_nodeStreakNumber"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -47.353
+offset_right = 61.873
+offset_top = -15.3723
+offset_bottom = 52.4323
+pivot_offset = Vector2(54.613, 33.9023)
+clip_contents = true
+theme_override_styles/panel = SubResource("StyleBoxFlat_2")
+mouse_filter = 2
+metadata/skew_rad = -0.122173
+
+[node name="_nodeStreakNumAnim" type="Control" parent="_root/_nodeStreakNumber/_pnlStreakNumber"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -38
+offset_bottom = -38
+mouse_filter = 2
+
+[node name="_txtStreakNumber" type="Label" parent="_root/_nodeStreakNumber/_pnlStreakNumber/_nodeStreakNumAnim"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -49.7901
+offset_right = 49.7899
+offset_top = -47.9999
+offset_bottom = 38.0001
+pivot_offset = Vector2(49.79, 43.0)
+horizontal_alignment = 1
+clip_text = true
+label_settings = SubResource("LabelSettings_3")
+mouse_filter = 2
+
+[node name="_txtStreakNumberNext" type="Label" parent="_root/_nodeStreakNumber/_pnlStreakNumber/_nodeStreakNumAnim"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -49.7906
+offset_right = 49.7906
+offset_top = -131
+offset_bottom = -45
+pivot_offset = Vector2(49.79055, 43.0)
+horizontal_alignment = 1
+clip_text = true
+label_settings = SubResource("LabelSettings_4")
+modulate = Color(1, 1, 1, 0)
+mouse_filter = 2
+
+[node name="_txtStreakNumberNext1" type="Label" parent="_root/_nodeStreakNumber/_pnlStreakNumber/_nodeStreakNumAnim"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -49.7906
+offset_right = 49.7906
+offset_top = -131
+offset_bottom = -45
+pivot_offset = Vector2(49.79055, 43.0)
+horizontal_alignment = 1
+clip_text = true
+label_settings = SubResource("LabelSettings_5")
+mouse_filter = 2
+
+[node name="_txtStreakLabel" type="Label" parent="_root/_nodeStreakNumber"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -105.5
+offset_right = 105.5
+offset_top = 53.5
+offset_bottom = 100.5
+pivot_offset = Vector2(105.5, 23.5)
+metadata/html_text = true
+metadata/html_outline = true
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_6")
+mouse_filter = 2
+
+[node name="_nodeCheat" type="Control" parent="_root/_nodeStreakNumber"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 172.446
+offset_right = 172.446
+offset_top = -95.1261
+offset_bottom = -95.1261
+mouse_filter = 2
+scale = Vector2(1.2, 1.2)
+
+[node name="_checkBoxCheat" type="CheckBox" parent="_root/_nodeStreakNumber/_nodeCheat"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -10
+offset_right = 10
+offset_top = -10
+offset_bottom = 10
+pivot_offset = Vector2(10.0, 10.0)
+mouse_filter = 0
+
+[node name="_nodeCheatContent" type="Control" parent="_root/_nodeStreakNumber/_nodeCheat"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -0.6882
+offset_right = -0.6882
+offset_top = 49.36
+offset_bottom = 49.36
+mouse_filter = 2
+
+[node name="_txtCheatClaimedDay" type="Label" parent="_root/_nodeStreakNumber/_nodeCheat/_nodeCheatContent"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -21.5
+offset_right = 21.5
+offset_top = -34.5
+offset_bottom = 2.5
+pivot_offset = Vector2(21.5, 18.5)
+text = "000"
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_7")
+mouse_filter = 2
+
+[node name="_txtCheatStreak" type="Label" parent="_root/_nodeStreakNumber/_nodeCheat/_nodeCheatContent"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -21.5
+offset_right = 21.5
+offset_top = -4.5
+offset_bottom = 32.5
+pivot_offset = Vector2(21.5, 18.5)
+text = "000"
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_8")
+mouse_filter = 2
+
+[node name="_layoutAdd" type="Panel" parent="_root/_nodeStreakNumber/_nodeCheat/_nodeCheatContent"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 25.5809
+offset_right = 55.5809
+offset_top = -15
+offset_bottom = 15
+pivot_offset = Vector2(15.0, 15.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_9")
+mouse_filter = 0
+
+[node name="_txtAdd" type="Label" parent="_root/_nodeStreakNumber/_nodeCheat/_nodeCheatContent/_layoutAdd"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.43
+anchor_bottom = 0.43
+offset_left = -9
+offset_right = 9
+offset_top = -18.5
+offset_bottom = 18.5
+pivot_offset = Vector2(9.0, 18.5)
+text = "+"
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_10")
+mouse_filter = 2
+
+[node name="_layoutAdd2" type="Panel" parent="_root/_nodeStreakNumber/_nodeCheat/_nodeCheatContent"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 57.4754
+offset_right = 87.4754
+offset_top = -15
+offset_bottom = 15
+pivot_offset = Vector2(15.0, 15.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_11")
+mouse_filter = 0
+
+[node name="_txtAdd" type="Label" parent="_root/_nodeStreakNumber/_nodeCheat/_nodeCheatContent/_layoutAdd2"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.43
+anchor_bottom = 0.43
+offset_left = -16
+offset_right = 16
+offset_top = -18.5
+offset_bottom = 18.5
+pivot_offset = Vector2(16.0, 18.5)
+text = "++"
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_12")
+mouse_filter = 2
+
+[node name="_layoutMinus" type="Panel" parent="_root/_nodeStreakNumber/_nodeCheat/_nodeCheatContent"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -53.1642
+offset_right = -23.1642
+offset_top = -15
+offset_bottom = 15
+pivot_offset = Vector2(15.0, 15.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_13")
+mouse_filter = 0
+
+[node name="_txtMinus" type="Label" parent="_root/_nodeStreakNumber/_nodeCheat/_nodeCheatContent/_layoutMinus"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.34
+anchor_bottom = 0.34
+offset_left = -6
+offset_right = 6
+offset_top = -18.5
+offset_bottom = 18.5
+pivot_offset = Vector2(6.0, 18.5)
+text = "-"
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_14")
+mouse_filter = 2
+
+[node name="_layoutMinus2" type="Panel" parent="_root/_nodeStreakNumber/_nodeCheat/_nodeCheatContent"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -87.4877
+offset_right = -57.4877
+offset_top = -15
+offset_bottom = 15
+pivot_offset = Vector2(15.0, 15.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_15")
+mouse_filter = 0
+
+[node name="_txtMinus" type="Label" parent="_root/_nodeStreakNumber/_nodeCheat/_nodeCheatContent/_layoutMinus2"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.34
+anchor_bottom = 0.34
+offset_left = -10
+offset_right = 10
+offset_top = -18.5
+offset_bottom = 18.5
+pivot_offset = Vector2(10.0, 18.5)
+text = "--"
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_16")
+mouse_filter = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimLib_default")
+}

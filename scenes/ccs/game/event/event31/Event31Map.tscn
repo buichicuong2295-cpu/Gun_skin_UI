@@ -1,0 +1,97 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/line_red.png.tres" id="1609"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/event/event31/Event31Character.tscn" id="1610"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2"]
+bg_color = Color(1, 1, 1, 0)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_panelContainer" type="Panel" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -320
+offset_right = 320
+offset_top = -200
+offset_bottom = 200
+pivot_offset = Vector2(320.0, 200.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 2
+
+[node name="_panelCells" type="Panel" parent="_panelContainer"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(320.0, 200.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_2")
+mouse_filter = 2
+
+[node name="_lineCol" type="TextureRect" parent="_panelContainer"]
+anchor_left = 0.1767
+anchor_right = 0.1767
+anchor_top = 0.0264
+anchor_bottom = 0.0264
+offset_left = 0
+offset_right = 382
+offset_top = -1
+offset_bottom = 1
+pivot_offset = Vector2(0.0, 1.0)
+texture = ExtResource("1609")
+expand_mode = 1
+modulate = Color(0.10196, 0.10196, 0.10196, 1)
+mouse_filter = 2
+visible = false
+rotation = 1.570796325
+
+[node name="_lineRow" type="TextureRect" parent="_panelContainer"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 52.8347
+offset_right = 510.835
+offset_top = -370.808
+offset_bottom = -368.808
+pivot_offset = Vector2(0.0, 1.0)
+texture = ExtResource("1609")
+expand_mode = 1
+modulate = Color(0.10196, 0.10196, 0.10196, 1)
+mouse_filter = 2
+visible = false
+
+[node name="_character" parent="_panelContainer" instance=ExtResource("1610")]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1.23
+anchor_bottom = 1.23
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_characterTo" type="Control" parent="_panelContainer"]
+anchor_left = 0.3
+anchor_right = 0.3
+anchor_top = -0.1856
+anchor_bottom = -0.1856
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2

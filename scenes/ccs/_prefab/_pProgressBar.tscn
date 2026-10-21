@@ -1,0 +1,78 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/ui_progress_bar_bg_small.png.tres" id="4"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/ui_progress_bar_full_small.png.tres" id="5"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font = ExtResource("2")
+font_size = 20
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_layoutProgress" type="Panel" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -56.5
+offset_right = 56.5
+offset_top = -19.078
+offset_bottom = 19.078
+pivot_offset = Vector2(56.5, 19.07795)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 2
+
+[node name="_imgProgressBg" type="NinePatchRect" parent="_layoutProgress"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0.2248
+anchor_bottom = 0.7752
+offset_left = 0
+offset_right = 113
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(0.0, 10.5)
+texture = ExtResource("4")
+mouse_filter = 2
+
+[node name="_progressBar" type="TextureProgressBar" parent="_layoutProgress"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 0
+offset_right = 109
+offset_top = -8
+offset_bottom = 8
+pivot_offset = Vector2(0.0, 8.0)
+texture_progress = ExtResource("5")
+min_value = 0
+max_value = 100
+value = 44.0
+nine_patch_stretch = true
+mouse_filter = 2
+
+[node name="_txtProgress" type="Label" parent="_layoutProgress"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -14
+offset_right = 14
+offset_top = -14
+offset_bottom = 14
+pivot_offset = Vector2(14.0, 14.0)
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_2")
+mouse_filter = 2

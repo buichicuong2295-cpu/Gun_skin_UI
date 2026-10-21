@@ -1,0 +1,286 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/cc_hint_board_2.png.tres" id="257"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/card_collection_back.png.tres" id="258"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/cc_hint_arrow.png.tres" id="259"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/cc_hint_board.png.tres" id="260"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/card_collection_back_vip.png.tres" id="261"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3"]
+font = ExtResource("2")
+font_size = 18
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_4"]
+font = ExtResource("2")
+font_size = 24
+font_color = Color(1, 0.32941, 0.32941, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_5"]
+font = ExtResource("2")
+font_size = 18
+
+[sub_resource type="LabelSettings" id="LabelSettings_6"]
+font = ExtResource("2")
+font_size = 28
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Animation" id="Anim_0"]
+resource_name = "default"
+length = 0.16667
+loop_mode = 0
+step = 0.016667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("_root/_layoutContent:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.033333, 0.066667, 0.1, 0.13333, 0.16667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-126, -242.41), Vector2(-206, -242.41), Vector2(-46, -242.41), Vector2(-126, 11.41), Vector2(-206, 12.41), Vector2(-46, 12.409)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("_root/_layoutContent:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("_root/_imgArrow:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.066667, 0.1, 0.13333, 0.16667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-14, -20), Vector2(-14, -20), Vector2(-14, -20), Vector2(-14, -20), Vector2(-14, -20)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("_root/_imgArrow:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.033333, 0.066667, 0.1, 0.13333, 0.16667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1), Vector2(1, 1), Vector2(1, -1), Vector2(1, -1), Vector2(1, -1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimLib_default"]
+_data = {
+"default": SubResource("Anim_0")
+}
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_root" type="Control" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_layoutContent" type="Panel" parent="_root"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -126
+offset_right = 126
+offset_top = -242.41
+offset_bottom = -12.4101
+pivot_offset = Vector2(126.0, 115.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 2
+
+[node name="_layoutInnerContent" type="Panel" parent="_root/_layoutContent"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(126.0, 115.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_2")
+mouse_filter = 2
+
+[node name="_imgBg" type="NinePatchRect" parent="_root/_layoutContent/_layoutInnerContent"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -126.055
+offset_right = 126.055
+offset_top = -114.716
+offset_bottom = 114.716
+pivot_offset = Vector2(126.055, 114.7163)
+texture = ExtResource("257")
+mouse_filter = 2
+
+[node name="_imgContentBg" type="NinePatchRect" parent="_root/_layoutContent/_layoutInnerContent/_imgBg"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.6151
+anchor_bottom = 0.6151
+offset_left = -114.624
+offset_right = 114.624
+offset_top = -78.2399
+offset_bottom = 78.2399
+pivot_offset = Vector2(114.6236, 78.23995)
+texture = ExtResource("260")
+mouse_filter = 2
+
+[node name="_imgCardVip" type="TextureRect" parent="_root/_layoutContent/_layoutInnerContent/_imgBg"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -79
+offset_right = 79
+offset_top = -177.534
+offset_bottom = 30.4658
+pivot_offset = Vector2(79.0, 104.0)
+texture = ExtResource("261")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.33, 0.33)
+
+[node name="_txtOpened" type="Label" parent="_root/_layoutContent/_layoutInnerContent/_imgBg"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -47.5
+offset_right = 47.5
+offset_top = -39.5
+offset_bottom = -12.5
+pivot_offset = Vector2(47.5, 13.5)
+text = "Đã mở: 5/10"
+metadata/html_text = true
+metadata/html_outline = true
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_3")
+mouse_filter = 2
+
+[node name="_txtItemName" type="Label" parent="_root/_layoutContent/_layoutInnerContent"]
+anchor_left = 0.3683
+anchor_right = 0.3683
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -76.5397
+offset_right = 76.5397
+offset_top = -218.209
+offset_bottom = -169.027
+pivot_offset = Vector2(76.53975, 24.5912)
+text = "HOP HIEM:"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+autowrap_mode = 3
+label_settings = SubResource("LabelSettings_4")
+mouse_filter = 2
+
+[node name="_imgCard" type="TextureRect" parent="_root/_layoutContent/_layoutInnerContent"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 113.55
+offset_right = 271.55
+offset_top = -298.817
+offset_bottom = -93.8169
+pivot_offset = Vector2(79.0, 102.5)
+texture = ExtResource("258")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.25, 0.25)
+
+[node name="_txtDescription" type="Label" parent="_root/_layoutContent/_layoutInnerContent"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -111.115
+offset_right = 111.115
+offset_top = -160.548
+offset_bottom = -108.454
+pivot_offset = Vector2(111.1148, 26.04715)
+metadata/html_text = true
+metadata/html_wrap = true
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+autowrap_mode = 3
+label_settings = SubResource("LabelSettings_5")
+mouse_filter = 2
+
+[node name="_txtCardAmoount" type="Label" parent="_root/_layoutContent/_layoutInnerContent"]
+anchor_left = 0.8547
+anchor_right = 0.8547
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -16.5
+offset_right = 16.5
+offset_top = -205.346
+offset_bottom = -162.346
+pivot_offset = Vector2(16.5, 21.5)
+metadata/html_text = true
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_6")
+mouse_filter = 2
+
+[node name="_imgArrow" type="NinePatchRect" parent="_root"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -14
+offset_right = 14
+offset_top = -20
+offset_bottom = -0
+pivot_offset = Vector2(14.0, 20.0)
+texture = ExtResource("259")
+mouse_filter = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimLib_default")
+}

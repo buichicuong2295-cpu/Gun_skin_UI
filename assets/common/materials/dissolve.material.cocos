@@ -1,0 +1,15 @@
+material ck
+{
+    technique dissolve
+    {
+        pass 0
+        {
+            shader 
+            {
+                vertexShader = res/shaders/BaseVsh.vsh
+                fragmentShader = res/shaders/Dissolve.fsh
+                u_dissolveAmount = 0.0
+            }
+        }
+    }
+}

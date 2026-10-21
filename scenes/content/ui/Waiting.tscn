@@ -1,0 +1,33 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="3306"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1"]
+font = ExtResource("3306")
+font_size = 50
+outline_size = 9
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="txtTitle" type="Label" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -78
+offset_right = 78
+offset_top = -38
+offset_bottom = 38
+pivot_offset = Vector2(78.0, 38.0)
+text = "Waiting"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_1")
+mouse_filter = 2

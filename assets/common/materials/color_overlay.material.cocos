@@ -1,0 +1,16 @@
+material ck
+{
+    technique color_overlay
+    {
+        pass 0
+        {
+            shader
+            {
+                vertexShader = res/shaders/BaseVsh.vsh
+                fragmentShader = res/shaders/ColorOverlay.fsh
+                u_overlayColor = 1.0, 0.0, 0.0, 0.5
+                u_blendMode = 0.0
+            }
+        }
+    }
+}

@@ -1,0 +1,194 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/common_gold.png.tres" id="43"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/Progress_01_BG.png.tres" id="791"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/Progress_01_Percent.png.tres" id="792"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event27-galaxy/event27_chest_20405.png.tres" id="1376"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_aura_violet.png.tres" id="1377"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font = ExtResource("9")
+font_size = 23
+outline_size = 1
+outline_color = Color(0.36471, 0.031373, 0.031373, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3"]
+font = ExtResource("9")
+font_size = 30
+font_color = Color(1, 1, 0, 1)
+outline_size = 6
+outline_color = Color(0.36471, 0.031373, 0.031373, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_4"]
+font = ExtResource("9")
+font_size = 28
+outline_size = 6
+outline_color = Color(0.36471, 0.031373, 0.031373, 1)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_container" type="Panel" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -80
+offset_right = 80
+offset_top = -105
+offset_bottom = -0
+pivot_offset = Vector2(80.0, 105.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 2
+
+[node name="_imgBgProgress" type="TextureRect" parent="_container"]
+anchor_left = 0.4899
+anchor_right = 0.4899
+anchor_top = 0.5468
+anchor_bottom = 0.5468
+offset_left = -61
+offset_right = 61
+offset_top = -13.5
+offset_bottom = 13.5
+pivot_offset = Vector2(61.0, 13.5)
+texture = ExtResource("791")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.8, 1)
+
+[node name="_progress" type="TextureProgressBar" parent="_container"]
+anchor_left = 0.4898
+anchor_right = 0.4898
+anchor_top = 0.5413
+anchor_bottom = 0.5413
+offset_left = -61
+offset_right = 61
+offset_top = -12.5
+offset_bottom = 12.5
+pivot_offset = Vector2(61.0, 12.5)
+texture_progress = ExtResource("792")
+min_value = 0
+max_value = 100
+value = 68.0
+nine_patch_stretch = true
+mouse_filter = 2
+scale = Vector2(0.8, 1)
+
+[node name="_imgChest" type="TextureRect" parent="_container"]
+anchor_left = 0.1836
+anchor_right = 0.1836
+anchor_top = 0.5259
+anchor_bottom = 0.5259
+offset_left = -34.5
+offset_right = 34.5
+offset_top = -29.5
+offset_bottom = 29.5
+pivot_offset = Vector2(34.5, 29.5)
+texture = ExtResource("1376")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.8, 0.8)
+
+[node name="_imgGlow" type="TextureRect" parent="_container"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 94.0595
+offset_right = 182.06
+offset_top = -99.2494
+offset_bottom = -18.2494
+pivot_offset = Vector2(44.0, 40.5)
+texture = ExtResource("1377")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_labelProgress" type="Label" parent="_container"]
+anchor_left = 0.5445
+anchor_right = 0.5445
+anchor_top = 0.5283
+anchor_bottom = 0.5283
+offset_left = -40
+offset_right = 40
+offset_top = -17
+offset_bottom = 17
+pivot_offset = Vector2(40.0, 17.0)
+text = "299/300"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_2")
+mouse_filter = 2
+scale = Vector2(0.82, 1)
+
+[node name="_imgIconGift" type="TextureRect" parent="_container"]
+anchor_left = 0.8554
+anchor_right = 0.8554
+anchor_top = 0.4371
+anchor_bottom = 0.4371
+offset_left = -44.5
+offset_right = 44.5
+offset_top = -48
+offset_bottom = 48
+pivot_offset = Vector2(44.5, 48.0)
+texture = ExtResource("43")
+expand_mode = 1
+mouse_filter = 0
+scale = Vector2(0.45, 0.45)
+
+[node name="_labelAmount" type="Label" parent="_container"]
+anchor_left = 0.8568
+anchor_right = 0.8568
+anchor_top = 0.6335
+anchor_bottom = 0.6335
+offset_left = -19
+offset_right = 19
+offset_top = -23
+offset_bottom = 23
+pivot_offset = Vector2(19.0, 23.0)
+text = "5M"
+horizontal_alignment = 1
+vertical_alignment = 2
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_3")
+mouse_filter = 2
+
+[node name="_posReward" type="Control" parent="_container"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 22.2599
+offset_right = 22.2599
+offset_top = -11.4161
+offset_bottom = -11.4161
+mouse_filter = 2
+
+[node name="_labelChestPlus" type="Label" parent="_container"]
+anchor_left = 0.2019
+anchor_right = 0.2019
+anchor_top = 0.2829
+anchor_bottom = 0.2829
+offset_left = -30
+offset_right = 30
+offset_top = -21.5
+offset_bottom = 21.5
+pivot_offset = Vector2(30.0, 21.5)
+text = "+100"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_4")
+mouse_filter = 2
+visible = false
+rotation = 0.140387303553

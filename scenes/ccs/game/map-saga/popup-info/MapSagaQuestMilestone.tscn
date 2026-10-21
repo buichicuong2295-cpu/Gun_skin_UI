@@ -1,0 +1,261 @@
+[gd_scene load_steps=22 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/common_diamond.png.tres" id="912"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_green_empty.png.tres" id="1206"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/map-saga/frame_quest_map_saga.png.tres" id="2397"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_next.png.tres" id="2399"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/map-saga/quest_CatchCaThanTai.png.tres" id="2401"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/map-saga/map_saga_progress2.png.tres" id="2402"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/map-saga/map_saga_progress1.png.tres" id="2403"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1"]
+font = ExtResource("9")
+font_size = 22
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font = ExtResource("9")
+font_size = 20
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
+texture = ExtResource("1206")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
+texture = ExtResource("1206")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5"]
+texture = ExtResource("1206")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6"]
+texture = ExtResource("1206")
+
+[sub_resource type="LabelSettings" id="LabelSettings_7"]
+font = ExtResource("9")
+font_size = 20
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_8"]
+font = ExtResource("9")
+font_size = 21
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_9"]
+texture = ExtResource("2399")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_10"]
+texture = ExtResource("2399")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_11"]
+texture = ExtResource("2399")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_12"]
+texture = ExtResource("2399")
+
+[sub_resource type="LabelSettings" id="LabelSettings_13"]
+font = ExtResource("9")
+font_size = 30
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_imgMilestone" type="TextureRect" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -216
+offset_right = 216
+offset_top = -36.5
+offset_bottom = 36.5
+pivot_offset = Vector2(216.0, 36.5)
+texture = ExtResource("2397")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgIconQuest" type="TextureRect" parent="_imgMilestone"]
+anchor_left = 0.1
+anchor_right = 0.1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -29.5
+offset_right = 29.5
+offset_top = -29.5
+offset_bottom = 29.5
+pivot_offset = Vector2(29.5, 29.5)
+texture = ExtResource("2401")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtDescription" type="Label" parent="_imgMilestone"]
+anchor_left = 0.18
+anchor_right = 0.18
+anchor_top = 0.2274
+anchor_bottom = 0.2274
+offset_left = 0
+offset_right = 352.636
+offset_top = -15.5
+offset_bottom = 15.5
+pivot_offset = Vector2(0.0, 15.5)
+text = "Bắt 64 ca than tai"
+vertical_alignment = 1
+clip_text = true
+label_settings = SubResource("LabelSettings_1")
+mouse_filter = 2
+
+[node name="_imgProgressBg" type="NinePatchRect" parent="_imgMilestone"]
+anchor_left = 0.5116
+anchor_right = 0.5116
+anchor_top = 0.7
+anchor_bottom = 0.7
+offset_left = -143.469
+offset_right = 143.469
+offset_top = -12.5
+offset_bottom = 12.5
+pivot_offset = Vector2(143.4694, 12.5)
+texture = ExtResource("2402")
+mouse_filter = 2
+
+[node name="_imgProgress" type="NinePatchRect" parent="_imgMilestone/_imgProgressBg"]
+anchor_left = 0
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 0
+offset_right = 0
+offset_top = -12.5
+offset_bottom = 12.5
+pivot_offset = Vector2(0.0, 12.5)
+texture = ExtResource("2403")
+mouse_filter = 2
+
+[node name="_txtProgress" type="Label" parent="_imgMilestone/_imgProgressBg"]
+anchor_left = 0.5014
+anchor_right = 0.5014
+anchor_top = 0.4
+anchor_bottom = 0.4
+offset_left = -23.5
+offset_right = 23.5
+offset_top = -15
+offset_bottom = 15
+pivot_offset = Vector2(23.5, 15.0)
+text = "10/20"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_2")
+mouse_filter = 2
+
+[node name="_btnUnlock" type="Button" parent="_imgMilestone"]
+anchor_left = 0.9134
+anchor_right = 0.9134
+anchor_top = 0.6015
+anchor_bottom = 0.6015
+offset_left = -55
+offset_right = 55
+offset_top = -32
+offset_bottom = 32
+pivot_offset = Vector2(55.0, 32.0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_3")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_4")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_5")
+theme_override_styles/hover = SubResource("StyleBoxTexture_6")
+mouse_filter = 0
+scale = Vector2(0.95, 0.95)
+
+[node name="_txtCurrency" type="Label" parent="_imgMilestone/_btnUnlock"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.2656
+anchor_bottom = 0.2656
+offset_left = -23
+offset_right = 23
+offset_top = -15
+offset_bottom = 15
+pivot_offset = Vector2(23.0, 15.0)
+text = "1.000"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_7")
+mouse_filter = 2
+
+[node name="_imgCurrency" type="TextureRect" parent="_imgMilestone/_btnUnlock"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.6531
+anchor_bottom = 0.6531
+offset_left = -50
+offset_right = 50
+offset_top = -50
+offset_bottom = 50
+pivot_offset = Vector2(50.0, 50.0)
+texture = ExtResource("912")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.3, 0.3)
+
+[node name="_txtUnlock" type="Label" parent="_imgMilestone/_btnUnlock"]
+anchor_left = 0.4818
+anchor_right = 0.4818
+anchor_top = -0.0969
+anchor_bottom = -0.0969
+offset_left = -43.5
+offset_right = 43.5
+offset_top = -15.5
+offset_bottom = 15.5
+pivot_offset = Vector2(43.5, 15.5)
+text = "Mở nhanh"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_8")
+mouse_filter = 2
+
+[node name="_btnBuy" type="Button" parent="_imgMilestone"]
+anchor_left = 0.9227
+anchor_right = 0.9227
+anchor_top = 0.5878
+anchor_bottom = 0.5878
+offset_left = -58
+offset_right = 58
+offset_top = -47.5
+offset_bottom = 47.5
+pivot_offset = Vector2(58.0, 47.5)
+theme_override_styles/normal = SubResource("StyleBoxTexture_9")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_10")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_11")
+theme_override_styles/hover = SubResource("StyleBoxTexture_12")
+mouse_filter = 0
+visible = false
+scale = Vector2(0.5, 0.5)
+
+[node name="_txtBuy" type="Label" parent="_imgMilestone/_btnBuy"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.43
+anchor_bottom = 0.43
+offset_left = -25
+offset_right = 25
+offset_top = -22
+offset_bottom = 22
+pivot_offset = Vector2(25.0, 22.0)
+text = "Mua"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_13")
+mouse_filter = 2
+visible = false

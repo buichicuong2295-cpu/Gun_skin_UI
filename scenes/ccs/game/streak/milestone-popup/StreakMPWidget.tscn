@@ -1,0 +1,234 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/icon_tracker.png.tres" id="745"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_calendar.png.tres" id="3123"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font = ExtResource("9")
+font_size = 28
+
+[sub_resource type="LabelSettings" id="LabelSettings_3"]
+font = ExtResource("9")
+font_size = 25
+font_color = Color(0.18824, 0.6, 0.83922, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_5"]
+font = ExtResource("9")
+font_size = 27
+font_color = Color(0.50196, 0.16471, 0.098039, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_6"]
+font = ExtResource("9")
+font_size = 23
+outline_size = 6
+outline_color = Color(0.43529, 0.13725, 0.07451, 1)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_layout" type="Panel" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 292.65
+offset_top = -82.4319
+offset_bottom = 81.3289
+pivot_offset = Vector2(0.0, 81.88035)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 2
+
+[node name="_imgMilestone" type="TextureRect" parent="_layout"]
+anchor_left = 0.768
+anchor_right = 0.768
+anchor_top = 0.7465
+anchor_bottom = 0.7465
+offset_left = -111
+offset_right = 111
+offset_top = -51
+offset_bottom = 51
+pivot_offset = Vector2(111.0, 51.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_nodeItem" type="Control" parent="_layout/_imgMilestone"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -80.5699
+offset_bottom = -80.5699
+mouse_filter = 2
+
+[node name="_imgItem" type="TextureRect" parent="_layout/_imgMilestone/_nodeItem"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -88.763
+offset_right = -8.763
+offset_top = -56.1475
+offset_bottom = 23.8525
+pivot_offset = Vector2(40.0, 80.0)
+texture = ExtResource("745")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgAmount" type="NinePatchRect" parent="_layout/_imgMilestone/_nodeItem"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 2.0592
+offset_right = 93.0592
+offset_top = -25.2689
+offset_bottom = 18.7311
+pivot_offset = Vector2(45.5, 22.0)
+self_modulate = Color(1, 1, 1, 0)
+mouse_filter = 2
+
+[node name="_txtItemAmount" type="Label" parent="_layout/_imgMilestone/_nodeItem/_imgAmount"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.4
+anchor_bottom = 0.4
+offset_left = -20.5
+offset_right = 20.5
+offset_top = -19.5
+offset_bottom = 19.5
+pivot_offset = Vector2(20.5, 19.5)
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_2")
+mouse_filter = 2
+
+[node name="_nodeClaimed" type="Control" parent="_layout/_imgMilestone"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_imgClaimed" type="TextureRect" parent="_layout/_imgMilestone/_nodeClaimed"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -61.5
+offset_right = 61.5
+offset_top = -1.14
+offset_bottom = 38.86
+pivot_offset = Vector2(61.5, 20.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtClaimed" type="Label" parent="_layout/_imgMilestone/_nodeClaimed/_imgClaimed"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.4513
+anchor_bottom = 0.4513
+offset_left = -54.612
+offset_right = 54.612
+offset_top = -17.5
+offset_bottom = 17.5
+pivot_offset = Vector2(54.61195, 17.5)
+text = "txt_claimed"
+metadata/localize_key = true
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+label_settings = SubResource("LabelSettings_3")
+mouse_filter = 2
+
+[node name="_btnClaim" type="Panel" parent="_layout/_imgMilestone"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 50.4185
+offset_right = 173.418
+offset_top = -52.4567
+offset_bottom = -8.4567
+pivot_offset = Vector2(61.5, 22.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_4")
+mouse_filter = 0
+
+[node name="_imgClaim" type="TextureRect" parent="_layout/_imgMilestone/_btnClaim"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -61.5
+offset_right = 61.5
+offset_top = -22
+offset_bottom = 22
+pivot_offset = Vector2(61.5, 22.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtClaim" type="Label" parent="_layout/_imgMilestone/_btnClaim"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.39
+anchor_bottom = 0.39
+offset_left = -53.9607
+offset_right = 53.9607
+offset_top = -19
+offset_bottom = 19
+pivot_offset = Vector2(53.96065, 19.0)
+text = "txt_claim"
+metadata/localize_key = true
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+label_settings = SubResource("LabelSettings_5")
+mouse_filter = 2
+
+[node name="_imgTokenBg" type="TextureRect" parent="_layout"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -34
+offset_right = 34
+offset_top = -28.25
+offset_bottom = 28.25
+pivot_offset = Vector2(34.0, 28.25)
+texture = ExtResource("3123")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtToken" type="Label" parent="_layout/_imgTokenBg"]
+anchor_left = 0.57
+anchor_right = 0.57
+anchor_top = 0.6861
+anchor_bottom = 0.6861
+offset_left = -26.7074
+offset_right = 26.7074
+offset_top = -18
+offset_bottom = 18
+pivot_offset = Vector2(26.7074, 18.0)
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+label_settings = SubResource("LabelSettings_6")
+mouse_filter = 2

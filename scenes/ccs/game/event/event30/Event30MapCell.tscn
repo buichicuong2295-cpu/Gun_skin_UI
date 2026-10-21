@@ -1,0 +1,270 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30/event30_plate.png.tres" id="1534"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30/dish_ellipse.png.tres" id="1535"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30/event30_token_5.png.tres" id="1536"]
+
+[sub_resource type="Animation" id="Anim_0"]
+resource_name = "default"
+length = 1.1667
+loop_mode = 0
+step = 0.016667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("_imgPlate/_imgFx:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.58333, 0.66667, 0.83333, 0.91667, 1, 1.0833, 1.1667),
+"transitions": PackedFloat32Array(1, -1.6, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-64.924, -34), Vector2(-64.924, -40.5), Vector2(-64.924, -34), Vector2(-64.924, -34), Vector2(-64.924, -34), Vector2(-64.924, -34), Vector2(-64.924, -34)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("_imgPlate/_imgFx:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.66667, 0.83333, 0.91667, 1, 1.0833, 1.1667),
+"transitions": PackedFloat32Array(-1.6, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.5, 0.5), Vector2(0.5, 0.5), Vector2(0.5, 0.5), Vector2(0.5, 0.5), Vector2(0.5, 0.5), Vector2(0.5, 0.5)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("_imgPlate/_imgFx:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.66667, 0.83333, 0.91667, 1, 1.0833, 1.1667),
+"transitions": PackedFloat32Array(-1.6, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0, 0, 0, 0, 0, 0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("_imgPlate/_imgFx:modulate:a")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.66667, 0.83333, 0.91667, 1, 1.0833, 1.1667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [1, 1, 0.2, 1, 0.69804, 1]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("_imgPlate/_imgFx:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(1.1667),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Anim_1"]
+resource_name = "open"
+length = 0.5
+loop_mode = 0
+step = 0.016667
+
+[sub_resource type="Animation" id="Anim_2"]
+resource_name = "reset"
+length = 0
+loop_mode = 0
+step = 0.016667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("_imgPlate/_imgFx:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-64.924, -34)]
+}
+
+[sub_resource type="Animation" id="Anim_3"]
+resource_name = "fx"
+length = 0.5
+loop_mode = 0
+step = 0.016667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("_imgPlate/_imgFx:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.16667, 0.25, 0.33333, 0.41667, 0.5),
+"transitions": PackedFloat32Array(-1.6, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-64.924, -40.5), Vector2(-64.924, -34), Vector2(-64.924, -34), Vector2(-64.924, -34), Vector2(-64.924, -34), Vector2(-64.924, -34)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("_imgPlate/_imgFx:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.16667, 0.25, 0.33333, 0.41667, 0.5),
+"transitions": PackedFloat32Array(-1.6, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.5, 0.5), Vector2(0.5, 0.5), Vector2(0.5, 0.5), Vector2(0.5, 0.5), Vector2(0.5, 0.5), Vector2(0.5, 0.5)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("_imgPlate/_imgFx:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.16667, 0.25, 0.33333, 0.41667, 0.5),
+"transitions": PackedFloat32Array(-1.6, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0, 0, 0, 0, 0, 0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("_imgPlate/_imgFx:modulate:a")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.16667, 0.25, 0.33333, 0.41667, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [1, 1, 0.2, 1, 0.69804, 1]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("_imgPlate/_imgFx:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.5),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimLib_default"]
+_data = {
+"default": SubResource("Anim_0"),
+"open": SubResource("Anim_1"),
+"reset": SubResource("Anim_2"),
+"fx": SubResource("Anim_3")
+}
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_imgPlate" type="TextureRect" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -65.5
+offset_right = 65.5
+offset_top = -37.5
+offset_bottom = 37.5
+pivot_offset = Vector2(65.5, 37.5)
+texture = ExtResource("1534")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_spinePlate" type="Control" parent="_imgPlate"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_fxBack" type="Control" parent="_imgPlate"]
+anchor_left = 0.5763
+anchor_right = 0.5763
+anchor_top = 0.6333
+anchor_bottom = 0.6333
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+visible = false
+
+[node name="_imgFx" type="TextureRect" parent="_imgPlate"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -64.9239
+offset_right = 197.076
+offset_top = -109
+offset_bottom = 32
+pivot_offset = Vector2(131.0, 70.5)
+texture = ExtResource("1535")
+expand_mode = 1
+modulate = Color(1, 0, 0, 1)
+mouse_filter = 2
+scale = Vector2(0.5, 0.5)
+
+[node name="_imgDish" type="TextureRect" parent="_imgPlate"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.3267
+anchor_bottom = 0.3267
+offset_left = -49.5
+offset_right = 49.5
+offset_top = -40.5
+offset_bottom = 40.5
+pivot_offset = Vector2(49.5, 40.5)
+texture = ExtResource("1536")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_spineCloche" type="Control" parent="_imgPlate"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 66.07
+offset_right = 66.07
+offset_top = -38
+offset_bottom = -38
+mouse_filter = 2
+
+[node name="_fxFront" type="Control" parent="_imgPlate"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+visible = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimLib_default")
+}

@@ -1,0 +1,194 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/freemode/frames/board-1/glow_light_yellow.png.tres" id="1947"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font = ExtResource("9")
+font_size = 40
+font_color = Color(1, 0.93333, 0, 1)
+outline_size = 24
+outline_color = Color(1, 1, 1, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3"]
+font = ExtResource("9")
+font_size = 40
+font_color = Color(1, 0.93333, 0, 1)
+outline_size = 15
+outline_color = Color(1, 0.41176, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_4"]
+font = ExtResource("9")
+font_size = 40
+font_color = Color(1, 0.93333, 0, 1)
+outline_size = 9
+outline_color = Color(0.29412, 0, 0, 1)
+
+[sub_resource type="Animation" id="Anim_0"]
+resource_name = "default"
+length = 1
+loop_mode = 0
+step = 0.016667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("_layoutRoot/_node/_glow/glow_1:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.5501, 0.08), Vector2(0.51, 0.1155), Vector2(0.6, 0.1358)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("_layoutRoot/_node/_glow/glow_1:modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.3098, 0, 0.57255]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimLib_default"]
+_data = {
+"default": SubResource("Anim_0")
+}
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_layoutRoot" type="Panel" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -154
+offset_right = 154
+offset_top = -65
+offset_bottom = 65
+pivot_offset = Vector2(154.0, 65.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 2
+
+[node name="_node" type="Control" parent="_layoutRoot"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.45
+anchor_bottom = 0.45
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_nodeParticle" type="Control" parent="_layoutRoot/_node"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_glow" type="Control" parent="_layoutRoot/_node"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = 0.85
+offset_bottom = 0.85
+mouse_filter = 2
+
+[node name="glow_1" type="Sprite2D" parent="_layoutRoot/_node/_glow"]
+position = Vector2(0, 5)
+texture = ExtResource("1947")
+modulate = Color(1, 0.86275, 0.019608, 0.3098)
+scale = Vector2(0.5501, 0.08)
+
+[node name="glow_2" type="Sprite2D" parent="_layoutRoot/_node/_glow"]
+position = Vector2(0, 3)
+texture = ExtResource("1947")
+modulate = Color(1, 0.86275, 0.019608, 0.58824)
+scale = Vector2(0.53, 0.07)
+
+[node name="_nodeNumber" type="Control" parent="_layoutRoot/_node"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0.5026
+offset_right = 0.5026
+offset_top = 0.7515
+offset_bottom = 0.7515
+mouse_filter = 2
+
+[node name="_txtGold1" type="Label" parent="_layoutRoot/_node/_nodeNumber"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -85.5
+offset_right = 89.5
+offset_top = -36
+offset_bottom = 36
+pivot_offset = Vector2(87.5, 36.0)
+text = "1,000,545"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+label_settings = SubResource("LabelSettings_2")
+mouse_filter = 2
+
+[node name="_txtGold2" type="Label" parent="_layoutRoot/_node/_nodeNumber"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -86
+offset_right = 86
+offset_top = -33
+offset_bottom = 33
+pivot_offset = Vector2(86.0, 33.0)
+text = "1,000,545"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+label_settings = SubResource("LabelSettings_3")
+mouse_filter = 2
+
+[node name="_txtGold3" type="Label" parent="_layoutRoot/_node/_nodeNumber"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -86
+offset_right = 84
+offset_top = -31
+offset_bottom = 31
+pivot_offset = Vector2(85.0, 31.0)
+text = "1,000,545"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+label_settings = SubResource("LabelSettings_4")
+mouse_filter = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimLib_default")
+}

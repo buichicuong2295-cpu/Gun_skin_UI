@@ -1,0 +1,88 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/common_diamond.png.tres" id="33"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/box_number_normal.png.tres" id="2509"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1"]
+font = ExtResource("9")
+font_size = 23
+font_color = Color(0.99608, 0.96863, 0.21569, 1)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_imgAvatar" type="TextureRect" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -32.5
+offset_right = 32.5
+offset_top = -32.5
+offset_bottom = 32.5
+pivot_offset = Vector2(32.5, 32.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_btnPlayer" type="Button" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -32.5
+offset_right = 32.5
+offset_top = -32.5
+offset_bottom = 32.5
+pivot_offset = Vector2(32.5, 32.5)
+mouse_filter = 0
+
+[node name="_imgFrameResource" type="TextureRect" parent="_btnPlayer"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -16.12
+offset_right = 81.88
+offset_top = 0.5
+offset_bottom = 37.5
+pivot_offset = Vector2(49.0, 18.5)
+texture = ExtResource("2509")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgResource" type="TextureRect" parent="_btnPlayer/_imgFrameResource"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 49.53
+offset_right = 107.53
+offset_top = -46
+offset_bottom = 2
+pivot_offset = Vector2(29.0, 24.0)
+texture = ExtResource("33")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.5, 0.5)
+
+[node name="_txtResource" type="Label" parent="_btnPlayer/_imgFrameResource"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 9.74
+offset_right = 62.74
+offset_top = -38
+offset_bottom = -6
+pivot_offset = Vector2(53.0, 16.0)
+text = "1.000"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 0
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_1")
+mouse_filter = 2

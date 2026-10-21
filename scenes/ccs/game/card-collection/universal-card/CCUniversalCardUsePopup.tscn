@@ -1,0 +1,300 @@
+[gd_scene load_steps=20 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_green.png.tres" id="1"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_orange.png.tres" id="47"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_close.png.tres" id="107"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/card_collection_popup_1.png.tres" id="262"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/universal_card_icon_2.png.tres" id="294"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/card-collection/main/CCCardItem.tscn" id="370"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/card_collection_btn_change_card.png.tres" id="373"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/card_collection_bg_text.png.tres" id="374"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1"]
+texture = ExtResource("107")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2"]
+texture = ExtResource("107")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
+texture = ExtResource("107")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
+texture = ExtResource("107")
+
+[sub_resource type="LabelSettings" id="LabelSettings_5"]
+font = ExtResource("9")
+font_size = 30
+outline_size = 1
+outline_color = Color(0, 0.50196, 0, 1)
+shadow_size = 1
+shadow_color = Color(0, 0.50196, 0, 1)
+shadow_offset = Vector2(0.0, 1.0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_6"]
+font = ExtResource("9")
+font_size = 30
+outline_size = 1
+outline_color = Color(0.64706, 0.16471, 0.16471, 1)
+shadow_size = 1
+shadow_color = Color(0.64706, 0.16471, 0.16471, 1)
+shadow_offset = Vector2(0.0, 1.0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_7"]
+font = ExtResource("9")
+font_size = 30
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_8"]
+font = ExtResource("9")
+font_size = 36
+outline_size = 6
+outline_color = Color(0.64706, 0.16471, 0.16471, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_9"]
+font = ExtResource("9")
+font_size = 24
+font_color = Color(0.4, 0.3451, 0.7098, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_10"]
+font = ExtResource("9")
+font_size = 24
+font_color = Color(1, 0.8902, 0.58824, 1)
+outline_size = 6
+outline_color = Color(0.66667, 0.22353, 0.1098, 1)
+
+[node name="Layer" type="Control"]
+offset_right = 640
+offset_bottom = 1136
+mouse_filter = 2
+
+[node name="_imgPopup" type="NinePatchRect" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -273.221
+offset_right = 273.221
+offset_top = -239.048
+offset_bottom = 239.048
+pivot_offset = Vector2(273.22065, 239.04765)
+texture = ExtResource("262")
+mouse_filter = 2
+
+[node name="_btnClose" type="Button" parent="_imgPopup"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 480.811
+offset_right = 556.811
+offset_top = -499.42
+offset_bottom = -420.42
+pivot_offset = Vector2(38.0, 39.5)
+theme_override_styles/normal = SubResource("StyleBoxTexture_1")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_2")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_3")
+theme_override_styles/hover = SubResource("StyleBoxTexture_4")
+mouse_filter = 0
+
+[node name="_cardWidget" parent="_imgPopup" instance=ExtResource("370")]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.2969
+anchor_bottom = 0.2969
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_btnOk" type="TextureButton" parent="_imgPopup"]
+anchor_left = 0.68
+anchor_right = 0.68
+anchor_top = 0.853
+anchor_bottom = 0.853
+offset_left = -98
+offset_right = 98
+offset_top = -42.5
+offset_bottom = 42.5
+pivot_offset = Vector2(98.0, 42.5)
+texture_normal = ExtResource("1")
+texture_pressed = ExtResource("1")
+texture_disabled = ExtResource("1")
+ignore_texture_size = true
+stretch_mode = 0
+mouse_filter = 0
+scale = Vector2(0.9, 0.9)
+
+[node name="_txtOk" type="Label" parent="_imgPopup/_btnOk"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.3647
+anchor_bottom = 0.3647
+offset_left = -42.5
+offset_right = 42.5
+offset_top = -22
+offset_bottom = 22
+pivot_offset = Vector2(42.5, 22.0)
+text = "txt_ok"
+metadata/localize_key = true
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_5")
+mouse_filter = 2
+
+[node name="_btnCancel" type="TextureButton" parent="_imgPopup"]
+anchor_left = 0.32
+anchor_right = 0.32
+anchor_top = 0.8509
+anchor_bottom = 0.8509
+offset_left = -92
+offset_right = 92
+offset_top = -38.5
+offset_bottom = 38.5
+pivot_offset = Vector2(92.0, 38.5)
+texture_normal = ExtResource("47")
+texture_pressed = ExtResource("47")
+texture_disabled = ExtResource("47")
+ignore_texture_size = true
+stretch_mode = 0
+mouse_filter = 0
+scale = Vector2(0.9, 0.9)
+
+[node name="_txtCancel" type="Label" parent="_imgPopup/_btnCancel"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.3647
+anchor_bottom = 0.3647
+offset_left = -67
+offset_right = 67
+offset_top = -22
+offset_bottom = 22
+pivot_offset = Vector2(67.0, 22.0)
+text = "txt_cancel"
+metadata/localize_key = true
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_6")
+mouse_filter = 2
+
+[node name="_btnUseCard" type="TextureRect" parent="_imgPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.8529
+anchor_bottom = 0.8529
+offset_left = -162.5
+offset_right = 162.5
+offset_top = -59.5
+offset_bottom = 59.5
+pivot_offset = Vector2(162.5, 59.5)
+texture = ExtResource("373")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.85, 0.85)
+
+[node name="_imgCard" type="TextureRect" parent="_imgPopup/_btnUseCard"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 20.9934
+offset_right = 94.9934
+offset_top = -100.093
+offset_bottom = -28.0932
+pivot_offset = Vector2(37.0, 36.0)
+texture = ExtResource("294")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtCardAmount" type="Label" parent="_imgPopup/_btnUseCard/_imgCard"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 54.9524
+offset_right = 87.9524
+offset_top = -40.8451
+offset_bottom = 5.1549
+pivot_offset = Vector2(0.0, 23.0)
+text = "x3"
+vertical_alignment = 1
+grow_horizontal = 1
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_7")
+mouse_filter = 2
+
+[node name="_txtUseCard" type="Label" parent="_imgPopup/_btnUseCard"]
+anchor_left = 0.67
+anchor_right = 0.67
+anchor_top = 0.4248
+anchor_bottom = 0.4248
+offset_left = -101.5
+offset_right = 101.5
+offset_top = -27
+offset_bottom = 27
+pivot_offset = Vector2(101.5, 27.0)
+text = "txt_use_card"
+metadata/localize_key = true
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_8")
+mouse_filter = 2
+
+[node name="_txtNote" type="Label" parent="_imgPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5638
+anchor_bottom = 0.5638
+offset_left = -171
+offset_right = 171
+offset_top = -16.5
+offset_bottom = 16.5
+pivot_offset = Vector2(171.0, 16.5)
+text = "txt_magic_card_check_exchange"
+metadata/localize_key = true
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_9")
+mouse_filter = 2
+
+[node name="_imgCardNameBox" type="TextureRect" parent="_imgPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.6835
+anchor_bottom = 0.6835
+offset_left = -94
+offset_right = 94
+offset_top = -25
+offset_bottom = 25
+pivot_offset = Vector2(94.0, 25.0)
+texture = ExtResource("374")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtCardName" type="Label" parent="_imgPopup/_imgCardNameBox"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.43
+anchor_bottom = 0.43
+offset_left = -53
+offset_right = 53
+offset_top = -18.5
+offset_bottom = 18.5
+pivot_offset = Vector2(53.0, 18.5)
+text = "Text Label"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_10")
+mouse_filter = 2

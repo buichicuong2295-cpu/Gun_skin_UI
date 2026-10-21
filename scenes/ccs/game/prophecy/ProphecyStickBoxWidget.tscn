@@ -1,0 +1,57 @@
+[gd_scene load_steps=2 format=3]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(0.019608, 0.031373, 0.090196, 0.69804)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_root" type="Control" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_spineStickBox" type="Control" parent="_root"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 7
+offset_right = 7
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_blackBackground" type="Panel" parent="_root"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -320
+offset_right = 320
+offset_top = -1136
+offset_bottom = -0
+pivot_offset = Vector2(320.0, 1136.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+modulate = Color(1, 1, 1, 0)
+mouse_filter = 2
+
+[node name="_spineResult" type="Control" parent="_root"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 7
+offset_right = 7
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2

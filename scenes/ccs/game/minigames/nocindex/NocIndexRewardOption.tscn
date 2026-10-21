@@ -1,0 +1,104 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="3"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/frame_tick.png.tres" id="90"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/ui_btn_check.png.tres" id="91"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font = ExtResource("3")
+font_size = 28
+font_color = Color(1, 0.94118, 0.47059, 1)
+outline_size = 6
+outline_color = Color(0.38824, 0.24314, 0.12941, 1)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_panelContainer" type="Panel" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -68.2036
+offset_right = 68.2036
+offset_top = -60
+offset_bottom = 60
+pivot_offset = Vector2(68.20365, 60.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 2
+
+[node name="_imgBg" type="TextureRect" parent="_panelContainer"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -56.5
+offset_right = 56.5
+offset_top = -51.5
+offset_bottom = 51.5
+pivot_offset = Vector2(56.5, 51.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_nodeIcon" type="Control" parent="_panelContainer"]
+anchor_left = 0.4901
+anchor_right = 0.4901
+anchor_top = 0.3016
+anchor_bottom = 0.3016
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_txtAmount" type="Label" parent="_panelContainer"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5658
+anchor_bottom = 0.5658
+offset_left = -66.575
+offset_right = 66.575
+offset_top = -16
+offset_bottom = 16
+pivot_offset = Vector2(66.575, 16.0)
+text = "~ 1.6M"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+label_settings = SubResource("LabelSettings_2")
+mouse_filter = 2
+
+[node name="_imgSelected" type="TextureRect" parent="_panelContainer"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.4833
+anchor_bottom = 0.4833
+offset_left = -63
+offset_right = 63
+offset_top = -58
+offset_bottom = 58
+pivot_offset = Vector2(63.0, 58.0)
+texture = ExtResource("90")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_2" type="TextureRect" parent="_panelContainer/_imgSelected"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 82.8644
+offset_right = 142.864
+offset_top = -42.396
+offset_bottom = 20.604
+pivot_offset = Vector2(30.0, 31.5)
+texture = ExtResource("91")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.7, 0.7)

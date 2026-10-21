@@ -1,0 +1,14 @@
+material ck
+{
+    technique clipping_horizontal
+    {
+        pass 0
+        {
+            shader
+            {
+                vertexShader = res/shaders/BaseVsh.vsh
+                fragmentShader = res/shaders/ClippingHorizontal.fsh
+            }
+        }
+    }
+}

@@ -1,0 +1,188 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31-ranking/e31_popup_1.png.tres" id="1597"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31/e31_title_bar.png.tres" id="1598"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31/e31_btn_close.png.tres" id="1599"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31/e31_btn_yellow.png.tres" id="1601"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1"]
+font = ExtResource("9")
+font_size = 40
+font_color = Color(0.023529, 0.19216, 0.27843, 1)
+shadow_size = 1
+shadow_color = Color(0.62745, 0.79216, 0.87843, 1)
+shadow_offset = Vector2(0.0, 2.0)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2"]
+texture = ExtResource("1599")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
+texture = ExtResource("1599")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
+texture = ExtResource("1599")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5"]
+texture = ExtResource("1599")
+
+[sub_resource type="LabelSettings" id="LabelSettings_6"]
+font = ExtResource("9")
+font_size = 22
+font_color = Color(0.023529, 0.19216, 0.27843, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_7"]
+font = ExtResource("9")
+font_size = 30
+font_color = Color(0.4902, 0.19216, 0.098039, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_8"]
+font = ExtResource("9")
+font_size = 20
+font_color = Color(1, 1, 0, 1)
+
+[node name="Layer" type="Control"]
+offset_right = 640
+offset_bottom = 1136
+mouse_filter = 2
+
+[node name="_imgPopup" type="TextureRect" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -285
+offset_right = 285
+offset_top = -342.5
+offset_bottom = 342.5
+pivot_offset = Vector2(285.0, 342.5)
+texture = ExtResource("1597")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgTitle" type="TextureRect" parent="_imgPopup"]
+anchor_left = 0.5045
+anchor_right = 0.5045
+anchor_top = 0.0025
+anchor_bottom = 0.0025
+offset_left = -120
+offset_right = 120
+offset_top = -45
+offset_bottom = 45
+pivot_offset = Vector2(120.0, 45.0)
+texture = ExtResource("1598")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtTitle" type="Label" parent="_imgPopup/_imgTitle"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.4287
+anchor_bottom = 0.4287
+offset_left = -90.5
+offset_right = 90.5
+offset_top = -28
+offset_bottom = 28
+pivot_offset = Vector2(90.5, 28.0)
+text = "Doi Ban Do"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_1")
+mouse_filter = 2
+
+[node name="_btnClose" type="Button" parent="_imgPopup"]
+anchor_left = 0.9816
+anchor_right = 0.9816
+anchor_top = 0.0237
+anchor_bottom = 0.0237
+offset_left = -36.5
+offset_right = 36.5
+offset_top = -39.5
+offset_bottom = 39.5
+pivot_offset = Vector2(36.5, 39.5)
+theme_override_styles/normal = SubResource("StyleBoxTexture_2")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_3")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_4")
+theme_override_styles/hover = SubResource("StyleBoxTexture_5")
+mouse_filter = 0
+
+[node name="_nodeMaps" type="Control" parent="_imgPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.17
+anchor_bottom = 0.17
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_txtChooseMode" type="Label" parent="_imgPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.1304
+anchor_bottom = 0.1304
+offset_left = -130.619
+offset_right = 134.381
+offset_top = -16.6501
+offset_bottom = 14.3499
+pivot_offset = Vector2(130.6185, 16.650100000000002)
+text = "Hãy chọn đảo mà bạn muốn:"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_6")
+mouse_filter = 2
+
+[node name="_btnOk" type="NinePatchRect" parent="_imgPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.965
+anchor_bottom = 0.965
+offset_left = -77
+offset_right = 77
+offset_top = -40
+offset_bottom = 40
+pivot_offset = Vector2(77.0, 40.0)
+texture = ExtResource("1601")
+mouse_filter = 0
+
+[node name="_txtOk" type="Label" parent="_imgPopup/_btnOk"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.4393
+anchor_bottom = 0.4393
+offset_left = -45
+offset_right = 45
+offset_top = -21
+offset_bottom = 21
+pivot_offset = Vector2(45.0, 21.0)
+text = "dong y"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_7")
+mouse_filter = 2
+
+[node name="_txtDesc" type="Label" parent="_imgPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.8648
+anchor_bottom = 0.8648
+offset_left = -224.244
+offset_right = 230.704
+offset_top = -33.1192
+offset_bottom = 28.5438
+pivot_offset = Vector2(224.24406636, 33.119197299999996)
+text = "Các ô cầu trên bản đồ hiện tại không bị mất đi khi chuyển bản đồ."
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+autowrap_mode = 3
+label_settings = SubResource("LabelSettings_8")
+mouse_filter = 2
+metadata/skew_rad = 0.174533

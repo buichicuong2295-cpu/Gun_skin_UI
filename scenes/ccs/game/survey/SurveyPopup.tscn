@@ -1,0 +1,463 @@
+[gd_scene load_steps=42 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_close.png.tres" id="107"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_elipse_yellow.png.tres" id="984"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/popup_survey.png" id="3178"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-1-vn/title_survey.png.tres" id="3179"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_green_highlight.png.tres" id="3180"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_next_brown.png.tres" id="3181"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_next_brown_gray.png.tres" id="3182"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1"]
+texture = ExtResource("3180")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2"]
+texture = ExtResource("3180")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
+texture = ExtResource("3180")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
+texture = ExtResource("3180")
+
+[sub_resource type="LabelSettings" id="LabelSettings_5"]
+font = ExtResource("9")
+font_size = 36
+outline_size = 1
+outline_color = Color(0.19608, 0.32941, 0.12157, 1)
+shadow_size = 1
+shadow_color = Color(0.19608, 0.32941, 0.12157, 1)
+shadow_offset = Vector2(1.0, 1.0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7"]
+texture = ExtResource("3181")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8"]
+texture = ExtResource("3181")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_9"]
+texture = ExtResource("3182")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_10"]
+texture = ExtResource("3181")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_11"]
+texture = ExtResource("3181")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_12"]
+texture = ExtResource("3181")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_13"]
+texture = ExtResource("3182")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_14"]
+texture = ExtResource("3181")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_15"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_16"]
+font = ExtResource("9")
+font_size = 28
+font_color = Color(0.62745, 0.44706, 0.31765, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_17"]
+texture = ExtResource("984")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_18"]
+texture = ExtResource("984")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_19"]
+texture = ExtResource("984")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_20"]
+texture = ExtResource("984")
+
+[sub_resource type="LabelSettings" id="LabelSettings_21"]
+font = ExtResource("9")
+font_size = 34
+font_color = Color(0.64706, 0.16471, 0.16471, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_22"]
+font = ExtResource("9")
+font_size = 23
+font_color = Color(0.62745, 0.44706, 0.31765, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_23"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_24"]
+font = ExtResource("9")
+font_size = 28
+font_color = Color(0.62745, 0.44706, 0.31765, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_25"]
+texture = ExtResource("984")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_26"]
+texture = ExtResource("984")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_27"]
+texture = ExtResource("984")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_28"]
+texture = ExtResource("984")
+
+[sub_resource type="LabelSettings" id="LabelSettings_29"]
+font = ExtResource("9")
+font_size = 34
+font_color = Color(0.64706, 0.16471, 0.16471, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_30"]
+texture = ExtResource("107")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_31"]
+texture = ExtResource("107")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_32"]
+texture = ExtResource("107")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_33"]
+texture = ExtResource("107")
+
+[node name="Layer" type="Control"]
+offset_right = 640
+offset_bottom = 1136
+mouse_filter = 2
+
+[node name="_imgPopup" type="NinePatchRect" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.4703
+anchor_bottom = 0.4703
+offset_left = -309.5
+offset_right = 309.5
+offset_top = -459
+offset_bottom = 459
+pivot_offset = Vector2(309.5, 459.0)
+texture = ExtResource("3178")
+mouse_filter = 2
+
+[node name="_imgTitle" type="TextureRect" parent="_imgPopup"]
+anchor_left = 0.6374
+anchor_right = 0.6374
+anchor_top = 0.0751
+anchor_bottom = 0.0751
+offset_left = -165.5
+offset_right = 165.5
+offset_top = -53.5
+offset_bottom = 53.5
+pivot_offset = Vector2(165.5, 53.5)
+texture = ExtResource("3179")
+expand_mode = 1
+mouse_filter = 2
+rotation = 0.07434753539150002
+
+[node name="_nodeFeature" type="Control" parent="_imgPopup"]
+anchor_left = 0.55
+anchor_right = 0.55
+anchor_top = 0.43
+anchor_bottom = 0.43
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_btnSubmit" type="Button" parent="_imgPopup/_nodeFeature"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -176
+offset_right = 176
+offset_top = 475
+offset_bottom = 541
+pivot_offset = Vector2(176.0, 33.0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_1")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_2")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_3")
+theme_override_styles/hover = SubResource("StyleBoxTexture_4")
+mouse_filter = 0
+
+[node name="_txtSubmit" type="Label" parent="_imgPopup/_nodeFeature/_btnSubmit"]
+anchor_left = 0.54
+anchor_right = 0.54
+anchor_top = 0.5422
+anchor_bottom = 0.5422
+offset_left = -101.419
+offset_right = 81.5814
+offset_top = -35.3912
+offset_bottom = 16.6088
+pivot_offset = Vector2(101.4186, 35.3912)
+text = "Hoàn Thành"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_5")
+mouse_filter = 2
+
+[node name="_layoutQuestions" type="Panel" parent="_imgPopup/_nodeFeature"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -245.137
+offset_right = 231.137
+offset_top = -220
+offset_bottom = 221.396
+pivot_offset = Vector2(238.137, 0.0)
+clip_contents = true
+theme_override_styles/panel = SubResource("StyleBoxFlat_6")
+mouse_filter = 0
+
+[node name="_nodeQuestions" type="Control" parent="_imgPopup/_nodeFeature/_layoutQuestions"]
+anchor_left = 0.48
+anchor_right = 0.48
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_btnPrev" type="Button" parent="_imgPopup/_nodeFeature"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -85.5577
+offset_right = -26.5577
+offset_top = 243.5
+offset_bottom = 296.5
+pivot_offset = Vector2(29.5, 26.5)
+theme_override_styles/normal = SubResource("StyleBoxTexture_7")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_8")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_9")
+theme_override_styles/hover = SubResource("StyleBoxTexture_10")
+mouse_filter = 0
+visible = false
+scale = Vector2(-1.2, 1.2)
+
+[node name="_btnNext" type="Button" parent="_imgPopup/_nodeFeature"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 70.5
+offset_right = 129.5
+offset_top = 243.5
+offset_bottom = 296.5
+pivot_offset = Vector2(29.5, 26.5)
+theme_override_styles/normal = SubResource("StyleBoxTexture_11")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_12")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_13")
+theme_override_styles/hover = SubResource("StyleBoxTexture_14")
+mouse_filter = 0
+scale = Vector2(1.2, 1.2)
+
+[node name="_nodeWelcome" type="Control" parent="_imgPopup"]
+anchor_left = 0.54
+anchor_right = 0.54
+anchor_top = 0.4
+anchor_bottom = 0.4
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_layoutWelcome" type="Panel" parent="_imgPopup/_nodeWelcome"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -215
+offset_right = 215
+offset_top = -238.924
+offset_bottom = 340.924
+pivot_offset = Vector2(215.0, 289.92385)
+theme_override_styles/panel = SubResource("StyleBoxFlat_15")
+mouse_filter = 0
+
+[node name="_txtWelcome" type="Label" parent="_imgPopup/_nodeWelcome/_layoutWelcome"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0.08655
+anchor_bottom = 0.71605
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(215.0, 182.50705)
+text = "Ngư dân ơi, vui lòng dành ra 1 phút chia sẻ để Nóc có thể phục vụ ngư dân tốt hơn nè.\n\nNóc có vài câu hỏi muốn hỏi bạn"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+autowrap_mode = 3
+label_settings = SubResource("LabelSettings_16")
+mouse_filter = 2
+
+[node name="_btnStart" type="Button" parent="_imgPopup/_nodeWelcome/_layoutWelcome"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -92.5
+offset_right = 92.5
+offset_top = 224.528
+offset_bottom = 287.528
+pivot_offset = Vector2(92.5, 31.5)
+theme_override_styles/normal = SubResource("StyleBoxTexture_17")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_18")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_19")
+theme_override_styles/hover = SubResource("StyleBoxTexture_20")
+mouse_filter = 0
+scale = Vector2(1.2, 1.2)
+
+[node name="_txtStart" type="Label" parent="_imgPopup/_nodeWelcome/_layoutWelcome/_btnStart"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.4024
+anchor_bottom = 0.4024
+offset_left = -55.5
+offset_right = 55.5
+offset_top = -23.5
+offset_bottom = 23.5
+pivot_offset = Vector2(55.5, 23.5)
+text = "Bắt đầu"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_21")
+mouse_filter = 2
+
+[node name="_nodeGift" type="Control" parent="_imgPopup/_nodeWelcome/_layoutWelcome"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.83
+anchor_bottom = 0.83
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_txtGiftHint" type="Label" parent="_imgPopup/_nodeWelcome/_layoutWelcome/_nodeGift"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -159.5
+offset_right = 159.5
+offset_top = -96
+offset_bottom = -64
+pivot_offset = Vector2(159.5, 16.0)
+text = "Hoàn thành để nhận các quà sau:"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_22")
+mouse_filter = 2
+
+[node name="_nodeThankYou" type="Control" parent="_imgPopup"]
+anchor_left = 0.54
+anchor_right = 0.54
+anchor_top = 0.45
+anchor_bottom = 0.45
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+visible = false
+
+[node name="_layoutThankYou" type="Panel" parent="_imgPopup/_nodeThankYou"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -215
+offset_right = 215
+offset_top = -190
+offset_bottom = 190
+pivot_offset = Vector2(215.0, 190.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_23")
+mouse_filter = 0
+
+[node name="_txtThankYou" type="Label" parent="_imgPopup/_nodeThankYou/_layoutThankYou"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0.0342
+anchor_bottom = 1.0342
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(215.0, 190.0)
+text = "Cảm ơn bạn đã hoàn thành khảo sát\n \nChúc bạn một ngày tốt lành và săn được thiệt nhiều boss khủng <3"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+autowrap_mode = 3
+label_settings = SubResource("LabelSettings_24")
+mouse_filter = 2
+
+[node name="_btnOK" type="Button" parent="_imgPopup/_nodeThankYou/_layoutThankYou"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -92.5
+offset_right = 92.5
+offset_top = 335.496
+offset_bottom = 398.496
+pivot_offset = Vector2(92.5, 31.5)
+theme_override_styles/normal = SubResource("StyleBoxTexture_25")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_26")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_27")
+theme_override_styles/hover = SubResource("StyleBoxTexture_28")
+mouse_filter = 0
+scale = Vector2(1.2, 1.2)
+
+[node name="_txtOK" type="Label" parent="_imgPopup/_nodeThankYou/_layoutThankYou/_btnOK"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.4183
+anchor_bottom = 0.4183
+offset_left = -71.5
+offset_right = 71.5
+offset_top = -23.5
+offset_bottom = 23.5
+pivot_offset = Vector2(71.5, 23.5)
+text = "Yêu nè <3"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_29")
+mouse_filter = 2
+
+[node name="_btnClose" type="Button" parent="_imgPopup"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 550.829
+offset_right = 626.829
+offset_top = -826.914
+offset_bottom = -747.914
+pivot_offset = Vector2(38.0, 39.5)
+theme_override_styles/normal = SubResource("StyleBoxTexture_30")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_31")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_32")
+theme_override_styles/hover = SubResource("StyleBoxTexture_33")
+mouse_filter = 0

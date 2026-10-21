@@ -1,0 +1,203 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/item_hint_bubble_speech2.png.tres" id="344"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/Bubble_Speech_Arrow2.png.tres" id="345"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3"]
+font = ExtResource("2")
+font_size = 24
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_6"]
+font = ExtResource("2")
+font_size = 24
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_root" type="Control" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_layoutRandomItems" type="Panel" parent="_root"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -275
+offset_right = 275
+offset_top = -135
+offset_bottom = -0
+pivot_offset = Vector2(275.0, 135.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 0
+
+[node name="_imgBg" type="NinePatchRect" parent="_root/_layoutRandomItems"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0
+anchor_bottom = 1
+offset_left = -275
+offset_right = 275
+offset_top = -15
+offset_bottom = -15
+pivot_offset = Vector2(275.0, 135.0)
+texture = ExtResource("344")
+patch_margin_left = 13
+patch_margin_right = 13
+patch_margin_top = 11
+patch_margin_bottom = 11
+mouse_filter = 2
+
+[node name="_imgArrow" type="NinePatchRect" parent="_root/_layoutRandomItems"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -13
+offset_right = 13
+offset_top = -19
+offset_bottom = -0
+pivot_offset = Vector2(13.0, 19.0)
+texture = ExtResource("345")
+patch_margin_top = 1
+mouse_filter = 2
+
+[node name="_layoutItemsBuff" type="Panel" parent="_root/_layoutRandomItems"]
+anchor_left = 0.5009
+anchor_right = 0.5009
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -271.154
+offset_right = 271.154
+offset_top = -142.91
+offset_bottom = -25.59
+pivot_offset = Vector2(271.1544, 117.32)
+theme_override_styles/panel = SubResource("StyleBoxFlat_2")
+mouse_filter = 0
+
+[node name="_txtBuffTips" type="Label" parent="_root/_layoutRandomItems/_layoutItemsBuff"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.122
+anchor_bottom = 0.122
+offset_left = -270
+offset_right = 270
+offset_top = -21.5
+offset_bottom = 21.5
+pivot_offset = Vector2(270.0, 21.5)
+text = "txt_random_rewards_prophecy"
+metadata/localize_key = true
+metadata/html_text = true
+metadata/html_wrap = true
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+label_settings = SubResource("LabelSettings_3")
+mouse_filter = 2
+
+[node name="_layoutItems" type="Panel" parent="_root/_layoutRandomItems/_layoutItemsBuff"]
+anchor_left = 0.498
+anchor_right = 0.498
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -271.196
+offset_right = 271.196
+offset_top = -82
+offset_bottom = 15.8472
+pivot_offset = Vector2(271.1959, 0.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_4")
+mouse_filter = 0
+scale = Vector2(0.65, 0.65)
+
+[node name="_layoutProphecyPoint" type="Panel" parent="_root"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -57.5348
+offset_right = 157.535
+offset_top = -68.64
+offset_bottom = -20
+pivot_offset = Vector2(107.5348, 48.64)
+theme_override_styles/panel = SubResource("StyleBoxFlat_5")
+mouse_filter = 2
+visible = false
+
+[node name="_imgBg2" type="NinePatchRect" parent="_root/_layoutProphecyPoint"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(107.5348, 24.32)
+texture = ExtResource("344")
+patch_margin_left = 11
+patch_margin_right = 11
+patch_margin_top = 11
+patch_margin_bottom = 11
+mouse_filter = 2
+
+[node name="_txtProphecyPoint" type="Label" parent="_root/_layoutProphecyPoint"]
+anchor_left = 0.4942
+anchor_right = 0.4942
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -101.418
+offset_right = 101.418
+offset_top = -42.7017
+offset_bottom = -7.7017
+pivot_offset = Vector2(101.4185, 17.5)
+text = "txt_prophecy_point"
+metadata/localize_key = true
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+label_settings = SubResource("LabelSettings_6")
+mouse_filter = 2
+
+[node name="_imgArrow2" type="NinePatchRect" parent="_root/_layoutProphecyPoint"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 40.4195
+offset_right = 74.4195
+offset_top = -2.9699
+offset_bottom = 20.0301
+pivot_offset = Vector2(17.0, 23.0)
+texture = ExtResource("345")
+patch_margin_left = 11
+patch_margin_right = 11
+patch_margin_top = 7
+patch_margin_bottom = 7
+mouse_filter = 2

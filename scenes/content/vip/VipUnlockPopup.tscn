@@ -1,0 +1,237 @@
+[gd_scene load_steps=21 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_close_moso.png.tres" id="120"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/button_green_glow.png.tres" id="1777"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/vip/vip_popup.png.tres" id="2827"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/popup/bangron_water.png.tres" id="2828"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/vip/vip_icon_gold.png.tres" id="3224"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/vip/vip_fx.png.tres" id="3256"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/vip/box_deep_blue.png.tres" id="3257"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1"]
+texture = ExtResource("1777")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2"]
+texture = ExtResource("1777")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
+texture = ExtResource("1777")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
+texture = ExtResource("1777")
+
+[sub_resource type="LabelSettings" id="LabelSettings_5"]
+font = ExtResource("9")
+font_size = 30
+outline_size = 6
+outline_color = Color(0.10588, 0.40392, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_6"]
+font = ExtResource("9")
+font_size = 32
+font_color = Color(1, 0.98039, 0.43137, 1)
+outline_size = 9
+outline_color = Color(0.2902, 0.21569, 0.66667, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_7"]
+font = ExtResource("9")
+font_size = 28
+font_color = Color(0.43922, 0.92549, 1, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_8"]
+font = ExtResource("9")
+font_size = 55
+outline_size = 12
+outline_color = Color(0.11765, 0.47843, 0.78431, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_9"]
+texture = ExtResource("120")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_10"]
+texture = ExtResource("120")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_11"]
+texture = ExtResource("120")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_12"]
+texture = ExtResource("120")
+
+[node name="Layer" type="Control"]
+offset_right = 640
+offset_bottom = 1136
+mouse_filter = 2
+
+[node name="_imgPopup" type="NinePatchRect" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.52
+anchor_bottom = 0.52
+offset_left = -275
+offset_right = 275
+offset_top = -365
+offset_bottom = 365
+pivot_offset = Vector2(275.0, 365.0)
+texture = ExtResource("2827")
+mouse_filter = 2
+
+[node name="_btnOK" type="Button" parent="_imgPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.8888
+anchor_bottom = 0.8888
+offset_left = -89
+offset_right = 89
+offset_top = -44.5
+offset_bottom = 44.5
+pivot_offset = Vector2(89.0, 44.5)
+theme_override_styles/normal = SubResource("StyleBoxTexture_1")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_2")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_3")
+theme_override_styles/hover = SubResource("StyleBoxTexture_4")
+mouse_filter = 0
+scale = Vector2(1.1, 1.1)
+
+[node name="_txtOK" type="Label" parent="_imgPopup/_btnOK"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.4225
+anchor_bottom = 0.4225
+offset_left = -46.5
+offset_right = 46.5
+offset_top = -23
+offset_bottom = 23
+pivot_offset = Vector2(46.5, 23.0)
+text = "Dong y"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_5")
+mouse_filter = 2
+
+[node name="_imgFx" type="TextureRect" parent="_imgPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.2301
+anchor_bottom = 0.2301
+offset_left = -220
+offset_right = 220
+offset_top = -218.5
+offset_bottom = 218.5
+pivot_offset = Vector2(220.0, 218.5)
+texture = ExtResource("3256")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgIconVip" type="TextureRect" parent="_imgPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.2225
+anchor_bottom = 0.2225
+offset_left = -106.5
+offset_right = 106.5
+offset_top = -113
+offset_bottom = 113
+pivot_offset = Vector2(106.5, 113.0)
+texture = ExtResource("3224")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgBoxGift" type="NinePatchRect" parent="_imgPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.7087
+anchor_bottom = 0.7087
+offset_left = -179.5
+offset_right = 179.5
+offset_top = -88.5
+offset_bottom = 88.5
+pivot_offset = Vector2(179.5, 88.5)
+texture = ExtResource("3257")
+mouse_filter = 2
+
+[node name="_txtPaySuccess" type="Label" parent="_imgPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.4232
+anchor_bottom = 0.4232
+offset_left = -119.5
+offset_right = 119.5
+offset_top = -25.5
+offset_bottom = 25.5
+pivot_offset = Vector2(119.5, 25.5)
+text = "Pay Successfully!"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_6")
+mouse_filter = 2
+
+[node name="_txtNote" type="Label" parent="_imgPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5005
+anchor_bottom = 0.5005
+offset_left = -147.5
+offset_right = 147.5
+offset_top = -19.5
+offset_bottom = 19.5
+pivot_offset = Vector2(147.5, 19.5)
+text = "You are Gold Vip and get"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_7")
+mouse_filter = 2
+
+[node name="_imgBanner" type="TextureRect" parent="_imgPopup"]
+anchor_left = 0.4962
+anchor_right = 0.4962
+anchor_top = -0.0597
+anchor_bottom = -0.0597
+offset_left = -290
+offset_right = 290
+offset_top = -123.5
+offset_bottom = 123.5
+pivot_offset = Vector2(290.0, 123.5)
+texture = ExtResource("2828")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtTitle" type="Label" parent="_imgPopup/_imgBanner"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.6
+anchor_bottom = 0.6
+offset_left = -145.5
+offset_right = 145.5
+offset_top = -42.5
+offset_bottom = 42.5
+pivot_offset = Vector2(145.5, 42.5)
+text = "CHUC MUNG"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_8")
+mouse_filter = 2
+
+[node name="_btnClose" type="Button" parent="_imgPopup"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = -0.0077
+anchor_bottom = -0.0077
+offset_left = 491.202
+offset_right = 548.202
+offset_top = -30
+offset_bottom = 30
+pivot_offset = Vector2(28.5, 30.0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_9")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_10")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_11")
+theme_override_styles/hover = SubResource("StyleBoxTexture_12")
+mouse_filter = 0
+scale = Vector2(1.2, 1.2)

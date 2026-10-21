@@ -1,0 +1,154 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/icons/icon_tokennen.png.tres" id="2"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="3"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/icons/item_oil.png.tres" id="135"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/frame_number_1.png.tres" id="136"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/other/tab.png.tres" id="141"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font = ExtResource("3")
+font_size = 30
+
+[sub_resource type="LabelSettings" id="LabelSettings_3"]
+font = ExtResource("3")
+font_size = 30
+font_color = Color(0.21176, 0.26275, 0.61176, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_4"]
+font = ExtResource("3")
+font_size = 30
+outline_size = 6
+outline_color = Color(0.38824, 0.24314, 0.12941, 1)
+shadow_size = 1
+shadow_color = Color(0.38824, 0.24314, 0.12941, 1)
+shadow_offset = Vector2(0.0, 3.0)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_panelContainer" type="Panel" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -100
+offset_right = 100
+offset_top = -144.41
+offset_bottom = 144.41
+pivot_offset = Vector2(100.0, 144.4104)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 0
+
+[node name="_imgBg" type="TextureRect" parent="_panelContainer"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0.0222
+anchor_bottom = 0.9778
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(100.0, 137.9986)
+texture = ExtResource("141")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgIcon" type="TextureRect" parent="_panelContainer"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.6389
+anchor_bottom = 0.6389
+offset_left = -37
+offset_right = 37
+offset_top = -117
+offset_bottom = -0
+pivot_offset = Vector2(37.0, 117.0)
+texture = ExtResource("135")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgAmount" type="TextureRect" parent="_panelContainer"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.63
+anchor_bottom = 0.63
+offset_left = -54
+offset_right = 54
+offset_top = -20
+offset_bottom = 20
+pivot_offset = Vector2(54.0, 20.0)
+texture = ExtResource("136")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtBuyAmount" type="Label" parent="_panelContainer/_imgAmount"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.4165
+anchor_bottom = 0.4165
+offset_left = -14
+offset_right = 14
+offset_top = -21
+offset_bottom = 21
+pivot_offset = Vector2(14.0, 21.0)
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_2")
+mouse_filter = 2
+
+[node name="_txtName" type="Label" parent="_panelContainer"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.1279
+anchor_bottom = 0.1279
+offset_left = -58.5
+offset_right = 58.5
+offset_top = -21
+offset_bottom = 21
+pivot_offset = Vector2(58.5, 21.0)
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_3")
+mouse_filter = 2
+
+[node name="_txtPrice" type="Label" parent="_panelContainer"]
+anchor_left = 0.6344
+anchor_right = 0.6344
+anchor_top = 0.8007
+anchor_bottom = 0.8007
+offset_left = -26.5
+offset_right = 26.5
+offset_top = -23
+offset_bottom = 23
+pivot_offset = Vector2(26.5, 23.0)
+horizontal_alignment = 2
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_4")
+mouse_filter = 2
+
+[node name="_imgPriceIcon" type="TextureRect" parent="_panelContainer"]
+anchor_left = 0.3694
+anchor_right = 0.3694
+anchor_top = 0.8099
+anchor_bottom = 0.8099
+offset_left = -29.5
+offset_right = 29.5
+offset_top = -30
+offset_bottom = 30
+pivot_offset = Vector2(29.5, 30.0)
+texture = ExtResource("2")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.6, 0.6)

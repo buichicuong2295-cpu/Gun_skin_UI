@@ -1,0 +1,78 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="21"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font = ExtResource("21")
+font_size = 26
+
+[sub_resource type="LabelSettings" id="LabelSettings_3"]
+font = ExtResource("21")
+font_size = 28
+font_color = Color(0.4, 0.8902, 1, 1)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_root" type="Panel" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -259.5
+offset_right = 259.5
+offset_top = -0
+offset_bottom = 40
+pivot_offset = Vector2(259.5, 0.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 2
+
+[node name="_nodeDetail" type="Control" parent="_root"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_txtAttribute" type="Label" parent="_root/_nodeDetail"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -166
+offset_right = 4
+offset_top = -21
+offset_bottom = 15
+pivot_offset = Vector2(0.0, 18.0)
+text = "Tỉ lệ chí mạng"
+vertical_alignment = 1
+clip_text = true
+label_settings = SubResource("LabelSettings_2")
+mouse_filter = 2
+
+[node name="_txtTotal" type="Label" parent="_root/_nodeDetail"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 27
+offset_right = 177
+offset_top = -22.5
+offset_bottom = 16.5
+pivot_offset = Vector2(150.0, 19.5)
+text = "+0.08%"
+horizontal_alignment = 2
+vertical_alignment = 1
+clip_text = true
+label_settings = SubResource("LabelSettings_3")
+mouse_filter = 2

@@ -1,0 +1,556 @@
+[gd_scene load_steps=33 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_close.png.tres" id="107"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/viet-qr/vietqr_guide_popup.png.tres" id="2749"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/viet-qr/txt_guild_light_yellow.png.tres" id="2750"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/viet-qr/highlight_line_orange.png.tres" id="2751"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/viet-qr/vietqr_step_1.png.tres" id="2752"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/viet-qr/vietqr_step_2a.png.tres" id="2753"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/viet-qr/vietqr_step_2b.png.tres" id="2754"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/viet-qr/vietqr_step_2c.png.tres" id="2755"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/viet-qr/vietqr_step_3.png.tres" id="2756"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/viet-qr/vietqr_step_4.png.tres" id="2757"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/viet-qr/bar_slide_blue.png.tres" id="2758"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/viet-qr/slide_blue.png.tres" id="2759"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1"]
+texture = ExtResource("107")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2"]
+texture = ExtResource("107")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
+texture = ExtResource("107")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
+texture = ExtResource("107")
+
+[sub_resource type="LabelSettings" id="LabelSettings_5"]
+font = ExtResource("9")
+font_size = 40
+outline_size = 9
+outline_color = Color(0.45098, 0.18824, 0.62745, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_7"]
+font = ExtResource("9")
+font_size = 20
+
+[sub_resource type="LabelSettings" id="LabelSettings_8"]
+font = ExtResource("9")
+font_size = 18
+font_color = Color(0.48627, 0.31765, 0.20392, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_9"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_10"]
+font = ExtResource("9")
+font_size = 20
+
+[sub_resource type="LabelSettings" id="LabelSettings_11"]
+font = ExtResource("9")
+font_size = 18
+font_color = Color(0.48627, 0.31765, 0.20392, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_12"]
+font = ExtResource("9")
+font_size = 18
+font_color = Color(0.48627, 0.31765, 0.20392, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_13"]
+font = ExtResource("9")
+font_size = 18
+font_color = Color(0.48627, 0.31765, 0.20392, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_14"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_15"]
+font = ExtResource("9")
+font_size = 20
+
+[sub_resource type="LabelSettings" id="LabelSettings_16"]
+font = ExtResource("9")
+font_size = 18
+font_color = Color(0.48627, 0.31765, 0.20392, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_17"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_18"]
+font = ExtResource("9")
+font_size = 20
+
+[sub_resource type="LabelSettings" id="LabelSettings_19"]
+font = ExtResource("9")
+font_size = 18
+font_color = Color(0.48627, 0.31765, 0.20392, 1)
+
+[node name="Layer" type="Control"]
+offset_right = 640
+offset_bottom = 1136
+mouse_filter = 2
+
+[node name="_imgPopup" type="TextureRect" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -303.5
+offset_right = 303.5
+offset_top = -478
+offset_bottom = 478
+pivot_offset = Vector2(303.5, 478.0)
+texture = ExtResource("2749")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgTitle" type="TextureRect" parent="_imgPopup"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 113.166
+offset_right = 350.166
+offset_top = -929.403
+offset_bottom = -871.403
+pivot_offset = Vector2(118.5, 29.0)
+texture = ExtResource("2750")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_btnClose" type="Button" parent="_imgPopup"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 530.533
+offset_right = 606.533
+offset_top = -855.221
+offset_bottom = -776.221
+pivot_offset = Vector2(38.0, 39.5)
+theme_override_styles/normal = SubResource("StyleBoxTexture_1")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_2")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_3")
+theme_override_styles/hover = SubResource("StyleBoxTexture_4")
+modulate = Color(1, 1, 1, 0)
+mouse_filter = 0
+
+[node name="_txtPayTitle" type="Label" parent="_imgPopup"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 107.101
+offset_right = 379.101
+offset_top = -869.779
+offset_bottom = -807.779
+pivot_offset = Vector2(136.0, 31.0)
+text = "Nạp qua VietQR"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_5")
+mouse_filter = 2
+
+[node name="_listView" type="Control" parent="_imgPopup"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 53.4774
+offset_right = 563.477
+offset_top = -783.92
+offset_bottom = -138.92
+pivot_offset = Vector2(255.0, 0.0)
+mouse_filter = 0
+
+[node name="_pnlStep1" type="Panel" parent="_imgPopup/_listView"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 510
+offset_top = -3170
+offset_bottom = -2560
+pivot_offset = Vector2(0.0, 610.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_6")
+mouse_filter = 0
+
+[node name="_imgHighLight" type="TextureRect" parent="_imgPopup/_listView/_pnlStep1"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 3.9962
+offset_right = 323.996
+offset_top = -603.1
+offset_bottom = -568.1
+pivot_offset = Vector2(0.0, 17.5)
+texture = ExtResource("2751")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtStep1" type="Label" parent="_imgPopup/_listView/_pnlStep1/_imgHighLight"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 37.9998
+offset_right = 221
+offset_top = -33.25
+offset_bottom = -5.25
+pivot_offset = Vector2(0.0, 14.0)
+text = "BƯỚC 1: TẢI QR CODE"
+vertical_alignment = 1
+grow_horizontal = 1
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_7")
+mouse_filter = 2
+
+[node name="_txtNote1" type="Label" parent="_imgPopup/_listView/_pnlStep1"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 20.8015
+offset_right = 387.801
+offset_top = -561.5
+offset_bottom = -536.5
+pivot_offset = Vector2(0.0, 12.5)
+text = "Chọn gói nạp, rồi tải xuống mã QR Code từ web"
+vertical_alignment = 1
+grow_horizontal = 1
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_8")
+mouse_filter = 2
+
+[node name="_imgStep1" type="TextureRect" parent="_imgPopup/_listView/_pnlStep1"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 86.4999
+offset_right = 392.5
+offset_top = -522.568
+offset_bottom = -10.5683
+pivot_offset = Vector2(153.0, 256.0)
+texture = ExtResource("2752")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_pnlStep2" type="Panel" parent="_imgPopup/_listView"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 510
+offset_top = -2560
+offset_bottom = -1110
+pivot_offset = Vector2(0.0, 1450.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_9")
+mouse_filter = 0
+
+[node name="_imgHighLight" type="TextureRect" parent="_imgPopup/_listView/_pnlStep2"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 3.9964
+offset_right = 323.996
+offset_top = -1432.46
+offset_bottom = -1397.46
+pivot_offset = Vector2(0.0, 17.5)
+texture = ExtResource("2751")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtStep1" type="Label" parent="_imgPopup/_listView/_pnlStep2/_imgHighLight"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 37.9998
+offset_right = 267
+offset_top = -33.25
+offset_bottom = -5.25
+pivot_offset = Vector2(0.0, 14.0)
+text = "BƯỚC 2: QUÉT MÃ QR CODE"
+vertical_alignment = 1
+grow_horizontal = 1
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_10")
+mouse_filter = 2
+
+[node name="_txtNote2a" type="Label" parent="_imgPopup/_listView/_pnlStep2"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 20.4001
+offset_right = 430.114
+offset_top = -1385.25
+offset_bottom = -1334.13
+text = "Mở ví điện tử (Momo, ZaloPay, VNPay) hoặc ứng dụng Ngân Hàng, chọn quét mã QR."
+vertical_alignment = 1
+clip_text = true
+autowrap_mode = 3
+label_settings = SubResource("LabelSettings_11")
+mouse_filter = 2
+
+[node name="_imgStep2a" type="TextureRect" parent="_imgPopup/_listView/_pnlStep2"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 93.7001
+offset_right = 385.7
+offset_top = -1316.49
+offset_bottom = -781.49
+pivot_offset = Vector2(146.0, 267.5)
+texture = ExtResource("2753")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtNote2b" type="Label" parent="_imgPopup/_listView/_pnlStep2"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 20.3998
+offset_right = 488.707
+offset_top = -776.5
+offset_bottom = -725.383
+text = "Chọn \"Dùng hình ảnh\""
+vertical_alignment = 1
+clip_text = true
+autowrap_mode = 3
+label_settings = SubResource("LabelSettings_12")
+mouse_filter = 2
+
+[node name="_imgStep2b" type="TextureRect" parent="_imgPopup/_listView/_pnlStep2"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 68.6997
+offset_right = 410.7
+offset_top = -718
+offset_bottom = -603
+pivot_offset = Vector2(171.0, 57.5)
+texture = ExtResource("2754")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtNote2b_0" type="Label" parent="_imgPopup/_listView/_pnlStep2"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 20.3998
+offset_right = 488.707
+offset_top = -602.5
+offset_bottom = -551.383
+text = "Chọn mã QR Code vừa tải xuống"
+vertical_alignment = 1
+clip_text = true
+autowrap_mode = 3
+label_settings = SubResource("LabelSettings_13")
+mouse_filter = 2
+
+[node name="_imgStep2b_0" type="TextureRect" parent="_imgPopup/_listView/_pnlStep2"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 102.7
+offset_right = 376.7
+offset_top = -554
+offset_bottom = -41.9999
+pivot_offset = Vector2(137.0, 256.0)
+texture = ExtResource("2755")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_pnlStep3" type="Panel" parent="_imgPopup/_listView"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 510
+offset_top = -1110
+offset_bottom = -500
+pivot_offset = Vector2(0.0, 610.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_14")
+mouse_filter = 0
+
+[node name="_imgHighLight" type="TextureRect" parent="_imgPopup/_listView/_pnlStep3"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 3.9962
+offset_right = 323.996
+offset_top = -603.1
+offset_bottom = -568.1
+pivot_offset = Vector2(0.0, 17.5)
+texture = ExtResource("2751")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtStep3" type="Label" parent="_imgPopup/_listView/_pnlStep3/_imgHighLight"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 37.9998
+offset_right = 228
+offset_top = -33.25
+offset_bottom = -5.25
+pivot_offset = Vector2(0.0, 14.0)
+text = "BƯỚC 3: THANH TOÁN"
+vertical_alignment = 1
+grow_horizontal = 1
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_15")
+mouse_filter = 2
+
+[node name="_txtNote3" type="Label" parent="_imgPopup/_listView/_pnlStep3"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 20.8013
+offset_right = 394.801
+offset_top = -557.501
+offset_bottom = -532.501
+pivot_offset = Vector2(0.0, 12.5)
+text = "Xác nhận giao dịch và nhập mật khẩu thanh toán"
+vertical_alignment = 1
+grow_horizontal = 1
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_16")
+mouse_filter = 2
+
+[node name="_imgStep3" type="TextureRect" parent="_imgPopup/_listView/_pnlStep3"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 78.4999
+offset_right = 400.5
+offset_top = -517.569
+offset_bottom = -5.5692
+pivot_offset = Vector2(161.0, 256.0)
+texture = ExtResource("2756")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_pnlStep4" type="Panel" parent="_imgPopup/_listView"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 510
+offset_top = -500
+offset_bottom = -0
+pivot_offset = Vector2(0.0, 500.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_17")
+mouse_filter = 0
+
+[node name="_imgHighLight" type="TextureRect" parent="_imgPopup/_listView/_pnlStep4"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 3.9966
+offset_right = 323.997
+offset_top = -477.582
+offset_bottom = -442.582
+pivot_offset = Vector2(0.0, 17.5)
+texture = ExtResource("2751")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtStep4" type="Label" parent="_imgPopup/_listView/_pnlStep4/_imgHighLight"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 37.9998
+offset_right = 276
+offset_top = -33.25
+offset_bottom = -5.25
+pivot_offset = Vector2(0.0, 14.0)
+text = "BƯỚC 4: NẠP THÀNH CÔNG"
+vertical_alignment = 1
+grow_horizontal = 1
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_18")
+mouse_filter = 2
+
+[node name="_txtNote4" type="Label" parent="_imgPopup/_listView/_pnlStep4"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 20.8021
+offset_right = 401.116
+offset_top = -415.205
+offset_bottom = -359.173
+text = "Sau khi xác nhận, quà nạp sẽ được chuyển vào tài khoản của bạn"
+vertical_alignment = 1
+clip_text = true
+autowrap_mode = 3
+label_settings = SubResource("LabelSettings_19")
+mouse_filter = 2
+
+[node name="_imgStep4" type="TextureRect" parent="_imgPopup/_listView/_pnlStep4"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 89.7
+offset_right = 389.7
+offset_top = -323.554
+offset_bottom = -28.5545
+pivot_offset = Vector2(150.0, 147.5)
+texture = ExtResource("2757")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgSliderBg" type="NinePatchRect" parent="_imgPopup"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 529.947
+offset_right = 556.947
+offset_top = -771.018
+offset_bottom = -104.018
+pivot_offset = Vector2(13.5, 333.5)
+texture = ExtResource("2758")
+mouse_filter = 2
+
+[node name="_imgSliderInner" type="TextureRect" parent="_imgPopup/_imgSliderBg"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0.01
+anchor_bottom = 0.01
+offset_left = 5.5
+offset_right = 21.5
+offset_top = -0
+offset_bottom = 119
+pivot_offset = Vector2(8.0, 0.0)
+texture = ExtResource("2759")
+expand_mode = 1
+mouse_filter = 2

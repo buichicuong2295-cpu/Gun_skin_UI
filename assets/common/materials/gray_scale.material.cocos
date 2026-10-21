@@ -1,0 +1,17 @@
+material ck
+{
+    technique gray_scale
+    {
+        pass 0
+        {
+            shader
+            {
+                vertexShader = res/shaders/BaseVsh.vsh
+                fragmentShader = res/shaders/GrayScale.fsh
+                u_wr = 0.3333
+                u_wg = 0.3333
+                u_wb = 0.3333
+            }
+        }
+    }
+}

@@ -1,0 +1,176 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_orange.png.tres" id="106"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1"]
+texture = ExtResource("106")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2"]
+texture = ExtResource("106")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
+texture = ExtResource("106")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
+texture = ExtResource("106")
+
+[sub_resource type="LabelSettings" id="LabelSettings_5"]
+font = ExtResource("2")
+font_size = 40
+font_color = Color(0.43922, 0.023529, 0.031373, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_6"]
+font = ExtResource("2")
+font_size = 30
+shadow_size = 1
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(2.0, 2.0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_7"]
+font = ExtResource("2")
+font_size = 35
+font_color = Color(1, 1, 0, 1)
+shadow_size = 1
+shadow_color = Color(0.10196, 0.10196, 0.10196, 1)
+shadow_offset = Vector2(2.0, 2.0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_8"]
+font = ExtResource("2")
+font_size = 45
+outline_size = 6
+outline_color = Color(0.015686, 0.34902, 0.67059, 1)
+shadow_size = 1
+shadow_color = Color(0.11765, 0.56471, 1, 1)
+shadow_offset = Vector2(1.0, 1.0)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_btn" type="Button" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -284.849
+offset_right = 284.849
+offset_top = -63.2579
+offset_bottom = 63.2579
+pivot_offset = Vector2(284.84945, 63.2579)
+mouse_filter = 0
+
+[node name="_imgMermaid" type="TextureRect" parent="_btn"]
+anchor_left = 0.8534
+anchor_right = 0.8534
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -96.7482
+offset_right = 96.7482
+offset_top = -163.514
+offset_bottom = -13.4901
+pivot_offset = Vector2(96.74825, 75.01185)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_btnReceive" type="Button" parent="_btn"]
+anchor_left = 0.139
+anchor_right = 0.139
+anchor_top = 0.6019
+anchor_bottom = 0.6019
+offset_left = -92
+offset_right = 92
+offset_top = -38.5
+offset_bottom = 38.5
+pivot_offset = Vector2(92.0, 38.5)
+theme_override_styles/normal = SubResource("StyleBoxTexture_1")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_2")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_3")
+theme_override_styles/hover = SubResource("StyleBoxTexture_4")
+mouse_filter = 0
+scale = Vector2(0.6, 0.6)
+
+[node name="_txtReceive" type="Label" parent="_btn/_btnReceive"]
+anchor_left = 0.4891
+anchor_right = 0.4891
+anchor_top = 0.3685
+anchor_bottom = 0.3685
+offset_left = -44.5
+offset_right = 44.5
+offset_top = -28
+offset_bottom = 28
+pivot_offset = Vector2(44.5, 28.0)
+text = "Nhận"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_5")
+mouse_filter = 2
+
+[node name="_txtFree" type="Label" parent="_btn"]
+anchor_left = 0.1348
+anchor_right = 0.1348
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -53.5
+offset_right = 53.5
+offset_top = -125.19
+offset_bottom = -83.19
+pivot_offset = Vector2(53.5, 21.0)
+text = "Miễn phí"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_6")
+mouse_filter = 2
+
+[node name="_txtAmount" type="Label" parent="_btn"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 274.087
+offset_right = 364.087
+offset_top = -92.2524
+offset_bottom = -43.2524
+pivot_offset = Vector2(0.0, 24.5)
+text = "x2000"
+vertical_alignment = 1
+grow_horizontal = 1
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_7")
+mouse_filter = 2
+
+[node name="_imgGold" type="TextureRect" parent="_btn"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 148.66
+offset_right = 279.66
+offset_top = -111.669
+offset_bottom = -11.6691
+pivot_offset = Vector2(65.5, 50.0)
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.8, 0.8)
+
+[node name="_txtTimer" type="Label" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -265.298
+offset_right = -108.298
+offset_top = -69.2852
+offset_bottom = -2.2852
+pivot_offset = Vector2(78.5, 33.5)
+text = "00:11:22"
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_8")
+mouse_filter = 2

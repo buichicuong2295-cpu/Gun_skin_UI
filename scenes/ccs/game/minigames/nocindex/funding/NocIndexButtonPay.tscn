@@ -1,0 +1,117 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/button/btn_price.png.tres" id="1"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/icons/icon_tokennen.png.tres" id="2"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="3"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2"]
+texture = ExtResource("1")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
+texture = ExtResource("1")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
+texture = ExtResource("1")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5"]
+texture = ExtResource("1")
+
+[sub_resource type="LabelSettings" id="LabelSettings_6"]
+font = ExtResource("3")
+font_size = 22
+outline_size = 6
+outline_color = Color(0.15686, 0.31373, 0.15686, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_7"]
+font = ExtResource("3")
+font_size = 32
+outline_size = 6
+outline_color = Color(0.15686, 0.31373, 0.15686, 1)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_panelContainer" type="Panel" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -140
+offset_right = 140
+offset_top = -60
+offset_bottom = 60
+pivot_offset = Vector2(140.0, 60.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 2
+
+[node name="_btnPay" type="Button" parent="_panelContainer"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -131
+offset_right = 131
+offset_top = -52.5
+offset_bottom = 52.5
+pivot_offset = Vector2(131.0, 52.5)
+theme_override_styles/normal = SubResource("StyleBoxTexture_2")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_3")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_4")
+theme_override_styles/hover = SubResource("StyleBoxTexture_5")
+mouse_filter = 0
+
+[node name="_imgChannelIcon" type="TextureRect" parent="_panelContainer/_btnPay"]
+anchor_left = 0.1782
+anchor_right = 0.1782
+anchor_top = 0.3366
+anchor_bottom = 0.3366
+offset_left = -29
+offset_right = 29
+offset_top = -29
+offset_bottom = 29
+pivot_offset = Vector2(29.0, 29.0)
+texture = ExtResource("2")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtTitle" type="Label" parent="_panelContainer/_btnPay"]
+anchor_left = 0.6296
+anchor_right = 0.6296
+anchor_top = 0.2005
+anchor_bottom = 0.2005
+offset_left = -90
+offset_right = 90
+offset_top = -15
+offset_bottom = 15
+pivot_offset = Vector2(90.0, 15.0)
+text = "txt_noc_index_funding_buy_pack"
+metadata/localize_key = true
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+label_settings = SubResource("LabelSettings_6")
+mouse_filter = 2
+visible = false
+
+[node name="_txtPrice" type="Label" parent="_panelContainer/_btnPay"]
+anchor_left = 0.6117
+anchor_right = 0.6117
+anchor_top = 0.324
+anchor_bottom = 0.324
+offset_left = -80.5
+offset_right = 80.5
+offset_top = -24.5
+offset_bottom = 24.5
+pivot_offset = Vector2(80.5, 24.5)
+text = "50,000 VND"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+label_settings = SubResource("LabelSettings_7")
+mouse_filter = 2

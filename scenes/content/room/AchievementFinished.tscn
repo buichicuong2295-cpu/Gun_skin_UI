@@ -1,0 +1,62 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/quest_n_icon_base.png.tres" id="2842"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="3455"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1"]
+font = ExtResource("3455")
+font_size = 32
+font_color = Color(1, 0.99216, 0.33333, 1)
+outline_size = 9
+outline_color = Color(0.73333, 0.34118, 0.039216, 1)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_imgBgAchieve" type="TextureRect" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -37.9998
+offset_right = 38.0002
+offset_top = 0.5527
+offset_bottom = 76.5527
+pivot_offset = Vector2(38.0, 38.0)
+texture = ExtResource("2842")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgAchieve" type="TextureRect" parent="_imgBgAchieve"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 15
+offset_right = 61
+offset_top = -61
+offset_bottom = -15
+pivot_offset = Vector2(23.0, 23.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_labelDescription" type="Label" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -34.9996
+offset_right = 35.0004
+offset_top = 72.6539
+offset_bottom = 123.654
+pivot_offset = Vector2(35.0, 25.5)
+text = "100K"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_1")
+mouse_filter = 2

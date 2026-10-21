@@ -1,0 +1,298 @@
+[gd_scene load_steps=18 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="21"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/gear_weapon_0.png.tres" id="29"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/gear_weapon.png.tres" id="30"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/icon_lv_up.png.tres" id="31"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/gear_selected_bg.png.tres" id="64"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/evolve/fx_dark.png.tres" id="65"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/evolve/glow.png.tres" id="66"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/gear_bgr_0.png.tres" id="67"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/gear_bgr_4.png.tres" id="68"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/gear_tag_4.png.tres" id="69"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/shadow_equiped.png.tres" id="70"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_reddot.png.tres" id="71"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/evolve/icon_check.png.tres" id="72"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/evolve/fx_lighning.png.tres" id="73"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font = ExtResource("21")
+font_size = 20
+font_color = Color(0.62353, 0.99608, 0.0039216, 1)
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3"]
+font = ExtResource("21")
+font_size = 24
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 1
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(0.0, 2.0)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_root" type="Panel" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -61
+offset_right = 61
+offset_top = -62.5
+offset_bottom = 62.5
+pivot_offset = Vector2(61.0, 62.5)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 2
+
+[node name="_imgSelected" type="TextureRect" parent="_root"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -75
+offset_right = 75
+offset_top = -77.5
+offset_bottom = 77.5
+pivot_offset = Vector2(75.0, 77.5)
+texture = ExtResource("64")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="_imgGlowDark" type="TextureRect" parent="_root"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -95
+offset_right = 95
+offset_top = -95
+offset_bottom = 95
+pivot_offset = Vector2(95.0, 95.0)
+texture = ExtResource("65")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+scale = Vector2(0.9, 0.9)
+
+[node name="_imgGlowLight" type="TextureRect" parent="_root"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -95.5
+offset_right = 95.5
+offset_top = -90.5
+offset_bottom = 90.5
+pivot_offset = Vector2(95.5, 90.5)
+texture = ExtResource("66")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+scale = Vector2(0.9, 0.9)
+
+[node name="_imgBgrEmpty" type="TextureRect" parent="_root"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -47.5
+offset_right = 47.5
+offset_top = -49
+offset_bottom = 49
+pivot_offset = Vector2(47.5, 49.0)
+texture = ExtResource("67")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgIconEmpty" type="TextureRect" parent="_root/_imgBgrEmpty"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -51.5
+offset_right = 51.5
+offset_top = -56
+offset_bottom = 56
+pivot_offset = Vector2(51.5, 56.0)
+texture = ExtResource("29")
+expand_mode = 1
+modulate = Color(1, 1, 1, 0.49804)
+mouse_filter = 2
+scale = Vector2(0.75, 0.75)
+
+[node name="_imgBgr" type="TextureRect" parent="_root"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -52
+offset_right = 52
+offset_top = -55.5
+offset_bottom = 55.5
+pivot_offset = Vector2(52.0, 55.5)
+texture = ExtResource("68")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgTagBgr" type="TextureRect" parent="_root/_imgBgr"]
+anchor_left = 0.1
+anchor_right = 0.1
+anchor_top = 0.1
+anchor_bottom = 0.1
+offset_left = -18
+offset_right = 18
+offset_top = -18
+offset_bottom = 18
+pivot_offset = Vector2(18.0, 18.0)
+texture = ExtResource("69")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgTag" type="TextureRect" parent="_root/_imgBgr/_imgTagBgr"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -51.5
+offset_right = 51.5
+offset_top = -56
+offset_bottom = 56
+pivot_offset = Vector2(51.5, 56.0)
+texture = ExtResource("29")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.2, 0.2)
+
+[node name="_imgIcon" type="TextureRect" parent="_root/_imgBgr"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -37.5
+offset_right = 37.5
+offset_top = -38.5
+offset_bottom = 38.5
+pivot_offset = Vector2(37.5, 38.5)
+texture = ExtResource("30")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgEquippedBgr" type="TextureRect" parent="_root/_imgBgr"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -51.5
+offset_right = 51.5
+offset_top = -19.5
+offset_bottom = 19.5
+pivot_offset = Vector2(51.5, 19.5)
+texture = ExtResource("70")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtEquipped" type="Label" parent="_root/_imgBgr/_imgEquippedBgr"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.4
+anchor_bottom = 0.4
+offset_left = -40
+offset_right = 40
+offset_top = -15
+offset_bottom = 15
+pivot_offset = Vector2(40.0, 15.0)
+text = "txt_equipped"
+metadata/localize_key = true
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_2")
+mouse_filter = 2
+
+[node name="_imgUpgrade" type="TextureRect" parent="_root/_imgBgr"]
+anchor_left = 0.9
+anchor_right = 0.9
+anchor_top = 0.79
+anchor_bottom = 0.79
+offset_left = -19
+offset_right = 19
+offset_top = -21.5
+offset_bottom = 21.5
+pivot_offset = Vector2(19.0, 21.5)
+texture = ExtResource("31")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtLevel" type="Label" parent="_root/_imgBgr"]
+anchor_left = 0.94
+anchor_right = 0.94
+anchor_top = -0.03
+anchor_bottom = -0.03
+offset_left = -63
+offset_right = 0
+offset_top = -0
+offset_bottom = 35
+pivot_offset = Vector2(63.0, 0.0)
+text = "Lv.160"
+horizontal_alignment = 2
+vertical_alignment = 1
+grow_horizontal = 0
+grow_vertical = 1
+label_settings = SubResource("LabelSettings_3")
+mouse_filter = 2
+
+[node name="_imgRedDot" type="TextureRect" parent="_root/_imgBgr"]
+anchor_left = 0.95
+anchor_right = 0.95
+anchor_top = 0.02
+anchor_bottom = 0.02
+offset_left = -10
+offset_right = 10
+offset_top = -10.5
+offset_bottom = 10.5
+pivot_offset = Vector2(10.0, 10.5)
+texture = ExtResource("71")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.9, 0.9)
+
+[node name="_imgCheck" type="TextureRect" parent="_root"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -34.5
+offset_right = 34.5
+offset_top = -25.5
+offset_bottom = 25.5
+pivot_offset = Vector2(34.5, 25.5)
+texture = ExtResource("72")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgBroken" type="TextureRect" parent="_root"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -23.5
+offset_right = 23.5
+offset_top = -58.5
+offset_bottom = 58.5
+pivot_offset = Vector2(23.5, 58.5)
+texture = ExtResource("73")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+scale = Vector2(0.95, 0.95)

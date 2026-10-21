@@ -1,0 +1,208 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_green_1.png.tres" id="241"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/exchange-gun-skin/exchange_skin_popup.png.tres" id="1785"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/exchange-gun-skin/exchange_skin_title_board.png.tres" id="1786"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-0-vn/exchange_skin_title.png.tres" id="1787"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/exchange-gun-skin/exchange_skin_reward_board.png.tres" id="1788"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/exchange-gun-skin/exchange_skin_line.png.tres" id="1789"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1"]
+font = ExtResource("9")
+font_size = 24
+font_color = Color(0.83922, 0.89412, 1, 1)
+outline_size = 1
+outline_color = Color(0.5451, 0.16863, 0.90196, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font = ExtResource("9")
+font_size = 22
+font_color = Color(0.83922, 0.89412, 1, 1)
+outline_size = 6
+outline_color = Color(0.5451, 0.16863, 0.90196, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
+texture = ExtResource("241")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
+texture = ExtResource("241")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5"]
+texture = ExtResource("241")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6"]
+texture = ExtResource("241")
+
+[sub_resource type="LabelSettings" id="LabelSettings_7"]
+font = ExtResource("9")
+font_size = 30
+outline_size = 6
+outline_color = Color(0, 0.50196, 0, 1)
+
+[node name="Layer" type="Control"]
+offset_right = 640
+offset_bottom = 1136
+mouse_filter = 2
+
+[node name="_imgPopup" type="TextureRect" parent="."]
+anchor_left = 0.4985
+anchor_right = 0.4985
+anchor_top = 0.4824
+anchor_bottom = 0.4824
+offset_left = -320
+offset_right = 320
+offset_top = -504
+offset_bottom = 504
+pivot_offset = Vector2(320.0, 504.0)
+texture = ExtResource("1785")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgTitleBase" type="TextureRect" parent="_imgPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.0536
+anchor_bottom = 0.0536
+offset_left = -235
+offset_right = 235
+offset_top = -114
+offset_bottom = 114
+pivot_offset = Vector2(235.0, 114.0)
+texture = ExtResource("1786")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgTitle" type="TextureRect" parent="_imgPopup/_imgTitleBase"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 15.5432
+offset_right = 532.543
+offset_top = -269.856
+offset_bottom = 78.1439
+pivot_offset = Vector2(258.5, 174.0)
+texture = ExtResource("1787")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.5, 0.5)
+
+[node name="_txtNote" type="Label" parent="_imgPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.217
+anchor_bottom = 0.217
+offset_left = -187.287
+offset_right = 187.287
+offset_top = -42.832
+offset_bottom = 42.832
+pivot_offset = Vector2(187.28665, 42.832)
+text = "txt_exchange_gun_skin"
+metadata/localize_key = true
+metadata/html_text = true
+metadata/html_wrap = true
+metadata/html_outline = true
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+autowrap_mode = 3
+label_settings = SubResource("LabelSettings_1")
+mouse_filter = 2
+
+[node name="_scrollView" type="ScrollContainer" parent="_imgPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.2643
+anchor_bottom = 0.2643
+offset_left = -229.5
+offset_right = 229.5
+offset_top = -0
+offset_bottom = 475
+pivot_offset = Vector2(229.5, 0.0)
+clip_contents = true
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 1
+mouse_filter = 0
+
+[node name="_imgRewardContainer" type="TextureRect" parent="_imgPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.86
+anchor_bottom = 0.86
+offset_left = -192.5
+offset_right = 192.5
+offset_top = -35
+offset_bottom = 35
+pivot_offset = Vector2(192.5, 35.0)
+texture = ExtResource("1788")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtReward" type="Label" parent="_imgPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.7955
+anchor_bottom = 0.7955
+offset_left = -126
+offset_right = 126
+offset_top = -17.5
+offset_bottom = 17.5
+pivot_offset = Vector2(126.0, 17.5)
+text = "txt_exchange_gun_reward"
+metadata/localize_key = true
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_2")
+mouse_filter = 2
+
+[node name="_imgLine" type="TextureRect" parent="_imgPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.7598
+anchor_bottom = 0.7598
+offset_left = -209
+offset_right = 209
+offset_top = -17.5
+offset_bottom = 17.5
+pivot_offset = Vector2(209.0, 17.5)
+texture = ExtResource("1789")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_btnClaim" type="Button" parent="_imgPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1.0097
+anchor_bottom = 1.0097
+offset_left = -101
+offset_right = 101
+offset_top = -45.5
+offset_bottom = 45.5
+pivot_offset = Vector2(101.0, 45.5)
+theme_override_styles/normal = SubResource("StyleBoxTexture_3")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_4")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_5")
+theme_override_styles/hover = SubResource("StyleBoxTexture_6")
+mouse_filter = 0
+
+[node name="_txtClaim" type="Label" parent="_imgPopup/_btnClaim"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.3731
+anchor_bottom = 0.3731
+offset_left = -59.5
+offset_right = 59.5
+offset_top = -23
+offset_bottom = 23
+pivot_offset = Vector2(59.5, 23.0)
+text = "txt_claim"
+metadata/localize_key = true
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_7")
+mouse_filter = 2

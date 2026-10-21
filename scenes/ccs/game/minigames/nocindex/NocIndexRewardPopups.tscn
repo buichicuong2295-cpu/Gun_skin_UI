@@ -1,0 +1,233 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_tokennen.png.tres" id="2536"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font = ExtResource("9")
+font_size = 34
+outline_size = 6
+outline_color = Color(0.078431, 0.23529, 0.15686, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3"]
+font = ExtResource("9")
+font_size = 22
+outline_size = 6
+outline_color = Color(0.078431, 0.23529, 0.15686, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_4"]
+font = ExtResource("9")
+font_size = 24
+outline_size = 6
+outline_color = Color(0.078431, 0.23529, 0.15686, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_5"]
+font = ExtResource("9")
+font_size = 26
+font_color = Color(1, 0.94118, 0.47059, 1)
+outline_size = 6
+outline_color = Color(0.078431, 0.23529, 0.15686, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_6"]
+font = ExtResource("9")
+font_size = 22
+outline_size = 6
+outline_color = Color(0.078431, 0.23529, 0.15686, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_7"]
+font = ExtResource("9")
+font_size = 30
+outline_size = 6
+outline_color = Color(0.47059, 0.31373, 0.078431, 1)
+
+[node name="Layer" type="Control"]
+offset_right = 640
+offset_bottom = 1136
+mouse_filter = 2
+
+[node name="_panelContainer" type="Panel" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -320
+offset_right = 320
+offset_top = -380
+offset_bottom = 380
+pivot_offset = Vector2(320.0, 380.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 2
+
+[node name="_imgBg" type="TextureRect" parent="_panelContainer"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -315.5
+offset_right = 315.5
+offset_top = -401.5
+offset_bottom = 401.5
+pivot_offset = Vector2(315.5, 401.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtTitle" type="Label" parent="_panelContainer"]
+anchor_left = 0.5022
+anchor_right = 0.5022
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -252.5
+offset_right = 252.5
+offset_top = -772.185
+offset_bottom = -721.185
+pivot_offset = Vector2(252.5, 25.5)
+text = "txt_noc_index_reward_popup_title"
+metadata/localize_key = true
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+label_settings = SubResource("LabelSettings_2")
+mouse_filter = 2
+
+[node name="_btnClose" type="TextureButton" parent="_panelContainer"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 578.762
+offset_right = 636.762
+offset_top = -789.868
+offset_bottom = -727.868
+pivot_offset = Vector2(29.0, 31.0)
+ignore_texture_size = true
+stretch_mode = 0
+mouse_filter = 0
+
+[node name="_txtMechanic" type="Label" parent="_panelContainer"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.13
+anchor_bottom = 0.13
+offset_left = -290
+offset_right = 290
+offset_top = -44
+offset_bottom = 44
+pivot_offset = Vector2(290.0, 44.0)
+text = "txt_noc_index_reward_popup_mechanic"
+metadata/localize_key = true
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+autowrap_mode = 3
+label_settings = SubResource("LabelSettings_3")
+mouse_filter = 2
+
+[node name="_txtCandleLabel" type="Label" parent="_panelContainer"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.2416
+anchor_bottom = 0.2416
+offset_left = -250
+offset_right = 0
+offset_top = -18
+offset_bottom = 18
+pivot_offset = Vector2(250.0, 18.0)
+text = "txt_noc_index_reward_popup_candle_label"
+metadata/localize_key = true
+horizontal_alignment = 2
+vertical_alignment = 1
+clip_text = true
+label_settings = SubResource("LabelSettings_4")
+mouse_filter = 2
+
+[node name="_imgCandleIcon" type="TextureRect" parent="_panelContainer"]
+anchor_left = 0.5468
+anchor_right = 0.5468
+anchor_top = 0.2406
+anchor_bottom = 0.2406
+offset_left = -18
+offset_right = 18
+offset_top = -18
+offset_bottom = 18
+pivot_offset = Vector2(18.0, 18.0)
+texture = ExtResource("2536")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtCandle" type="Label" parent="_panelContainer/_imgCandleIcon"]
+anchor_left = 1.1344
+anchor_right = 1.1344
+anchor_top = 0.5067
+anchor_bottom = 0.5067
+offset_left = 0
+offset_right = 160
+offset_top = -18
+offset_bottom = 18
+pivot_offset = Vector2(0.0, 18.0)
+text = "100.240"
+vertical_alignment = 1
+clip_text = true
+label_settings = SubResource("LabelSettings_5")
+mouse_filter = 2
+
+[node name="_txtChooseLabel" type="Label" parent="_panelContainer"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.3361
+anchor_bottom = 0.3361
+offset_left = -265.749
+offset_right = 265.749
+offset_top = -17.5
+offset_bottom = 17.5
+pivot_offset = Vector2(265.7486, 17.5)
+text = "txt_noc_index_reward_popup_choose"
+metadata/localize_key = true
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+label_settings = SubResource("LabelSettings_6")
+mouse_filter = 2
+
+[node name="_nodeOptions" type="Control" parent="_panelContainer"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.6318
+anchor_bottom = 0.6318
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_btnDone" type="Button" parent="_panelContainer"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1.0019
+anchor_bottom = 1.0019
+offset_left = -111.739
+offset_right = 111.739
+offset_top = -39.5
+offset_bottom = 39.5
+pivot_offset = Vector2(111.7389, 39.5)
+mouse_filter = 0
+
+[node name="_txtDone" type="Label" parent="_panelContainer/_btnDone"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.462
+anchor_bottom = 0.462
+offset_left = -100
+offset_right = 100
+offset_top = -18
+offset_bottom = 18
+pivot_offset = Vector2(100.0, 18.0)
+text = "txt_exchange"
+metadata/localize_key = true
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+label_settings = SubResource("LabelSettings_7")
+mouse_filter = 2

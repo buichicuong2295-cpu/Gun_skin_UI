@@ -1,0 +1,189 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/e28_token.png.tres" id="1441"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event-ranking/event04_ava.png.tres" id="1481"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event-ranking/event04_user_ml_2.png.tres" id="1483"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event-ranking/event04_frame_token_3.png.tres" id="1484"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event-ranking/event04_line_2.png.tres" id="1485"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1"]
+font = ExtResource("9")
+font_size = 40
+outline_size = 6
+outline_color = Color(0.70196, 0.49412, 0.45098, 1)
+shadow_size = 1
+shadow_color = Color(0.29412, 0.18039, 0.043137, 1)
+shadow_offset = Vector2(1.0, 2.0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font = ExtResource("9")
+font_size = 24
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3"]
+font = ExtResource("9")
+font_size = 26
+font_color = Color(0, 0.27843, 0.20784, 1)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_imgMilestone" type="TextureRect" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -262
+offset_right = 262
+offset_top = -57.5
+offset_bottom = 57.5
+pivot_offset = Vector2(262.0, 57.5)
+texture = ExtResource("1483")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtRank" type="Label" parent="_imgMilestone"]
+anchor_left = 0.063
+anchor_right = 0.063
+anchor_top = 0.48
+anchor_bottom = 0.48
+offset_left = -22.5
+offset_right = 22.5
+offset_top = -30
+offset_bottom = 30
+pivot_offset = Vector2(22.5, 30.0)
+text = "50"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_1")
+mouse_filter = 2
+
+[node name="_imgScoreBox" type="TextureRect" parent="_imgMilestone"]
+anchor_left = 0.406
+anchor_right = 0.406
+anchor_top = 0.6757
+anchor_bottom = 0.6757
+offset_left = -73
+offset_right = 73
+offset_top = -17
+offset_bottom = 17
+pivot_offset = Vector2(73.0, 17.0)
+texture = ExtResource("1484")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1" type="TextureRect" parent="_imgMilestone/_imgScoreBox"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -43.609
+offset_right = 56.391
+offset_top = -69.72
+offset_bottom = 30.28
+pivot_offset = Vector2(50.0, 50.0)
+texture = ExtResource("1441")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.4, 0.4)
+
+[node name="_txtScore" type="Label" parent="_imgMilestone/_imgScoreBox"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 30.685
+offset_right = 132.875
+offset_top = -38.2918
+offset_bottom = -3.2918
+pivot_offset = Vector2(51.095, 17.5)
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+label_settings = SubResource("LabelSettings_2")
+mouse_filter = 2
+
+[node name="_nodeAvatar" type="Control" parent="_imgMilestone"]
+anchor_left = 0.17
+anchor_right = 0.17
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_avatar" type="TextureRect" parent="_imgMilestone/_nodeAvatar"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -27.5
+offset_right = 27.5
+offset_top = -27.5
+offset_bottom = 27.5
+pivot_offset = Vector2(27.5, 27.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgAvatar" type="TextureRect" parent="_imgMilestone/_nodeAvatar"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -30.5
+offset_right = 30.5
+offset_top = -30.5
+offset_bottom = 30.5
+pivot_offset = Vector2(30.5, 30.5)
+texture = ExtResource("1481")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtUserName" type="Label" parent="_imgMilestone"]
+anchor_left = 0.2407
+anchor_right = 0.2407
+anchor_top = 0.2946
+anchor_bottom = 0.2946
+offset_left = 0
+offset_right = 171.126
+offset_top = -18
+offset_bottom = 18
+pivot_offset = Vector2(0.0, 18.0)
+vertical_alignment = 1
+clip_text = true
+label_settings = SubResource("LabelSettings_3")
+mouse_filter = 2
+
+[node name="_imgLine" type="TextureRect" parent="_imgMilestone"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 300.001
+offset_right = 306.001
+offset_top = -95.7398
+offset_bottom = -15.7398
+pivot_offset = Vector2(3.0, 40.0)
+texture = ExtResource("1485")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_nodeGift" type="Control" parent="_imgMilestone"]
+anchor_left = 0.783
+anchor_right = 0.783
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2

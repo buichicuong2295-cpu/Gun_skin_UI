@@ -1,0 +1,302 @@
+[gd_scene load_steps=32 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_green.png.tres" id="1"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_orange_disabled.png.tres" id="392"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_minus_1.png.tres" id="1062"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_minus_1_disable.png.tres" id="1063"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_plus_1.png.tres" id="1064"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_plus_1_disable.png.tres" id="1065"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-common/e16_frame_eternity_1.png.tres" id="1066"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-fall/e16_milestone_bg.png.tres" id="1086"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-halloween/e16_milestone_bg_2.png.tres" id="1087"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-fall/e16_reward_title_bg.png.tres" id="1088"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-fall/e16_layout_fruit_bg.png.tres" id="1089"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3"]
+font = ExtResource("2")
+font_size = 22
+font_color = Color(0.29804, 0.37647, 0.47451, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7"]
+texture = ExtResource("1")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8"]
+texture = ExtResource("1")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_9"]
+texture = ExtResource("392")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_10"]
+texture = ExtResource("1")
+
+[sub_resource type="LabelSettings" id="LabelSettings_11"]
+font = ExtResource("2")
+font_size = 22
+outline_size = 1
+outline_color = Color(0.039216, 0.5098, 0.10196, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_12"]
+texture = ExtResource("1062")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_13"]
+texture = ExtResource("1062")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_14"]
+texture = ExtResource("1063")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_15"]
+texture = ExtResource("1062")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_16"]
+texture = ExtResource("1064")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_17"]
+texture = ExtResource("1064")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_18"]
+texture = ExtResource("1065")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_19"]
+texture = ExtResource("1064")
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_layoutMilestone" type="Panel" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -292.5
+offset_right = 292.5
+offset_top = -81.765
+offset_bottom = 81.765
+pivot_offset = Vector2(292.5, 81.765)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 0
+
+[node name="_imgBg" type="TextureRect" parent="_layoutMilestone"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -276
+offset_right = 276
+offset_top = -154.862
+offset_bottom = 2.138
+pivot_offset = Vector2(276.0, 78.5)
+texture = ExtResource("1086")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgBg2" type="TextureRect" parent="_layoutMilestone"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 268.831
+offset_right = 547.831
+offset_top = -141.89
+offset_bottom = -16.8904
+pivot_offset = Vector2(139.5, 62.5)
+texture = ExtResource("1087")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_layoutTxtReward" type="Panel" parent="_layoutMilestone"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -8.04
+offset_right = 251.96
+offset_top = -161.97
+offset_bottom = -121.97
+theme_override_styles/panel = SubResource("StyleBoxFlat_2")
+mouse_filter = 2
+
+[node name="_imgRewardTitleBg" type="TextureRect" parent="_layoutMilestone/_layoutTxtReward"]
+anchor_left = 0.3923
+anchor_right = 0.3923
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -95.5
+offset_right = 95.5
+offset_top = -32.5
+offset_bottom = 12.5
+pivot_offset = Vector2(95.5, 22.5)
+texture = ExtResource("1088")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="_txtReward" type="Label" parent="_layoutMilestone/_layoutTxtReward"]
+anchor_left = 0.5738
+anchor_right = 0.5738
+anchor_top = 0.7412
+anchor_bottom = 0.7412
+offset_left = -55
+offset_right = 55
+offset_top = -15.5
+offset_bottom = 15.5
+pivot_offset = Vector2(55.0, 15.5)
+text = "Quà thưởng"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_3")
+mouse_filter = 2
+
+[node name="_layoutFruits" type="Panel" parent="_layoutMilestone"]
+anchor_left = 0.7285
+anchor_right = 0.7285
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -134.74
+offset_right = 134.74
+offset_top = -137.069
+offset_bottom = -58.9305
+pivot_offset = Vector2(134.74035, 39.06945)
+theme_override_styles/panel = SubResource("StyleBoxFlat_4")
+mouse_filter = 0
+
+[node name="_imgFruitBg" type="TextureRect" parent="_layoutMilestone/_layoutFruits"]
+anchor_left = 0.4406
+anchor_right = 0.4406
+anchor_top = 0.3702
+anchor_bottom = 0.3702
+offset_left = -129.5
+offset_right = 129.5
+offset_top = -24.15
+offset_bottom = 44.85
+pivot_offset = Vector2(129.5, 24.15)
+texture = ExtResource("1089")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_layoutRewards" type="Panel" parent="_layoutMilestone"]
+anchor_left = 0.2501
+anchor_right = 0.2501
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -104.328
+offset_right = 104.328
+offset_top = -116.51
+offset_bottom = -16.5102
+pivot_offset = Vector2(104.328, 50.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_5")
+mouse_filter = 0
+
+[node name="_layoutControl" type="Panel" parent="_layoutMilestone"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 296.139
+offset_right = 519.78
+offset_top = -67.5872
+offset_bottom = -18.1462
+pivot_offset = Vector2(111.8207, 24.7205)
+theme_override_styles/panel = SubResource("StyleBoxFlat_6")
+mouse_filter = 0
+
+[node name="_btnExchange" type="Button" parent="_layoutMilestone/_layoutControl"]
+anchor_left = 0.5671
+anchor_right = 0.5671
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -69.4707
+offset_right = 69.4707
+offset_top = -26.0407
+offset_bottom = 26.0407
+pivot_offset = Vector2(69.47065, 26.04075)
+theme_override_styles/normal = SubResource("StyleBoxTexture_7")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_8")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_9")
+theme_override_styles/hover = SubResource("StyleBoxTexture_10")
+mouse_filter = 0
+
+[node name="_txtExchange" type="Label" parent="_layoutMilestone/_layoutControl/_btnExchange"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.36
+anchor_bottom = 0.36
+offset_left = -17
+offset_right = 17
+offset_top = -16.5
+offset_bottom = 16.5
+pivot_offset = Vector2(17.0, 16.5)
+text = "Đổi"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_11")
+mouse_filter = 2
+
+[node name="_btnMinus" type="Button" parent="_layoutMilestone/_layoutControl"]
+anchor_left = 0.1671
+anchor_right = 0.1671
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -20
+offset_right = 20
+offset_top = -22
+offset_bottom = 22
+pivot_offset = Vector2(20.0, 22.0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_12")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_13")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_14")
+theme_override_styles/hover = SubResource("StyleBoxTexture_15")
+mouse_filter = 0
+
+[node name="_btnAdd" type="Button" parent="_layoutMilestone/_layoutControl"]
+anchor_left = 0.9671
+anchor_right = 0.9671
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -20.5
+offset_right = 20.5
+offset_top = -22
+offset_bottom = 22
+pivot_offset = Vector2(20.5, 22.0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_16")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_17")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_18")
+theme_override_styles/hover = SubResource("StyleBoxTexture_19")
+mouse_filter = 0
+
+[node name="_frameEternal1" type="TextureRect" parent="_layoutMilestone"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -280.5
+offset_right = 280.5
+offset_top = -83.5
+offset_bottom = 83.5
+pivot_offset = Vector2(280.5, 83.5)
+texture = ExtResource("1066")
+expand_mode = 1
+mouse_filter = 2
+visible = false

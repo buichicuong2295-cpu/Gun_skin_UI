@@ -1,0 +1,378 @@
+[gd_scene load_steps=23 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_green.png.tres" id="1"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-2-vn/ChucMung_8.png.tres" id="230"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/btn_inventory.png.tres" id="238"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/gift-voucher/gift_voucher_popup_reward_glow_off.png.tres" id="1967"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/gift-voucher/gift_voucher_popup_reward_glow_on.png.tres" id="1968"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/gift-voucher/gift_voucher_popup_reward.png.tres" id="1969"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/gift-voucher/GiftVoucherWidget.tscn" id="1970"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/gift-voucher/gift_voucher_frame_reward.png.tres" id="1971"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1"]
+font = ExtResource("2")
+font_size = 22
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font = ExtResource("2")
+font_size = 26
+font_color = Color(1, 1, 0, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
+texture = ExtResource("1")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
+texture = ExtResource("1")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5"]
+texture = ExtResource("1")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6"]
+texture = ExtResource("1")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_7"]
+font = ExtResource("2")
+font_size = 30
+font_color = Color(0, 0.33725, 0, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8"]
+texture = ExtResource("238")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_9"]
+texture = ExtResource("238")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_10"]
+texture = ExtResource("238")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_11"]
+texture = ExtResource("238")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
+
+[sub_resource type="Animation" id="Anim_0"]
+resource_name = "default"
+length = 2.1667
+loop_mode = 0
+step = 0.033333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("_imgGlow/_imgGlowOn:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.33333, 0.66667, 1, 2, 2.1667),
+"transitions": PackedFloat32Array(1, -2.5, -5, 0.625, 1, 1),
+"update": 0,
+"values": [Vector2(-3.5, -6), Vector2(-3.5, -6), Vector2(-3.5, -6), Vector2(-3.5, -6), Vector2(-3.5, -6), Vector2(-3.5, -6)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("_imgGlow/_imgGlowOn:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.33333, 0.66667, 1, 2, 2.1667),
+"transitions": PackedFloat32Array(1, -2.5, -5, 0.625, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1), Vector2(1, 1), Vector2(1, 1), Vector2(1, 1), Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("_imgGlow/_imgGlowOn:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.33333, 0.66667, 1, 2, 2.1667),
+"transitions": PackedFloat32Array(1, -2.5, -5, 0.625, 1, 1),
+"update": 0,
+"values": [0, 0, 0, 0, 0, 0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("_imgGlow/_imgGlowOn:modulate:a")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.33333, 0.66667, 1, 2, 2.1667),
+"transitions": PackedFloat32Array(1, -2.5, -5, 0.625, 1, 1),
+"update": 0,
+"values": [1, 0, 1, 0, 1, 1]
+}
+
+[sub_resource type="Animation" id="Anim_1"]
+resource_name = "idle"
+length = 2.1667
+loop_mode = 0
+step = 0.033333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("_imgGlow/_imgGlowOn:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.33333, 0.66667, 1, 2, 2.1667),
+"transitions": PackedFloat32Array(1, -2.5, -5, 0.625, 1, 1),
+"update": 0,
+"values": [Vector2(-3.5, -6), Vector2(-3.5, -6), Vector2(-3.5, -6), Vector2(-3.5, -6), Vector2(-3.5, -6), Vector2(-3.5, -6)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("_imgGlow/_imgGlowOn:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.33333, 0.66667, 1, 2, 2.1667),
+"transitions": PackedFloat32Array(1, -2.5, -5, 0.625, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1), Vector2(1, 1), Vector2(1, 1), Vector2(1, 1), Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("_imgGlow/_imgGlowOn:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.33333, 0.66667, 1, 2, 2.1667),
+"transitions": PackedFloat32Array(1, -2.5, -5, 0.625, 1, 1),
+"update": 0,
+"values": [0, 0, 0, 0, 0, 0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("_imgGlow/_imgGlowOn:modulate:a")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.33333, 0.66667, 1, 2, 2.1667),
+"transitions": PackedFloat32Array(1, -2.5, -5, 0.625, 1, 1),
+"update": 0,
+"values": [1, 0, 1, 0, 1, 1]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimLib_default"]
+_data = {
+"default": SubResource("Anim_0"),
+"idle": SubResource("Anim_1")
+}
+
+[node name="Layer" type="Control"]
+offset_right = 640
+offset_bottom = 1136
+mouse_filter = 2
+
+[node name="_imgGlow" type="TextureRect" parent="."]
+anchor_left = 0.5016
+anchor_right = 0.5016
+anchor_top = 0.4667
+anchor_bottom = 0.4667
+offset_left = -256.5
+offset_right = 256.5
+offset_top = -257
+offset_bottom = 257
+pivot_offset = Vector2(256.5, 257.0)
+texture = ExtResource("1967")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgGlowOn" type="TextureRect" parent="_imgGlow"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.4981
+anchor_bottom = 0.4981
+offset_left = -260
+offset_right = 260
+offset_top = -262
+offset_bottom = 262
+pivot_offset = Vector2(260.0, 262.0)
+texture = ExtResource("1968")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgPopup" type="NinePatchRect" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.45
+anchor_bottom = 0.45
+offset_left = -249.5
+offset_right = 249.5
+offset_top = -268.5
+offset_bottom = 268.5
+pivot_offset = Vector2(249.5, 268.5)
+texture = ExtResource("1969")
+patch_margin_left = 203
+patch_margin_right = 203
+patch_margin_top = 153
+patch_margin_bottom = 172
+mouse_filter = 2
+
+[node name="_imgTitle" type="TextureRect" parent="_imgPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.0603
+anchor_bottom = 0.0603
+offset_left = -145
+offset_right = 145
+offset_top = -29
+offset_bottom = 29
+pivot_offset = Vector2(145.0, 29.0)
+texture = ExtResource("230")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.9, 0.9)
+
+[node name="_giftVoucher" parent="_imgPopup" instance=ExtResource("1970")]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.406
+anchor_bottom = 0.406
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_frameReward" type="TextureRect" parent="_imgPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.7779
+anchor_bottom = 0.7779
+offset_left = -196
+offset_right = 196
+offset_top = -79.5
+offset_bottom = 79.5
+pivot_offset = Vector2(196.0, 79.5)
+texture = ExtResource("1971")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtTitle" type="Label" parent="_imgPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.2119
+anchor_bottom = 0.2119
+offset_left = -78.5
+offset_right = 78.5
+offset_top = -15.5
+offset_bottom = 15.5
+pivot_offset = Vector2(78.5, 15.5)
+text = "txt_use_voucher"
+metadata/localize_key = true
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_1")
+mouse_filter = 2
+
+[node name="_txtReward" type="Label" parent="_imgPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5708
+anchor_bottom = 0.5708
+offset_left = -63
+offset_right = 63
+offset_top = -18
+offset_bottom = 18
+pivot_offset = Vector2(63.0, 18.0)
+text = "txt_reward"
+metadata/localize_key = true
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_2")
+mouse_filter = 2
+
+[node name="_btnClaim" type="Button" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.8264
+anchor_bottom = 0.8264
+offset_left = -98
+offset_right = 98
+offset_top = -42.5
+offset_bottom = 42.5
+pivot_offset = Vector2(98.0, 42.5)
+theme_override_styles/normal = SubResource("StyleBoxTexture_3")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_4")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_5")
+theme_override_styles/hover = SubResource("StyleBoxTexture_6")
+mouse_filter = 0
+
+[node name="_txtClaim" type="Label" parent="_btnClaim"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.3947
+anchor_bottom = 0.3947
+offset_left = -41
+offset_right = 41
+offset_top = -21
+offset_bottom = 21
+pivot_offset = Vector2(41.0, 21.0)
+text = "CLAIM"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_7")
+mouse_filter = 2
+
+[node name="_btnInventory" type="Button" parent="."]
+anchor_left = 0.9168
+anchor_right = 0.9168
+anchor_top = 0.9467
+anchor_bottom = 0.9467
+offset_left = -45.5
+offset_right = 45.5
+offset_top = -45.5
+offset_bottom = 45.5
+pivot_offset = Vector2(45.5, 45.5)
+theme_override_styles/normal = SubResource("StyleBoxTexture_8")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_9")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_10")
+theme_override_styles/hover = SubResource("StyleBoxTexture_11")
+mouse_filter = 0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimLib_default")
+}

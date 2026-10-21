@@ -1,0 +1,231 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_help.png.tres" id="70"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/event20_gift_ticket.png.tres" id="1235"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_plus_green.png.tres" id="1236"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
+texture = ExtResource("70")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
+texture = ExtResource("70")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5"]
+texture = ExtResource("70")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6"]
+texture = ExtResource("70")
+
+[sub_resource type="LabelSettings" id="LabelSettings_7"]
+font = ExtResource("2")
+font_size = 27
+font_color = Color(1, 0.9451, 0.3451, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8"]
+texture = ExtResource("1236")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_9"]
+texture = ExtResource("1236")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_10"]
+texture = ExtResource("1236")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_11"]
+texture = ExtResource("1236")
+
+[node name="Node" type="Control"]
+
+offset_right = 640
+
+offset_bottom = 1136
+
+[node name="_imgPopup" type="NinePatchRect" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5191
+anchor_bottom = 0.5191
+offset_left = -319
+offset_right = 319
+offset_top = -506.384
+offset_bottom = 506.384
+pivot_offset = Vector2(319.0, 506.38405)
+self_modulate = Color(1, 1, 1, 0)
+mouse_filter = 0
+
+[node name="_btnClose" type="Panel" parent="_imgPopup"]
+anchor_left = 0.9055
+anchor_right = 0.9055
+anchor_top = 0
+anchor_bottom = 0
+offset_left = -25
+offset_right = 25
+offset_top = 34.6687
+offset_bottom = 84.6687
+pivot_offset = Vector2(25.0, 25.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 0
+
+[node name="_imgX" type="TextureRect" parent="_imgPopup/_btnClose"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -14
+offset_right = 14
+offset_top = -16
+offset_bottom = 16
+pivot_offset = Vector2(14.0, 16.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_layoutHelp" type="Panel" parent="_imgPopup"]
+anchor_left = 0.0816
+anchor_right = 0.0816
+anchor_top = 0
+anchor_bottom = 0
+offset_left = -25
+offset_right = 25
+offset_top = 28.842
+offset_bottom = 78.842
+pivot_offset = Vector2(25.0, 25.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_2")
+mouse_filter = 2
+
+[node name="_btnHelp" type="Button" parent="_imgPopup/_layoutHelp"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -38
+offset_right = 38
+offset_top = -39.5
+offset_bottom = 39.5
+pivot_offset = Vector2(38.0, 39.5)
+theme_override_styles/normal = SubResource("StyleBoxTexture_3")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_4")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_5")
+theme_override_styles/hover = SubResource("StyleBoxTexture_6")
+mouse_filter = 0
+scale = Vector2(0.8, 0.8)
+
+[node name="_imgMermaid" type="TextureRect" parent="_imgPopup"]
+anchor_left = 0.3176
+anchor_right = 0.3176
+anchor_top = 0
+anchor_bottom = 0
+offset_left = -200
+offset_right = 200
+offset_top = 65.9311
+offset_bottom = 453.931
+pivot_offset = Vector2(200.0, 194.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgTitle" type="TextureRect" parent="_imgPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0
+anchor_bottom = 0
+offset_left = -252.5
+offset_right = 252.5
+offset_top = -78.562
+offset_bottom = 141.438
+pivot_offset = Vector2(252.5, 110.0)
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.75, 0.75)
+
+[node name="_nodeSpecial" type="Control" parent="_imgPopup"]
+anchor_left = 0.7346
+anchor_right = 0.7346
+anchor_top = 0
+anchor_bottom = 0
+offset_left = 0
+offset_right = 0
+offset_top = 269.75
+offset_bottom = 269.75
+mouse_filter = 2
+
+[node name="_imgTicketBg" type="NinePatchRect" parent="_imgPopup"]
+anchor_left = 0.2904
+anchor_right = 0.2904
+anchor_top = 0
+anchor_bottom = 0
+offset_left = -94.4262
+offset_right = 94.4262
+offset_top = 365.686
+offset_bottom = 405.686
+pivot_offset = Vector2(94.42615, 20.0)
+self_modulate = Color(1, 1, 1, 0)
+mouse_filter = 2
+
+[node name="_imgTicketIcon" type="TextureRect" parent="_imgPopup/_imgTicketBg"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -48
+offset_right = 48
+offset_top = -36.5
+offset_bottom = 36.5
+pivot_offset = Vector2(48.0, 36.5)
+texture = ExtResource("1235")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.65, 0.65)
+
+[node name="_txtGiftTokenAmount" type="Label" parent="_imgPopup/_imgTicketBg"]
+anchor_left = 0.52
+anchor_right = 0.52
+anchor_top = 0.42
+anchor_bottom = 0.42
+offset_left = -8.5
+offset_right = 8.5
+offset_top = -19
+offset_bottom = 19
+pivot_offset = Vector2(8.5, 19.0)
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_7")
+mouse_filter = 2
+
+[node name="_btnAddTicket" type="Button" parent="_imgPopup/_imgTicketBg"]
+anchor_left = 1
+anchor_right = 1
+anchor_top = 0.49
+anchor_bottom = 0.49
+offset_left = -22.5
+offset_right = 22.5
+offset_top = -23.5
+offset_bottom = 23.5
+pivot_offset = Vector2(22.5, 23.5)
+theme_override_styles/normal = SubResource("StyleBoxTexture_8")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_9")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_10")
+theme_override_styles/hover = SubResource("StyleBoxTexture_11")
+mouse_filter = 0
+
+[node name="_scrollViewGiftItem" type="ScrollContainer" parent="_imgPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -267
+offset_right = 267
+offset_top = -556.135
+offset_bottom = -70.135
+pivot_offset = Vector2(267.0, 486.0)
+clip_contents = true
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 1
+mouse_filter = 0

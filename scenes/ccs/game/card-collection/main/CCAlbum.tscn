@@ -1,0 +1,119 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/record_album_1.png.tres" id="270"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/record_album_cycle_index.png.tres" id="271"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/record_album_ribbon.png.tres" id="272"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font = ExtResource("9")
+font_size = 22
+font_color = Color(0.96863, 0.92157, 0.52941, 1)
+outline_size = 1
+outline_color = Color(0.82745, 0.17647, 0.25098, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3"]
+font = ExtResource("9")
+font_size = 26
+outline_size = 6
+outline_color = Color(0.86275, 0.29412, 0.18039, 1)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_layout" type="Panel" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -104.063
+offset_right = 104.063
+offset_top = -175
+offset_bottom = 175
+pivot_offset = Vector2(104.06315, 175.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 2
+
+[node name="_imgAlbum" type="TextureRect" parent="_layout"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.4314
+anchor_bottom = 0.4314
+offset_left = -100
+offset_right = 100
+offset_top = -129
+offset_bottom = 129
+pivot_offset = Vector2(100.0, 129.0)
+texture = ExtResource("270")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgCycleIndex" type="TextureRect" parent="_layout/_imgAlbum"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.0698
+anchor_bottom = 0.0698
+offset_left = -43.5
+offset_right = 43.5
+offset_top = -23
+offset_bottom = 23
+pivot_offset = Vector2(43.5, 23.0)
+texture = ExtResource("271")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtCycleIndex" type="Label" parent="_layout/_imgAlbum/_imgCycleIndex"]
+anchor_left = 0.4885
+anchor_right = 0.4885
+anchor_top = 0.4121
+anchor_bottom = 0.4121
+offset_left = -25
+offset_right = 25
+offset_top = -16.5
+offset_bottom = 16.5
+pivot_offset = Vector2(25.0, 16.5)
+text = "Lần 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_2")
+mouse_filter = 2
+
+[node name="_imgRibbon" type="TextureRect" parent="_layout"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -107.5
+offset_right = 107.5
+offset_top = -61
+offset_bottom = -7
+pivot_offset = Vector2(107.5, 27.0)
+texture = ExtResource("272")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtAlbumName" type="Label" parent="_layout/_imgRibbon"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.45
+anchor_bottom = 0.45
+offset_left = -43.5
+offset_right = 43.5
+offset_top = -20
+offset_bottom = 20
+pivot_offset = Vector2(43.5, 20.0)
+text = "Mùa Hè"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_3")
+mouse_filter = 2

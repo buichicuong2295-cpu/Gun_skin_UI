@@ -1,0 +1,152 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/common_reddot.png.tres" id="18"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="21"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-lobby/frame_choose.png.tres" id="150"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-lobby/icon_ranking.png.tres" id="244"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_rank_up_1.png.tres" id="245"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3"]
+font = ExtResource("21")
+font_size = 36
+font_color = Color(1, 0.92157, 0.62745, 1)
+outline_size = 6
+outline_color = Color(0.76863, 0.070588, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_4"]
+font = ExtResource("21")
+font_size = 20
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_layoutRoot" type="Panel" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -49.5
+offset_right = 49.5
+offset_top = -49.5
+offset_bottom = 49.5
+pivot_offset = Vector2(49.5, 49.5)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 0
+
+[node name="_layoutUI" type="Panel" parent="_layoutRoot"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -70
+offset_right = 70
+offset_top = -70
+offset_bottom = 70
+pivot_offset = Vector2(70.0, 70.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_2")
+mouse_filter = 2
+
+[node name="_imgBgrSelected" type="TextureRect" parent="_layoutRoot/_layoutUI"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.8375
+anchor_bottom = 0.8375
+offset_left = -55
+offset_right = 55
+offset_top = -110
+offset_bottom = -0
+pivot_offset = Vector2(55.0, 110.0)
+texture = ExtResource("150")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.9, 0.9)
+
+[node name="_imgIcon" type="TextureRect" parent="_layoutRoot/_layoutUI"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.49
+anchor_bottom = 0.49
+offset_left = -43.5
+offset_right = 43.5
+offset_top = -43
+offset_bottom = 43
+pivot_offset = Vector2(43.5, 43.0)
+texture = ExtResource("244")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgReddotRanking" type="TextureRect" parent="_layoutRoot/_layoutUI"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 89.5
+offset_right = 120.5
+offset_top = -112.5
+offset_bottom = -81.5
+pivot_offset = Vector2(15.5, 15.5)
+texture = ExtResource("18")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.8, 0.8)
+
+[node name="_imgRankStatus" type="TextureRect" parent="_layoutRoot/_layoutUI"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 81.394
+offset_right = 115.394
+offset_top = -86.5252
+offset_bottom = -46.5252
+pivot_offset = Vector2(17.0, 20.0)
+texture = ExtResource("245")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.7, 0.7)
+
+[node name="_txtRankIndex" type="Label" parent="_layoutRoot/_layoutUI"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5103
+anchor_bottom = 0.5103
+offset_left = -11
+offset_right = 11
+offset_top = -27
+offset_bottom = 27
+pivot_offset = Vector2(11.0, 27.0)
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_3")
+mouse_filter = 2
+
+[node name="_labelTimeRemain" type="Label" parent="_layoutRoot/_layoutUI"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.7328
+anchor_bottom = 0.7328
+offset_left = -24.5
+offset_right = 24.5
+offset_top = -16
+offset_bottom = 16
+pivot_offset = Vector2(24.5, 16.0)
+text = "10:20"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_4")
+mouse_filter = 2

@@ -1,0 +1,90 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3"]
+font = ExtResource("9")
+font_size = 22
+font_color = Color(0.64314, 0.36471, 0.20392, 1)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_root" type="Panel" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -179.744
+offset_right = 179.744
+offset_top = -40.4
+offset_bottom = 40.4
+pivot_offset = Vector2(179.74405, 40.4)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 2
+
+[node name="_layoutIcon" type="Panel" parent="_root"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 8.8225
+offset_right = 78.8225
+offset_top = -73.02
+offset_bottom = -3.02
+pivot_offset = Vector2(35.0, 35.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_2")
+mouse_filter = 0
+
+[node name="_imgIconBg" type="TextureRect" parent="_root/_layoutIcon"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -33.5
+offset_right = 33.5
+offset_top = -33
+offset_bottom = 33
+pivot_offset = Vector2(33.5, 33.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgIcon" type="TextureRect" parent="_root/_layoutIcon"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -24.5
+offset_right = 24.5
+offset_top = -26.5
+offset_bottom = 26.5
+pivot_offset = Vector2(24.5, 26.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtContent" type="Label" parent="_root"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 94.3505
+offset_right = 346.067
+offset_top = -67.7177
+offset_bottom = -6.8611
+pivot_offset = Vector2(0.0, 30.4283)
+metadata/html_text = true
+metadata/html_wrap = true
+vertical_alignment = 1
+clip_text = true
+autowrap_mode = 3
+label_settings = SubResource("LabelSettings_3")
+mouse_filter = 2

@@ -1,0 +1,316 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_help.png.tres" id="70"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/ShapeRoundedRectangle_20px_5px.png.tres" id="428"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/box_number_normal_1.png.tres" id="2154"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/check_in_checkbox.png.tres" id="2156"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font = ExtResource("9")
+font_size = 24
+font_color = Color(0.062745, 0.27451, 0.52549, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_4"]
+font = ExtResource("9")
+font_size = 20
+font_color = Color(0.73725, 0.99608, 0.53725, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_6"]
+font = ExtResource("9")
+font_size = 28
+font_color = Color(1, 1, 0.97647, 1)
+outline_size = 9
+outline_color = Color(0, 0.19216, 0.058824, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_7"]
+font = ExtResource("9")
+font_size = 17
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_root" type="Panel" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -113
+offset_right = 113
+offset_top = -58
+offset_bottom = 58
+pivot_offset = Vector2(113.0, 58.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 2
+
+[node name="_nodeWeeklyProgress" type="Control" parent="_root"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_imgBgr" type="NinePatchRect" parent="_root/_nodeWeeklyProgress"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -113
+offset_right = 113
+offset_top = -58
+offset_bottom = 58
+pivot_offset = Vector2(113.0, 58.0)
+patch_margin_left = 29
+patch_margin_right = 29
+patch_margin_top = 24
+patch_margin_bottom = 24
+self_modulate = Color(1, 1, 1, 0)
+mouse_filter = 2
+
+[node name="_txtTitle" type="Label" parent="_root/_nodeWeeklyProgress"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -104
+offset_right = 39
+offset_top = -55.5
+offset_bottom = -22.5
+pivot_offset = Vector2(0.0, 16.5)
+text = "Mục tiêu tuần:"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 1
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_2")
+mouse_filter = 2
+
+[node name="_layoutRefreshTime" type="Panel" parent="_root/_nodeWeeklyProgress"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -9.67
+offset_right = 110.33
+offset_top = 12.2142
+offset_bottom = 57.6457
+pivot_offset = Vector2(60.0, 22.71575)
+theme_override_styles/panel = SubResource("StyleBoxFlat_3")
+mouse_filter = 2
+scale = Vector2(0.91, 0.91)
+
+[node name="_imgTimeBg" type="NinePatchRect" parent="_root/_nodeWeeklyProgress/_layoutRefreshTime"]
+anchor_left = 0.2259
+anchor_right = 0.9877
+anchor_top = 0.2773
+anchor_bottom = 0.7675
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(45.708, 11.13525)
+texture = ExtResource("428")
+patch_margin_left = 9
+patch_margin_right = 9
+patch_margin_top = 9
+patch_margin_bottom = 9
+modulate = Color(0, 0.12941, 0.18039, 1)
+mouse_filter = 2
+
+[node name="_imgClock" type="TextureRect" parent="_root/_nodeWeeklyProgress/_layoutRefreshTime"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 2.8351
+offset_right = 41.8351
+offset_top = -48.8
+offset_bottom = -2.8
+pivot_offset = Vector2(19.5, 23.0)
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.75, 0.75)
+
+[node name="_txtTimeLeft" type="Label" parent="_root/_nodeWeeklyProgress/_layoutRefreshTime"]
+anchor_left = 0.6287
+anchor_right = 0.6287
+anchor_top = 0.4776
+anchor_bottom = 0.4776
+offset_left = -34.5
+offset_right = 34.5
+offset_top = -14
+offset_bottom = 14
+pivot_offset = Vector2(34.5, 14.0)
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_4")
+mouse_filter = 2
+
+[node name="_layoutProgress" type="Panel" parent="_root/_nodeWeeklyProgress"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -135.5
+offset_right = 135.5
+offset_top = -13.5
+offset_bottom = 11.5
+pivot_offset = Vector2(135.5, 12.5)
+theme_override_styles/panel = SubResource("StyleBoxFlat_5")
+mouse_filter = 2
+scale = Vector2(0.68, 0.68)
+
+[node name="__imgBg" type="NinePatchRect" parent="_root/_nodeWeeklyProgress/_layoutProgress"]
+anchor_left = -0.0217
+anchor_right = 1.0217
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 0
+offset_right = 0
+offset_top = -21
+offset_bottom = 21
+pivot_offset = Vector2(141.3807, 21.0)
+patch_margin_left = 17
+patch_margin_right = 17
+patch_margin_top = 13
+patch_margin_bottom = 13
+self_modulate = Color(1, 1, 1, 0)
+mouse_filter = 2
+
+[node name="_imgProgress" type="NinePatchRect" parent="_root/_nodeWeeklyProgress/_layoutProgress"]
+anchor_left = 0
+anchor_right = 0.2316
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 0
+offset_right = 0
+offset_top = -12.5
+offset_bottom = 12.5
+pivot_offset = Vector2(0.0, 12.5)
+patch_margin_left = 14
+patch_margin_right = 14
+patch_margin_top = 8
+patch_margin_bottom = 8
+self_modulate = Color(1, 1, 1, 0)
+mouse_filter = 2
+
+[node name="_txtProgress" type="Label" parent="_root/_nodeWeeklyProgress/_layoutProgress"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.4
+anchor_bottom = 0.4
+offset_left = -54.5
+offset_right = 54.5
+offset_top = -22.5
+offset_bottom = 22.5
+pivot_offset = Vector2(54.5, 22.5)
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_6")
+mouse_filter = 2
+
+[node name="_imgXpIcon" type="TextureRect" parent="_root/_nodeWeeklyProgress/_layoutProgress"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -20.5
+offset_right = 20.5
+offset_top = -22.5
+offset_bottom = 22.5
+pivot_offset = Vector2(20.5, 22.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_btnInfo" type="TextureButton" parent="_root"]
+anchor_left = 0.97
+anchor_right = 0.97
+anchor_top = 0.05
+anchor_bottom = 0.05
+offset_left = -25
+offset_right = 25
+offset_top = -26.5
+offset_bottom = 26.5
+pivot_offset = Vector2(25.0, 26.5)
+texture_normal = ExtResource("70")
+texture_pressed = ExtResource("70")
+texture_disabled = ExtResource("70")
+ignore_texture_size = true
+stretch_mode = 0
+mouse_filter = 0
+
+[node name="_imgDontShowAgain" type="NinePatchRect" parent="_root"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -113
+offset_right = 113
+offset_top = 4.5
+offset_bottom = 33.5
+pivot_offset = Vector2(113.0, 14.5)
+texture = ExtResource("2154")
+patch_margin_left = 24
+patch_margin_right = 24
+patch_margin_top = 9
+patch_margin_bottom = 9
+mouse_filter = 0
+
+[node name="_imgDontShowAgainBox" type="TextureRect" parent="_root/_imgDontShowAgain"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 4.5
+offset_right = 29.5
+offset_top = -12.5
+offset_bottom = 12.5
+pivot_offset = Vector2(12.5, 12.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgDontShowAgainCheck" type="TextureRect" parent="_root/_imgDontShowAgain"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 4.3421
+offset_right = 33.3421
+offset_top = -26.5448
+offset_bottom = -2.5448
+pivot_offset = Vector2(14.5, 12.0)
+texture = ExtResource("2156")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtDontShowAgain" type="Label" parent="_root/_imgDontShowAgain"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0.49
+anchor_bottom = 0.49
+offset_left = 34
+offset_right = 222
+offset_top = -13.5
+offset_bottom = 13.5
+pivot_offset = Vector2(0.0, 13.5)
+text = "Không hiện tuần này nữa"
+vertical_alignment = 1
+clip_text = true
+label_settings = SubResource("LabelSettings_7")
+mouse_filter = 2

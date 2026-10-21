@@ -1,0 +1,99 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/common_reddot.png.tres" id="18"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="19"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-shop/tab_choose.png.tres" id="291"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-shop/tab_unchosen.png.tres" id="292"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font = ExtResource("19")
+font_size = 28
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 1
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(0.0, 1.0)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_layoutRoot" type="Panel" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -100
+offset_right = 100
+offset_top = -30.5
+offset_bottom = 30.5
+pivot_offset = Vector2(100.0, 30.5)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 2
+
+[node name="_imgBgrSelected" type="TextureRect" parent="_layoutRoot"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -100
+offset_right = 100
+offset_top = -30.5
+offset_bottom = 30.5
+pivot_offset = Vector2(100.0, 30.5)
+texture = ExtResource("291")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="_imgBgrNormal" type="TextureRect" parent="_layoutRoot"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -100
+offset_right = 100
+offset_top = -27.5
+offset_bottom = 27.5
+pivot_offset = Vector2(100.0, 27.5)
+texture = ExtResource("292")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtName" type="Label" parent="_layoutRoot"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.45
+anchor_bottom = 0.45
+offset_left = -47.5
+offset_right = 47.5
+offset_top = -20.5
+offset_bottom = 20.5
+pivot_offset = Vector2(47.5, 20.5)
+text = "Trang bị"
+horizontal_alignment = 1
+vertical_alignment = 2
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_2")
+mouse_filter = 2
+
+[node name="_imgRedDot" type="TextureRect" parent="_layoutRoot"]
+anchor_left = 0.98
+anchor_right = 0.98
+anchor_top = 0.1
+anchor_bottom = 0.1
+offset_left = -15.5
+offset_right = 15.5
+offset_top = -15.5
+offset_bottom = 15.5
+pivot_offset = Vector2(15.5, 15.5)
+texture = ExtResource("18")
+expand_mode = 1
+mouse_filter = 2
+visible = false

@@ -1,0 +1,119 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/member-ship-1/member_glow.png.tres" id="2431"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/member-ship-0/icon_member_milestone_1.png.tres" id="2432"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/member-ship-1/member_card_small_1.png.tres" id="2433"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/member-ship-0/member_icon_small_1.png.tres" id="2434"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1"]
+font = ExtResource("9")
+font_size = 24
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font = ExtResource("9")
+font_size = 20
+font_color = Color(0.62745, 0.74118, 0.91765, 1)
+outline_size = 1
+outline_color = Color(0.2902, 0.40392, 0.58431, 1)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_imgGlow" type="TextureRect" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -54.4996
+offset_right = 54.5004
+offset_top = -133
+offset_bottom = 48.9997
+pivot_offset = Vector2(54.5, 182.0)
+texture = ExtResource("2431")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(1.25, 1.25)
+
+[node name="_imgMilestone" type="TextureRect" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -21
+offset_right = 21
+offset_top = -21
+offset_bottom = 21
+pivot_offset = Vector2(21.0, 21.0)
+texture = ExtResource("2432")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtMilestone" type="Label" parent="_imgMilestone"]
+anchor_left = 0.4832
+anchor_right = 0.4832
+anchor_top = 0.45
+anchor_bottom = 0.45
+offset_left = -6.5
+offset_right = 6.5
+offset_top = -17.5
+offset_bottom = 17.5
+pivot_offset = Vector2(6.5, 17.5)
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_1")
+mouse_filter = 2
+
+[node name="_imgCard" type="TextureRect" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -58
+offset_right = 58
+offset_top = -185.898
+offset_bottom = -37.8977
+pivot_offset = Vector2(58.0, 148.0)
+texture = ExtResource("2433")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgIcon" type="TextureRect" parent="_imgCard"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -36
+offset_right = 36
+offset_top = -38.5
+offset_bottom = 38.5
+pivot_offset = Vector2(36.0, 38.5)
+texture = ExtResource("2434")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtCard" type="Label" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -34.9991
+offset_right = 35.0009
+offset_top = 20
+offset_bottom = 50
+pivot_offset = Vector2(35.0, 30.0)
+text = "Ca vang"
+horizontal_alignment = 1
+vertical_alignment = 2
+grow_vertical = 0
+grow_horizontal = 2
+label_settings = SubResource("LabelSettings_2")
+mouse_filter = 2

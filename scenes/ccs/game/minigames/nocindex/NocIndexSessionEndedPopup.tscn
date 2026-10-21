@@ -1,0 +1,152 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="3"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/mls_tab_gift_2.png.tres" id="34"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/frame_title.png.tres" id="51"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/Button_Square_Green.png.tres" id="52"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font = ExtResource("3")
+font_size = 40
+
+[sub_resource type="LabelSettings" id="LabelSettings_3"]
+font = ExtResource("3")
+font_size = 30
+font_color = Color(0.38824, 0.24314, 0.12941, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_5"]
+font = ExtResource("3")
+font_size = 35
+outline_size = 9
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Layer" type="Control"]
+offset_right = 640
+offset_bottom = 1136
+mouse_filter = 2
+
+[node name="_layoutPopup" type="Panel" parent="."]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(320.0, 568.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 2
+
+[node name="_imgPanel" type="NinePatchRect" parent="_layoutPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.295
+anchor_bottom = 0.6076
+offset_left = -222.053
+offset_right = 222.053
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(222.053, 177.538)
+texture = ExtResource("34")
+mouse_filter = 0
+
+[node name="_imgTitleBG" type="NinePatchRect" parent="_layoutPopup/_imgPanel"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = -0.01
+anchor_bottom = -0.01
+offset_left = -176.257
+offset_right = 176.257
+offset_top = -51
+offset_bottom = 51
+pivot_offset = Vector2(176.2568, 51.0)
+texture = ExtResource("51")
+mouse_filter = 2
+
+[node name="_txtTitle" type="Label" parent="_layoutPopup/_imgPanel/_imgTitleBG"]
+anchor_left = 0.5156
+anchor_right = 0.5156
+anchor_top = 0.4544
+anchor_bottom = 0.4544
+offset_left = -217.114
+offset_right = 217.114
+offset_top = -18
+offset_bottom = 18
+pivot_offset = Vector2(217.1143, 18.0)
+text = "notice_text"
+metadata/localize_key = true
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+label_settings = SubResource("LabelSettings_2")
+mouse_filter = 2
+
+[node name="_txtDesc" type="Label" parent="_layoutPopup/_imgPanel"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -196.553
+offset_right = 196.553
+offset_top = -97.1677
+offset_bottom = 97.1677
+pivot_offset = Vector2(196.55265, 97.16775)
+text = "txt_noc_index_end_session_non_gifts"
+metadata/localize_key = true
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+autowrap_mode = 3
+label_settings = SubResource("LabelSettings_3")
+mouse_filter = 2
+
+[node name="_layoutOk" type="Panel" parent="_layoutPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.7
+anchor_bottom = 0.7
+offset_left = -92.7039
+offset_right = 92.7039
+offset_top = -36.3158
+offset_bottom = 36.3158
+pivot_offset = Vector2(92.70385, 36.31585)
+theme_override_styles/panel = SubResource("StyleBoxFlat_4")
+mouse_filter = 0
+
+[node name="_imgOk" type="NinePatchRect" parent="_layoutPopup/_layoutOk"]
+anchor_left = 0.00395
+anchor_right = 0.99605
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(91.97525, 36.31585)
+texture = ExtResource("52")
+mouse_filter = 2
+
+[node name="_txtOk" type="Label" parent="_layoutPopup/_layoutOk/_imgOk"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.4394
+anchor_bottom = 0.4394
+offset_left = -73.1577
+offset_right = 73.1577
+offset_top = -27.5
+offset_bottom = 27.5
+pivot_offset = Vector2(73.1577, 27.5)
+text = "txt_ok"
+metadata/localize_key = true
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+label_settings = SubResource("LabelSettings_5")
+mouse_filter = 2

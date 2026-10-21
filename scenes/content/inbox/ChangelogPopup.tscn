@@ -1,0 +1,149 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_close.png.tres" id="107"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/popup_changelog.png" id="2350"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/popup_changelog_banner.png" id="2351"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1"]
+font = ExtResource("9")
+font_size = 45
+font_color = Color(1, 0.45098, 0.36078, 1)
+outline_size = 6
+outline_color = Color(0.31765, 0.039216, 0.031373, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2"]
+texture = ExtResource("107")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
+texture = ExtResource("107")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
+texture = ExtResource("107")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5"]
+texture = ExtResource("107")
+
+[sub_resource type="LabelSettings" id="LabelSettings_6"]
+font = ExtResource("9")
+font_size = 50
+font_color = Color(0.039216, 0.32549, 0.46667, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7"]
+bg_color = Color(1, 1, 1, 0)
+
+[node name="Layer" type="Control"]
+offset_right = 640
+offset_bottom = 1136
+mouse_filter = 2
+
+[node name="_imgPopup" type="NinePatchRect" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -291
+offset_right = 291
+offset_top = -344.5
+offset_bottom = 344.5
+pivot_offset = Vector2(291.0, 344.5)
+texture = ExtResource("2350")
+mouse_filter = 2
+
+[node name="_imgBanner" type="TextureRect" parent="_imgPopup"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 29.5
+offset_right = 510.5
+offset_top = -565
+offset_bottom = -403
+pivot_offset = Vector2(240.5, 81.0)
+texture = ExtResource("2351")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_labelTitle" type="Label" parent="_imgPopup"]
+anchor_left = 0.5172
+anchor_right = 0.5172
+anchor_top = 0
+anchor_bottom = 0
+offset_left = -89.5
+offset_right = 89.5
+offset_top = 41
+offset_bottom = 108
+pivot_offset = Vector2(89.5, 33.5)
+text = "Co gi moi"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_1")
+mouse_filter = 2
+
+[node name="_btnClose" type="Button" parent="_imgPopup"]
+anchor_left = 0.9328
+anchor_right = 0.9328
+anchor_top = 0.0328
+anchor_bottom = 0.0328
+offset_left = -38
+offset_right = 38
+offset_top = -39.5
+offset_bottom = 39.5
+pivot_offset = Vector2(38.0, 39.5)
+theme_override_styles/normal = SubResource("StyleBoxTexture_2")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_3")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_4")
+theme_override_styles/hover = SubResource("StyleBoxTexture_5")
+mouse_filter = 0
+
+[node name="_labelEmpty" type="Label" parent="_imgPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -203
+offset_right = 203
+offset_top = -35
+offset_bottom = 35
+pivot_offset = Vector2(203.0, 35.0)
+text = "Khong co gi moi ca"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_6")
+mouse_filter = 2
+visible = false
+
+[node name="_scrollViewContent" type="ScrollContainer" parent="_imgPopup"]
+anchor_left = 0.46
+anchor_right = 0.46
+anchor_top = 0.425
+anchor_bottom = 0.425
+offset_left = -250
+offset_right = 250
+offset_top = -0
+offset_bottom = 370
+pivot_offset = Vector2(250.0, 0.0)
+clip_contents = true
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 1
+mouse_filter = 0
+
+[node name="_scrollViewContent_Content" type="Control" parent="_imgPopup/_scrollViewContent"]
+custom_minimum_size = Vector2(500, 370)
+
+[node name="_layoutContent" type="Panel" parent="_imgPopup/_scrollViewContent/_scrollViewContent_Content"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 0
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = 200
+pivot_offset = Vector2(250.0, 0.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_7")
+mouse_filter = 2

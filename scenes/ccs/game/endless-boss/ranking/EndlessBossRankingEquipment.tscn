@@ -1,0 +1,123 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/endless-boss/equipment/EndlessBossGearItem.tscn" id="23"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss-ranking/frame_trang_bi.png.tres" id="248"]
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_imgFrame1" type="TextureRect" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -248
+offset_right = 0
+offset_top = -192.5
+offset_bottom = 192.5
+pivot_offset = Vector2(248.0, 192.5)
+texture = ExtResource("248")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgFrame2" type="TextureRect" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -250
+offset_right = -2
+offset_top = -192.5
+offset_bottom = 192.5
+pivot_offset = Vector2(248.0, 192.5)
+texture = ExtResource("248")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(-1, 1)
+
+[node name="_nodeCharacter" type="Control" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -7
+offset_bottom = -7
+mouse_filter = 2
+scale = Vector2(1.3, 1.3)
+
+[node name="_gearSlot1" parent="." instance=ExtResource("23")]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -187.782
+offset_right = -187.782
+offset_top = -130
+offset_bottom = -130
+mouse_filter = 2
+visible = false
+
+[node name="_gearSlot2" parent="." instance=ExtResource("23")]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -187.416
+offset_right = -187.416
+offset_top = 1.1824
+offset_bottom = 1.1824
+mouse_filter = 2
+visible = false
+
+[node name="_gearSlot3" parent="." instance=ExtResource("23")]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -187.532
+offset_right = -187.532
+offset_top = 128.653
+offset_bottom = 128.653
+mouse_filter = 2
+visible = false
+
+[node name="_gearSlot4" parent="." instance=ExtResource("23")]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 185.52
+offset_right = 185.52
+offset_top = -131.346
+offset_bottom = -131.346
+mouse_filter = 2
+visible = false
+
+[node name="_gearSlot5" parent="." instance=ExtResource("23")]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 186.198
+offset_right = 186.198
+offset_top = 0.5643
+offset_bottom = 0.5643
+mouse_filter = 2
+visible = false
+
+[node name="_gearSlot6" parent="." instance=ExtResource("23")]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 185.327
+offset_right = 185.327
+offset_top = 128.307
+offset_bottom = 128.307
+mouse_filter = 2
+visible = false

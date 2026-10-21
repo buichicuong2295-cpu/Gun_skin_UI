@@ -1,0 +1,265 @@
+[gd_scene load_steps=22 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/login/common_title_bgr.png.tres" id="10"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_close.png.tres" id="20"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/common_gold.png.tres" id="43"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_orange.png.tres" id="47"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/popup_03.png" id="377"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="3306"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-2-vn/title_moi_ban.png.tres" id="3399"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/common_icon_face.png.tres" id="3400"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/common_toast_bg.png.tres" id="3401"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1"]
+texture = ExtResource("47")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2"]
+texture = ExtResource("47")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
+texture = ExtResource("47")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
+texture = ExtResource("47")
+
+[sub_resource type="LabelSettings" id="LabelSettings_5"]
+font = ExtResource("3306")
+font_size = 35
+font_color = Color(0.99608, 0.99608, 1, 1)
+outline_size = 6
+outline_color = Color(0.57647, 0.19608, 0, 1)
+shadow_size = 1
+shadow_color = Color(0.27059, 0.27059, 0.27059, 1)
+shadow_offset = Vector2(0.0, 4.0)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6"]
+texture = ExtResource("20")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7"]
+texture = ExtResource("20")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8"]
+texture = ExtResource("20")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_9"]
+texture = ExtResource("20")
+
+[sub_resource type="LabelSettings" id="LabelSettings_10"]
+font = ExtResource("3306")
+font_size = 25
+font_color = Color(0.21961, 0.29804, 0.49804, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_11"]
+font = ExtResource("3306")
+font_size = 32
+font_color = Color(0.21961, 0.29804, 0.49804, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_12"]
+font = ExtResource("3306")
+font_size = 30
+font_color = Color(0.21961, 0.29804, 0.49804, 1)
+
+[node name="Layer" type="Control"]
+offset_right = 640
+offset_bottom = 1136
+mouse_filter = 2
+
+[node name="image_PannelWindow" type="NinePatchRect" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -293.5
+offset_right = 293.5
+offset_top = -460
+offset_bottom = 460
+pivot_offset = Vector2(293.5, 460.0)
+texture = ExtResource("377")
+mouse_filter = 2
+
+[node name="image_Background" type="TextureRect" parent="image_PannelWindow"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5116
+anchor_bottom = 0.5116
+offset_left = -233
+offset_right = 233
+offset_top = -230
+offset_bottom = 230
+pivot_offset = Vector2(233.0, 230.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="image_TitleBase" type="NinePatchRect" parent="image_PannelWindow"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.0955
+anchor_bottom = 0.0955
+offset_left = -284.5
+offset_right = 284.5
+offset_top = -148.8
+offset_bottom = 99.2
+pivot_offset = Vector2(284.5, 148.79999999999998)
+texture = ExtResource("10")
+mouse_filter = 2
+scale = Vector2(0.85, 0.85)
+
+[node name="image_Title" type="TextureRect" parent="image_PannelWindow"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.0993
+anchor_bottom = 0.0993
+offset_left = -140
+offset_right = 140
+offset_top = -53
+offset_bottom = 53
+pivot_offset = Vector2(140.0, 53.0)
+texture = ExtResource("3399")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="btn_InviteFriend" type="Button" parent="image_PannelWindow"]
+anchor_left = 0.5081
+anchor_right = 0.5081
+anchor_top = 0.338
+anchor_bottom = 0.338
+offset_left = -110
+offset_right = 110
+offset_top = -46
+offset_bottom = 46
+pivot_offset = Vector2(110.0, 46.0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_1")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_2")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_3")
+theme_override_styles/hover = SubResource("StyleBoxTexture_4")
+mouse_filter = 0
+
+[node name="label_InviteFriend" type="Label" parent="image_PannelWindow/btn_InviteFriend"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.4
+anchor_bottom = 0.4
+offset_left = -125.5
+offset_right = 125.5
+offset_top = -26.5
+offset_bottom = 26.5
+pivot_offset = Vector2(125.5, 26.5)
+text = "txt_invite_friend"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_5")
+mouse_filter = 2
+
+[node name="btn_Close" type="Button" parent="image_PannelWindow"]
+anchor_left = 0.95
+anchor_right = 0.95
+anchor_top = 0.05
+anchor_bottom = 0.05
+offset_left = -38
+offset_right = 38
+offset_top = -39.5
+offset_bottom = 39.5
+pivot_offset = Vector2(38.0, 39.5)
+theme_override_styles/normal = SubResource("StyleBoxTexture_6")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_7")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_8")
+theme_override_styles/hover = SubResource("StyleBoxTexture_9")
+mouse_filter = 0
+
+[node name="image_IconFacebook" type="TextureRect" parent="image_PannelWindow"]
+anchor_left = 0.8511
+anchor_right = 0.8511
+anchor_top = 0.805
+anchor_bottom = 0.805
+offset_left = -37.5
+offset_right = 37.5
+offset_top = -37.5
+offset_bottom = 37.5
+pivot_offset = Vector2(37.5, 37.5)
+texture = ExtResource("3400")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="image_PannelHint" type="NinePatchRect" parent="image_PannelWindow"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.805
+anchor_bottom = 0.805
+offset_left = -250
+offset_right = 250
+offset_top = -45
+offset_bottom = 45
+pivot_offset = Vector2(250.0, 45.0)
+texture = ExtResource("3401")
+modulate = Color(1, 1, 1, 0.50196)
+mouse_filter = 2
+
+[node name="label_Hint" type="Label" parent="image_PannelWindow"]
+anchor_left = 0.4581
+anchor_right = 0.4581
+anchor_top = 0.805
+anchor_bottom = 0.805
+offset_left = -200
+offset_right = 200
+offset_top = -42
+offset_bottom = 42
+pivot_offset = Vector2(200.0, 42.0)
+text = "txt_hint_invite_friend\ntxt_hint_invite_friend"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+autowrap_mode = 3
+label_settings = SubResource("LabelSettings_10")
+mouse_filter = 2
+
+[node name="label_Limit" type="Label" parent="image_PannelWindow"]
+anchor_left = 0.7424
+anchor_right = 0.7424
+anchor_top = 0.2311
+anchor_bottom = 0.2311
+offset_left = -375
+offset_right = 0
+offset_top = -24.5
+offset_bottom = 24.5
+pivot_offset = Vector2(375.0, 24.5)
+text = "Moi 50 ban nhan 5.000"
+horizontal_alignment = 2
+vertical_alignment = 1
+clip_text = true
+label_settings = SubResource("LabelSettings_11")
+mouse_filter = 2
+
+[node name="image_IconGold" type="TextureRect" parent="image_PannelWindow"]
+anchor_left = 0.7462
+anchor_right = 0.7462
+anchor_top = 0.2274
+anchor_bottom = 0.2274
+offset_left = 0
+offset_right = 89
+offset_top = -48
+offset_bottom = 48
+pivot_offset = Vector2(0.0, 48.0)
+texture = ExtResource("43")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.6, 0.6)
+
+[node name="label_FullToday" type="Label" parent="image_PannelWindow"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.278
+anchor_bottom = 0.278
+offset_left = -250
+offset_right = 250
+offset_top = -75
+offset_bottom = 75
+pivot_offset = Vector2(250.0, 75.0)
+text = "Bạn đã hết lượt mời bạn hôm nay.\nQuay lại vào ngày mai nhé!"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+autowrap_mode = 3
+label_settings = SubResource("LabelSettings_12")
+mouse_filter = 2

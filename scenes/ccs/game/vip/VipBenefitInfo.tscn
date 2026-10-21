@@ -1,0 +1,48 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/vip/callout_deep_blue.png.tres" id="3222"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1"]
+font = ExtResource("9")
+font_size = 18
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_imgContainer" type="TextureRect" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -85
+offset_right = 85
+offset_top = -0
+offset_bottom = 100
+pivot_offset = Vector2(85.0, 0.0)
+texture = ExtResource("3222")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtInfo" type="Label" parent="_imgContainer"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5326
+anchor_bottom = 0.5326
+offset_left = -79.6602
+offset_right = 79.6602
+offset_top = -40.4616
+offset_bottom = 40.4616
+pivot_offset = Vector2(79.66015, 40.46155)
+text = "day la description cua benefit do, bat ngo chua"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+autowrap_mode = 3
+label_settings = SubResource("LabelSettings_1")
+mouse_filter = 2

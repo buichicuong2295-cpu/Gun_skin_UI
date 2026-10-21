@@ -1,0 +1,138 @@
+{
+    "servers": [
+        {
+            "id": 0,
+            "name": "local",
+            "balancers": [],
+            "addresses": [
+                {
+					"ip": "49.213.90.133",
+                    "port": 19124
+                }
+            ],
+            "balancersH5": [],
+            "addressesH5": [
+                {
+                    "ip": "127.0.0.1",
+                    "port": 1102
+                }
+            ]
+        },
+        {
+            "id": 1,
+            "name": "dev",
+            "balancers": [
+                "https://ica-dev-game.service.zingplay.com/?act=getServerInfo"
+            ],
+            "addresses": [
+                {
+                    "ip": "49.213.90.133",
+                    "port": 19127
+                }
+            ],
+            "balancersH5": [
+                "https://ica-dev-game.service.zingplay.com/?act=getServerInfo&platform=h5"
+            ],
+            "addressesH5": [
+                {
+                    "ip": "ica-dev-game.service.zingplay.com",
+                    "port": 19126
+                }
+            ]
+        },
+        {
+            "id": 2,
+            "name": "sandbox",
+            "balancers": [
+                "https://ica-dev-game.service.zingplay.com/?act=getServerInfo"
+            ],
+            "addresses": [
+                {
+                    "ip": "49.213.90.133",
+                    "port": 19124
+                }
+            ],
+            "balancersH5": [
+                "https://ica-dev-game.service.zingplay.com/?act=getServerInfo&platform=h5"
+            ],
+            "addressesH5": [
+                {
+                    "ip": "ica-dev-game.service.zingplay.com",
+                    "port": 19125
+                }
+            ]
+        },
+        {
+            "id": 3,
+            "name": "live",
+            "balancers": [
+                "https://ica-partner-new.service.zingplay.com/?act=getServerInfo"
+            ],
+            "addresses": [
+				{
+                    "ip": "49.213.90.136",
+                    "port": 19121
+                },
+                {
+                    "ip": "49.213.90.134",
+                    "port": 19121
+                },
+                {
+                    "ip": "49.213.90.135",
+                    "port": 19121
+                }
+            ],
+            "balancersH5": [
+                "https://ica-partner-new.service.zingplay.com/?act=getServerInfo&platform=h5"
+            ],
+            "addressesH5": [
+                {
+                    "ip": "ica-sk1.service.zingplay.com",
+                    "port": 19129
+                },
+                {
+                    "ip": "ica-sk2.service.zingplay.com",
+                    "port": 19129
+                },
+                {
+                    "ip": "ica-sk3.service.zingplay.com",
+                    "port": 19129
+                },
+                {
+                    "ip": "ica-sk1.service.zingplay.com",
+                    "port": 19128
+                },
+                {
+                    "ip": "ica-sk2.service.zingplay.com",
+                    "port": 19128
+                },
+                {
+                    "ip": "ica-sk3.service.zingplay.com",
+                    "port": 19128
+                }
+            ]
+        },
+        {
+            "id": 4,
+            "name": "happy",
+            "balancers": [
+                "https://ica-partner-new.service.zingplay.com/?act=getServerInfo&happy=true"
+            ],
+            "addresses": [
+                {
+                    "ip": "49.213.90.134",
+                    "port": 19121
+                }
+            ],
+            "balancersH5": [
+                "https://ica-partner-new.service.zingplay.com/?act=getServerInfo&happy=true&platform=h5"
+            ],
+            "addressesH5": [
+                {
+                    "ip": "ica-sk1.service.zingplay.com",
+                    "port": 19129
+                }
+            ]
+        }
+    ]
+}

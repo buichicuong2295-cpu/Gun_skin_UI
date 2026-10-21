@@ -1,0 +1,1263 @@
+[gd_scene load_steps=150 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/emoticon/emo_14.png.tres" id="86"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_green.png.tres" id="131"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_next.png.tres" id="133"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/box_chat.png.tres" id="790"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/emoticon/emo_13.png.tres" id="853"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/emoticon/emo_12.png.tres" id="1459"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/emoticon/emo_8.png.tres" id="2862"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/emoticon/emo_2.png.tres" id="3029"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="3306"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/common_toast_bg.png.tres" id="3401"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/emoticon/emo_16.png.tres" id="3467"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/ui_pannel_capsule_big.png.tres" id="3524"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/n_soan_tin_nhan.png.tres" id="3602"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_chat.png.tres" id="3603"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_emoticon.png.tres" id="3604"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/emoticon/emo_7.png.tres" id="3605"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/emoticon/emo_5.png.tres" id="3606"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/emoticon/emo_1.png.tres" id="3607"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/emoticon/emo_15.png.tres" id="3608"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/emoticon/emo_4.png.tres" id="3609"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/emoticon/emo_6.png.tres" id="3610"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/emoticon/emo_11.png.tres" id="3611"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/emoticon/emo_10.png.tres" id="3612"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/emoticon/emo_9.png.tres" id="3613"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1"]
+font = ExtResource("3306")
+font_size = 35
+font_color = Color(0.9098, 0.9098, 0.9098, 1)
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 1
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(0.0, 2.0)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2"]
+texture = ExtResource("133")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
+texture = ExtResource("133")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
+texture = ExtResource("133")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5"]
+texture = ExtResource("133")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6"]
+texture = ExtResource("131")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7"]
+texture = ExtResource("131")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8"]
+texture = ExtResource("131")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_9"]
+texture = ExtResource("131")
+
+[sub_resource type="LabelSettings" id="LabelSettings_10"]
+font = ExtResource("3306")
+font_size = 30
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 1
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(0.0, 2.0)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_11"]
+texture = ExtResource("131")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_12"]
+texture = ExtResource("131")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_13"]
+texture = ExtResource("131")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_14"]
+texture = ExtResource("131")
+
+[sub_resource type="LabelSettings" id="LabelSettings_15"]
+font = ExtResource("3306")
+font_size = 30
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 1
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(0.0, 2.0)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_16"]
+texture = ExtResource("3401")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_17"]
+texture = ExtResource("3401")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_18"]
+texture = ExtResource("3401")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_19"]
+texture = ExtResource("3401")
+
+[sub_resource type="LabelSettings" id="LabelSettings_20"]
+font = ExtResource("3306")
+font_size = 25
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 1
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(0.0, 2.0)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_21"]
+texture = ExtResource("3401")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_22"]
+texture = ExtResource("3401")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_23"]
+texture = ExtResource("3401")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_24"]
+texture = ExtResource("3401")
+
+[sub_resource type="LabelSettings" id="LabelSettings_25"]
+font = ExtResource("3306")
+font_size = 25
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 1
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(0.0, 2.0)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_26"]
+texture = ExtResource("3401")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_27"]
+texture = ExtResource("3401")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_28"]
+texture = ExtResource("3401")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_29"]
+texture = ExtResource("3401")
+
+[sub_resource type="LabelSettings" id="LabelSettings_30"]
+font = ExtResource("3306")
+font_size = 25
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 1
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(0.0, 2.0)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_31"]
+texture = ExtResource("3401")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_32"]
+texture = ExtResource("3401")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_33"]
+texture = ExtResource("3401")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_34"]
+texture = ExtResource("3401")
+
+[sub_resource type="LabelSettings" id="LabelSettings_35"]
+font = ExtResource("3306")
+font_size = 25
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 1
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(0.0, 2.0)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_36"]
+texture = ExtResource("3401")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_37"]
+texture = ExtResource("3401")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_38"]
+texture = ExtResource("3401")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_39"]
+texture = ExtResource("3401")
+
+[sub_resource type="LabelSettings" id="LabelSettings_40"]
+font = ExtResource("3306")
+font_size = 25
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 1
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(0.0, 2.0)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_41"]
+texture = ExtResource("3401")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_42"]
+texture = ExtResource("3401")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_43"]
+texture = ExtResource("3401")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_44"]
+texture = ExtResource("3401")
+
+[sub_resource type="LabelSettings" id="LabelSettings_45"]
+font = ExtResource("3306")
+font_size = 25
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 1
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(0.0, 2.0)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_46"]
+texture = ExtResource("3401")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_47"]
+texture = ExtResource("3401")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_48"]
+texture = ExtResource("3401")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_49"]
+texture = ExtResource("3401")
+
+[sub_resource type="LabelSettings" id="LabelSettings_50"]
+font = ExtResource("3306")
+font_size = 25
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 1
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(0.0, 2.0)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_51"]
+texture = ExtResource("3401")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_52"]
+texture = ExtResource("3401")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_53"]
+texture = ExtResource("3401")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_54"]
+texture = ExtResource("3401")
+
+[sub_resource type="LabelSettings" id="LabelSettings_55"]
+font = ExtResource("3306")
+font_size = 25
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 1
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(0.0, 2.0)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_56"]
+texture = ExtResource("3401")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_57"]
+texture = ExtResource("3401")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_58"]
+texture = ExtResource("3401")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_59"]
+texture = ExtResource("3401")
+
+[sub_resource type="LabelSettings" id="LabelSettings_60"]
+font = ExtResource("3306")
+font_size = 25
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 1
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(0.0, 2.0)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_61"]
+texture = ExtResource("3401")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_62"]
+texture = ExtResource("3401")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_63"]
+texture = ExtResource("3401")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_64"]
+texture = ExtResource("3401")
+
+[sub_resource type="LabelSettings" id="LabelSettings_65"]
+font = ExtResource("3306")
+font_size = 25
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 1
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(0.0, 2.0)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_66"]
+texture = ExtResource("3029")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_67"]
+texture = ExtResource("3029")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_68"]
+texture = ExtResource("3029")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_69"]
+texture = ExtResource("3029")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_70"]
+texture = ExtResource("3605")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_71"]
+texture = ExtResource("3605")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_72"]
+texture = ExtResource("3605")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_73"]
+texture = ExtResource("3605")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_74"]
+texture = ExtResource("2862")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_75"]
+texture = ExtResource("2862")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_76"]
+texture = ExtResource("2862")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_77"]
+texture = ExtResource("2862")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_78"]
+texture = ExtResource("853")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_79"]
+texture = ExtResource("853")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_80"]
+texture = ExtResource("853")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_81"]
+texture = ExtResource("853")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_82"]
+texture = ExtResource("3606")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_83"]
+texture = ExtResource("3606")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_84"]
+texture = ExtResource("3606")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_85"]
+texture = ExtResource("3606")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_86"]
+texture = ExtResource("3607")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_87"]
+texture = ExtResource("3607")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_88"]
+texture = ExtResource("3607")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_89"]
+texture = ExtResource("3607")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_90"]
+texture = ExtResource("86")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_91"]
+texture = ExtResource("86")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_92"]
+texture = ExtResource("86")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_93"]
+texture = ExtResource("86")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_94"]
+texture = ExtResource("3608")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_95"]
+texture = ExtResource("3608")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_96"]
+texture = ExtResource("3608")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_97"]
+texture = ExtResource("3608")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_98"]
+texture = ExtResource("1459")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_99"]
+texture = ExtResource("1459")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_100"]
+texture = ExtResource("1459")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_101"]
+texture = ExtResource("1459")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_102"]
+texture = ExtResource("3609")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_103"]
+texture = ExtResource("3609")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_104"]
+texture = ExtResource("3609")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_105"]
+texture = ExtResource("3609")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_106"]
+texture = ExtResource("3610")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_107"]
+texture = ExtResource("3610")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_108"]
+texture = ExtResource("3610")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_109"]
+texture = ExtResource("3610")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_110"]
+texture = ExtResource("3611")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_111"]
+texture = ExtResource("3611")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_112"]
+texture = ExtResource("3611")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_113"]
+texture = ExtResource("3611")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_114"]
+texture = ExtResource("3612")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_115"]
+texture = ExtResource("3612")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_116"]
+texture = ExtResource("3612")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_117"]
+texture = ExtResource("3612")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_118"]
+texture = ExtResource("3467")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_119"]
+texture = ExtResource("3467")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_120"]
+texture = ExtResource("3467")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_121"]
+texture = ExtResource("3467")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_122"]
+texture = ExtResource("3613")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_123"]
+texture = ExtResource("3613")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_124"]
+texture = ExtResource("3613")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_125"]
+texture = ExtResource("3613")
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_board" type="NinePatchRect" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -275
+offset_right = 275
+offset_top = -550
+offset_bottom = -0
+pivot_offset = Vector2(275.0, 550.0)
+texture = ExtResource("3602")
+mouse_filter = 2
+
+[node name="_bgEditbox" type="NinePatchRect" parent="_board"]
+anchor_left = 0.0275
+anchor_right = 0.0275
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 400
+offset_top = -524.633
+offset_bottom = -450.633
+pivot_offset = Vector2(0.0, 37.0)
+texture = ExtResource("3524")
+mouse_filter = 2
+
+[node name="_textEditbox" type="Label" parent="_board/_bgEditbox"]
+anchor_left = 0.0316
+anchor_right = 0.0316
+anchor_top = 0.5409
+anchor_bottom = 0.5409
+offset_left = 0
+offset_right = 94
+offset_top = -25.5
+offset_bottom = 25.5
+pivot_offset = Vector2(0.0, 25.5)
+text = "Chat..."
+vertical_alignment = 1
+grow_horizontal = 1
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_1")
+modulate = Color(1, 1, 1, 0.50196)
+mouse_filter = 2
+
+[node name="_btnEnter" type="Button" parent="_board"]
+anchor_left = 0.9725
+anchor_right = 0.9725
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -116
+offset_right = 0
+offset_top = -529.232
+offset_bottom = -434.232
+pivot_offset = Vector2(116.0, 47.5)
+theme_override_styles/normal = SubResource("StyleBoxTexture_2")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_3")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_4")
+theme_override_styles/hover = SubResource("StyleBoxTexture_5")
+mouse_filter = 0
+scale = Vector2(0.85, 0.85)
+
+[node name="_btnQuickChat" type="Button" parent="_board"]
+anchor_left = 0.0275
+anchor_right = 0.0275
+anchor_top = 0.2927
+anchor_bottom = 0.2927
+offset_left = 0
+offset_right = 250
+offset_top = -42.5
+offset_bottom = 42.5
+pivot_offset = Vector2(0.0, 42.5)
+theme_override_styles/normal = SubResource("StyleBoxTexture_6")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_7")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_8")
+theme_override_styles/hover = SubResource("StyleBoxTexture_9")
+modulate = Color(1, 1, 1, 0.69804)
+mouse_filter = 0
+
+[node name="_imgQuickChat" type="TextureRect" parent="_board/_btnQuickChat"]
+anchor_left = 0.2
+anchor_right = 0.2
+anchor_top = 0.4
+anchor_bottom = 0.4
+offset_left = -38.5
+offset_right = 38.5
+offset_top = -33.5
+offset_bottom = 33.5
+pivot_offset = Vector2(38.5, 33.5)
+texture = ExtResource("3603")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.75, 0.75)
+
+[node name="_textQuickChat" type="Label" parent="_board/_btnQuickChat"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0.4
+anchor_bottom = 0.4
+offset_left = 83.4499
+offset_right = 220.45
+offset_top = -22
+offset_bottom = 22
+pivot_offset = Vector2(0.0, 22.0)
+text = "Quick chat"
+grow_horizontal = 1
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_10")
+mouse_filter = 2
+
+[node name="_btnEmo" type="Button" parent="_board"]
+anchor_left = 0.7452
+anchor_right = 0.7452
+anchor_top = 0.2927
+anchor_bottom = 0.2927
+offset_left = -125
+offset_right = 125
+offset_top = -42.5
+offset_bottom = 42.5
+pivot_offset = Vector2(125.0, 42.5)
+theme_override_styles/normal = SubResource("StyleBoxTexture_11")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_12")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_13")
+theme_override_styles/hover = SubResource("StyleBoxTexture_14")
+mouse_filter = 0
+
+[node name="_imgEmo" type="TextureRect" parent="_board/_btnEmo"]
+anchor_left = 0.2
+anchor_right = 0.2
+anchor_top = 0.4
+anchor_bottom = 0.4
+offset_left = -34
+offset_right = 34
+offset_top = -34
+offset_bottom = 34
+pivot_offset = Vector2(34.0, 34.0)
+texture = ExtResource("3604")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.75, 0.75)
+
+[node name="_textEmo" type="Label" parent="_board/_btnEmo"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0.4
+anchor_bottom = 0.4
+offset_left = 80.8657
+offset_right = 215.866
+offset_top = -22
+offset_bottom = 22
+pivot_offset = Vector2(0.0, 22.0)
+text = "Emoticons"
+grow_horizontal = 1
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_15")
+mouse_filter = 2
+
+[node name="_tabQuickChat" type="NinePatchRect" parent="_board"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.9732
+anchor_bottom = 0.9732
+offset_left = -262.5
+offset_right = 262.5
+offset_top = -330
+offset_bottom = -0
+pivot_offset = Vector2(262.5, 330.0)
+texture = ExtResource("790")
+mouse_filter = 2
+
+[node name="_chat_00" type="Button" parent="_board/_tabQuickChat"]
+anchor_left = 0.25
+anchor_right = 0.25
+anchor_top = 0.8818
+anchor_bottom = 0.8818
+offset_left = -112.5
+offset_right = 112.5
+offset_top = -25
+offset_bottom = 25
+pivot_offset = Vector2(112.5, 25.0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_16")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_17")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_18")
+theme_override_styles/hover = SubResource("StyleBoxTexture_19")
+mouse_filter = 0
+
+[node name="_textChat_00" type="Label" parent="_board/_tabQuickChat/_chat_00"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -72
+offset_right = 72
+offset_top = -18.5
+offset_bottom = 18.5
+pivot_offset = Vector2(72.0, 18.5)
+text = "Shut them up"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_20")
+mouse_filter = 2
+
+[node name="_chat_01" type="Button" parent="_board/_tabQuickChat"]
+anchor_left = 0.75
+anchor_right = 0.75
+anchor_top = 0.8818
+anchor_bottom = 0.8818
+offset_left = -112.5
+offset_right = 112.5
+offset_top = -25
+offset_bottom = 25
+pivot_offset = Vector2(112.5, 25.0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_21")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_22")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_23")
+theme_override_styles/hover = SubResource("StyleBoxTexture_24")
+mouse_filter = 0
+
+[node name="_textChat_01" type="Label" parent="_board/_tabQuickChat/_chat_01"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -72
+offset_right = 72
+offset_top = -18.5
+offset_bottom = 18.5
+pivot_offset = Vector2(72.0, 18.5)
+text = "Shut them up"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_25")
+mouse_filter = 2
+
+[node name="_chat_02" type="Button" parent="_board/_tabQuickChat"]
+anchor_left = 0.25
+anchor_right = 0.25
+anchor_top = 0.6909
+anchor_bottom = 0.6909
+offset_left = -112.5
+offset_right = 112.5
+offset_top = -25
+offset_bottom = 25
+pivot_offset = Vector2(112.5, 25.0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_26")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_27")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_28")
+theme_override_styles/hover = SubResource("StyleBoxTexture_29")
+mouse_filter = 0
+
+[node name="_textChat_02" type="Label" parent="_board/_tabQuickChat/_chat_02"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -72
+offset_right = 72
+offset_top = -18.5
+offset_bottom = 18.5
+pivot_offset = Vector2(72.0, 18.5)
+text = "Shut them up"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_30")
+mouse_filter = 2
+
+[node name="_chat_03" type="Button" parent="_board/_tabQuickChat"]
+anchor_left = 0.75
+anchor_right = 0.75
+anchor_top = 0.6909
+anchor_bottom = 0.6909
+offset_left = -112.5
+offset_right = 112.5
+offset_top = -25
+offset_bottom = 25
+pivot_offset = Vector2(112.5, 25.0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_31")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_32")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_33")
+theme_override_styles/hover = SubResource("StyleBoxTexture_34")
+mouse_filter = 0
+
+[node name="_textChat_03" type="Label" parent="_board/_tabQuickChat/_chat_03"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -72
+offset_right = 72
+offset_top = -18.5
+offset_bottom = 18.5
+pivot_offset = Vector2(72.0, 18.5)
+text = "Shut them up"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_35")
+mouse_filter = 2
+
+[node name="_chat_04" type="Button" parent="_board/_tabQuickChat"]
+anchor_left = 0.25
+anchor_right = 0.25
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -112.5
+offset_right = 112.5
+offset_top = -25
+offset_bottom = 25
+pivot_offset = Vector2(112.5, 25.0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_36")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_37")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_38")
+theme_override_styles/hover = SubResource("StyleBoxTexture_39")
+mouse_filter = 0
+
+[node name="_textChat_04" type="Label" parent="_board/_tabQuickChat/_chat_04"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -72
+offset_right = 72
+offset_top = -18.5
+offset_bottom = 18.5
+pivot_offset = Vector2(72.0, 18.5)
+text = "Shut them up"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_40")
+mouse_filter = 2
+
+[node name="_chat_05" type="Button" parent="_board/_tabQuickChat"]
+anchor_left = 0.75
+anchor_right = 0.75
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -112.5
+offset_right = 112.5
+offset_top = -25
+offset_bottom = 25
+pivot_offset = Vector2(112.5, 25.0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_41")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_42")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_43")
+theme_override_styles/hover = SubResource("StyleBoxTexture_44")
+mouse_filter = 0
+
+[node name="_textChat_05" type="Label" parent="_board/_tabQuickChat/_chat_05"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -72
+offset_right = 72
+offset_top = -18.5
+offset_bottom = 18.5
+pivot_offset = Vector2(72.0, 18.5)
+text = "Shut them up"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_45")
+mouse_filter = 2
+
+[node name="_chat_06" type="Button" parent="_board/_tabQuickChat"]
+anchor_left = 0.25
+anchor_right = 0.25
+anchor_top = 0.3091
+anchor_bottom = 0.3091
+offset_left = -112.5
+offset_right = 112.5
+offset_top = -25
+offset_bottom = 25
+pivot_offset = Vector2(112.5, 25.0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_46")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_47")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_48")
+theme_override_styles/hover = SubResource("StyleBoxTexture_49")
+mouse_filter = 0
+
+[node name="_textChat_06" type="Label" parent="_board/_tabQuickChat/_chat_06"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -72
+offset_right = 72
+offset_top = -18.5
+offset_bottom = 18.5
+pivot_offset = Vector2(72.0, 18.5)
+text = "Shut them up"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_50")
+mouse_filter = 2
+
+[node name="_chat_07" type="Button" parent="_board/_tabQuickChat"]
+anchor_left = 0.75
+anchor_right = 0.75
+anchor_top = 0.3091
+anchor_bottom = 0.3091
+offset_left = -112.5
+offset_right = 112.5
+offset_top = -25
+offset_bottom = 25
+pivot_offset = Vector2(112.5, 25.0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_51")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_52")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_53")
+theme_override_styles/hover = SubResource("StyleBoxTexture_54")
+mouse_filter = 0
+
+[node name="_textChat_07" type="Label" parent="_board/_tabQuickChat/_chat_07"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -72
+offset_right = 72
+offset_top = -18.5
+offset_bottom = 18.5
+pivot_offset = Vector2(72.0, 18.5)
+text = "Shut them up"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_55")
+mouse_filter = 2
+
+[node name="_chat_08" type="Button" parent="_board/_tabQuickChat"]
+anchor_left = 0.25
+anchor_right = 0.25
+anchor_top = 0.1182
+anchor_bottom = 0.1182
+offset_left = -112.5
+offset_right = 112.5
+offset_top = -25
+offset_bottom = 25
+pivot_offset = Vector2(112.5, 25.0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_56")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_57")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_58")
+theme_override_styles/hover = SubResource("StyleBoxTexture_59")
+mouse_filter = 0
+
+[node name="_textChat_08" type="Label" parent="_board/_tabQuickChat/_chat_08"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -72
+offset_right = 72
+offset_top = -18.5
+offset_bottom = 18.5
+pivot_offset = Vector2(72.0, 18.5)
+text = "Shut them up"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_60")
+mouse_filter = 2
+
+[node name="_chat_09" type="Button" parent="_board/_tabQuickChat"]
+anchor_left = 0.75
+anchor_right = 0.75
+anchor_top = 0.1182
+anchor_bottom = 0.1182
+offset_left = -112.5
+offset_right = 112.5
+offset_top = -25
+offset_bottom = 25
+pivot_offset = Vector2(112.5, 25.0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_61")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_62")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_63")
+theme_override_styles/hover = SubResource("StyleBoxTexture_64")
+mouse_filter = 0
+
+[node name="_textChat_09" type="Label" parent="_board/_tabQuickChat/_chat_09"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -72
+offset_right = 72
+offset_top = -18.5
+offset_bottom = 18.5
+pivot_offset = Vector2(72.0, 18.5)
+text = "Shut them up"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_65")
+mouse_filter = 2
+
+[node name="_tabEmo" type="NinePatchRect" parent="_board"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.975
+anchor_bottom = 0.975
+offset_left = -262.5
+offset_right = 262.5
+offset_top = -330
+offset_bottom = -0
+pivot_offset = Vector2(262.5, 330.0)
+texture = ExtResource("790")
+mouse_filter = 2
+
+[node name="_emo_00" type="Button" parent="_board/_tabEmo"]
+anchor_left = 0.1
+anchor_right = 0.1
+anchor_top = 0.1667
+anchor_bottom = 0.1667
+offset_left = -75
+offset_right = 75
+offset_top = -75
+offset_bottom = 75
+pivot_offset = Vector2(75.0, 75.0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_66")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_67")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_68")
+theme_override_styles/hover = SubResource("StyleBoxTexture_69")
+mouse_filter = 0
+scale = Vector2(0.66, 0.66)
+
+[node name="_emo_01" type="Button" parent="_board/_tabEmo"]
+anchor_left = 0.3
+anchor_right = 0.3
+anchor_top = 0.1667
+anchor_bottom = 0.1667
+offset_left = -75
+offset_right = 75
+offset_top = -75
+offset_bottom = 75
+pivot_offset = Vector2(75.0, 75.0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_70")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_71")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_72")
+theme_override_styles/hover = SubResource("StyleBoxTexture_73")
+mouse_filter = 0
+scale = Vector2(0.66, 0.66)
+
+[node name="_emo_02" type="Button" parent="_board/_tabEmo"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.1667
+anchor_bottom = 0.1667
+offset_left = -75
+offset_right = 75
+offset_top = -75
+offset_bottom = 75
+pivot_offset = Vector2(75.0, 75.0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_74")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_75")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_76")
+theme_override_styles/hover = SubResource("StyleBoxTexture_77")
+mouse_filter = 0
+scale = Vector2(0.66, 0.66)
+
+[node name="_emo_03" type="Button" parent="_board/_tabEmo"]
+anchor_left = 0.7
+anchor_right = 0.7
+anchor_top = 0.1667
+anchor_bottom = 0.1667
+offset_left = -75
+offset_right = 75
+offset_top = -75
+offset_bottom = 75
+pivot_offset = Vector2(75.0, 75.0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_78")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_79")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_80")
+theme_override_styles/hover = SubResource("StyleBoxTexture_81")
+mouse_filter = 0
+scale = Vector2(0.66, 0.66)
+
+[node name="_emo_04" type="Button" parent="_board/_tabEmo"]
+anchor_left = 0.9
+anchor_right = 0.9
+anchor_top = 0.1667
+anchor_bottom = 0.1667
+offset_left = -75
+offset_right = 75
+offset_top = -75
+offset_bottom = 75
+pivot_offset = Vector2(75.0, 75.0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_82")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_83")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_84")
+theme_override_styles/hover = SubResource("StyleBoxTexture_85")
+mouse_filter = 0
+scale = Vector2(0.66, 0.66)
+
+[node name="_emo_05" type="Button" parent="_board/_tabEmo"]
+anchor_left = 0.1
+anchor_right = 0.1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -75
+offset_right = 75
+offset_top = -75
+offset_bottom = 75
+pivot_offset = Vector2(75.0, 75.0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_86")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_87")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_88")
+theme_override_styles/hover = SubResource("StyleBoxTexture_89")
+mouse_filter = 0
+scale = Vector2(0.66, 0.66)
+
+[node name="_emo_06" type="Button" parent="_board/_tabEmo"]
+anchor_left = 0.3
+anchor_right = 0.3
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -75
+offset_right = 75
+offset_top = -75
+offset_bottom = 75
+pivot_offset = Vector2(75.0, 75.0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_90")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_91")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_92")
+theme_override_styles/hover = SubResource("StyleBoxTexture_93")
+mouse_filter = 0
+scale = Vector2(0.66, 0.66)
+
+[node name="_emo_07" type="Button" parent="_board/_tabEmo"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -75
+offset_right = 75
+offset_top = -75
+offset_bottom = 75
+pivot_offset = Vector2(75.0, 75.0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_94")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_95")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_96")
+theme_override_styles/hover = SubResource("StyleBoxTexture_97")
+mouse_filter = 0
+scale = Vector2(0.66, 0.66)
+
+[node name="_emo_08" type="Button" parent="_board/_tabEmo"]
+anchor_left = 0.7
+anchor_right = 0.7
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -75
+offset_right = 75
+offset_top = -75
+offset_bottom = 75
+pivot_offset = Vector2(75.0, 75.0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_98")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_99")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_100")
+theme_override_styles/hover = SubResource("StyleBoxTexture_101")
+mouse_filter = 0
+scale = Vector2(0.66, 0.66)
+
+[node name="_emo_09" type="Button" parent="_board/_tabEmo"]
+anchor_left = 0.9
+anchor_right = 0.9
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -83.595
+offset_right = 66.405
+offset_top = -74.61
+offset_bottom = 75.39
+pivot_offset = Vector2(83.595, 74.61)
+theme_override_styles/normal = SubResource("StyleBoxTexture_102")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_103")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_104")
+theme_override_styles/hover = SubResource("StyleBoxTexture_105")
+mouse_filter = 0
+scale = Vector2(0.66, 0.66)
+
+[node name="_emo_10" type="Button" parent="_board/_tabEmo"]
+anchor_left = 0.1
+anchor_right = 0.1
+anchor_top = 0.8333
+anchor_bottom = 0.8333
+offset_left = -75
+offset_right = 75
+offset_top = -75
+offset_bottom = 75
+pivot_offset = Vector2(75.0, 75.0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_106")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_107")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_108")
+theme_override_styles/hover = SubResource("StyleBoxTexture_109")
+mouse_filter = 0
+scale = Vector2(0.66, 0.66)
+
+[node name="_emo_11" type="Button" parent="_board/_tabEmo"]
+anchor_left = 0.3
+anchor_right = 0.3
+anchor_top = 0.8333
+anchor_bottom = 0.8333
+offset_left = -75
+offset_right = 75
+offset_top = -75
+offset_bottom = 75
+pivot_offset = Vector2(75.0, 75.0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_110")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_111")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_112")
+theme_override_styles/hover = SubResource("StyleBoxTexture_113")
+mouse_filter = 0
+scale = Vector2(0.66, 0.66)
+
+[node name="_emo_12" type="Button" parent="_board/_tabEmo"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.8333
+anchor_bottom = 0.8333
+offset_left = -75
+offset_right = 75
+offset_top = -75
+offset_bottom = 75
+pivot_offset = Vector2(75.0, 75.0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_114")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_115")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_116")
+theme_override_styles/hover = SubResource("StyleBoxTexture_117")
+mouse_filter = 0
+scale = Vector2(0.66, 0.66)
+
+[node name="_emo_13" type="Button" parent="_board/_tabEmo"]
+anchor_left = 0.7
+anchor_right = 0.7
+anchor_top = 0.8333
+anchor_bottom = 0.8333
+offset_left = -75
+offset_right = 75
+offset_top = -75
+offset_bottom = 75
+pivot_offset = Vector2(75.0, 75.0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_118")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_119")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_120")
+theme_override_styles/hover = SubResource("StyleBoxTexture_121")
+mouse_filter = 0
+scale = Vector2(0.66, 0.66)
+
+[node name="_emo_14" type="Button" parent="_board/_tabEmo"]
+anchor_left = 0.9
+anchor_right = 0.9
+anchor_top = 0.8333
+anchor_bottom = 0.8333
+offset_left = -75
+offset_right = 75
+offset_top = -75
+offset_bottom = 75
+pivot_offset = Vector2(75.0, 75.0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_122")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_123")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_124")
+theme_override_styles/hover = SubResource("StyleBoxTexture_125")
+mouse_filter = 0
+scale = Vector2(0.66, 0.66)

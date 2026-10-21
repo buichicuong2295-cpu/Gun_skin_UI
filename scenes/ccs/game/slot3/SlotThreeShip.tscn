@@ -1,0 +1,1920 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/slot3-0/title_jackpot.png.tres" id="3067"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1"]
+font = ExtResource("9")
+font_size = 35
+outline_size = 1
+outline_color = Color(1, 0, 0.32941, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_8"]
+font = ExtResource("9")
+font_size = 25
+font_color = Color(1, 0.95294, 0.21961, 1)
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_9"]
+font = ExtResource("9")
+font_size = 20
+font_color = Color(0.30588, 0.95686, 0.6902, 1)
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_10"]
+font = ExtResource("9")
+font_size = 40
+font_color = Color(1, 0.95294, 0.21961, 1)
+shadow_size = 1
+shadow_color = Color(0.28627, 0.94118, 0.94118, 1)
+shadow_offset = Vector2(0.0, 1.0)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_imgShipWheel" type="TextureRect" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -283.5
+offset_right = 283.5
+offset_top = -490.755
+offset_bottom = -57.7551
+pivot_offset = Vector2(283.5, 216.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgBoardJackpotPrize" type="Sprite2D" parent="_imgShipWheel"]
+position = Vector2(284.68, 201.54)
+
+[node name="_txtJackpotPrize" type="Label" parent="_imgShipWheel/_imgBoardJackpotPrize"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.62
+anchor_bottom = 0.62
+offset_left = -271
+offset_right = -76
+offset_top = -90.5
+offset_bottom = -39.5
+pivot_offset = Vector2(97.5, 25.5)
+text = "100.999.0000"
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_1")
+mouse_filter = 2
+
+[node name="_imgTitleJackpot" type="TextureRect" parent="_imgShipWheel/_imgBoardJackpotPrize"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = -0.0462
+anchor_bottom = -0.0462
+offset_left = -273.5
+offset_right = -73.5
+offset_top = -129.5
+offset_bottom = -0.5
+pivot_offset = Vector2(100.0, 64.5)
+texture = ExtResource("3067")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_btnInfo" type="Button" parent="_imgShipWheel"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -8.9869
+offset_right = 48.0131
+offset_top = -251.116
+offset_bottom = -157.116
+pivot_offset = Vector2(28.5, 47.0)
+mouse_filter = 0
+
+[node name="_btnClose" type="Button" parent="_imgShipWheel"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 517.556
+offset_right = 575.556
+offset_top = -251.622
+offset_bottom = -157.622
+pivot_offset = Vector2(29.0, 47.0)
+mouse_filter = 0
+
+[node name="_imgShipShadow" type="TextureRect" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -308.5
+offset_right = 308.5
+offset_top = 142.973
+offset_bottom = 410.973
+pivot_offset = Vector2(308.5, 134.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgShipBanner" type="TextureRect" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -311.5
+offset_right = 311.5
+offset_top = -201.5
+offset_bottom = 201.5
+pivot_offset = Vector2(311.5, 201.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgShipCenter" type="TextureRect" parent="_imgShipBanner"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.36
+anchor_bottom = 0.36
+offset_left = -269.5
+offset_right = 269.5
+offset_top = -160
+offset_bottom = 160
+pivot_offset = Vector2(269.5, 160.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgReel" type="TextureRect" parent="_imgShipBanner/_imgShipCenter"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.55
+anchor_bottom = 0.55
+offset_left = -208
+offset_right = 208
+offset_top = -97
+offset_bottom = 97
+pivot_offset = Vector2(208.0, 97.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_pnlLeft" type="Panel" parent="_imgShipBanner/_imgShipCenter/_imgReel"]
+anchor_left = 0.1848
+anchor_right = 0.1848
+anchor_top = 0.5187
+anchor_bottom = 0.5187
+offset_left = -65.5803
+offset_right = 54.4423
+offset_top = -90.772
+offset_bottom = 84.8364
+pivot_offset = Vector2(65.58034864, 90.77198196)
+clip_contents = true
+theme_override_styles/panel = SubResource("StyleBoxFlat_2")
+mouse_filter = 0
+
+[node name="_pnlLeftBlur" type="Panel" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlLeft"]
+anchor_left = 0.4941
+anchor_right = 0.4941
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -60
+offset_right = 60
+offset_top = -4000.35
+offset_bottom = -0.3501
+pivot_offset = Vector2(60.0, 4000.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_3")
+mouse_filter = 0
+
+[node name="Image_1" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlLeft/_pnlLeftBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -48
+offset_right = 48
+offset_top = -91.4994
+offset_bottom = 27.5006
+pivot_offset = Vector2(48.0, 59.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlLeft/_pnlLeftBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -54.5
+offset_right = 54.5
+offset_top = -243.071
+offset_bottom = -85.071
+pivot_offset = Vector2(54.5, 79.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_0" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlLeft/_pnlLeftBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -41.5
+offset_right = 41.5
+offset_top = -356.539
+offset_bottom = -245.539
+pivot_offset = Vector2(41.5, 55.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_0_0" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlLeft/_pnlLeftBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -38
+offset_right = 38
+offset_top = -501.305
+offset_bottom = -377.305
+pivot_offset = Vector2(38.0, 62.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_0_0_0" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlLeft/_pnlLeftBlur"]
+anchor_left = 0.4779
+anchor_right = 0.4779
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -79
+offset_right = 79
+offset_top = -661.271
+offset_bottom = -487.271
+pivot_offset = Vector2(79.0, 87.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_1" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlLeft/_pnlLeftBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -72
+offset_right = 72
+offset_top = -776.593
+offset_bottom = -657.593
+pivot_offset = Vector2(72.0, 59.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_1" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlLeft/_pnlLeftBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -37
+offset_right = 37
+offset_top = -898.166
+offset_bottom = -800.166
+pivot_offset = Vector2(37.0, 49.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_0_1" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlLeft/_pnlLeftBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -29.5
+offset_right = 29.5
+offset_top = -1029.63
+offset_bottom = -942.633
+pivot_offset = Vector2(29.5, 43.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_0_0_1" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlLeft/_pnlLeftBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -62.5
+offset_right = 62.5
+offset_top = -1203.9
+offset_bottom = -1044.9
+pivot_offset = Vector2(62.5, 79.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_0_0_0_0" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlLeft/_pnlLeftBlur"]
+anchor_left = 0.4779
+anchor_right = 0.4779
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -46
+offset_right = 46
+offset_top = -1325.86
+offset_bottom = -1192.86
+pivot_offset = Vector2(46.0, 66.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_2" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlLeft/_pnlLeftBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -53.5
+offset_right = 53.5
+offset_top = -1461.89
+offset_bottom = -1327.89
+pivot_offset = Vector2(53.5, 67.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_2" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlLeft/_pnlLeftBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -30.5
+offset_right = 30.5
+offset_top = -1565.47
+offset_bottom = -1488.47
+pivot_offset = Vector2(30.5, 38.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_0_2" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlLeft/_pnlLeftBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -62.5
+offset_right = 62.5
+offset_top = -1743.43
+offset_bottom = -1584.43
+pivot_offset = Vector2(62.5, 79.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_0_0_2" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlLeft/_pnlLeftBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -41.5
+offset_right = 41.5
+offset_top = -1857.7
+offset_bottom = -1746.7
+pivot_offset = Vector2(41.5, 55.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_0_0_0_1" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlLeft/_pnlLeftBlur"]
+anchor_left = 0.4779
+anchor_right = 0.4779
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -37
+offset_right = 37
+offset_top = -1986.17
+offset_bottom = -1888.17
+pivot_offset = Vector2(37.0, 49.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_1_0" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlLeft/_pnlLeftBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -29.5
+offset_right = 29.5
+offset_top = -2123.49
+offset_bottom = -2036.49
+pivot_offset = Vector2(29.5, 43.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_1_0" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlLeft/_pnlLeftBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -48
+offset_right = 48
+offset_top = -2271.56
+offset_bottom = -2152.56
+pivot_offset = Vector2(48.0, 59.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_0_1_0" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlLeft/_pnlLeftBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -30.5
+offset_right = 30.5
+offset_top = -2387.53
+offset_bottom = -2310.53
+pivot_offset = Vector2(30.5, 38.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_0_0_1_0" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlLeft/_pnlLeftBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -79
+offset_right = 79
+offset_top = -2574.29
+offset_bottom = -2400.29
+pivot_offset = Vector2(79.0, 87.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_0_0_0_0_0" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlLeft/_pnlLeftBlur"]
+anchor_left = 0.4779
+anchor_right = 0.4779
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -72
+offset_right = 72
+offset_top = -2681.76
+offset_bottom = -2562.76
+pivot_offset = Vector2(72.0, 59.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_3" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlLeft/_pnlLeftBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -54.5
+offset_right = 54.5
+offset_top = -2838.01
+offset_bottom = -2680.01
+pivot_offset = Vector2(54.5, 79.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_3" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlLeft/_pnlLeftBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -38
+offset_right = 38
+offset_top = -2953.07
+offset_bottom = -2829.07
+pivot_offset = Vector2(38.0, 62.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_0_3" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlLeft/_pnlLeftBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -46
+offset_right = 46
+offset_top = -3094.53
+offset_bottom = -2961.53
+pivot_offset = Vector2(46.0, 66.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_0_0_3" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlLeft/_pnlLeftBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -53.5
+offset_right = 53.5
+offset_top = -3233.3
+offset_bottom = -3099.3
+pivot_offset = Vector2(53.5, 67.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_0_0_0_2" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlLeft/_pnlLeftBlur"]
+anchor_left = 0.4779
+anchor_right = 0.4779
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -30.5
+offset_right = 30.5
+offset_top = -3339.75
+offset_bottom = -3262.75
+pivot_offset = Vector2(30.5, 38.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_1_1" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlLeft/_pnlLeftBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -41.5
+offset_right = 41.5
+offset_top = -3499.6
+offset_bottom = -3388.6
+pivot_offset = Vector2(41.5, 55.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_1_1" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlLeft/_pnlLeftBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -62.5
+offset_right = 62.5
+offset_top = -3655.65
+offset_bottom = -3496.65
+pivot_offset = Vector2(62.5, 79.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_0_1_1" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlLeft/_pnlLeftBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -79
+offset_right = 79
+offset_top = -3800.11
+offset_bottom = -3626.11
+pivot_offset = Vector2(79.0, 87.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_0_0_1_1" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlLeft/_pnlLeftBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -48
+offset_right = 48
+offset_top = -3910.89
+offset_bottom = -3791.89
+pivot_offset = Vector2(48.0, 59.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_0_0_0_0_1" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlLeft/_pnlLeftBlur"]
+anchor_left = 0.4779
+anchor_right = 0.4779
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -53.5
+offset_right = 53.5
+offset_top = -4053.34
+offset_bottom = -3919.34
+pivot_offset = Vector2(53.5, 67.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_2_0" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlLeft/_pnlLeftBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -72
+offset_right = 72
+offset_top = -4181.4
+offset_bottom = -4062.4
+pivot_offset = Vector2(72.0, 59.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_2_0" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlLeft/_pnlLeftBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -38
+offset_right = 38
+offset_top = -4315.96
+offset_bottom = -4191.96
+pivot_offset = Vector2(38.0, 62.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_0_2_0" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlLeft/_pnlLeftBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -48
+offset_right = 48
+offset_top = -4450.43
+offset_bottom = -4331.43
+pivot_offset = Vector2(48.0, 59.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_0_0_2_0" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlLeft/_pnlLeftBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -62.5
+offset_right = 62.5
+offset_top = -4608.7
+offset_bottom = -4449.7
+pivot_offset = Vector2(62.5, 79.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_0_0_0_1_0" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlLeft/_pnlLeftBlur"]
+anchor_left = 0.4779
+anchor_right = 0.4779
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -37
+offset_right = 37
+offset_top = -4713.16
+offset_bottom = -4615.16
+pivot_offset = Vector2(37.0, 49.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_1_0_0" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlLeft/_pnlLeftBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -37
+offset_right = 37
+offset_top = -4855.98
+offset_bottom = -4757.98
+pivot_offset = Vector2(37.0, 49.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_1_0_0" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlLeft/_pnlLeftBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -41.5
+offset_right = 41.5
+offset_top = -4994.56
+offset_bottom = -4883.56
+pivot_offset = Vector2(41.5, 55.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_0_1_0_0" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlLeft/_pnlLeftBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -54.5
+offset_right = 54.5
+offset_top = -5155
+offset_bottom = -4997
+pivot_offset = Vector2(54.5, 79.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_0_0_1_0_0" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlLeft/_pnlLeftBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -46
+offset_right = 46
+offset_top = -5280.77
+offset_bottom = -5147.77
+pivot_offset = Vector2(46.0, 66.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_0_0_0_0_0_0" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlLeft/_pnlLeftBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -53.5
+offset_right = 53.5
+offset_top = -5416.23
+offset_bottom = -5282.23
+pivot_offset = Vector2(53.5, 67.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_pnlMid" type="Panel" parent="_imgShipBanner/_imgShipCenter/_imgReel"]
+anchor_left = 0.5002
+anchor_right = 0.5002
+anchor_top = 0.4975
+anchor_bottom = 0.4975
+offset_left = -59.6291
+offset_right = 59.6291
+offset_top = -87.9677
+offset_bottom = 87.9677
+pivot_offset = Vector2(59.6291, 87.96765)
+clip_contents = true
+theme_override_styles/panel = SubResource("StyleBoxFlat_4")
+mouse_filter = 0
+
+[node name="_pnlMidBlur" type="Panel" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlMid"]
+anchor_left = 0.4926
+anchor_right = 0.4926
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -60
+offset_right = 60
+offset_top = -3999.38
+offset_bottom = 0.6217
+pivot_offset = Vector2(60.0, 4000.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_5")
+mouse_filter = 0
+
+[node name="Image_1" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlMid/_pnlMidBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -48
+offset_right = 48
+offset_top = -91.4994
+offset_bottom = 27.5006
+pivot_offset = Vector2(48.0, 59.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlMid/_pnlMidBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -54.5
+offset_right = 54.5
+offset_top = -243.071
+offset_bottom = -85.071
+pivot_offset = Vector2(54.5, 79.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_0" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlMid/_pnlMidBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -41.5
+offset_right = 41.5
+offset_top = -356.539
+offset_bottom = -245.539
+pivot_offset = Vector2(41.5, 55.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_0_0" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlMid/_pnlMidBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -38
+offset_right = 38
+offset_top = -501.305
+offset_bottom = -377.305
+pivot_offset = Vector2(38.0, 62.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_0_0_0" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlMid/_pnlMidBlur"]
+anchor_left = 0.4779
+anchor_right = 0.4779
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -79
+offset_right = 79
+offset_top = -661.271
+offset_bottom = -487.271
+pivot_offset = Vector2(79.0, 87.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_1" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlMid/_pnlMidBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -72
+offset_right = 72
+offset_top = -776.593
+offset_bottom = -657.593
+pivot_offset = Vector2(72.0, 59.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_1" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlMid/_pnlMidBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -37
+offset_right = 37
+offset_top = -898.166
+offset_bottom = -800.166
+pivot_offset = Vector2(37.0, 49.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_0_1" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlMid/_pnlMidBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -29.5
+offset_right = 29.5
+offset_top = -1029.63
+offset_bottom = -942.633
+pivot_offset = Vector2(29.5, 43.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_0_0_1" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlMid/_pnlMidBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -62.5
+offset_right = 62.5
+offset_top = -1203.9
+offset_bottom = -1044.9
+pivot_offset = Vector2(62.5, 79.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_0_0_0_0" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlMid/_pnlMidBlur"]
+anchor_left = 0.4779
+anchor_right = 0.4779
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -46
+offset_right = 46
+offset_top = -1325.86
+offset_bottom = -1192.86
+pivot_offset = Vector2(46.0, 66.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_2" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlMid/_pnlMidBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -53.5
+offset_right = 53.5
+offset_top = -1461.89
+offset_bottom = -1327.89
+pivot_offset = Vector2(53.5, 67.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_2" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlMid/_pnlMidBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -30.5
+offset_right = 30.5
+offset_top = -1565.47
+offset_bottom = -1488.47
+pivot_offset = Vector2(30.5, 38.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_0_2" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlMid/_pnlMidBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -62.5
+offset_right = 62.5
+offset_top = -1743.43
+offset_bottom = -1584.43
+pivot_offset = Vector2(62.5, 79.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_0_0_2" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlMid/_pnlMidBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -41.5
+offset_right = 41.5
+offset_top = -1857.7
+offset_bottom = -1746.7
+pivot_offset = Vector2(41.5, 55.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_0_0_0_1" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlMid/_pnlMidBlur"]
+anchor_left = 0.4779
+anchor_right = 0.4779
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -37
+offset_right = 37
+offset_top = -1986.17
+offset_bottom = -1888.17
+pivot_offset = Vector2(37.0, 49.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_1_0" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlMid/_pnlMidBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -29.5
+offset_right = 29.5
+offset_top = -2123.49
+offset_bottom = -2036.49
+pivot_offset = Vector2(29.5, 43.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_1_0" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlMid/_pnlMidBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -48
+offset_right = 48
+offset_top = -2271.56
+offset_bottom = -2152.56
+pivot_offset = Vector2(48.0, 59.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_0_1_0" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlMid/_pnlMidBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -30.5
+offset_right = 30.5
+offset_top = -2387.53
+offset_bottom = -2310.53
+pivot_offset = Vector2(30.5, 38.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_0_0_1_0" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlMid/_pnlMidBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -79
+offset_right = 79
+offset_top = -2574.29
+offset_bottom = -2400.29
+pivot_offset = Vector2(79.0, 87.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_0_0_0_0_0" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlMid/_pnlMidBlur"]
+anchor_left = 0.4779
+anchor_right = 0.4779
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -72
+offset_right = 72
+offset_top = -2681.76
+offset_bottom = -2562.76
+pivot_offset = Vector2(72.0, 59.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_3" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlMid/_pnlMidBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -54.5
+offset_right = 54.5
+offset_top = -2838.01
+offset_bottom = -2680.01
+pivot_offset = Vector2(54.5, 79.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_3" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlMid/_pnlMidBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -38
+offset_right = 38
+offset_top = -2953.07
+offset_bottom = -2829.07
+pivot_offset = Vector2(38.0, 62.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_0_3" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlMid/_pnlMidBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -46
+offset_right = 46
+offset_top = -3094.53
+offset_bottom = -2961.53
+pivot_offset = Vector2(46.0, 66.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_0_0_3" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlMid/_pnlMidBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -53.5
+offset_right = 53.5
+offset_top = -3233.3
+offset_bottom = -3099.3
+pivot_offset = Vector2(53.5, 67.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_0_0_0_2" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlMid/_pnlMidBlur"]
+anchor_left = 0.4779
+anchor_right = 0.4779
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -30.5
+offset_right = 30.5
+offset_top = -3339.75
+offset_bottom = -3262.75
+pivot_offset = Vector2(30.5, 38.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_1_1" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlMid/_pnlMidBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -41.5
+offset_right = 41.5
+offset_top = -3499.6
+offset_bottom = -3388.6
+pivot_offset = Vector2(41.5, 55.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_1_1" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlMid/_pnlMidBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -62.5
+offset_right = 62.5
+offset_top = -3655.65
+offset_bottom = -3496.65
+pivot_offset = Vector2(62.5, 79.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_0_1_1" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlMid/_pnlMidBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -79
+offset_right = 79
+offset_top = -3800.11
+offset_bottom = -3626.11
+pivot_offset = Vector2(79.0, 87.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_0_0_1_1" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlMid/_pnlMidBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -48
+offset_right = 48
+offset_top = -3910.89
+offset_bottom = -3791.89
+pivot_offset = Vector2(48.0, 59.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_0_0_0_0_1" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlMid/_pnlMidBlur"]
+anchor_left = 0.4779
+anchor_right = 0.4779
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -53.5
+offset_right = 53.5
+offset_top = -4053.34
+offset_bottom = -3919.34
+pivot_offset = Vector2(53.5, 67.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_2_0" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlMid/_pnlMidBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -72
+offset_right = 72
+offset_top = -4181.4
+offset_bottom = -4062.4
+pivot_offset = Vector2(72.0, 59.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_2_0" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlMid/_pnlMidBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -38
+offset_right = 38
+offset_top = -4315.96
+offset_bottom = -4191.96
+pivot_offset = Vector2(38.0, 62.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_0_2_0" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlMid/_pnlMidBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -48
+offset_right = 48
+offset_top = -4450.43
+offset_bottom = -4331.43
+pivot_offset = Vector2(48.0, 59.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_0_0_2_0" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlMid/_pnlMidBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -62.5
+offset_right = 62.5
+offset_top = -4608.7
+offset_bottom = -4449.7
+pivot_offset = Vector2(62.5, 79.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_0_0_0_1_0" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlMid/_pnlMidBlur"]
+anchor_left = 0.4779
+anchor_right = 0.4779
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -37
+offset_right = 37
+offset_top = -4713.16
+offset_bottom = -4615.16
+pivot_offset = Vector2(37.0, 49.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_1_0_0" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlMid/_pnlMidBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -37
+offset_right = 37
+offset_top = -4855.98
+offset_bottom = -4757.98
+pivot_offset = Vector2(37.0, 49.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_1_0_0" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlMid/_pnlMidBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -41.5
+offset_right = 41.5
+offset_top = -4994.56
+offset_bottom = -4883.56
+pivot_offset = Vector2(41.5, 55.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_0_1_0_0" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlMid/_pnlMidBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -54.5
+offset_right = 54.5
+offset_top = -5155
+offset_bottom = -4997
+pivot_offset = Vector2(54.5, 79.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_0_0_1_0_0" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlMid/_pnlMidBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -46
+offset_right = 46
+offset_top = -5280.77
+offset_bottom = -5147.77
+pivot_offset = Vector2(46.0, 66.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_0_0_0_0_0_0" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlMid/_pnlMidBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -53.5
+offset_right = 53.5
+offset_top = -5416.23
+offset_bottom = -5282.23
+pivot_offset = Vector2(53.5, 67.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_pnlRight" type="Panel" parent="_imgShipBanner/_imgShipCenter/_imgReel"]
+anchor_left = 0.8248
+anchor_right = 0.8248
+anchor_top = 0.5003
+anchor_bottom = 0.5003
+offset_left = -57.4004
+offset_right = 57.4004
+offset_top = -88.2535
+offset_bottom = 88.2535
+pivot_offset = Vector2(57.40045, 88.25345)
+clip_contents = true
+theme_override_styles/panel = SubResource("StyleBoxFlat_6")
+mouse_filter = 0
+
+[node name="_pnlRightBlur" type="Panel" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlRight"]
+anchor_left = 0.4987
+anchor_right = 0.4987
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -60
+offset_right = 60
+offset_top = -3999.47
+offset_bottom = 0.5321
+pivot_offset = Vector2(60.0, 4000.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_7")
+mouse_filter = 0
+
+[node name="Image_1" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlRight/_pnlRightBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -48
+offset_right = 48
+offset_top = -91.4994
+offset_bottom = 27.5006
+pivot_offset = Vector2(48.0, 59.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlRight/_pnlRightBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -54.5
+offset_right = 54.5
+offset_top = -243.071
+offset_bottom = -85.071
+pivot_offset = Vector2(54.5, 79.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_0" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlRight/_pnlRightBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -41.5
+offset_right = 41.5
+offset_top = -356.539
+offset_bottom = -245.539
+pivot_offset = Vector2(41.5, 55.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_0_0" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlRight/_pnlRightBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -38
+offset_right = 38
+offset_top = -501.305
+offset_bottom = -377.305
+pivot_offset = Vector2(38.0, 62.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_0_0_0" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlRight/_pnlRightBlur"]
+anchor_left = 0.4779
+anchor_right = 0.4779
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -79
+offset_right = 79
+offset_top = -661.271
+offset_bottom = -487.271
+pivot_offset = Vector2(79.0, 87.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_1" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlRight/_pnlRightBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -72
+offset_right = 72
+offset_top = -776.593
+offset_bottom = -657.593
+pivot_offset = Vector2(72.0, 59.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_1" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlRight/_pnlRightBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -37
+offset_right = 37
+offset_top = -898.166
+offset_bottom = -800.166
+pivot_offset = Vector2(37.0, 49.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_0_1" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlRight/_pnlRightBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -29.5
+offset_right = 29.5
+offset_top = -1029.63
+offset_bottom = -942.633
+pivot_offset = Vector2(29.5, 43.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_0_0_1" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlRight/_pnlRightBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -62.5
+offset_right = 62.5
+offset_top = -1203.9
+offset_bottom = -1044.9
+pivot_offset = Vector2(62.5, 79.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_0_0_0_0" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlRight/_pnlRightBlur"]
+anchor_left = 0.4779
+anchor_right = 0.4779
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -46
+offset_right = 46
+offset_top = -1325.86
+offset_bottom = -1192.86
+pivot_offset = Vector2(46.0, 66.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_2" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlRight/_pnlRightBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -53.5
+offset_right = 53.5
+offset_top = -1461.89
+offset_bottom = -1327.89
+pivot_offset = Vector2(53.5, 67.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_2" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlRight/_pnlRightBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -30.5
+offset_right = 30.5
+offset_top = -1565.47
+offset_bottom = -1488.47
+pivot_offset = Vector2(30.5, 38.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_0_2" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlRight/_pnlRightBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -62.5
+offset_right = 62.5
+offset_top = -1743.43
+offset_bottom = -1584.43
+pivot_offset = Vector2(62.5, 79.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_0_0_2" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlRight/_pnlRightBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -41.5
+offset_right = 41.5
+offset_top = -1857.7
+offset_bottom = -1746.7
+pivot_offset = Vector2(41.5, 55.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_0_0_0_1" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlRight/_pnlRightBlur"]
+anchor_left = 0.4779
+anchor_right = 0.4779
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -37
+offset_right = 37
+offset_top = -1986.17
+offset_bottom = -1888.17
+pivot_offset = Vector2(37.0, 49.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_1_0" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlRight/_pnlRightBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -29.5
+offset_right = 29.5
+offset_top = -2123.49
+offset_bottom = -2036.49
+pivot_offset = Vector2(29.5, 43.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_1_0" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlRight/_pnlRightBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -48
+offset_right = 48
+offset_top = -2271.56
+offset_bottom = -2152.56
+pivot_offset = Vector2(48.0, 59.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_0_1_0" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlRight/_pnlRightBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -30.5
+offset_right = 30.5
+offset_top = -2387.53
+offset_bottom = -2310.53
+pivot_offset = Vector2(30.5, 38.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_0_0_1_0" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlRight/_pnlRightBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -79
+offset_right = 79
+offset_top = -2574.29
+offset_bottom = -2400.29
+pivot_offset = Vector2(79.0, 87.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_0_0_0_0_0" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlRight/_pnlRightBlur"]
+anchor_left = 0.4779
+anchor_right = 0.4779
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -72
+offset_right = 72
+offset_top = -2681.76
+offset_bottom = -2562.76
+pivot_offset = Vector2(72.0, 59.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_3" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlRight/_pnlRightBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -54.5
+offset_right = 54.5
+offset_top = -2838.01
+offset_bottom = -2680.01
+pivot_offset = Vector2(54.5, 79.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_3" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlRight/_pnlRightBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -38
+offset_right = 38
+offset_top = -2953.07
+offset_bottom = -2829.07
+pivot_offset = Vector2(38.0, 62.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_0_3" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlRight/_pnlRightBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -46
+offset_right = 46
+offset_top = -3094.53
+offset_bottom = -2961.53
+pivot_offset = Vector2(46.0, 66.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_0_0_3" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlRight/_pnlRightBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -53.5
+offset_right = 53.5
+offset_top = -3233.3
+offset_bottom = -3099.3
+pivot_offset = Vector2(53.5, 67.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_0_0_0_2" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlRight/_pnlRightBlur"]
+anchor_left = 0.4779
+anchor_right = 0.4779
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -30.5
+offset_right = 30.5
+offset_top = -3339.75
+offset_bottom = -3262.75
+pivot_offset = Vector2(30.5, 38.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_1_1" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlRight/_pnlRightBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -41.5
+offset_right = 41.5
+offset_top = -3499.6
+offset_bottom = -3388.6
+pivot_offset = Vector2(41.5, 55.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_1_1" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlRight/_pnlRightBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -62.5
+offset_right = 62.5
+offset_top = -3655.65
+offset_bottom = -3496.65
+pivot_offset = Vector2(62.5, 79.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_0_1_1" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlRight/_pnlRightBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -79
+offset_right = 79
+offset_top = -3800.11
+offset_bottom = -3626.11
+pivot_offset = Vector2(79.0, 87.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_0_0_1_1" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlRight/_pnlRightBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -48
+offset_right = 48
+offset_top = -3910.89
+offset_bottom = -3791.89
+pivot_offset = Vector2(48.0, 59.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_0_0_0_0_1" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlRight/_pnlRightBlur"]
+anchor_left = 0.4779
+anchor_right = 0.4779
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -53.5
+offset_right = 53.5
+offset_top = -4053.34
+offset_bottom = -3919.34
+pivot_offset = Vector2(53.5, 67.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_2_0" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlRight/_pnlRightBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -72
+offset_right = 72
+offset_top = -4181.4
+offset_bottom = -4062.4
+pivot_offset = Vector2(72.0, 59.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_2_0" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlRight/_pnlRightBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -38
+offset_right = 38
+offset_top = -4315.96
+offset_bottom = -4191.96
+pivot_offset = Vector2(38.0, 62.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_0_2_0" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlRight/_pnlRightBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -48
+offset_right = 48
+offset_top = -4450.43
+offset_bottom = -4331.43
+pivot_offset = Vector2(48.0, 59.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_0_0_2_0" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlRight/_pnlRightBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -62.5
+offset_right = 62.5
+offset_top = -4608.7
+offset_bottom = -4449.7
+pivot_offset = Vector2(62.5, 79.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_0_0_0_1_0" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlRight/_pnlRightBlur"]
+anchor_left = 0.4779
+anchor_right = 0.4779
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -37
+offset_right = 37
+offset_top = -4713.16
+offset_bottom = -4615.16
+pivot_offset = Vector2(37.0, 49.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_1_0_0" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlRight/_pnlRightBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -37
+offset_right = 37
+offset_top = -4855.98
+offset_bottom = -4757.98
+pivot_offset = Vector2(37.0, 49.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_1_0_0" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlRight/_pnlRightBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -41.5
+offset_right = 41.5
+offset_top = -4994.56
+offset_bottom = -4883.56
+pivot_offset = Vector2(41.5, 55.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_0_1_0_0" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlRight/_pnlRightBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -54.5
+offset_right = 54.5
+offset_top = -5155
+offset_bottom = -4997
+pivot_offset = Vector2(54.5, 79.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_0_0_1_0_0" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlRight/_pnlRightBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -46
+offset_right = 46
+offset_top = -5280.77
+offset_bottom = -5147.77
+pivot_offset = Vector2(46.0, 66.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1_0_0_0_0_0_0_0" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlRight/_pnlRightBlur"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -53.5
+offset_right = 53.5
+offset_top = -5416.23
+offset_bottom = -5282.23
+pivot_offset = Vector2(53.5, 67.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgBarBet" type="TextureRect" parent="_imgShipBanner"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.88
+anchor_bottom = 0.88
+offset_left = -86.5
+offset_right = 86.5
+offset_top = -43.5
+offset_bottom = 43.5
+pivot_offset = Vector2(86.5, 43.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtGoldBet" type="Label" parent="_imgShipBanner/_imgBarBet"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.6194
+anchor_bottom = 0.6194
+offset_left = -41.5
+offset_right = 41.5
+offset_top = -18.5
+offset_bottom = 18.5
+pivot_offset = Vector2(41.5, 18.5)
+text = "123.000"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_8")
+mouse_filter = 2
+
+[node name="_btnDecreaseBet" type="Button" parent="_imgShipBanner/_imgBarBet"]
+anchor_left = -0.3
+anchor_right = -0.3
+anchor_top = 0.55
+anchor_bottom = 0.55
+offset_left = -33
+offset_right = 33
+offset_top = -32
+offset_bottom = 32
+pivot_offset = Vector2(33.0, 32.0)
+mouse_filter = 0
+
+[node name="_btnIncreaseBet" type="Button" parent="_imgShipBanner/_imgBarBet"]
+anchor_left = 1.3
+anchor_right = 1.3
+anchor_top = 0.55
+anchor_bottom = 0.55
+offset_left = -33
+offset_right = 33
+offset_top = -32
+offset_bottom = 32
+pivot_offset = Vector2(33.0, 32.0)
+mouse_filter = 0
+
+[node name="_txtBet" type="Label" parent="_imgShipBanner/_imgBarBet"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.3
+anchor_bottom = 0.3
+offset_left = -16.5
+offset_right = 16.5
+offset_top = -15
+offset_bottom = 15
+pivot_offset = Vector2(16.5, 15.0)
+text = "Bet"
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_9")
+mouse_filter = 2
+
+[node name="_txtPrize" type="Label" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -132.5
+offset_right = 132.5
+offset_top = -204.893
+offset_bottom = -148.893
+pivot_offset = Vector2(132.5, 28.0)
+text = "100.000.000.000"
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_10")
+mouse_filter = 2
+
+[node name="_imgPosBtnSpin" type="TextureRect" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -23
+offset_right = 23
+offset_top = 267
+offset_bottom = 313
+pivot_offset = Vector2(23.0, 23.0)
+expand_mode = 1
+mouse_filter = 2

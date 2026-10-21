@@ -1,0 +1,164 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_next.png.tres" id="133"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/common_reddot.png.tres" id="2479"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="3306"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/common_trans.png.tres" id="3330"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/gold_frame_square.png.tres" id="3433"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1"]
+font = ExtResource("3306")
+font_size = 22
+font_color = Color(0.039216, 0.32549, 0.46667, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font = ExtResource("3306")
+font_size = 18
+font_color = Color(0.11373, 0.36863, 0.4902, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3"]
+font = ExtResource("3306")
+font_size = 25
+font_color = Color(1, 1, 0, 1)
+outline_size = 6
+outline_color = Color(0.18431, 0.18431, 0.18431, 1)
+
+[node name="Layer" type="Control"]
+offset_right = 495
+offset_bottom = 150
+mouse_filter = 2
+
+[node name="image_Bgr" type="TextureRect" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -247.5
+offset_right = 247.5
+offset_top = -75
+offset_bottom = 75
+pivot_offset = Vector2(247.5, 75.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="image_Dark" type="TextureRect" parent="image_Bgr"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(247.5, 75.0)
+texture = ExtResource("3330")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="label_Description" type="Label" parent="image_Bgr"]
+anchor_left = 0.0225
+anchor_right = 0.0225
+anchor_top = 0.2193
+anchor_bottom = 0.2193
+offset_left = 0
+offset_right = 330
+offset_top = -0
+offset_bottom = 100
+text = "Description"
+clip_text = true
+autowrap_mode = 3
+label_settings = SubResource("LabelSettings_1")
+mouse_filter = 2
+
+[node name="btn_Ok" type="TextureButton" parent="image_Bgr"]
+anchor_left = 0.8661
+anchor_right = 0.8661
+anchor_top = 0.4767
+anchor_bottom = 0.4767
+offset_left = -41.8548
+offset_right = 41.8548
+offset_top = -34.2898
+offset_bottom = 34.2898
+pivot_offset = Vector2(41.85475, 34.2898)
+texture_normal = ExtResource("133")
+texture_pressed = ExtResource("133")
+texture_disabled = ExtResource("133")
+ignore_texture_size = true
+stretch_mode = 0
+mouse_filter = 0
+
+[node name="image_Reddot" type="TextureRect" parent="image_Bgr/btn_Ok"]
+anchor_left = 0.8949
+anchor_right = 0.8949
+anchor_top = 0.116
+anchor_bottom = 0.116
+offset_left = -15.5
+offset_right = 15.5
+offset_top = -15.5
+offset_bottom = 15.5
+pivot_offset = Vector2(15.5, 15.5)
+texture = ExtResource("2479")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.8, 0.8)
+
+[node name="label_Time" type="Label" parent="image_Bgr"]
+anchor_left = 0.9709
+anchor_right = 0.9709
+anchor_top = 0.1028
+anchor_bottom = 0.1028
+offset_left = -400
+offset_right = 0
+offset_top = -15.5
+offset_bottom = 15.5
+pivot_offset = Vector2(400.0, 15.5)
+text = "1 tuan truoc"
+horizontal_alignment = 2
+vertical_alignment = 1
+clip_text = true
+label_settings = SubResource("LabelSettings_2")
+mouse_filter = 2
+
+[node name="label_Title" type="Label" parent="image_Bgr"]
+anchor_left = 0.0208
+anchor_right = 0.0208
+anchor_top = 0.1193
+anchor_bottom = 0.1193
+offset_left = 0
+offset_right = 350
+offset_top = -20
+offset_bottom = 20
+pivot_offset = Vector2(0.0, 20.0)
+text = "Title"
+vertical_alignment = 1
+clip_text = true
+label_settings = SubResource("LabelSettings_3")
+mouse_filter = 2
+
+[node name="image_BannerBgr" type="NinePatchRect" parent="image_Bgr"]
+anchor_left = 0.501
+anchor_right = 0.501
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -247.5
+offset_right = 247.5
+offset_top = -75
+offset_bottom = 75
+pivot_offset = Vector2(247.5, 75.0)
+texture = ExtResource("3433")
+mouse_filter = 2
+
+[node name="image_BannerReddot" type="TextureRect" parent="image_Bgr/image_BannerBgr"]
+anchor_left = 0.9751
+anchor_right = 0.9751
+anchor_top = 0.072
+anchor_bottom = 0.072
+offset_left = -15.5
+offset_right = 15.5
+offset_top = -15.5
+offset_bottom = 15.5
+pivot_offset = Vector2(15.5, 15.5)
+texture = ExtResource("2479")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.8, 0.8)

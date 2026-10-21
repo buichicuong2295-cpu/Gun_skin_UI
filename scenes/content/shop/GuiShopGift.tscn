@@ -1,0 +1,52 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="3455"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-0/common_small_bomb_x5.png.tres" id="3534"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1"]
+font = ExtResource("3455")
+font_size = 30
+font_color = Color(1, 0.97647, 0.37647, 1)
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 1
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(0.0, 2.0)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="image_IconGift" type="TextureRect" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -18.9999
+offset_right = 19.0001
+offset_top = -52
+offset_bottom = 18
+pivot_offset = Vector2(19.0, 70.0)
+texture = ExtResource("3534")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="label_NumGift" type="Label" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -30.4997
+offset_right = 30.5003
+offset_top = 5.9998
+offset_bottom = 51.9998
+pivot_offset = Vector2(30.5, 23.0)
+text = "x100"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_1")
+mouse_filter = 2

@@ -1,0 +1,100 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font = ExtResource("9")
+font_size = 35
+outline_size = 9
+outline_color = Color(0.090196, 0.46275, 0.34118, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_4"]
+font = ExtResource("9")
+font_size = 23
+font_color = Color(0.1098, 0.42745, 0.2, 1)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_root" type="Panel" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -298
+offset_right = 298
+offset_top = -220.765
+offset_bottom = 220.765
+pivot_offset = Vector2(298.0, 220.765)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 2
+
+[node name="_imgMilestone" type="NinePatchRect" parent="_root"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(298.0, 220.765)
+patch_margin_right = 201
+patch_margin_top = 106
+patch_margin_bottom = 115
+self_modulate = Color(1, 1, 1, 0)
+mouse_filter = 2
+
+[node name="_txtTitle" type="Label" parent="_root"]
+anchor_left = 0.5011
+anchor_right = 0.5011
+anchor_top = 0.0609
+anchor_bottom = 0.0609
+offset_left = -191
+offset_right = 191
+offset_top = -27.5
+offset_bottom = 27.5
+pivot_offset = Vector2(191.0, 27.5)
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_2")
+mouse_filter = 2
+
+[node name="_layoutUsers" type="Panel" parent="_root"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -262.64
+offset_right = 262.64
+offset_top = -367
+offset_bottom = -86.48
+pivot_offset = Vector2(262.6403, 280.52)
+theme_override_styles/panel = SubResource("StyleBoxFlat_3")
+mouse_filter = 2
+
+[node name="_txtNote" type="Label" parent="_root"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.9099
+anchor_bottom = 0.9099
+offset_left = -267.369
+offset_right = 267.369
+offset_top = -35
+offset_bottom = 35
+pivot_offset = Vector2(267.36885, 35.0)
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+autowrap_mode = 3
+label_settings = SubResource("LabelSettings_4")
+mouse_filter = 2

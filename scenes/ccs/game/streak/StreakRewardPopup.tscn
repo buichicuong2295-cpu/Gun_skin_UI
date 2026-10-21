@@ -1,0 +1,162 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_green_5.png.tres" id="2277"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-1-vn/ChucMung_12.png.tres" id="3114"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font = ExtResource("9")
+font_size = 25
+
+[sub_resource type="LabelSettings" id="LabelSettings_3"]
+font = ExtResource("9")
+font_size = 28
+font_color = Color(0.62353, 0.23529, 0.090196, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_5"]
+font = ExtResource("9")
+font_size = 30
+font_color = Color(0.039216, 0.31765, 0.17255, 1)
+
+[node name="Layer" type="Control"]
+offset_right = 640
+offset_bottom = 1136
+mouse_filter = 2
+
+[node name="_layoutPopup" type="Panel" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -301.5
+offset_right = 301.5
+offset_top = -383.5
+offset_bottom = 383.5
+pivot_offset = Vector2(301.5, 383.5)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 0
+
+[node name="_imgPopup" type="TextureRect" parent="_layoutPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.43
+anchor_bottom = 0.43
+offset_left = -301.5
+offset_right = 301.5
+offset_top = -383.5
+offset_bottom = 383.5
+pivot_offset = Vector2(301.5, 383.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgCongra" type="TextureRect" parent="_layoutPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.063
+anchor_bottom = 0.063
+offset_left = -207
+offset_right = 207
+offset_top = -38
+offset_bottom = 38
+pivot_offset = Vector2(207.0, 38.0)
+texture = ExtResource("3114")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtTop" type="Label" parent="_layoutPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.1846
+anchor_bottom = 0.1846
+offset_left = -237.289
+offset_right = 237.289
+offset_top = -44.6067
+offset_bottom = 44.6067
+pivot_offset = Vector2(237.289, 44.6067)
+metadata/html_text = true
+metadata/html_wrap = true
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+autowrap_mode = 3
+label_settings = SubResource("LabelSettings_2")
+mouse_filter = 2
+
+[node name="_txtYouReceived" type="Label" parent="_layoutPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -132
+offset_right = 132
+offset_top = -556.24
+offset_bottom = -517.24
+pivot_offset = Vector2(132.0, 19.5)
+text = "txt_you_received_rewards"
+metadata/localize_key = true
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_3")
+mouse_filter = 2
+
+[node name="_nodeRewards" type="Control" parent="_layoutPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -370.41
+offset_bottom = -370.41
+mouse_filter = 2
+
+[node name="_layoutClaim" type="Panel" parent="_layoutPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -95
+offset_right = 95
+offset_top = -165.32
+offset_bottom = -95.32
+pivot_offset = Vector2(95.0, 35.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_4")
+mouse_filter = 0
+
+[node name="_imgClaim" type="NinePatchRect" parent="_layoutPopup/_layoutClaim"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(95.0, 35.0)
+texture = ExtResource("2277")
+mouse_filter = 2
+
+[node name="_txtClaim" type="Label" parent="_layoutPopup/_layoutClaim"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.45
+anchor_bottom = 0.45
+offset_left = -35
+offset_right = 35
+offset_top = -21
+offset_bottom = 21
+pivot_offset = Vector2(35.0, 21.0)
+text = "txt_claim"
+metadata/localize_key = true
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_5")
+mouse_filter = 2

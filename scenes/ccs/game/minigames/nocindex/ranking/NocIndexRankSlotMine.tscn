@@ -1,0 +1,157 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/icons/icon_tokennen.png.tres" id="2"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="3"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-0/board_frame/frame_token_1.png.tres" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/frame_ranking_me.png.tres" id="132"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/frame_ava.png.tres" id="133"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font = ExtResource("3")
+font_size = 26
+outline_size = 6
+outline_color = Color(0.63137, 0.07451, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3"]
+font = ExtResource("3")
+font_size = 22
+font_color = Color(0.63137, 0.07451, 0.019608, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_4"]
+font = ExtResource("3")
+font_size = 20
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_panelContainer" type="Panel" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -300
+offset_right = 300
+offset_top = -63.5
+offset_bottom = 63.5
+pivot_offset = Vector2(300.0, 63.5)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 2
+
+[node name="_imgBg" type="NinePatchRect" parent="_panelContainer"]
+anchor_left = -0.0275
+anchor_right = 1.0275
+anchor_top = 0.40775
+anchor_bottom = 1.59225
+offset_left = 0
+offset_right = 0
+offset_top = -74.85
+offset_bottom = -74.85
+pivot_offset = Vector2(316.49995, 75.21575)
+texture = ExtResource("132")
+mouse_filter = 2
+
+[node name="_txtRank" type="Label" parent="_panelContainer"]
+anchor_left = 0.0466
+anchor_right = 0.0466
+anchor_top = 0.4423
+anchor_bottom = 0.4423
+offset_left = -27
+offset_right = 27
+offset_top = -20
+offset_bottom = 20
+pivot_offset = Vector2(27.0, 20.0)
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+label_settings = SubResource("LabelSettings_2")
+mouse_filter = 2
+
+[node name="_imgAvatar" type="TextureRect" parent="_panelContainer"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 58.7392
+offset_right = 154.739
+offset_top = -115.967
+offset_bottom = -20.9668
+pivot_offset = Vector2(48.0, 47.5)
+texture = ExtResource("133")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.9, 0.9)
+
+[node name="_txtUserName" type="Label" parent="_panelContainer"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 163.496
+offset_right = 524.813
+offset_top = -109.02
+offset_bottom = -79.02
+pivot_offset = Vector2(0.0, 15.0)
+vertical_alignment = 1
+clip_text = true
+label_settings = SubResource("LabelSettings_3")
+mouse_filter = 2
+
+[node name="_imgScoreBg" type="NinePatchRect" parent="_panelContainer"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 163.782
+offset_right = 313.729
+offset_top = -74.3362
+offset_bottom = -43.3362
+pivot_offset = Vector2(0.0, 15.5)
+texture = ExtResource("9")
+mouse_filter = 2
+
+[node name="_imgScoreIcon" type="TextureRect" parent="_panelContainer/_imgScoreBg"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -13.3258
+offset_right = 45.6742
+offset_top = -44.9076
+offset_bottom = 15.0924
+pivot_offset = Vector2(29.5, 30.0)
+texture = ExtResource("2")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.6, 0.6)
+
+[node name="_txtScore" type="Label" parent="_panelContainer/_imgScoreBg"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 38.6082
+offset_right = 134.608
+offset_top = -30.1982
+offset_bottom = -4.1982
+pivot_offset = Vector2(0.0, 13.0)
+vertical_alignment = 1
+clip_text = true
+label_settings = SubResource("LabelSettings_4")
+mouse_filter = 2
+
+[node name="_nodeGift" type="Control" parent="_panelContainer"]
+anchor_left = 0.71
+anchor_right = 0.71
+anchor_top = 0.4655
+anchor_bottom = 0.4655
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2

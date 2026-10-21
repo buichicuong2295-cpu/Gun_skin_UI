@@ -1,0 +1,19 @@
+material ck
+{
+    technique flat_color
+    {
+        pass 0
+        {
+            shader
+            {
+                vertexShader = res/shaders/BaseVsh.vsh
+                fragmentShader = res/shaders/FlatColor.fsh
+                // Custom uniforms
+                u_targetColorR = 1.0  // Red component
+                u_targetColorG = 0.0  // Green component
+                u_targetColorB = 0.0  // Blue component
+                u_targetColorA = 1.0  // Alpha component
+            }
+        }
+    }
+}

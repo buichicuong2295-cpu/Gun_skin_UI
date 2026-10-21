@@ -1,0 +1,140 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/common_diamond.png.tres" id="33"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/glow/wheel_eff_congrate.png.tres" id="252"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/gachanimal/GachaIcon_1.png.tres" id="2493"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/glow/GLow_In_Rect.png.tres" id="2494"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/gachanimal/box_number_win.png.tres" id="2495"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/gachanimal/light_grow.png.tres" id="2496"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1"]
+texture = ExtResource("2493")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2"]
+texture = ExtResource("2493")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
+texture = ExtResource("2493")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
+texture = ExtResource("2493")
+
+[sub_resource type="LabelSettings" id="LabelSettings_5"]
+font = ExtResource("9")
+font_size = 25
+font_color = Color(0.99608, 0.96863, 0.21569, 1)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_btnBet" type="Button" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -60
+offset_right = 60
+offset_top = -73.7643
+offset_bottom = 46.2357
+pivot_offset = Vector2(60.0, 60.0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_1")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_2")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_3")
+theme_override_styles/hover = SubResource("StyleBoxTexture_4")
+mouse_filter = 0
+
+[node name="_imgGlow" type="NinePatchRect" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -52.7223
+offset_right = 52.7223
+offset_top = -64.0195
+offset_bottom = 40.0191
+pivot_offset = Vector2(52.7223, 52.01925)
+texture = ExtResource("2494")
+mouse_filter = 2
+visible = false
+
+[node name="_imgNumberFrame" type="TextureRect" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -53.4997
+offset_right = 53.5003
+offset_top = 10.9351
+offset_bottom = 57.9351
+pivot_offset = Vector2(53.5, 23.5)
+texture = ExtResource("2495")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtCurrency" type="Label" parent="_imgNumberFrame"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 8
+offset_right = 65
+offset_top = -43
+offset_bottom = -8
+pivot_offset = Vector2(57.0, 17.5)
+text = "999K"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 0
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_5")
+mouse_filter = 2
+
+[node name="_imgCurrency" type="TextureRect" parent="_imgNumberFrame"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 54.25
+offset_right = 112.25
+offset_top = -47.5
+offset_bottom = 0.5
+pivot_offset = Vector2(29.0, 24.0)
+texture = ExtResource("33")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.6, 0.6)
+
+[node name="_imgGlowLight" type="TextureRect" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -66.5322
+offset_right = 65.4678
+offset_top = -208.03
+offset_bottom = 43.9703
+pivot_offset = Vector2(65.7888, 220.2732)
+texture = ExtResource("2496")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+scale = Vector2(0.8, 0.8)
+
+[node name="_imgLightCircle" type="TextureRect" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -179
+offset_right = 179
+offset_top = -179
+offset_bottom = 179
+pivot_offset = Vector2(179.0, 179.0)
+texture = ExtResource("252")
+expand_mode = 1
+mouse_filter = 2
+visible = false

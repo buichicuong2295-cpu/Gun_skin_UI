@@ -1,0 +1,200 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/room_btn_share.png.tres" id="990"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/popup_congrat.png" id="2335"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-2-vn/ChucMung_6.png.tres" id="2336"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font = ExtResource("9")
+font_size = 30
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3"]
+font = ExtResource("9")
+font_size = 30
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_4"]
+font = ExtResource("9")
+font_size = 30
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_5"]
+font = ExtResource("9")
+font_size = 35
+font_color = Color(1, 0.89412, 0, 1)
+outline_size = 6
+outline_color = Color(0.57647, 0.18431, 0, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6"]
+texture = ExtResource("990")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7"]
+texture = ExtResource("990")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8"]
+texture = ExtResource("990")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_9"]
+texture = ExtResource("990")
+
+[sub_resource type="LabelSettings" id="LabelSettings_10"]
+font = ExtResource("9")
+font_size = 47
+font_color = Color(0.33333, 0.070588, 0, 1)
+
+[node name="Layer" type="Control"]
+offset_right = 640
+offset_bottom = 1136
+mouse_filter = 2
+
+[node name="_layoutRoot" type="Panel" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.39
+anchor_bottom = 0.39
+offset_left = -320
+offset_right = 320
+offset_top = -444.5
+offset_bottom = 444.5
+pivot_offset = Vector2(320.0, 444.5)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 2
+
+[node name="_imgPopup" type="TextureRect" parent="_layoutRoot"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -320
+offset_right = 320
+offset_top = -444.5
+offset_bottom = 444.5
+pivot_offset = Vector2(320.0, 444.5)
+texture = ExtResource("2335")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgTitle" type="TextureRect" parent="_layoutRoot"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -143.5
+offset_right = 143.5
+offset_top = -691.87
+offset_bottom = -616.87
+pivot_offset = Vector2(143.5, 37.5)
+texture = ExtResource("2336")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtContent" type="Label" parent="_layoutRoot"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.36
+anchor_bottom = 0.36
+offset_left = -185.03
+offset_right = 185.03
+offset_top = -21
+offset_bottom = 21
+pivot_offset = Vector2(185.02955, 21.0)
+text = "HOÀN THÀNH THỬ THÁCH"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+label_settings = SubResource("LabelSettings_2")
+mouse_filter = 2
+
+[node name="_txtContent1" type="Label" parent="_layoutRoot"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.4022
+anchor_bottom = 0.4022
+offset_left = -156
+offset_right = 156
+offset_top = -23
+offset_bottom = 23
+pivot_offset = Vector2(156.0, 23.0)
+text = "BẮT 24 PHƯỢNG HOÀNG"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_3")
+mouse_filter = 2
+
+[node name="_txtContent2" type="Label" parent="_layoutRoot"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.45
+anchor_bottom = 0.45
+offset_left = -121
+offset_right = 121
+offset_top = -23
+offset_bottom = 23
+pivot_offset = Vector2(121.0, 23.0)
+text = "BẰNG SÚNG 10000"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_4")
+mouse_filter = 2
+
+[node name="_txtReceive" type="Label" parent="_layoutRoot"]
+anchor_left = 0.5005
+anchor_right = 0.5005
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -37
+offset_right = 37
+offset_top = -124.2
+offset_bottom = -71.2
+pivot_offset = Vector2(37.0, 26.5)
+text = "nhận"
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_5")
+mouse_filter = 2
+
+[node name="_btnShare" type="Button" parent="_layoutRoot"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1.07
+anchor_bottom = 1.07
+offset_left = -174.5
+offset_right = 174.5
+offset_top = -82
+offset_bottom = 82
+pivot_offset = Vector2(174.5, 82.0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_6")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_7")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_8")
+theme_override_styles/hover = SubResource("StyleBoxTexture_9")
+mouse_filter = 0
+scale = Vector2(0.7, 0.7)
+
+[node name="_txtShare" type="Label" parent="_layoutRoot/_btnShare"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -133.287
+offset_right = 133.287
+offset_top = -128.165
+offset_bottom = -41.4148
+pivot_offset = Vector2(133.2869, 43.3752)
+text = "Chia sẻ"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+label_settings = SubResource("LabelSettings_10")
+mouse_filter = 2

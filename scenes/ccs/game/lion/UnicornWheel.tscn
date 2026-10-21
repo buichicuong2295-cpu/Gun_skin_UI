@@ -1,0 +1,338 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event33_wheel/wheel_frame.png.tres" id="2293"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event33_wheel/wheel_highlight_slot.png.tres" id="2295"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event33_wheel/wheel_needle.png.tres" id="2299"]
+
+[sub_resource type="Animation" id="Anim_0"]
+resource_name = "default"
+length = 0.5
+loop_mode = 0
+step = 0.016667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("_nodeWheel/_imgLight:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("_nodeWheel/_imgLight2:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, false, true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimLib_default"]
+_data = {
+"default": SubResource("Anim_0")
+}
+
+[node name="Layer" type="Control"]
+offset_right = 640
+offset_bottom = 1136
+mouse_filter = 2
+
+[node name="_nodeWheel" type="Control" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.45
+anchor_bottom = 0.45
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_imgWheelFrame" type="TextureRect" parent="_nodeWheel"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -274.448
+offset_right = 274.552
+offset_top = -342.891
+offset_bottom = 413.109
+pivot_offset = Vector2(274.5, 378.0)
+texture = ExtResource("2293")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgWheel" type="TextureRect" parent="_nodeWheel"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -245.5
+offset_right = 245.5
+offset_top = -245.5
+offset_bottom = 245.5
+pivot_offset = Vector2(245.5, 245.5)
+expand_mode = 1
+mouse_filter = 2
+rotation = 6.2831853
+
+[node name="_nodeHightlight" type="Control" parent="_nodeWheel/_imgWheel"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_imgHighlightSlot0" type="TextureRect" parent="_nodeWheel/_imgWheel/_nodeHightlight"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -64.5
+offset_right = 64.5
+offset_top = -242
+offset_bottom = -0
+pivot_offset = Vector2(64.5, 242.0)
+texture = ExtResource("2295")
+expand_mode = 1
+modulate = Color(1, 1, 1, 0)
+mouse_filter = 2
+visible = false
+
+[node name="_imgHighlightSlot1" type="TextureRect" parent="_nodeWheel/_imgWheel/_nodeHightlight"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -64.5
+offset_right = 64.5
+offset_top = -242
+offset_bottom = -0
+pivot_offset = Vector2(64.5, 242.0)
+texture = ExtResource("2295")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+rotation = -0.5235987750000001
+
+[node name="_imgHighlightSlot2" type="TextureRect" parent="_nodeWheel/_imgWheel/_nodeHightlight"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -64.5
+offset_right = 64.5
+offset_top = -242
+offset_bottom = -0
+pivot_offset = Vector2(64.5, 242.0)
+texture = ExtResource("2295")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+rotation = -1.0471975500000001
+
+[node name="_imgHighlightSlot3" type="TextureRect" parent="_nodeWheel/_imgWheel/_nodeHightlight"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -64.0392
+offset_right = 64.9608
+offset_top = -243.383
+offset_bottom = -1.3827
+pivot_offset = Vector2(64.5, 242.0)
+texture = ExtResource("2295")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+rotation = -1.570796325
+
+[node name="_imgHighlightSlot4" type="TextureRect" parent="_nodeWheel/_imgWheel/_nodeHightlight"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -64.0391
+offset_right = 64.9609
+offset_top = -243.383
+offset_bottom = -1.3828
+pivot_offset = Vector2(64.5, 242.0)
+texture = ExtResource("2295")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+rotation = -2.0943951000000003
+
+[node name="_imgHighlightSlot5" type="TextureRect" parent="_nodeWheel/_imgWheel/_nodeHightlight"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -64.0392
+offset_right = 64.9608
+offset_top = -243.844
+offset_bottom = -1.8437
+pivot_offset = Vector2(64.5, 242.0)
+texture = ExtResource("2295")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+rotation = -2.6179938750000002
+
+[node name="_imgHighlightSlot6" type="TextureRect" parent="_nodeWheel/_imgWheel/_nodeHightlight"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -64.5001
+offset_right = 64.4999
+offset_top = -244.305
+offset_bottom = -2.3046
+pivot_offset = Vector2(64.5, 242.0)
+texture = ExtResource("2295")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+rotation = -3.14159265
+
+[node name="_imgHighlightSlot7" type="TextureRect" parent="_nodeWheel/_imgWheel/_nodeHightlight"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -64.5003
+offset_right = 64.4997
+offset_top = -244.765
+offset_bottom = -2.7654
+pivot_offset = Vector2(64.5, 242.0)
+texture = ExtResource("2295")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+rotation = -3.6651914250000006
+
+[node name="_imgHighlightSlot8" type="TextureRect" parent="_nodeWheel/_imgWheel/_nodeHightlight"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -65.1362
+offset_right = 63.8638
+offset_top = -243.468
+offset_bottom = -1.468
+pivot_offset = Vector2(64.5, 242.0)
+texture = ExtResource("2295")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+rotation = -4.188790200000001
+
+[node name="_imgHighlightSlot9" type="TextureRect" parent="_nodeWheel/_imgWheel/_nodeHightlight"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -64.3218
+offset_right = 64.6782
+offset_top = -242.654
+offset_bottom = -0.654
+pivot_offset = Vector2(64.5, 242.0)
+texture = ExtResource("2295")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+rotation = -4.7123889750000005
+
+[node name="_imgHighlightSlot10" type="TextureRect" parent="_nodeWheel/_imgWheel/_nodeHightlight"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -63.9908
+offset_right = 65.0092
+offset_top = -241.357
+offset_bottom = 0.6426
+pivot_offset = Vector2(64.5, 242.0)
+texture = ExtResource("2295")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+rotation = -5.2359877500000005
+
+[node name="_imgHighlightSlot11" type="TextureRect" parent="_nodeWheel/_imgWheel/_nodeHightlight"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -63.6599
+offset_right = 65.3401
+offset_top = -241.511
+offset_bottom = 0.4895
+pivot_offset = Vector2(64.5, 242.0)
+texture = ExtResource("2295")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+rotation = -5.7595865250000005
+
+[node name="_imgWheelFrame2" type="TextureRect" parent="_nodeWheel"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -257.5
+offset_right = 257.5
+offset_top = -261.5
+offset_bottom = 261.5
+pivot_offset = Vector2(257.5, 261.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgLight" type="Sprite2D" parent="_nodeWheel"]
+position = Vector2(1.5475, 9.2846)
+visible = false
+
+[node name="_imgLight2" type="Sprite2D" parent="_nodeWheel"]
+position = Vector2(1.5475, 9.2846)
+
+[node name="_imgNeedle" type="TextureRect" parent="_nodeWheel"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -20.252
+offset_right = 19.748
+offset_top = -270.162
+offset_bottom = -194.162
+pivot_offset = Vector2(20.252, 22.161599999999996)
+texture = ExtResource("2299")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_btnSpin" type="Button" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.9294
+anchor_bottom = 0.9294
+offset_left = -80.5
+offset_right = 80.5
+offset_top = -116
+offset_bottom = -0
+pivot_offset = Vector2(80.5, 116.0)
+mouse_filter = 0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimLib_default")
+}

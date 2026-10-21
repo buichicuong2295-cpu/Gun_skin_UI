@@ -1,0 +1,159 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/freemode/frames/megalot/MegalotBarGold.png.tres" id="1791"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/freemode/frames/megalot/MegalotTimer.png.tres" id="1792"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/freemode/frames/megalot/MegalotUnitBox.png.tres" id="1793"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/fish/megalot-boss/MegalotGachaBoard.tscn" id="1794"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1"]
+font = ExtResource("9")
+font_size = 50
+font_color = Color(1, 0.78824, 0.17255, 1)
+outline_size = 1
+outline_color = Color(0.05098, 0.18039, 0.34118, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font = ExtResource("9")
+font_size = 26
+
+[sub_resource type="LabelSettings" id="LabelSettings_3"]
+font = ExtResource("9")
+font_size = 30
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_imgBoard" type="TextureRect" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -257.5
+offset_right = 257.5
+offset_top = -248.992
+offset_bottom = -128.992
+pivot_offset = Vector2(257.5, 60.0)
+texture = ExtResource("1791")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtCoin" type="Label" parent="_imgBoard"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.6584
+anchor_bottom = 0.6584
+offset_left = -143
+offset_right = 143
+offset_top = -36
+offset_bottom = 36
+pivot_offset = Vector2(143.0, 36.0)
+text = "3.000.000.000"
+metadata/html_text = true
+metadata/html_outline = true
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_1")
+mouse_filter = 2
+
+[node name="_imgTimer" type="TextureRect" parent="_imgBoard"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 58.6449
+offset_right = 168.645
+offset_top = -115.312
+offset_bottom = -77.3118
+pivot_offset = Vector2(55.0, 19.0)
+texture = ExtResource("1792")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtRemainTime" type="Label" parent="_imgBoard/_imgTimer"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 32.9327
+offset_right = 95.9327
+offset_top = -36.8215
+offset_bottom = -0.8215
+pivot_offset = Vector2(31.5, 18.0)
+text = "00:25"
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_2")
+mouse_filter = 2
+
+[node name="_imgUserBubble" type="NinePatchRect" parent="_imgBoard"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 394.292
+offset_right = 458.692
+offset_top = -103.5
+offset_bottom = -76.5
+pivot_offset = Vector2(32.19995, 13.5)
+texture = ExtResource("1793")
+mouse_filter = 2
+
+[node name="_txtNumUser" type="Label" parent="_imgBoard/_imgUserBubble"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -32
+offset_right = 32
+offset_top = -37.2612
+offset_bottom = 4.7388
+pivot_offset = Vector2(32.0, 21.0)
+text = "+200"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_3")
+mouse_filter = 2
+
+[node name="_nodePlayerAvatar" type="Control" parent="_imgBoard"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 375
+offset_right = 375
+offset_top = -90
+offset_bottom = -90
+mouse_filter = 2
+
+[node name="_spineGacha" type="TextureRect" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -23
+offset_right = 23
+offset_top = -123
+offset_bottom = -77
+pivot_offset = Vector2(23.0, 23.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_gachaBoard" parent="." instance=ExtResource("1794")]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+visible = false

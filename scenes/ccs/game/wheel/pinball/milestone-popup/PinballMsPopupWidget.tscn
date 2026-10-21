@@ -1,0 +1,168 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/common_diamond.png.tres" id="66"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/icon_tracker.png.tres" id="745"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/ui_btn_check.png.tres" id="2611"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font = ExtResource("9")
+font_size = 30
+outline_size = 6
+outline_color = Color(0.10196, 0.10196, 0.10196, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3"]
+font = ExtResource("9")
+font_size = 23
+outline_size = 6
+outline_color = Color(0.36471, 0.21569, 0.16471, 1)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_layout" type="Panel" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 292.65
+offset_top = -82.4319
+offset_bottom = 81.3289
+pivot_offset = Vector2(0.0, 81.88035)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 2
+
+[node name="_imgMilestone" type="TextureRect" parent="_layout"]
+anchor_left = 0.6962
+anchor_right = 0.6962
+anchor_top = 0.45
+anchor_bottom = 0.45
+offset_left = -141
+offset_right = 141
+offset_top = -64
+offset_bottom = 64
+pivot_offset = Vector2(141.0, 64.0)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgItem" type="TextureRect" parent="_layout/_imgMilestone"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.7324
+anchor_bottom = 0.7324
+offset_left = -25
+offset_right = 25
+offset_top = -50
+offset_bottom = -0
+pivot_offset = Vector2(25.0, 50.0)
+texture = ExtResource("745")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtItemAmount" type="Label" parent="_layout/_imgMilestone"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.7894
+anchor_bottom = 0.7894
+offset_left = -90.7953
+offset_right = 90.7953
+offset_top = -25.5
+offset_bottom = 25.5
+pivot_offset = Vector2(90.7953, 25.5)
+text = "7 Ngay"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+label_settings = SubResource("LabelSettings_2")
+mouse_filter = 2
+
+[node name="_nodeClaimed" type="Control" parent="_layout/_imgMilestone"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_imgMilestoneBlack" type="TextureRect" parent="_layout/_imgMilestone/_nodeClaimed"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -141
+offset_right = 141
+offset_top = -64
+offset_bottom = 64
+pivot_offset = Vector2(141.0, 64.0)
+expand_mode = 1
+modulate = Color(0, 0, 0, 0.52941)
+mouse_filter = 2
+
+[node name="_imgCheck" type="TextureRect" parent="_layout/_imgMilestone/_nodeClaimed"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 73.8982
+offset_right = 133.898
+offset_top = -6.6233
+offset_bottom = 56.3767
+pivot_offset = Vector2(30.0, 31.5)
+texture = ExtResource("2611")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgTokenBg" type="TextureRect" parent="_layout"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -48.5
+offset_right = 48.5
+offset_top = -48.5
+offset_bottom = 48.5
+pivot_offset = Vector2(48.5, 48.5)
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgToken" type="TextureRect" parent="_layout/_imgTokenBg"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -50
+offset_right = 50
+offset_top = -50
+offset_bottom = 50
+pivot_offset = Vector2(50.0, 50.0)
+texture = ExtResource("66")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.65, 0.65)
+
+[node name="_txtToken" type="Label" parent="_layout/_imgTokenBg"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.6861
+anchor_bottom = 0.6861
+offset_left = -28.5
+offset_right = 28.5
+offset_top = -18
+offset_bottom = 18
+pivot_offset = Vector2(28.5, 18.0)
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_3")
+mouse_filter = 2

@@ -1,0 +1,81 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event27-galaxy/event27_button_turn_normal.png.tres" id="1372"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/event27_token_1.png.tres" id="1373"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font = ExtResource("9")
+font_size = 45
+font_color = Color(1, 1, 0, 1)
+outline_size = 6
+outline_color = Color(0.37255, 0.058824, 0.058824, 1)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_layoutTurn" type="Panel" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -62
+offset_right = 62
+offset_top = -86
+offset_bottom = -0
+pivot_offset = Vector2(62.0, 86.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 0
+
+[node name="_imgTurn" type="TextureRect" parent="_layoutTurn"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.489
+anchor_bottom = 0.489
+offset_left = -70
+offset_right = 70
+offset_top = -41.5
+offset_bottom = 41.5
+pivot_offset = Vector2(70.0, 41.5)
+texture = ExtResource("1372")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgToken" type="TextureRect" parent="_layoutTurn"]
+anchor_left = 0.7
+anchor_right = 0.7
+anchor_top = 0.42
+anchor_bottom = 0.42
+offset_left = -42
+offset_right = 42
+offset_top = -34.5
+offset_bottom = 34.5
+pivot_offset = Vector2(42.0, 34.5)
+texture = ExtResource("1373")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.67, 0.67)
+
+[node name="_txtTurn" type="Label" parent="_layoutTurn"]
+anchor_left = 0.3597
+anchor_right = 0.3597
+anchor_top = 0.4
+anchor_bottom = 0.4
+offset_left = -10.5
+offset_right = 10.5
+offset_top = -33.5
+offset_bottom = 33.5
+pivot_offset = Vector2(10.5, 33.5)
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_2")
+mouse_filter = 2

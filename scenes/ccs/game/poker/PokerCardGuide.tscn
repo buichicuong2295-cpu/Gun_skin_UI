@@ -1,0 +1,140 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3"]
+font = ExtResource("2")
+font_size = 23
+font_color = Color(1, 1, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_4"]
+font = ExtResource("2")
+font_size = 18
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_layoutGuide" type="Panel" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 514.63
+offset_top = -83
+offset_bottom = -0
+pivot_offset = Vector2(0.0, 83.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 0
+
+[node name="_layoutCards" type="Panel" parent="_layoutGuide"]
+anchor_left = 0.0115
+anchor_right = 0.0115
+anchor_top = 0.0888
+anchor_bottom = 0.0888
+offset_left = 0
+offset_right = 247.473
+offset_top = -0
+offset_bottom = 67.9817
+theme_override_styles/panel = SubResource("StyleBoxFlat_2")
+mouse_filter = 0
+
+[node name="_nodeCard0" type="Control" parent="_layoutGuide/_layoutCards"]
+anchor_left = 0.1043
+anchor_right = 0.1043
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+scale = Vector2(0.24, 0.24)
+
+[node name="_nodeCard1" type="Control" parent="_layoutGuide/_layoutCards"]
+anchor_left = 0.296
+anchor_right = 0.296
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+scale = Vector2(0.24, 0.24)
+
+[node name="_nodeCard2" type="Control" parent="_layoutGuide/_layoutCards"]
+anchor_left = 0.4877
+anchor_right = 0.4877
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+scale = Vector2(0.24, 0.24)
+
+[node name="_nodeCard3" type="Control" parent="_layoutGuide/_layoutCards"]
+anchor_left = 0.6794
+anchor_right = 0.6794
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+scale = Vector2(0.24, 0.24)
+
+[node name="_nodeCard4" type="Control" parent="_layoutGuide/_layoutCards"]
+anchor_left = 0.8712
+anchor_right = 0.8712
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+scale = Vector2(0.24, 0.24)
+
+[node name="_txtName" type="Label" parent="_layoutGuide"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.1738
+anchor_bottom = 0.1738
+offset_left = 0
+offset_right = 112
+offset_top = -16
+offset_bottom = 16
+pivot_offset = Vector2(0.0, 16.0)
+text = "Royal Flush"
+grow_horizontal = 1
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_3")
+mouse_filter = 2
+
+[node name="_txtDescription" type="Label" parent="_layoutGuide"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.3533
+anchor_bottom = 0.3533
+offset_left = 0
+offset_right = 248.991
+offset_top = -0
+offset_bottom = 51.0986
+text = "Ace-king-queen-jack-10 all of the same suit"
+clip_text = true
+autowrap_mode = 3
+label_settings = SubResource("LabelSettings_4")
+mouse_filter = 2

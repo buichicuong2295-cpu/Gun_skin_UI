@@ -1,0 +1,199 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font = ExtResource("2")
+font_size = 50
+font_color = Color(0.7098, 0.89804, 0.76078, 1)
+outline_size = 15
+outline_color = Color(0.1451, 0.29412, 0.23137, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3"]
+font = ExtResource("2")
+font_size = 50
+font_color = Color(0.99608, 0.77255, 0.27059, 1)
+outline_size = 12
+outline_color = Color(0.11373, 0.18824, 0.32941, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_4"]
+font = ExtResource("2")
+font_size = 24
+font_color = Color(0.98039, 0.97647, 0.46275, 1)
+outline_size = 6
+outline_color = Color(0.11373, 0.18824, 0.32941, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_7"]
+font = ExtResource("2")
+font_size = 40
+outline_size = 9
+outline_color = Color(0.27843, 0.53333, 0.098039, 1)
+
+[node name="Layer" type="Control"]
+offset_right = 640
+offset_bottom = 1136
+mouse_filter = 2
+
+[node name="_pnlMainScreen" type="Panel" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -320
+offset_right = 320
+offset_top = -568
+offset_bottom = 568
+pivot_offset = Vector2(320.0, 568.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 2
+
+[node name="_imgTitleBanner" type="NinePatchRect" parent="_pnlMainScreen"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0
+anchor_bottom = 0
+offset_left = -227.5
+offset_right = 227.5
+offset_top = -0
+offset_bottom = 138
+pivot_offset = Vector2(227.5, 0.0)
+patch_margin_left = 81
+patch_margin_right = 60
+self_modulate = Color(1, 1, 1, 0)
+mouse_filter = 2
+
+[node name="_txtHeaderTitle" type="Label" parent="_pnlMainScreen/_imgTitleBanner"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.55
+anchor_bottom = 0.55
+offset_left = -212.045
+offset_right = 212.045
+offset_top = -44
+offset_bottom = 44
+pivot_offset = Vector2(212.0448, 44.0)
+text = "txt_event28_adventure_gift"
+metadata/localize_key = true
+metadata/upper_case = true
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+label_settings = SubResource("LabelSettings_2")
+mouse_filter = 2
+
+[node name="_txtMainTitle" type="Label" parent="_pnlMainScreen"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.23
+anchor_bottom = 0.23
+offset_left = -183
+offset_right = 183
+offset_top = -39
+offset_bottom = 39
+pivot_offset = Vector2(183.0, 39.0)
+text = "CHỢ BẾN THÀNH"
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_3")
+mouse_filter = 2
+visible = false
+
+[node name="_imgBuilding" type="TextureRect" parent="_pnlMainScreen"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.2343
+anchor_bottom = 0.2343
+offset_left = -161.5
+offset_right = 161.5
+offset_top = -148
+offset_bottom = 148
+pivot_offset = Vector2(161.5, 148.0)
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.7, 0.7)
+
+[node name="_txtSubTitle" type="Label" parent="_pnlMainScreen"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.34
+anchor_bottom = 0.34
+offset_left = -294.506
+offset_right = 294.506
+offset_top = -18.5
+offset_bottom = 18.5
+pivot_offset = Vector2(294.5062, 18.5)
+text = "txt_e04_choose_gift_paris"
+metadata/localize_key = true
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+label_settings = SubResource("LabelSettings_4")
+mouse_filter = 2
+
+[node name="_layoutGifts" type="Panel" parent="_pnlMainScreen"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0.6
+anchor_bottom = 0.6
+offset_left = 0
+offset_right = 0
+offset_top = -237.5
+offset_bottom = 237.5
+pivot_offset = Vector2(320.0, 237.5)
+theme_override_styles/panel = SubResource("StyleBoxFlat_5")
+mouse_filter = 2
+
+[node name="_btnConfirm" type="Panel" parent="_pnlMainScreen"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.85
+anchor_bottom = 0.85
+offset_left = -125
+offset_right = 125
+offset_top = -48.5
+offset_bottom = 48.5
+pivot_offset = Vector2(125.0, 48.5)
+theme_override_styles/panel = SubResource("StyleBoxFlat_6")
+mouse_filter = 0
+
+[node name="_imgButtonBg" type="NinePatchRect" parent="_pnlMainScreen/_btnConfirm"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(125.0, 48.5)
+patch_margin_left = 40
+patch_margin_right = 42
+self_modulate = Color(1, 1, 1, 0)
+mouse_filter = 2
+
+[node name="_txtButtonLabel" type="Label" parent="_pnlMainScreen/_btnConfirm"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.43
+anchor_bottom = 0.43
+offset_left = -96.9536
+offset_right = 96.9536
+offset_top = -31
+offset_bottom = 31
+pivot_offset = Vector2(96.9536, 31.0)
+text = "txt_ok"
+metadata/localize_key = true
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+label_settings = SubResource("LabelSettings_7")
+mouse_filter = 2

@@ -1,0 +1,307 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="19"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/line_light_blue.png.tres" id="310"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_4"]
+font = ExtResource("19")
+font_size = 24
+
+[node name="Layer" type="Control"]
+offset_right = 640
+offset_bottom = 1136
+mouse_filter = 2
+
+[node name="_layoutPopup" type="Panel" parent="."]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(320.0, 568.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 0
+
+[node name="_layoutPositionDialog" type="Panel" parent="_layoutPopup"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(320.0, 568.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_2")
+mouse_filter = 2
+
+[node name="stage_1_1" type="Control" parent="_layoutPopup/_layoutPositionDialog"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.4496
+anchor_bottom = 0.4496
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+visible = false
+
+[node name="stage_2_1" type="Control" parent="_layoutPopup/_layoutPositionDialog"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.2484
+anchor_bottom = 0.2484
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+visible = false
+
+[node name="stage_2_2" type="Control" parent="_layoutPopup/_layoutPositionDialog"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.6772
+anchor_bottom = 0.6772
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+visible = false
+
+[node name="stage_2_3" type="Control" parent="_layoutPopup/_layoutPositionDialog"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.836
+anchor_bottom = 0.836
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+visible = false
+
+[node name="stage_3_1" type="Control" parent="_layoutPopup/_layoutPositionDialog"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.316
+anchor_bottom = 0.316
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="stage_3_2" type="Control" parent="_layoutPopup/_layoutPositionDialog"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="stage_3_3" type="Control" parent="_layoutPopup/_layoutPositionDialog"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.9
+anchor_bottom = 0.9
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+visible = false
+
+[node name="stage_4_1" type="Control" parent="_layoutPopup/_layoutPositionDialog"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5088
+anchor_bottom = 0.5088
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+visible = false
+
+[node name="stage_5_2" type="Control" parent="_layoutPopup/_layoutPositionDialog"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5976
+anchor_bottom = 0.5976
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+visible = false
+
+[node name="stage_5_3" type="Control" parent="_layoutPopup/_layoutPositionDialog"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.9164
+anchor_bottom = 0.9164
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+visible = false
+
+[node name="stage_6_3" type="Control" parent="_layoutPopup/_layoutPositionDialog"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.484
+anchor_bottom = 0.484
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+visible = false
+
+[node name="stage_6_4" type="Control" parent="_layoutPopup/_layoutPositionDialog"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.6352
+anchor_bottom = 0.6352
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+visible = false
+
+[node name="stage_7_1_orb" type="Control" parent="_layoutPopup/_layoutPositionDialog"]
+anchor_left = 0.2128
+anchor_right = 0.2128
+anchor_top = 0.2669
+anchor_bottom = 0.2669
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+visible = false
+
+[node name="stage_7_2" type="Control" parent="_layoutPopup/_layoutPositionDialog"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.484
+anchor_bottom = 0.484
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+visible = false
+
+[node name="stage_7_3" type="Control" parent="_layoutPopup/_layoutPositionDialog"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.9028
+anchor_bottom = 0.9028
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+visible = false
+
+[node name="stage_8_2" type="Control" parent="_layoutPopup/_layoutPositionDialog"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.3616
+anchor_bottom = 0.3616
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+visible = false
+
+[node name="stage_8_4" type="Control" parent="_layoutPopup/_layoutPositionDialog"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.7304
+anchor_bottom = 0.7304
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+visible = false
+
+[node name="stage_8_5" type="Control" parent="_layoutPopup/_layoutPositionDialog"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.9092
+anchor_bottom = 0.9092
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+visible = false
+
+[node name="_panelSkip" type="Panel" parent="_layoutPopup"]
+anchor_left = 0.8008
+anchor_right = 0.8008
+anchor_top = 0.9272
+anchor_bottom = 0.9272
+offset_left = -119.516
+offset_right = 120.427
+offset_top = -51.699
+offset_bottom = 51.699
+pivot_offset = Vector2(119.51550868, 51.69895)
+theme_override_styles/panel = SubResource("StyleBoxFlat_3")
+mouse_filter = 2
+
+[node name="Image_2" type="TextureRect" parent="_layoutPopup/_panelSkip"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.79
+anchor_bottom = 0.79
+offset_left = -42.5
+offset_right = 42.5
+offset_top = -1.5
+offset_bottom = 1.5
+pivot_offset = Vector2(42.5, 1.5)
+texture = ExtResource("310")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtSkip" type="Label" parent="_layoutPopup/_panelSkip"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.7
+anchor_bottom = 0.7
+offset_left = -90
+offset_right = 90
+offset_top = -16.5
+offset_bottom = 16.5
+pivot_offset = Vector2(90.0, 16.5)
+text = "txt_skip"
+metadata/localize_key = true
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+label_settings = SubResource("LabelSettings_4")
+mouse_filter = 2

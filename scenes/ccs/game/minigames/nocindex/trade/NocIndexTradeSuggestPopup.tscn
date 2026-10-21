@@ -1,0 +1,118 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="3"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/button/btn_cancel_.png.tres" id="47"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-0/board_frame/popup.png.tres" id="160"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-1-vn/txt_ChucMung_2.png.tres" id="161"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/frame_note_3.png.tres" id="162"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font = ExtResource("3")
+font_size = 30
+font_color = Color(0.38824, 0.24314, 0.12941, 1)
+
+[node name="Layer" type="Control"]
+offset_right = 640
+offset_bottom = 1136
+mouse_filter = 2
+
+[node name="_panelContainer" type="Panel" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -320
+offset_right = 320
+offset_top = -284.51
+offset_bottom = 284.51
+pivot_offset = Vector2(320.0, 284.51)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 0
+
+[node name="_imgPanel" type="NinePatchRect" parent="_panelContainer"]
+anchor_left = 0.05
+anchor_right = 0.95
+anchor_top = 0.03945
+anchor_bottom = 0.96055
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(288.0, 262.06215)
+texture = ExtResource("160")
+patch_margin_left = 67
+patch_margin_right = 87
+patch_margin_top = 46
+patch_margin_bottom = 38
+mouse_filter = 2
+
+[node name="Image_6" type="TextureRect" parent="_panelContainer/_imgPanel"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.0981
+anchor_bottom = 0.0981
+offset_left = -74.5
+offset_right = 74.5
+offset_top = -19
+offset_bottom = 19
+pivot_offset = Vector2(74.5, 19.0)
+texture = ExtResource("161")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1" type="NinePatchRect" parent="_panelContainer/_imgPanel"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.28
+anchor_bottom = 0.28
+offset_left = -250
+offset_right = 250
+offset_top = -67.5
+offset_bottom = 67.5
+pivot_offset = Vector2(250.0, 67.5)
+texture = ExtResource("162")
+patch_margin_left = 150
+patch_margin_right = 150
+patch_margin_top = 24
+patch_margin_bottom = 24
+mouse_filter = 2
+
+[node name="_txtCongrat" type="Label" parent="_panelContainer/_imgPanel/Image_1"]
+anchor_left = 0.02885
+anchor_right = 0.97115
+anchor_top = 0.0691
+anchor_bottom = 0.9113
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(235.575, 56.8485)
+text = "Chuc mung ban da dau tu sinh loi"
+metadata/html_text = true
+metadata/html_wrap = true
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+autowrap_mode = 3
+label_settings = SubResource("LabelSettings_2")
+mouse_filter = 2
+
+[node name="_btnClose" type="TextureButton" parent="_panelContainer/_imgPanel"]
+anchor_left = 0.956
+anchor_right = 0.956
+anchor_top = 0.0271
+anchor_bottom = 0.0271
+offset_left = -29
+offset_right = 29
+offset_top = -31
+offset_bottom = 31
+pivot_offset = Vector2(29.0, 31.0)
+texture_normal = ExtResource("47")
+texture_pressed = ExtResource("47")
+texture_disabled = ExtResource("47")
+ignore_texture_size = true
+stretch_mode = 0
+mouse_filter = 0

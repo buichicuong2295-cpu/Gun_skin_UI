@@ -1,0 +1,98 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/box_fish_2.png.tres" id="108"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/box_number.png.tres" id="110"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1"]
+font_size = 50
+font_color = Color(0.98039, 0.65098, 0.41961, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font = ExtResource("9")
+font_size = 24
+font_color = Color(0.32549, 0.062745, 0.26667, 1)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_imgContainer" type="TextureRect" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -41.5
+offset_right = 41.5
+offset_top = -42
+offset_bottom = 42
+pivot_offset = Vector2(41.5, 42.0)
+texture = ExtResource("108")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtPlus" type="Label" parent="_imgContainer"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -14.5
+offset_right = 14.5
+offset_top = -28.5
+offset_bottom = 28.5
+pivot_offset = Vector2(14.5, 28.5)
+text = "+"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_1")
+mouse_filter = 2
+
+[node name="_imgFishIcon" type="TextureRect" parent="_imgContainer"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.55
+anchor_bottom = 0.55
+offset_left = -36.5
+offset_right = 36.5
+offset_top = -33
+offset_bottom = 33
+pivot_offset = Vector2(36.5, 33.0)
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="_imgStt" type="TextureRect" parent="_imgContainer"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 1.4753
+offset_right = 32.4753
+offset_top = -83.479
+offset_bottom = -47.479
+pivot_offset = Vector2(15.5, 18.0)
+texture = ExtResource("110")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtStt" type="Label" parent="_imgContainer/_imgStt"]
+anchor_left = 0.45
+anchor_right = 0.45
+anchor_top = 0.4
+anchor_bottom = 0.4
+offset_left = -6
+offset_right = 6
+offset_top = -16.5
+offset_bottom = 16.5
+pivot_offset = Vector2(6.0, 16.5)
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_2")
+mouse_filter = 2

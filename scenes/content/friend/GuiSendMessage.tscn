@@ -1,0 +1,224 @@
+[gd_scene load_steps=20 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/login/common_title_bgr.png.tres" id="10"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_close.png.tres" id="20"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_orange.png.tres" id="47"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/common_input.png.tres" id="126"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/popup_03.png" id="377"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="3306"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-2-vn/title_soan_tin.png.tres" id="3417"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1"]
+texture = ExtResource("20")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2"]
+texture = ExtResource("20")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
+texture = ExtResource("20")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
+texture = ExtResource("20")
+
+[sub_resource type="LabelSettings" id="LabelSettings_5"]
+font = ExtResource("3306")
+font_size = 30
+font_color = Color(0.26667, 0.36863, 0.47059, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_6"]
+font = ExtResource("3306")
+font_size = 30
+font_color = Color(0.83529, 0.95686, 1, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_7"]
+font = ExtResource("3306")
+font_size = 30
+font_color = Color(0.26667, 0.36863, 0.47059, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8"]
+texture = ExtResource("47")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_9"]
+texture = ExtResource("47")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_10"]
+texture = ExtResource("47")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_11"]
+texture = ExtResource("47")
+
+[sub_resource type="LabelSettings" id="LabelSettings_12"]
+font = ExtResource("3306")
+font_size = 30
+font_color = Color(0.57647, 0.19608, 0, 1)
+
+[node name="Layer" type="Control"]
+offset_right = 640
+offset_bottom = 1136
+mouse_filter = 2
+
+[node name="image_PannelWindow" type="NinePatchRect" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -293.5
+offset_right = 293.5
+offset_top = -460
+offset_bottom = 460
+pivot_offset = Vector2(293.5, 460.0)
+texture = ExtResource("377")
+mouse_filter = 2
+
+[node name="image_TitleBase" type="NinePatchRect" parent="image_PannelWindow"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.0952
+anchor_bottom = 0.0952
+offset_left = -284.5
+offset_right = 284.5
+offset_top = -148.8
+offset_bottom = 99.2
+pivot_offset = Vector2(284.5, 148.79999999999998)
+texture = ExtResource("10")
+mouse_filter = 2
+scale = Vector2(0.85, 0.85)
+
+[node name="image_Title" type="NinePatchRect" parent="image_PannelWindow"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.0975
+anchor_bottom = 0.0975
+offset_left = -146.5
+offset_right = 146.5
+offset_top = -51
+offset_bottom = 51
+pivot_offset = Vector2(146.5, 51.0)
+texture = ExtResource("3417")
+mouse_filter = 2
+
+[node name="btn_Close" type="Button" parent="image_PannelWindow"]
+anchor_left = 0.95
+anchor_right = 0.95
+anchor_top = 0.05
+anchor_bottom = 0.05
+offset_left = -38
+offset_right = 38
+offset_top = -39.5
+offset_bottom = 39.5
+pivot_offset = Vector2(38.0, 39.5)
+theme_override_styles/normal = SubResource("StyleBoxTexture_1")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_2")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_3")
+theme_override_styles/hover = SubResource("StyleBoxTexture_4")
+mouse_filter = 0
+
+[node name="label_Receiver" type="Label" parent="image_PannelWindow"]
+anchor_left = 0.0962
+anchor_right = 0.0962
+anchor_top = 0.2348
+anchor_bottom = 0.2348
+offset_left = 0
+offset_right = 153
+offset_top = -21
+offset_bottom = 21
+pivot_offset = Vector2(0.0, 21.0)
+text = "Người nhận:"
+vertical_alignment = 1
+grow_horizontal = 1
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_5")
+mouse_filter = 2
+
+[node name="image_Id" type="NinePatchRect" parent="image_PannelWindow"]
+anchor_left = 0.6402
+anchor_right = 0.6402
+anchor_top = 0.2406
+anchor_bottom = 0.2406
+offset_left = -145
+offset_right = 145
+offset_top = -32
+offset_bottom = 32
+pivot_offset = Vector2(145.0, 32.0)
+texture = ExtResource("126")
+mouse_filter = 2
+
+[node name="label_HintId" type="Label" parent="image_PannelWindow/image_Id"]
+anchor_left = 0.0582
+anchor_right = 0.0582
+anchor_top = 0.4566
+anchor_bottom = 0.4566
+offset_left = 0
+offset_right = 170
+offset_top = -21
+offset_bottom = 21
+pivot_offset = Vector2(0.0, 21.0)
+text = "<txt_hint_id>"
+vertical_alignment = 1
+grow_horizontal = 1
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_6")
+mouse_filter = 2
+
+[node name="image_Content" type="NinePatchRect" parent="image_PannelWindow"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.3385
+anchor_bottom = 0.3385
+offset_left = -233.92
+offset_right = 233.92
+offset_top = -0
+offset_bottom = 460
+pivot_offset = Vector2(233.92, 0.0)
+texture = ExtResource("126")
+mouse_filter = 2
+
+[node name="label_TitleContent" type="Label" parent="image_PannelWindow"]
+anchor_left = 0.0979
+anchor_right = 0.0979
+anchor_top = 0.3043
+anchor_bottom = 0.3043
+offset_left = 0
+offset_right = 400
+offset_top = -21
+offset_bottom = 21
+pivot_offset = Vector2(0.0, 21.0)
+text = "Nội dung"
+vertical_alignment = 1
+clip_text = true
+label_settings = SubResource("LabelSettings_7")
+mouse_filter = 2
+
+[node name="btn_Send" type="Button" parent="image_PannelWindow"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.9121
+anchor_bottom = 0.9121
+offset_left = -92
+offset_right = 92
+offset_top = -38.5
+offset_bottom = 38.5
+pivot_offset = Vector2(92.0, 38.5)
+theme_override_styles/normal = SubResource("StyleBoxTexture_8")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_9")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_10")
+theme_override_styles/hover = SubResource("StyleBoxTexture_11")
+mouse_filter = 0
+
+[node name="label_Send" type="Label" parent="image_PannelWindow/btn_Send"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.4
+anchor_bottom = 0.4
+offset_left = -56.5
+offset_right = 56.5
+offset_top = -21
+offset_bottom = 21
+pivot_offset = Vector2(56.5, 21.0)
+text = "txt_send"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_12")
+mouse_filter = 2

@@ -1,0 +1,185 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/glow/wheel_eff_congrate2.png.tres" id="135"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/popup_03.png" id="377"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-0-vn/ChucMung.png.tres" id="796"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/room_btn_share.png.tres" id="2328"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="3306"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/mascot/inviteFriendCharacter.png.tres" id="3437"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/currency/SupperGold.png.tres" id="3438"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1"]
+texture = ExtResource("2328")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2"]
+texture = ExtResource("2328")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
+texture = ExtResource("2328")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
+texture = ExtResource("2328")
+
+[sub_resource type="LabelSettings" id="LabelSettings_5"]
+font = ExtResource("3306")
+font_size = 65
+font_color = Color(0.090196, 0.27843, 0.023529, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_6"]
+font = ExtResource("3306")
+font_size = 33
+font_color = Color(0.047059, 0.21961, 0.38431, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_7"]
+font = ExtResource("3306")
+font_size = 60
+font_color = Color(1, 0.85098, 0.25098, 1)
+outline_size = 9
+outline_color = Color(0.50196, 0.27059, 0.043137, 1)
+
+[node name="Node" type="Control"]
+
+offset_right = 640
+
+offset_bottom = 1136
+
+[node name="image_Bgr" type="NinePatchRect" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -293.5
+offset_right = 293.5
+offset_top = -370
+offset_bottom = 370
+pivot_offset = Vector2(293.5, 370.0)
+texture = ExtResource("377")
+mouse_filter = 2
+
+[node name="image_Congrate" type="TextureRect" parent="image_Bgr"]
+anchor_left = 0.5994
+anchor_right = 0.5994
+anchor_top = 0.6239
+anchor_bottom = 0.6239
+offset_left = -75
+offset_right = 75
+offset_top = -75
+offset_bottom = 75
+pivot_offset = Vector2(75.0, 75.0)
+texture = ExtResource("135")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(3, 3)
+
+[node name="image_Gold" type="TextureRect" parent="image_Bgr"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 240.165
+offset_right = 534.165
+offset_top = -347.39
+offset_bottom = -193.39
+pivot_offset = Vector2(147.0, 77.0)
+texture = ExtResource("3438")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="image_Character" type="TextureRect" parent="image_Bgr"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 50.2543
+offset_right = 284.254
+offset_top = -482.609
+offset_bottom = -141.609
+pivot_offset = Vector2(117.0, 170.5)
+texture = ExtResource("3437")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="image_Title" type="TextureRect" parent="image_Bgr"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.0589
+anchor_bottom = 0.0589
+offset_left = -288
+offset_right = 288
+offset_top = -196
+offset_bottom = 196
+pivot_offset = Vector2(288.0, 196.0)
+texture = ExtResource("796")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="btn_Receive" type="Button" parent="image_Bgr"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.8812
+anchor_bottom = 0.8812
+offset_left = -174.5
+offset_right = 174.5
+offset_top = -82
+offset_bottom = 82
+pivot_offset = Vector2(174.5, 82.0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_1")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_2")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_3")
+theme_override_styles/hover = SubResource("StyleBoxTexture_4")
+mouse_filter = 0
+scale = Vector2(0.45, 0.45)
+
+[node name="label_Btn" type="Label" parent="image_Bgr/btn_Receive"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.4835
+anchor_bottom = 0.4835
+offset_left = -39
+offset_right = 39
+offset_top = -45.5
+offset_bottom = 45.5
+pivot_offset = Vector2(39.0, 45.5)
+text = "OK"
+horizontal_alignment = 1
+vertical_alignment = 2
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_5")
+mouse_filter = 2
+
+[node name="label_Description" type="Label" parent="image_Bgr"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.3119
+anchor_bottom = 0.3119
+offset_left = -215
+offset_right = 215
+offset_top = -49
+offset_bottom = 49
+pivot_offset = Vector2(215.0, 49.0)
+text = "Mời thành công 2 bạn"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+autowrap_mode = 3
+label_settings = SubResource("LabelSettings_6")
+mouse_filter = 2
+
+[node name="label_Gold" type="Label" parent="image_Bgr"]
+anchor_left = 0.676
+anchor_right = 0.676
+anchor_top = 0.5189
+anchor_bottom = 0.5189
+offset_left = -128
+offset_right = 128
+offset_top = -45
+offset_bottom = 45
+pivot_offset = Vector2(128.0, 45.0)
+text = "1,000,000"
+horizontal_alignment = 1
+vertical_alignment = 2
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_7")
+mouse_filter = 2

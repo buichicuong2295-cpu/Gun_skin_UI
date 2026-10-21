@@ -1,93 +1,43 @@
 # ica_client_gd
 
+Client ICA (bắn cá) port từ `client_master` (Cocos JS) sang Godot 4. Kế hoạch và tiến độ: [plans/migration_plan.md](plans/migration_plan.md).
 
+## Chạy game
 
-## Getting started
+1. Cài [Git LFS](https://git-lfs.com) (một lần mỗi máy): `git lfs install`
+2. Clone: `git clone https://gitlab.zingplay.com/ica/ica_client_gd.git`
+   (đã clone trước khi cài LFS thì chạy `git lfs pull` để tải ảnh / âm thanh)
+3. Cài [Godot 4.7.2](https://godotengine.org/download/archive/4.7.2-stable/) (bản thường, không phải .NET).
+4. Tạo file `config_env.json` ở thư mục gốc (file này không commit, mỗi người một cái):
+   ```json
+   { "ServerConnect": "sandbox", "UserId": 123 }
+   ```
+   `ServerConnect`: `local` | `dev` | `sandbox` | `live` | `happy` (không có file → `local`).
+   `UserId`: id đăng nhập bằng ID (màn login → đăng nhập ID). Thêm `"PacketLog": true` để ghi mọi gói tin ra `user://packets.log`.
+5. Mở project bằng Godot (lần đầu import mất vài phút) rồi F5.
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+Chạy không cần mở editor: `godot --headless --path . --import` (lần đầu), sau đó `godot --path .`.
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+## Asset (`assets/common`, `assets/markets`, `scenes/ccs`, `scenes/content`)
 
-## Add your files
+Các thư mục này **sinh tự động** từ `client_master` bằng `tools/pipeline` — không sửa tay, sửa ở `client_master` rồi build lại.
+Chúng được commit (ảnh, âm thanh, font qua Git LFS — xem `.gitattributes`) để clone về là chạy được.
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
+Cập nhật asset khi `client_master` đổi (cần `client_master` đặt cạnh repo này, Python 3, Node.js):
 
+```bash
+cd tools/pipeline && npm install && cd ../..      # lần đầu
+python tools/pipeline/run_all.py --market vn       # --client <đường dẫn client_master> nếu không đặt cạnh
+godot --headless --path . --import
 ```
-cd existing_repo
-git remote add origin https://gitlab.zingplay.com/ica/ica_client_gd.git
-git branch -M main
-git push -uf origin main
+
+Rồi commit riêng các thư mục asset trên (một commit "assets: ..." tách khỏi code).
+
+## Test
+
+```bash
+bash tools/scripts/run_tests.sh --no-pipeline                                  # toàn bộ
+godot --headless --path . res://tests/runner.tscn -- res://tests/scene/test_event16.gd   # một test
 ```
 
-## Integrate with your tools
-
-- [ ] [Set up project integrations](https://gitlab.zingplay.com/ica/ica_client_gd/-/settings/integrations)
-
-## Collaborate with your team
-
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
-
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+Các test `tests/scene/live_*.gd` cần mạng và `config_env.json` trỏ tới dev/sandbox (không có thì bỏ qua).

@@ -85,8 +85,12 @@ static func _rich(s: String, strokeColor: String, color: String) -> String:
 
 ## NotificationLayer.notifyEvent13AccumulateComplete(index, num, eventNameKey): "<event>: <action with the amount>"
 ## with the action icon. NotificationLayer is looked up at run time (scripts/system, owned by another session).
-## TODO: tutorialData.inTutorial() check (tutorial not ported)
 static func notifyAccumulateComplete(index: int, num: float, eventNameKey: String = "TXT_EVENT13") -> void:
+	var tut := "res://scripts/tutorial/tutorial_data.gd"  # tutorialData.inTutorial() (another session's module)
+	if ResourceLoader.exists(tut):
+		var td = load(tut).getInstance()
+		if td and td.has_method("inTutorial") and td.inTutorial():
+			return
 	var path := "res://scripts/system/notification_layer.gd"
 	if not ResourceLoader.exists(path):
 		return

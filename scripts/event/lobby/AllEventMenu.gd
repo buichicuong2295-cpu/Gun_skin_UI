@@ -154,8 +154,8 @@ func refreshEvents(events: Array) -> void:
 	for event in events:
 		var item := EventItem.create(event["id"])
 		if item.has_method("setEXP"):
-			item.call("setEXP", event["time"] + TimeUtil.now())
-		item.setTime(event["time"])
+			item.call("setEXP", event.get("time", 0) + TimeUtil.now())
+		item.setTime(event.get("time", 0))
 		item.setRedDotVisible(event["reddot"])
 		item.scale = Vector2(0.9, 0.9)
 		addItem(item)

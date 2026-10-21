@@ -4,7 +4,7 @@
 ## (missed days: restore with gems or accept the lost streak). Events: CustomEvent.STREAK_UPDATE_DAY (streak),
 ## EVENT_REFRESH_RED_DOT. The lobby event icon registers itself with setIcon (setRedDotVisible / refreshSpine).
 ## StreakManager.getInstance().getData().getCurrentStreak() / showView() / hasRedDot().
-## TODO(GĐ3): VIP daily gifts in the red dot, NotificationLayer.notifyStreakComplete, room streak icon hooks.
+## TODO(GĐ3): VIP daily gifts in the red dot.
 class_name StreakManager
 extends RefCounted
 
@@ -143,6 +143,8 @@ func onStreakClaimQuestResponse(r: Dictionary) -> void:
 		_view.claimQuest(reward)
 	else:
 		RewardManager.showClaimItemLayer(rewards)
+	# the congratulations popup
+	_showDailyRewardPopup(rewards)
 	_pendingStreakUp = false
 	if RoomScene.instance and RoomScene.instance.has_method(&"hideFreemodeStreakIcon"):
 		RoomScene.instance.hideFreemodeStreakIcon()
@@ -196,10 +198,36 @@ func dispatchEventCurrentStreakChanged(cur: int) -> void:
 	EventBus.dispatchCustomEvent(CustomEvent.STREAK_UPDATE_DAY, cur)
 
 
-## StreakDailyRewardPopup (week calendar + today's reward)
-## TODO(GĐ3): StreakDailyRewardPopup is not ported yet
-func showDailyRewardPopup() -> void:
-	PopupManager.showPopupUnavailable()
+## StreakDailyRewardPopup: congratulations on claiming today's quest (rewards) + the week calendar
+func _showDailyRewardPopup(rewards: Array) -> StreakDailyRewardPopup:
+	var popup := StreakDailyRewardPopup.create()
+	var dailyQuest := _data.getDailyQuest()
+	var weekDays: Array = dailyQuest.getWeekDays() if dailyQuest else []
+	var currentWeekDay := dailyQuest.getCurrentWeekDay() if dailyQuest else 0
+	# today's status follows the claim of today's quest, not weekDays[today] from the server
+	# (it may always say COMPLETED once the day changed)
+	var isClaimedToday := not rewards.is_empty() or (dailyQuest != null and dailyQuest.isClaimed())
+	weekDays = _weekDaysWithTodayOverride(weekDays, currentWeekDay, isClaimedToday)
+	popup.setData(rewards, _data.getCurrentStreak(), weekDays, currentWeekDay, isClaimedToday)
+	PopupManager.showLayer(popup, "StreakDailyRewardPopup")
+	return popup
+
+
+## a copy of weekDays with today's status from isClaimedToday (-1: pending, not missed); the data is not changed
+static func _weekDaysWithTodayOverride(weekDays: Array, todayIdx: int, isClaimedToday: bool) -> Array:
+	var cloned := weekDays.duplicate()
+	if todayIdx < 0 or todayIdx >= cloned.size() or cloned[todayIdx] == null:
+		return cloned
+	var overridden := StreakData.WeekdayInfo.new()
+	overridden.setReward(cloned[todayIdx].getReward())
+	overridden.setStatus(StreakData.WEEKDAY_COMPLETED if isClaimedToday else -1)
+	cloned[todayIdx] = overridden
+	return cloned
+
+
+## the popup with the week only (no rewards), to see the week's progress
+func showDailyRewardPopup() -> StreakDailyRewardPopup:
+	return _showDailyRewardPopup([])
 
 
 func sendClaimQuestRequest() -> void:

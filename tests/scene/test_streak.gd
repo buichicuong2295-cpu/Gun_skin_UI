@@ -42,7 +42,8 @@ func _info(cur: int, claimed: int, questCur: int, missed: int) -> Dictionary:
 			{"day": 5, "rewards": [{"itemId": ItemConstants.ITEM_ID.GEM, "amount": 2}]},
 			{"day": 20, "rewards": [{"itemId": gold, "amount": 5000}]}],
 		"dailyQuest": {"questType": QuestConstants.QUEST_ACTION.FISH_CATCH, "current": questCur, "required": 15,
-			"isClaimed": false, "reward": {"itemId": gold, "amount": 1000}, "currentWeekDay": 2},
+			"isClaimed": false, "reward": {"itemId": gold, "amount": 1000}, "currentWeekDay": 2,
+			"weekDays": [0, 0, 1, 1, 1, 1, 1].map(func(st): return {"status": st, "reward": {"itemId": gold, "amount": 500}})},
 		"restoreInfo": {"requiredDiamond": 10, "expiredSeconds": int(TimeUtil.now()) + 3600, "checkpointStreak": 1,
 			"missedDays": missed}}
 
@@ -86,6 +87,28 @@ func run() -> int:
 	await get_tree().create_timer(0.5).timeout
 	_check("quest claimed", d.getDailyQuest().isClaimed() and view.questWidget._state == view.QuestWidget.STATE_CLAIMED \
 		and not m.hasPendingStreakUp())
+	# the daily reward popup: reward + week, the bar over T2-T3 grows to today (T4)
+	var drp: StreakDailyRewardPopup = null
+	for c in scene.get_children():
+		if c is StreakDailyRewardPopup:
+			drp = c
+	_check("daily reward popup with the reward", drp != null and drp.ui("_layoutReward").visible 		and drp.calendar.getWeekDayWidgets().size() == 7)
+	if drp:
+		var bar: Control = drp.calendar._imgBgPrgress
+		_check("bar over the 2 days before today", bar.visible and is_equal_approx(bar.offset_right, drp.calendar._getRightXForDay(1)))
+		await get_tree().create_timer(1.8).timeout
+		_check("bar grown to today, check shown", is_equal_approx(bar.offset_right, drp.calendar._getRightXForDay(2)) 			and drp.calendar.getWeekDayWidgets()[2]._imgCheck.visible and d.isDailyRewardAnimPlayed())
+		await _shot("streak_daily_reward")
+		drp._close()
+		await get_tree().create_timer(0.6).timeout
+		# again (info, from the quest widget): final state at once, no reward
+		drp = m.showDailyRewardPopup()
+		await get_tree().process_frame
+		_check("daily reward again: final state, no reward", not drp.ui("_layoutReward").visible 			and is_equal_approx(drp.calendar._imgBgPrgress.offset_right, drp.calendar._getRightXForDay(2)))
+		await get_tree().create_timer(0.6).timeout
+		await _shot("streak_daily_reward_info")
+		drp._close()
+		await get_tree().create_timer(0.6).timeout
 	# claim milestones up to 5
 	_send(ProtoCmd.STREAK_CLAIM_MILESTONE, "ResponseStreakClaimMilestone", {"resultCode": 1, "claimedDay": 5, "topPercent": 8,
 		"rewards": [{"itemId": ItemConstants.ITEM_ID.GOLD, "amount": 300}, {"itemId": ItemConstants.ITEM_ID.GEM, "amount": 2}]})

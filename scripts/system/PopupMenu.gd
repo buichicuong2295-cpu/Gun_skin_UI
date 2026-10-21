@@ -1,7 +1,7 @@
 ## PopupMenu — ported from src/game/system/ui/PopupMenu.js (layout Ccs.PopupMenu_; class PopupMenu_ because
 ## PopupMenu is a Godot class). Lobby menu button drop-down: setting, fish library, map saga, gift code, cheat, logout.
 ## The popup grows from _btnMenu, placed on the lobby's _btnSetting (show(position)).
-## TODO(GĐ2/3): GuiSettingNew, FishLibLayer, gift code, cheat view (buttons show "not yet available").
+## TODO(GĐ2/3): GuiSettingNew, gift code, cheat view (buttons show "not yet available").
 class_name PopupMenu_
 extends PopupBehavior
 
@@ -157,5 +157,5 @@ func _layout() -> void:
 
 ## TODO(GĐ3): FishLibLayer.showLayer(LobbyScene.instance, FishLibTabIndex.FishLib)
 func _onBtnFishLibClicked() -> void:
-	PopupManager.showPopupUnavailable()
+	FishLibLayer.showLayer(ScreenMgr.getCurrScreen(), FishConstant.FishLibTabIndex["FishLib"])
 	hide_popup()

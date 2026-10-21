@@ -76,6 +76,7 @@ func _ready() -> void:
 	_initWheel()
 	_initStreakIcon()
 	_initExtendInfo()
+	_initAssistant()
 	refresh()
 	_addBroadcastLayer()
 	EventBus.addListenerToNode(self, MailConstants.EVENT_REFRESH_RED_DOT, func(_v): refreshReddotInbox())
@@ -329,6 +330,27 @@ func _initExtendInfo() -> void:
 
 func getExtendInfo() -> UserNodeInfo:
 	return _extendInfo
+
+
+## _initAssistant: the helper pet (level <= 100, not reborn) at (0.75, 0.5) of the screen; tap = the fish guide
+var _assistant: Assistant = null
+
+
+func _initAssistant() -> void:
+	if _assistant:
+		return
+	var me := LobbyModule.getInstance().getMyUserInfo()
+	if int(me.get("level", 0)) > 100 or int(me.get("levelReborn", 0)) > 0:
+		return
+	_assistant = Assistant.create()
+	add_child(_assistant)
+	_assistant.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	var win := get_viewport_rect().size if is_inside_tree() else Vector2(640, 1136)
+	_assistant.position = Vector2(win.x * 0.75, win.y * 0.5)
+
+
+func getAssistant() -> Assistant:
+	return _assistant
 
 
 ## the layout's _streakIcon is a bare StreakFireIcon.tscn: a real StreakFireIcon takes its place; tap = the streak calendar

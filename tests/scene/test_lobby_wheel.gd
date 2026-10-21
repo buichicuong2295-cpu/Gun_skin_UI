@@ -52,6 +52,7 @@ func run() -> int:
 	_check("streak fire: 7", lobby._streakIcon != null and lobby._streakIcon.getNumber() == "7")
 	var stamp := lobby.ui("_btnMedalShop").get_node_or_null("imgHotDealMedalShop")
 	_check("medal shop sale stamp -30%", stamp != null and (stamp.get_child(0) as Label).text == "-30%")
+	_check("assistant (level 60)", lobby.getAssistant() != null)
 	_check("tip once per user", UserData.getBoolFromKey("777031_tips_pinball", false))
 	await get_tree().create_timer(0.5).timeout
 	await _shot("lobby_wheel_tip")
@@ -62,4 +63,8 @@ func run() -> int:
 	lobby._syncWheelX()
 	await get_tree().process_frame
 	_check("no X when gems are short", lobby.ui("_imgWheel").get_node_or_null("textWheelX") == null)
+	lobby.getAssistant()._onPetClicked()
+	await get_tree().create_timer(0.8).timeout
+	var lib := get_tree().current_scene.get_node_or_null(FishLibLayer.NODE_NAME) as FishLibLayer
+	_check("assistant -> fish guide", lib != null and lib.getActiveTab() == FishConstant.FishLibTabIndex["Tutorial"])
 	return _fail

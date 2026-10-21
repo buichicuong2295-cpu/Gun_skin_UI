@@ -43,7 +43,7 @@ static func showInventoryUI() -> InventoryLayer:
 
 
 ## ItemsManager.getFindMoreFunc(getItemFromFeature(id), id): where to get more of an item
-## TODO(GĐ4): guild quest / prophecy (see ItemsManager.getItemFromFeature)
+## TODO(GĐ4): guild quest (see ItemsManager.getItemFromFeature)
 static func getFindMoreFunc(itemId: int) -> Callable:
 	return ItemsManager.getFindMoreFunc(ItemsManager.getInstance().getItemFromFeature(itemId), itemId)
 

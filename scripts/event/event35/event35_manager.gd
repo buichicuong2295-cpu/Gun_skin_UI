@@ -4,7 +4,6 @@
 ## content / reset that arrive meanwhile until the popup's flow is done (flushDeferredState).
 ## The room hooks (RoomScene.addEvent35Icon / _collectEvent35Tokens, FreemodeData.collectItem) are called when the
 ## room has them. ResourceDownloader / LoaderJS groups: everything ships with the build.
-## TODO(GĐ3): ShopModule / Event15 piggy bank (buy more torches).
 class_name Event35Manager
 extends RootEventManager
 

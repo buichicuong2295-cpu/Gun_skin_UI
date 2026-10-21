@@ -2,7 +2,7 @@
 ## (+ ck.CountdownTimer, ck.TableViewDelegate): action quests (ccui.ListView -> vertical ScrollList), the level
 ## progress, the milestone track (ck.TableView -> horizontal ScrollList with every level), buy pass / claim all.
 ## Claiming an action flies gold to the inventory icon and action points to the level icon.
-## TODO(GĐ3): ShopModule pack price text for the pass, MemberShip refresh after a membership card.
+## TODO(GĐ3): MemberShip refresh after a membership card.
 class_name Event24Popup
 extends PopupBehavior
 
@@ -155,7 +155,9 @@ func _syncData() -> void:
 	if isUnlocked:
 		EventUiUtils.setX(_btnClaimAll, _layoutBuyTicket.size.x / 2)
 	else:
-		(ui("_txtPriceTicket") as Label).text = MeowUtils.formatNumber(data.getUnlockPrice(), 13, true)  # TODO(GĐ3): pack price text
+		var pack := ShopModule.getInstance().getMinPackForPrice(ShopConstant.SHOP_TYPE.SHOP_GOLD, data.getUnlockPrice())
+		if pack:
+			(ui("_txtPriceTicket") as Label).text = pack.getPriceText()
 
 
 func setMilestones(currentActionPoint: float, milestones: Array, minClaimedId: int) -> void:

@@ -5,7 +5,7 @@
 ## its gift amounts), skip settles the rest at once, then the reward popup. Torches gained while the popup was
 ## closed fly in and run the progress bar from the old amount.
 ## The ccui.ScrollView becomes a ScrollList holding one inner container (_inner, Cocos coords from its bottom).
-## TODO(GĐ3): "buy more" = Event15 piggy bank / ShopModule (popup unavailable for now).
+## "buy more" = the Event15 piggy bank on the suggested pack (the gold shop without the piggy bank).
 class_name Event35Popup
 extends PopupBehavior
 
@@ -924,8 +924,15 @@ func _onNextMilestoneClicked() -> void:
 
 ## not enough torches: shoot fish (if today's free torches are left) or buy more
 func _promptNotEnoughToken(current: Event35Data.MilestoneInfo) -> void:
+	# the torches come with the piggy packs: "buy more" opens the piggy bank on the suggested pack (fresh shop info
+	# first; the suggested pack wins over the voucher one), the gold shop when the piggy bank is off
 	var openShop := func():
-		PopupManager.showPopupUnavailable()  # TODO(GĐ3): Event15 piggy bank (_suggestPiggyPackId) / ShopModule
+		if Event15Data.getInstance().isAvailable():
+			var packId := _suggestPiggyPackId(current)
+			ShopModule.getInstance().cmdSendShopInfo(ShopConstant.SHOP_TYPE.SHOP_FISHY_BANK, func():
+				Event15Manager.getInstance().showPopup(Callable(), 0, packId, null, true))
+			return
+		ShopModule.getInstance().openShop(ShopConstant.SHOP_TYPE.SHOP_GOLD)
 	var shootFish := func():
 		var eventPopup = Event35Manager.getInstance().getPopup()
 		if is_instance_valid(eventPopup):
@@ -954,6 +961,45 @@ func _promptNotEnoughToken(current: Event35Data.MilestoneInfo) -> void:
 	popup.setBtnCloseVisible(true)
 	parent.add_child(popup)
 	popup.show_popup()
+
+
+## the cheapest piggy pack whose torches (price / unit price x the channel token rate) cover the missing ones, else
+## the biggest pack; -1 when none
+func _suggestPiggyPackId(milestone: Event35Data.MilestoneInfo) -> int:
+	var packs := Event15Data.getInstance().getPacks()
+	if packs.is_empty():
+		return -1
+	var unitPrice := float(Event35Manager.getInstance().getData().getUnitPrice())
+	var missing := _missingToken(milestone)
+	if unitPrice <= 0 or missing <= 0:
+		return -1
+	var rate := _piggyTokenRate()
+	var cheapestEnough = null
+	var cheapestPrice := 0.0
+	var biggest = null
+	var biggestPrice := 0.0
+	for pack in packs:
+		if not pack:
+			continue
+		var price := float(pack.price)
+		if price <= 0:
+			continue
+		if biggest == null or price > biggestPrice:
+			biggest = pack
+			biggestPrice = price
+		if floorf(floorf(price / unitPrice) * rate) < missing:
+			continue
+		if cheapestEnough == null or price < cheapestPrice:
+			cheapestEnough = pack
+			cheapestPrice = price
+	var chosen = cheapestEnough if cheapestEnough != null else biggest
+	return int(chosen.id) if chosen != null else -1
+
+
+## the token rate of the piggy bank's pay channel (as Event15Popup._syncTokens shows the torches of each pack)
+func _piggyTokenRate() -> float:
+	var rate := ShopModuleData.getInstance().getTokenRate(Event15Manager.getInstance().getCurrentPayChannel())
+	return rate if rate > 0 else 1.0
 
 
 func _missingToken(milestone: Event35Data.MilestoneInfo) -> float:

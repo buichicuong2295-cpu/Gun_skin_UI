@@ -1,7 +1,7 @@
 ## Event24Widgets — the Event24 widgets (src/game/event/event24/view/): ActionWidget (one action quest row),
 ## MilestoneWidget (one level: free gift above, pass gift below), MilestoneGiftWidget, PayWidget (price only) and
 ## Icon (Event24Item, lobby/ui/EventItem.js). Widgets are zero-size nodes, origin = the centre of their root.
-## TODO(GĐ3): PayWidget pay channels / bonus tokens / PaymentQuickPayAPI (shop module).
+## PayWidget: the pass pay channels / bonus tokens / PaymentQuickPayAPI.
 class_name Event24Widgets
 extends RefCounted
 
@@ -221,8 +221,14 @@ class MilestoneWidget extends BaseNode:
 
 # ──────────────────────── Event24PayWidget ────────────────────────
 
+## the pass pack: the pay channels having the price (shown with 2+), the channel's cheapest pack costing the price,
+## the event tokens (and gold) that payment gives, "buy" pays it
 class PayWidget extends BaseNode:
 	var _price: float = 0
+	var _pack: PaymentPackageInfo = null
+	var _channelsData: Array = []  # PaymentChannelInfo[]
+	var _channelButtons: Array = []  # Event15ChannelPanel.Channel[]
+	var _tokens: Array = []  # ItemCell[]
 
 	static func create() -> PayWidget:
 		var w := PayWidget.new()
@@ -239,17 +245,106 @@ class PayWidget extends BaseNode:
 	func _bindPay() -> void:
 		var btn: BaseButton = _nodes.get("_btnBuy")
 		if btn:
-			btn.pressed.connect(func(): PopupManager.showPopupUnavailable())  # TODO(GĐ3): PaymentQuickPayAPI.onPay
+			btn.pressed.connect(_onPressBtnBuy)
 		var panel: Control = _nodes.get("_imgPanel")
 		if panel:
-			panel.visible = false  # one channel until the shop module is ported
+			panel.visible = false
 
-	## the shop gives the pack price text; until then the unlock price itself
+	func _onPressBtnBuy() -> void:
+		if _pack:
+			PaymentQuickPayAPI.onPay(Event24Manager.getInstance().getLayer(), _pack)
+
 	func setPrice(price: float) -> void:
 		_price = price
 		var txt: Label = _nodes.get("_txtBuyPrice")
 		if txt:
-			txt.text = MeowUtils.formatNumber(price, 13, true)
+			txt.text = MeowUtils.formatNumber(price)
+		_syncData()
+
+	func _syncData() -> void:
+		if not _price:
+			return
+		_initChannels()
+
+	## the channel logos fit the channel layout (5 px apart), the default channel selected
+	func _initChannels() -> void:
+		var shopData := ShopModuleData.getInstance()
+		var channels := shopData.getChannelsHasPrice(_price)
+		shopData.sortChannels(channels)
+		_channelsData = channels
+		for c in _channelButtons:
+			if is_instance_valid(c):
+				c.queue_free()
+		_channelButtons = []
+		var layoutChannel: Control = ui("_layoutChannel")
+		var imgPanel: Control = ui("_imgPanel")
+		var channelSize := Vector2.ZERO
+		for info in channels:
+			var channel := Event15ChannelPanel.Channel.create()
+			channel.setChannel(info.channel)
+			channelSize = channel.getIconSize() * channel._imgChannel.scale
+			channel.setCallback(onSelectChannel)
+			_channelButtons.append(channel)
+			layoutChannel.add_child(channel)
+		if channels.size() > 0:
+			var margin := 5.0
+			var iconMaxWidth := (layoutChannel.size.x - 10 - margin * (channels.size() - 1)) / channels.size()
+			if channelSize.x > iconMaxWidth:
+				for c in _channelButtons:
+					c.scale = Vector2.ONE * (iconMaxWidth / channelSize.x)
+			EventUiUtils.layoutHorizontal(_channelButtons, GameUtils.toNodeSpace(layoutChannel,
+				GameUtils.getWorldPosition(imgPanel)), minf(iconMaxWidth, channelSize.x) + margin)
+		onSelectChannel(shopData.getDefaultChannel())
+		imgPanel.visible = channels.size() > 1
+
+	func onSelectChannel(channel: int) -> void:
+		var info = null
+		for d in _channelsData:
+			if d.channel == channel:
+				info = d
+		if not info:
+			return
+		_pack = info.getMinPackForPrice(_price)
+		if not _pack:
+			return
+		(ui("_txtBuyPrice") as Label).text = _pack.getPriceText()
+		for b in _channelButtons:
+			b.setIsSelected(b.getChannel() == channel)
+		_refreshBonusToken()
+
+	## the event tokens of the pack's price (x the channel's token rate) and the gold of the pack
+	func _refreshBonusToken() -> void:
+		for t in _tokens:
+			if is_instance_valid(t):
+				t.queue_free()
+		_tokens = []
+		var rate := ShopModuleData.getInstance().getTokenRate(_pack.getChannel()) if _pack else 1.0
+		var tokens := Event15Popup.getListTokenEvent(_pack.getPrice())
+		var value := _pack.getValue()
+		tokens.append({"id": value["itemId"], "amount": value["amount"]})
+		var ignoreIds := [ItemConstants.ITEM_ID.MEMBER_SHIP_TOKEN]
+		var layoutBonus: Control = ui("_layoutBonusToken")
+		for token in tokens:
+			if int(token["id"]) == ItemConstants.ITEM_ID.EVENT_24_TICKET:
+				continue
+			var item := ItemCell.create()
+			item.scale = Vector2(0.8, 0.8)
+			var amount: float = token["amount"] if ignoreIds.has(token["id"]) else token["amount"] * rate
+			if token.has("icon"):
+				item.setIcon(token["icon"], 0.6, int(token.get("extraId", 0)))
+			else:
+				item.setID(int(token["id"]))
+			item.setAmount(floorf(amount))
+			item.setAlignVerticalCenter()
+			var txt: Control = item.getTxtAmount() if item.has_method("getTxtAmount") else null
+			if txt:
+				txt.position.y -= 12
+			_tokens.append(item)
+			layoutBonus.add_child(item)
+		layoutBonus.visible = _tokens.size() > 0
+		if _tokens.size() > 0:
+			var dx := minf(layoutBonus.size.x / tokens.size(), 70)
+			EventUiUtils.layoutHorizontal(_tokens, Vector2(layoutBonus.size.x * 0.5, layoutBonus.size.y * 0.65), dx)
 
 	func playCCSAnimBig() -> void: EventUiUtils.playTimeline(self, "Big")
 	func playCCSAnimSmall() -> void: EventUiUtils.playTimeline(self, "Small")

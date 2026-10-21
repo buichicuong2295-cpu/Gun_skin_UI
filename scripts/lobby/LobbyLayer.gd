@@ -135,6 +135,10 @@ func onTouchEndEvent(sender: Control) -> void:
 		MiniGameManager.getInstance().onBtnMiniGameClicked()
 	elif sender == ui("_btnWheel"):
 		onBtnWheelClicked()
+	elif sender == ui("_btnEarnGold") or sender == ui("_btnEarnGoldHide"):
+		onBtnBuyGoldClicked()
+	elif sender == ui("_btnEarnDiamond") or sender == ui("_btnEarnDiamondHide"):
+		onBtnBuyGemClicked()
 	elif sender is BaseButton and not _isMapSagaButton(sender):
 		PopupManager.showPopupUnavailable()
 
@@ -775,6 +779,14 @@ func _checkNotifyPersonalRecord() -> void:
 			noti.notify1stLogin()
 			dtime = 5.0
 		get_tree().create_timer(dtime).timeout.connect(_checkFuncsQueue))
+
+
+func onBtnBuyGoldClicked() -> void:
+	ShopModule.getInstance().openShop(ShopConstant.SHOP_TYPE.SHOP_GOLD)
+
+
+func onBtnBuyGemClicked() -> void:
+	ShopModule.getInstance().openShop(ShopConstant.SHOP_TYPE.SHOP_DIAMOND)
 
 
 ## onBtnMailboxClicked -> showInboxLayer

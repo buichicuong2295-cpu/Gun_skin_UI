@@ -55,6 +55,8 @@ func requestAfterLogin() -> void:
 	GiftVoucherManager.getInstance().getNetwork().sendInfoRequest()  # MemberShipNetworkHandler (membership info)
 	BlindBoxManager.getInstance().getNetwork().sendGetBlindBoxInfo()  # LoginManager (ItemsNetworkHandler)
 	RankingNewModule.getInstance().checkAndReqInfo()  # MenuLayer.reqFeaturesInfo
+	ShopModule.getInstance().reset()  # LoginManager (a new login: the shop caches start over)
+	ShopModule.getInstance().sendZaloPayPromoRequest()  # MenuLayer.reqFeaturesInfo
 	OfferNetworkManager.getInstance().sendOfferInfoRequest(OfferConstant.TYPE.MAIN_MENU)  # LoginManager (offers)
 	LobbyModule.getInstance().sendUpdateProfileUserInfo()
 	LobbyModule.getInstance().sendItemInfoRequest()

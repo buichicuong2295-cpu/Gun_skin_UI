@@ -7,12 +7,20 @@ extends Node
 const IID := ItemConstants.ITEM_ID
 
 var _fail := 0
+var _shots := ""
 
 
 func _check(name: String, ok: bool) -> void:
 	print(("PASS " if ok else "FAIL ") + name)
 	if not ok:
 		_fail += 1
+
+
+func _shot(name: String) -> void:
+	if _shots == "" or DisplayServer.get_name() == "headless":
+		return
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png(_shots.path_join(name + ".png"))
 
 
 func _lobby() -> LobbyLayer:
@@ -22,6 +30,8 @@ func _lobby() -> LobbyLayer:
 
 
 func run() -> int:
+	var args := OS.get_cmdline_user_args()
+	_shots = args[1] if args.size() > 1 else ""
 	var lm := LobbyModule.getInstance()
 	var me := lm.getMyUserInfo()
 	me["userId"] = 778000 + randi() % 1000
@@ -49,7 +59,19 @@ func run() -> int:
 	sm._pendingStreakUp = true
 	sm.getData().setCurrentStreak(sm.getData().getLastShownStreak() + 1)
 	UserData.setBoolFromKey(str(me["userId"]) + "_tips_pinball", false)
-	lobby = await _lobby()
+	# back from the room with items and an achievement
+	var fd := FreemodeData.getInstance()
+	fd.collectItem(IID.FREEZE, 3)
+	fd.collectItem(ItemConstants.ITEM_ID.GOLD, 5000)
+	fd.achievementFinished({"icon": "achievement_icon_1.png", "description": 5})
+	ScreenMgr.viewScreenById(ScreenMgr.SCREEN_ID.LOBBY)
+	await get_tree().create_timer(0.5).timeout
+	lobby = get_tree().current_scene as LobbyLayer
+	_check("achievement flies to the avatar", lobby.get_children().any(func(c): return c is GuiResultEndGame.AchieveItem))
+	_check("session data reset", fd.getCollectedItems().is_empty() and fd.getAllAchievementFinished().is_empty())
+	await get_tree().create_timer(0.3).timeout
+	await _shot("lobby_items_back")
+	await get_tree().create_timer(1.3).timeout
 	scene = get_tree().current_scene
 	var up := scene.get_node_or_null("StreakUpPopup")
 	_check("later enter: streak up popup", up != null)

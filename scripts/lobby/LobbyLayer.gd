@@ -389,13 +389,103 @@ func checkAndAddIconMedalShopSale() -> void:
 				checkAndAddIconMedalShopSale())
 
 
+# ──────────────────────── Items / achievements back from the room (MenuLayer checkItemCollected / checkAchievedAchievement) ────────────────────────
+
+## items: [{id, amount}] collected in the room: each (not gold, not card chests; exp / ranking points only > 10000)
+## bursts from the play button and flies to its button, one after another
+func checkItemCollected(items: Array) -> void:
+	var delay := 0.0
+	var fromPos := GameUtils.getWorldPosition(ui("_imgPlay"))
+	for item in items:
+		if item == null:
+			continue
+		var itemID := int(item.get("id", 0))
+		var itemAmount := float(item.get("amount", 0))
+		var IID := ItemConstants.ITEM_ID
+		var canCollect := ItemsManager.getInstance().getItemCategory(itemID) != ItemConstants.CATEGORY.CARD_CHEST 			and itemID != IID.GOLD and itemAmount > 0
+		if itemID in [IID.RANKING_POINT, IID.EXP, IID.EXP_BONUS]:
+			canCollect = itemAmount > 10000
+		if canCollect:
+			var des := _getItemDesNode(itemID)
+			if des:
+				GameUtils.collectItem(itemID, itemAmount, fromPos, des, self, delay)
+			delay += maxf(minf(itemAmount, 50) / 50.0 * 1.6, 0.5)
+
+
+## _getItemDesNode: where an item flies (currencies, the event of a token, else the inventory)
+func _getItemDesNode(itemID: int) -> CanvasItem:
+	var IID := ItemConstants.ITEM_ID
+	var EID := EventConstant.EVENT_ID
+	var eventOf := {IID.EVT04_TOKEN: EID.EVENT_04, IID.EVT06_TOKEN: EID.EVENT_06, IID.EVT12_TOKEN: EID.EVENT_12,
+		IID.EVENT08_TOKEN: EID.EVENT_08, IID.EVENT14_TOKEN: EID.EVENT_14, IID.EVENT_21_TOKEN: EID.EVENT_21,
+		IID.EVENT20_GIFT_TICKET: EID.EVENT_20, IID.EVENT_27_TOKEN: EID.EVENT_27, IID.EVENT_32_TOKEN: EID.EVENT_27,
+		IID.EVENT_28_TOKEN: EID.EVENT_28, IID.EVENT_34_TOKEN: EID.EVENT_34, IID.EVENT_35_TOKEN: EID.EVENT_35,
+		IID.EVENT_30_TOKEN: EID.EVENT_30, IID.EVENT_33_TOKEN: EID.EVENT_33}
+	var inventory: CanvasItem = ui("_btnInventory")
+	match itemID:
+		IID.GOLD:
+			return ui("_imgIconGold")
+		IID.GEM:
+			return ui("_imgIconDiamond")
+		IID.MEDAL:
+			return ui("_imgIconShell")
+		IID.EXP, IID.RANKING_POINT, IID.EXP_BONUS:
+			var e34 = _eventMenu.getEventItem(EID.EVENT_34) if _eventMenu else null  # Event34 uses EXP as its token
+			if e34:
+				return e34
+			return ui("_layoutOffer1").get_node_or_null("_iconRanking") as CanvasItem
+		IID.EVENT16_FRUIT_BASKET:
+			return ui("_btnMail")
+		IID.ENDLESS_BOSS_FLAME, IID.ENDLESS_BOSS_PEARL, IID.ENDLESS_BOSS_ENERGY, IID.NOC_INDEX_CANDLE:
+			return ui("_btnMinigame")
+		# TODO(GĐ4): GUILD_LEAGUE_SCORE -> the guild button, MEMBER_SHIP_TOKEN -> the membership tag (UserNodeInfo)
+	if eventOf.has(itemID):
+		var n = _eventMenu.getEventItem(eventOf[itemID]) if _eventMenu else null
+		return n if n else inventory
+	return inventory
+
+
+## achievements finished in the room: each icon rises from the play button then flies (shrinking) into my avatar,
+## which pulses
+func checkAchievedAchievement(achievements: Array) -> void:
+	if achievements.is_empty():
+		return
+	var fromPos := _centreOf(ui("_imgPlay"))
+	var nodeDes: Control = ui("_imgAvatar")
+	var toPos := _centreOf(nodeDes)
+	var currentScale := nodeDes.scale
+	for i in achievements.size():
+		var a := GuiResultEndGame.AchieveItem.new(achievements[i])
+		a.onlyIcon()
+		a.z_index = 50
+		add_child(a)
+		a.position = fromPos
+		var t := a.create_tween()
+		t.tween_interval(i * 0.1)
+		t.tween_property(a, "position", fromPos - Vector2(0, 50), 0.3)
+		t.tween_property(a, "position", toPos, 0.7)
+		t.parallel().tween_property(a, "scale", Vector2.ONE * 0.5, 0.7)
+		t.tween_callback(func():
+			nodeDes.pivot_offset = nodeDes.size * 0.5
+			var p := nodeDes.create_tween()
+			p.tween_property(nodeDes, "scale", currentScale * 1.2, 0.2)
+			p.tween_property(nodeDes, "scale", currentScale, 0.2))
+		t.tween_callback(a.queue_free)
+
+
+## a node's centre in this layer's coordinates
+func _centreOf(n: Control) -> Vector2:
+	return get_global_transform_with_canvas().affine_inverse() * (n.get_global_transform_with_canvas() * (n.size * 0.5))
+
+
 # ──────────────────────── Lobby popup queue (MenuLayer checkPopups / _addFuncToQueue / _checkFuncsQueue) ────────────────────────
 # Each queued popup calls _checkFuncsQueue when it closes, so they come one after another. At most N_AUTO_POPUP counted
 # entries (skipCnt ones are not counted). The first lobby enter after login runs the full list (checkPopups), later
 # enters only the feature unlock / streak up / coupon / pinball tip ones (_processCheckPopups).
 
 const N_AUTO_POPUP := 5  # GAME_CONFIG.N_AUTO_POPUP
-const POPUP_ID := {OFFER = 1, EVT25 = 11, CHECKIN = 18, RECOMMEND_UPDATE = 19, OFFER_FIRST_PAY = 23, CHANGELOG = 25}  # CONSTANTS.POPUP_ID
+const POPUP_ID := {OFFER = 1, EVT25 = 11, CHECKIN = 18, RECOMMEND_UPDATE = 19, OFFER_FIRST_PAY = 23, CHANGELOG = 25,
+	POPUP_EVENT = "POPUP_EVENT"}  # CONSTANTS.POPUP_ID
 
 var _funcsQueue: Array = []  # Callable
 var _funcQueueCnt := 0
@@ -438,13 +528,14 @@ func _processCheckPopups() -> void:
 
 ## checkPopups: the first enter after login (0.5 s after the lobby shows)
 ## TODO(GĐ4): recommend update (native), ZaloPay event, warning message (PopupInstruction), replace items, offers /
-## first pay offer (offer session), events banner (EventPopupBanner), guild popups, expired VIP coupon,
+## first pay offer (offer session), guild popups, expired VIP coupon,
 ## feature unlocked, claim VIP coupon
 func checkPopups() -> void:
 	get_tree().create_timer(0.5).timeout.connect(func():
 		if not is_instance_valid(self) or not is_inside_tree():
 			return
 		_checkChangelogPopup()
+		_checkEventsPopup()
 		_checkEvent25Popup()
 		_checkCheckInPopup()
 		_checkExpiredItems()
@@ -462,6 +553,15 @@ func _checkChangelogPopup() -> void:
 		_addFuncToQueue(func():
 			PopupManager.markPopup(POPUP_ID.CHANGELOG)
 			MailModule.getInstance().showChangelogPopup(_checkFuncsQueue))
+
+
+## _checkEventsPopup: the running events' banners (a banner's "play" opens its event and ends the queue, as in JS)
+func _checkEventsPopup() -> void:
+	if EventPopupBanner.getListEventAvailable().size() > 0 and PopupManager.canPopup(POPUP_ID.POPUP_EVENT):
+		_addFuncToQueue(func():
+			PopupManager.markPopup(POPUP_ID.POPUP_EVENT)
+			if EventPopupBanner.showPopup(_checkFuncsQueue, "lobby") == null:
+				_checkFuncsQueue())
 
 
 func _checkEvent25Popup() -> void:
@@ -1322,6 +1422,14 @@ func _onEnterTransitionDidFinishEvents() -> void:
 	checkUnlockFeature()
 	playMusic()
 	checkAndAddIconMedalShopSale()
+	# back from the room: the achievements fly to my avatar, the collected items to their buttons; then the session is over
+	var fd := FreemodeData.getInstance()
+	checkAchievedAchievement(fd.getAllAchievementFinished().duplicate())
+	var collected := fd.getCollectedItems().duplicate(true)
+	get_tree().create_timer(0.2).timeout.connect(func():
+		if is_instance_valid(self) and is_inside_tree():
+			checkItemCollected(collected))
+	fd.resetSessionData()
 	loadEvents()
 	EventActiveListNetworkHandler.getInstance().refreshOnLobbyEnter()
 	# isNewAccount / in the tutorial: JS continues the tutorial instead (TODO(GĐ4): the tutorial flow is not ported)

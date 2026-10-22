@@ -4,7 +4,8 @@
 ## CDN cache, then the engine restarts (ZpsPlatform.reset_engine) so res:// reads the new files.
 ## Skipped (straight to the game) on desktop / editor, on an engine without the ZPS res:// overlay (a downloaded file
 ## would never be read) and without a seed res://version.manifest (zunner build-godot writes it, with cdn_base_url).
-## An error: ScreenUpdateAssets.onUpdateError "check_network_and_try_again"; Retry runs it again (m3), Exit quits.
+## No remote version.manifest (not published / no network): the game goes on with its own content. An error while
+## downloading: ScreenUpdateAssets.onUpdateError "check_network_and_try_again"; Retry runs it again (m3), Exit quits.
 class_name CdnUpdate
 extends RefCounted
 
@@ -54,13 +55,21 @@ static func run(done: Callable) -> void:
 			zps.reset_engine()
 		else:
 			done.call())
-	updater.update_failed.connect(func(reason: String): _onFailed(updater, scene, reason))
+	updater.update_failed.connect(func(reason: String): _onFailed(updater, scene, reason, done))
 	updater.start()
 
 
-static func _onFailed(updater: CdnUpdater, scene: LoaderScene, reason: String) -> void:
+static func _onFailed(updater: CdnUpdater, scene: LoaderScene, reason: String, done: Callable) -> void:
 	push_warning("%s failed: %s" % [LOGTAG, reason])
+	if reason.begins_with("version:"):
+		# no remote version.manifest (this build's CDN not published yet: 404, or no network): nothing was downloaded,
+		# the app's own content is consistent -> the game goes on (a blocking popup here locked everyone out)
+		print(LOGTAG, " no remote version (%s): play with the built-in content" % reason)
+		done.call()
+		return
 	var msg := Localization.text("lang_update_failed") + "\n" + Localization.text("check_network_and_try_again")
+	if not GC.isLive():
+		msg += "\n(" + reason + ")"
 	PopupManager.showPopupConfirm("CdnUpdateError", msg, "",
 		func():
 			updater.reset()

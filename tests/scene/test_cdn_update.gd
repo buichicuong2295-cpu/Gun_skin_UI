@@ -118,6 +118,11 @@ func run() -> int:
 	r = await _run(_updater(seedV, seedP, remoteV, remoteP, dl))
 	_check("a file failing: update_failed (%s)" % [r], r[0] == "failed" and str(r[1]).begins_with("download:"))
 
+	# no remote version.manifest (CDN not published: 404): the game goes on, no blocking popup
+	var went := [false]
+	CdnUpdate._onFailed(null, null, "version:fetch_failed", func(): went[0] = true)
+	_check("remote version.manifest missing: the game goes on", went[0])
+
 	# the loading screen in CDN mode
 	var scene := LoaderScene.new()
 	scene.cdnMode = true

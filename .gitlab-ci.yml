@@ -205,7 +205,7 @@ ipa-build:
     ./tools/ci/set_server_env.sh $ENVIRONMENT $BUILD_FOLDER_CLI ios
     zunner build-godot -p ios -cf $BUILD_FOLDER_CLI/ios
   tags:
-    - zunner_ios
+    - cocos_lib # macOS runner whose zunner has build-godot (like the m3 Godot client; zunner_ios only builds Cocos)
   rules:
     - if: '$TRIGGER_SOURCE == "cli" && $BUILD_TYPE == "ipa" && $BUILD_FOLDER_CLI != ""'
       when: always

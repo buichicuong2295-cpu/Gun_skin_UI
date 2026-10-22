@@ -1,7 +1,7 @@
 #!/bin/sh
 # generate_ipa_pipeline.sh <live|sandbox|dev>
 # Port of client_master/scripts/generate_ipa_pipeline.sh: one manual IPA (TestFlight) job per .build/<folder>/ios
-# that has a team (zunner build-godot -p ios on the zunner_ios runner).
+# that has a team (zunner build-godot -p ios on the cocos_lib macOS runner).
 cat <<EOL >ipa-pipeline-$1.yml
 workflow:
   rules:
@@ -33,7 +33,7 @@ default:
   when: manual
   allow_failure: true
   tags:
-    - zunner_ios
+    - cocos_lib # macOS runner whose zunner has build-godot (like the m3 Godot client; runner_ios / zunner_ios only builds Cocos)
 EOL
 
 found=0

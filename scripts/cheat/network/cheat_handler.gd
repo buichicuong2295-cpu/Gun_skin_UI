@@ -76,7 +76,7 @@ func debounceLogout(debounceSeconds: float) -> void:
 ## NetworkConnector.disconnect + LoginManager.connectAndLogin (same user)
 func _reconnect() -> void:
 	Net.disconnectServer()
-	LoginManager.loginWithID(UserData.currentUserId)
+	LoginManager.getInstance().connectAndLogin()  # the same session (ID or social)
 
 
 ## CheatResponse.js

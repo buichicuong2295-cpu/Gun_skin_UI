@@ -1,6 +1,8 @@
 ## LoginScene — ported from src/login/view/LoginScene.js (LoginScene + LoginLayer)
 ## Loading background (cover), black 50% layer and the login layout (hidden until popupLogin), ID login on non-live
-## servers (opened right away on local). Facebook / Google need the SDK plugins (GĐ6): "not available" for now.
+## servers (opened right away on local). Facebook / Google: LoginManager.loginFacebook / loginGoogle (SocialLogin, the
+## GodotFacebook / zps_firebase plugins); without the plugin (desktop / editor) the button says "not available".
+## The first LOGIN screen of the app runs LoginManager.start (autoLogin: the cached session key, else the popup).
 class_name LoginScene
 extends Control
 
@@ -45,8 +47,8 @@ func _initCCS() -> void:
 	UIUtils.loadTexture(_ccs.ui("_imgTitle"), "title_dang_nhap.png")
 	(_ccs.ui("_txtFacebook") as Label).text = Localization.text("TXT_FACEBOOK")
 	(_ccs.ui("_txtGoogle") as Label).text = Localization.text("TXT_GOOGLE")
-	(_ccs.ui("_btnFacebook") as BaseButton).pressed.connect(_onBtnSocialClicked)
-	(_ccs.ui("_btnGoogle") as BaseButton).pressed.connect(_onBtnSocialClicked)
+	(_ccs.ui("_btnFacebook") as BaseButton).pressed.connect(_onBtnFacebookClicked)
+	(_ccs.ui("_btnGoogle") as BaseButton).pressed.connect(_onBtnGoogleClicked)
 	(_ccs.ui("_btnIDLogin") as BaseButton).pressed.connect(_popupIDLogin)
 	# not RU: no OK / VK buttons, Facebook + Google moved to 45% of the popup height
 	_ccs.ui("_btnOK").visible = false
@@ -63,18 +65,35 @@ func _initPopupLayer() -> void:
 	add_child(_popupLayer)
 
 
+## _initByServer + LoginManager.start (JS: ScreenMgr LOGIN -> autoLogin when not local; _initDelegate setLoginLayer)
 func _initByServer() -> void:
+	LoginManager.getInstance().setLoginLayer(self)
 	if GC.isLive():
 		_ccs.ui("_btnIDLogin").visible = false
-		popupLogin()
 	elif GC.isLocal():
 		initLocalLogin()
-	else:
+		return
+	if not LoginManager.getInstance().start():
 		popupLogin()
 
 
-func _onBtnSocialClicked() -> void:
-	PopupManager.showPopupUnavailable()
+func _exit_tree() -> void:
+	if LoginManager.getInstance().getLoginLayer() == self:
+		LoginManager.getInstance().setLoginLayer(null)
+
+
+func _onBtnFacebookClicked() -> void:
+	if not SocialLogin.getInstance().hasFacebook():
+		PopupManager.showPopupUnavailable()
+		return
+	LoginManager.getInstance().loginFacebook()
+
+
+func _onBtnGoogleClicked() -> void:
+	if not SocialLogin.getInstance().hasGoogle():
+		PopupManager.showPopupUnavailable()
+		return
+	LoginManager.getInstance().loginGoogle()
 
 
 func _popupIDLogin() -> void:

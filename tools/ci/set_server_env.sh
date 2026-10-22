@@ -44,6 +44,9 @@ cat config_env.json
 #   .godot/ on the runner; locally we keep .godot/ so the editor and the tests don't reimport everything)
 PYTHON=python3; command -v python3 >/dev/null 2>&1 || PYTHON=python
 "$PYTHON" "$(dirname "$0")/patch_project_godot.py" "$CONFIG_FILE"
+# social login plugins: this build folder's Facebook app id / token, google-services.json, GoogleService-Info.plist and
+# iOS Google client (addons/GodotFacebook/export.cfg, addons/zps_firebase/export.cfg)
+"$PYTHON" "$(dirname "$0")/set_social_config.py" "$BUILD_FOLDER_NAME" "$OS_NAME"
 
 # Git LFS: the pipeline's images / sounds / fonts (assets/common, assets/markets) are LFS objects. A runner without
 # git-lfs checks out pointer files: Godot imports no texture and the build shows the layouts without any image.

@@ -154,7 +154,7 @@ func connectServer(ip: String, port: int) -> void:
 
 func _reconnect() -> void:
 	Net.disconnectServer()
-	LoginManager.loginWithID(UserData.currentUserId)
+	LoginManager.getInstance().connectAndLogin()  # the same session (ID or social)
 
 
 func changeCountry(languageType: int) -> void:

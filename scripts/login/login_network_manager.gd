@@ -8,7 +8,7 @@ const RETURN_CODE_SUCCESS := 0
 static var _inst: LoginNetworkManager = null
 
 var userID := 0
-var sessionKey := ""
+var sessionKey := ""  # the session key of the last LOGIN request (LoginData), read by the guild web view
 
 
 static func getInstance() -> LoginNetworkManager:
@@ -17,10 +17,10 @@ static func getInstance() -> LoginNetworkManager:
 	return _inst
 
 
-## LoginManager.loginWithID
+## LoginManager.loginWithID (LoginData cleared, test user id)
 func loginWithID(id: int) -> void:
-	userID = id
-	sessionKey = ""
+	LoginData.getInstance().clear()
+	LoginData.getInstance().setUserID(id)
 	connectAndLogin()
 
 
@@ -70,6 +70,15 @@ func onHandshakeResponse(_response: InPacket) -> void:
 
 
 func sendLoginRequest() -> void:
+	sendPacket(buildLoginRequest())
+	addTimeout(PacketId.LOGIN, func(): callDelegates(&"onLoginFailed", "Login request timeout"))
+
+
+## the LOGIN request of sendLoginRequest, from LoginData (session key of the social / cached login, test user id)
+func buildLoginRequest() -> LoginPackets.LoginRequest:
+	var data := LoginData.getInstance()
+	sessionKey = data.getSessionKey()
+	userID = data.getUserID()
 	var request := LoginPackets.LoginRequest.new()
 	request.sessionKey = sessionKey
 	request.gameId = ""
@@ -84,9 +93,9 @@ func sendLoginRequest() -> void:
 	request.packageName = GC.MARKET["packageName"]
 	request.xorDecodeSS = 382 if OS.has_feature("web") else 0
 	request.gameVersion = GC.getClientVersion()
+	request.isGuest = data.isGuest()
 	request.userID = userID
-	sendPacket(request)
-	addTimeout(PacketId.LOGIN, func(): callDelegates(&"onLoginFailed", "Login request timeout"))
+	return request
 
 
 func onLoginResponse(response: InPacket) -> void:
@@ -94,6 +103,7 @@ func onLoginResponse(response: InPacket) -> void:
 	if response.getError() == RETURN_CODE_SUCCESS:
 		Net.setIsLoggedIn(true)
 		Net.serverInfo.resetIndex()
+		LoginData.getInstance().cache()
 		callDelegates(&"onLoginResponse", response)
 	else:
 		callDelegates(&"onLoginFailed", "Login error %d" % response.getError())

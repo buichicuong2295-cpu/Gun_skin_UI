@@ -1,0 +1,25 @@
+[config]
+name="zps_firebase"
+binary="zps_firebase.xcframework"
+
+initialization="firebase_plugin_init"
+deinitialization="firebase_plugin_deinit"
+
+# Both Firebase and GoogleSignIn ship Swift modules.
+use_swift_runtime=true
+
+[dependencies]
+linked=[]
+# Firebase + GoogleSignIn SDKs are NOT bundled here — they are added as SPM
+# packages to the exported app's xcodeproj at Godot export time. See
+# IosExportPlugin._end_generate_apple_embedded_project() in addon/src/ZpsFirebasePlugin.gd.
+embedded=[]
+system=[]
+
+capabilities=[]
+
+files=[]
+
+linker_flags=[]
+
+[plist]

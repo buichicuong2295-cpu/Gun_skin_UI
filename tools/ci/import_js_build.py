@@ -149,6 +149,8 @@ def import_ios(name):
         "changelog": "Godot build " + name,
         "market": market,
         "country": market,
+        # Facebook app id / token + Google iOS client (tools/ci/set_social_config.py -> the plugins' export.cfg)
+        "social": cfg.get("social", {}),
     }
     dump(out, os.path.join(dst, "config.json"))
     dump({"ios": ver, "message": "Godot build " + name}, os.path.join(dst, "version.json"))

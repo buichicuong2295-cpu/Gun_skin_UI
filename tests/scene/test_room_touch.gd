@@ -244,5 +244,7 @@ func _orbitAcrossTable() -> int:
 
 func _fishData(hordeId: int, fishId: int, orbitId: int, along: float) -> Dictionary:
 	var n := OrbitConfig.getOrbitById(orbitId).size()
-	return {"hordeId": hordeId, "fishId": fishId, "orbitId": orbitId, "appearSecond": -n / 60.0 * along,
+	# `along` of the path from now (the room clock runs on: a fish past its path end is removed, as in the JS)
+	var now: float = RoomScene.instance.fishManager.currentTime if RoomScene.instance else 0.0
+	return {"hordeId": hordeId, "fishId": fishId, "orbitId": orbitId, "appearSecond": now - n / 60.0 * along,
 		"transform": {"transformType": 0, "angle": 0.0, "translate": Vector2.ZERO, "center": 0, "params": []}}

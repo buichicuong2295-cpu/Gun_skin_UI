@@ -32,17 +32,17 @@ func _addSprite() -> void:
 	_cfg = CONFIG.get(skin, CONFIG[JackpotInfo.SKIN.DRAGON])
 	_shadow = Sprite2D.new()
 	_shadow.visible = false
-	_nodeJackpot.add_child(_shadow)
+	CCZOrder.addChild(_nodeJackpot, _shadow, -1)
 	_sprite = Sprite2D.new()
 	_sprite.name = "_sprite"
-	_nodeJackpot.add_child(_sprite)
+	CCZOrder.addChild(_nodeJackpot, _sprite, 0)
 	_spine = SpineUtils.createFromAtlas(_cfg["spine"])
 	if _spine:
 		_spine.name = "_spine"
-		_nodeJackpot.add_child(_spine)
+		CCZOrder.addChild(_nodeJackpot, _spine, 0)
 		_spine.get_animation_state().set_animation("idle", true, 0)
 		_spine.animation_completed.connect(_onSpineCompleted)
-	_nodeJackpot.move_child(_imgBoard, -1)
+	CCZOrder.setLocalZOrder(_imgBoard, 1)  # _initSpine: _imgBoard.setLocalZOrder(1)
 
 
 ## _adjust (Dragon / Lion / Turtle): board picture and places, the spine size
@@ -150,7 +150,7 @@ func createBubble() -> void:
 	_bubble = Sprite2D.new()
 	_bubble.name = "bubble_jackpot"
 	_bubble.texture = ResMgr.getFrame("room_Bubble2.png")
-	_nodeJackpot.add_child(_bubble)
+	CCZOrder.addChild(_nodeJackpot, _bubble, 0)  # under the board (z 1)
 	var target: float = _cfg["size"] * float(_cfg["scale"])
 	var s := target / _bubble.texture.get_size().x if _bubble.texture else 1.0
 	_bubble.scale = Vector2.ONE * s

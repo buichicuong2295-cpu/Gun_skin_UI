@@ -53,7 +53,7 @@ func run() -> int:
 		b.setReward(98765432)
 		b.show_board(0.6)
 		await get_tree().create_timer(0.5).timeout
-		var reward: Label = b._roles["_textReward"].get_child(0)
+		var reward: Label = b.rewardLabel()
 		_check("%s reward text" % n, reward.text == "98,765,432")
 		if shots != "":
 			await RenderingServer.frame_post_draw

@@ -65,6 +65,7 @@ func run() -> int:
 	_check("cat gold", room.myGun.userInfo["gold"] >= g1 + 300)
 	await get_tree().create_timer(3.8).timeout  # board at 1.2 s, flights from +0.4 s every 1 s
 	_check("stunned fish caught", room.fishManager.getFishByHordeId(2310) == null and room.fishManager.getFishByHordeId(2311) == null)
+	_check("caught cat freed after its catch effect", not is_instance_valid(cat))
 	await get_tree().create_timer(0.8).timeout
 	var left := room.fishManager.getFishByHordeId(2312)
 	_check("the ray raised its shield", room.fishManager.getFishByHordeId(2313).hasShield())

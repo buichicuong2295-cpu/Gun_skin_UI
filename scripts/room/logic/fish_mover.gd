@@ -66,8 +66,10 @@ func setPath(path: PackedVector2Array, moved_time: float, current_time: float) -
 
 ## Fish.updateClock — returns false when the fish just finished its path
 func updateClock(current_time: float) -> bool:
-	if isMovingDone or isDead:
+	if isDead:
 		return true
+	if isMovingDone:  # JS RoomScene removes every isMovingDone fish (an empty path / one already done too)
+		return false
 	movingTime = current_time - appearTime
 	if movingTime < movingTimeEst:
 		var n := listPoints.size()

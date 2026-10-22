@@ -3,6 +3,7 @@ class_name SpineUtils
 extends RefCounted
 
 static var _multiply_mat: ShaderMaterial = null
+static var _screen_mat: CanvasItemMaterial = null
 ## skeleton data shared by every SpineSprite of the same files (fish spawn all the time)
 static var _dataCache: Dictionary = {}
 
@@ -20,6 +21,7 @@ static func create(atlas_path: String, skeleton_path: String) -> SpineSprite:
 	var sp := SpineSprite.new()
 	sp.skeleton_data_res = data
 	sp.multiply_material = _get_multiply_material()
+	sp.screen_material = _get_screen_material()
 	return sp
 
 ## UIUtils.createSpine(atlasFile): skeleton next to the atlas (<name>.spine-json from build_assets)
@@ -40,3 +42,12 @@ static func _get_multiply_material() -> ShaderMaterial:
 		_multiply_mat = ShaderMaterial.new()
 		_multiply_mat.shader = load("res://shaders/spine_multiply.gdshader")
 	return _multiply_mat
+
+
+## "screen" blend slots render black with the default material (gl_compatibility); Cocos screen
+## (ONE, ONE_MINUS_SRC_COLOR) is close to additive: lights / glows of jackpots, wings, gun skins, VIP avatars
+static func _get_screen_material() -> CanvasItemMaterial:
+	if _screen_mat == null:
+		_screen_mat = CanvasItemMaterial.new()
+		_screen_mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	return _screen_mat

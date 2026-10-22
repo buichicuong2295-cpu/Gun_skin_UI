@@ -70,7 +70,7 @@ func _initSprite() -> void:
 		_imgUserBubble = r.get_node("_imgBoard/_imgUserBubble")
 		_txtNumUser = r.get_node("_imgBoard/_imgUserBubble/_txtNumUser")
 		_nodePlayerAvatar = r.get_node("_imgBoard/_nodePlayerAvatar")
-		_imgBoard.z_index = 1  # setLocalZOrder(1): above the spines
+		CCZOrder.setLocalZOrder(_imgBoard, 1)  # setLocalZOrder(1): above the gacha spine / board
 		_initSpineGacha()
 		_gachaBoard = MegalotGachaBoard.new(r.get_node("_gachaBoard"))
 		_gachaBoard.setVisible(false)
@@ -216,7 +216,7 @@ func onUpdateGold(info: Dictionary) -> void:
 func onGacha(info: Dictionary, winnerId: int, callback: Callable) -> void:
 	isDead = true
 	blockMove = true
-	z_index = 1000
+	z_index = 1100  # in the game frame (-100): over the room but the result / broadcast
 	_imgBoard.visible = false
 	_imgUserBubble.visible = false
 	spriteFish.visible = false
@@ -368,7 +368,7 @@ func _tickSwapAvatar() -> void:
 ## the slots go right to left (x = -i * spacing), a later slot over the earlier ones (zOrder i + 1)
 func _placeAvatar(a: Avatar, index: int) -> void:
 	a.position = Vector2(-index * PLAYER_AVATAR_SPACING, 0)
-	a.z_index = index + 1
+	CCZOrder.setLocalZOrder(a, index + 1)
 
 
 func _ensureMePlayerAvatar() -> void:
@@ -388,7 +388,7 @@ func _ensureMePlayerAvatar() -> void:
 	a.adaptWithSize(PLAYER_AVATAR_SIZE, PLAYER_AVATAR_SIZE)
 	a.setUserID(RoomModule.getInstance().myUserId, true)
 	_placeAvatar(a, meIndex)
-	_nodePlayerAvatar.add_child(a)
+	CCZOrder.addChild(_nodePlayerAvatar, a, CCZOrder.getLocalZOrder(a))
 	_mePlayerAvatar = a
 	_mePlayerAvatarBaseScale = a.scale.x
 
@@ -449,7 +449,7 @@ func _addPlayerAvatar(index: int) -> void:
 	a.updateAvatar(_pickUniqueRandomAvatarUrl(_nodePlayerAvatar.get_children()))
 	a.modulate.a = 0
 	a.create_tween().tween_property(a, "modulate:a", 1.0, 0.2)
-	_nodePlayerAvatar.add_child(a)
+	CCZOrder.addChild(_nodePlayerAvatar, a, CCZOrder.getLocalZOrder(a))
 
 
 func _swapPlayerAvatar(a: Avatar) -> void:

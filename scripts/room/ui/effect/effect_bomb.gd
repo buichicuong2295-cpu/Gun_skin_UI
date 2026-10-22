@@ -43,8 +43,7 @@ func playFireEffectX5(cannon: GuiUserInRoom, pos: Vector2, delay: float) -> void
 func _aimAnim(cannon: GuiUserInRoom, then: Callable, onSeat: Callable, delay: float) -> void:
 	var s := Sprite2D.new()
 	s.name = "spriteAnim"
-	s.z_index = 10
-	cannon.add_child(s)
+	CCZOrder.addChild(cannon, s, 1000)  # m_pcanon.addChild(spriteAnim, 1000)
 	s.position = UIUtils.cocosToLocal(cannon, cannon.imageAvatar.size * 0.5)  # avatar.getPosition() in the seat
 	FrameAnim.play(s, FrameAnim.names("snipe_A_", 28, 2, 5), 0.05, 1, func():
 		var t := create_tween()
@@ -77,8 +76,7 @@ func _endBombMove(src: Node2D, at: Vector2, layer: Node) -> void:
 	var mark := Sprite2D.new()
 	mark.name = "spriteAnim"
 	mark.position = at
-	mark.z_index = 10
-	layer.add_child(mark)
+	CCZOrder.addChild(layer, mark, 1000)  # effectLayer.addChild(spriteAnim, 1000)
 	FrameAnim.play(mark, FrameAnim.names("snipe_idle_point_B_", 47, 2, 5, 1), 0.05, 1, func():
 		var t := create_tween()
 		t.tween_interval(0.3)
@@ -98,7 +96,7 @@ func _endRemoveBombTarget(mark: Sprite2D) -> void:
 	aura.texture = load(Res.bom_aura_png)
 	aura.position = mark.position
 	aura.scale = Vector2.ONE * 2
-	layer.add_child(aura)
+	CCZOrder.addChild(layer, aura, 0)  # effectLayer.addChild(bomb_aura): under the z 1000 parts of the seat
 	if isMe and not sendUseBomb:
 		sendUseBomb = true
 		RoomModule.getInstance().cmdSendIngameBombExplode(itemID, room.fishManager.getListFishForBomb())

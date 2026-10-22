@@ -60,15 +60,15 @@ func _addSprite() -> void:
 	_shadow.position = Vector2(0, 35 if _myRotation != 0 else -35)  # (0, -35) / (0, 35) Cocos
 	_shadow.rotation_degrees = _myRotation
 	_shadow.visible = false
-	_nodeJackpot.add_child(_shadow)
+	CCZOrder.addChild(_nodeJackpot, _shadow, -1)
 	_sprite = Sprite2D.new()
 	_sprite.name = "_sprite"
 	_sprite.texture = frame0
 	_sprite.rotation_degrees = _myRotation
 	_sprite.scale = Vector2.ONE * _spriteScale
-	_nodeJackpot.add_child(_sprite)
+	CCZOrder.addChild(_nodeJackpot, _sprite, 0)
 	var h := frame0.get_size().y if frame0 else 200.0
-	_nodeJackpot.move_child(_imgBoard, -1)  # z 1
+	CCZOrder.setLocalZOrder(_imgBoard, 1)  # _initCCS: _imgBoard.setLocalZOrder(1)
 	UIUtils.setCocosPosition(_imgBoard, Vector2(0, h * 0.4 * _spriteScale))
 	_minX = h * 0.5 * _spriteScale
 	_maxX = RoomUtil.WIN_SIZE.x - _minX
@@ -141,7 +141,8 @@ func showSpriteHongTam(value: bool, _touchPoint = null, _s: float = 1.0) -> void
 		spriteHongTam.texture = ResMgr.getFrame("common_icon_HongTam.png")
 		spriteHongTam.scale = Vector2.ONE * 0.8
 		spriteHongTam.position = _sprite.position
-		_nodeJackpot.add_child(spriteHongTam)
+		# Jackpot.addChild(spriteHongTam, 1): over the whole _nodeJackpot -> here after its board (z 1), under the flash
+		CCZOrder.addChild(_nodeJackpot, spriteHongTam, 1)
 		var spin := spriteHongTam.create_tween().set_loops()
 		spin.tween_property(spriteHongTam, "rotation_degrees", 180.0, 2.0).as_relative()
 		var pulse := spriteHongTam.create_tween().set_loops()
@@ -352,7 +353,7 @@ func createBubble() -> void:
 	_bubble = Sprite2D.new()
 	_bubble.name = "bubble_jackpot"
 	_bubble.texture = ResMgr.getFrame("room_Bubble2.png")
-	_nodeJackpot.add_child(_bubble)
+	CCZOrder.addChild(_nodeJackpot, _bubble, 0)  # getNodeJackpot().addChild(bubble): under the board (z 1)
 	var target := maxf(_sprite.texture.get_size().y * _sprite.scale.y, _sprite.texture.get_size().x * _sprite.scale.x) if _sprite.texture else 200.0
 	var s := target / _bubble.texture.get_size().x if _bubble.texture else 1.0
 	_bubble.scale = Vector2.ONE * s
@@ -489,8 +490,7 @@ func electrocuted(color: Color) -> void:
 		var m := CanvasItemMaterial.new()
 		m.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
 		effectElectrocuted.material = m
-		effectElectrocuted.z_index = 100
-		_nodeJackpot.add_child(effectElectrocuted)
+		CCZOrder.addChild(_nodeJackpot, effectElectrocuted, 100)  # Jackpot.addChild(effectElectrocuted, 100)
 	effectElectrocuted.position = _sprite.position
 	if _electrocutedTween and _electrocutedTween.is_valid():
 		_electrocutedTween.kill()

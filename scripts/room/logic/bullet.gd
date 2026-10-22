@@ -44,6 +44,13 @@ func setup(gun_id: int, user_id: int, from: Vector2, target: Vector2, room_scale
 	userId = user_id
 	var m := Fish.getBulletMeta(gun_id)
 	radius = m["radius"]
+	# a bullet from bulletPool: nobody's, not catchable, no bot, no piranha report until genBullet says so
+	id = -1
+	catchable = false
+	botId = 0
+	power = 0
+	isValid = true
+	onSendHit = Callable()
 	countBounce = 0
 	fromPiranha = false
 	fromElectricEel = false
@@ -56,11 +63,85 @@ func setup(gun_id: int, user_id: int, from: Vector2, target: Vector2, room_scale
 	isOut = false
 	setPos(from)
 	angle = atan2(target.y - posY, target.x - posX)
+	_ensureImage()
+	imageBullet.texture = Fish.loadFrame(m["sheet"], m["frame"])
+	imageBullet.scale = Vector2.ONE  # the piranha / eel / pegasus picture scale of the last life
+	_applyAnchor(imageBullet)
+	scale = Vector2.ONE * room_scale
+
+
+func _ensureImage() -> void:
 	if imageBullet == null:
 		imageBullet = Sprite2D.new()
-		add_child(imageBullet)
+		imageBullet.name = "imageBullet"
+		CCZOrder.addChild(self, imageBullet, 1)
+
+
+## the pooled bullet made when the room is entered (RoomModule.createPool: bulletPool.get(2))
+func prebuild(gun_id: int) -> void:
+	gunId = gun_id
+	var m := Fish.getBulletMeta(gun_id)
+	_ensureImage()
 	imageBullet.texture = Fish.loadFrame(m["sheet"], m["frame"])
-	scale = Vector2.ONE * room_scale
+	_applyAnchor(imageBullet)
+
+
+## bulletPool.put: resetPiranha / resetElectricEel / resetPegasus; in Godot also the speed up clone, the fox tails
+## (and their looping actions), the power up glow, the trail, the owner, the target and the piranha report
+func onRetain() -> void:
+	removeTrail()
+	typeTrail = -1
+	superModeId = 0
+	trailParent = null
+	toView = Callable()
+	var clone := get_node_or_null("bulletClone")
+	if clone:
+		remove_child(clone)
+		clone.queue_free()
+	if imageBullet:
+		for n in [&"foxTrail_1", &"foxTrail_2"]:
+			var t := imageBullet.get_node_or_null(NodePath(n))
+			if t:
+				imageBullet.remove_child(t)
+				t.queue_free()
+		var glow := imageBullet.get_node_or_null("imagePowerup") as Sprite2D
+		if glow:
+			glow.visible = false
+		imageBullet.scale = Vector2.ONE
+	fromPiranha = false
+	fromElectricEel = false
+	fromPegasus = false
+	electricSkillInfo = null
+	fishTarget = null
+	hitIDs = []
+	onSendHit = Callable()
+	catchable = false
+	botId = 0
+	power = 0
+	id = -1
+	isOut = true
+	isValid = false
+	modulate = Color.WHITE
+	rotation = 0
+
+
+## Bullet.getAnchorPointByBulletType: Cocos anchor (y from the bottom) -> offset of the centred sprite
+static func getAnchorPointByBulletType(type: int) -> Vector2:
+	match type:
+		3: return Vector2(0.72, 0.52)
+		5: return Vector2(0.78, 0.5)
+		10: return Vector2(0.72, 0.47)
+		7: return Vector2(0.55, 0.52)
+		8, 9: return Vector2(0.55, 0.54)
+	return Vector2(0.55, 0.5)
+
+
+func _applyAnchor(sp: Sprite2D) -> void:
+	if sp == null or sp.texture == null:
+		return
+	var a := getAnchorPointByBulletType(gunId)
+	var sz := sp.texture.get_size()
+	sp.offset = Vector2((0.5 - a.x) * sz.x, (a.y - 0.5) * sz.y)
 
 
 func setPos(p: Vector2) -> void:
@@ -98,6 +179,7 @@ func _setImage(frame: String) -> void:
 	if tex and imageBullet:
 		imageBullet.texture = tex
 		imageBullet.scale = Vector2.ONE * getScalePiranhaType(gunId)
+		_applyAnchor(imageBullet)
 
 
 ## Bullet.FoxTrailPos: per gun, the two fox tails swing between [0] <-> [1] and [2] <-> [3] (Cocos, imageBullet)
@@ -131,8 +213,7 @@ func createFoxTrail(on: Sprite2D = null) -> void:
 			t = Sprite2D.new()
 			t.name = sp[0]
 			t.texture = ResMgr.getFrame("fox_bullet.png")
-			t.z_index = 1
-			on.add_child(t)
+			CCZOrder.addChild(on, t, 1)
 		for old in t.get_meta(&"tweens", []):
 			if old is Tween and (old as Tween).is_valid():
 				(old as Tween).kill()
@@ -151,10 +232,10 @@ func haveFoxTrail() -> bool:
 	return imageBullet != null and imageBullet.get_node_or_null("foxTrail_1") != null
 
 
-## a Cocos point of imageBullet (from its bottom-left) in the centred Sprite2D
+## a Cocos point of imageBullet (from its bottom-left) in the Sprite2D (centred + the anchor offset)
 func _bulletLocal(p: Vector2, on: Sprite2D) -> Vector2:
 	var sz := on.texture.get_size() if on.texture else Vector2.ZERO
-	return Vector2(p.x - sz.x * 0.5, sz.y * 0.5 - p.y)
+	return Vector2(p.x - sz.x * 0.5, sz.y * 0.5 - p.y) + on.offset
 
 
 ## xBullet (speed up item): a second bullet picture half a bullet behind, with the same skill look and tails;
@@ -166,10 +247,10 @@ func xBullet() -> void:
 	c.name = "bulletClone"
 	c.texture = imageBullet.texture
 	c.scale = imageBullet.scale
+	c.offset = imageBullet.offset  # new Bullet(this.type): the same anchor
 	var w := imageBullet.texture.get_size().x if imageBullet.texture else 0.0
 	c.position = Vector2(-w * 0.5, 0)
-	add_child(c)
-	move_child(c, 0)
+	CCZOrder.addChild(self, c, 1)  # addChild(bulletClone, 1): over imageBullet (z 1, earlier)
 	if haveFoxTrail():
 		createFoxTrail(c)
 	if isFrameTrail(typeTrail):
@@ -317,8 +398,7 @@ static func isFrameTrail(type: int) -> bool:
 func updateTypeTrail(type: int) -> void:
 	if typeTrail != type:
 		for t in trailList:
-			if is_instance_valid(t):
-				t.queue_free()
+			_dropTrail(t)
 		trailList = []
 	typeTrail = type
 
@@ -363,11 +443,8 @@ func createTrail() -> void:
 		var frames: Array = cfg.get("frames", [])
 		if frames.is_empty():
 			return
-		var node := Node2D.new()
-		node.name = "trail"
-		var sp := Sprite2D.new()
-		sp.name = "sprite"
-		sp.centered = false
+		var node := PoolIngame.getBulletTrail()  # BulletTrailPool.get(typeTrail, superModeId)
+		var sp := node.get_node("sprite") as Sprite2D
 		var tex := ResMgr.getFrame(frames[0])
 		sp.texture = tex
 		var bb: Array = cfg.get("byBullet", [])
@@ -375,7 +452,6 @@ func createTrail() -> void:
 		var sz := tex.get_size() if tex else Vector2.ZERO
 		sp.offset = Vector2(-b.get("anchorX", 0.7) * sz.x, -(1.0 - b.get("anchorY", 0.5)) * sz.y)
 		sp.scale = Vector2(b.get("scaleX", 1.0), b.get("scaleY", 1.0))
-		node.add_child(sp)
 		if frames.size() > 1:
 			FrameAnim.play(sp, frames, 1.0 / 30.0, 0)
 		node.scale = Vector2.ONE * scale_
@@ -409,7 +485,7 @@ func updateTrails() -> void:
 			t.position = p
 
 
-## removeTrail: rainbow streaks stay 0.1 s more, frame trails go now
+## removeTrail: rainbow streaks stay 0.1 s more, the sun goes now, frame trails go back to BulletTrailPool
 func removeTrail() -> void:
 	for t in trailList:
 		if not is_instance_valid(t):
@@ -419,8 +495,17 @@ func removeTrail() -> void:
 			tw.tween_interval(0.1)
 			tw.tween_callback(t.queue_free)
 		else:
-			t.queue_free()
+			_dropTrail(t)
 	trailList = []
+
+
+func _dropTrail(t) -> void:
+	if not is_instance_valid(t):
+		return
+	if (t as Node).get_meta(&"_bulletTrail", false):
+		PoolIngame.putBulletTrail(t)
+	else:
+		t.queue_free()
 
 
 ## Bullet.SuperModePos: where the power-up glow sits on the bullet (x / y of its size) per gun 200 .. 10000, x5 / x25
@@ -447,7 +532,7 @@ func powerUp(p_superModeId: int) -> void:
 	glow.texture = ResMgr.getFrame("Power_up_1.png" if superModeId == 2 else "Power_up_0.png")
 	glow.scale = Vector2.ONE * 0.8
 	var sz := imageBullet.texture.get_size() if imageBullet.texture else Vector2.ZERO
-	glow.position = Vector2(sz.x * pos.x - sz.x * 0.5, sz.y * 0.5 - sz.y * pos.y)
+	glow.position = Vector2(sz.x * pos.x - sz.x * 0.5, sz.y * 0.5 - sz.y * pos.y) + imageBullet.offset
 
 
 ## Bullet.sizeTrailByBullets: the ParticleSun size per gun (1 .. 50000)

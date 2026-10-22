@@ -181,7 +181,7 @@ func show_() -> void:
 	visible = true
 	_speed = INITIAL_SPEED
 	_spinning = true
-	_imgGlow.pivot_offset = _imgGlow.size * 0.5
+	_imgGlow.pivot_offset = _imgGlow.size * Vector2(0.5014, 1 - 0.5216)  # Cocos scales around its anchor point
 	_imgGlow.scale = Vector2.ONE * 0.15
 	_imgGlow.modulate.a = 0
 	var g := _imgGlow.create_tween()

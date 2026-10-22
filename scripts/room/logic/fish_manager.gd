@@ -11,6 +11,22 @@ var tempFishList: Array = []
 var liveFish: Array[Fish] = []
 
 
+## createNewFishByType(type): the fish class of the type (fishTypePool.get makes one when its pool is empty)
+static func createNewFishByType(fishType: int) -> Fish:
+	var fish: Fish
+	match fishType:
+		RoomConstants.FishType.MEGALOT:
+			fish = Megalot.new()
+		RoomConstants.FishType.THUNDER_CAT:
+			fish = ThunderCat.new()
+		RoomConstants.FishType.LION:
+			fish = Lion.new()
+		_:
+			fish = Fish.new()
+	fish.type = fishType
+	return fish
+
+
 func addFishDataToTemp(fish_data: Dictionary) -> void:
 	tempFishList.append(fish_data)
 

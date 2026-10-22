@@ -82,7 +82,7 @@ static func showShareBoard(room: RoomScene, user: GuiUserInRoom, fishType: int, 
 	board.setUserName(LobbyLayer.getDisplayName(user.userInfo))
 	board.setAvatar(str(user.userInfo.get("avatar", "")))
 	board.setReward(reward)
-	board.z_index = 4 if isMe else 3  # zOrderMyBoard / zOrderFishBoard: over the seats and labels
+	board.z_index = RoomScene.Z_MY_BOARD if isMe else RoomScene.Z_FISH_BOARD  # zOrderMyBoard / zOrderFishBoard
 	room.add_child(board)
 	board.show_board(lifeTime, room.toGlobal(user.pointFrom))
 	return board
@@ -103,7 +103,7 @@ static func showShareBoardOther(room: RoomScene, userId: int, userName: String, 
 	board.setUserName(userName if userName != "" else str(userId))
 	board.setAvatar(AvatarModule.getInstance().checkAndSendAvatarReq(userId))
 	board.setReward(reward)
-	board.z_index = 3  # zOrderFishBoard
+	board.z_index = RoomScene.Z_FISH_BOARD
 	room.add_child(board)
 	var top := RoomUtil.convertPosForMyView(Vector2(RoomUtil.WIN_SIZE.x * 0.5, RoomUtil.WIN_SIZE.y * 1.1), room.myRotation)
 	board.show_board(3.0, room.toGlobal(top))

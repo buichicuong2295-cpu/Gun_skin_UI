@@ -355,6 +355,7 @@ func onBuffResponse(cmd: RoomPackets.CmdReceiveIngameSkill) -> void:
 			if not user.haveBuffToWaitWhenBeingCallToAnotherRoom():
 				cb = checkBeingCallToAnotherFreemodeRoom
 			room.playEffectTakeBuffGold(cb)
+			TutorialRoom.onBuffGoldEnded()  # the change gun step of the tutorial
 
 
 ## checkGoToFreemode: from a non-room screen, join the normal room when the user still has gold
@@ -440,9 +441,12 @@ func cmdReceiveIngameJoinRoom(cmd: RoomPackets.CmdReceiveIngameJoinRoom) -> void
 		# JS: view the room screen of the zone type, send join zone once it is loaded
 		var screenId := MapSagaUtils.getScreenIdByRoomType(cmd.zoneType)
 		if ScreenMgr.hasScreen(screenId) and not ScreenMgr.isInFreemodeScreen():
-			ScreenMgr.viewScreenById(screenId, func(): sendIngameJoinZone(cmd.zoneID))
+			ScreenMgr.viewScreenById(screenId, func():
+				sendIngameJoinZone(cmd.zoneID)
+				PoolIngame.createPool(cmd.zoneType))  # createPool(cmd.zoneType): the room's pools filled once it is loaded
 		else:
 			sendIngameJoinZone(cmd.zoneID)  # standalone room POC
+			PoolIngame.createPool(cmd.zoneType)
 	else:
 		var callbackPopup := func():
 			var key: String = TXT_JOIN_ROOM.get(cmd.result, "txt_cant_join_this_room_now")
@@ -499,8 +503,11 @@ func cmdReceiveIngameZoneInfoNew(cmd: RoomPackets.CmdReceiveIngameZoneInfoNew) -
 var myUserId := 0
 
 
+## updateGunList: sorted by power (LobbyModule sorts CONSTANTS gunList first): the gun / bullet / icon pictures and the
+## client gun ids are indices of this list (the server sends it unsorted)
 func updateGunList(list: Array) -> void:
-	gunList = list
+	gunList = list.duplicate()
+	gunList.sort_custom(func(a, b): return a["gunPower"] < b["gunPower"])
 	if gunList.is_empty():
 		initDefaultGunList()
 
@@ -1606,7 +1613,7 @@ func removeFishAfterInterrupt() -> void:
 		return
 	room.fishManager.removeAllTempFishNewWave()
 	for f in room.fishManager.resetAllLiveFishToNewGame():
-		f.queue_free()
+		room.recycleFish(f)  # resetAllLiveFish: fishTypePool.put
 
 
 

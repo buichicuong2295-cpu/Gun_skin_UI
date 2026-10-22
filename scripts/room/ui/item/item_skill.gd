@@ -34,6 +34,7 @@ func _init(p_itemId: int = 0, p_quantity: float = 0) -> void:
 	imageBgItem = ui("imageBgItem")
 	imageCountdownBg = ui("imageCountdownBg")
 	labelQuantity = ui("labelQuantity")
+	labelQuantity.clip_text = false  # ignoreContentAdaptWithSize(true): the label is as wide as its text
 	imageQuantity = ui("imageQuantity")
 	if imageCountdownBg:
 		imageCountdownBg.visible = false
@@ -115,6 +116,7 @@ func _setTextQuantity(s: String) -> void:
 	elif w > 64:
 		Utility._settings(labelQuantity).font_size = int(20 * (64 / w))
 		w = 64
+	UIUtils.setCocosWidth(labelQuantity, labelQuantity.get_minimum_size().x)  # centred on its anchor point
 	UIUtils.setCocosWidth(imageQuantity, w)
 
 
@@ -191,8 +193,7 @@ func createCountdownProgressTimer(hasBuffTime: bool) -> void:
 	if imageCountdown.texture_progress:
 		imageCountdown.size = imageCountdown.texture_progress.get_size()
 	imageCountdown.position = imageCountdownBg.size * 0.5 - imageCountdown.size * 0.5
-	imageCountdown.z_index = 1
-	imageCountdownBg.add_child(imageCountdown)
+	CCZOrder.addChild(imageCountdownBg, imageCountdown, 10)  # imageCountdownBg.addChild(imageCountdown, 10)
 	imageCountdownBg.visible = true
 
 
@@ -254,10 +255,9 @@ func stopCountdown() -> void:
 
 func initActivatingCircle() -> void:
 	_imgActivatingCircle = _centeredImage("room_button_skill_countdown_yellow.png", "_imgActivatingCircle")
-	imageBg.add_child(_imgActivatingCircle)
+	CCZOrder.addChild(imageBg, _imgActivatingCircle, 1)
 	_imgHighLight = _centeredImage("glow_highlight.png", "_imgHighLight")
-	imageBg.add_child(_imgHighLight)
-	imageBg.move_child(_imgHighLight, 0)
+	CCZOrder.addChild(imageBg, _imgHighLight, -10)
 	_imgHighLight.show_behind_parent = true  # z -10
 
 

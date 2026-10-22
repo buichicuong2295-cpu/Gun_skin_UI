@@ -51,10 +51,13 @@ func _ready() -> void:
 	name = "RoomLayer"
 	instance = self
 	OfferData.getInstance().setCurrType(OfferConstant.TYPE.FREEMODE)
+	UnlockFeatureData.getInstance().saveCurrentLevel()  # the lobby's feature unlock popup compares with this level
+	PopupRuleManager.startSession()  # the bankrupt count starts over (onEnter)
 	OrbitConfig.loadDefault(WIN, WIN)
 	Fish.loadConfig()
 	initBackgrounds()
 	syncAllChild(Res.RmScreen)
+	getRootNode().mouse_filter = Control.MOUSE_FILTER_IGNORE  # the layout root (no filter = STOP) ate every click
 	updateChild()
 	Utility.scaleBgrToFull(imageFullBgr)
 	Utility.scaleBgrToFull(imageInGame)
@@ -74,6 +77,7 @@ func _ready() -> void:
 			checkUnlockGuns())
 	var broadcast := BroadcastLayer.new()  # RoomScene._addBroadcastLayer (on top of the room layer)
 	broadcast.name = "broadcastLayer"
+	broadcast.z_index = Z_BROADCAST
 	add_child(broadcast)
 	Sound.playSoundEffect(SoundEffects.vao_game)  # _playEnterSound
 	PegasusBroadcast.broadcast()
@@ -91,6 +95,7 @@ func _exit_tree() -> void:
 	for c in _touchCirclePool:
 		c.queue_free()
 	_touchCirclePool.clear()
+	PoolIngame.clearAll()  # the pooled fish / bullets / nets / labels... go with the room (the JS kept them app-long)
 	BotFreemodeManager.getInstance().removeAllBot()  # (the bots' leave packets still reach this room)
 	BotFreemodeManager.getInstance().clear()
 	_room.removeDelegate(self)
@@ -100,6 +105,28 @@ func _exit_tree() -> void:
 
 
 ## the room's background, or the background skin I own and wear (fish skin of type BACKGROUND)
+## Draw order (Cocos localZOrder -> Godot). z_index adds up down the tree and sorts across the whole canvas, so:
+## the game frame (imageInGame: fish, bullets, seats) sits at Z_GAME and orders its insides with small z only (they
+## stay under the HUD of imageBgr at 0); the room level overlays keep their Cocos values (RoomLayer children).
+const Z_BACKGROUND := -200
+const Z_GAME := -100
+const Z_STAR_BG := -150  # imageBgr's "n star" board, under the fish (an earlier sibling of imageInGame)
+const Z_GAME_BULLETS := 3  # bullets (50) over the fish on target (49)
+const Z_GAME_SEAT := 5  # seats (101)
+const Z_GAME_MY_SEAT := 6  # my seat (103)
+const Z_GAME_CAUGHT := 7  # caught / flying fish (102 in imageInGame)
+const Z_GAME_TOP := 9  # crosshair, touch bubbles, flights: over the game, under the HUD
+const Z_SKILL_FX := 203  # fox / summon / eat effects: RoomLayer 103 (Z_GAME + 203)
+const Z_TOAST := 101
+const Z_CHAT := 102
+const Z_FISH_BOARD := 198
+const Z_MY_BOARD := 199
+const Z_POPUP := 200
+const Z_HINT := 1000
+const Z_RESULT := 2999
+const Z_BROADCAST := 4000  # BroadcastLayer: a scene child after RoomLayer
+
+
 func initBackgrounds() -> void:
 	var backgroundIndex := getDefaultBgrIndex()
 	var skinId := ItemSet.getMine().getFishSkinByType(RoomConstants.FishType.BACKGROUND)
@@ -109,6 +136,7 @@ func initBackgrounds() -> void:
 			backgroundIndex = config.getBackgroundIndex() - 1
 	firstBackground = RoomBackground.new(backgroundIndex)
 	firstBackground.name = "firstBackground"
+	firstBackground.z_index = Z_BACKGROUND
 	add_child(firstBackground)
 	move_child(firstBackground, 0)
 
@@ -170,26 +198,30 @@ func onLeaveRoom() -> void:
 func updateChild() -> void:
 	imageBgr = ui("imageBgr")
 	imageInGame = ui("imageInGame")
+	imageInGame.z_index = Z_GAME
 	imageFullBgr = ui("imageFullBgr")
 	btnQuit = ui("btnQuit")
 	btnChat = ui("btnChat")
 	btnScreenshot = ui("btnScreenshot")
 	ui("imageStarLevelBg").visible = false
+	(ui("imageStarLevelBg") as CanvasItem).z_index = Z_STAR_BG
 	Utility.reloadImageTexture(ui("imageStarLevelBg"), "room_star_level_bg.png")
 	for b in [btnQuit, btnChat, btnScreenshot]:
 		b.z_index = 1  # setLocalZOrder(zOrderPlayer + 1)
+	checkAndSetBtnCameraVisible(true)
 
 
 ## fish + bullets live in imageInGame under the seats (zOrderBullet 50 < zOrderPlayer 101)
 func _initLayers() -> void:
+	_trailLayer = Node2D.new()  # VIP trails (zOrder 0) under the fish and the bullets
+	_trailLayer.name = "trailLayer"
+	imageInGame.add_child(_trailLayer)
 	_fishLayer = Node2D.new()
 	_fishLayer.name = "fishLayer"
 	imageInGame.add_child(_fishLayer)
-	_trailLayer = Node2D.new()  # VIP trails under the bullets (zOrder 0 < zOrderBullet)
-	_trailLayer.name = "trailLayer"
-	imageInGame.add_child(_trailLayer)
 	_bulletLayer = Node2D.new()
 	_bulletLayer.name = "bulletLayer"
+	_bulletLayer.z_index = Z_GAME_BULLETS
 	imageInGame.add_child(_bulletLayer)
 	# reward / exp labels: RoomUtil.getLocalZOrderByFishType(FISH_COC) - 1, above the fish, under the seats
 	_effectLayer = Node2D.new()
@@ -213,12 +245,14 @@ func initPlayers() -> void:
 		var p: GuiUserInRoom = listPlayers[i]
 		p.name = "player%d" % (i + 1)
 		p.myParent = imageInGame
+		p.z_index = Z_GAME_SEAT
 		imageInGame.add_child(p)
 		p._setCocosPos(p.pointWait)
 		p.setElementScale(getMapElementScale())
 	# boss skill effects (zOderFoxEffect 103 / zOrderBgPhoenixSkill 105): above the seats
 	_skillEffectLayer = Node2D.new()
 	_skillEffectLayer.name = "skillEffectLayer"
+	_skillEffectLayer.z_index = Z_SKILL_FX  # over the HUD (RoomLayer 103), under the boards
 	imageInGame.add_child(_skillEffectLayer)
 	# the item bar: anchor (0.5, 1) at (imageBgr.width / 2, 95 % up), above the board (zOrderPlayer in imageBgr)
 	guiSkillItemList = GuiSkillItemList.new()
@@ -313,8 +347,12 @@ func setMySeat(info: Dictionary) -> void:
 		user.setElementScale(getUserHudScale())
 		resetPegasusBuffGold()
 		updateAttackSpeed()
-		# _checkTutorial (no tutorial): after the 2.4 s flight intro, the next feature icon
-		if _iconUnlockFeature == null:
+		# _checkTutorial: after the 2.4 s flight intro, the tutorial (TutorialRoom) or the next feature icon
+		if TutorialData.getInstance().inTutorial():
+			get_tree().create_timer(2.4).timeout.connect(func():
+				if is_instance_valid(self):
+					TutorialRoom.checkTutorial(self))
+		elif _iconUnlockFeature == null:
 			get_tree().create_timer(2.4).timeout.connect(func():
 				if is_instance_valid(self) and _iconUnlockFeature == null and myGun:
 					addIconUnlockFeature())
@@ -333,9 +371,30 @@ func initGunItemList(gunItemList: Array, modeList: Array) -> void:
 
 
 ## the gun list is open: hide the quit / chat / camera buttons
+## canShowBtnScreenshot: sharing (ShareImageModule) is not ported -> no camera button
+func canShowBtnScreenshot() -> bool:
+	return false
+
+
+## checkAndSetBtnCameraVisible(v): the camera button when sharing works; the bottom buttons 70 apart around the centre
+func checkAndSetBtnCameraVisible(v: bool) -> void:
+	v = v and canShowBtnScreenshot()
+	btnScreenshot.visible = v
+	var btns: Array = [btnChat, btnQuit, btnScreenshot] if v else [btnChat, btnQuit]
+	var cx := imageBgr.size.x * 0.5
+	for i in btns.size():
+		var b: Control = btns[i]
+		var x := cx + (i - (btns.size() - 1) * 0.5) * 70.0
+		b.position.x = x - b.size.x * 0.5
+
+
 func UpdateChangGun(isOpen: bool) -> void:
-	for b in [btnQuit, btnChat, btnScreenshot]:
-		b.visible = not isOpen
+	var visible_: bool = not isOpen  # (no _lockDistraction: the tutorial distraction lock is not ported)
+	for b in [btnQuit, btnChat]:
+		b.visible = visible_
+	checkAndSetBtnCameraVisible(visible_)
+	if _iconUnlockFeature and is_instance_valid(_iconUnlockFeature):
+		_iconUnlockFeature.visible = visible_
 
 
 ## toastNotifyMess(mess, pos, delaytime): a white label (blue outline) that floats up 30 px and goes away
@@ -344,7 +403,7 @@ func toastNotifyMess(mess: String, pos = null, delaytime: float = 0.65) -> void:
 	Utility.setTextColor(label, Color8(255, 255, 255))
 	Utility.setOutline(label, Color8(4, 43, 117), 3)
 	label.name = "label"
-	label.z_index = 2
+	label.z_index = Z_TOAST
 	add_child(label)
 	var p: Vector2 = pos if pos != null else Vector2(size.x * 0.5, size.y * 0.55)
 	Utility.setCenter(label, p, size.y)
@@ -388,6 +447,8 @@ func deactiveBossSkill(skillID: int, userId: int, _param: int = -1) -> void:
 			guiSkillItemList.checkAutoUseAllSkillBuff()
 		if _buffItemLayout:
 			_buffItemLayout.checkAutoUse()
+		if not user.haveBuff():
+			TutorialManager.getInstance().checkPlayTipsChangeGun()
 
 
 func setElectricSkillInfo(userId: int, info: SkillInfo) -> void:
@@ -1118,12 +1179,13 @@ func receiveBombExplodeMsg(userId: int, deadFishList: Array, _exp: int) -> void:
 
 ## doCatchFishByBomb(fish, user, reward, delay): later, the fish flies to the cannon and the gold goes up
 func doCatchFishByBomb(fish: Fish, user: GuiUserInRoom, reward: float, delay: float) -> void:
+	var life := fish.poolLife
 	get_tree().create_timer(delay).timeout.connect(func():
-		if not is_instance_valid(fish) or not is_instance_valid(user):
+		if not is_instance_valid(fish) or not is_instance_valid(user) or fish.poolLife != life:
 			return
 		fishManager.removeFish(fish)
-		fish.z_index = 3
-		fish.performEffectCatch(user.pointFrom, reward, toView, fish.queue_free, 1.0, user, true)
+		fish.z_index = Z_GAME_CAUGHT
+		fish.performEffectCatch(user.pointFrom, reward, toView, recycleFish.bind(fish), 1.0, user, true)
 		user.updateGold(reward))
 
 
@@ -1138,8 +1200,7 @@ func onReceiveBombExploreBlocked(userId: int) -> void:
 		guiSkillItemList.blockAllSkillBomb(true)
 	user.isPlayBombX5 = false
 	var effectLayer := EffectAntiBombLayer.create()
-	imageBgr.add_child(effectLayer)
-	imageBgr.move_child(effectLayer, imageInGame.get_index() + 1)
+	imageBgr.add_child(effectLayer)  # zOrderItemSkill + 1: over the HUD (last child)
 	effectLayer.position = (imageBgr.size - effectLayer.size) * 0.5  # normalized (0.5, 0.5)
 	effectLayer.setChair(user._chair, myRotation != 0)
 	effectLayer.play()
@@ -1389,6 +1450,8 @@ func _onTouchBegan(screen: Vector2) -> bool:
 	if myGun == null:
 		return false
 	var location := _toLogic(screen)
+	if isShowGuiChat:
+		_room.hideGuiChat()
 	if myGun.isShowSelectGun:
 		myGun.setShowSelectGun(false)
 	if myGun.useHongTam:
@@ -1524,6 +1587,10 @@ func fire(target: Vector2) -> void:
 	myGun.runEffectFire(target)
 	var b := genBullet(myGun, target, true)
 	_stats["fire"] += 1
+	if typeAutoFire == AUTO_FIRE_TYPE.TOUCH_MOVE:  # touchBubblePool.get(target) in imageBgr at z 0: under the fish
+		PoolIngame.getTouchBubble(toView(target), _trailLayer)
+	Event35Manager.getInstance().getData().addBullet(1)  # each of my shots fills the Event35 bar
+	TutorialRoom.onPlayerFire()
 	var spentGold := myGun.getPower()
 	if myGun.isUsingItem(ItemConstants.ITEM_ID.SPEED_UP):
 		spentGold *= 2
@@ -1546,7 +1613,7 @@ func fire(target: Vector2) -> void:
 
 ## genBullet(gun, target, isMine, hordeId): another player's shot at a fish locks it on their seat too
 func genBullet(gun: GuiUserInRoom, target: Vector2, is_mine: bool, hordeId: int = -1) -> Bullet:
-	var b := Bullet.new()
+	var b := PoolIngame.getBullet(gun.gunId)  # BulletManager.getBullet: bulletPool.get
 	_bulletLayer.add_child(b)
 	var lockFish = null  # a fish or the jackpot
 	if is_mine:
@@ -1556,7 +1623,9 @@ func genBullet(gun: GuiUserInRoom, target: Vector2, is_mine: bool, hordeId: int 
 		if hordeId >= 0:
 			if not gun.useHongTam:
 				gun.activeItemHongTam()
-			var fish := fishManager.getFishByHordeId(hordeId)
+			var fish = fishManager.getFishByHordeId(hordeId)
+			if _jackpot and is_instance_valid(_jackpot) and hordeId == _jackpot.hordeId:
+				fish = _jackpot  # their tracker on the jackpot
 			if fish:
 				showFishSpriteHongTam(gun.getFishTarget(), false)
 				gun.setFishTarget(fish)
@@ -1595,12 +1664,15 @@ func genBullet(gun: GuiUserInRoom, target: Vector2, is_mine: bool, hordeId: int 
 		b.id = _bulletIdCounter
 		_bulletIdCounter += 1
 		b.onSendHit = func(bullet: Bullet): _room.cmdSendIngamePiranhaSkill(bullet.id, bullet.hitIDs)
+	b.updateView(toView)  # a pooled bullet is not drawn one frame where its last life ended
 	bullets.append(b)
 	return b
 
 
 ## RoomScene.update: freeze / wave clock -> fish paths + collisions + aim lines -> bullets -> auto fire -> views
 func _process(dt: float) -> void:
+	if _hint and _hint.visible:  # update: the call-out follows its fish (_getHintPosition)
+		_hint.global_position = _getHintPosition()
 	# freeze: the fish clock stops; when it ends the overshoot is added back (dtimeFreeze)
 	if isFreeze:
 		var time := timeFreeze - (Time.get_ticks_msec() - beginFreeze) / 1000.0
@@ -1777,7 +1849,7 @@ func showFishSpriteHongTam(fish, b: bool, location = null) -> void:
 	if fish == null or not is_instance_valid(fish):
 		return
 	fish.showSpriteHongTam(b, location)
-	fish.z_index = 2 if b else 0  # zOrderFishOnTarget
+	fish.z_index = 2 if b else 0  # zOrderFishOnTarget: over the other fish, under the bullets (Z_GAME_BULLETS)
 
 
 ## showSpriteHongTam(gun, pos, show): the free crosshair of a seat (no fish locked), spinning and pulsing
@@ -1788,7 +1860,7 @@ func showSpriteHongTam(gun: GuiUserInRoom, pos, b: bool) -> void:
 			s = Sprite2D.new()
 			s.name = "sprite"
 			s.texture = ResMgr.getFrame("common_icon_HongTam.png")
-			s.z_index = 2
+			s.z_index = Z_GAME_TOP
 			_skillEffectLayer.add_sibling(s)
 			var spin := s.create_tween().set_loops()
 			spin.tween_property(s, "rotation_degrees", 180.0, 2.0).as_relative()
@@ -1882,7 +1954,7 @@ func onHordes(cmd: RoomPackets.CmdReceiveIngameGetHordes) -> void:
 	if cmd.isNewWave:
 		fishManager.removeAllTempFishNewWave()
 		for f in fishManager.resetAllLiveFishToNewGame():
-			f.queue_free()
+			recycleFish(f)  # resetAllLiveFish: fishTypePool.put
 		var waveDt: float = cmd.waveDt / 1000.0
 		# joined during a freeze: the fish stay frozen for what is left, the wave clock skips the frozen part
 		if cmd.extendedTime > 0 and not isFreeze:
@@ -1917,13 +1989,22 @@ func onOpenFire(cmd: RoomPackets.CmdReceiveIngameOpenFire) -> void:
 	var user := getUserById(cmd.userId)
 	if user == null:
 		return
+	user.accumulateExpPoint(cmd.exp)
 	if cmd.userId == myUserId:
-		updateGoldFromServer(cmd.gold)  # receiveOpenFireByMe
+		# receiveOpenFireByMe: the server's gun / mode win (a refused change)
+		user.updateSuperMode(cmd.gunMode)
+		var gunId := _room.getGunClientID(cmd.gunPower)
+		if user.gunId != gunId:
+			user.changeGun(gunId)
+		updateGoldFromServer(cmd.gold)
 		_room.sendGetMegalotBossInfoWhenUserFire()
 		return
-	var lion := getLionActiveByUserId(cmd.userId) if user.haveLionBuff() else null
-	user.setGoldTotal(cmd.gold - (lion.getGold() if lion else 0.0))
+	if user.inEffectShowWing or not user.isReady:
+		return
 	genBullet(user, cmd.target, false, cmd.hordeId)
+	if not user.havePhoenixBuff():
+		var lion := getLionActiveByUserId(cmd.userId) if user.haveLionBuff() else null
+		user.setGoldTotal(cmd.gold - (lion.getGold() if lion else 0.0))
 
 
 ## receiveFireMsg (core): reward / exp labels, the fish flies to the shooter's cannon, gold
@@ -1945,6 +2026,8 @@ func onResponseFire(res: Dictionary) -> void:
 		return
 	if isJackpot and res["amountDead"] > 0:
 		_catchJackpotByUserInRoom(user, res["gold"], res["reward"])
+		if res["userId"] == myUserId:  # collectTokenFunction at the screen centre
+			_collectEvent15Tokens(_getEvent15Accum(RoomConstants.FishType.JACKPOT, res["reward"]), WIN * 0.5)
 		return
 	var fish := fishManager.getFishByHordeId(res["hordeId"])
 	if fish == null:
@@ -1963,7 +2046,7 @@ func onResponseFire(res: Dictionary) -> void:
 	var FT := RoomConstants.FishType
 	if not fish.type in [FT.THUNDER_CAT, FT.LION, FT.WHEEL_BOSS]:
 		showRewardEff(reward - res["goldBonus"], res["goldBonus"], fish.getPos())
-	showExpEff(res["userId"], res["exp"], fish.getPos())
+	showExpEff(res["userId"], res["exp"] + user.getAccomulateExpPoint(), fish.getPos())  # + the shots' exp
 	_checkAndAddParticleBigReward(reward, fish)
 	var fishType := fish.type
 	var board := catchFish(user, fish, reward)
@@ -1971,8 +2054,15 @@ func onResponseFire(res: Dictionary) -> void:
 		board.setBonusPercent(res["bonusPercent"], fishType)
 	if isMe:
 		onFishCaught(fishType)
+		var e15 := _getEvent15Accum(fishType, reward)
+		var tokenPos := _cocosWorldOf(fish)
 		if board and not board._hideCallback.is_valid():  # collectTokenFunction(tokenPos, board) when the board hides
-			board.setHideCallback(func(): if is_instance_valid(self): _checkCollectTokenFromBoss(board))
+			board.setHideCallback(func():
+				if is_instance_valid(self):
+					_collectEvent15Tokens(e15, tokenPos)
+					_checkCollectTokenFromBoss(board))
+		elif board == null:
+			_collectEvent15Tokens(e15, tokenPos)
 	if fishType in [FT.THUNDER_CAT, FT.LION]:
 		return  # fishNotUpdateGoldRightNow: the skill / board brings the gold
 	if isMe and DragonGachaLayer.isDragonGacha(fishType):
@@ -2010,27 +2100,27 @@ func catchFish(user: GuiUserInRoom, fish: Fish, reward: float) -> ShareBoard:
 	match fish.type:
 		T.FISH_GA:
 			EffectEatPhoenix.create(self, user, fish.getPos(), user.havePhoenixBuff())  # EffectUtils.showExplosion
-			fish.disappear(true, fish.queue_free)
+			fish.disappear(true, recycleFish.bind(fish))
 			user.activeSkill(B.PHOENIX, 0)
 		T.FISH_FOX:
 			Sound.playSoundEffect(SoundEffects.fox_dead)
-			fish.dead(fish.queue_free)
+			fish.dead(recycleFish.bind(fish))
 			if not user.haveFoxBuff():
 				EffectEatAura.fox(self, user)
 			user.activeSkill(B.FOX, 0)
 		T.PIRANHA:
-			fish.disappear(true, fish.queue_free)
+			fish.disappear(true, recycleFish.bind(fish))
 			if not user.hasSkill(B.PIRANHA):
 				EffectEatAura.piranha(self, user)
 			user.activeSkill(B.PIRANHA, 0)
 			Sound.playSoundEffect(SoundEffects.an_ca_ho)
 		T.ELECTRIC_EEL:
-			fish.disappear(true, fish.queue_free)
+			fish.disappear(true, recycleFish.bind(fish))
 			if not user.hasSkill(B.ELECTRIC_EEL):
 				EffectEatElectricEel.create(self, user)
 			user.activeSkill(B.ELECTRIC_EEL, 0)
 		T.PEGASUS_WHITE, T.PEGASUS_SKY, T.PEGASUS_DIVINE:
-			fish.disappear(true, fish.queue_free)
+			fish.disappear(true, recycleFish.bind(fish))
 			if not user.hasSkill(B.PEGASUS):
 				EffectEatPegasus.create(self, user, Callable(), fish.type)
 			if user.isMe():
@@ -2046,11 +2136,11 @@ func catchFish(user: GuiUserInRoom, fish: Fish, reward: float) -> ShareBoard:
 			_thunderCatBoardHordeIds[user.userInfo["userId"]] = fish.hordeId
 			(fish as ThunderCat).setCallback(func():
 				if is_instance_valid(fish) and is_instance_valid(user):
-					fish.performEffectCatch(user.pointFrom, reward, toView, fish.queue_free, 1.0, user))
+					fish.performEffectCatch(user.pointFrom, reward, toView, recycleFish.bind(fish), 1.0, user))
 		T.DRAGON:
 			if user.userInfo:
 				cacheShareBoardHordeId(user.userInfo["userId"], fish.type, reward, fish.hordeId)
-			fish.dead(fish.queue_free)
+			fish.dead(recycleFish.bind(fish))
 			Sound.playSoundEffect(SoundEffects.explosion_phoenix)
 		T.FISH_TIENCAVANG, T.OCTOPUS_MERMAID, T.DRAGON_MERMAID, T.MERMAID_UNICORN, T.FESTIVAL_FISH, T.FISH_CATHANTAI, \
 				T.GOLDEN_CARP, T.FISH_COC, T.KING_DRAGON, T.MINI_JACKPOT:
@@ -2073,8 +2163,8 @@ func catchFish(user: GuiUserInRoom, fish: Fish, reward: float) -> ShareBoard:
 
 ## fish.performEffectCatch(user, user.pointFrom, 1, reward) + setLocalZOrder(user.getLocalZOrder() + 1)
 func _flyToCannon(user: GuiUserInRoom, fish: Fish, reward: float) -> void:
-	fish.z_index = 3
-	fish.performEffectCatch(user.pointFrom, reward, toView, fish.queue_free, 1.0, user)
+	fish.z_index = Z_GAME_CAUGHT
+	fish.performEffectCatch(user.pointFrom, reward, toView, recycleFish.bind(fish), 1.0, user)
 
 
 ## game.DragonBoard.playSoundBoard(fishId): by the dragon palace board size of the fish
@@ -2097,59 +2187,47 @@ func toGlobal(p: Vector2) -> Vector2:
 func showRewardEff(goldReward: float, goldBuff: float, position_: Vector2) -> void:
 	var textGold := _rewardLabel("+" + RoomUtil.numberToStr(goldReward))
 	textGold.name = "textGold"
-	_effectLayer.add_child(textGold)
+	_effectLayer.add_child(textGold, true)
 	textGold.position = toView(position_)
-	_floatUp(textGold, 225 / 255.0)
+	_floatUp(textGold, 225 / 255.0, PoolIngame.putLabelRewardBm)
 	if goldBuff > 0:
 		var textGoldBuff := _rewardLabel("+" + RoomUtil.numberToStr(goldBuff))
 		textGoldBuff.name = "textGoldBuff"
 		textGoldBuff.modulate = Color.GREEN
-		_effectLayer.add_child(textGoldBuff)
+		_effectLayer.add_child(textGoldBuff, true)
 		var w0 := (textGold.get_child(0) as Label).get_minimum_size().x * textGold.scale.x
 		var w1 := (textGoldBuff.get_child(0) as Label).get_minimum_size().x * textGoldBuff.scale.x
-		textGoldBuff.position = textGold.position + Vector2(w0 * 0.5 + w1 * 0.5 + 5, 0)
-		_floatUp(textGoldBuff, 210 / 255.0)
+		# right of "+gold" as seen: on the turned board (top seats) the other side in board space
+		var side := -1.0 if myRotation != 0 else 1.0
+		textGoldBuff.position = textGold.position + Vector2((w0 * 0.5 + w1 * 0.5 + 5) * side, 0)
+		_floatUp(textGoldBuff, 210 / 255.0, PoolIngame.putLabelRewardBm)
 
 
 ## showExpEff(userId, exp, position): "+exp" with the exp icon, 50 px under the fish, floats up
 func showExpEff(_userId: int, exp: float, position_: Vector2) -> void:
-	var textExp := TextWithIcon.createIconFirst("+" + RoomUtil.numberToStr(exp), "common_exp.png", 40)
-	textExp.setColor(Color8(0, 255, 255))
-	textExp.enableOutline(Color8(6, 69, 97), 3)
-	textExp.setIconScale(0.5)
+	var textExp := PoolIngame.getLabelExp(exp)  # labelExpPool.get(exp)
 	textExp.name = "textExp"
-	_effectLayer.add_child(textExp)
+	_effectLayer.add_child(textExp, true)
 	textExp.position = toView(position_ + Vector2(0, -50 if myRotation == 0 else 50))
-	_floatUp(textExp, 225 / 255.0)
+	_floatUp(textExp, 225 / 255.0, PoolIngame.putLabelExp)
 
 
 ## labelRewardBmPool.get(str): cc.LabelBMFont(str, res.font.reward_coin), scale 0.5
 func _rewardLabel(text: String) -> Control:
-	var holder := Control.new()
-	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var l := Label.new()
-	var ls := LabelSettings.new()
-	ls.font = load(Res.font_reward_coin)
-	ls.font_size = 32  # the .fnt size
-	l.label_settings = ls
-	l.text = text
-	holder.add_child(l)
-	l.size = l.get_minimum_size()
-	l.position = -l.size * 0.5
-	return holder
+	return PoolIngame.getLabelRewardBm(text)
 
 
-## scaleTo(1.0, 1.0) + moveBy(1.0, (0, 30)) then fadeOut(0.3), removed; the board turn keeps it upright
-func _floatUp(node: Control, alpha: float) -> void:
+## scaleTo(1.0, 1.0) + moveBy(1.0, (0, 30)) then fadeOut(0.3), back to its pool; the board turn keeps it upright
+func _floatUp(node: Control, alpha: float, putBack: Callable) -> void:
 	node.scale = Vector2(0.5, 0.5)
 	node.modulate.a = alpha
 	node.rotation_degrees = myRotation
-	var t := node.create_tween()
+	var t := PoolIngame.trackTween(node, node.create_tween())
 	t.tween_property(node, "scale", Vector2.ONE, 1.0)
 	var dmove := 30.0 if myRotation == 0 else -30.0  # Cocos up; reversed on the turned board so it goes up on screen
 	t.parallel().tween_property(node, "position", node.position + Vector2(0, -dmove), 1.0)
 	t.tween_property(node, "modulate:a", 0.0, 0.3)
-	t.tween_callback(node.queue_free)
+	t.tween_callback(putBack.bind(node))
 
 
 func addFishToWave(fish_data: Dictionary) -> void:
@@ -2160,21 +2238,14 @@ func addFishToWave(fish_data: Dictionary) -> void:
 	spawnFish(fish_data)
 
 
+## FishManager.addFishByType: fishTypePool.get(type) (FishManager.createNewFishByType when its pool is empty)
 func spawnFish(fish_data: Dictionary) -> void:
-	var fish: Fish
-	match int(fish_data["fishId"]):
-		RoomConstants.FishType.MEGALOT:
-			fish = Megalot.new()
-		RoomConstants.FishType.THUNDER_CAT:
-			fish = ThunderCat.new()
-		RoomConstants.FishType.LION:
-			fish = Lion.new()
-		_:
-			fish = Fish.new()
+	var fish := PoolIngame.getFish(int(fish_data["fishId"]))
 	_fishLayer.add_child(fish)
 	fish.setup(fish_data, getMapElementScale(), fishManager.currentTime)
 	fishManager.addToLiveFish(fish)
 	fish.appear()  # onFishAppear
+	TutorialRoom.onFishAppear(fish)
 
 
 ## NetUtil.spawnNet: the net opens where the bullet hit; phoenix / fox (3 nets) / piranha pictures
@@ -2218,19 +2289,19 @@ func spawnNet(b: Bullet, _fish: Fish) -> void:
 
 
 ## NetUtil.createNet: spawn(fadeOut(0.5), scale 1.4 -> 0.9 -> 1.1 (fox 1.2 -> 0.7 -> 0.9)) x Bullet.SCALE_VALUE * netScale
+## (netPool.get / put)
 func _createNet(bulletType: int, p: Vector2) -> Sprite2D:
-	var net := Sprite2D.new()
-	net.texture = ResMgr.getTexture(RoomUtil.getNetImageResById(bulletType))
+	var net := PoolIngame.getNet(bulletType)
 	net.position = toView(p)
 	_effectLayer.add_child(net)
 	var s := 0.8 * getMapElementScale()
 	var steps := [1.2, 0.7, 0.9] if bulletType == RoomUtil.ID_FOX_BULLET else [1.4, 0.9, 1.1]
-	var t := net.create_tween()
+	var t := PoolIngame.trackTween(net, net.create_tween())
 	for k in steps:
 		t.tween_property(net, "scale", Vector2.ONE * k * s, 0.1 * s)
-	var f := net.create_tween()
+	var f := PoolIngame.trackTween(net, net.create_tween())
 	f.tween_property(net, "modulate:a", 0.0, 0.5)
-	f.tween_callback(net.queue_free)
+	f.tween_callback(PoolIngame.putNet.bind(net))
 	return net
 
 
@@ -2274,16 +2345,34 @@ func _seatOf(userId: int) -> int:
 	return u._chair if u else -1
 
 
+## BulletManager.removeBullet: bulletPool.put
 func _removeBullet(b: Bullet) -> void:
 	b.removeTrail()
 	b.isValid = false
 	bullets.erase(b)
-	b.queue_free()
+	PoolIngame.putBullet(b)
 
 
+## removeFishIdxAndPutToPool: the fish's path ended
 func _removeFish(fish: Fish) -> void:
+	recycleFish(fish)
+
+
+## fishTypePool.put(fish) once it is gone (path end, catch flight / fade over, new wave): the guns, bullets and the
+## hint that still point at it let it go (a pooled fish comes back as another fish)
+func recycleFish(fish: Fish) -> void:
+	if not is_instance_valid(fish) or PoolIngame.isPooled(fish):
+		return
 	fishManager.removeFish(fish)
-	fish.queue_free()
+	for p: GuiUserInRoom in listPlayers:
+		if is_instance_valid(p) and p.fishTarget == fish:
+			p.setFishTarget(null)
+	for b in bullets:
+		if b.fishTarget == fish:
+			b.fishTarget = null
+	if _hintFish == fish:
+		_hintFish = null
+	PoolIngame.putFish(fish)
 
 
 # ──────────────────────── Helpers ────────────────────────
@@ -2599,6 +2688,7 @@ func addRewardAfterAnimGacha(reward: float, isFromLion: bool = false) -> void:
 ## onFishCaught: counted bosses go to the session summary (MapSaga / tutorial hooks: TODO(GĐ2))
 func onFishCaught(fishType: int) -> void:
 	MapSagaModule.getInstance().onFishCaught(fishType)  # the aquarium / dragon palace quest progress
+	TutorialRoom.onFishCaught(fishType)
 	if RoomConstants.COUNTED_BOSSES.has(fishType):
 		FreemodeData.getInstance().catchFish(fishType, 1)
 		if myGun and myGun.gun:
@@ -2610,7 +2700,7 @@ func showGuiResultEndGame(gold: float, exp: float, expBonus: float, rankingScore
 	var gui := GuiResultEndGame.new()
 	add_child(gui)
 	gui.position = size * 0.5 if size.x > 0 else Vector2(WIN) * 0.5
-	gui.z_index = 100  # GameTuning.POPUP_ZODER
+	gui.z_index = Z_RESULT  # GuiResultEndGame 2999
 	var fd := FreemodeData.getInstance()
 	gui.showGuiWithExtraExp(gold, exp, expBonus, rankingScore, fd.getAllCaughtFish(), fd.getCollectedItems(),
 		fd.getAllAchievementFinished(), guildPointBonus)
@@ -2855,12 +2945,13 @@ func _showThunderCatBoardAndEffect(user: GuiUserInRoom, deadFishList: Array, tot
 
 ## the gold of these fish is already in totalReward
 func _doCatchFishByThunderCat(fish: Fish, user: GuiUserInRoom, reward: float, delay: float) -> void:
+	var life := fish.poolLife
 	get_tree().create_timer(delay).timeout.connect(func():
-		if not is_instance_valid(fish) or not is_instance_valid(user):
+		if not is_instance_valid(fish) or not is_instance_valid(user) or fish.poolLife != life:
 			return
 		fishManager.removeFish(fish)
-		fish.z_index = 3
-		fish.performEffectCatch(user.pointFrom, reward, toView, fish.queue_free, 1.0, user))
+		fish.z_index = Z_GAME_CAUGHT
+		fish.performEffectCatch(user.pointFrom, reward, toView, recycleFish.bind(fish), 1.0, user))
 
 
 # ──────────────────────── Lion ────────────────────────
@@ -2938,7 +3029,7 @@ func _processLionCatchFish(fish: Fish, res: Dictionary) -> void:
 			board.setBonusPercent(res.get("bonusPercent", 0), fish.type)
 	else:
 		fishManager.removeFish(fish)
-		fish.performEffectCatch(_toLogicOf(lion), reward, toView, fish.queue_free, 3, user)
+		fish.performEffectCatch(_toLogicOf(lion), reward, toView, recycleFish.bind(fish), 3, user)
 	if isMe:
 		onFishCaught(fish.type)
 
@@ -2959,7 +3050,7 @@ func receiveLionAOE(userId: int, lionHordeId: int, deadFishList: Array) -> void:
 		if fish:
 			lion.earnGold(d["reward"])
 			fishManager.removeFish(fish)
-			fish.performEffectCatch(_toLogicOf(lion), d["reward"], toView, fish.queue_free, 1.0, user)
+			fish.performEffectCatch(_toLogicOf(lion), d["reward"], toView, recycleFish.bind(fish), 1.0, user)
 
 
 ## onLionBoardResponse(userId, reward) (BOARD_INFO LION): the lion's total to the owner, minus the gachas it paid
@@ -3097,7 +3188,7 @@ func showTurtleWheel(multiples: Array, finalReward: float, multipleResult: int, 
 		_turtleWheel = TurtleWheel.new()
 		_turtleWheel.setOnSpinDoneCallback(_onTurtleWheelSpinDone)
 		add_child(_turtleWheel)
-		_turtleWheel.z_index = 4  # zOrderMyBoard
+		_turtleWheel.z_index = Z_MY_BOARD
 	_turtleWheel.resetUI()
 	_turtleWheel.setBoardType(boardType)
 	_turtleWheel.setMultiples(multiples)
@@ -3136,7 +3227,7 @@ func showDragonGacha(r: RoomPackets.WheelDragonResultResponse) -> void:
 	if _dragonGacha == null:
 		_dragonGacha = DragonGachaLayer.new()
 		add_child(_dragonGacha)
-		_dragonGacha.z_index = 4  # zOrderMyBoard
+		_dragonGacha.z_index = Z_MY_BOARD
 	_dragonGacha.setHordeId(_dragonGachaHordeId)
 	_dragonGacha.setFinalReward(r.reward)
 	_dragonGacha.setBonusPercent(r.bonusPercent)
@@ -3358,8 +3449,8 @@ func _createTouchBubble(location: Vector2, firstScale: float, secondScale: float
 		c.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		c.rotation_degrees = randf() * 360
 	c.name = "touchBubble"
+	c.z_index = Z_GAME_TOP  # imageBgr, over the seats
 	imageInGame.add_child(c, true)
-	imageInGame.move_child(c, 0)
 	c.position = toView(location) - c.size * 0.5
 	c.scale = Vector2.ZERO
 	c.modulate.a = 80 / 255.0
@@ -3469,7 +3560,7 @@ func initBuffItemLayout() -> void:
 		_buffItemLayout = GuiBuffItemList.create()
 		_buffItemLayout.scale = Vector2.ONE * 0.8
 		imageBgr.add_child(_buffItemLayout)
-		imageBgr.move_child(_buffItemLayout, imageInGame.get_index() + 1)  # zOrderPlayer
+		imageBgr.move_child(_buffItemLayout, guiSkillItemList.get_index() + 1)  # zOrderPlayer, after the item bar
 		_buffItemLayout.position = _bgrPos(Vector2(imageBgr.size.x, imageBgr.size.y * 0.55))
 	var buffItems := ItemsManager.getInstance().getBuffItemsForCurrentMap()
 	_buffItemLayout.visible = buffItems.size() > 0
@@ -3565,7 +3656,8 @@ func _initFeatureLayout() -> void:
 	_featureLayout.scale = Vector2.ONE * 0.81
 	_featureLayout.visible = false
 	imageBgr.add_child(_featureLayout)
-	imageBgr.move_child(_featureLayout, imageInGame.get_index() + 1)  # zOrderPlayer
+	var after: Node = _buffItemLayout if _buffItemLayout and _buffItemLayout.get_parent() == imageBgr else guiSkillItemList
+	imageBgr.move_child(_featureLayout, after.get_index() + 1)  # zOrderPlayer, after the item bar / buff list
 	_featureLayout.position = _bgrPos(Vector2(0, imageBgr.size.y * 0.55))
 	_featureLayout.setOnLayoutChange(_updateFreemodeStreakIconPosition)
 	_initComponentsLayoutLeft()
@@ -3575,7 +3667,9 @@ func _initFeatureLayout() -> void:
 ## TODO: Event14/15/35, guild quest icons (their modules)
 func _initComponentsLayoutLeft() -> void:
 	_initOffer()
+	_initEvent15()
 	addEvent16Icon()
+	addEvent35Icon()
 	addIconQuest()
 	LuckyStarManager.getInstance().addRoomIcon(self)  # addIconLuckyStar
 
@@ -3605,6 +3699,65 @@ func onOfferInfoResponse(r) -> void:
 		_syncOfferData()
 		_featureLayout.layoutNodes()
 var _iconEvent16: Event16Item = null
+var _iconEvent35: Control = null
+var _iconEvent15: Control = null
+
+
+## _initEvent15: the piggy bank icon (preferred: shown folded too) while Event15 runs
+func _initEvent15() -> void:
+	if not Event15Data.getInstance().isAvailable() or is_instance_valid(_iconEvent15):
+		return
+	var icon := Event15Views.Icon.new(Event15Views.Icon.FROM.FREE_MODE)
+	icon.name = "_iconEvent15"
+	icon.custom_minimum_size = Vector2(120, 140)  # setContentSize(120, 140)
+	icon.scale = Vector2.ONE * 0.625
+	_iconEvent15 = icon
+	addFeatureNode(icon, true)
+
+
+## _getCollectedTokensFromReward (Event15 part): the piggy fill a catch of mine brings
+func _getEvent15Accum(fishType: int, reward: float) -> float:
+	var data := Event15Data.getInstance()
+	if not data.isAvailable() or myGun == null:
+		return 0.0
+	var maxGun: float = _room.curGunChannel[-1]["gunPower"] if not _room.curGunChannel.is_empty() else float(myGun.getPowerOri())
+	return data.getAccumByCatchFish(fishType, reward, myGun.getPowerOri(), maxGun)
+
+
+## _collectEvent15Tokens(amount, pos): piggy tokens (1 per 3, at most 30) fly to the Event15 icon; full: only refresh
+func _collectEvent15Tokens(amount: float, pos = null) -> void:
+	if TutorialData.getInstance().inTutorial() or amount == 0:
+		return
+	if Event15Data.getInstance().isFullAccumulate():
+		EventBus.dispatchCustomEvent(CustomEvent.EVENT15_ACCUMULATE)
+		return
+	var nIcon := mini(ceili(amount / 3.0), 30)
+	collectEventToken("event15_token.png", nIcon, pos, _iconEvent15,
+		func(): highlightEventIcon(_iconEvent15),
+		func(): EventBus.dispatchCustomEvent(CustomEvent.EVENT15_ACCUMULATE))
+
+
+## addEvent35Icon (RoomFeatureIconBehavior): the Event35 icon (its countdown, red dot, bullet bar) while the event
+## runs; also called by Event35 INFO
+func addEvent35Icon() -> void:
+	var data := Event35Manager.getInstance().getData()
+	if not data.isAvailable() or is_instance_valid(_iconEvent35):
+		return
+	var icon := Event35Widgets.Icon.new()
+	icon.name = "_iconEvent35"
+	icon.scale = Vector2(0.8, 0.8)
+	icon.setTime(data.getTimeLeft())
+	icon.setRedDotVisible(data.hasReddot())
+	icon.showItem()
+	_iconEvent35 = icon
+	addFeatureNode(icon)
+
+
+## _collectEvent35Tokens(amount, fromPos): the Event35 tokens fly to its icon ("+N")
+func _collectEvent35Tokens(amount: float, _fromPos = null) -> void:
+	if amount <= 0 or TutorialData.getInstance().inTutorial() or not is_instance_valid(_iconEvent35):
+		return
+	animEarnEventToken(_iconEvent35, ItemConstants.ITEM_ID.EVENT_35_TOKEN, amount)
 
 
 ## addEvent16Icon: the festival fruits icon in the column while the event runs (its countdown, its red dot)
@@ -3848,19 +4001,13 @@ func _updateGoldToadSum(dt: float) -> void:
 func _checkAndAddParticleBigReward(reward: float, fish: Fish) -> void:
 	if not is_instance_valid(fish) or reward <= _room.getGunMinCurChannel() * 150:
 		return
-	var p := CCParticleSystem.create(Res.boomb_plist)
+	var p := PoolIngame.getParticleReward(toView(fish.getPos()))  # particleRewardPool.get
 	p.name = "particle"
-	p.setTotalParticles(200)
-	p.setPositionType(CCParticleSystem.TYPE_RELATIVE)
-	p.endSize = 30
-	p.life = 0.25
-	p.modulate.a = 100 / 255.0
-	imageInGame.add_child(p)
-	imageInGame.move_child(p, _fishLayer.get_index())  # under the fish
-	p.position = toView(fish.getPos())
-	get_tree().create_timer(1.0).timeout.connect(func():
-		if is_instance_valid(p):
-			p.queue_free())
+	p.z_index = Z_GAME_TOP  # imageBgr at the fish z - 1: over the seats
+	imageInGame.add_child(p, true)
+	var t := PoolIngame.trackTween(p, p.create_tween())
+	t.tween_interval(1.0)
+	t.tween_callback(PoolIngame.putParticleReward.bind(p))
 
 
 # ──────────────────────── Entering: my position, hints, unlocked guns ────────────────────────
@@ -3891,7 +4038,8 @@ func checkForNew() -> void:
 	var limit := int(LobbyModule.getInstance()._data.get("tutorialLimitedLevel", 100))
 	if int(LobbyModule.getInstance().getMyUserInfo().get("level", 0)) <= limit:
 		_hintRunning = true
-	showBeginEffect()
+	if not TutorialRoom.checkNewbieGift(self):  # the tutorial's welcome gift popup shows the begin effect on OK
+		showBeginEffect()
 
 
 ## showBeginEffect: a black spotlight opening from my corner (background_freemode_black grows 2 s then fades), the
@@ -3940,7 +4088,7 @@ func showBeginEffect() -> void:
 	flight.offset = Vector2(-anchor.x * ts.x, -(1 - anchor.y) * ts.y)
 	flight.position = Vector2(corner.x, win.y - corner.y)
 	flight.scale = Vector2.ONE * maxf(WIN.x / ts.x, WIN.y / ts.y)
-	flight.z_index = 201
+	flight.z_index = Z_GAME_TOP  # 201: the top of imageInGame
 	imageInGame.add_child(flight)
 	var scaleX := maxf(win.x / WIN.x, win.y / WIN.y)
 	var t := flight.create_tween()
@@ -4010,6 +4158,14 @@ func _randomHint() -> String:
 
 ## showHint(fish, hint, time, opacity): the call-out (GuiCallOut TOP_RIGHT, font 20) at the fish (a random live
 ## one), hidden after `time`
+func _getHintPosition() -> Vector2:
+	var fish = _hintFish
+	if fish == null or not is_instance_valid(fish) or not fish.is_inside_tree():
+		return Vector2(-500, -500)
+	return (fish as Node2D).global_position if fish is Node2D \
+		else ((fish as Control).get_global_rect().get_center() if fish is Control else Vector2(-500, -500))
+
+
 func showHint(fish: Node = null, hint: String = "", time: float = 0, opacity: int = GuiCallOut.OPACITY) -> void:
 	if fish == null and not fishManager.liveFish.is_empty():
 		fish = fishManager.liveFish.pick_random()
@@ -4021,11 +4177,10 @@ func showHint(fish: Node = null, hint: String = "", time: float = 0, opacity: in
 	if _hint == null:
 		_hint = GuiCallOut.create("", GuiCallOut.TYPE_TOP_RIGHT)
 		_hint.name = "_hint"
-		_hint.z_index = 150
+		_hint.z_index = Z_HINT
 		add_child(_hint)
 		_hint.setFontSize(20)
-	_hint.global_position = (fish as Node2D).global_position if fish is Node2D \
-		else ((fish as Control).get_global_rect().get_center() if fish is Control else Vector2(-500, -500))
+	_hint.global_position = _getHintPosition()
 	_hint.setString(hint)
 	_hint.show_callout(time)
 	_hint.setFrameOpacity(opacity)

@@ -40,8 +40,7 @@ func _addDim() -> void:
 	dim.color = Color8(0, 0, 0, 150)
 	dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(dim)
-	move_child(dim, 0)
+	CCZOrder.addChild(self, dim, -1)  # showDisable: addChild(fog, -1)
 
 
 ## showGui(message, onOk, onCancel): on the current screen (z 200), zooms in

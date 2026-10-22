@@ -40,7 +40,7 @@ func initBubbleEffects() -> void:
 			continue
 		b.name = "bubble"
 		b.modulate.a = 200 / 255.0
-		b.z_index = 1  # over the background picture (zOrder 10)
+		CCZOrder.setLocalZOrder(b, 10)  # addChild(bubble, 10): over the background picture (z -1)
 		var t := b.create_tween().set_loops()
 		t.tween_interval(BUBBLE_SPAWN_TIME)
 		t.tween_callback(b.stopSystem)
@@ -59,7 +59,7 @@ func addBackground() -> void:
 	background.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED  # scale = max(w / bw, h / bh), centred
 	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	background.texture = ResMgr.getTexture(info)
-	add_child(background)
+	CCZOrder.addChild(self, background, -1)
 
 
 func random() -> void:

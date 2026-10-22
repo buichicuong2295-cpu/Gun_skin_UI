@@ -16,6 +16,8 @@ var _longPressTriggered := false
 var _holdTimer: SceneTreeTimer = null
 var _ended := false
 var imgAutoUse: TextureButton
+var _baseScale := Vector2.ZERO
+var _scaleTween: Tween = null
 
 
 func _init(p_itemId: int = 0, p_quantity: float = 0) -> void:
@@ -46,10 +48,9 @@ func initAutoUse() -> void:
 	if imgAutoUse.texture_normal:
 		imgAutoUse.size = imgAutoUse.texture_normal.get_size()
 	imgAutoUse.position = Vector2(size.x * 0.5, size.y * (1 - 0.54)) - imgAutoUse.size * 0.5
-	imgAutoUse.z_index = 1
 	imgAutoUse.pressed.connect(func(): enableAutoUse(false))
 	imgAutoUse.visible = false
-	add_child(imgAutoUse)
+	CCZOrder.addChild(self, imgAutoUse, 10)  # addChild(imgAutoUse, 10)
 
 
 func setQuantity(q: float) -> void:
@@ -74,9 +75,14 @@ func refreshAvailability() -> void:
 	modulate = Color.WHITE if on else Color8(128, 128, 128)
 
 
+## setZoomScale(-0.05): relative to the scale the list gives (0.9), taken on press when no zoom tween runs
 func _scale(down: bool) -> void:
-	var t := create_tween()
-	t.tween_property(self, "scale", Vector2.ONE * ((1.0 + ZOOM) if down else 1.0), 0.05)
+	if _baseScale == Vector2.ZERO or (down and (_scaleTween == null or not _scaleTween.is_running())):
+		_baseScale = scale
+	if _scaleTween:
+		_scaleTween.kill()
+	_scaleTween = create_tween()
+	_scaleTween.tween_property(self, "scale", _baseScale * ((1.0 + ZOOM) if down else 1.0), 0.05)
 
 
 func _onTouchBegan() -> void:

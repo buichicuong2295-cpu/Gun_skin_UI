@@ -61,14 +61,16 @@ func _init(lockedUserInfo = null, initialUserInfo = null) -> void:
 	move_child(dim, 0)
 	_initAvatar()
 	_initPanelUsers()
-	# _fixTouchZOrder: the lock panel (and its pay button) over the frame, the close button on top
-	(ui("_btnClose") as CanvasItem).z_index = 4
-	(ui("_imgFrameMemberShip") as CanvasItem).z_index = 3
-	(ui("_panelLock") as CanvasItem).z_index = 4
+	# _fixTouchZOrder: in _layoutRoot _panelLock 2 < _imgFrameMemberShip 3 (the frame draws over the lock panel,
+	# it ignores the mouse so _btnPay still gets the picks) < _btnClose 4; _btnPay 3 in _panelLock
+	CCZOrder.setLocalZOrder(ui("_btnClose"), 4)
+	CCZOrder.setLocalZOrder(ui("_imgFrameMemberShip"), 3)
+	CCZOrder.setLocalZOrder(ui("_panelLock"), 2)
+	CCZOrder.setLocalZOrder(ui("_btnPay"), 3)
+	(ui("_pnlTab") as Control).mouse_filter = Control.MOUSE_FILTER_IGNORE  # an empty panel, no touch in Cocos
 	for n in ["_layoutBtnLeft", "_layoutBtnRight"]:
 		var b: Control = ui(n)
 		b.mouse_filter = Control.MOUSE_FILTER_STOP
-		b.z_index = 4
 	(ui("_layoutBtnLeft") as Control).gui_input.connect(func(e): if InteractPopup._isClick(e): _switchUser(-1))
 	(ui("_layoutBtnRight") as Control).gui_input.connect(func(e): if InteractPopup._isClick(e): _switchUser(1))
 
@@ -80,7 +82,7 @@ func _initAvatar() -> void:
 	_avatar.setBoxSizing(Avatar.BoxSizing.NonBorder)
 	_avatar.position = holder.size * 0.5
 	_avatar.adaptWithSize(holder.size.x, holder.size.y)
-	holder.add_child(_avatar)
+	CCZOrder.addChild(holder, _avatar, 1)
 
 
 func _isInRoom() -> bool:

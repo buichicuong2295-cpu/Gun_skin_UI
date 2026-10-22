@@ -10,7 +10,11 @@ const BODY_PATH := "res://assets/common/config/common/fish_circle_body.json"
 ## default-skin visuals captured from the JS fish classes (tools/pipeline/gen_fish_visual.js)
 const VISUAL_PATH := "res://assets/common/config/fish_visual.json"
 const FRAME_DIR := "res://%s/%s/frames/%s/%s.tres"
-const ADJUST_BIG_FISH_MAX_SCALE := 0.9  # Fish.ADJUST_BIG_FISH_MAX_SCALE (AdjustedScaleFish not needed in POC)
+const ADJUST_BIG_FISH_MAX_SCALE := 0.9  # Fish.ADJUST_BIG_FISH_MAX_SCALE
+## Fish.AdjustedScaleFish: their max scale is cut by ADJUST_BIG_FISH_MAX_SCALE
+const ADJUSTED_SCALE_FISH := [RoomConstants.FishType.FISH_CADENPIN, RoomConstants.FishType.FISH_TIENCAVANG,
+	RoomConstants.FishType.FISH_TIENCAHONG, RoomConstants.FishType.FISH_CATHANTAI, RoomConstants.FishType.FISH_COC,
+	RoomConstants.FishType.DRAGON, RoomConstants.FishType.THUNDER_CAT]
 
 # ──────────────────────── Static config ────────────────────────
 static var _meta: Dictionary = {}
@@ -45,6 +49,9 @@ var spriteBubble: Sprite2D = null
 var isDead := false
 var isMovingDone := false
 var blockMove := false  # the fish holds its place (shock, Megalot intro); its clock still runs
+## fishTypePool (PoolIngame): the lives of this node; a delayed call that captured it skips a fish pooled since
+var poolLife := 0
+var _tweens: Array[Tween] = []  # the running actions of the fish (killed when it goes back to its pool)
 
 
 static func loadConfig() -> void:
@@ -87,6 +94,7 @@ static func loadFrame(sheet: String, frame: String) -> Texture2D:
 
 ## FishManager.addFishByType: reset -> setRoomScale -> setTransform -> setScaleFactor -> setPath
 func setup(fish_data: Dictionary, room_scale: float, current_time: float) -> void:
+	reset()
 	type = fish_data["fishId"]
 	hordeId = fish_data["hordeId"]
 	meta = getMeta(type)
@@ -111,6 +119,112 @@ func setup(fish_data: Dictionary, room_scale: float, current_time: float) -> voi
 	mover.setPath(OrbitConfig.getOrbitById(fish_data["orbitId"]), current_time - fish_data["appearSecond"], current_time)
 	_syncBody()
 	_initSprite()
+
+
+## Fish.reset (a fish from fishTypePool starts a new life): the per-life state of a new fish
+func reset() -> void:
+	isDead = false
+	isMovingDone = false
+	blockMove = false
+	_shocked = false
+	canTargeting = true
+	idPosTarget = -1
+	_targetCircleBodyId = -1
+	hordeId = -1
+	_prize = 0.0
+	_hitRate = 0.0
+	_scale = 0.0
+	mover = FishMover.new()
+	body = PhysBody.new()
+	visible = true
+	modulate = Color.WHITE
+	self_modulate = Color.WHITE
+	scale = Vector2.ONE
+	rotation = 0.0
+	z_index = 0
+	_animTime = 0.0
+	_effectTime = 0.0
+	_fruitTimer = 0.0
+	_buffListenId = 0
+
+
+## Fish.onRetain (fishTypePool.put): the spine tracks cleared; in Godot also every running action killed (a Tween of
+## a node out of the tree only pauses), the catch bubble back to bubblePool and the per-life children (target mark,
+## shield, emo, electrocuted flash, fox aura / fires / lights, toad aura, dragon effect, Pegasus particle, festival
+## bubble) dropped: a pooled fish keeps its node, frame sprite, spine and shadow. It stays dead while pooled, so a
+## stale reference (a gun's target, a bullet's) lets it go.
+func onRetain() -> void:
+	poolLife += 1
+	isDead = true
+	isMovingDone = true
+	mover.isDead = true
+	_killTweens()
+	removeCatchBubble()
+	setIsBuffedEnabled(false)
+	var keep := [spriteFish, spineSkin, spriteShadow]
+	for c in get_children():
+		if not c in keep:
+			_dropChild(c)
+	if spriteFish:
+		for c in spriteFish.get_children():
+			_dropChild(c)
+	aura = null
+	_foxFires.clear()
+	spriteHongTam = null
+	effectElectrocuted = null
+	pegasusParticle = null
+	spriteAura = null
+	_spriteEffectBuff = null
+	_effectFrames = []
+	_imgBubble = null
+	_imgFruit = null
+	_fruitPool = []
+	_currentFruitId = -1
+	_currentFruitIndex = 0
+	for n in keep:
+		if n:
+			(n as CanvasItem).modulate = Color.WHITE
+			(n as CanvasItem).self_modulate = Color.WHITE
+	if spriteShadow:
+		spriteShadow.modulate = Color8(20, 20, 20, 150)
+	var sp := spineSkin as SpineSprite
+	if sp:
+		sp.get_animation_state().clear_tracks()
+		sp.get_animation_state().set_time_scale(1.0)
+		sp.get_skeleton().set_to_setup_pose()
+
+
+## removeFromParent(true) at once: a fish reused in the same frame must not find it by name
+func _dropChild(c: Node) -> void:
+	c.get_parent().remove_child(c)
+	c.queue_free()
+
+
+## runAction on the fish / its pictures: tracked so the pool can stop it (stopAllActions)
+func _track(t: Tween) -> Tween:
+	_tweens = _tweens.filter(func(x): return x.is_valid())
+	_tweens.append(t)
+	return t
+
+
+func _killTweens() -> void:
+	for t in _tweens:
+		if t.is_valid():
+			t.kill()
+	_tweens.clear()
+	for t in [_hitTween, _electrocutedTween]:
+		if t and t.is_valid():
+			t.kill()
+	_hitTween = null
+	_electrocutedTween = null
+
+
+## the pooled fish made when the room is entered (RoomModule.createPool): its type and pictures, no path / body yet
+func prebuild(fishType: int) -> void:
+	type = fishType
+	meta = getMeta(type)
+	spriteScale = meta.get("spriteScale", 1.0)
+	_initCoreSprite()
 
 
 func setRoomScale(value: float) -> void:
@@ -138,7 +252,14 @@ func setScaleFactor(prize: float, hit_rate: float) -> void:
 	var temp_scale := (hit_rate / prize) * defaultScale
 	if scaleFactor >= temp_scale:
 		return
-	scaleFactor = clampf(temp_scale, minScale, maxScale)
+	var max_scale := maxScale
+	if type in ADJUSTED_SCALE_FISH:
+		max_scale *= ADJUST_BIG_FISH_MAX_SCALE
+	scaleFactor = temp_scale
+	if scaleFactor < minScale:
+		scaleFactor = minScale
+	elif scaleFactor > max_scale:
+		scaleFactor = max_scale
 	setScale(scaleFactor * roomScale)
 
 
@@ -203,11 +324,7 @@ func loadCatchBubble(reward: float, canon: GuiUserInRoom = null, isFromBomb: boo
 		file = config["big"] if reward > RoomModule.getInstance().getGunMinCurChannel() * 100 else config["small"]
 		if canon and canon._superModeId > 0 and config.has("super"):
 			file = config["super2"] if canon._superModeId == 2 and config.has("super2") else config["super"]
-	spriteBubble = Sprite2D.new()
-	spriteBubble.name = "bubble"
-	spriteBubble.texture = ResMgr.getTexture(file)
-	if spriteBubble.texture == null:
-		spriteBubble.texture = ResMgr.getTexture(FishBubbleFiles.DEFAULT_BUBBLES["small"])
+	spriteBubble = PoolIngame.getBubble(file)  # bubblePool.get(file)
 	spriteBubble.position = spriteFish.position if spriteFish else Vector2.ZERO
 	if type_ == 1:
 		var mat := CanvasItemMaterial.new()
@@ -215,13 +332,12 @@ func loadCatchBubble(reward: float, canon: GuiUserInRoom = null, isFromBomb: boo
 		spriteBubble.material = mat
 	elif type_ == 4:
 		spriteBubble.modulate = Color8(0xFE, 0xF9, 0x1B)
-	add_child(spriteBubble)
-	move_child(spriteBubble, 0)
+	CCZOrder.addChild(self, spriteBubble, 0)  # addChild(bubble, 0): over the fish, under the z 1 marks
 
 
 func removeCatchBubble() -> void:
 	if spriteBubble:
-		spriteBubble.queue_free()
+		PoolIngame.putBubble(spriteBubble)  # bubblePool.put
 		spriteBubble = null
 
 
@@ -242,11 +358,11 @@ func performEffectCatch(destination: Vector2, reward: float, to_view: Callable, 
 		if bubbleScale <= 0:
 			bubbleScale = 1.0
 		spriteBubble.scale = Vector2.ONE * bubbleScale
-		var b := spriteBubble.create_tween()
+		var b := PoolIngame.trackTween(spriteBubble, spriteBubble.create_tween())
 		b.tween_property(spriteBubble, "scale", Vector2.ONE * (bubbleScale + 0.3), 0.2 / timeSpeed)
 		b.tween_property(spriteBubble, "scale", Vector2.ONE * (bubbleScale - 0.2), 0.2 / timeSpeed)
 		b.tween_property(spriteBubble, "scale", Vector2.ONE * bubbleScale, 0.1 / timeSpeed)
-	var t := create_tween()
+	var t := _track(create_tween())
 	t.tween_interval(0.5 / timeSpeed)
 	t.tween_property(self, "position", to_view.call(destination), 1.5 / timeSpeed)
 	t.parallel().tween_property(self, "scale", Vector2(0.1, 0.1), 1.5 / timeSpeed)
@@ -259,12 +375,17 @@ func performEffectCatch(destination: Vector2, reward: float, to_view: Callable, 
 
 # ──────────────────────── Private ────────────────────────
 
-## Fish.setRotation / setPos order from updateClock; FISH_NOT_ROTATE keeps gc.myRotation (0 in Cocos space)
+## Fish.setRotation / setPos order from updateClock; FISH_NOT_ROTATE keeps gc.myRotation (upright on the turned board)
 func _syncBody() -> void:
 	if blockMove:
 		return
-	body.setRotation(0.0 if meta.get("notRotate", false) else mover.rotation)
+	body.setRotation(_myRotation() if meta.get("notRotate", false) else mover.rotation)
 	body.setPosition(mover.pos)
+
+
+## gc.myRotation (0, or 180 for the top seats)
+func _myRotation() -> float:
+	return RoomScene.instance.myRotation if RoomScene.instance else 0.0
 
 
 ## the captured visual of the fish: the skin of the room theme (RoomModule.getFishSkin) or the default one
@@ -293,9 +414,25 @@ func setUpForReview(fishType: int) -> void:
 			pegasusParticle.rotation_degrees = 0
 
 
-## loadSprite + loadAnimation / _addFishSpine with the captured visual of the skin
+## loadSprite + loadAnimation / _addFishSpine with the captured visual of the skin, then the per-type extras
 ## (the body circles come from the fish type, FishPhysicCircleBodyConfig, whatever the skin — as in the JS)
 func _initSprite() -> void:
+	_initCoreSprite()
+	if type == RoomConstants.FishType.FISH_FOX:
+		_addFoxAura()
+	_addPegasusParticle()
+	_initShadow()
+	if type == RoomConstants.FishType.FISH_COC:
+		_loadAuraAnimation()
+	elif type == RoomConstants.FishType.DRAGON:
+		_addDragonEffect()
+	elif type == RoomConstants.FishType.FESTIVAL_FISH:
+		_initFestivalRewards()
+
+
+## the frame sprite (+ its animation frames) and the spine of the skin; a pooled fish keeps them and gets the
+## spine's place, animation, time scale and skin again
+func _initCoreSprite() -> void:
 	skinId = RoomModule.getInstance().getFishSkin(type)
 	visual = getVisual(type, skinId)
 	var isSkin: bool = visual.has("skinId")
@@ -322,7 +459,7 @@ func _initSprite() -> void:
 		_animTime = 0.0
 	var sp: Dictionary = visual.get("spine", {})
 	if spineSkin and (sp.is_empty() or spineSkin.get_meta(&"atlas", "") != sp["atlas"]):
-		spineSkin.queue_free()  # another skin: the JS replaces the spine when the atlas differs
+		_dropChild(spineSkin)  # another skin: the JS replaces the spine when the atlas differs
 		spineSkin = null
 	if type == RoomConstants.FishType.FESTIVAL_FISH and not sp.is_empty():
 		sp = _festivalSpine(sp)
@@ -333,27 +470,18 @@ func _initSprite() -> void:
 			spineSkin = s
 			s.set_meta(&"atlas", sp["atlas"])
 			add_child(s)
-			s.position = Vector2(sp["x"], -sp["y"])  # Cocos y up
-			s.rotation_degrees = sp["rotation"]
-			s.scale = Vector2(sp["scaleX"], sp["scaleY"])
-			var anim = sp.get("anim")
-			s.get_animation_state().set_animation(anim["name"] if anim else "idle", anim["loop"] if anim else true, 0)
-			if sp.get("timeScale") != null:
-				s.get_animation_state().set_time_scale(sp["timeScale"])
-			if sp.get("skin"):  # spine.setSkin (the Pegasus kinds share one atlas)
-				s.get_skeleton().set_skin_by_name(str(sp["skin"]))
+	if spineSkin and not sp.is_empty():
+		var s := spineSkin as SpineSprite
+		s.position = Vector2(sp["x"], -sp["y"])  # Cocos y up
+		s.rotation_degrees = sp["rotation"]
+		s.scale = Vector2(sp["scaleX"], sp["scaleY"])
+		var anim = sp.get("anim")
+		s.get_animation_state().set_animation(anim["name"] if anim else "idle", anim["loop"] if anim else true, 0)
+		s.get_animation_state().set_time_scale(sp["timeScale"] if sp.get("timeScale") != null else 1.0)
+		if sp.get("skin"):  # spine.setSkin (the Pegasus kinds share one atlas)
+			s.get_skeleton().set_skin_by_name(str(sp["skin"]))
 	if spineSkin:
 		spriteFish.visible = false  # the spine replaces the frame sprite (kept for its size)
-	if type == RoomConstants.FishType.FISH_FOX:
-		_addFoxAura()
-	_addPegasusParticle()
-	_initShadow()
-	if type == RoomConstants.FishType.FISH_COC:
-		_loadAuraAnimation()
-	elif type == RoomConstants.FishType.DRAGON:
-		_addDragonEffect()
-	elif type == RoomConstants.FishType.FESTIVAL_FISH:
-		_initFestivalRewards()
 
 
 # ──────────────────────── Fox (Fox in Fish.js) ────────────────────────
@@ -377,8 +505,7 @@ func _addFoxAura() -> void:
 	aura.position = auraPos
 	aura.scale = Vector2.ONE * 1.2
 	aura.setPositionType(CCParticleSystem.TYPE_GROUPED)
-	add_child(aura)
-	move_child(aura, 0)
+	CCZOrder.addChild(self, aura, -1)
 	var fireTex := ResMgr.getFrame("fox_fire.png")
 	var specs := [[Vector2(0.85, -0.85), 0.0, 360.0], [Vector2(0.86, 0.86), -120.0, -360.0], [Vector2(0.86, 0.86), 120.0, -360.0]]
 	for i in 3:
@@ -392,8 +519,7 @@ func _addFoxAura() -> void:
 		f.position = auraPos
 		f.scale = specs[i][0]
 		f.rotation_degrees = specs[i][1]
-		f.z_index = 1
-		add_child(f)
+		CCZOrder.addChild(self, f, 2)
 		_foxFires.append(f)
 		f.modulate.a = 127 / 255.0
 		var spin := f.create_tween().set_loops()
@@ -415,7 +541,7 @@ func disappear(action: bool, onDone: Callable = Callable()) -> void:
 	if not action:
 		return
 	var node := _visualNode()
-	var t := node.create_tween()
+	var t := _track(node.create_tween())
 	t.tween_property(node, "modulate:a", 0.0, 1.0)
 	t.tween_callback(func():
 		isMovingDone = true
@@ -433,7 +559,7 @@ func dead(onDone: Callable = Callable()) -> void:
 	for f in _foxFires:
 		f.visible = false
 	var node := _visualNode()
-	var t := node.create_tween()
+	var t := _track(node.create_tween())
 	t.tween_interval(5 / 30.0)
 	t.tween_property(node, "modulate:a", 0.0, 15 / 30.0)
 	t.tween_interval(15 / 30.0)
@@ -478,8 +604,7 @@ func _light(n: String, p: Vector2, s: float) -> Sprite2D:
 	l.position = p
 	l.scale = Vector2.ONE * s
 	l.modulate.a = 0
-	add_child(l)
-	move_child(l, 0)
+	CCZOrder.addChild(self, l, -1)
 	return l
 
 
@@ -521,18 +646,20 @@ func updateView(current_time: float, to_view: Callable) -> void:
 	var pose := mover.getSmoothPose(current_time)
 	position = to_view.call(pose[0])
 	if spriteShadow:  # updateShadow: away from the light, in the fish's own space (it turns with the fish)
-		var t := Transform2D(deg_to_rad(pose[1]) if not meta.get("notRotate", false) else 0.0, Vector2.ONE * _scale, 0, position)
+		var t := Transform2D(deg_to_rad(pose[1] if not meta.get("notRotate", false) else _myRotation()), Vector2.ONE * _scale, 0, position)
 		spriteShadow.position = t.affine_inverse() * (to_view.call(pose[0] * SHADOW_K) as Vector2)
 	scale = Vector2.ONE * _scale
 	# setRotation / setFlipX: only spriteFish is flipped, scaleX = +-1 like the JS (spine skins are not)
-	if meta.get("notRotate", false):
-		rotation_degrees = 0.0
-		spriteFish.scale.x = absf(spriteFish.scale.x) * (-1.0 if mover.flipDirection < 0 else 1.0)
+	if meta.get("notRotate", false):  # rotate = gc.myRotation; setFlipX: valueRot = -1 on the turned board
+		var rot := _myRotation()
+		rotation_degrees = rot
+		var valueRot := -1.0 if rot == 180 else 1.0
+		spriteFish.scale.x = absf(spriteFish.scale.x) * (-valueRot if mover.flipDirection < 0 else valueRot)
 	else:
 		rotation_degrees = pose[1]
 		if has_node("nodeEmo"):
 			updateEmoTroll()
-		if meta.get("flipX", false):
+		if meta.get("flipX", false) and _myRotation() == 0:  # FISH_FLIP_X: only when gc.myRotation === 0
 			spriteFish.scale.x = absf(spriteFish.scale.x) * (-1.0 if pose[1] >= 0 and pose[1] <= 180 else 1.0)
 
 
@@ -637,8 +764,7 @@ func showSpriteHongTam(value: bool, touchPoint = null, s: float = 1.0) -> void:
 		spriteHongTam.texture = ResMgr.getFrame("common_icon_HongTam.png")
 		s = s * (0.8 / _scale) if _scale > 0 else s
 		spriteHongTam.scale = Vector2.ONE * s
-		spriteHongTam.z_index = 1
-		add_child(spriteHongTam)
+		CCZOrder.addChild(self, spriteHongTam, 1)
 		var spin := spriteHongTam.create_tween().set_loops()
 		spin.tween_property(spriteHongTam, "rotation_degrees", 180.0, 2.0).as_relative()
 		var pulse := spriteHongTam.create_tween().set_loops()
@@ -776,8 +902,7 @@ func electrocuted(color: Color) -> void:
 		var m := CanvasItemMaterial.new()
 		m.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
 		effectElectrocuted.material = m
-		effectElectrocuted.z_index = 100
-		add_child(effectElectrocuted)
+		CCZOrder.addChild(self, effectElectrocuted, 100)  # local z 100: over the fish's own children
 	if _electrocutedTween and _electrocutedTween.is_valid():
 		_electrocutedTween.kill()
 	effectElectrocuted.visible = true
@@ -795,8 +920,9 @@ func electrocuted(color: Color) -> void:
 	# play / stopEffectElectrocuted (factorSpeedAnim 4 then 1), not while the thunder cat shock holds it
 	if not isDead and not _shocked:
 		_setAnimSpeed(4)
+		var life := poolLife
 		get_tree().create_timer(0.5).timeout.connect(func():
-			if is_instance_valid(self) and not isDead and not _shocked:
+			if is_instance_valid(self) and poolLife == life and not isDead and not _shocked:
 				_setAnimSpeed(1))
 
 
@@ -893,8 +1019,8 @@ func _initShadow() -> void:
 	if spriteShadow == null:
 		spriteShadow = Sprite2D.new()
 		spriteShadow.name = "spriteShadow"
-		add_child(spriteShadow)
-		move_child(spriteShadow, 0)
+		CCZOrder.addChild(self, spriteShadow, -1)
+	spriteShadow.visible = true  # performEffectCatch hid it in the last life
 	spriteShadow.texture = spriteFish.texture
 	spriteShadow.scale = Vector2.ONE * absf(spriteFish.scale.y) * 0.9
 	spriteShadow.modulate = Color8(20, 20, 20, 150)
@@ -946,7 +1072,7 @@ func _addDragonEffect() -> void:
 	_spriteEffectBuff.scale = Vector2.ONE * 0.9
 	var fs := spriteFish.texture.get_size() if spriteFish.texture else Vector2.ZERO
 	_spriteEffectBuff.position = Vector2(0, fs.y * 0.1)  # (w / 2, h * 0.4) of the sprite, Cocos y up -> 0.1 h below centre
-	spriteFish.add_child(_spriteEffectBuff)
+	CCZOrder.addChild(spriteFish, _spriteEffectBuff, 1)
 
 
 func _updateDragonEffect(dt: float) -> void:

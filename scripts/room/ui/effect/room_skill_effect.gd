@@ -58,8 +58,7 @@ func addBlackLayer(alpha: int) -> ColorRect:
 	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	r.size = room.imageInGame.size
 	r.position = Vector2.ZERO
-	add_child(r)
-	move_child(r, 0)
+	CCZOrder.addChild(self, r, -1)  # parent.addChild(layer, -1)
 	return r
 
 

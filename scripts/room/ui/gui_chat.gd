@@ -361,7 +361,7 @@ func _initMapPersonalRecord() -> void:
 	_gridView.custom_minimum_size = Vector2(_scrollViewTitle.size.x, maxf(nRow * dy, _scrollViewTitle.size.y))
 	_scrollViewTitle.add_child(_gridView)
 	var cx := _scrollViewTitle.size.x * 0.5
-	var top := dy * 0.5 if nRow > 1 else _scrollViewTitle.size.y * 0.5 - (dy - 20) * 0.5 + dy * 0.5
+	var top := dy * 0.5 if nRow > 1 else _scrollViewTitle.size.y - 190.0  # one row: gridY = dy * 1.5 - 20 from the bottom
 	for i in milestones.size():
 		var m = milestones[i]
 		var id: int = m.getID()

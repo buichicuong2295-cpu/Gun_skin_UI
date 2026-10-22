@@ -1,6 +1,7 @@
 ## InventoryUtils — inventory helpers spread over the JS item module: ItemsManager.getInventoryConsumableItems /
 ## getInventoryEquipItems / getInventoryAquariumItems, ItemConfigData.getHtmlDescription / getAttributesDescription /
-## hasAttribute (+ ItemAttributesData.getAttributeText), InventoryItemUI.Config / getItemTargetSize,
+## hasAttribute / getAttributeValue (+ ItemAttributesData.getAttributeText), ItemsManager.checkItemIsFishSkinDefault /
+## getFishBuff, InventoryItemUI.Config / getItemTargetSize,
 ## Utility.second2Exp.
 ## TODO(GĐ3): event token / blind box piece descriptions (EventManager, blind box exchange), endless boss stats.
 class_name InventoryUtils
@@ -63,6 +64,37 @@ static func getItemsInventoryByGroup(group: String) -> Array:
 	return arr
 
 
+## ItemConfigData.getAttributeValue(type): 0 when the item has no such attribute
+static func getAttributeValue(config: ItemConfigData, type: int) -> float:
+	for a in config.getAttributes():
+		if a and a["type"] == type:
+			return a["value"]
+	return 0
+
+
+## ItemsManager.checkItemIsFishSkinDefault(id)
+static func checkItemIsFishSkinDefault(id: int) -> bool:
+	var config := ItemsManager.getInstance().getItemConfig(id)
+	return config != null and config.getCategory() == CAT.FISH_SKIN and config.isSkinDefault()
+
+
+## ItemsManager.getFishBuff(fishType): the exp bonus of the owned (available) skins of a fish type
+static func getFishBuff(fishType: int) -> float:
+	var im := ItemsManager.getInstance()
+	var value := 0.0
+	for id in im._inventoryItems:
+		var item: ItemData = im._inventoryItems[id]
+		var config := im.getItemConfig(item.getId()) if item else null
+		if config == null or not im.checkItemCategory(config.getId(), CAT.FISH_SKIN) or config.getFishType() != fishType:
+			continue
+		if item.isAvailable():
+			for att in config.getAttributes():
+				if att["type"] == ATT.BONUS_FISH_EXP or att["type"] == ATT.BONUS_EXP:
+					value += att["value"]
+					break
+	return value
+
+
 static func hasAttribute(config: ItemConfigData, type: int) -> bool:
 	for a in config.getAttributes():
 		if a and a["type"] == type:
@@ -84,8 +116,8 @@ static func getAttributesDescription(config: ItemConfigData) -> String:
 
 
 ## ItemAttributesData.getAttributeText(ignoreZero = true)
-static func getAttributeText(type: int, value: float) -> String:
-	if value == 0:
+static func getAttributeText(type: int, value: float, ignoreZero: bool = true) -> String:
+	if value == 0 and ignoreZero:
 		return ""
 	var n := str(roundi(value))
 	match type:
@@ -106,6 +138,8 @@ static func getAttributeText(type: int, value: float) -> String:
 static func getHtmlDescription(config: ItemConfigData) -> String:
 	var id := config.getId()
 	var cat := config.getCategory()
+	if cat == CAT.OFFER_COUPON:  # ItemOfferCouponConfigData: the percent, the running coupons, the max count
+		return OfferCouponUtils.getHtmlDescription(id)
 	if id in [ID.VIP_COUPON, ID.VIP_COUPON_GOLD, ID.VIP_COUPON_BONUS_GOLD, ID.SUMMON_BOSS, ID.VIP_COUPON_BONUS, ID.PIGGY_BONUS] \
 			or cat in [CAT.BUFF_ITEM, CAT.OFFER_COUPON, CAT.CARD_CHEST, CAT.BB_GUN_PIECE]:
 		return config.getDescription().replace("{name}", config.getName())

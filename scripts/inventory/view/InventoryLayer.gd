@@ -2,9 +2,8 @@
 ## Full-screen inventory: shop background, falling title, bottom bar (back + group tabs), one tab per group laid out
 ## between the title and the bottom bar, call-out tip. game.inventoryUI = InventoryLayer.getCurrent().
 ## Shown by LobbyModule.showInventoryUI -> InventoryLayer.showInventoryUI().
-## TODO(GĐ3): equipable (InventoryEquipableTabUI: gun skin / wing / HUD / trail / gem / shield + fitting room +
-##            PROFILE_INVENTORY_EQUIP), aquarium (FishSkinTabUI) tab; latest bought group
-##            from the medal shop; unlock-feature red dot.
+## Aquarium tab: FishSkinTabUI (full screen, z 3 under the bottom bar).
+## TODO(GĐ3): latest bought group from the medal shop; unlock-feature red dot.
 class_name InventoryLayer
 extends BaseNode
 
@@ -15,6 +14,7 @@ static var _current: InventoryLayer = null
 var _consumableItemTab: InventoryConsumableTabUI = null
 var _equippableItemTab: InventoryEquipableTabUI = null
 var _voucherTab: InventoryVoucherTabUI = null
+var _fishSkinTab: FishSkinTabUI = null
 var _currActiveTab = null
 var _tabLoaded := {}
 var _tip: GuiCallOut = null
@@ -71,6 +71,7 @@ func _ready() -> void:
 func _exit_tree() -> void:
 	if _current == self:
 		_current = null
+	InventoryManager.getInstance().resetNew()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -105,7 +106,7 @@ func onTouchEndEvent(sender: Control) -> void:
 	elif sender == ui("_btnVoucher"):
 		activeTab(ItemConstants.GROUP.VOUCHER)
 	elif sender == ui("_btnAquarium"):
-		PopupManager.showPopupUnavailable()
+		activeTab(ItemConstants.GROUP.AQUARIUM)
 
 
 ## tabs fill the height between the title and the bottom bar, bottom centre on top of the bar
@@ -125,6 +126,12 @@ func _addTabs() -> void:
 	_equippableItemTab.visible = false
 	_equippableItemTab.z_index = 1
 	add_child(_equippableItemTab)
+	# full screen, over the title (z 3), under the bottom bar (z 4)
+	_fishSkinTab = FishSkinTabUI.new()
+	_fishSkinTab.name = "_fishSkinTab"
+	_fishSkinTab.visible = false
+	_fishSkinTab.z_index = 3
+	add_child(_fishSkinTab)
 	_voucherTab = InventoryVoucherTabUI.new(w, height)
 	_voucherTab.position = _consumableItemTab.position
 	_voucherTab.visible = false
@@ -136,6 +143,7 @@ func _hideAllTabs() -> void:
 	_consumableItemTab.visible = false
 	_equippableItemTab.visible = false
 	_voucherTab.visible = false
+	_fishSkinTab.visible = false
 	for g in [ItemConstants.GROUP.CONSUMABLE, ItemConstants.GROUP.EQUIPABLE, ItemConstants.GROUP.AQUARIUM, ItemConstants.GROUP.VOUCHER]:
 		_processTab(g, false)
 
@@ -167,6 +175,13 @@ func activeTab(tabId: String) -> void:
 		_equippableItemTab.show_tab()
 		_currActiveTab = _equippableItemTab
 		tabHeight = _equippableItemTab.getTabSize().y
+	elif tabId == ItemConstants.GROUP.AQUARIUM:
+		if not _tabLoaded.get(tabId, false):
+			_reloadFishSkinTab()
+			equip(ItemSet.getMine())
+			_tabLoaded[tabId] = true
+		_fishSkinTab.visible = true
+		_currActiveTab = _fishSkinTab
 	elif tabId == ItemConstants.GROUP.VOUCHER:
 		if not _tabLoaded.get(tabId, false):
 			_voucherTab.reload(GiftVoucherManager.getInstance().getTotalVouchers())
@@ -207,7 +222,19 @@ func reload() -> void:
 		_voucherTab.reload(GiftVoucherManager.getInstance().getTotalVouchers())
 		_tabLoaded[ItemConstants.GROUP.VOUCHER] = true
 		_voucherTab.show_tab()
+	if _fishSkinTab and _fishSkinTab.visible:
+		_reloadFishSkinTab()
+		_tabLoaded[ItemConstants.GROUP.AQUARIUM] = true
 	equip(ItemSet.getMine())
+
+
+## the fish skins I own, else every fish with its default skin
+func _reloadFishSkinTab() -> void:
+	var aquariumItems := InventoryUtils.getInventoryAquariumItems()
+	if aquariumItems.size() > 0:
+		_fishSkinTab.reload(aquariumItems)
+	else:
+		_fishSkinTab.loadDefault()
 
 
 ## game.inventoryUI.showVoucherInfo(info)
@@ -221,7 +248,11 @@ func getVoucherTab() -> InventoryVoucherTabUI:
 
 
 func equip(itemSet: ItemSet) -> void:
-	if itemSet and _equippableItemTab:
+	if itemSet == null:
+		return
+	if _fishSkinTab:
+		_fishSkinTab.equip(itemSet)
+	if _equippableItemTab:
 		_equippableItemTab.equip(itemSet)
 
 

@@ -1,140 +1,226 @@
-# GitLab CI/CD for the ICA Godot client (ica_gd)
-# Modelled on the MeoDuKy2 Godot client (m3/clientGodotMaster): zunner build-godot / pack-godot.
+# GitLab CI/CD for the ICA Godot client (ica_gd), laid out like the JS client (client_master/.gitlab-ci.yml):
+# one build folder per market / app (.build/<folder>/android + .build/<folder>/ios, made from the JS client's
+# build folders by tools/ci/import_js_build.py), run against the live / sandbox / dev server.
 #
-# Trigger:
-#   - Web UI (manual): Run pipeline, choose BUILD_TYPE / MODE / OS
-#   - CLI: TRIGGER_SOURCE=cli + BUILD_TYPE / MODE / OS through the API
+# Workflow cũ (Web UI): Run pipeline -> generate_pipelines builds the child pipelines (one manual job per build folder)
+#   -> start apk_<env> / ipa_<env> / cdn_<env> -> start the job of the folder you want.
+# Workflow mới (CLI API): TRIGGER_SOURCE=cli + BUILD_TYPE (apk | ipa | cdn) + ENVIRONMENT (live | sandbox | dev)
+#   + BUILD_FOLDER_CLI (e.g. release, dev1, br_release) [+ BUILD_OS for cdn: android | ios].
 #
-# Configs: .build/<MODE>/<os>/ (config.json, version.json, cdn.json, icons/, keystore/)
-#   MODE dev / sandbox / live = the game server the build connects to (written into res://config_env.json,
-#   which is gitignored: without it the client would connect to the local server).
+# The server + market go into res://config_env.json (tools/ci/set_server_env.sh); zunner build-godot / pack-godot
+# read .build/<folder>/<os>/ (config.json, version.json, cdn.json, icons/, keystore/).
 workflow:
   rules:
+    # Workflow mới: CLI API trigger
     - if: '$TRIGGER_SOURCE == "cli"'
+      when: always
+    - if: '$CI_PIPELINE_SOURCE == "parent_pipeline"'
+      when: always
+    # Workflow cũ: Web UI trigger
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      when: always
+    - if: '$CI_COMMIT_MESSAGE =~ /^build/'
+      when: always
     - if: '$CI_PIPELINE_SOURCE == "web"'
+      when: always
     - when: never
-
-stages:
-  - build
 
 variables:
-  BUILD_TYPE:
-    value: "android_godot"
-    options:
-      - "android_godot" # APK via zunner build-godot
-      - "ios_godot" # IPA (TestFlight) via zunner build-godot
-      - "cdn" # PCK export + upload to the CDN via zunner pack-godot
-    description: "What to build"
-  MODE:
-    value: "dev"
-    options:
-      - "dev" # dev server
-      - "sandbox" # sandbox server
-      - "live" # live server (cheats off)
-    description: "Game server + config folder .build/${MODE}/<os>"
-  OS:
-    value: "android"
-    options:
-      - "android"
-      - "ios"
-      - "both" # CDN only: android then ios
-    description: "CDN target platform (only used when BUILD_TYPE=cdn)"
+  # Default values cho workflow mới
+  BUILD_TYPE: "apk"
+  ENVIRONMENT: "live"
+  BUILD_FOLDER_CLI: ""
+  BUILD_OS: "android"
+  JOB_NAME_CLI: ""
   GIT_SUBMODULE_STRATEGY: recursive
-  GIT_SUBMODULE_UPDATE_FLAGS: --force
-  GIT_LFS_SKIP_SMUDGE: "0"
 
-# ── Helpers ─────────────────────────────────────────────
+stages:
+  - generate
+  - build
+  - live
+  - sandbox
+  - dev
 
-# res://config_env.json picks the game server (GC.loadEnv); it is gitignored, so each build writes it.
-.write_config_env: &write_config_env
-  - |
-    printf '{\n    "ServerConnect": "%s"\n}\n' "$MODE" > config_env.json
-    echo "config_env.json:"; cat config_env.json
+# ==========================================
+# WORKFLOW CŨ: Dynamic Pipeline Generation
+# ==========================================
 
-# app name from the platform config -> project.godot (config/name)
-.inject_app_name_android: &inject_app_name_android
-  - |
-    APP_NAME=$(python3 -c "import json; print(json.load(open('.build/$ANDROID_CONFIG/config.json', encoding='utf-8')).get('app_name', 'ICÁ'))")
-    echo "Setting app name to: $APP_NAME"
-    sed -i "s/config\/name=\"[^\"]*\"/config\/name=\"$APP_NAME\"/" project.godot
-    grep "config/name" project.godot
-
-.inject_app_name_ios: &inject_app_name_ios
-  - |
-    APP_NAME=$(python3 -c "import json; print(json.load(open('.build/$IOS_CONFIG/config.json', encoding='utf-8')).get('app_name', 'ICÁ'))")
-    echo "Setting app name to: $APP_NAME"
-    sed -i '' "s/config\/name=\"[^\"]*\"/config\/name=\"$APP_NAME\"/" project.godot
-    grep "config/name" project.godot
-
-# ── CDN (PCK) ───────────────────────────────────────────
-# .build/<MODE>/<os>/cdn.json -> zunner pack-godot (exports the .pck and uploads it to the CDN)
-
-build_cdn:
-  stage: build
-  image:
-    name: zcr-pub.zingplay.com/zps-user/zunner:zunner_test
-    pull_policy: always
+generate_pipelines:
+  stage: generate
   tags:
     - shared
+  image:
+    name: zcr-pub.zingplay.com/zps-user/packassets:latest
+    pull_policy: always
   script:
+    - chmod +x ./tools/ci/generate_apk_pipeline.sh ./tools/ci/generate_ipa_pipeline.sh ./tools/ci/generate_cdn_pipeline.sh
     - |
-      if [ "$OS" = "both" ]; then OS_LIST="android ios"; else OS_LIST="$OS"; fi
-      echo "CDN target platform(s): $OS_LIST"
-      for os in $OS_LIST; do
-        CDN_CONFIG="${MODE}/${os}"
-        echo "=== Building CDN for: $CDN_CONFIG ==="
-        if [ ! -f ".build/${CDN_CONFIG}/cdn.json" ]; then
-          echo "ERROR: .build/${CDN_CONFIG}/cdn.json not found"
-          exit 1
-        fi
-        # pack-godot resets tracked files between packs: write the server env inside the loop
-        printf '{\n    "ServerConnect": "%s"\n}\n' "$MODE" > config_env.json
-        zunner pack-godot -cf "$CDN_CONFIG"
+      for env in live sandbox dev; do
+        ./tools/ci/generate_apk_pipeline.sh $env
+        ./tools/ci/generate_ipa_pipeline.sh $env
+        ./tools/ci/generate_cdn_pipeline.sh $env
       done
+  artifacts:
+    paths:
+      - apk-pipeline-live.yml
+      - apk-pipeline-sandbox.yml
+      - apk-pipeline-dev.yml
+      - ipa-pipeline-live.yml
+      - ipa-pipeline-sandbox.yml
+      - ipa-pipeline-dev.yml
+      - cdn-pipeline-live.yml
+      - cdn-pipeline-sandbox.yml
+      - cdn-pipeline-dev.yml
+    expire_in: 1h
   rules:
-    - if: '$TRIGGER_SOURCE == "cli" && $BUILD_TYPE == "cdn"'
-    - if: '$CI_PIPELINE_SOURCE == "web" && $BUILD_TYPE == "cdn"'
-    - when: never
+    - if: '$TRIGGER_SOURCE != "cli"'
+      when: always
 
-# ── iOS (TestFlight) ────────────────────────────────────
-# .build/<MODE>/ios/config.json -> zunner build-godot -p ios (macOS runner with Xcode, tag zunner_ios like the JS client)
-
-build_godot_ios:
-  stage: build
+.trigger-template:
   variables:
-    IOS_CONFIG: "${MODE}/ios"
-  tags:
-    - zunner_ios # the ICA JS client's iOS runner (m3 uses cocos_lib)
-  script:
-    - *write_config_env
-    - *inject_app_name_ios
+    PARENT_PIPELINE_ID: $CI_PIPELINE_ID
+  needs:
+    - job: generate_pipelines
+      artifacts: true
+  allow_failure: true
+  when: manual
+  rules:
+    - if: '$TRIGGER_SOURCE != "cli"'
+      when: manual
+
+apk_live:
+  extends: .trigger-template
+  stage: live
+  trigger:
+    include:
+      - artifact: apk-pipeline-live.yml
+        job: generate_pipelines
+
+ipa_live:
+  extends: .trigger-template
+  stage: live
+  trigger:
+    include:
+      - artifact: ipa-pipeline-live.yml
+        job: generate_pipelines
+
+cdn_live:
+  extends: .trigger-template
+  stage: live
+  trigger:
+    include:
+      - artifact: cdn-pipeline-live.yml
+        job: generate_pipelines
+
+apk_sandbox:
+  extends: .trigger-template
+  stage: sandbox
+  trigger:
+    include:
+      - artifact: apk-pipeline-sandbox.yml
+        job: generate_pipelines
+
+ipa_sandbox:
+  extends: .trigger-template
+  stage: sandbox
+  trigger:
+    include:
+      - artifact: ipa-pipeline-sandbox.yml
+        job: generate_pipelines
+
+cdn_sandbox:
+  extends: .trigger-template
+  stage: sandbox
+  trigger:
+    include:
+      - artifact: cdn-pipeline-sandbox.yml
+        job: generate_pipelines
+
+apk_dev:
+  extends: .trigger-template
+  stage: dev
+  trigger:
+    include:
+      - artifact: apk-pipeline-dev.yml
+        job: generate_pipelines
+
+ipa_dev:
+  extends: .trigger-template
+  stage: dev
+  trigger:
+    include:
+      - artifact: ipa-pipeline-dev.yml
+        job: generate_pipelines
+
+cdn_dev:
+  extends: .trigger-template
+  stage: dev
+  trigger:
+    include:
+      - artifact: cdn-pipeline-dev.yml
+        job: generate_pipelines
+
+# ==========================================
+# WORKFLOW MỚI: CLI API Trigger
+# ==========================================
+
+.build-template:
+  stage: build
+  before_script:
     - |
-      echo "Building iOS with config: $IOS_CONFIG"
-      zunner build-godot -p ios -cf "$IOS_CONFIG"
+      # Thông báo khi job bắt đầu
+      . ./tools/ci/notification_template.sh start $BUILD_FOLDER_CLI $ENVIRONMENT
+  after_script:
+    - |
+      # Thông báo khi job kết thúc
+      . ./tools/ci/notification_template.sh after $BUILD_FOLDER_CLI $ENVIRONMENT
+  when: manual
+  allow_failure: true
   rules:
-    - if: '$TRIGGER_SOURCE == "cli" && $BUILD_TYPE == "ios_godot"'
-    - if: '$CI_PIPELINE_SOURCE == "web" && $BUILD_TYPE == "ios_godot"'
-    - when: never
+    - if: '$TRIGGER_SOURCE == "cli" && $BUILD_FOLDER_CLI != ""'
+      when: always
 
-# ── Android (APK) ───────────────────────────────────────
-# .build/<MODE>/android/config.json (+ keystore/, icons/) -> zunner build-godot
-
-build_godot_android:
-  stage: build
-  variables:
-    ANDROID_CONFIG: "${MODE}/android"
+apk-build:
+  extends: .build-template
   image:
     name: zcr-pub.zingplay.com/zps-user/zunner:zunner_test
     pull_policy: always
+  script: |
+    chmod +x ./tools/ci/set_server_env.sh
+    ./tools/ci/set_server_env.sh $ENVIRONMENT $BUILD_FOLDER_CLI android
+    zunner build-godot -cf $BUILD_FOLDER_CLI/android
   tags:
     - shared
-  script:
-    - *write_config_env
-    - *inject_app_name_android
-    - |
-      echo "Building Android with config: $ANDROID_CONFIG"
-      zunner build-godot -cf "$ANDROID_CONFIG"
   rules:
-    - if: '$TRIGGER_SOURCE == "cli" && $BUILD_TYPE == "android_godot"'
-    - if: '$CI_PIPELINE_SOURCE == "web" && $BUILD_TYPE == "android_godot"'
-    - when: never
+    - if: '$TRIGGER_SOURCE == "cli" && $BUILD_TYPE == "apk" && $BUILD_FOLDER_CLI != ""'
+      when: always
+
+ipa-build:
+  extends: .build-template
+  image:
+    name: zcr-pub.zingplay.com/zps-user/zunner:zunner_test
+    pull_policy: always
+  script: |
+    chmod +x ./tools/ci/set_server_env.sh
+    ./tools/ci/set_server_env.sh $ENVIRONMENT $BUILD_FOLDER_CLI ios
+    zunner build-godot -p ios -cf $BUILD_FOLDER_CLI/ios
+  tags:
+    - zunner_ios
+  rules:
+    - if: '$TRIGGER_SOURCE == "cli" && $BUILD_TYPE == "ipa" && $BUILD_FOLDER_CLI != ""'
+      when: always
+
+cdn-build:
+  extends: .build-template
+  image:
+    name: zcr-pub.zingplay.com/zps-user/zunner:zunner_test
+    pull_policy: always
+  script: |
+    chmod +x ./tools/ci/set_server_env.sh
+    ./tools/ci/set_server_env.sh $ENVIRONMENT $BUILD_FOLDER_CLI $BUILD_OS
+    zunner pack-godot -cf $BUILD_FOLDER_CLI/$BUILD_OS
+  tags:
+    - shared
+  rules:
+    - if: '$TRIGGER_SOURCE == "cli" && $BUILD_TYPE == "cdn" && $BUILD_FOLDER_CLI != ""'
+      when: always

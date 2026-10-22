@@ -38,16 +38,9 @@ printf '{\n    "ServerConnect": "%s",\n    "Market": "%s"\n}\n' "$ENVIRONMENT" "
 echo "config_env.json ($BUILD_FOLDER_NAME/$OS_NAME):"
 cat config_env.json
 
-# app name of the build -> project.godot config/name (zunner build-godot doesn't, like the m3 Godot CI)
+# project.godot for zunner build-godot (CI only, the repo keeps the editor defaults):
+# - config/name = the build's app name (zunner doesn't set it, like the m3 Godot CI)
+# - config/use_hidden_project_data_directory=false: zunner requires it (the import cache goes to godot/ instead of
+#   .godot/ on the runner; locally we keep .godot/ so the editor and the tests don't reimport everything)
 PYTHON=python3; command -v python3 >/dev/null 2>&1 || PYTHON=python
-"$PYTHON" - "$CONFIG_FILE" <<'PY'
-import json, re, sys
-name = json.load(open(sys.argv[1], encoding="utf-8")).get("app_name", "")
-if name:
-    with open("project.godot", encoding="utf-8") as f:
-        text = f.read()
-    text = re.sub(r'^config/name="[^"]*"', 'config/name="%s"' % name.replace('"', ''), text, count=1, flags=re.M)
-    with open("project.godot", "w", encoding="utf-8", newline="") as f:
-        f.write(text)
-    print("project.godot config/name = " + name)
-PY
+"$PYTHON" "$(dirname "$0")/patch_project_godot.py" "$CONFIG_FILE"

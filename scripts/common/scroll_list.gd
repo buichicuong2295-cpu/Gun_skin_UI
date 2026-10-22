@@ -90,6 +90,11 @@ var _velocity: float = 0.0
 var _pending_press := false
 var _pending_by_touch := false
 var _press_pos: Vector2 = Vector2.ZERO  # local
+## the press / last pointer in viewport space: a move is measured with the CURRENT transform (ccui handleMoveLogic
+## converts both touch locations with convertToNodeSpace), so a list that moves under a still finger (a popup's
+## zoom-in) doesn't take it as a drag / fling
+var _press_vp: Vector2 = Vector2.ZERO
+var _drag_last_vp: Vector2 = Vector2.ZERO
 var _drag_by_touch := false  # drag driven by InputEventScreenTouch / Drag (no emulated mouse)
 
 var _bouncing: bool = false
@@ -126,7 +131,7 @@ func _process(delta: float) -> void:
 	# happened outside our rect), end the drag. Without this the list keeps
 	# following the cursor after the user let go.
 	if _drag_active and not _drag_by_touch and not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
-		_endDrag(_drag_last_pos)
+		_endDrag(Vector2.INF)
 	if _inertia_active:
 		_processInertia(delta)
 	if not _drag_active and not _inertia_active:
@@ -152,12 +157,12 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		var mb := event as InputEventMouseButton
 		if mb.button_index == MOUSE_BUTTON_LEFT and not mb.pressed:
-			_endDrag(_getMain(local))
+			_endDrag(local)
 	elif event is InputEventScreenTouch:
 		if not event.pressed:
-			_endDrag(_getMain(local))
+			_endDrag(local)
 	elif event is InputEventMouseMotion or event is InputEventScreenDrag:
-		_updateDrag(_getMain(local))
+		_updateDrag(local)
 
 
 ## ccui.ScrollView intercepts its children's touches: a press on a row's Button goes to the Button (its click / press
@@ -173,11 +178,12 @@ func _inputPending(event: InputEvent) -> void:
 		_pending_press = event.pressed and Rect2(Vector2.ZERO, size).has_point(local)
 		if _pending_press:
 			_press_pos = local
+			_press_vp = event.position
 			_pending_by_touch = event is InputEventScreenTouch
 		return
 	if not _pending_press or not (event is InputEventMouseMotion or event is InputEventScreenDrag):
 		return
-	if absf(_getMain(local) - _getMain(_press_pos)) <= _tapSlop():
+	if _pressMoved(local) <= _tapSlop():
 		return
 	_pending_press = false
 	# the press went to one of our Buttons (held down now): a press on something over the list (a popup) left them up.
@@ -187,9 +193,9 @@ func _inputPending(event: InputEvent) -> void:
 		return
 	for b in held:
 		_cancelPress(b)
-	_startDrag(_getMain(_press_pos))
+	_startDrag(_toLocal(_press_vp))
 	_drag_by_touch = _pending_by_touch
-	_updateDrag(_getMain(local))
+	_updateDrag(local)
 
 
 ## our Buttons held down (BaseButton.is_pressed = press_attempt for a non-toggle Button); none when an inner list
@@ -350,7 +356,7 @@ func _handleMouseButton(event: InputEvent) -> void:
 func _handleMouseMotion(event: InputEvent) -> void:
 	if not (event is InputEventMouseMotion) or not _drag_active:
 		return
-	_updateDrag(_getMain(event.position))
+	_updateDrag(event.position)
 
 
 func _handleTouch(event: InputEvent) -> void:
@@ -364,7 +370,7 @@ func _handleTouchDrag(event: InputEvent) -> void:
 		return
 	if not _drag_active:
 		return
-	_updateDrag(_getMain(event.position))
+	_updateDrag(event.position)
 
 
 ## One pointer per tap: with emulate_mouse_from_touch (Godot's default) a finger sends InputEventScreenTouch / Drag AND
@@ -381,11 +387,12 @@ func _handlePress(pressed: bool, local: Vector2, byTouch: bool) -> void:
 	if pressed:
 		_pending_press = false  # we got the press ourselves
 		_press_pos = local
-		_startDrag(_getMain(local))
+		_press_vp = _toVp(local)
+		_startDrag(local)
 		_drag_by_touch = byTouch
 	else:
-		var dp: float = absf(_getMain(local) - _getMain(_press_pos))
-		_endDrag(_getMain(local))
+		var dp: float = _pressMoved(local)
+		_endDrag(local)
 		if dp <= _tapSlop():
 			_emitItemClicked(local)
 
@@ -403,9 +410,24 @@ func _tapSlop() -> float:
 	return slop / canvasScale if canvasScale > 0.0 else slop
 
 
+func _toVp(local: Vector2) -> Vector2:
+	return get_global_transform_with_canvas() * local
+
+
+func _toLocal(vp: Vector2) -> Vector2:
+	return get_global_transform_with_canvas().affine_inverse() * vp
+
+
+## main-axis distance from the press, both points in the current transform
+func _pressMoved(local: Vector2) -> float:
+	return absf(_getMain(local) - _getMain(_toLocal(_press_vp)))
+
+
 # ──────────────────────── Drag Logic ────────────────────────
 
-func _startDrag(pos: float) -> void:
+## `local`: the pointer in our coordinates. _drag_start_pos / _drag_last_pos are the pointer's main-axis position
+## summed from the moves (each measured in the transform of its time)
+func _startDrag(local: Vector2) -> void:
 	# When scroll is disabled, skip drag setup so taps still fire item_clicked
 	# (release path in _handleMouseButton/_handleTouch checks dp regardless of
 	# _drag_active) but no panning occurs.
@@ -415,9 +437,10 @@ func _startDrag(pos: float) -> void:
 	_stopBounce()
 	_stopAnim()
 	_drag_active = true
-	_drag_start_pos = pos
+	_drag_start_pos = _getMain(local)
 	_drag_start_scroll = _scroll_offset
-	_drag_last_pos = pos
+	_drag_last_pos = _drag_start_pos
+	_drag_last_vp = _toVp(local)
 	_drag_last_time = _now()
 	_drag_last_move_time = _drag_last_time
 	_move_deltas.clear()
@@ -459,18 +482,26 @@ func _releaseVelocity() -> float:
 	return moved / total
 
 
-func _updateDrag(pos: float) -> void:
+## the pointer's main-axis move since the last one, both points in the current transform
+func _moveSinceLast(local: Vector2) -> float:
+	return _getMain(local) - _getMain(_toLocal(_drag_last_vp))
+
+
+func _updateDrag(local: Vector2) -> void:
+	var pos := _drag_last_pos + _moveSinceLast(local)
+	_drag_last_vp = _toVp(local)
 	_gatherMove(pos)
 	var raw_offset := _drag_start_scroll + (_drag_start_pos - pos)
 	_scroll_offset = _applyOverscroll(raw_offset)
 	_applyScroll()
 
 
-func _endDrag(pos: float) -> void:
+## `local` = Vector2.INF: no release position (the mouse button went up outside)
+func _endDrag(local: Vector2) -> void:
 	if not _drag_active:
 		return
-	if pos != _drag_last_pos:
-		_updateDrag(pos)
+	if local != Vector2.INF and absf(_moveSinceLast(local)) > 0.001:
+		_updateDrag(local)
 	_drag_active = false
 	_wheel_target = _scroll_offset
 	_velocity = _releaseVelocity()

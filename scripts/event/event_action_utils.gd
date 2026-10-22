@@ -1,6 +1,6 @@
-## Event13Utils — ported from src/game/event/event13/Event13Utils.js (+ EVENT13_CONFIG.MILESTONE_TYPE from
-## Event13Constants.js): the "action" quests shared by Event13 / Event24 (icon, description, where to go).
-class_name Event13Utils
+## EventActionUtils — ported from src/game/event/EventActionUtils.js (+ EVENT_ACTION_CONFIG.MILESTONE_TYPE from
+## EventActionConstants.js): the "action" quests shared by Event23 / Event24 (icon, description, where to go).
+class_name EventActionUtils
 extends RefCounted
 
 const MILESTONE_TYPE := {
@@ -86,7 +86,7 @@ static func _rich(s: String, strokeColor: String, color: String) -> String:
 	return "<color = %s><stroke = 2;%s>%s</stroke></color>" % [color, strokeColor, s]
 
 
-## NotificationLayer.notifyEvent13AccumulateComplete(index, num, eventNameKey): "<event>: <action with the amount>"
+## NotificationLayer.notifyEventActionAccumulateComplete(index, num, eventNameKey): "<event>: <action with the amount>"
 ## with the action icon. NotificationLayer is looked up at run time (scripts/system, owned by another session).
 static func notifyAccumulateComplete(index: int, num: float, eventNameKey: String = "TXT_EVENT13") -> void:
 	var tut := "res://scripts/tutorial/tutorial_data.gd"  # tutorialData.inTutorial() (another session's module)

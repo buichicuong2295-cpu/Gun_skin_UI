@@ -93,6 +93,10 @@ func onInfoResponse(response: Dictionary) -> void:
 	if response.has("info"):
 		_setContent(data, response["info"])
 	data.loadRankIndexCache()
+	var rankingPopup = Event30Manager.getInstance().getRankingPopup()
+	if rankingPopup and rankingPopup.has_method("updateStateBtnClaimGift"):
+		rankingPopup.updateStateBtnClaimGift()
+	EventManager.notifyRankingCommonEventT1Info()
 
 
 func onEnterResponse(response: Dictionary) -> void:
@@ -162,6 +166,8 @@ func onRankingInfoResponse(response: Dictionary) -> void:
 
 	var rankingPopup = Event30Manager.getInstance().getRankingPopup()
 	if rankingPopup:
+		if rankingPopup.has_method("markRankingDataReady"):
+			rankingPopup.markRankingDataReady()
 		rankingPopup.syncData()
 	var popup = Event30Manager.getInstance().getPopup()
 	if popup:

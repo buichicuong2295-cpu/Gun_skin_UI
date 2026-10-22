@@ -169,8 +169,9 @@ class RewardWidget extends Control:
 		var T := Event16Constants.THEME
 		var conf := {T.TET: [0.9, null, "#74162a"], T.XMAS: [0.95, null, "#537d4c"], T.WOMAN: [0.9, "#ffffff", "#8f3c4e"],
 			T.LABOUR: [0.85, "#ffffff", "#8f3c4e"], T.SUMMER: [0.85, "#ffffff", "#273BAD"],
-			T.MID_AUTUMN: [0.8, "#ffffff", "#4e5ba5"], T.HALLOWEEN: [0.85, "#ffffff", "#002A38"], T.FRUIT: [0.9, "#a45f39", null],
-			T.FALL: [0.85, "#ffffff", "#6e7c26"], T.LOVE: [0.85, "#b13e11", null], T.QIXI_FESTIVAL: [0.85, "#FFFFFF", null]}
+			T.MID_AUTUMN: [0.8, "#ffffff", "#4e5ba5"], T.HALLOWEEN: [0.8, "#ffffff", "#002A38"], T.FRUIT: [0.9, "#a45f39", null],
+			T.FALL: [0.85, "#ffffff", "#6e7c26"], T.LOVE: [0.85, "#b13e11", null], T.QIXI_FESTIVAL: [0.85, "#FFFFFF", "#25409C"],
+			T.LAC_VIET: [0.85, "#FFFFFF", "#97381E"], T.BLACK_FRIDAY: [0.85, "#FFFFFF", "#1A1A1A"]}
 		var theme := Event16Manager.getInstance().getTheme()
 		if theme == T.TET:
 			_width = 80
@@ -278,7 +279,10 @@ class MilestoneWidget extends BaseNode:
 			if ItemsManager.getInstance().checkItemGroup(r.getID(), ItemConstants.GROUP.BLIND_BOX):
 				blindBox = true
 		if w:
-			_row(_rewardWidgets, Vector2(lay.size.x / 2, lay.size.y * (1 - 0.6)), w.getWidth() * w.scale.x + 5)
+			var center := Vector2(lay.size.x / 2, lay.size.y * (1 - 0.6))
+			if Event16Manager.getInstance().getTheme() == Event16Constants.THEME.HALLOWEEN:
+				center.x += 10
+			_row(_rewardWidgets, center, w.getWidth() * w.scale.x + 5)
 		setSpecialMilestone(special, blindBox)
 
 	## the eternal frame of a special exchange (the first one, or eternal rewards)
@@ -289,7 +293,7 @@ class MilestoneWidget extends BaseNode:
 		if tex:
 			f.texture = tex
 		match Event16Manager.getInstance().getTheme():
-			Event16Constants.THEME.LAC_VIET: UIUtils.setCocosWidth(f, 585)
+			Event16Constants.THEME.LAC_VIET, Event16Constants.THEME.BLACK_FRIDAY: UIUtils.setCocosWidth(f, 585)
 			Event16Constants.THEME.MID_AUTUMN: UIUtils.setCocosWidth(f, 570)
 
 	func updateCurrentFruit(current: Dictionary) -> void:

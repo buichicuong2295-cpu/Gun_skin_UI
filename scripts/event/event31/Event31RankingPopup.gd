@@ -16,6 +16,7 @@ var _btnBack: BaseButton
 var _btnClaimBar: Control
 var _txtNote: Label
 var _idleTween: Tween = null
+var _rankingDataPending := false
 
 
 func _init() -> void:
@@ -84,6 +85,28 @@ func _checkIsRanking() -> void:
 		removeEventListeners()
 
 
+## the ranking is being asked again: nothing shown (no stale rows / claim bar) until markRankingDataReady
+func markRankingDataPending() -> void:
+	_rankingDataPending = true
+	_users = []
+	if _myRank:
+		_myRank.visible = false
+	for top in _tops:
+		top.visible = false
+	if _list:
+		_list.clear_items()
+	if _btnClaimBar:
+		_btnClaimBar.visible = false
+		_btnClaimBar.scale = Vector2.ONE
+	if _idleTween:
+		_idleTween.kill()
+		_idleTween = null
+
+
+func markRankingDataReady() -> void:
+	_rankingDataPending = false
+
+
 func onTouchEndEvent(sender: Control) -> void:
 	if sender == _btnBack:
 		if Event31Data.getInstance().isRanking():
@@ -103,7 +126,7 @@ func _syncData() -> void:
 	if _list == null:
 		return
 	_myRank.visible = false
-	_users = Event31Data.getInstance().getUsersRanking()
+	_users = [] if _rankingDataPending else Event31Data.getInstance().getUsersRanking()
 	var me := int(LobbyModule.getInstance().getMyUserInfo().get("userId", 0))
 	for i in _users.size():
 		if _users[i] and _users[i].getUserID() == me:
@@ -134,7 +157,7 @@ func _syncData() -> void:
 
 func updateStateBtnClaimGift() -> void:
 	var data := Event31Data.getInstance()
-	var hasReward := data.hasReward() and _myRank.hasReward()
+	var hasReward := not _rankingDataPending and data.hasReward() and _myRank != null and _myRank.hasReward()
 	var btn: Control = _btnClaimBar if _btnClaimBar else _nodes.get("_btnClaimGift")
 	if btn:
 		btn.visible = hasReward

@@ -15,6 +15,12 @@ var _firstTimeOpenLayer := true
 var _tempFruitDropInfo: RewardItemData = null
 var _remainToReceiveBestToken := 1
 var _tokenRate: Array = []  # GunRateInfo
+## basket mode (the server turns it on with basketLimit > 0): every gun drops the basket (EVENT16_FRUIT_BASKET), the
+## server gachas fruits out of it on catch. Off: fruits by gun as before (ingameDrops)
+var _basketToday := 0
+var _basketLimit := 0
+## the festival mermaid's prize shown in the fish library, 0 = the fish_config value
+var _festivalMermaidPrize := 0.0
 
 
 static func getInstance() -> Event16Data:
@@ -28,13 +34,19 @@ func clearLogin() -> void:
 	_milestones = []
 	_currentFruits = {}
 	_tokenRate = []
+	_fruitGunMap = {}
+	_allFruitIds = []
+	_basketToday = 0
+	_basketLimit = 0
+	_festivalMermaidPrize = 0
 
 
 func setFruitGunMap(m: Dictionary) -> void:
 	_fruitGunMap = m
+	_allFruitIds = []
 	for gunValue in _fruitGunMap:
 		for fruitId in _fruitGunMap[gunValue]:
-			if not _allFruitIds.has(int(fruitId)):
+			if Event16Constants.isFruitId(int(fruitId)) and not _allFruitIds.has(int(fruitId)):
 				_allFruitIds.append(int(fruitId))
 	_allFruitIds.sort()
 
@@ -46,6 +58,38 @@ func getAllFruitIds() -> Array:
 ## the fruits a gun power drops (by the festival fish)
 func getFruitsWithGunId(gunValue: int) -> Array:
 	return _fruitGunMap.get(gunValue, [])
+
+
+## the items shown on the festival mermaid for the gun in hand. Basket mode: always the basket, nothing once today's
+## baskets are all received
+func getInGameDropPool(gunValue: int) -> Array:
+	if not isBasketMode():
+		return getFruitsWithGunId(gunValue)
+	if isBasketLimitReached():
+		return []
+	return [ItemConstants.ITEM_ID.EVENT16_FRUIT_BASKET]
+
+
+func isBasketMode() -> bool: return _basketLimit > 0
+
+
+func setBasketProgress(today, limit) -> void:
+	_basketToday = int(today) if today != null else 0
+	_basketLimit = int(limit) if limit != null else 0
+
+
+func getBasketToday() -> int: return _basketToday
+## 0 = basket mode off
+func getBasketLimit() -> int: return _basketLimit
+
+
+func isBasketLimitReached() -> bool:
+	return isBasketMode() and _basketToday >= _basketLimit
+
+
+## 0 = none, use the client config
+func getFestivalMermaidPrize() -> float: return _festivalMermaidPrize
+func setFestivalMermaidPrize(value) -> void: _festivalMermaidPrize = float(value) if value != null else 0.0
 
 
 func setMilestones(milestones: Array) -> void:

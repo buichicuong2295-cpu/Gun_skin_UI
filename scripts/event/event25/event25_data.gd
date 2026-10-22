@@ -72,6 +72,16 @@ func setMilestones(milestones: Array) -> void:
 func getMilestones() -> Array: return _milestoneList
 
 
+## the first Paid milestone in the Purchase state (setMilestones sets exactly one Locked + Paid a day); the reward
+## type is checked again in case Purchase was set elsewhere. For the "first pay + continuous pay" token of the
+## payment UIs (Event15Utils._getEvent25MilestoneTokens)
+func getNextPayMilestone():
+	for m in _milestoneList:
+		if m.getRewardType() == MS_REWARD_TYPE.Paid and m.isPurchase():
+			return m
+	return null
+
+
 func getAvgBonusPercentage() -> int:
 	if _milestoneList.is_empty():
 		return 0

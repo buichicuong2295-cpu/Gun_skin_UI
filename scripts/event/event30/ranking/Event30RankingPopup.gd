@@ -19,6 +19,9 @@ var _btnBack: BaseButton
 var _btnClaimGift: BaseButton
 var _txtNote: Label
 var _idleTween: Tween = null
+var _rankingDataPending := false
+## set by the ranking-common popup that embeds this one (it asks the ranking itself)
+var _rankingCommonEmbedded := false
 
 
 func _init() -> void:
@@ -30,6 +33,7 @@ func _init() -> void:
 	_btnClaimGift = ui("_btnClaimGift")
 	_txtNote = ui("_txtNote")
 	_initBgr()
+	_btnClaimGift.visible = false  # _initClaimGiftButton
 	_userTop1 = EventRankingMilestone.adoptFrom(ui("_userTop1"), Avatar.AVATAR_TYPE_CIRCLE)
 	_userTop2 = EventRankingMilestone.adoptFrom(ui("_userTop2"), Avatar.AVATAR_TYPE_CIRCLE)
 	_userTop3 = EventRankingMilestone.adoptFrom(ui("_userTop3"), Avatar.AVATAR_TYPE_CIRCLE)
@@ -63,6 +67,31 @@ func _initTableView() -> void:
 	holder.add_child(_list)
 
 
+## the ranking is being asked again: nothing shown (no stale rows / claim button) until markRankingDataReady
+func markRankingDataPending() -> void:
+	_rankingDataPending = true
+	_users = []
+	if _myRank:
+		_myRank.visible = false
+	for top in [_userTop1, _userTop2, _userTop3]:
+		top.visible = false
+	if _list:
+		_reloadData()
+	_btnClaimGift.visible = false
+	if _idleTween:
+		_idleTween.kill()
+		_idleTween = null
+	_btnClaimGift.scale = Vector2.ONE
+
+
+func markRankingDataReady() -> void:
+	_rankingDataPending = false
+
+
+func _isEventT1InfoPending() -> bool:
+	return EventManager.isRankingCommonEventT1InfoPending()
+
+
 func onTouchEndEvent(sender: Control) -> void:
 	if sender == _btnBack:
 		hide_popup()
@@ -83,6 +112,9 @@ func _syncData() -> void:
 
 func _syncMilestones() -> void:
 	_myRank.visible = false
+	if _rankingDataPending:
+		_users = []
+		return
 	_users = Event30Manager.getInstance().getData().getUsersRanking()
 	var me := int(LobbyModule.getInstance().getMyUserInfo().get("userId", 0))
 	for i in _users.size():
@@ -125,7 +157,7 @@ func _reloadData() -> void:
 
 func updateStateBtnClaimGift() -> void:
 	var data := Event30Manager.getInstance().getData()
-	var hasReward := data.hasRankingReward() and _myRank.hasReward()
+	var hasReward := not _rankingDataPending and not _isEventT1InfoPending() and data.hasRankingReward() 		and _myRank != null and _myRank.hasReward()
 	_btnClaimGift.visible = hasReward
 	if _idleTween:
 		_idleTween.kill()
@@ -166,7 +198,8 @@ func _ready() -> void:
 	_initTableView()
 	_syncData()
 	Event30Manager.getInstance().setRankingPopup(self)
-	Event30Manager.getInstance().getNetwork().sendRankingInfoRequest()
+	if not _rankingCommonEmbedded:
+		Event30Manager.getInstance().getNetwork().sendRankingInfoRequest()
 
 
 ## onExit

@@ -88,6 +88,11 @@ func _updateBtnState() -> void:
 func selectIndex(index: int) -> void:
 	index = clampi(index, 0, _btns.size() - 1)
 	_index = index
+	var btn = _btns[index] if index >= 0 and index < _btns.size() else null
+	if not is_instance_valid(btn):  # no pay button (no pack): nothing selected
+		_index = -1
+		_updateBtnState()
+		return
 	EventUiUtils.setX(_node, _layout.size.x * 0.5 - EventUiUtils.getPos(_btns[index]).x)
 	_updateBtnState()
 

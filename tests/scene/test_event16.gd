@@ -49,8 +49,11 @@ func run() -> int:
 	_check("theme frame", tex != null and tex.resource_path.contains("event16-xmas"))
 	_check("theme layout", mgr.getCCS("Event16Layer").ends_with("Event16Layer.tscn") and ResourceLoader.exists(mgr.getCCS("Event16Layer")))
 	_check("theme fish spine", mgr.getFishSpineAtlas() == Res.spine_Tiencalehoi_xmas)
+	mgr.setTheme(Event16Constants.THEME.BLACK_FRIDAY)
+	_check("BLACK_FRIDAY: theme frame / layout / spine", mgr.getFrame(Event16Constants.getFruitImageFromId(F[0])) != null 		and mgr.getCCS("Event16Layer").contains("black-friday") and mgr.getFishSpineAtlas() == Res.spine_Tiencalehoi_black_friday)
 	mgr.setTheme(Event16Constants.THEME.FRUIT)
 	await _layer(data)
+	await _basket(net, data)
 	await _room(net, data)
 	data.clearLogin()
 	return _fail
@@ -108,6 +111,66 @@ func _room(net: Event16NetworkHandler, data: Event16Data) -> void:
 	_check("fruit flies to the event16 icon after the board", flying[0])
 	room.queue_free()
 	await get_tree().process_frame
+
+
+## basket mode (basketLimit > 0): every gun drops the basket, nothing once today's limit is reached; the layer hides the
+## guide button (the 2 others centred) and shows "N/limit <basket>", the tutorial step 2 + the limit hint
+func _basket(net: Event16NetworkHandler, data: Event16Data) -> void:
+	var args := OS.get_cmdline_user_args()
+	var shots: String = args[1] if args.size() > 1 and DisplayServer.get_name() != "headless" else ""
+	var basket := ItemConstants.ITEM_ID.EVENT16_FRUIT_BASKET
+	var changed := [0]
+	EventBus.addListenerToNode(self, CustomEvent.EVENT16_BASKET_CHANGED, func(_d = null): changed[0] += 1)
+	net.onEvent16Info({"endTime": Time.get_unix_time_from_system() + 3600, "tokenPrice": 1000, "tokenUnit": 1,
+		"exchanges": [{"id": 1, "requires": [{"fruitId": F[0], "amount": 2}], "rewards": [{"itemId": -2, "amount": 5000}]}],
+		"ingameDrops": [{"gunValue": 100, "fruitIds": [F[0], basket]}], "basketToday": 2, "basketLimit": 5,
+		"festivalMermaidPrize": 1234})
+	_check("basket: mode on, progress, prize, event", data.isBasketMode() and data.getBasketToday() == 2 		and data.getBasketLimit() == 5 and data.getFestivalMermaidPrize() == 1234 and changed[0] == 1)
+	_check("basket: drop pool = the basket, the basket is no fruit id", data.getInGameDropPool(100) == [basket] 		and data.getAllFruitIds() == [F[0]] and Event16Constants.getFruitImageFromId(basket) != "")
+	net.onEvent16FruitDrop({"fruitId": F[0], "amount": 1, "fromBasket": true, "basketToday": 5, "basketLimit": 5})
+	_check("basket: limit reached -> nothing to drop", data.isBasketLimitReached() and data.getInGameDropPool(100) == [] 		and changed[0] == 2)
+	data.setBasketProgress(3, 5)
+	var mgr := Event16Manager.getInstance()
+	var theme0 := mgr.getTheme()
+	var screen := Control.new()
+	screen.set_anchors_preset(Control.PRESET_FULL_RECT)
+	var scene0 := get_tree().current_scene
+	get_tree().root.add_child.call_deferred(screen)
+	await get_tree().process_frame
+	get_tree().current_scene = screen
+	for theme in [Event16Constants.THEME.BLACK_FRIDAY, Event16Constants.THEME.FALL]:
+		mgr.setTheme(theme)
+		var layer := Event16Layer.new()
+		screen.add_child(layer)
+		layer.show_popup()
+		await get_tree().create_timer(0.8).timeout
+		var tag := "black_friday" if theme == Event16Constants.THEME.BLACK_FRIDAY else "fall"
+		var btnRate: Control = layer.ui("_btnRate") if layer.hasUi("_btnRate") else null
+		_check(tag + ": guide hidden, buttons centred", btnRate == null or (not btnRate.visible 			and is_equal_approx(Event16Layer._centerX(layer.ui("_btnPlayNow")) - Event16Layer._centerX(layer.ui("_btnPay")),
+				layer._btnPlayNowOriginX - layer._btnPayOriginX)))
+		_check(tag + ": basket limit line", layer._nodeBasketLimit == null or (layer._nodeBasketLimit.visible 			and layer._txtBasketLimit.getPlainString().contains("3/5")))
+		if shots != "":
+			await RenderingServer.frame_post_draw
+			get_viewport().get_texture().get_image().save_png(shots.path_join("event16_basket_%s.png" % tag))
+		layer._onBtnHelpClicked()
+		await get_tree().create_timer(1.8).timeout
+		_check(tag + ": tutorial basket hint", layer._tutorial._txtBasketLimitHint.visible 			and layer._tutorial._txtCallout02.getPlainString() != "")
+		if shots != "":
+			await RenderingServer.frame_post_draw
+			get_viewport().get_texture().get_image().save_png(shots.path_join("event16_basket_tut_%s.png" % tag))
+		layer.queue_free()
+		await get_tree().process_frame
+	data.setBasketProgress(0, 0)
+	mgr.setTheme(theme0)
+	get_tree().current_scene = scene0
+	screen.queue_free()
+	# back to the fruits of the first info
+	net.onEvent16Info({"endTime": Time.get_unix_time_from_system() + 3600, "tokenPrice": 1000, "tokenUnit": 1,
+		"exchanges": [
+			{"id": 1, "requires": [{"fruitId": F[0], "amount": 2}, {"fruitId": F[1], "amount": 1}], "rewards": [{"itemId": -2, "amount": 5000}]},
+			{"id": 2, "requires": [{"fruitId": F[2], "amount": 3}], "rewards": [{"itemId": 10007, "amount": 1}]}],
+		"ingameDrops": [{"gunValue": 100, "fruitIds": [F[0], F[1]]}, {"gunValue": 1000, "fruitIds": [F[2]]}]})
+	_check("basket mode off again", not data.isBasketMode() and data.getInGameDropPool(100) == [F[0], F[1]])
 
 
 ## the exchange layer: my fruits, one row per exchange, the multiple, exchange enabled when affordable

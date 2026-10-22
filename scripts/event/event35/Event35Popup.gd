@@ -310,7 +310,27 @@ func show_popup() -> void:
 		if is_instance_valid(self):
 			scrollToNPCContext(0))
 	_schedulePendingTokenAnim()
+	_checkFirstOpenGuide()
 	visible = true
+
+
+## the guide shows by itself on the first entry of each round
+func _checkFirstOpenGuide() -> void:
+	var manager := Event35Manager.getInstance()
+	if manager.hasShownGuide():
+		return
+	manager.markGuideShown()
+	_showTutorial()
+
+
+func _showTutorial() -> void:
+	if _layout.has_node("tutorialPopup"):
+		return
+	var tutorialPopup := Event35Popups.Tutorial.new()
+	tutorialPopup.name = "tutorialPopup"
+	_layout.add_child(tutorialPopup)
+	EventUiUtils.setLocalZOrder(tutorialPopup, 10)
+	tutorialPopup.show_popup()
 
 
 func _exit_tree() -> void:
@@ -874,13 +894,7 @@ func _onBtnHelpClicked() -> void:
 	if isResolvingFlow():
 		return
 	Event35Manager.logAction("Event35Help")
-	if _layout.has_node("tutorialPopup"):
-		return
-	var tutorialPopup := Event35Popups.Tutorial.new()
-	tutorialPopup.name = "tutorialPopup"
-	_layout.add_child(tutorialPopup)
-	EventUiUtils.setLocalZOrder(tutorialPopup, 10)
-	tutorialPopup.show_popup()
+	_showTutorial()
 
 
 func _onMilestoneClicked(widget) -> void:

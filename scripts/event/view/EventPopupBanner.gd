@@ -2,7 +2,7 @@
 ## The events popup of the lobby: one banner per running event (EVENT_PRIORITY order), its time left (the countdown
 ## runs under a day), "play" opens the event and closes the popup (HIDE_POPUP_EVENT_BANNER, without the hide
 ## callback). 3 banners at most are shown (2.5 and a scroll beyond).
-## Not ported: the banners of events 14 / 17 / 34 (not used: the plain banner), auto popup tracking (LogUtils),
+## Not ported: the banner of event 14 (not used: the plain banner), auto popup tracking (LogUtils),
 ## ResourceDownloader (the banners ship with the build).
 class_name EventPopupBanner
 extends PopupBehavior
@@ -213,7 +213,7 @@ class Banner extends BaseNode:
 		_imgRibbon.visible = f != ""
 
 	func _setImgTitle() -> void:
-		if _eventID == EID.EVENT_35:  # no title image: _txtTitle shows the name
+		if _eventID in [EID.EVENT_35, EID.EVENT_36]:  # no title image: _txtTitle shows the name
 			_imgTitle.visible = false
 			return
 		var f := getEventFileName()
@@ -236,6 +236,7 @@ class Banner extends BaseNode:
 			EID.EVENT_31: return Res.event_31_banner
 			EID.EVENT_33: return Res.event_33_banner
 			EID.EVENT_35: return Res.event_35_banner
+			EID.EVENT_36: return Res.event_36_banner
 		return ""
 
 	func getEventFileName() -> String:
@@ -252,7 +253,8 @@ class Banner extends BaseNode:
 
 	func getRibbonFile() -> String:
 		match _eventID:
-			EID.EVENT_15, EID.EVENT_22, EID.EVENT_24, EID.EVENT_28, EID.EVENT_31, EID.EVENT_33: return "ribbon_blue.png"
+			EID.EVENT_15, EID.EVENT_22, EID.EVENT_24, EID.EVENT_28, EID.EVENT_31, EID.EVENT_33, EID.EVENT_36:
+				return "ribbon_blue.png"
 			EID.EVENT_16: return Event16Manager.getInstance().getConfig().getEventBannerRibbon()
 			EID.EVENT_27, EID.PROPHECY: return "ribbon_orange.png"
 			EID.EVENT_30: return "ribbon_green_1.png"
@@ -262,6 +264,7 @@ class Banner extends BaseNode:
 		match _eventID:
 			EID.EVENT_27: return Localization.text(Event27Manager.getInstance().getEventNameKey())
 			EID.EVENT_35: return Localization.text(Event35Data.getEventNameKey())
+			EID.EVENT_36: return Localization.text("TXT_EVENT36")
 		return ""
 
 	## Event16Banner._syncView: the themes without ribbon move the banner / title
@@ -279,7 +282,7 @@ class Banner extends BaseNode:
 				_moveY(_imgBanner, 15)
 				_imgRibbon.visible = false
 				UIUtils.setCocosPosition(_imgTitle, Vector2(_imgBanner.size.x * 0.485, _imgBanner.size.y * 0.92))
-			T.LAC_VIET:
+			T.LAC_VIET, T.BLACK_FRIDAY:
 				_moveY(_imgBanner, 15)
 				_imgRibbon.visible = false
 				UIUtils.setCocosPosition(_imgTitle, Vector2(_imgBanner.size.x * 0.485, _imgBanner.size.y * 0.89))
@@ -309,6 +312,10 @@ class Banner extends BaseNode:
 				_txtTitle.visible = true
 				LabelStyle.setTextColor(_txtTitle, Color.YELLOW)
 				LabelStyle.enableOutline(_txtTitle, Color("#d21a33"), 2)
+			EID.EVENT_36:
+				_txtTitle.visible = true
+				LabelStyle.setTextColor(_txtTitle, Color.YELLOW)
+				LabelStyle.enableOutline(_txtTitle, Color("#145A94"), 2)
 			EID.EVENT_27:
 				_adjustEvent27()
 			EID.PROPHECY:
@@ -411,6 +418,14 @@ class Banner extends BaseNode:
 				Event33Manager.getInstance().getNetwork().sendEnterRequest()
 			EID.EVENT_35:
 				Event35Manager.getInstance().showPopup()
+			EID.EVENT_36:
+				_showEvent36Popup()
 			EID.PROPHECY:
 				ProphecyManager.getInstance().showView()
 		EventBus.dispatchCustomEvent(CustomEvent.HIDE_POPUP_EVENT_BANNER)
+
+	## Event36Manager.getInstance().showPopup() — Event36 is ported by another session, looked up at run time
+	static func _showEvent36Popup() -> void:
+		var manager = EventManager.getEvent36Manager()
+		if manager and manager.has_method("showPopup"):
+			manager.showPopup()

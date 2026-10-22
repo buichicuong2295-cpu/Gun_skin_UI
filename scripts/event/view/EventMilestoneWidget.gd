@@ -78,10 +78,10 @@ func setGift(gift) -> void:
 				Utility.reloadImageTexture(img, "SupperGold.png")
 			ItemConstants.ITEM_ID.GEM:
 				img.scale = Vector2.ONE
-				Utility.reloadImageTexture(img, "ui_icon_diamond_4.png")
+				Utility.reloadImageTexture(img, "SuperDiamond.png")
 			ItemConstants.ITEM_ID.MEDAL:
-				img.scale = Vector2(0.55, 0.55)
-				Utility.reloadImageTexture(img, "piece_shell_3.png")
+				img.scale = Vector2.ONE
+				Utility.reloadImageTexture(img, "SuperShell.png")
 			_:
 				Utility.reloadImageTexture(img, ItemUtils.getItemImage(itemId))
 				EventUiUtils.fitMin(img, 100, 100)  # fitSize

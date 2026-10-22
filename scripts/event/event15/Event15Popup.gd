@@ -283,15 +283,20 @@ func _syncTokens() -> void:
 	_tokens = []
 	var price := Event15Manager.getInstance().getCurrentPayPrice()
 	var channelTokenRate := ShopModuleData.getInstance().getTokenRate(Event15Manager.getInstance().getCurrentPayChannel())
-	var ignoreIds := [ItemConstants.ITEM_ID.MEMBER_SHIP_TOKEN, ItemConstants.ITEM_ID.EVENT15_PIGGY_TOKEN]
-	var tokens := Event15Popup.getListTokenEvent(price)
-	tokens.append(Event15Popup.getTokenWithPrice(price))
+	var channel := Event15Manager.getInstance().getCurrentPayChannel()
+	var ignoreIds := [ItemConstants.ITEM_ID.MEMBER_SHIP_TOKEN, ItemConstants.ITEM_ID.EVENT15_PIGGY_TOKEN,
+		Event15Utils.GIFT_BUNDLE_MARKER_ID.OFFER_1ST, Event15Utils.GIFT_BUNDLE_MARKER_ID.EVENT25_MILESTONE]
+	var tokens := Event15Utils.getListTokenEvent(price, channel)
+	tokens.append(Event15Utils.getTokenWithPrice(price))
 	for token in tokens:
 		var item := ItemCell.create()
+		# the setIcon scale is the INNER scale of the item image: a real item is 1 inside, so a bundle too
+		var iconScale := Event15Utils.GIFT_BUNDLE_ICON_INNER_SCALE if Event15Utils.isGiftBundleMarker(int(token["id"])) else 0.75
 		if token.has("icon"):
-			item.setIcon(token["icon"], 0.75, token.get("extraId", 0))
+			item.setIcon(token["icon"], iconScale, token.get("extraId", 0))
 		else:
 			item.setID(token["id"])
+		Event15Utils.attachBundleOverlayIcon(item, token)
 		var amount: float = token["amount"] if ignoreIds.has(token["id"]) else floorf(token["amount"] * channelTokenRate)
 		item.setAmount(amount)
 		item.setAlignVerticalCenter()
@@ -301,39 +306,13 @@ func _syncTokens() -> void:
 	EventUiUtils.layoutHorizontal(_tokens, Vector2(_imgFrameToken.size.x * 0.5, _imgFrameToken.size.y * 0.6), 90)
 
 
-## Event15Utils.getListTokenEvent(price): the token of every running event a payment of `price` gives
-## {id, amount} (14 / 34 are not ported; the membership token needs MemberShipData)
-static func getListTokenEvent(price: float) -> Array:
-	var tokens := []
-	var add := func(id: int, data, unitPrice: float, blocked: bool = false):
-		if data and data.isAvailable() and unitPrice > 0 and not blocked:
-			tokens.append({"id": id, "amount": floorf(price / unitPrice)})
-	var e16 = EventManager.getInstance().getEventDataById(EventConstant.EVENT_ID.EVENT_16)
-	if e16:
-		add.call(ItemConstants.ITEM_ID.EVENT16_FRUIT_BASKET, e16, e16.getUnitPrice())
-	var e31 := Event31Data.getInstance()
-	add.call(ItemConstants.ITEM_ID.EVENT_31_TOKEN, e31, e31.getUnitPrice(), e31.isRanking())
-	var e22 := Event22Data.getInstance()
-	add.call(ItemConstants.ITEM_ID.EVENT_22_TOKEN, e22, e22.getUnitPrice(), e22.isRanking())
-	var e24 := Event24Manager.getInstance().getData()
-	if e24.isAvailable() and not e24.getIsUnlockedPass() and e24.has_method("isAvailableWithPrice") and e24.isAvailableWithPrice(price):
-		tokens.append({"id": ItemConstants.ITEM_ID.EVENT_24_TICKET, "amount": 0})
-	var e27 := Event27Manager.getInstance().getData()
-	add.call(ItemConstants.ITEM_ID.EVENT_27_TOKEN, e27, e27.getUnitPrice())
-	var e28 := Event28Manager.getInstance().getData()
-	add.call(ItemConstants.ITEM_ID.EVENT_28_TOKEN, e28, e28.getTokenPrice(), e28.isRanking())
-	var e35 := Event35Manager.getInstance().getData()
-	add.call(ItemConstants.ITEM_ID.EVENT_35_TOKEN, e35, e35.getUnitPrice())
-	var e30 := Event30Manager.getInstance().getData()
-	add.call(ItemConstants.ITEM_ID.EVENT_30_TOKEN, e30, e30.getUnitPrice(), e30.isRanking())
-	var e33 := Event33Manager.getInstance().getData()
-	add.call(ItemConstants.ITEM_ID.EVENT_33_TOKEN, e33, e33.getUnitPrice())
-	return tokens
+## Event15Utils.getListTokenEvent (kept here for the callers in other modules) — see Event15Utils
+static func getListTokenEvent(price: float, channel: int = 0, options: Dictionary = {}) -> Array:
+	return Event15Utils.getListTokenEvent(price, channel, options)
 
 
 static func getTokenWithPrice(price: float) -> Dictionary:
-	var minPrice := Event15Data.getInstance().getMinPrice()
-	return {"id": ItemConstants.ITEM_ID.EVENT15_PIGGY_TOKEN, "amount": floorf(price / minPrice) if minPrice > 0 else 0.0}
+	return Event15Utils.getTokenWithPrice(price)
 
 
 func _onTokenTouched(sender: Control, _type: int) -> void:

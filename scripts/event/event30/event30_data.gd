@@ -5,9 +5,17 @@ class_name Event30Data
 extends EventExchangeData
 
 
+## (+ the ranking state, reset with the rest on login)
+func _reset() -> void:
+	super()
+	_isRanking = false
+	_hasRankingReward = false
+	_minUserRanking = 0
+
+
 func hasReddot() -> bool:
 	if _isRanking:
-		return false  # JS returns this._hasReward, which Event30Data never sets (undefined)
+		return _hasRankingReward
 	if not _modes.is_empty() and _modes[0]:
 		return _token >= _modes[0].getCost()
 	return _token > 0

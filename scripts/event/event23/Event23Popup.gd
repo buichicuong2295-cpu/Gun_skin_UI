@@ -1,4 +1,4 @@
-## Event23Popup — ported from src/game/event/event23/view/Event23Popup.js (+ Event13PopupBehavior.js, ItemHintDelegate;
+## Event23Popup — ported from src/game/event/event23/view/Event23Popup.js (+ Event23PopupBehavior.js, ItemHintDelegate;
 ## layout Res.ccs_event_event23_EventPopup). The day tabs (ListView -> horizontal ScrollList), the actions of the
 ## selected day (ListView -> vertical ScrollList; claimed at the bottom, finished at the top), the action point bar
 ## with the next milestone's gifts (tap: claim, or the "need more" hint), claim all.
@@ -76,7 +76,7 @@ func _init() -> void:
 	_nodeHintAp.visible = false
 
 
-## Event13PopupBehavior._localize + the claim all text
+## Event23PopupBehavior._localize + the claim all text
 func _localize() -> void:
 	_txtHintAP.text = Localization.text("txt_need_more") + ":"
 	_txtClaim.text = Localization.text("TXT_CLAIM")
@@ -283,7 +283,7 @@ func _onPressedAction(action: Event23Data.Action) -> void:
 	if action.getState(_selectedDayIndex) == Event23Data.QUEST_STATUS.Pass:
 		Event23Manager.getInstance().getNetworkHandler().sendClaimRequest(Event23Data.CLAIM_TYPE.Quest, actionID, _selectedDayIndex)
 		return
-	Event13Utils.gotoFeature(actionID)  # Event13PopupBehavior.goto
+	EventActionUtils.gotoFeature(actionID)  # Event23PopupBehavior.goto
 	hide_popup()
 
 
@@ -435,7 +435,7 @@ func claimAll(_gifts: Array = []) -> void:
 	refreshUI()
 
 
-## Event13PopupBehavior.collectItem: icons fly fromPos -> toPos (Cocos world) on the running scene, "+N" at the end
+## Event23PopupBehavior.collectItem: icons fly fromPos -> toPos (Cocos world) on the running scene, "+N" at the end
 func collectItem(itemID: int, fromPos: Vector2, toPos: Vector2, itemAmount: float, delay: float) -> void:
 	var frames := GameUtils.getAnimFrames(itemID)
 	var amount := GameUtils._getItemAmountForCollectingAmin(itemID, itemAmount)

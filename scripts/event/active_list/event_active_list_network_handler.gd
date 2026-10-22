@@ -12,6 +12,7 @@ static var _instance: EventActiveListNetworkHandler = null
 var _activeEventIds = null  # Array or null (no response yet)
 var _visibleEventIds = null
 var _nextRefreshAt: float = 0
+var _bannerVisibleUntil: float = 0
 var _timerGen := 0  # setTimeout handle: bump to cancel
 var _menuTimerGen := 0
 var _dirty := false
@@ -29,6 +30,7 @@ func onDisconnect() -> void:
 	_activeEventIds = null
 	_visibleEventIds = null
 	_nextRefreshAt = 0
+	_bannerVisibleUntil = 0
 	_dirty = false
 	_refreshInfoOnNextResponse = false
 	_clearDirtyOnNextResponse = false
@@ -80,6 +82,7 @@ func onInfoResponse(response: Dictionary) -> void:
 	_activeEventIds = newActiveEventIds
 	_visibleEventIds = newVisibleEventIds
 	_nextRefreshAt = float(response.get("nextRefreshAt", 0))
+	_bannerVisibleUntil = float(response.get("bannerVisibleUntil", 0))
 	_log("response-active-list", {"activeEventIds": newActiveEventIds, "visibleEventIds": newVisibleEventIds,
 		"nextRefreshAt": _nextRefreshAt, "shouldRefreshInfo": shouldRefreshInfo})
 	_scheduleNextRefresh()
@@ -165,7 +168,7 @@ func _requestEventInfos(eventIds: Array) -> void:
 		_requestEventInfo(int(eventId))
 
 
-## (14 and 34 are not used)
+## (14 is not used)
 func _requestEventInfo(eventId: int) -> void:
 	match eventId:
 		EID.EVENT_01:
@@ -237,6 +240,19 @@ func _scheduleLobbyMenuRefresh() -> void:
 			layer.loadEvents()
 		else:
 			EventManager.getInstance().refreshMenu())
+
+
+## Mail box "Sự kiện Hot" widget stays visible only within the 24h window (tunable server-side) from the start of
+## the current cycle. Server owns the deadline; do not hardcode a duration client-side.
+func isHotEventBannerVisible() -> bool:
+	if not _bannerVisibleUntil:
+		return false
+	return _getNowSec() < _bannerVisibleUntil
+
+
+## @return epoch seconds, 0 if unset / info not loaded yet
+func getBannerVisibleUntil() -> float:
+	return _bannerVisibleUntil
 
 
 func _log(label: String, data = null) -> void:

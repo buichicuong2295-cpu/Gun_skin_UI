@@ -44,13 +44,13 @@ class ActionWidget extends BaseNode:
 		var nextAccumulate := actionData.getMilestoneToFinish(day)
 		var desc: Label = ui("_txtDescription")
 		LabelStyle.setFontSize(desc, 20)
-		desc.text = Event13Utils.getDescriptionByID(actionID).replace("@num@", MeowUtils.formatNumber(nextAccumulate, 13, true))
+		desc.text = EventActionUtils.getDescriptionByID(actionID).replace("@num@", MeowUtils.formatNumber(nextAccumulate, 13, true))
 		TextUtils.adjustFontSizeWithArea(desc, Vector2(220, 65))
 		(ui("_txtAmountGold") as Label).text = MeowUtils.formatNumber(gold, 5, true)
 		(ui("_txtAmountToken") as Label).text = MeowUtils.formatNumber(actionPoint, 5, true)
 		(ui("_txtProgress") as Label).text = MeowUtils.formatNumber(currentAccumulate, 13, true) + " / " \
 			+ MeowUtils.formatNumber(nextAccumulate, 13, true)
-		Utility.reloadImageTexture(ui("_imgIcon"), Event13Utils.getIconByID(actionID))
+		Utility.reloadImageTexture(ui("_imgIcon"), EventActionUtils.getIconByID(actionID))
 		(ui("_progressBar") as Range).value = currentAccumulate * 100 / nextAccumulate if nextAccumulate != 0 else 0.0
 		setStatus(actionData.getState(day))
 

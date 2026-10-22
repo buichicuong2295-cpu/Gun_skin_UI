@@ -180,7 +180,7 @@ class ButtonPay extends BaseNode:
 			var popup = Event15Manager.getInstance().getPopup()
 			evtData.markPaymentTracking(popup.getTrackingFromFlow() if popup else null)
 			PaymentQuickPayAPI.onPay(popup, payPack, payPack.channel)
-		if payPack.channel != ShopConstant.CHANNEL.ZALOPAY:
+		if payPack.channel != ShopConstant.CHANNEL.ZLP:
 			processPay.call()
 			return
 		var message := Localization.text("txt_zlp_confirm_payment").replace("@price@", _txt.getString())

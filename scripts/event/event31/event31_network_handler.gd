@@ -105,6 +105,7 @@ func onEvent31InfoResponse(r: Dictionary) -> void:
 	data.setHasReward(bool(r.get("hasRankingReward", false)))
 	data.setIsRanking(bool(r.get("isRanking", false)))
 	data.loadRankIndexCache()
+	EventManager.notifyRankingCommonEventT1Info()
 	sendEvent31RankingInfoRequest()
 
 
@@ -196,6 +197,8 @@ func onEvent31RankingInfoResponse(r: Dictionary) -> void:
 	data.setUsersRanking(users)
 	var rankingPopup = Event31Module.getInstance().getRankingPopup()
 	if rankingPopup:
+		if rankingPopup.has_method("markRankingDataReady"):
+			rankingPopup.markRankingDataReady()
 		rankingPopup.syncData()
 	var popup = Event31Module.getInstance().getPopup()
 	if popup:

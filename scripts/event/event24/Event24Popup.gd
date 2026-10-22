@@ -262,7 +262,7 @@ func _onPressedAction(action: Event24Data.Action) -> void:
 		_lastClaimTime = now
 		Event24Manager.getInstance().getNetworkHandler().sendClaimActionRequest(action.getActionId())
 		return
-	Event13Utils.gotoFeature(action.getActionId())
+	EventActionUtils.gotoFeature(action.getActionId())
 	hide_popup()
 
 

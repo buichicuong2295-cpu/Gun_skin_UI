@@ -19,7 +19,14 @@ func _ready() -> void:
 	# tests may switch scenes (ScreenMgr): the runner must not be the current scene or it would be freed
 	get_tree().current_scene = null
 	var test: Node = script.new()
+	var probe: LayoutProbe = null
+	if LayoutProbe.enabled():  # LAYOUT_PROBE=1: runtime layout check of every layout the test shows
+		get_window().size = Vector2i(480, 852)  # the game's window (headless runs default to another aspect)
+		probe = LayoutProbe.new(args[0])
+		add_child(probe)
 	add_child(test)
 	var fails: int = await test.run()
+	if probe:
+		probe.scan()
 	print("RESULT ", "OK" if fails == 0 else "%d FAILED" % fails)
 	get_tree().quit(fails)

@@ -71,7 +71,7 @@ offset_bottom = -0
 pivot_offset = Vector2(190.905, 55.850956999999994)
 clip_contents = true
 horizontal_scroll_mode = 0
-vertical_scroll_mode = 1
+vertical_scroll_mode = 3
 mouse_filter = 0
 
 [node name="_scrollView_Content" type="Control" parent="_layoutRoot/_scrollView"]
@@ -114,6 +114,8 @@ pivot_offset = Vector2(0.0, 14.0)
 text = "Loại Cá"
 vertical_alignment = 1
 clip_text = true
+grow_horizontal = 1
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
 
@@ -148,6 +150,8 @@ pivot_offset = Vector2(0.0, 10.5)
 text = "%Cá"
 vertical_alignment = 1
 clip_text = true
+grow_horizontal = 1
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_5")
 mouse_filter = 2
 
@@ -164,6 +168,8 @@ pivot_offset = Vector2(0.0, 14.0)
 text = "Boost"
 vertical_alignment = 1
 clip_text = true
+grow_horizontal = 1
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_6")
 mouse_filter = 2
 
@@ -180,6 +186,8 @@ pivot_offset = Vector2(0.0, 14.0)
 text = "Value"
 vertical_alignment = 1
 clip_text = true
+grow_horizontal = 1
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_7")
 mouse_filter = 2
 
@@ -210,6 +218,8 @@ text = "^"
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
+grow_horizontal = 2
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_9")
 mouse_filter = 2
 
@@ -240,5 +250,7 @@ text = "Copy"
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
+grow_vertical = 0
+grow_horizontal = 2
 label_settings = SubResource("LabelSettings_11")
 mouse_filter = 2

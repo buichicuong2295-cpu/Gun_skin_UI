@@ -64,7 +64,7 @@ func run() -> int:
 	var gold := InteractAni.createEffectReceivedGold(screen, 2000, Vector2(320, 600))
 	_check("receivedGold text", gold != null and gold.getString() == "+2,000")
 	await _wait(1.0)
-	_check("receivedGold removed", not is_instance_valid(gold))
+	_check("receivedGold removed", not is_instance_valid(gold) or not gold.is_inside_tree())  # back in labelGoldPlusPool
 
 	# system toast + queue
 	GuiSystemToast.showSystemToast("hello")

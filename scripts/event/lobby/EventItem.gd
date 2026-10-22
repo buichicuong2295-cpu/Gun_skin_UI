@@ -32,6 +32,10 @@ static func create(id: int) -> EventItem:
 			return Event16Item.new()
 		EID.EVENT_30:
 			return Event30Icon.new()
+		EID.EVENT_15:
+			return Event15Views.Icon.new(0)
+		EID.EVENT_23:
+			return Event23Widgets.Icon.new()
 		EID.EVENT_24:
 			return Event24Widgets.Icon.new()
 		EID.EVENT_25:
@@ -42,6 +46,12 @@ static func create(id: int) -> EventItem:
 			return Event28Widgets.Icon.new()
 		EID.EVENT_31:
 			return Event31Views.Item.new()
+		EID.EVENT_33:
+			return Event33Views.Icon.new()
+		EID.EVENT_35:
+			return Event35Widgets.Icon.new()
+		EID.PROPHECY:
+			return ProphecyManager.getInstance().createIcon() as EventItem
 		EID.EVENT_ALL:
 			return AllEventItem.new()
 	return EventItem.new()

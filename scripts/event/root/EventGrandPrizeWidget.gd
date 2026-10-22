@@ -99,8 +99,8 @@ func formatBestItem(item: ItemCell, size = null, _index: int = 0) -> void:
 	_addAmountStroke(item)
 
 
-## _txtAmountStroke: a copy of the amount under it with a 5 px yellow outline; follows the amount's text / size
-static func _addAmountStroke(item: ItemCell) -> void:
+## _txtAmountStroke: a copy of the amount under it with a 5 px outline (yellow; Event33: white); follows the amount's text / size
+static func _addAmountStroke(item: ItemCell, color: Color = Color("#FFFF00")) -> void:
 	var src := item._txtAmount
 	var stroke := Label.new()
 	stroke.name = "_txtAmountStroke"
@@ -112,7 +112,7 @@ static func _addAmountStroke(item: ItemCell) -> void:
 	var sync := func():
 		stroke.text = src.text
 		stroke.label_settings = src.label_settings.duplicate()
-		stroke.label_settings.outline_color = Color("#FFFF00")
+		stroke.label_settings.outline_color = color
 		stroke.label_settings.outline_size = 5 * Utility.OUTLINE_FACTOR
 		stroke.position = Vector2.ZERO
 		stroke.size = src.size

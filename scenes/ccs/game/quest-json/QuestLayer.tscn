@@ -285,6 +285,8 @@ pivot_offset = Vector2(187.5, 0.0)
 text = "Thật xuất sắc!\nBạn đã hoàn thành tất cả nhiệm vụ.\nNhiệm vụ sẽ được làm mới \nvào 0h, 12h và 18h hằng ngày."
 clip_text = true
 autowrap_mode = 3
+grow_vertical = 1
+grow_horizontal = 2
 label_settings = SubResource("LabelSettings_5")
 mouse_filter = 2
 
@@ -327,7 +329,7 @@ offset_left = 0
 offset_right = 97
 offset_top = -17.5
 offset_bottom = 17.5
-pivot_offset = Vector2(0.0, 17.5)
+pivot_offset_ratio = Vector2(0.0, 0.5)
 text = "Làm mới:"
 vertical_alignment = 1
 grow_horizontal = 1
@@ -402,6 +404,8 @@ horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
 autowrap_mode = 3
+grow_horizontal = 2
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_13")
 mouse_filter = 2
 
@@ -557,6 +561,8 @@ horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
 autowrap_mode = 3
+grow_horizontal = 2
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_27")
 mouse_filter = 2
 

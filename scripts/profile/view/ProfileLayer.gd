@@ -2,7 +2,7 @@
 ## Profile popup: my avatar (tap or the change button -> LIST_AVATAR -> AvatarPopup), 4 tabs: personal profile
 ## (RankingPanel: medals), achievements, reborn, personal records; active tab = disabled button + dark text.
 ## ProfileLayer.showLayer(index) / ProfileLayer.hideLayer() like the JS show / hide statics.
-## TODO(GĐ3): ProfileLayerWithMemberShip (membership card frame).
+## With an active membership card the popup is a ProfileLayerWithMemberShip (the card's frame / layout).
 class_name ProfileLayer
 extends PopupBehavior
 
@@ -31,7 +31,7 @@ static func showLayer(index: int = INDEX.RANKING) -> ProfileLayer:
 	if layer:
 		layer.show_popup()
 	else:
-		layer = ProfileLayer.new()
+		layer = ProfileLayerWithMemberShip.create() if MemberShipData.getInstance().isHavingCard() else ProfileLayer.new()
 		PopupManager.showLayer(layer, "ProfileLayer", parent)
 	layer._onBtnFeatureClicked(index)
 	ProfileModule.getInstance().sendProfileRequest()
@@ -48,12 +48,16 @@ static func hideLayer() -> void:
 
 func _init() -> void:
 	super()
-	syncAllChild(Res.PROFILE_LAYER_CCS)
+	syncAllChild(_getCCSFile())
 	_initPopup()
 	(ui("_imgPopup") as Control).mouse_filter = Control.MOUSE_FILTER_STOP
 	_initAvatar()
 	_initChild()
 	_localize()
+
+
+func _getCCSFile() -> String:
+	return Res.PROFILE_LAYER_CCS
 
 
 func _ready() -> void:
@@ -132,7 +136,8 @@ func _localize() -> void:
 	for pair in [["_labelRanking", "_btnRanking"], ["_labelReborn", "_btnReborn"], ["_labelAchievement", "_btnAchievement"],
 			["_labelPersonalRecord", "_btnPersonalRecord"]]:
 		InventoryItemUI._fitWidth(ui(pair[0]), (ui(pair[1]) as Control).size.x - 15)
-	Utility.reloadImageTexture(ui("_imgTitle"), "title_info.png")
+	if hasUi("_imgTitle"):  # (not in the membership layouts)
+		Utility.reloadImageTexture(ui("_imgTitle"), "title_info.png")
 
 
 ## my avatar fills _imgAvatar; tapping it or the change button asks for the avatar list

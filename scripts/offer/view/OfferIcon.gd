@@ -72,7 +72,7 @@ func _initCCS() -> void:
 		_btnOffer.stretch_mode = TextureButton.STRETCH_SCALE
 		_btnOffer.size = tex.get_size()
 		var anchor: Vector2 = t[1]
-		_btnOffer.pivot_offset = _btnOffer.size * anchor
+		_btnOffer.pivot_offset = _btnOffer.size * Vector2(anchor.x, 1 - anchor.y)  # Cocos anchor: y from the bottom
 		_btnOffer.position = center - _btnOffer.pivot_offset
 		_btnOffer.scale = Vector2.ONE * float(t[2])
 	_btnOffer.pressed.connect(_onClicked)

@@ -21,6 +21,7 @@ var _guns: Array = []  # UnlockGunUI
 var _user: GuiUserInRoom = null
 var _isShowing := false
 var _isHiding := false
+var _updating := false  # JS scheduleUpdate() in show()
 
 
 func _init() -> void:
@@ -57,6 +58,12 @@ func _init() -> void:
 	_popup2.texture = load(Res.popup_unlock_gun_1)
 	_base2.add_child(_popup2)
 	_layout.size.y = _popup1.size.y
+	# _init: _layout.y = _base1.y = the bottom of _base2 (update() glues the rest once shown)
+	var top := _base2.position.y + _base2Height() * 0.5
+	_base1.position.y = top
+	_layout.anchor_top = 0  # _base has no height before the tree: a 0.3672 top anchor would add it later
+	_layout.anchor_bottom = 0
+	_layout.position.y = top
 
 
 func _base1Height() -> float:
@@ -69,6 +76,8 @@ func _base2Height() -> float:
 
 ## update(): the board top = bottom of _base2; the note 20 px under the gun layout; the ribbon texts 50 px up
 func _process(_dt: float) -> void:
+	if not _updating:
+		return
 	var top := _base2.position.y + _base2Height() * 0.5
 	_base1.position.y = top
 	_layout.position.y = top
@@ -129,6 +138,7 @@ func getGuns() -> Array:
 func show_(user: GuiUserInRoom) -> void:
 	_user = user
 	_isShowing = true
+	_updating = true
 	playAction("show")
 	var len := _action.get_animation("show").length if _action and _action.has_animation("show") else 0.67
 	var t := create_tween()

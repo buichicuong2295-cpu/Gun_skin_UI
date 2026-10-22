@@ -25,7 +25,21 @@ func _init() -> void:
 	offTouchSound()
 	var root := syncAllChild(Res.ccs_slot3_SlotThreeResultLayer)
 	root.position.y += 80  # _ccs.node.y = -80
+	_ownAnimations()
 	_initBgr()
+
+
+## the timelines are copied per layer: _loadIcon shifts their icon keys (the scene's Animation resources are shared)
+func _ownAnimations() -> void:
+	if _action == null:
+		return
+	for lib in _action.get_animation_library_list():
+		var src := _action.get_animation_library(lib)
+		var copy := AnimationLibrary.new()
+		for a in src.get_animation_list():
+			copy.add_animation(a, src.get_animation(a).duplicate(true))
+		_action.remove_animation_library(lib)
+		_action.add_animation_library(lib, copy)
 
 
 ## UIUtils.addBlackLayer(this, 180) centred on the widget
@@ -115,7 +129,25 @@ func _playRotate() -> void:
 func _loadIcon(iconId: int) -> void:
 	var f := SlotThreeData.getImageFlat(iconId)
 	for n in ["_imgIcon00", "_imgIcon01", "_imgIcon02", "_imgIconX2", "_imgIconX3"]:
-		Utility.reloadImageTexture(ui(n), f)
+		var img: Control = ui(n)
+		var oldPivot := img.pivot_offset
+		Utility.reloadImageTexture(img, f)
+		_shiftPositionKeys(img, oldPivot - img.pivot_offset)
+
+
+## Cocos timeline keys are anchor points, the converted keys the top-left of the JSON size: once the texture changes
+## the icon size, move its position keys so its anchor point stays on the Cocos key
+func _shiftPositionKeys(n: Control, d: Vector2) -> void:
+	if _action == null or d == Vector2.ZERO:
+		return
+	var path := NodePath(str(_action.get_node(_action.root_node).get_path_to(n)) + ":position")
+	for a in _action.get_animation_list():
+		var anim := _action.get_animation(a)
+		var t := anim.find_track(path, Animation.TYPE_VALUE)
+		if t < 0:
+			continue
+		for k in anim.track_get_key_count(t):
+			anim.track_set_key_value(t, k, (anim.track_get_key_value(t, k) as Vector2) + d)
 
 
 func onFinishAction() -> void:

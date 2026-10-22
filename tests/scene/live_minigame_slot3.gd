@@ -1,5 +1,5 @@
 ## Live check on the dev server: login -> lobby -> mini-game button -> menu -> Slot 3 -> spin once -> leave.
-## Needs config_env.json (sandbox); skipped otherwise. Uses UserId 41 (mini-game session) unless one is passed.
+## Needs config_env.json (sandbox); skipped otherwise. Uses UserId 50 (mini-game session) unless one is passed.
 ## Run: godot --headless --path . res://tests/runner.tscn -- res://tests/scene/live_minigame_slot3.gd [shot_dir] [userId]
 extends Node
 
@@ -37,7 +37,7 @@ func run() -> int:
 		return 0
 	var args := OS.get_cmdline_user_args()
 	_shots = args[1] if args.size() > 1 else ""
-	var uid := int(args[2]) if args.size() > 2 else 41
+	var uid := int(args[2]) if args.size() > 2 else 50
 	add_child(load("res://scenes/main.tscn").instantiate())
 	_check("login screen", await _waitFor(func(): return get_tree().current_scene is LoginScene, 5.0))
 	var login: LoginScene = get_tree().current_scene

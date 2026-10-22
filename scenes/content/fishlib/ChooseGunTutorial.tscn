@@ -89,7 +89,7 @@ texture = ExtResource("1850")
 [node name="_imgChooseGun" type="Sprite2D" parent="_imgGunBase"]
 position = Vector2(150.5, -154.09)
 texture = ExtResource("1851")
-scale = Vector2(-1, 1)
+flip_h = true
 
 [node name="_btnGun500" type="Sprite2D" parent="_imgGunBase/_imgChooseGun"]
 position = Vector2(-106.95, -108.22)
@@ -102,14 +102,10 @@ scale = Vector2(0.8, 0.8)
 rotation = -1.570796325
 
 [node name="_txtPrice500" type="Label" parent="_imgGunBase/_imgChooseGun/_btnGun500"]
-anchor_left = 0.45
-anchor_right = 0.45
-anchor_top = 0.92
-anchor_bottom = 0.92
-offset_left = -51.5
-offset_right = -14.5
-offset_top = -49.5
-offset_bottom = -16.5
+offset_left = -21.8
+offset_top = 11.22
+offset_right = 15.2
+offset_bottom = 44.22
 pivot_offset = Vector2(18.5, 16.5)
 text = "500"
 horizontal_alignment = 1
@@ -130,14 +126,10 @@ scale = Vector2(0.8, 0.8)
 rotation = -1.570796325
 
 [node name="_txtPrice1000" type="Label" parent="_imgGunBase/_imgChooseGun/_btnGun1000"]
-anchor_left = 0.48
-anchor_right = 0.48
-anchor_top = 0.92
-anchor_bottom = 0.92
-offset_left = -58
-offset_right = -8
-offset_top = -49.5
-offset_bottom = -16.5
+offset_left = -26.32
+offset_top = 11.22
+offset_right = 23.68
+offset_bottom = 44.22
 pivot_offset = Vector2(25.0, 16.5)
 text = "1.000"
 horizontal_alignment = 1
@@ -158,14 +150,10 @@ scale = Vector2(0.8, 0.8)
 rotation = -1.570796325
 
 [node name="_txtPrice2000" type="Label" parent="_imgGunBase/_imgChooseGun/_btnGun2000"]
-anchor_left = 0.48
-anchor_right = 0.48
-anchor_top = 0.92
-anchor_bottom = 0.92
-offset_left = -59
-offset_right = -7
-offset_top = -49.5
-offset_bottom = -16.5
+offset_left = -27.32
+offset_top = 11.22
+offset_right = 24.68
+offset_bottom = 44.22
 pivot_offset = Vector2(26.0, 16.5)
 text = "2.000"
 horizontal_alignment = 1
@@ -186,14 +174,10 @@ scale = Vector2(0.8, 0.8)
 rotation = -1.570796325
 
 [node name="_txtPrice5000" type="Label" parent="_imgGunBase/_imgChooseGun/_btnGun5000"]
-anchor_left = 0.48
-anchor_right = 0.48
-anchor_top = 0.92
-anchor_bottom = 0.92
-offset_left = -59.5
-offset_right = -6.5
-offset_top = -49.5
-offset_bottom = -16.5
+offset_left = -27.82
+offset_top = 11.22
+offset_right = 25.18
+offset_bottom = 44.22
 pivot_offset = Vector2(26.5, 16.5)
 text = "5.000"
 horizontal_alignment = 1
@@ -214,14 +198,10 @@ scale = Vector2(0.8, 0.8)
 rotation = -1.570796325
 
 [node name="_txtPrice10000" type="Label" parent="_imgGunBase/_imgChooseGun/_btnGun_10000"]
-anchor_left = 0.5
-anchor_right = 0.5
-anchor_top = 0.92
-anchor_bottom = 0.92
-offset_left = -63.5
-offset_right = -2.5
-offset_top = -49.5
-offset_bottom = -16.5
+offset_left = -30.5
+offset_top = 11.22
+offset_right = 30.5
+offset_bottom = 44.22
 pivot_offset = Vector2(30.5, 16.5)
 text = "10.000"
 horizontal_alignment = 1
@@ -273,7 +253,7 @@ anchor_top = 0
 anchor_bottom = 0
 offset_top = -161.97
 offset_bottom = -131.97
-pivot_offset = Vector2(30.0, 15.0)
+pivot_offset_ratio = Vector2(0.5, 0.5)
 text = "Lv. 100"
 horizontal_alignment = 1
 vertical_alignment = 1

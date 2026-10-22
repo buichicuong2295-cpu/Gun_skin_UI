@@ -25,7 +25,7 @@ var _listNumberBingo: Dictionary = {}
 var _listIndex: Array = []
 var _effectWin: BingoEffectUI = null
 var _effectLose: BingoEffectUI = null
-var _dishBase: Array = []  # dish slot positions (playEffectStarJump moves them)
+var _dishBase: Array = []  # dish anchor points (Godot, parent-local), read in _ready: playEffectStarJump hops from them
 
 
 func _init() -> void:
@@ -37,8 +37,6 @@ func _init() -> void:
 		_listImageBingoBox.append(ui("_imgBingoStar0%d" % i))
 		_listImgDish.append(ui("_imgDish0%d" % i))
 		_listNumber.append(ui("_txtNumber0%d" % i))
-	for d in _listImgDish:
-		_dishBase.append((d as Control).position)
 	_initGUI()
 	_initAvatar(false)
 	_newGame()
@@ -59,6 +57,13 @@ func _initAvatar(reInit: bool, _border = null) -> void:
 	img.show_behind_parent = true  # setLocalZOrder(-1): under the player box
 	if reInit and avatar != null:
 		_avatar.updateAvatar(avatar)
+
+
+## the dish anchor points, in the tree (anchored to their box: the box size is zero before add_child)
+func _ready() -> void:
+	_dishBase.clear()
+	for d in _listImgDish:
+		_dishBase.append((d as Control).position + (d as Control).pivot_offset)
 
 
 func _initGUI() -> void:
@@ -399,7 +404,7 @@ func playEffectStarJump(index: int, delayTime: float) -> void:
 	if not is_instance_valid(dish):
 		return
 	dish.scale = Vector2.ONE
-	var base: Vector2 = _dishBase[index]
+	var base: Vector2 = _dishBase[index] - dish.pivot_offset
 	dish.position = base
 	if dish.has_meta(&"tw"):
 		for t in dish.get_meta(&"tw"):

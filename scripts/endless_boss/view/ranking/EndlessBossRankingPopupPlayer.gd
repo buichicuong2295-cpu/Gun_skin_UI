@@ -42,6 +42,12 @@ func _initTabs() -> void:
 	_onBtnTabPressed(_btnTabEquipment)
 
 
+func _ready() -> void:
+	super()
+	# the tabs layout (anchored) has no width before the tree: centre the tabs again on its real width
+	EndlessBossUi.alignCenterNodes(_btnTabs, 20)
+
+
 func _onBtnTabPressed(sender: EndlessBossShopTabButton) -> void:
 	for btn in _btnTabs:
 		var isSelected: bool = btn == sender

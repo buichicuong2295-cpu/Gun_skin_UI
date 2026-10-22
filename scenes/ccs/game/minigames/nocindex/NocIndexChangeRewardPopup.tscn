@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/icons/icon_tokennen.png.tres" id="2"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="3"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-0/board_frame/mls_popup.png.tres" id="45"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/popup_info.png.tres" id="45"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-1-vn/txt_QuaCuoiPhien.png.tres" id="46"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/button/btn_cancel_.png.tres" id="47"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/frame_note_2.png.tres" id="48"]
@@ -40,15 +40,31 @@ font_color = Color(0.63137, 0.07451, 0, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7"]
 texture = ExtResource("50")
+texture_margin_left = 23.0
+texture_margin_right = 17.0
+texture_margin_top = 17.0
+texture_margin_bottom = 20.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8"]
 texture = ExtResource("50")
+texture_margin_left = 23.0
+texture_margin_right = 17.0
+texture_margin_top = 17.0
+texture_margin_bottom = 20.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_9"]
 texture = ExtResource("50")
+texture_margin_left = 23.0
+texture_margin_right = 17.0
+texture_margin_top = 17.0
+texture_margin_bottom = 20.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_10"]
 texture = ExtResource("50")
+texture_margin_left = 23.0
+texture_margin_right = 17.0
+texture_margin_top = 17.0
+texture_margin_bottom = 20.0
 
 [sub_resource type="LabelSettings" id="LabelSettings_11"]
 font = ExtResource("3")
@@ -67,26 +83,29 @@ anchor_left = 0
 anchor_right = 0
 anchor_top = 1
 anchor_bottom = 1
-offset_left = -320
-offset_right = 320
+offset_left = -480
+offset_right = 160
 offset_top = -0
 offset_bottom = 472.168
-pivot_offset = Vector2(320.0, 0.0)
+pivot_offset = Vector2(480.0, 0.0)
 theme_override_styles/panel = SubResource("StyleBoxFlat_1")
 mouse_filter = 0
 
-[node name="_imgBg" type="TextureRect" parent="_panelContainer"]
-anchor_left = 0.5
-anchor_right = 0.5
+[node name="_imgBg" type="NinePatchRect" parent="_panelContainer"]
+anchor_left = 0.5058
+anchor_right = 0.5058
 anchor_top = 0
 anchor_bottom = 0
-offset_left = -226.5
-offset_right = 226.5
+offset_left = -237.463
+offset_right = 237.463
 offset_top = -0
-offset_bottom = 427
-pivot_offset = Vector2(226.5, 0.0)
+offset_bottom = 429.564
+pivot_offset = Vector2(237.463, 0.0)
 texture = ExtResource("45")
-expand_mode = 1
+patch_margin_left = 53
+patch_margin_right = 101
+patch_margin_top = 56
+patch_margin_bottom = 44
 mouse_filter = 2
 
 [node name="_imgTitle" type="TextureRect" parent="_panelContainer"]
@@ -108,10 +127,10 @@ anchor_left = 0
 anchor_right = 0
 anchor_top = 1
 anchor_bottom = 1
-offset_left = 488.322
-offset_right = 546.322
-offset_top = -456.453
-offset_bottom = -394.453
+offset_left = 506.363
+offset_right = 564.363
+offset_top = -460.159
+offset_bottom = -398.159
 pivot_offset = Vector2(29.0, 31.0)
 texture_normal = ExtResource("47")
 texture_pressed = ExtResource("47")
@@ -149,6 +168,8 @@ metadata/localize_key = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
+grow_horizontal = 2
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_2")
 mouse_filter = 2
 
@@ -198,6 +219,8 @@ metadata/localize_key = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
+grow_horizontal = 2
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_4")
 mouse_filter = 2
 
@@ -227,6 +250,8 @@ metadata/localize_key = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
+grow_horizontal = 2
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_5")
 mouse_filter = 2
 
@@ -257,6 +282,8 @@ metadata/html_wrap = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
+grow_horizontal = 2
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_6")
 mouse_filter = 2
 
@@ -316,5 +343,7 @@ metadata/localize_key = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
+grow_horizontal = 2
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_11")
 mouse_filter = 2

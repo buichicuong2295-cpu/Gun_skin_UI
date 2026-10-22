@@ -1,8 +1,7 @@
 [gd_scene load_steps=69 format=3]
 
-[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/ui_pannel_capsule_small.png.tres" id="32"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_help.png.tres" id="46"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/common_chat_panel.png.tres" id="132"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_bet_small.png.tres" id="150"]
@@ -12,6 +11,7 @@
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/btn_inventory.png.tres" id="756"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/common_chat_speed.png.tres" id="773"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_bet_large.png.tres" id="777"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/ui_pannel_capsule_small.png.tres" id="1340"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/ui_pannel_capsule_small.png.tres" id="1340"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/icon_medal_small.png.tres" id="2488"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/common_small_gold.png.tres" id="2709"]
@@ -224,7 +224,7 @@ texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
 [sub_resource type="LabelSettings" id="LabelSettings_36"]
-font = ExtResource("2")
+font = ExtResource("9")
 font_size = 20
 outline_size = 6
 outline_color = Color(0, 0, 0, 1)
@@ -375,7 +375,7 @@ pivot_offset = Vector2(320.0, 253.0)
 texture = ExtResource("3276")
 expand_mode = 1
 mouse_filter = 2
-scale = Vector2(1, -1)
+flip_v = true
 
 [node name="_nodeTableWidget" type="Control" parent="_layoutRoot"]
 anchor_left = 0.5
@@ -719,6 +719,8 @@ text = "x1"
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
+grow_horizontal = 2
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_20")
 mouse_filter = 2
 
@@ -754,6 +756,8 @@ text = "x3"
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
+grow_horizontal = 2
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_21")
 mouse_filter = 2
 
@@ -789,6 +793,8 @@ text = "x5"
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
+grow_horizontal = 2
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_22")
 mouse_filter = 2
 
@@ -815,7 +821,7 @@ offset_right = 95.1749
 offset_top = -23
 offset_bottom = 23
 pivot_offset = Vector2(95.17485, 23.0)
-texture = ExtResource("32")
+texture = ExtResource("1340")
 patch_margin_left = 64
 patch_margin_right = 64
 patch_margin_top = 15
@@ -898,6 +904,8 @@ text = "Hold for stronger"
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
+grow_horizontal = 2
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_26")
 mouse_filter = 2
 
@@ -976,6 +984,8 @@ text = "Tự động"
 vertical_alignment = 1
 clip_text = true
 autowrap_mode = 3
+grow_vertical = 1
+grow_horizontal = 2
 label_settings = SubResource("LabelSettings_36")
 mouse_filter = 2
 
@@ -1036,6 +1046,8 @@ horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
 autowrap_mode = 3
+grow_horizontal = 2
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_39")
 mouse_filter = 2
 
@@ -1065,7 +1077,7 @@ pivot_offset = Vector2(25.5606, 140.4948)
 texture = ExtResource("773")
 expand_mode = 1
 mouse_filter = 2
-scale = Vector2(-1, 1)
+flip_h = true
 
 [node name="_txtTutSpin" type="Label" parent="_layoutRoot/_layoutCenter/_layoutTutorial/_layoutTutSpin"]
 anchor_left = 0.05
@@ -1082,6 +1094,8 @@ horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
 autowrap_mode = 3
+grow_horizontal = 2
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_41")
 mouse_filter = 2
 

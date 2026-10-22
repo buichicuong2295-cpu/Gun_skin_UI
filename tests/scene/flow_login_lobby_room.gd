@@ -83,6 +83,13 @@ func run() -> int:
 	var freemode := ItemsManager.getInstance().getItemsInventoryByCategory(ItemConstants.CATEGORY.FREEMODE, true)
 	print("  freemode items: ", freemode.map(func(d): return "%d x%d (time %s)" % [d.getId(), d.getAmount(),
 		LobbyModule.getInstance().getInventoryItem(d.getId()).get("time")]))
+	# the lobby's auto popups (first enter: event 25, check-in, expired items, ...) would cover the carousel
+	await get_tree().create_timer(1.5).timeout  # (checkPopups runs 0.5 s after the lobby shows)
+	lobby._funcsQueue.clear()
+	for c in get_tree().current_scene.get_children():
+		if c is PopupBehavior:
+			c.queue_free()
+	await get_tree().process_frame
 	# map saga carousel: one button per available map, the current one selected after the first changeMap
 	_check("map saga buttons", lobby._mapBtns.size() == MapSagaUtils.getMapIds().size() and lobby._mapBtns.size() >= 1)
 	await get_tree().create_timer(0.5).timeout

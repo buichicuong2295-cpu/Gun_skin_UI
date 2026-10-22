@@ -2,7 +2,6 @@
 ## inner Network, Event27ThemeUtils.js as the static theme helpers). One event, three themes (Happy Shark, Galaxy,
 ## Samurai = Event32): the layouts come from scenes/ccs/game/event/event27/<theme>/, the theme views override the
 ## bubble / character / quick turn animation (the JS loads view/galaxy|samurai/*.js over the prototypes).
-## TODO(GĐ3): ShopModule.openShop (gold / token bars, out of token), PopupRuleManager.popupPayForToken.
 class_name Event27Manager
 extends RootEventManager
 
@@ -60,7 +59,7 @@ func showPopupOutOfToken() -> void:
 	popup.setEmo(getToken())
 	if popup.imageEmo:  # getEmoObject().setScale(1.4)
 		popup.imageEmo.scale = Vector2(1.4, 1.4)
-	popup.setYesFunc(func(): PopupManager.showPopupUnavailable())  # TODO(GĐ3): PopupRuleManager.popupPayForToken()
+	popup.setYesFunc(func(): PopupRuleManager.popupPayForToken())
 
 
 func checkNotEnoughToken(amount: float) -> bool:

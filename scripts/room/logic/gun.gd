@@ -34,8 +34,12 @@ func changeGun(gunId: int) -> void:
 
 
 ## setGunSkin(type, chair): a spine skin replaces the cannon picture (-1 = the normal cannon)
+var _chair := 0
+
+
 func setGunSkin(type: int, chair: int = 0) -> void:
 	_type = type
+	_chair = chair
 	if _gunSkin and is_instance_valid(_gunSkin):
 		_gunSkin.queue_free()
 	_gunSkin = null
@@ -86,6 +90,8 @@ func reset() -> void:
 
 func setSuperModeId(id: int) -> void:
 	_superModeId = id
+	if _gunSkin and is_instance_valid(_gunSkin):
+		_gunSkin.setSuperModeId(id, _chair)  # the skin's x5 / x25 look
 
 
 ## the skin's sticker (chat emo) when I catch a boss / go bankrupt

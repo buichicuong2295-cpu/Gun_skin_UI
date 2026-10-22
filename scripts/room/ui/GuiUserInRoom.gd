@@ -12,8 +12,11 @@ extends BaseNode
 const CHAIR := RoomUtil.CHAIR
 const GUN_SCALE := 1.0
 ## zOrder table of the JS class (applied as child order inside image_Bg)
-const Z_ORDER := {"imageFireEff": -1, "imageNet": 0, "imageBgUserInRoom": 4, "labelGold": 4, "labelLevel": 4,
-	"imageGun": 5, "btnAvatar": 6, "imageAvatar": 7, "imageReddotGun": 8, "labelMyGunPower": 8, "labelStunTime": 7}
+## the JS zOrder table (key order = the JS order: same z ones keep this arrival order); each node in its own parent
+## (imageFireEff in imageGun, imageReddotGun / labelMyGunPower in imageAvatar: over the avatar z 1)
+const Z_ORDER := {"imageFireEff": -1, "imageNet": 0, "iconShield": 2, "imageBgUserInRoom": 4, "labelGold": 4,
+	"labelLevel": 4, "imageGun": 5, "imageGunSkin": 5, "btnAvatar": 6, "imageAvatar": 7, "imageReddotGun": 8,
+	"labelMyGunPower": 8, "labelStunTime": 7}
 
 var myParent: Control = null
 var _chair := 0
@@ -69,7 +72,7 @@ func _init(chair: int = 0) -> void:
 	# new Avatar(""): circle avatar in the middle of imageAvatar, scale 0.6
 	avatar = Avatar.create("")
 	avatar.name = "avatar"
-	imageAvatar.add_child(avatar)
+	CCZOrder.addChild(imageAvatar, avatar, 1)  # imageAvatar.addChild(avatar, 1)
 	avatar.position = imageAvatar.size * 0.5
 	avatar.scale = Vector2(0.6, 0.6)
 	initPositionByChair()
@@ -77,6 +80,19 @@ func _init(chair: int = 0) -> void:
 	labelStunTime.visible = false
 	resetNewGame()
 	setZOrder()
+
+
+## in the tree the anchored gun has its real place: its pivot on the centre of image_Bg (the layout's anchor). The
+## position read in _init (initPositionByChair, out of the tree) put the pivot on image_Bg's top-left corner.
+func _ready() -> void:
+	pointOrigin = imageBg.size * 0.5 - imageGun.pivot_offset
+	imageGun.position = pointOrigin
+	var wing := imageBg.get_node_or_null("Wing") as Node2D
+	if wing:
+		wing.position = pointOrigin + imageGun.pivot_offset
+	initPosSkill()  # the skill markers' places too (read through the same anchored parents)
+	_placeChairLabels()  # gold / level labels, then the gold text against the gold icon
+	updateGoldText(float(userInfo.get("gold", 0)) if userInfo else 0.0)
 
 
 func updateChild() -> void:
@@ -139,6 +155,13 @@ func resetNewGame() -> void:
 	typeWing = -1
 	inEffectShowWing = false
 	bulletVIPType = -1
+	for a in [_anim_super, _anim_super_buff]:  # the super mode ring / cannon aura of the last player
+		if a and is_instance_valid(a):
+			_killTweens(a)
+			var fa: Node = a.get_node_or_null("FrameAnim")
+			if fa:
+				fa.free()
+			a.visible = false
 	Utility.setOutline(labelLevel, Color.BLACK, 1)
 	if gun:
 		gun.reset()
@@ -146,12 +169,10 @@ func resetNewGame() -> void:
 
 
 func setZOrder() -> void:
-	var order := Z_ORDER.keys()
-	order.sort_custom(func(a, b): return Z_ORDER[a] < Z_ORDER[b])
-	for k in order:
-		var n: Control = get(k)
-		if n and n.get_parent() == imageBg:
-			imageBg.move_child(n, -1)
+	for k in Z_ORDER:
+		var n = get(k) if k in self else (ui(k) if hasUi(k) else null)  # this[attr]: a field or a layout node
+		if n is Node and is_instance_valid(n):
+			CCZOrder.setLocalZOrder(n, Z_ORDER[k])
 
 
 ## gc.myRotation: labels / gold icon / avatar stay readable when the board is turned
@@ -170,6 +191,26 @@ func updateMyRotation(myRotation: int) -> void:
 			updateGoldText(userInfo["gold"])
 
 
+## per chair: labelGold, imageGold, labelLevel (Cocos points in image_Bg)
+const CHAIR_LABELS := {
+	CHAIR.BOTTOM_LEFT: [Vector2(162.81, 11.96), Vector2(68.53, 13.63), Vector2(11.14, 118.68)],
+	CHAIR.TOP_LEFT: [Vector2(163.55, 33.74), Vector2(69.27, 33.74), Vector2(13.75, -85.37)],
+	CHAIR.TOP_RIGHT: [Vector2(-42.37, 33.87), Vector2(-136.64, 33.74), Vector2(33.79, -85.98)],
+	CHAIR.BOTTOM_RIGHT: [Vector2(-42.37, 11.87), Vector2(-136.64, 13.54), Vector2(33.49, 123.28)],
+}
+
+
+## the chair's gold / level labels (Cocos points: the parent's real size is only known in the tree, so _ready again)
+func _placeChairLabels() -> void:
+	var t: Array = CHAIR_LABELS.get(_chair, CHAIR_LABELS[CHAIR.BOTTOM_LEFT])
+	UIUtils.setCocosPosition(labelGold, t[0])
+	UIUtils.setCocosPosition(imageGold, t[1])
+	UIUtils.setCocosPosition(labelLevel, t[2])
+	if _myRotation != 0:
+		updateMyRotation(_myRotation)
+	_updateGoldIconBounds()
+
+
 func initPositionByChair() -> void:
 	var winSize := RoomUtil.WIN_SIZE
 	var contentSize := size
@@ -180,9 +221,6 @@ func initPositionByChair() -> void:
 			angleOrigin = -45
 			labelLevel.rotation_degrees = 90
 			labelStunTime.rotation_degrees = 0
-			UIUtils.setCocosPosition(labelGold, Vector2(162.81, 11.96))
-			UIUtils.setCocosPosition(imageGold, Vector2(68.53, 13.63))
-			UIUtils.setCocosPosition(labelLevel, Vector2(11.14, 118.68))
 			pointReady = Vector2(0, 0)
 			pointWait = pointReady + Vector2(-bgSize.x, -bgSize.y)
 			pointReact = pointReady + Vector2(130, 130)
@@ -191,9 +229,6 @@ func initPositionByChair() -> void:
 			angleOrigin = 45
 			labelLevel.rotation_degrees = -90
 			labelStunTime.rotation_degrees = -90
-			UIUtils.setCocosPosition(labelGold, Vector2(163.55, 33.74))
-			UIUtils.setCocosPosition(imageGold, Vector2(69.27, 33.74))
-			UIUtils.setCocosPosition(labelLevel, Vector2(13.75, -85.37))
 			pointReady = Vector2(0, winSize.y - contentSize.y)
 			pointWait = pointReady + Vector2(-bgSize.x, bgSize.y)
 			pointReact = pointReady + Vector2(130, -50)
@@ -202,9 +237,6 @@ func initPositionByChair() -> void:
 			angleOrigin = 135
 			labelLevel.rotation_degrees = -90
 			labelStunTime.rotation_degrees = 180
-			UIUtils.setCocosPosition(labelGold, Vector2(-42.37, 33.87))
-			UIUtils.setCocosPosition(imageGold, Vector2(-136.64, 33.74))
-			UIUtils.setCocosPosition(labelLevel, Vector2(33.79, -85.98))
 			pointReady = Vector2(winSize.x - contentSize.x, winSize.y - contentSize.y)
 			pointWait = pointReady + Vector2(bgSize.x, bgSize.y)
 			pointReact = pointReady + Vector2(-70, -50)
@@ -213,16 +245,13 @@ func initPositionByChair() -> void:
 			angleOrigin = -135
 			labelLevel.rotation_degrees = 90
 			labelStunTime.rotation_degrees = 90
-			UIUtils.setCocosPosition(labelGold, Vector2(-42.37, 11.87))
-			UIUtils.setCocosPosition(imageGold, Vector2(-136.64, 13.54))
-			UIUtils.setCocosPosition(labelLevel, Vector2(33.49, 123.28))
 			pointReady = Vector2(winSize.x - contentSize.x, 0)
 			pointWait = pointReady + Vector2(bgSize.x, -bgSize.y)
 			pointReact = pointReady + Vector2(-70, 130)
 	labelGold.rotation_degrees = 0
 	imageGold.rotation_degrees = 0
 	setRotateGun(angleOrigin)
-	_updateGoldIconBounds()
+	_placeChairLabels()
 	imageGun.scale = Vector2(GUN_SCALE, GUN_SCALE)
 	imageFireEff.scale = imageFireEff.scale / GUN_SCALE
 	pointOrigin = imageGun.position
@@ -231,7 +260,7 @@ func initPositionByChair() -> void:
 	pointFrom = pointReady + bgCenter
 	gun = Gun.new()
 	gun.name = "gun"
-	imageGun.add_child(gun)
+	CCZOrder.addChild(imageGun, gun, 1)  # imageGun.addChild(gun, 1)
 	gun.position = Vector2(0, imageGun.size.y * 0.5)
 	gunId = 6
 	gun.changeGun(gunId)
@@ -267,6 +296,8 @@ func setRotateGun(angle: float) -> void:
 func changeGun(id: int, noActionChange: bool = false) -> void:
 	gunId = id
 	updatelabelPower()
+	if typeWing >= 0 and inEffectShowWing:
+		showWing()  # a gun change during the wings' unfold shows them at once
 	if typeGunSkin != -1 or noActionChange:
 		gun.changeGun(gunId)
 		_placeFireEff()
@@ -288,13 +319,23 @@ func changeGun(id: int, noActionChange: bool = false) -> void:
 	_gunTween.tween_callback(func(): isCannonChanging = false)
 
 
+## the muzzle flash, the tracker ring and the super mode aura follow the cannon's length (changeGun / stopChangGun)
 func _placeFireEff() -> void:
 	UIUtils.setCocosPosition(imageFireEff, Vector2(gun.getGunWidth() * 0.88, imageGun.size.y * 0.50))
+	updatePosHongTam()
+	updateEffectSuperMode()
+
+
+## updatePosHongTam: the tracker ring 0.7 along the barrel
+func updatePosHongTam() -> void:
+	var s := imageGun.get_node_or_null("spriteEffectHongTam") as Node2D
+	if s and gun:
+		s.position = UIUtils.cocosToLocal(imageGun, Vector2(gun.getGunWidth() * 0.7, imageGun.size.y * 0.5))
 
 
 func updatelabelPower() -> void:
 	var power := getPower()
-	labelMyGunPower.text = MeowUtils.formatNumber(power, 9, true) if _superModeId >= 1 else RoomUtil.formatNumToStr(power, 2)
+	labelMyGunPower.text = RoomUtil.toMoneyString(power) if _superModeId >= 1 else RoomUtil.formatNumToStr(power, 2)
 
 
 func stopChangGun() -> void:
@@ -303,6 +344,7 @@ func stopChangGun() -> void:
 	imageGun.position = pointOrigin
 	isCannonChanging = false
 	gun.changeGun(gunId)
+	_placeFireEff()
 
 
 func setGunMine(value: bool) -> void:
@@ -314,7 +356,7 @@ func setGunMine(value: bool) -> void:
 	imageBaseInventory.visible = value
 	labelLevel.visible = isMine
 	if isMine:
-		z_index = 1  # setLocalZOrder(103): above the other seats
+		z_index = RoomScene.Z_GAME_MY_SEAT  # setLocalZOrder(103): above the other seats
 
 
 func setGunActive(value: bool) -> void:
@@ -345,11 +387,19 @@ func moveOut() -> void:
 	_finishedMoveIn = false
 
 
+var _netTween: Tween = null
+var _rotTween: Tween = null
+var _wingRotTween: Tween = null
+
+
 ## imageNet pulses forever (fade 128 / scale 1.0 <-> fade 255 / scale 1.1)
 func runEffectCarbon() -> void:
 	imageNet.visible = true
 	imageNet.pivot_offset = imageNet.size * 0.5 if imageNet.pivot_offset == Vector2.ZERO else imageNet.pivot_offset
+	if _netTween and _netTween.is_valid():
+		_netTween.kill()  # imageNet.stopAllActions
 	var t := imageNet.create_tween().set_loops()
+	_netTween = t
 	t.tween_property(imageNet, "modulate:a", 128 / 255.0, 1.0)
 	t.parallel().tween_property(imageNet, "scale", Vector2.ONE, 1.0)
 	t.tween_property(imageNet, "modulate:a", 1.0, 1.0)
@@ -379,10 +429,18 @@ func runEffectFire(target = null) -> void:
 
 
 func actionRotate(rot: float) -> void:
-	imageGun.create_tween().tween_property(imageGun, "rotation_degrees", rot, 0.18)
+	if _rotTween and _rotTween.is_valid():
+		_rotTween.kill()
+	var cur := imageGun.rotation_degrees
+	_rotTween = imageGun.create_tween()
+	_rotTween.tween_property(imageGun, "rotation_degrees", cur + wrapf(rot - cur, -180.0, 180.0), 0.18)  # cc.rotateTo
 	var wing := imageBg.get_node_or_null("Wing") as Node2D
 	if wing:
-		wing.create_tween().tween_property(wing, "rotation_degrees", rot, 0.18)
+		if _wingRotTween and _wingRotTween.is_valid():
+			_wingRotTween.kill()
+		var wcur := wing.rotation_degrees
+		_wingRotTween = wing.create_tween()
+		_wingRotTween.tween_property(wing, "rotation_degrees", wcur + wrapf(rot - wcur, -180.0, 180.0), 0.18)
 
 
 ## setTypeGunSkin(type): the spine skin replaces the cannon (fire flash follows its width)
@@ -434,8 +492,26 @@ func updateUserInRoom(info) -> void:
 		updateSuperMode(userInfo["gunMode"])
 
 
+## exp of my shots (OPEN_FIRE), shown with the next catch (getAccomulateExpPoint)
+var expOpenFire := 0.0
+
+
+func accumulateExpPoint(exp: float) -> void:
+	expOpenFire += exp
+
+
+func getAccomulateExpPoint() -> float:
+	var res := expOpenFire
+	expOpenFire = 0.0
+	return res
+
+
 func updateGoldText(value: float) -> void:
 	labelGold.text = RoomUtil.numberToStr(value)
+	# RoomModule.onUserGoldUpdate: the interact popup's gold follows
+	var popup = RoomModule.getInstance().guiUseItem
+	if popup and is_instance_valid(popup) and userInfo:
+		popup.onUserGoldUpdate(int(userInfo.get("userId", 0)), value)
 	var s := Utility._settings(labelGold)
 	var w := _textWidth(labelGold)
 	if w > 0:
@@ -574,7 +650,7 @@ func updateGunItemListAfterChangeGun() -> void:
 	var idx := 0
 	for item in gunItemDisplay:
 		if idx < gunItemList.size():
-			if gunItemList[idx]["gunPower"] == getPower():
+			if gunItemList[idx]["gunPower"] == getPowerOri():
 				idx += 1
 			if idx < gunItemList.size():
 				item.updateGunItem(gunItemList[idx]["gunPower"], userInfo)
@@ -584,6 +660,9 @@ func updateGunItemListAfterChangeGun() -> void:
 ## The gun list swings out around the seat (rotate to 90) or back (-5); the cannon hides while it is open
 func setShowSelectGun(isShow: bool) -> void:
 	var rotateTo := 90.0 if isShow else -5.0
+	var wings := imageBg.get_node_or_null("Wing") as CanvasItem
+	if wings:
+		wings.visible = not isShow
 	imageGun.visible = not isShow
 	for panel in [imageBgGunList, imageBgSuperMode]:
 		var t: Tween = panel.create_tween()
@@ -594,6 +673,8 @@ func setShowSelectGun(isShow: bool) -> void:
 				RoomModule.getInstance().UpdateChangGun(isShowSelectGun))
 	if isMe():
 		labelLevel.visible = not isShow
+		if is_instance_valid(_imgRank):
+			_imgRank.visible = not isShow
 	if RoomScene.instance:  # (not in the tutorial — not ported; setGuiAccumulateVisible is empty in the JS)
 		RoomScene.instance.setGuiSkillItemListVisible(not isShow)
 		RoomScene.instance.setItemCollecterVisible(not isShow)
@@ -675,8 +756,7 @@ func activeSkill(skillID: int, total_time: float) -> void:
 		var countDown := createProcessTimer(spritePNG, pos)
 		countDown.visible = false
 		countDown.name = "countdown%d" % skillID
-		add_child(countDown)
-		countDown.z_index = 2
+		CCZOrder.addChild(self, countDown, 10)  # this.addChild(countDown, 10)
 		skill.setCooldownDelegate(countDown)
 		var s := 1.0 if num_skill == 1 else SCALE_COUNT_DOWN_SECOND
 		if skillID == B.LION_AOE:
@@ -765,11 +845,13 @@ func showFoxAura() -> void:
 		var p1 := UIUtils.addParticleEffect(imageBgUserInRoom, Res.fire_Flame_02_plist, Vector2(100, -30))
 		p1.name = "particle_1"
 		p1.scale = Vector2.ONE * 0.4
+		CCZOrder.setLocalZOrder(p1, 1)  # addChild(particle_1, 1)
 	if imageBgUserInRoom.get_node_or_null("particle_2") == null:
 		var p2 := UIUtils.addParticleEffect(imageBgUserInRoom, Res.fire_Flame_02_plist, Vector2(-30, 100))
 		p2.name = "particle_2"
 		p2.rotation_degrees = 90
 		p2.scale = Vector2.ONE * 0.4
+		CCZOrder.setLocalZOrder(p2, 1)
 	var old := imageGun.get_node_or_null("foxGunAura")
 	if old:
 		old.free()
@@ -779,7 +861,7 @@ func showFoxAura() -> void:
 	aura.scale = Vector2.ONE * 1.2
 	aura.position = UIUtils.cocosToLocal(imageGun, Vector2(getPosFoxAura(gunId).x, imageGun.size.y * 0.5))
 	aura.modulate.a = 0
-	imageGun.add_child(aura)
+	CCZOrder.addChild(imageGun, aura, 1)  # imageGun.addChild(foxGunAura, 1)
 	aura.create_tween().tween_property(aura, "modulate:a", 1.0, 0.3)
 
 
@@ -816,8 +898,7 @@ func createPhoenixAuraCircle() -> void:
 		effCirclePhoenix.centered = false
 		effCirclePhoenix.texture = ResMgr.getFrame("aura_Phoenix00.png")
 		effCirclePhoenix.scale = Vector2.ONE * 1.1
-		imageBgUserInRoom.add_child(effCirclePhoenix)
-		imageBgUserInRoom.move_child(effCirclePhoenix, 0)
+		CCZOrder.addChild(imageBgUserInRoom, effCirclePhoenix, 0)  # addChild(effCirclePhoenix, 0)
 		effCirclePhoenix.position = _circlePhoenixPos(Vector2(-150, -150))
 	var c := effCirclePhoenix
 	c.visible = true
@@ -908,17 +989,9 @@ func _removeFromImageBg(n: String) -> void:
 		c.queue_free()
 
 
-## addChild(node, z) in imageBg: before the first child with a higher zOrder (Z_ORDER table / meta)
+## imageBg.addChild(node, z)
 func _addToImageBg(node: Node, z: int) -> void:
-	node.set_meta(&"z", z)
-	imageBg.add_child(node)
-	for c in imageBg.get_children():
-		if c == node:
-			continue
-		var cz: int = c.get_meta(&"z", Z_ORDER.get(String(c.name), 0))
-		if cz > z:
-			imageBg.move_child(node, c.get_index())
-			return
+	CCZOrder.addChild(imageBg, node, z)
 
 
 func deactiveSkill(skillID: int) -> void:
@@ -1089,8 +1162,7 @@ func showEffCircleBuff() -> void:
 		effCircleBuff = Sprite2D.new()
 		effCircleBuff.name = "effCircleBuff"
 		effCircleBuff.position = imageBgUserInRoom.size * 0.5
-		imageBgUserInRoom.add_child(effCircleBuff)
-		imageBgUserInRoom.move_child(effCircleBuff, 0)
+		CCZOrder.addChild(imageBgUserInRoom, effCircleBuff, 0)  # addChild(effCircleBuff, 0)
 	FrameAnim.play(effCircleBuff, FrameAnim.names("effbuff_lightning_", 28, 2, 5), 0.05, 0)
 	effCircleBuff.visible = true
 
@@ -1132,7 +1204,7 @@ func _newItemIcon(itemId: int, n: String) -> IconItemCooldown:
 	icon.name = n
 	icon.setIconScale(0.8)
 	icon.startCountdown(ItemSkill.TypeCountDown.Using)
-	imageBgUserInRoom.add_child(icon)
+	CCZOrder.addChild(imageBgUserInRoom, icon, Z_ORDER.iconShield)  # addChild(iconX2, zOrder.iconShield)
 	var rotation_ := _myRotation
 	if _chair == CHAIR.TOP_RIGHT or _chair == CHAIR.TOP_LEFT:
 		rotation_ += 180
@@ -1268,8 +1340,7 @@ func activeItemHongTam() -> void:
 		s = Sprite2D.new()
 		s.name = "spriteEffectHongTam"
 		s.texture = ResMgr.getFrame("effect_HongTam.png")
-		s.z_index = 1
-		imageGun.add_child(s)
+		CCZOrder.addChild(imageGun, s, 10)  # imageGun.addChild(spriteEffectHongTam, 10)
 		s.position = UIUtils.cocosToLocal(imageGun, Vector2(gun.getGunWidth() * 0.7 if gun else 0.0, imageGun.size.y * 0.5))
 	s.visible = true
 	_killTweens(s)
@@ -1308,7 +1379,9 @@ func setWingType(type: int) -> void:
 func updateWing() -> void:
 	inEffectShowWing = false
 	if typeWing < 0:
+		CCZOrder.setLocalZOrder(imageNet, 1)  # imageNet.setLocalZOrder(1)
 		return
+	CCZOrder.setLocalZOrder(imageNet, -2)  # net z -2: under the wings (-1)
 	inEffectShowWing = true
 	var show := Wings.createShow(typeWing) if Wings.ANIM_SHOW_IDS.has(typeWing) else null
 	if show == null:
@@ -1319,8 +1392,7 @@ func updateWing() -> void:
 		old.free()
 	show.rotation_degrees = imageBgUserInRoom.rotation_degrees
 	show.position = UIUtils.cocosToLocal(imageBg, Vector2(23, 23))
-	imageBg.add_child(show)
-	imageBg.move_child(show, 0)  # z -1
+	CCZOrder.addChild(imageBg, show, -1)  # imageBg.addChild(wingEffectShow, -1): over the net (-2)
 	var base := imageGun.scale
 	var t := imageGun.create_tween()
 	t.tween_interval(0.7)
@@ -1344,8 +1416,7 @@ func showWing() -> void:
 	wing.position = imageGun.position + imageGun.pivot_offset  # pointOrigin (anchor point)
 	wing.rotation_degrees = imageGun.rotation_degrees
 	wing.scale = Vector2.ONE * Wings.scaleFor(typeWing)
-	imageBg.add_child(wing)
-	imageBg.move_child(wing, 0)  # z -1: under the cannon
+	CCZOrder.addChild(imageBg, wing, -1)  # imageBg.addChild(wing, -1): under the cannon, over the net (-2)
 	Wings.setSuperModeId(wing, typeWing, maxi(_superModeId, 0))
 
 
@@ -1390,8 +1461,7 @@ func updateHud(p_hudId: int) -> void:
 		avatarBorder = TextureRect.new()
 		avatarBorder.name = "avatarBorder"
 		avatarBorder.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		avatarBorder.z_index = 1
-		imageAvatar.add_child(avatarBorder)
+		CCZOrder.addChild(imageAvatar, avatarBorder, 2)  # imageAvatar.addChild(avatarBorder, 2)
 		var bdx := 0.0
 		var bdy := 3.0
 		if hudId == ID.DRAGON_KNIGHT_HUD:
@@ -1459,7 +1529,8 @@ func _replaceAvatar(borderFrame: String) -> void:
 	avatar = Avatar.create(url, Avatar.AVATAR_TYPE_CIRCLE, borderFrame)
 	avatar.name = "avatar"
 	avatar.setUserID(uid)
-	imageAvatar.add_child(avatar)
+	# resetAvatar: addChild(avatar, 1); the spine HUD avatar: addChild(avatar) (z 0)
+	CCZOrder.addChild(imageAvatar, avatar, 1 if borderFrame == "" else 0)
 	avatar.position = imageAvatar.size * 0.5
 	if borderFrame == "":
 		avatar.scale = Vector2(0.6, 0.6)
@@ -1582,9 +1653,12 @@ func updateSuperMode(newMode: int) -> void:
 		if _anim_super == null:
 			_anim_super = Sprite2D.new()
 			_anim_super.name = "_anim_super"
-			imageAvatar.add_child(_anim_super)
+			CCZOrder.addChild(imageAvatar, _anim_super, 0)  # z 0: under the avatar (1)
 		_anim_super.visible = true
 		_killTweens(_anim_super)
+		var oldFrames := _anim_super.get_node_or_null("FrameAnim")
+		if oldFrames:
+			oldFrames.free()  # stopAllActions: the x25 frames
 		_anim_super.position = imageAvatar.size * 0.5
 		_anim_super.rotation_degrees = 0
 		if _superModeId == 1:
@@ -1608,7 +1682,7 @@ func updateSuperMode(newMode: int) -> void:
 			_anim_super_buff = Sprite2D.new()
 			_anim_super_buff.name = "_anim_super_buff"
 			_anim_super_buff.centered = false
-			imageGun.add_child(_anim_super_buff)
+			CCZOrder.addChild(imageGun, _anim_super_buff, 0)  # z 0: under the gun (1)
 		_anim_super_buff.texture = ResMgr.getFrame(aura)
 		_anim_super_buff.visible = true
 	if _anim_super and _anim_super.visible:
@@ -1638,8 +1712,7 @@ func effectChangMode(value: int, globalPos: Vector2) -> void:
 		if absi(list[i]) == value:
 			var item := SuperModeItem.new()
 			item.updateInfo(_chair, value, i, _myRotation)
-			item.z_index = 5
-			imageBg.add_child(item)
+			CCZOrder.addChild(imageBg, item, 1000)  # imageBg.addChild(item, 1000)
 			item.global_position = globalPos
 			var to := imageAvatar.position + imageAvatar.pivot_offset
 			var t := item.create_tween().set_parallel()
@@ -1738,7 +1811,6 @@ func _addIconShield() -> void:
 	iconShield.pivot_offset = iconShield.size * 0.5
 	iconShield.scale = Vector2.ONE * 0.85
 	iconShield.rotation_degrees = _myRotation
-	iconShield.z_index = 2  # zOrder.iconShield
 	imageBubble = TextureRect.new()
 	imageBubble.name = "imageBubble"
 	imageBubble.texture = ResMgr.getFrame("room_Bubble.png")
@@ -1749,7 +1821,7 @@ func _addIconShield() -> void:
 	imageBubble.scale = Vector2.ONE * (0.15 / 0.7)
 	imageBubble.position = iconShield.size * 0.5 - imageBubble.pivot_offset
 	iconShield.add_child(imageBubble)
-	imageBg.add_child(iconShield)
+	CCZOrder.addChild(imageBg, iconShield, Z_ORDER.iconShield)  # addChild(iconShield, zOrder.iconShield)
 	var dx := 42.0
 	var dy := 165.0
 	var flipX := false

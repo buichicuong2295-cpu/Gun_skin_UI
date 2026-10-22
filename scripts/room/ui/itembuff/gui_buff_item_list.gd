@@ -32,10 +32,17 @@ func _init() -> void:
 	_layoutItems = ui("_layoutItems")
 	_layoutToggle = ui("_layoutToggle")
 	_imgArrow = ui("_imgArrow")
+	# top-left anchors for relayoutItems, keeping the layout's rect (its parent has no size before the tree: the rect
+	# from the inner panel's fixed size)
+	var innerSize := _layoutInner.size
+	var itemsPos := Vector2(_layoutItems.anchor_left, _layoutItems.anchor_top) * innerSize
+	var itemsEnd := Vector2(_layoutItems.anchor_right, _layoutItems.anchor_bottom) * innerSize
 	_layoutItems.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	_layoutItems.position = itemsPos
+	_layoutItems.size = itemsEnd - itemsPos
 	_layoutToggle.mouse_filter = Control.MOUSE_FILTER_STOP
 	_layoutToggle.gui_input.connect(_onToggleInput)
-	_layoutInner.mouse_filter = Control.MOUSE_FILTER_STOP  # the panel takes its touches (not the table)
+	_layoutInner.mouse_filter = Control.MOUSE_FILTER_IGNORE  # JS _layoutInner touch disabled: taps between the icons shoot
 
 
 ## setBuffItems(items): one widget per buff item, by item id

@@ -1,5 +1,4 @@
 ## Event31Module — ported from src/game/event/event31/Event31Module.js (+ Event31Utils.js)
-## TODO(GĐ3): out-of-token "buy" (gold shop), QuestModule.showQuestLayer.
 class_name Event31Module
 extends RefCounted
 
@@ -46,12 +45,12 @@ func showPopupOutOfToken() -> void:
 	popup.setYesString(Localization.text("TXT_BUY_MORE"))
 	popup.setNoString(Localization.text("TXT_FIND_MORE"))
 	popup.setEmo("e31_token.png")
-	popup.setYesCallback(func(): PopupManager.showPopupUnavailable())  # TODO(GĐ3): gold shop
+	popup.setYesCallback(func(): ShopModule.getInstance().openShop(ShopConstant.SHOP_TYPE.SHOP_GOLD))  # cmdSendShopInfo(SHOP_GOLD) + SHOP_SHOW_SHOP
 	popup.setNoCallback(func():
 		var p = getPopup()
 		if p:
 			p.hide_popup()
-		# TODO(GĐ3): QuestModule.showQuestLayer()
+		QuestModule.getInstance().showQuestLayer()
 	)
 
 

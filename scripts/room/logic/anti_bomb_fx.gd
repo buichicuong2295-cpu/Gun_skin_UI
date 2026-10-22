@@ -14,7 +14,7 @@ static func shieldUp(parent: Node, center: Vector2 = Vector2.ZERO) -> Node2D:
 	var node := Node2D.new()
 	node.name = "nodeShield"
 	node.position = center
-	parent.add_child(node)
+	CCZOrder.addChild(parent, node, 0)
 	var mat := CanvasItemMaterial.new()
 	mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
 	var glow := func(frame: String, s: float) -> Sprite2D:
@@ -67,8 +67,7 @@ static func emoTroll(host: Node, png: String, center: Vector2, rotation: float, 
 	if node == null:
 		node = Node2D.new()
 		node.name = "nodeEmo"
-		node.z_index = 1
-		host.add_child(node)
+		CCZOrder.addChild(host, node, 1)
 		var bg := NinePatchRect.new()
 		bg.name = "imgBg"
 		bg.texture = ResMgr.getFrame("common_chat_speed.png")

@@ -2,7 +2,6 @@
 ## Event 01 popup: list of pay milestones (scrolls to the first claimable / in-progress one), remaining time,
 ## "top up" button. Tap anywhere / back key closes once the show animation is done.
 ## The ccui.ListView becomes a ScrollList (cc2gd rule 9).
-## TODO(GĐ3): btnNap -> LobbyScene.onBtnBuyGoldClicked (shop).
 class_name GuiAccumulatePay
 extends BaseNode
 
@@ -196,7 +195,7 @@ func onTouchEndEvent(sender: Control) -> void:
 		onBtnCloseClicked()
 	elif sender == btnNap:
 		_hide()
-		PopupManager.showPopupUnavailable()  # TODO(GĐ3): LobbyScene.instance.onBtnBuyGoldClicked()
+		ShopModule.getInstance().openShop(ShopConstant.SHOP_TYPE.SHOP_GOLD)  # LobbyScene.instance.onBtnBuyGoldClicked()
 
 
 func onBtnCloseClicked() -> void:

@@ -27,8 +27,10 @@ static func showPopup(parent: Node) -> EndlessBossTotalStatPopup:
 ## the converted ScrollContainer keeps its node; the rows go into a ScrollList inside it
 func _setupList() -> void:
 	var sv: ScrollContainer = ui("_scrollViewStat")
-	sv.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	sv.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	# (not SCROLL_MODE_DISABLED: that makes the container as tall as its content, 53 px past the panel's bottom)
+	sv.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
+	sv.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
+	sv.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	(ui("_layoutStatItems") as Control).visible = false
 	_list = ScrollList.new()
 	_list.separation = MARGIN_CELL

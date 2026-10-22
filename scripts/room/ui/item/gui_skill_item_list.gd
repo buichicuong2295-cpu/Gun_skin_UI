@@ -531,17 +531,15 @@ func addTip() -> void:
 	tip.setType(NotificationItem.TYPE_MESSAGE_ONLY)
 	tip.setMessage(Localization.text("txt_auto_use_description"))
 	tip.adjustSize()
-	tip.z_index = 10
-	add_child(tip)
+	CCZOrder.addChild(self, tip, 10)  # addChild(tip, 10)
 
 
-## showTip: at the show / hide button, pops (0.75 -> 1.1 -> 1), stays its life time, fades bigger; the hand goes too
-func showTip(atY = null) -> void:
+## showTip: at the show / hide button's anchor point (0.5, 0: its bottom centre), pops (0.75 -> 1.1 -> 1), stays its
+## life time, fades bigger; the hand goes too
+func showTip() -> void:
 	if tip == null or not is_instance_valid(tip):
 		addTip()
-	var c := get_global_transform_with_canvas().affine_inverse() * (showAndHide.get_global_transform_with_canvas() * (showAndHide.size * 0.5))
-	if atY != null:
-		c.y = atY
+	var c := get_global_transform_with_canvas().affine_inverse() * (showAndHide.get_global_transform_with_canvas() * (showAndHide.size * Vector2(0.5, 1)))
 	tip.position = c - tip.size * 0.5
 	tip.visible = true
 	tip.modulate.a = 0
@@ -564,7 +562,7 @@ func getTip() -> NotificationItem:
 	return tip
 
 
-## checkPlayBuyTips(itemId): "TUTORIAL_BUY_ITEM_TIPS" (the item name) under the "+" for 10 s with a hand on it, once
+## checkPlayBuyTips(itemId): "TUTORIAL_BUY_ITEM_TIPS" (the item name) at the show / hide button for 10 s with a hand on it, once
 func checkPlayBuyTips(itemId: int) -> void:
 	var key := str(RoomModule.getInstance().myUserId) + "_play_buy_items_tips"
 	if UserData.getBoolFromKey(key, false) or btnQuickBuy == null:
@@ -577,8 +575,7 @@ func checkPlayBuyTips(itemId: int) -> void:
 	tip.setLifeTime(10)
 	tip.setMessage(Localization.text("TUTORIAL_BUY_ITEM_TIPS").replace("%s", itemName))
 	tip.adjustSize()
-	var b := get_global_transform_with_canvas().affine_inverse() * (btnQuickBuy.get_global_transform_with_canvas() * (btnQuickBuy.size * 0.5))
-	showTip(b.y + 50)  # btnQuickBuy.y - 50 (Cocos, below it)
+	showTip()  # the JS tip.y = btnQuickBuy.y - 50 is overwritten by showTip: the tip sits at the show / hide button
 	addArrow(btnQuickBuy, Vector2(50, -20), 15)
 
 
@@ -602,8 +599,7 @@ func addArrow(desNode: Control, dpos: Vector2, rot: float) -> void:
 		_arrow.queue_free()
 	var n := Node2D.new()
 	n.name = "_arrow"
-	n.z_index = 200
-	add_child(n)
+	CCZOrder.addChild(self, n, 200)  # addChild(_arrow, 200): over the items of the bar and the tip, inside the HUD
 	n.position = get_global_transform_with_canvas().affine_inverse() * (desNode.get_global_transform_with_canvas() * (desNode.size * 0.5))
 	var glow := Sprite2D.new()
 	glow.name = "glow"

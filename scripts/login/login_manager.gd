@@ -51,10 +51,27 @@ func requestAfterLogin() -> void:
 	PersonalRecordNetworkHandler.getInstance().sendPersonalRecordInfoRequest()  # lobby avatar red dot
 	FriendModule.getInstance().sendGetFriendListRequest()
 	FriendModule.getInstance().sendGetFriendRequestsRequest()
+	InviteFriendModule.getInstance().reset()  # LoginManager resetModules
+	InviteFriendModule.getInstance().sendLoginTokenRequest()
+	InviteFriendModule.getInstance().cmdSendInviteFriendInfoRequest()
+	RecommendUpdateData.getInstance().clearOnLogin()  # LoginManager resetModules
+	RecommendUpdateNetworkHandler.getInstance().sendRecommendUpdateInfo(RecommendUpdateNetworkHandler.ACTION.DETECT)
 	InviteFriendToBoardModule.getInstance().startPoolInvitations()  # MenuLayer.reqFeaturesInfo
 	GiftVoucherManager.getInstance().getNetwork().sendInfoRequest()  # MemberShipNetworkHandler (membership info)
 	BlindBoxManager.getInstance().getNetwork().sendGetBlindBoxInfo()  # LoginManager (ItemsNetworkHandler)
 	RankingNewModule.getInstance().checkAndReqInfo()  # MenuLayer.reqFeaturesInfo
+	ShopModule.getInstance().reset()  # LoginManager (a new login: the shop caches start over)
+	ShopModule.getInstance().cmdSendShopInfo(ShopConstant.SHOP_TYPE.SHOP_GOLD)  # requestPaymentInfo (first pay offer)
+	ShopModule.getInstance().cmdSendShopInfo(ShopConstant.SHOP_TYPE.SHOP_DIAMOND)
+	if OfferFistPayData.peekInstance():
+		OfferFistPayData.peekInstance().clearOnLogin()
+	OfferManager.getInstance().clearOnLogin()
+	PopupRuleManager.clearOnLogin()  # LoginManager resetModules
+	LobbyModule.getInstance().sendGetBankruptPopupInfo()
+	ShopModule.getInstance().sendZaloPayPromoRequest()  # MenuLayer.reqFeaturesInfo
+	ReplaceItemsManager.getInstance().requestExchangeSkinInfo()  # LoginManager
+	GuildManager.getInstance().clearOnLogin()  # LoginManager resetModules (+ GuildNetworkClient)
+	GuildManager.getInstance().getNetwork().sendGuildRequestServiceInfo()  # LoginManager
 	OfferNetworkManager.getInstance().sendOfferInfoRequest(OfferConstant.TYPE.MAIN_MENU)  # LoginManager (offers)
 	LobbyModule.getInstance().sendUpdateProfileUserInfo()
 	LobbyModule.getInstance().sendItemInfoRequest()
@@ -67,6 +84,9 @@ func requestAfterLogin() -> void:
 
 
 func logout() -> void:
+	GuildManager.getInstance().cacheOnLogout()  # LoginManager.cacheOnLogout
+	if OfferFistPayData.peekInstance():
+		OfferFistPayData.peekInstance().cacheOnLogout()  # LoginManager.cacheOnLogout
 	LoginNetworkManager.getInstance().sendLogoutRequest()
 	Net.disconnectServer()
 	ScreenMgr.viewScreenById(ScreenMgr.SCREEN_ID.LOGIN)

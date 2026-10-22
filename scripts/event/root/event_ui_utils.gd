@@ -181,3 +181,8 @@ static func playTimeline(node: BaseNode, animName: String, repeat: int = 1, spee
 	ap.animation_finished.connect(onFinished)
 	ap.play(animName, -1, speed)
 	ap.seek(0, true)
+
+
+## PopupRuleManager.popupPayForToken() (out of token "buy more": the buy popups by the server's popup ids)
+static func popupPayForToken() -> void:
+	PopupRuleManager.popupPayForToken()

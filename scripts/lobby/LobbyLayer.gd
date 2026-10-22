@@ -73,6 +73,12 @@ func _ready() -> void:
 	_initBgr()
 	_initMapSaga()
 	_initAvatar()
+	_initWheel()
+	_initStreakIcon()
+	_initExtendInfo()
+	_initAssistant()
+	_initMedalTip()
+	_checkPlayingTime()
 	refresh()
 	_addBroadcastLayer()
 	EventBus.addListenerToNode(self, MailConstants.EVENT_REFRESH_RED_DOT, func(_v): refreshReddotInbox())
@@ -80,18 +86,19 @@ func _ready() -> void:
 	EventBus.addListenerToNode(self, QuestConstants.EVENT_UPDATE_REDDOT, func(_v): refreshRedDotQuest())
 	refreshRedDotQuest()
 	refreshReddotInventory()
-	EventBus.addListenerToNode(self, MedalShopModule.EVENT_INFO_UPDATED, func(_v): refreshRedDotMedalShop())
+	EventBus.addListenerToNode(self, MedalShopModule.EVENT_INFO_UPDATED, func(_v):
+		refreshRedDotMedalShop()
+		checkAndAddIconMedalShopSale())
 	EventBus.addListenerToNode(self, DailyModule.EVENT_REFRESH_RED_DOT, func(_v): refreshRedDotMedalShop())
 	refreshRedDotMedalShop()
 	EventBus.addListenerToNode(self, AvatarModule.EVENT_MY_AVATAR_CHANGED, func(url): setAvatar(url))
 	EventBus.addListenerToNode(self, FriendModule.EVENT_REFRESH_RED_DOT, func(_v): refreshReddotFriend())
 	refreshReddotFriend()
+	_checkAndAddFriendMenu()  # onEnter (invite friend session)
 	# MenuLayer.checkMascotClamReminder: a clam left unopened for 10 min
 	get_tree().create_timer(0.3).timeout.connect(func():
 		if is_instance_valid(self) and is_inside_tree():
-			MascotClamReminder.check(self)
-			# MenuLayer._checkStreakUpPopup: today's streak quest done in the room, not claimed
-			StreakUpPopup.check(self))
+			MascotClamReminder.check(self))
 	EventBus.addListenerToNode(self, CustomEvent.REBORN_UPDATE_INFO, func(_v): _onRebornResponse())
 	EventBus.addListenerToNode(self, CustomEvent.ACHIEVEMENT_UPDATE_INFO, func(_v): refreshRedDotAvatar())
 	EventBus.addListenerToNode(self, PersonalRecordNetworkHandler.EVENT_INFO_UPDATED, func(_v): refreshRedDotAvatar())
@@ -99,6 +106,8 @@ func _ready() -> void:
 	refreshRedDotAvatar()
 	_initEventMenu()  # event session: lobby event / feature menus (MenuLayer._initEventMenu / _initFeatureMenu)
 	_initFeatureMenu()
+	_initGuildButton()  # guild session: the bottom bar's guild button (re-tried when the guild connects)
+	EventBus.addListenerToNode(self, GuildConstants.EVENT_KEY.GUILD_CONNECTED, func(_v): onGuildConnected())
 	_onEnterTransitionDidFinishEvents.call_deferred()
 
 
@@ -133,6 +142,10 @@ func onTouchEndEvent(sender: Control) -> void:
 		MiniGameManager.getInstance().onBtnMiniGameClicked()
 	elif sender == ui("_btnWheel"):
 		onBtnWheelClicked()
+	elif sender == ui("_btnEarnGold") or sender == ui("_btnEarnGoldHide"):
+		onBtnBuyGoldClicked()
+	elif sender == ui("_btnEarnDiamond") or sender == ui("_btnEarnDiamondHide"):
+		onBtnBuyGemClicked()
 	elif sender is BaseButton and not _isMapSagaButton(sender):
 		PopupManager.showPopupUnavailable()
 
@@ -141,8 +154,884 @@ func onTouchEndEvent(sender: Control) -> void:
 func onBtnWheelClicked() -> void:
 	if SystemModule.isOn("USE_WHEEL"):
 		WheelNetworkHandler.getInstance().sendWheelEnterRequest()
+		removeTips(ui("_btnWheel"))
 	else:
 		PopupManager.showPopupUnavailable()  # showPopupMaintaining
+
+
+# ──────────────────────── Wheel / pinball (MenuLayer) ────────────────────────
+
+var _txtWheelX: Label = null
+var _tip: NotificationItem = null
+var _arrow: Node2D = null
+
+
+## _initEventListeners: the wheel image opens the pinball too
+func _initWheel() -> void:
+	GameUtils.initPressableWidget(ui("_imgWheel"), onBtnWheelClicked, false)
+
+
+## checkUnlockFeature: the wheel / mini-game panels show once their feature is unlocked
+func checkUnlockFeature() -> void:
+	var d := UnlockFeatureData.getInstance()
+	ui("_imgWheel").visible = d.isFeatureUnlocked(UnlockFeatureData.FEATURE_ID.WHEEL)
+	ui("_imgMinigame").visible = d.isFeatureUnlocked(UnlockFeatureData.FEATURE_ID.MINIGAME)
+
+
+## _syncWheelX: "X<gems per shot>" on the wheel when the pinball plays several at once and I can afford a shot
+func _syncWheelX() -> void:
+	var data := LobbyModule.getInstance().getData()
+	var me := LobbyModule.getInstance().getMyUserInfo()
+	var x := int(data.get("evtWheelTicket", 0))
+	var show := x > 1 and float(me.get("ticket", 0)) >= float(data.get("WheelTicket", 0)) 		and float(me.get("gold", 0)) >= float(data.get("WheelGold", 0))
+	if not show:
+		if _txtWheelX and is_instance_valid(_txtWheelX):
+			_txtWheelX.queue_free()
+		_txtWheelX = null
+		return
+	var img: Control = ui("_imgWheel")
+	if _txtWheelX == null or not is_instance_valid(_txtWheelX):
+		_txtWheelX = Utility.createText("", 40)  # Utility.createUTLabel (default font)
+		_txtWheelX.name = "textWheelX"
+		_txtWheelX.z_index = 1
+		var ls := Utility._settings(_txtWheelX)
+		ls.font_color = Color8(245, 240, 150)
+		ls.outline_color = Color("#D85F17")
+		ls.outline_size = 8
+		img.add_child(_txtWheelX)
+	_txtWheelX.text = "X" + str(x)
+	_txtWheelX.reset_size()
+	# setPosition(width * 0.8, height * 0.6), anchor (0.5, 0.5), Cocos y up
+	_txtWheelX.position = Vector2(img.size.x * 0.8, img.size.y * 0.4) - _txtWheelX.size * 0.5
+
+
+## checkPlayTipsPinball: once per user, a tip + a hand on the wheel when gold is low (<= 1000) and I have gems
+func checkPlayTipsPinball() -> void:
+	var me := LobbyModule.getInstance().getMyUserInfo()
+	if not UnlockFeatureData.getInstance().isFeatureUnlocked(UnlockFeatureData.FEATURE_ID.WHEEL) 			or float(me.get("gold", 0)) > 1000 or float(me.get("ticket", 0)) <= 0:
+		return
+	var key := str(me.get("userId", 0)) + "_tips_pinball"  # UserInfo.createKeyForSaveData
+	if UserData.getBoolFromKey(key, false):
+		return
+	_addFuncToQueue(func():
+		UserData.setBoolFromKey(key, true)
+		playTipsPinball(), true)
+
+
+func playTipsPinball() -> void:
+	if _tip == null or not is_instance_valid(_tip):
+		addTip()
+		addArrow(ui("_btnWheel"), Vector2(50, 50), -50)
+	showTip()
+
+
+## addTip: a message-only toast "play <pinball> to get gold", 15 s
+func addTip() -> void:
+	_tip = NotificationItem.new()
+	_tip.setContentSize(Vector2(360, 70))
+	_tip.setMessageFontSize(25)
+	_tip.setNameFontSize(20)
+	_tip.setMargin(15)
+	_tip.setLifeTime(15)
+	_tip.visible = false
+	_tip.setType(NotificationItem.TYPE_MESSAGE_ONLY)
+	var featureName := Localization.text("txt_title_diamond_slot")  # FeatureConfig[WHEEL].name
+	_tip.setMessage(Localization.text("TXT_TIPS_PLAY_PINBALL").replace("%s", featureName))
+	_tip.adjustSize()
+	_tip.name = "tip"
+	_tip.z_index = 100
+	add_child(_tip)
+
+
+func showTip() -> void:
+	_tip.position = size * 0.5 - _tip.pivot_offset
+	_tip.visible = true
+	_tip.modulate.a = 0
+	_tip.scale = Vector2.ONE * 0.75
+	var t := _tip.create_tween()
+	t.tween_property(_tip, "modulate:a", 1.0, 0.1)
+	t.parallel().tween_property(_tip, "scale", Vector2.ONE * 1.1, 0.2)
+	t.tween_property(_tip, "scale", Vector2.ONE, 0.2)
+	t.tween_interval(_tip.getLifeTime())
+	t.tween_property(_tip, "modulate:a", 0.0, 0.2)
+	t.parallel().tween_property(_tip, "scale", Vector2.ONE * 1.1, 0.2)
+	t.tween_callback(func():
+		if _arrow and is_instance_valid(_arrow):
+			removeTips())
+
+
+## addArrow(desNode, dpos, rotation): AnimationUtils.createHandTips("room_guideline.png", "tut_high_light.png") on the node,
+## the hand at 0.8, anchor (0.25, 0.5), rotated
+func addArrow(desNode: Control, dpos: Vector2, rot: float) -> void:
+	if _arrow and is_instance_valid(_arrow):
+		_arrow.queue_free()
+	var n := Node2D.new()
+	n.name = "_arrow"
+	n.z_index = 100
+	add_child(n)
+	n.position = get_global_transform_with_canvas().affine_inverse() * (desNode.get_global_transform_with_canvas() * (desNode.size * 0.5))
+	n.set_meta(&"desNode", desNode)
+	var glow := Sprite2D.new()
+	glow.texture = ResMgr.getFrame("tut_high_light.png")
+	glow.scale = Vector2.ZERO
+	n.add_child(glow)
+	var gt := glow.create_tween().set_loops()
+	gt.tween_interval(0.5)
+	gt.tween_callback(func():
+		glow.scale = Vector2.ZERO
+		glow.modulate.a = 1.0)
+	gt.tween_property(glow, "scale", Vector2.ONE, 0.5)
+	gt.parallel().tween_property(glow, "modulate:a", 0.0, 0.5)
+	var hand := Sprite2D.new()
+	hand.name = "hand"
+	hand.texture = ResMgr.getFrame("room_guideline.png")
+	hand.centered = false
+	if hand.texture:
+		var sz := hand.texture.get_size()
+		hand.offset = Vector2(-0.25 * sz.x, -0.5 * sz.y)
+	hand.scale = Vector2.ONE * 0.8
+	hand.rotation_degrees = rot
+	var d := Vector2(dpos.x, -dpos.y)
+	hand.position = d
+	n.add_child(hand)
+	var ht := hand.create_tween().set_loops()
+	ht.tween_property(hand, "position", Vector2.ZERO, 0.5)
+	ht.tween_property(hand, "position", d, 0.5)
+	n.scale = Vector2.ZERO
+	n.create_tween().tween_property(n, "scale", Vector2.ONE, 0.15)
+	_arrow = n
+
+
+## removeTips(fromDesNode): only the arrow of that node (any when null)
+func removeTips(fromDesNode: Control = null) -> void:
+	if fromDesNode and _arrow and is_instance_valid(_arrow) and _arrow.get_meta(&"desNode", null) != fromDesNode:
+		return
+	if _tip and is_instance_valid(_tip):
+		_tip.queue_free()
+	_tip = null
+	if _arrow and is_instance_valid(_arrow):
+		_arrow.queue_free()
+	_arrow = null
+
+
+# ──────────────────────── Streak icon, medal shop sale stamp, music (MenuLayer) ────────────────────────
+
+var _streakIcon: StreakFireIcon = null
+
+
+## _initExtendInfo: the membership / VIP tags under my name (0.9, at (68, 0.87 h) of _layoutUserExtendInfo, y up)
+var _extendInfo: UserNodeInfo = null
+var _medalTip: GuiCallOut = null
+
+
+## _initMedalTip: hold the shell counter = what shells are for (a callout under it)
+func _initMedalTip() -> void:
+	var icon: Control = ui("_imgIconShell")
+	_medalTip = GuiCallOut.create(Localization.text("txt_medal_tip"), GuiCallOut.TYPE_BOT_LEFT)
+	_medalTip.setFontSize(18)
+	_medalTip.setFrameOpacity(255)
+	_medalTip.visible = false
+	_medalTip.name = "_medalTip"
+	_medalTip.z_index = 20
+	add_child(_medalTip)
+	var frame: Control = ui("_imgFrameShell")
+	frame.mouse_filter = Control.MOUSE_FILTER_STOP
+	frame.gui_input.connect(func(e: InputEvent):
+		if not (e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT):
+			return
+		if e.pressed:
+			_medalTip.position = get_global_transform_with_canvas().affine_inverse() * (icon.get_global_transform_with_canvas() * (icon.size * 0.5))
+			showMedalTip()
+			Sound.playSoundEffect(SoundEffects.button_click)
+		else:
+			hideMedalTip())
+
+
+func showMedalTip() -> void:
+	_medalTip.show_callout()
+
+
+func hideMedalTip() -> void:
+	if _medalTip.visible:
+		_medalTip.hide_callout()
+
+
+## _checkPlayingTime: over today's allowed playing time (PROFILE_DAILY_ONLINE) -> the limit popup, OK ends the game
+func _checkPlayingTime() -> void:
+	var d := LobbyModule.getInstance().getData()
+	var limit := float(d.get("limitTime", 0))
+	if limit <= 0:
+		return
+	var dmin := (Time.get_ticks_msec() - float(d.get("timeServerResponse", 0))) / 60000.0
+	if dmin + float(d.get("onlineTime", 0)) >= limit:
+		showPopupLimitPlayingTime()
+
+
+func showPopupLimitPlayingTime() -> void:
+	var popup := PopupManager.inform(Localization.text("TXT_LIMIT_PLAYING_TIME"), "emo_2.png", func(): get_tree().quit())
+	if popup:
+		popup.name = "popup_limit_playingTime"
+
+
+func _initExtendInfo() -> void:
+	var layout: Control = ui("_layoutUserExtendInfo")
+	_extendInfo = UserNodeInfo.create()
+	_extendInfo.scale = Vector2.ONE * 0.9
+	layout.add_child(_extendInfo)  # last child: above the user panel (no z_index: popups must cover it)
+	var h := layout.offset_bottom - layout.offset_top
+	_extendInfo.position = Vector2(68, h * (1 - 0.87))
+
+
+func getExtendInfo() -> UserNodeInfo:
+	return _extendInfo
+
+
+## _initAssistant: the helper pet (level <= 100, not reborn) at (0.75, 0.5) of the screen; tap = the fish guide
+var _assistant: Assistant = null
+
+
+func _initAssistant() -> void:
+	if _assistant:
+		return
+	var me := LobbyModule.getInstance().getMyUserInfo()
+	if int(me.get("level", 0)) > 100 or int(me.get("levelReborn", 0)) > 0:
+		return
+	_assistant = Assistant.create()
+	add_child(_assistant)
+	_assistant.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	var win := get_viewport_rect().size if is_inside_tree() else Vector2(640, 1136)
+	_assistant.position = Vector2(win.x * 0.75, win.y * 0.5)
+
+
+func getAssistant() -> Assistant:
+	return _assistant
+
+
+## the layout's _streakIcon is a bare StreakFireIcon.tscn: a real StreakFireIcon takes its place; tap = the streak calendar
+func _initStreakIcon() -> void:
+	var holder := ui("_streakIcon") as Control
+	if holder == null:
+		return
+	holder.visible = false
+	_streakIcon = StreakFireIcon.create()
+	_streakIcon.name = "streakFireIcon"
+	holder.get_parent().add_child(_streakIcon)
+	for k in ["anchor_left", "anchor_right", "anchor_top", "anchor_bottom", "offset_left", "offset_right", "offset_top",
+			"offset_bottom", "scale"]:
+		_streakIcon.set(k, holder.get(k))
+	_streakIcon.setPressedCallback(func(_icon): onStreakIconClicked())
+	EventBus.addListenerToNode(_streakIcon, CustomEvent.STREAK_UPDATE_DAY, func(day = null): _streakIcon.setNumber(int(day if day != null else 0)))
+
+
+## _initStreak: my streak day count on the fire
+func _initStreak() -> void:
+	if _streakIcon:
+		_streakIcon.setNumber(StreakManager.getInstance().getData().getCurrentStreak())
+
+
+func onStreakIconClicked() -> void:
+	StreakManager.getInstance().showView(self)
+
+
+func playMusic() -> void:
+	Sound.playMusic(SoundEffects.soundMusic_bgm_lobby_1, true)
+
+
+func clearMedalShopHotDeal() -> void:
+	var img := ui("_btnMedalShop").get_node_or_null("imgHotDealMedalShop")
+	if img:
+		img.queue_free()
+		img.name = "imgHotDealMedalShop_old"
+
+
+## checkAndAddIconMedalShopSale: a red "-x%" stamp bouncing on the medal shop button while a hot deal runs
+func checkAndAddIconMedalShopSale() -> void:
+	clearMedalShopHotDeal()
+	var bestDeal := MedalShopData.getInstance().getBestHotDeal()
+	if bestDeal == null:
+		return
+	var btn: Control = ui("_btnMedalShop")
+	var img := TextureRect.new()
+	img.name = "imgHotDealMedalShop"
+	img.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	img.texture = ResMgr.getFrame("stamp_red.png")
+	if img.texture:
+		img.size = img.texture.get_size()
+	img.pivot_offset = img.size * 0.5
+	btn.add_child(img)
+	# setPosition(width * 0.88, height * 0.85) Cocos y up, anchor (0.5, 0.5); rotated 7
+	var base := Vector2(btn.size.x * 0.88, btn.size.y * 0.15) - img.pivot_offset
+	img.position = base
+	img.rotation_degrees = 7
+	# LobbyAction.getActionButtonScale(0.04, 0.006) + getActionButtonMove(3)
+	var ts := img.create_tween().set_loops()
+	ts.tween_interval(17 / 30.0)
+	ts.tween_property(img, "scale", Vector2(1.04, 0.96), 5 / 30.0)
+	ts.tween_property(img, "scale", Vector2(0.994, 1.006), 13 / 30.0)
+	ts.tween_property(img, "scale", Vector2.ONE, 15 / 30.0)
+	var tm := img.create_tween().set_loops()
+	tm.tween_property(img, "position:y", base.y - 3, 22 / 30.0)
+	tm.tween_property(img, "position:y", base.y, 28 / 30.0)
+	var txt := Utility.createText("-" + str(bestDeal.getDiscountPercent()) + "%", 25)
+	txt.rotation_degrees = 2
+	var ls := Utility._settings(txt)
+	ls.outline_color = Color("#C1013E")
+	ls.outline_size = 4
+	img.add_child(txt)
+	txt.reset_size()
+	txt.pivot_offset = txt.size * 0.5
+	txt.position = Vector2(img.size.x * 0.5, img.size.y * 0.45) - txt.size * 0.5
+	var remainTime := bestDeal.getEndTime() - TimeUtil.now()
+	if remainTime > 0 and remainTime < 60 * 5:
+		get_tree().create_timer(remainTime).timeout.connect(func():
+			if is_instance_valid(self) and is_inside_tree():
+				checkAndAddIconMedalShopSale())
+
+
+# ──────────────────────── Items / achievements back from the room (MenuLayer checkItemCollected / checkAchievedAchievement) ────────────────────────
+
+## items: [{id, amount}] collected in the room: each (not gold, not card chests; exp / ranking points only > 10000)
+## bursts from the play button and flies to its button, one after another
+func checkItemCollected(items: Array) -> void:
+	var delay := 0.0
+	var fromPos := GameUtils.getWorldPosition(ui("_imgPlay"))
+	for item in items:
+		if item == null:
+			continue
+		var itemID := int(item.get("id", 0))
+		var itemAmount := float(item.get("amount", 0))
+		var IID := ItemConstants.ITEM_ID
+		var canCollect := ItemsManager.getInstance().getItemCategory(itemID) != ItemConstants.CATEGORY.CARD_CHEST 			and itemID != IID.GOLD and itemAmount > 0
+		if itemID in [IID.RANKING_POINT, IID.EXP, IID.EXP_BONUS]:
+			canCollect = itemAmount > 10000
+		if canCollect:
+			var des := _getItemDesNode(itemID)
+			if des:
+				GameUtils.collectItem(itemID, itemAmount, fromPos, des, self, delay)
+			delay += maxf(minf(itemAmount, 50) / 50.0 * 1.6, 0.5)
+
+
+## _getItemDesNode: where an item flies (currencies, the event of a token, else the inventory)
+func _getItemDesNode(itemID: int) -> CanvasItem:
+	var IID := ItemConstants.ITEM_ID
+	var EID := EventConstant.EVENT_ID
+	var eventOf := {IID.EVT04_TOKEN: EID.EVENT_04, IID.EVT06_TOKEN: EID.EVENT_06, IID.EVT12_TOKEN: EID.EVENT_12,
+		IID.EVENT08_TOKEN: EID.EVENT_08, IID.EVENT14_TOKEN: EID.EVENT_14, IID.EVENT_21_TOKEN: EID.EVENT_21,
+		IID.EVENT20_GIFT_TICKET: EID.EVENT_20, IID.EVENT_27_TOKEN: EID.EVENT_27, IID.EVENT_32_TOKEN: EID.EVENT_27,
+		IID.EVENT_28_TOKEN: EID.EVENT_28, IID.EVENT_34_TOKEN: EID.EVENT_34, IID.EVENT_35_TOKEN: EID.EVENT_35,
+		IID.EVENT_30_TOKEN: EID.EVENT_30, IID.EVENT_33_TOKEN: EID.EVENT_33}
+	var inventory: CanvasItem = ui("_btnInventory")
+	match itemID:
+		IID.GOLD:
+			return ui("_imgIconGold")
+		IID.GEM:
+			return ui("_imgIconDiamond")
+		IID.MEDAL:
+			return ui("_imgIconShell")
+		IID.EXP, IID.RANKING_POINT, IID.EXP_BONUS:
+			var e34 = _eventMenu.getEventItem(EID.EVENT_34) if _eventMenu else null  # Event34 uses EXP as its token
+			if e34:
+				return e34
+			return ui("_layoutOffer1").get_node_or_null("_iconRanking") as CanvasItem
+		IID.EVENT16_FRUIT_BASKET:
+			return ui("_btnMail")
+		IID.ENDLESS_BOSS_FLAME, IID.ENDLESS_BOSS_PEARL, IID.ENDLESS_BOSS_ENERGY, IID.NOC_INDEX_CANDLE:
+			return ui("_btnMinigame")
+		IID.MEMBER_SHIP_TOKEN:
+			var m = _extendInfo.get_node_or_null("MemberShipIcon") if _extendInfo else null
+			return m.getIconNode() if m else inventory
+		IID.GUILD_LEAGUE_SCORE:
+			return _btnGuild if _btnGuild and is_instance_valid(_btnGuild) else inventory
+	if eventOf.has(itemID):
+		var n = _eventMenu.getEventItem(eventOf[itemID]) if _eventMenu else null
+		return n if n else inventory
+	return inventory
+
+
+## checkExpMinigameGained: the ranking points won in the mini-games fly from the mini-game button
+func checkExpMinigameGained() -> void:
+	var em := ExpMinigameDataModule.getInstance()
+	var M := MiniGameConstants.MINIGAME_ID
+	var exp := 0.0
+	for id in [M.DICE_GAME_GEM, M.DICE_GAME_GOLD, M.FLIP_FISH, M.BINGO, M.SLOT_THREE]:
+		exp += em.getSessionExp(id, true)
+	if exp > 0:
+		var itemId := ItemConstants.ITEM_ID.RANKING_POINT
+		var des := _getItemDesNode(itemId)
+		if des:
+			GameUtils.collectItem(itemId, exp, GameUtils.getWorldPosition(ui("_btnMinigame")), des, self, 0)
+
+
+## achievements finished in the room: each icon rises from the play button then flies (shrinking) into my avatar,
+## which pulses
+func checkAchievedAchievement(achievements: Array) -> void:
+	if achievements.is_empty():
+		return
+	var fromPos := _centreOf(ui("_imgPlay"))
+	var nodeDes: Control = ui("_imgAvatar")
+	var toPos := _centreOf(nodeDes)
+	var currentScale := nodeDes.scale
+	for i in achievements.size():
+		var a := GuiResultEndGame.AchieveItem.new(achievements[i])
+		a.onlyIcon()
+		a.z_index = 50
+		add_child(a)
+		a.position = fromPos
+		var t := a.create_tween()
+		t.tween_interval(i * 0.1)
+		t.tween_property(a, "position", fromPos - Vector2(0, 50), 0.3)
+		t.tween_property(a, "position", toPos, 0.7)
+		t.parallel().tween_property(a, "scale", Vector2.ONE * 0.5, 0.7)
+		t.tween_callback(func():
+			nodeDes.pivot_offset = nodeDes.size * 0.5
+			var p := nodeDes.create_tween()
+			p.tween_property(nodeDes, "scale", currentScale * 1.2, 0.2)
+			p.tween_property(nodeDes, "scale", currentScale, 0.2))
+		t.tween_callback(a.queue_free)
+
+
+## a node's centre in this layer's coordinates
+func _centreOf(n: Control) -> Vector2:
+	return get_global_transform_with_canvas().affine_inverse() * (n.get_global_transform_with_canvas() * (n.size * 0.5))
+
+
+# ──────────────────────── Lobby popup queue (MenuLayer checkPopups / _addFuncToQueue / _checkFuncsQueue) ────────────────────────
+# Each queued popup calls _checkFuncsQueue when it closes, so they come one after another. At most N_AUTO_POPUP counted
+# entries (skipCnt ones are not counted). The first lobby enter after login runs the full list (checkPopups), later
+# enters only the feature unlock / streak up / coupon / pinball tip ones (_processCheckPopups).
+
+const N_AUTO_POPUP := 5  # GAME_CONFIG.N_AUTO_POPUP
+const POPUP_ID := {OFFER = 1, EVT25 = 11, EVT_ZALOPAY_1 = 15, EVT_ZALOPAY_2 = 16, CHECKIN = 18, RECOMMEND_UPDATE = 19,
+	OFFER_FIRST_PAY = 23, CHANGELOG = 25, POPUP_EVENT = "POPUP_EVENT",
+	GUILD_INTRODUCTION = 20, GUILD_CHANGE_POSITION = 21, GUILD_CLAIM_REWARD = 22}  # CONSTANTS.POPUP_ID
+
+var _funcsQueue: Array = []  # Callable
+var _funcQueueCnt := 0
+
+
+func _addFuncToQueue(f: Callable, skipCnt: bool = false) -> void:
+	if skipCnt:
+		_funcsQueue.append(f)
+		return
+	if f.is_valid() and _funcQueueCnt < N_AUTO_POPUP:
+		_funcQueueCnt += 1
+		_funcsQueue.append(f)
+
+
+func _checkFuncsQueue() -> void:
+	if not is_instance_valid(self) or not is_inside_tree() or _funcsQueue.is_empty():
+		return
+	var f: Callable = _funcsQueue.pop_front()
+	if f.is_valid():
+		f.call()
+
+
+func getFuncsQueue() -> Array:
+	return _funcsQueue
+
+
+func _processCheckPopups() -> void:
+	if int(LobbyModule.getInstance().getData().get("timesEnterMenu", 0)) <= 0:  # isFirstTimeEnterMenu
+		var key := str(LobbyModule.getInstance().getMyUserInfo().get("userId", 0)) + "_playFeatureUnlockForNewUser"
+		if int(UserData.getNumberFromKey(key, 0)) != 1:
+			checkPopups()
+			return
+	_checkFeatureUnlocked()
+	_checkStreakUpPopup()
+	checkPopupClaimCoupon()
+	checkPlayTipsPinball()
+	get_tree().create_timer(0.5).timeout.connect(func():
+		if is_instance_valid(self) and is_inside_tree():
+			checkPopupSecondVN())
+
+
+## checkPopups: the first enter after login (0.5 s after the lobby shows)
+## TODO(GĐ4): offers /
+## first pay offer (offer session)
+func checkPopups() -> void:
+	get_tree().create_timer(0.5).timeout.connect(func():
+		if not is_instance_valid(self) or not is_inside_tree():
+			return
+		_checkRecommendUpdatePopup()
+		_checkEventZaloPayPopup()
+		_checkWarningPopup()
+		_checkChangelogPopup()
+		_checkShowReplaceItemsPopup()
+		_checkOfferPopup()
+		_checkFirstPayOfferPopup()
+		_checkEventsPopup()
+		_checkEvent25Popup()
+		_checkCheckInPopup()
+		_checkGuildIntroductionPopup()
+		_checkGuildChangePositionPopup()
+		_checkExpiredItems()
+		_checkExpiredVipCoupon()
+		_checkGuildClaimRewardPopup()
+		_checkNotifyPersonalRecord()
+		checkPopupClaimCoupon()
+		_checkFeatureUnlocked()
+		_checkFuncsQueue()
+		ReplaceItemsManager.getInstance().showPendingExchange())  # LobbyModule.runListLazyFunc
+
+
+## checkPopupSecondVN: the membership extend popup (end of the month, twice a day) comes first; as the JS it does
+## not go on with the queue
+func checkPopupSecondVN() -> void:
+	if MemberShipModule.getInstance().canShowExtendPopup():
+		MemberShipExtendPopup.showPopup()
+		return
+	_checkFuncsQueue()
+
+
+## _checkEventZaloPayPopup: the ZaloPay sale banner (level 50+ or reborn, offer running, at most 2 a day)
+func _checkEventZaloPayPopup() -> void:
+	var me := LobbyModule.getInstance().getMyUserInfo()
+	if int(me.get("level", 0)) < 50 and int(me.get("levelReborn", 0)) < 1:
+		return
+	if ShopModule.getInstance().getZlpOfferExpiredTime() - TimeUtil.now() <= 0:
+		return
+	var isShow := int(UserData.getNumberFromKey("ZaloPay_Popup", 0)) == ShopModule.getCurrentNumOfDays()
+	if isShow and int(UserData.getNumberFromKey("ZaloPay_Popup_Count", 0)) == 2:
+		return
+	if SystemModule.isOn("USE_EVENT_ZALOPAY"):
+		_addFuncToQueue(_popupEventZaloPay)
+
+
+func _popupEventZaloPay() -> void:
+	var type := _zaloPayOfferType()
+	if type < 0:
+		_checkFuncsQueue()
+		return
+	PopupManager.markPopup(POPUP_ID.EVT_ZALOPAY_1 if type == EventZalopayBanner.TYPE.SALE_90 else POPUP_ID.EVT_ZALOPAY_2)
+	if ShopModule.getInstance().showEventZalopayBanner(_checkFuncsQueue, type) == null:
+		_checkFuncsQueue()
+
+
+## the ZaloPay sale running: first pay (-90%) before repay (-50%), -1 when none
+func _zaloPayOfferType() -> int:
+	var sm := ShopModule.getInstance()
+	if sm.getZaloPayPromoFirstPay().size() > 0 and SystemModule.isOn("USE_EVENT_ZALOPAY_1ST"):
+		return EventZalopayBanner.TYPE.SALE_90
+	if sm.getZaloPayPromoRePay().size() > 0 and SystemModule.isOn("USE_EVENT_ZALOPAY_RE"):
+		return EventZalopayBanner.TYPE.SALE_50
+	return -1
+
+
+## refreshOfferZaloPay (ShopModule after ZALOPAY_PROMOTION): the ZaloPay sale icon in the offer column 1
+func refreshOfferZaloPay() -> void:
+	var col: Control = ui("_layoutOffer1")
+	for n in ["ZaloPayOfferFisrtPayIcon", "ZaloPayOfferRepayIcon"]:
+		var old := col.get_node_or_null(n)
+		if old:
+			old.queue_free()
+			old.name = n + "_old"
+	_initOffersZaloPay()
+
+
+func _initOffersZaloPay() -> void:
+	if not SystemModule.isOn("USE_EVENT_ZALOPAY") or ShopModule.getInstance().getZlpOfferExpiredTime() - TimeUtil.now() <= 0:
+		return
+	var type := _zaloPayOfferType()
+	if type < 0:
+		return
+	var nodeName := "ZaloPayOfferFisrtPayIcon" if type == EventZalopayBanner.TYPE.SALE_90 else "ZaloPayOfferRepayIcon"
+	var col: Control = ui("_layoutOffer1")
+	if col.get_node_or_null(nodeName):
+		return
+	var icon := EventZalopayBanner.ZaloPayOfferIcon.create(type)
+	icon.name = nodeName
+	col.add_child(icon)
+	_layoutZaloPayOfferIcon()
+
+
+## the ZaloPay icon goes last in the offer column 1 (under the offer icons)
+func _layoutZaloPayOfferIcon() -> void:
+	var col: Control = ui("_layoutOffer1")
+	var top := 10.0
+	if col.get_node_or_null("_iconRanking"):
+		top += RankingIcon.SIZE.y + 10
+	if _offerIconContainer:
+		top = _offerIconContainer.position.y + _offerIconContainer.getHeight() * _offerIconContainer.scale.y + 10
+	var w := col.size.x if col.size.x > 0 else 100.0
+	for n in ["ZaloPayOfferFisrtPayIcon", "ZaloPayOfferRepayIcon"]:
+		var icon := col.get_node_or_null(n) as Control
+		if icon:
+			icon.position = Vector2(w * 0.5, top + EventZalopayBanner.ZaloPayOfferIcon.SIZE.y * 0.5)
+
+
+## _checkWarningPopup: the server's warning (REFUND_WARNING) once, titled "warning"
+func _checkWarningPopup() -> void:
+	if str(LobbyModule.getInstance().getData().get("warningMessage", "")) == "":
+		return
+	_addFuncToQueue(func():
+		var data := LobbyModule.getInstance().getData()
+		var message := str(data.get("warningMessage", ""))
+		data["warningMessage"] = ""
+		var popup := PopupInstruction.showPopup(message)
+		if popup:
+			popup.setTitle(Localization.text("txt_warning"))
+			popup.setHideCallback(_checkFuncsQueue)
+		else:
+			_checkFuncsQueue())
+
+
+## _checkShowReplaceItemsPopup: items the server replaced (old -> new), once
+func _checkShowReplaceItemsPopup() -> void:
+	if ReplaceItemsManager.getInstance().canPopup():
+		_addFuncToQueue(func():
+			if ReplaceItemsPopup.showPopup(self, _checkFuncsQueue) == null:
+				_checkFuncsQueue())
+
+
+func _checkChangelogPopup() -> void:
+	if MailData.getInstance().hasChangelogReddot() and PopupManager.canPopup(POPUP_ID.CHANGELOG):
+		_addFuncToQueue(func():
+			PopupManager.markPopup(POPUP_ID.CHANGELOG)
+			MailModule.getInstance().showChangelogPopup(_checkFuncsQueue))
+
+
+## _checkOfferPopup: each main menu / wheel offer (not the inverse group) pops once, in turn
+func _checkOfferPopup() -> void:
+	if not PopupManager.canPopup(POPUP_ID.OFFER):
+		return
+	for offer in OfferData.getInstance().getOffersByTypes([OfferConstant.TYPE.MAIN_MENU, OfferConstant.TYPE.WHEEL]):
+		if offer and offer.getGroup() != OfferConstant.GROUP.INVERSE:
+			var id: int = offer.getID()
+			_addFuncToQueue(func():
+				PopupManager.markPopup(POPUP_ID.OFFER)
+				OfferManager.getInstance().showOffer(id, self, _checkFuncsQueue, true, OfferManager.FROM_FLOW.LOBBY))
+
+
+## _checkFirstPayOfferPopup: the first pay offer (a pay channel with gifts), once
+func _checkFirstPayOfferPopup() -> void:
+	if PopupManager.canPopup(POPUP_ID.OFFER_FIRST_PAY) and OfferFistPayData.getInstance().hasOffer():
+		_addFuncToQueue(_popupFirstPayOffer)
+
+
+## the channel shown now; OfferLayerPaymentChannel.showOffer calls _checkFuncsQueue once (close / hide / not shown)
+func _popupFirstPayOffer() -> void:
+	var channelInfo = OfferFistPayData.getInstance().getShowingChannel()
+	if channelInfo == null:
+		_checkFuncsQueue()
+		return
+	PopupManager.markPopup(POPUP_ID.OFFER_FIRST_PAY)
+	OfferLayerPaymentChannel.showOffer(channelInfo["channel"], channelInfo["remainTime"], self, _checkFuncsQueue, true,
+		OfferManager.FROM_FLOW.LOBBY)
+
+
+## _checkEventsPopup: the running events' banners (a banner's "play" opens its event and ends the queue, as in JS)
+func _checkEventsPopup() -> void:
+	if EventPopupBanner.getListEventAvailable().size() > 0 and PopupManager.canPopup(POPUP_ID.POPUP_EVENT):
+		_addFuncToQueue(func():
+			PopupManager.markPopup(POPUP_ID.POPUP_EVENT)
+			if EventPopupBanner.showPopup(_checkFuncsQueue, "lobby") == null:
+				_checkFuncsQueue())
+
+
+func _checkEvent25Popup() -> void:
+	if Event25Data.getInstance().isAvailable() and PopupManager.canPopup(POPUP_ID.EVT25):
+		_addFuncToQueue(func():
+			PopupManager.markPopup(POPUP_ID.EVT25)
+			if Event25Manager.getInstance().showLayer(_checkFuncsQueue, true) == null:
+				_checkFuncsQueue())
+
+
+## _checkCheckInPopup: the streak calendar when a gift waits
+func _checkCheckInPopup() -> void:
+	if StreakManager.getInstance().hasRedDot() and PopupManager.canPopup(POPUP_ID.CHECKIN):
+		_addFuncToQueue(func():
+			PopupManager.markPopup(POPUP_ID.CHECKIN)
+			var layer = StreakManager.getInstance().showView()
+			if layer == null:
+				_checkFuncsQueue()
+			else:
+				layer.setHideCallback(_checkFuncsQueue))
+
+
+## _checkStreakUpPopup: today's streak quest done in the room, not claimed (the streak-up animation once)
+func _checkStreakUpPopup() -> void:
+	var m := StreakManager.getInstance()
+	if not m.hasPendingStreakUp() or m.getData().getLastShownStreak() >= m.getData().getCurrentStreak():
+		return
+	_addFuncToQueue(func():
+		var layer := StreakUpPopup.check(self)
+		if layer == null:
+			_checkFuncsQueue()
+		else:
+			layer.setCloseCallback(_checkFuncsQueue))
+
+
+## _checkFeatureUnlocked: the features unlocked since the level saved on entering a room / mini-game
+## the new-user path first (key <userId>_playFeatureUnlockForNewUser == 1 -> the tutorial's popupUnlockFeature)
+func _checkFeatureUnlocked() -> void:
+	if TutorialManager.checkFeatureUnlockForNewUser(self):
+		return
+	var ids = UnlockFeatureData.getInstance().getUnlockedFeatures(false)
+	if ids == null or ids.is_empty():
+		return
+	_addFuncToQueue(checkFeatureUnlocked)
+
+
+## checkFeatureUnlocked: the popup; on close each icon lights up, rises and flies (shrinking) to its lobby button,
+## which pulses and gets its red dot; the queue goes on 1 s later
+func checkFeatureUnlocked() -> void:
+	var ids = UnlockFeatureData.getInstance().getUnlockedFeatures(true)
+	var parent := PopupManager.getParentForPopup()
+	if ids == null or ids.is_empty() or parent == null:
+		_checkFuncsQueue()
+		return
+	var popup := PopupUnlockFeature.new()
+	parent.add_child(popup)
+	popup.setListFeature(ids)
+	popup.setCloseCallback(func():
+		var icons: Array = popup.getListIconFeature()
+		for index in icons.size():
+			var icon: Control = icons[index]
+			if not is_instance_valid(icon):
+				continue
+			var featureId: int = icon.getFeatureId()
+			var nodeDes := getDestinationNodeOfFeature(featureId)
+			var from := _centreOf(icon)
+			icon.reparent(self, false)
+			icon.position = from
+			icon.z_index = 60
+			if nodeDes == null or not is_instance_valid(nodeDes):
+				icon.queue_free()
+				continue
+			icon.showLight()
+			var des := _centreOf(nodeDes)
+			var currentScale := nodeDes.scale
+			var t := icon.create_tween()
+			t.tween_interval(index * 0.1)
+			t.tween_property(icon, "position", from - Vector2(0, 25), 0.3)
+			t.tween_property(icon, "position", des, 0.4)
+			t.parallel().tween_property(icon, "scale", Vector2.ONE * 0.3, 0.4)
+			t.tween_callback(func():
+				if is_instance_valid(nodeDes):
+					nodeDes.pivot_offset = nodeDes.size * 0.5
+					var p := nodeDes.create_tween()
+					p.tween_property(nodeDes, "scale", currentScale * 1.2, 0.2)
+					p.tween_property(nodeDes, "scale", currentScale, 0.2)
+				UnlockFeatureData.getInstance().enableRedDotByFeatureId(featureId))
+			t.tween_callback(icon.queue_free)
+		get_tree().create_timer(1.0).timeout.connect(_checkFuncsQueue))
+
+
+## getDestinationNodeOfFeature: the lobby button a feature's icon flies to (by its FeatureConfig group)
+func getDestinationNodeOfFeature(featureId: int) -> Control:
+	var F := UnlockFeatureData.FEATURE_ID
+	if featureId == F.STREAK:
+		return _featureMenu.getItem(EventConstant.EVENT_ID.STREAK) if _featureMenu else null
+	if featureId == F.EVENT_23:
+		return _eventMenu.getEventItem(EventConstant.EVENT_ID.EVENT_23) if _eventMenu else null
+	match UnlockFeatureData.getInstance().getGroupById(featureId):
+		F.SHOP:
+			return ui("_btnMedalShop")
+		F.COMMUNITY, F.INVITE:
+			return ui("_btnFriend")
+		F.INBOX:
+			return ui("_btnMail")
+		F.INVENTORY:
+			return ui("_btnInventory")
+		F.QUEST:
+			return ui("_btnQuest")
+		F.WHEEL:
+			return ui("_btnWheel")
+		F.SLOT3, F.MINIGAME:
+			return ui("_btnMinigame")
+		F.PEARL:
+			return _featureMenu.getItem(EventConstant.EVENT_ID.STREAK) if _featureMenu else null
+		F.EVENT:
+			return _eventMenu
+		F.RANKING:
+			return ui("_layoutOffer1").get_node_or_null("_iconRanking") as Control
+		F.OFFER:
+			return _offerIconContainer
+		F.REBORN:
+			return ui("_imgAvatar")
+	return null
+
+
+## UnlockFeatureData.enableRedDotByFeatureId -> the button of that group refreshes its dot
+func refreshRedDotByFeature(groupId: int) -> void:
+	var F := UnlockFeatureData.FEATURE_ID
+	match groupId:
+		F.SHOP:
+			refreshRedDotMedalShop()
+		F.COMMUNITY:
+			refreshReddotFriend()
+		F.INBOX:
+			refreshReddotInbox()
+		F.INVENTORY:
+			refreshReddotInventory()
+		F.QUEST:
+			refreshRedDotQuest()
+
+
+## _checkExpiredVipCoupon: a VIP coupon ending within 4 h (once per user)
+func _checkExpiredVipCoupon() -> void:
+	if not PopupNotiExpiredVipCoupon.canShow():
+		return
+	var now := TimeUtil.now()
+	var near := ItemVipCoupon.getInstance().getNearestExpireCoupon(VipConstants.TYPE_GOLD) - now
+	if near <= 0:
+		near = ItemVipCoupon.getInstance().getNearestExpireCoupon(VipConstants.TYPE_NONE) - now
+	_addFuncToQueue(func():
+		var popup := PopupNotiExpiredVipCoupon.showPopup(_checkFuncsQueue)
+		if popup:
+			popup.setTime(near)
+		else:
+			_checkFuncsQueue())
+
+
+## checkPopupClaimCoupon: a new gold VIP coupon (once per coupon expiry) -> the claim popup, then the gold VIP popup
+func checkPopupClaimCoupon() -> void:
+	var coupon = ItemVipCoupon.getInstance().getCouponById(ItemConstants.ITEM_ID.VIP_COUPON_GOLD)
+	if coupon == null or coupon.getMinExpiredSec() <= 0:
+		return
+	var key := str(LobbyModule.getInstance().getMyUserInfo().get("userId", 0)) + "_popup_coupon_" + str(int(coupon.getMinExpiredSec()))
+	if UserData.getBoolFromKey(key, false):
+		return
+	_addFuncToQueue(func():
+		UserData.setBoolFromKey(key, true)
+		var popup := VipClaimCouponPopup.show_(null, func():
+			VipManager.getInstance().showPopup(VipConstants.TYPE_GOLD, _checkFuncsQueue))
+		if popup:
+			var tag = _extendInfo.getIconByTag(UserNodeInfo.Tag.TYPE.VIP_GOLD) if _extendInfo else null
+			if tag:
+				var n: Control = tag.getIconNode()
+				popup.setPositionTo(n.get_global_transform_with_canvas() * (n.size * 0.5))
+			popup.setGift(ItemGiftData.create(ItemConstants.ITEM_ID.VIP_COUPON_GOLD, 1))
+		else:
+			_checkFuncsQueue(), true)
+
+
+## _checkExpiredItems: items / VIP packs ending soon or just ended
+func _checkExpiredItems() -> void:
+	_addFuncToQueue(func():
+		if PopupNotiExpiredItems.checkAndShow(_checkFuncsQueue) == null:
+			_checkFuncsQueue())
+
+
+## _checkNotifyPersonalRecord: the login records that grew, then the next popup 5 s later
+func _checkNotifyPersonalRecord() -> void:
+	if not PersonalRecordNetworkHandler.getInstance().hasNotify1stLogin():
+		return
+	_addFuncToQueue(func():
+		var dtime := 0.5
+		var noti := PersonalRecordNetworkHandler.getInstance()
+		if noti.hasNotify1stLogin():
+			noti.notify1stLogin()
+			dtime = 5.0
+		get_tree().create_timer(dtime).timeout.connect(_checkFuncsQueue))
+
+
+func onBtnBuyGoldClicked() -> void:
+	ShopModule.getInstance().openShop(ShopConstant.SHOP_TYPE.SHOP_GOLD)
+
+
+func onBtnBuyGemClicked() -> void:
+	ShopModule.getInstance().openShop(ShopConstant.SHOP_TYPE.SHOP_DIAMOND)
 
 
 ## onBtnMailboxClicked -> showInboxLayer
@@ -275,14 +1164,101 @@ func relayoutOffer2() -> void:
 		y += sz.y + 10
 
 
-## checkBtnFriendClicked: the friends list (TODO(GĐ4): SubFriendsMenu with the invite-friend item)
+## checkBtnFriendClicked: the community submenu (friends / invite friend) once the invite info came, else the friends
+## list
 func checkBtnFriendClicked() -> void:
+	UnlockFeatureData.getInstance().setRedDotFeature(UnlockFeatureData.FEATURE_ID.COMMUNITY, false)
+	refreshReddotFriend()
+	if _friendMenu:
+		_friendMenu.showAndHide()
+	else:
+		onBtnFriendClicked()
+
+
+func onBtnFriendClicked() -> void:
 	FriendModule.getInstance().showFriendLayer(self)
+	checkSuggestClearFriend()
+
+
+# ──────────────────────── Friend submenu (invite friend session) ────────────────────────
+
+var _friendMenu: SubFriendsMenu = null
+
+
+## _checkAndAddFriendMenu: the invite info (asked once) makes the friend button a community submenu
+func _checkAndAddFriendMenu() -> void:
+	if InviteFriendModule.getInstance().getDataInfo() == null:
+		InviteFriendModule.getInstance().cmdSendInviteFriendInfoRequest()
+	else:
+		_initFriendMenu()
+
+
+## _initFriendMenu: the "community" button (Society_Button.png) with the submenu under it (VN: not br / spanish)
+func _initFriendMenu() -> void:
+	if _friendMenu or not hasUi("_btnFriend"):
+		return
+	var btn := ui("_btnFriend") as Control
+	UIUtils.loadButtonTextures(btn, "Society_Button.png", "Society_Button.png", "Society_Button.png")
+	btn.get_parent().move_child(btn, -1)  # setLocalZOrder(2)
+	_friendMenu = SubFriendsMenu.new()
+	btn.add_child(_friendMenu)
+	_friendMenu.position = btn.size * 0.5
+	_friendMenu.hideMenu()
+	if hasUi("_txtFriend"):
+		(ui("_txtFriend") as Label).text = Localization.text("TXT_COMMUNITY")
+		TextUtils.fitTextWidth(ui("_txtFriend"), btn.size.x)
+
+
+func hideMenuSub() -> void:
+	if _friendMenu:
+		_friendMenu.hideMenu()
+
+
+func refreshRedDotFriendMenu() -> void:
+	if _friendMenu:
+		_friendMenu.updateReddot()
+
+
+func getFriendMenu() -> SubFriendsMenu:
+	return _friendMenu
+
+
+func showGuiInviteFriend() -> void:
+	InviteFriendModule.getInstance().showguiInviteFriend(self)
+
+
+# ──────────────────────── Recommend update ────────────────────────
+
+## _checkRecommendUpdatePopup: a newer client (or a forced update), once (not on the web, cc.sys.isNative)
+func _checkRecommendUpdatePopup() -> void:
+	if OS.has_feature("web"):
+		return
+	var data := RecommendUpdateData.getInstance()
+	var hasPopup := data.hasNewVersion() or data.isForced()
+	if hasPopup and PopupManager.canPopup(POPUP_ID.RECOMMEND_UPDATE):
+		_addFuncToQueue(_popupRecommendUpdate)
+
+
+func _popupRecommendUpdate() -> void:
+	PopupManager.markPopup(POPUP_ID.RECOMMEND_UPDATE)
+	if RecommendUpdatePopup.showPopup(_checkFuncsQueue) < 0:
+		_checkFuncsQueue()
+
+
+## checkSuggestClearFriend: the server suggests removing inactive friends (once)
+func checkSuggestClearFriend() -> void:
+	var d := FriendModule.getInstance().getData()
+	if d == null or not d.haveSuggestClearFriend():
+		return
+	PopupManager.showPopupConfirm("popup_friend_clear_suggestion", d.getSuggestClearFriendMessage(), "emo_2.png",
+		func(): FriendModule.getInstance().sendFriendClearRequest(), Callable())
+	d.setSuggestClearFriendMessage("")
 
 
 ## refreshReddotFriend: gifts from friends + friend requests (count on the dot)
 ## TODO(GĐ3): || UnlockFeatureData.checkRedDotFeature(FEATURE_ID.COMMUNITY)
 func refreshReddotFriend() -> void:
+	refreshRedDotFriendMenu()
 	if not hasUi("_imgReddotFriend"):
 		return
 	var d := FriendModule.getInstance().getData()
@@ -342,6 +1318,10 @@ func refreshProfile() -> void:
 	_initReborn()
 	_initRanking()  # MenuLayer._initRanking
 	_initSurveys()  # MenuLayer._initSurveys
+	_initStreak()
+	_syncWheelX()
+	_initOffersZaloPay()
+	_initFishyBank()  # MenuLayer._initFishyBank (Event15, session bb)
 	_initOffer()  # MenuLayer._initOffer (offer session bb)
 	checkName()
 
@@ -944,8 +1924,24 @@ func _initFeatureMenu() -> void:
 
 ## onEnterTransitionDidFinish: loadEvents() + EventActiveListNetworkHandler.refreshOnLobbyEnter()
 func _onEnterTransitionDidFinishEvents() -> void:
+	checkUnlockFeature()
+	playMusic()
+	checkAndAddIconMedalShopSale()
+	# back from the room: the achievements fly to my avatar, the collected items to their buttons; then the session is over
+	var fd := FreemodeData.getInstance()
+	checkExpMinigameGained()
+	checkAchievedAchievement(fd.getAllAchievementFinished().duplicate())
+	var collected := fd.getCollectedItems().duplicate(true)
+	get_tree().create_timer(0.2).timeout.connect(func():
+		if is_instance_valid(self) and is_inside_tree():
+			checkItemCollected(collected))
+	fd.resetSessionData()
 	loadEvents()
 	EventActiveListNetworkHandler.getInstance().refreshOnLobbyEnter()
+	# isNewAccount / in the tutorial: no lobby popups, JS continues the tutorial instead (a room again)
+	if not TutorialManager.getInstance().checkContinueInLobby(self):
+		_processCheckPopups()
+	LobbyModule.getInstance().getData()["timesEnterMenu"] = int(LobbyModule.getInstance().getData().get("timesEnterMenu", 0)) + 1
 
 
 ## MenuLayer.loadEvents: menus from EventManager, the all-events drop-down shrinks to stay above the mini-game panel
@@ -990,10 +1986,139 @@ func _syncOfferData() -> void:
 	var ranking := col.get_node_or_null("_iconRanking")
 	if ranking:
 		top += RankingIcon.SIZE.y + 10
+	if is_instance_valid(_iconFishyBank):  # the piggy bank under the ranking icon, the offers under it
+		var h: float = _iconFishyBank.getDefaultSize().y * _iconFishyBank.scale.y
+		_iconFishyBank.position = Vector2((col.size.x if col.size.x > 0 else 100.0) * 0.5, top + h * 0.5)
+		top += h + 10
 	var w := (col.size.x if col.size.x > 0 else 100.0)
 	_offerIconContainer.position = Vector2(w * 0.5 - OfferConstant.ICON_WIDTH * 0.9 * 0.5, top)
+	_layoutZaloPayOfferIcon()  # (lobby session: the ZaloPay sale icon stays under the offers)
 
 
 func onOfferInfoResponse(r) -> void:
 	if r.type == OfferConstant.TYPE.MAIN_MENU:
 		_syncOfferData()
+
+
+# ──────────────────────── Event15 piggy bank (MenuLayer._initFishyBank / refreshFishyBankIcon, session bb) ────────────────────────
+
+var _iconFishyBank: Control = null
+
+
+## _initFishyBank: the piggy bank icon in the offer column 1 while Event15 runs
+func _initFishyBank() -> void:
+	if not Event15Data.getInstance().isAvailable() or is_instance_valid(_iconFishyBank):
+		return
+	var icon := Event15Views.Icon.new(Event15Views.Icon.FROM.LOBBY)
+	icon.name = "_iconFishyBank"
+	icon.scale = Vector2.ONE * 0.75
+	(ui("_layoutOffer1") as Control).add_child(icon)
+	_iconFishyBank = icon
+	_syncOfferData()  # the column again (ranking, piggy bank, offers)
+
+
+## refreshFishyBankIcon (Event15Manager after EVENT15_INFO): gone when the event ends, made / synced otherwise
+func refreshFishyBankIcon() -> void:
+	if not Event15Data.getInstance().isAvailable():
+		if is_instance_valid(_iconFishyBank):
+			_iconFishyBank.queue_free()
+		_iconFishyBank = null
+		_syncOfferData()
+		return
+	if not is_instance_valid(_iconFishyBank):
+		_initFishyBank()
+	else:
+		_iconFishyBank.syncData()
+
+
+# ──────────────────────── Guild (MenuLayer._initGuildButton / guild popups of checkPopups) ────────────────────────
+
+var _btnGuild: GuildIcon = null
+
+
+## _initGuildButton: once the guild service is available, a GuildIcon joins the bottom bar
+func _initGuildButton() -> void:
+	if not GuildManager.getInstance().isAvailable():
+		return
+	if _btnGuild and is_instance_valid(_btnGuild):
+		return
+	_btnGuild = GuildIcon.create()
+	_btnGuild.name = "_btnGuild"
+	(ui("_layoutBot") as Control).add_child(_btnGuild)
+	_layoutBotButtons()
+
+
+func onGuildConnected() -> void:
+	_initGuildButton()
+
+
+func getBtnGuild() -> GuildIcon:
+	return _btnGuild if _btnGuild and is_instance_valid(_btnGuild) else null
+
+
+## _layoutBotButtons: the visible bottom buttons evenly spread (centres at (2i + 1) / 2n of the width), mid height
+func _layoutBotButtons() -> void:
+	var botButtons := []
+	for n in ["_btnMail", "_btnMedalShop", "_btnQuest", "_btnInventory", "_btnFriend"]:
+		botButtons.append(ui(n) if hasUi(n) else null)
+	botButtons.append(_btnGuild)
+	var visibleBtns := botButtons.filter(func(b): return b != null and is_instance_valid(b) and b.visible)
+	var size_ := visibleBtns.size()
+	for i in size_:
+		var btn: Control = visibleBtns[i]
+		var ax := 0.5 if size_ == 1 else (2.0 * i + 1) / (2.0 * size_)
+		var w := btn.offset_right - btn.offset_left
+		var h := btn.offset_bottom - btn.offset_top
+		btn.anchor_left = ax
+		btn.anchor_right = ax
+		btn.anchor_top = 0.5
+		btn.anchor_bottom = 0.5
+		btn.offset_left = -w * 0.5
+		btn.offset_right = w * 0.5
+		btn.offset_top = -h * 0.5
+		btn.offset_bottom = h * 0.5
+
+
+func refreshRedDotGuild() -> void:
+	if _btnGuild and is_instance_valid(_btnGuild):
+		_btnGuild.updateReddot(GuildManager.getInstance().hasRedDot())
+
+
+## _checkGuildIntroductionPopup: the guild introduction, once per user when the feature is open
+func _checkGuildIntroductionPopup() -> void:
+	if GuildManager.getInstance().hasIntroduction() and PopupManager.canPopup(POPUP_ID.GUILD_INTRODUCTION):
+		_addFuncToQueue(_popupGuildIntroduction)
+
+
+func _popupGuildIntroduction() -> void:
+	PopupManager.markPopup(POPUP_ID.GUILD_INTRODUCTION)
+	if GuildIntroductionLayer.showPopup(_checkFuncsQueue) < 0:
+		_checkFuncsQueue()
+
+
+## _checkGuildChangePositionPopup: promoted / demoted since the last session
+func _checkGuildChangePositionPopup() -> void:
+	if GuildManager.getInstance().checkChangePosition() and PopupManager.canPopup(POPUP_ID.GUILD_CHANGE_POSITION):
+		_addFuncToQueue(_popupGuildChangePosition)
+
+
+func _popupGuildChangePosition() -> void:
+	PopupManager.markPopup(POPUP_ID.GUILD_CHANGE_POSITION)
+	if GuildManager.getInstance().popupChangePosition(_checkFuncsQueue) < 0:
+		_checkFuncsQueue()
+
+
+## _checkGuildClaimRewardPopup: my daily gift request is completed (in a guild)
+func _checkGuildClaimRewardPopup() -> void:
+	var info := GuildManager.getInstance().getGuildCommonInfo()
+	var hasPopup := info != null and info.hasDailyRequestGift()
+	var hasGuild := GuildManager.getInstance().getMyGuildInfo() != null
+	if hasPopup and hasGuild and PopupManager.canPopup(POPUP_ID.GUILD_CLAIM_REWARD):
+		_addFuncToQueue(_popupGuildClaimReward)
+
+
+## (the JS marks GUILD_CHANGE_POSITION here, kept)
+func _popupGuildClaimReward() -> void:
+	PopupManager.markPopup(POPUP_ID.GUILD_CHANGE_POSITION)
+	if GuildManager.getInstance().popupRemindClaimGift(_checkFuncsQueue) < 0:
+		_checkFuncsQueue()

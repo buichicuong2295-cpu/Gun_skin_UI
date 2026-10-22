@@ -102,7 +102,7 @@ func _initFillTexture() -> void:
 
 func _initEndDot() -> void:
 	_endDot = Node2D.new()
-	_endDot.z_index = 3
+	CCZOrder.setLocalZOrder(_endDot, 3)  # sibling order (z_index leaked over the popups above the chart)
 	_endDot.visible = false
 	_endDot.draw.connect(func():
 		var R := 2.5 if _compact else 4.0
@@ -131,13 +131,13 @@ func _initLabels() -> void:
 	if _compact:
 		return
 	_txtCurrentPrice = _mkLabel(22, _trendColor)
-	_txtCurrentPrice.z_index = 2
+	CCZOrder.setLocalZOrder(_txtCurrentPrice, 2)
 	_txtCurrentPrice.label_settings.outline_color = Color8(50, 30, 0)
 	_txtCurrentPrice.label_settings.outline_size = 2 * Utility.OUTLINE_FACTOR
 	_txtPriceHigh = _mkLabel(16, LABEL_COLOR)
-	_txtPriceHigh.z_index = 1
+	CCZOrder.setLocalZOrder(_txtPriceHigh, 1)
 	_txtPriceLow = _mkLabel(16, LABEL_COLOR)
-	_txtPriceLow.z_index = 1
+	CCZOrder.setLocalZOrder(_txtPriceLow, 1)
 
 
 ## Cocos point in the widget (y up from the bottom-left) -> local (origin = centre)

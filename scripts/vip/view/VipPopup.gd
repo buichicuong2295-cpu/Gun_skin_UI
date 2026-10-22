@@ -177,11 +177,18 @@ func _initStates() -> void:
 	for pair in [["_imgPrev", -1.0], ["_imgNext", 1.0]]:
 		var img := _ctl(pair[0])
 		var d: float = pair[1]
-		var x0 := img.position.x
+		# offsets, not position: the layout is not in the tree yet (parent size 0), position.x would pin _imgPrev
+		# (anchored right) to the button's left edge
+		var l0 := img.offset_left
+		var r0 := img.offset_right
 		var t := img.create_tween().set_loops()
+		var shift := func(v: float) -> void:
+			img.offset_left = l0 + v
+			img.offset_right = r0 + v
+		var from := 0.0
 		for dx in [10.0, 5.0, 10.0, 0.0]:
-			t.tween_property(img, "position:x", x0 + d * dx, 0.3) \
-				.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+			t.tween_method(shift, from, d * dx, 0.3).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+			from = d * dx
 		t.tween_interval(1.0)
 
 
@@ -317,6 +324,10 @@ func _syncBenefits(pack: VipData.Info, type: int) -> void:
 
 func _syncIcon(type: int) -> void:
 	var txt := _label("_txtVip")
+	# Cocos Text (auto size): the box fits the text around its anchor point (0.5372 of the width)
+	var apx: float = txt.get_meta(&"apx") if txt.has_meta(&"apx") else txt.pivot_offset.x / maxf(txt.size.x, 1.0)
+	txt.set_meta(&"apx", apx)
+	var ax := txt.offset_left + apx * (txt.offset_right - txt.offset_left)
 	var ls := Utility._settings(txt)
 	ls.font_size = 35
 	txt.text = VipUtils.getVipName(type).to_upper()
@@ -332,7 +343,9 @@ func _syncIcon(type: int) -> void:
 			skin = "diamond"
 			ls.font_color = Color("#77d7ff")
 	var w := txt.get_minimum_size().x
-	txt.pivot_offset = txt.size * 0.5
+	txt.offset_left = ax - apx * w
+	txt.offset_right = txt.offset_left + w
+	txt.pivot_offset.x = apx * w  # Cocos scales around the anchor point
 	txt.scale = Vector2.ONE * (260.0 / w if w > 260 else 1.0)
 	if _imgIconVip:
 		_imgIconVip.setSkin(skin)

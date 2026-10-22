@@ -1,6 +1,6 @@
 [gd_scene load_steps=16 format=3]
 
-[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/chest/piece_coin_3.png.tres" id="770"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/common_chat_speed.png.tres" id="773"]
@@ -11,7 +11,7 @@
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/room_btn_share.png.tres" id="2328"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
-font = ExtResource("2")
+font = ExtResource("9")
 font_size = 50
 font_color = Color(0.44706, 0.0039216, 0.039216, 1)
 
@@ -246,7 +246,8 @@ pivot_offset = Vector2(130.665, 56.513000000000005)
 texture = ExtResource("773")
 expand_mode = 1
 mouse_filter = 2
-scale = Vector2(-1, -1)
+flip_h = true
+flip_v = true
 
 [node name="_txtCallout03" type="Label" parent="_nodeCallout03"]
 anchor_left = 0
@@ -333,7 +334,7 @@ pivot_offset = Vector2(130.665, 56.513000000000005)
 texture = ExtResource("773")
 expand_mode = 1
 mouse_filter = 2
-scale = Vector2(1, -1)
+flip_v = true
 
 [node name="_txtCallout01" type="Label" parent="_nodeCallout01"]
 anchor_left = 0

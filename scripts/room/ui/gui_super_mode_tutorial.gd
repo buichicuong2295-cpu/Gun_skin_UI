@@ -15,7 +15,7 @@ static func showGui() -> GuiSuperModeTutorial:
 	if old is GuiSuperModeTutorial:
 		return old
 	var g := GuiSuperModeTutorial.new()
-	g.z_index = 100
+	g.z_index = RoomScene.Z_POPUP
 	parent.add_child(g)
 	g._show()
 	return g
@@ -33,8 +33,7 @@ func _init() -> void:
 	dim.color = Color8(0, 0, 0, 180)
 	dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(dim)
-	move_child(dim, 0)
+	CCZOrder.addChild(self, dim, -1)  # showDisable: addChild(fog, -1)
 	localize()
 
 

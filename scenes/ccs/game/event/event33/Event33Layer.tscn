@@ -1,6 +1,6 @@
 [gd_scene load_steps=52 format=3]
 
-[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/ui_pannel_capsule_small.png.tres" id="32"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/common_gold.png.tres" id="43"]
@@ -40,7 +40,7 @@ texture = ExtResource("46")
 texture = ExtResource("46")
 
 [sub_resource type="LabelSettings" id="LabelSettings_7"]
-font = ExtResource("2")
+font = ExtResource("9")
 font_size = 25
 outline_size = 6
 outline_color = Color(0, 0, 0, 1)
@@ -61,7 +61,7 @@ texture = ExtResource("752")
 texture = ExtResource("752")
 
 [sub_resource type="LabelSettings" id="LabelSettings_12"]
-font = ExtResource("2")
+font = ExtResource("9")
 font_size = 25
 outline_size = 6
 outline_color = Color(0, 0, 0, 1)
@@ -413,7 +413,7 @@ pivot_offset = Vector2(0.0, 7.5)
 texture = ExtResource("753")
 expand_mode = 1
 mouse_filter = 2
-scale = Vector2(-1, 1)
+flip_h = true
 
 [node name="_txtHistory" type="Label" parent="_layoutBottom"]
 anchor_left = 0.5
@@ -585,7 +585,7 @@ grow_vertical = 2
 label_settings = SubResource("LabelSettings_30")
 mouse_filter = 2
 
-[node name="_imgTokenNormal" type="NinePatchRect" parent="_layoutBtnTurn/_imgNormalPlay"]
+[node name="_imgTokenNormal_dup1" type="NinePatchRect" parent="_layoutBtnTurn/_imgNormalPlay"]
 anchor_left = 0.5
 anchor_right = 0.5
 anchor_top = 0.68

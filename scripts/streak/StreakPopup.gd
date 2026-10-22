@@ -4,7 +4,9 @@
 ## The streak: the mascot (spine npc_noc_streak: idle / active / freeze / melt) with the streak number, 5 milestones
 ## on a progress bar (tap a completed one = claim), today's quest (progress, claim), and when days were missed the
 ## restore box (gems to keep the streak, or fall back to the checkpoint) or the lost-streak box.
-## TODO(GĐ3): StreakMPPopup (all milestones), membership hint / restore count (MemberShipData).
+## Membership: the hint over the milestones (card name, gold login buff; tap = the membership popup) and the restore
+## count out of the card's CardBenefit.StreakKeep days.
+## Tapping the milestone bar opens StreakMPPopup (all milestones); a milestone claim hides it.
 class_name StreakPopup
 extends PopupBehavior
 
@@ -17,6 +19,7 @@ var restoreLayout: RestoreLayout = null
 var lostLayout: LostLayout = null
 var vipDailyGift: VipDailyGiftBox = null
 var _hasStreakUpAnim := false
+var _streakMPPopup: StreakMPPopup = null
 
 
 func _init() -> void:
@@ -34,6 +37,14 @@ func _init() -> void:
 	lostLayout = LostLayout.new(ui("_lostLayout"), self)
 	restoreLayout.root.visible = false
 	lostLayout.root.visible = false
+	_initEvents()
+
+
+func _initEvents() -> void:
+	milestoneLayout.setPressedCallback(func():
+		_streakMPPopup = PopupManager.showLayerClass(StreakMPPopup) as StreakMPPopup
+		if _streakMPPopup:
+			_streakMPPopup.setHideCallback(func(): _streakMPPopup = null))
 
 
 func _ready() -> void:
@@ -179,6 +190,8 @@ func claimQuest(reward: RewardItemData) -> void:
 func claimMilestones(_rewards: Array) -> void:
 	var data := StreakManager.getInstance().getData()
 	milestoneLayout.updateMilestoneStatus(data.getClaimedDay(), data.getCurrentStreak())
+	if is_instance_valid(_streakMPPopup):
+		_streakMPPopup.hide_popup()
 
 
 func onRestoreResponse(r: Dictionary) -> void:
@@ -328,12 +341,57 @@ class MilestoneLayout extends Part:
 	var _widgets: Array = []  # StreakMilestoneWidget
 	var _streakValueFloat := -1.0
 	var _tween: Tween = null
+	var _btnMembershipHint: Control = null
+	var _pressedCallback := Callable()
 
 	func _init(r: Control, o: BaseNode = null) -> void:
 		super(r, o)
 		n("_imgThumbFreeze").visible = false
-		setText("_txtMembershipHint", Localization.text("txt_member_buff").replace("{1}", "").replace("{2}", "+0%"))
+		GameUtils.initPressableWidget(n("_root"), func():
+			if _pressedCallback.is_valid():
+				_pressedCallback.call())
+		_initHint()
 		setUseDiamondCnt(0)
+
+	## "{1}" = my card's name, "{2}" = its gold login buff (highlighted), + the hyperlink icon
+	func _initHint() -> void:
+		var data := MemberShipData.getInstance()
+		var levelMembership := data.getCurrentLevel()
+		var cardNameStr := ""
+		var buffPercent := 0.0
+		var highlight := "<font color=#FCCE00 outline=#562F1F,2> %s </font>"  # HtmlTextBuilder.color().outline()
+		if data.isHavingCard():
+			cardNameStr = highlight % Localization.text("txt_member_ship_card_%d" % levelMembership)
+			buffPercent = data.getCurrentBenefitBuff(MemberShipConstants.BENEFIT.BUFF_GOLD_LOGIN)
+		var textBuffStr := highlight % ("+" + MemberShipBenefitIcon._num(buffPercent) + "%")
+		var text := Localization.text("txt_member_buff").replace("{1}", cardNameStr).replace("{2}", textBuffStr)
+		text += " " + "<font> <img src=#icon_hyperlink.png> </font>"
+		setText("_txtMembershipHint", text)
+		_initHintTouchArea()
+
+	## a touch area over the text + arrow icon (on the root, not the text): the membership popup
+	func _initHintTouchArea() -> void:
+		if _btnMembershipHint:
+			return
+		_btnMembershipHint = Control.new()
+		_btnMembershipHint.name = "_btnMembershipHint"
+		root.add_child(_btnMembershipHint)
+		onTap(_btnMembershipHint, func(): MemberShipModule.getInstance().showPopup())
+		_updateHintTouchArea()
+		root.ready.connect(_updateHintTouchArea, CONNECT_ONE_SHOT | CONNECT_DEFERRED)  # (JS onEnter)
+
+	## follows the hint's real position and size once the root is laid out
+	func _updateHintTouchArea() -> void:
+		if not is_instance_valid(_btnMembershipHint):
+			return
+		var hint = n("_txtMembershipHint")
+		if not (hint is Control):
+			return
+		var hintSize: Vector2 = hint.getRealContentSize() if hint.has_method(&"getRealContentSize") else (hint as Control).size
+		var sz := Vector2(hintSize.x, hintSize.y + 10)
+		var centre := InventoryItemUI._anchorCenter(hint as Control) if hint.get_parent() == root else 			(hint as Control).get_global_rect().get_center() - root.global_position
+		_btnMembershipHint.size = sz
+		_btnMembershipHint.position = centre - sz * 0.5
 
 	func _barWidth() -> float:
 		var bar: Control = n("_layoutProgressBar")
@@ -362,9 +420,13 @@ class MilestoneLayout extends Part:
 				w.setStatus(_status(v, w.getDay(), data.getClaimedDay()))
 		_streakValueFloat = v
 
-	## TODO(GĐ3): total keep days from the membership card (CardBenefit.StreakKeep)
+	## "{x}" = the restores used / the membership card's keep days (CardBenefit.StreakKeep)
 	func setUseDiamondCnt(v: int) -> void:
-		setText("_txtRestoreCount", Localization.text("txt_use_diamond_cnt").replace("{x}", "%d/%d" % [mini(v, 0), 0]))
+		var totalDays := MemberShipData.getInstance().getCurrentBenefitBuff2(ProtoEnum.membership.CardBenefit.StreakKeep)
+		var displayValue := minf(v, totalDays)
+		var progressHtmlStr := "<font color=#ffff00 outline=#101964,2 id=progressText> %s/%s </font>" % [
+			MemberShipBenefitIcon._num(displayValue), MemberShipBenefitIcon._num(totalDays)]
+		setText("_txtRestoreCount", Localization.text("txt_use_diamond_cnt").replace("{x}", progressHtmlStr))
 
 	## thumb between the milestones the streak lies between (5 % before the first, 95 % after the last)
 	func setStreakProgressBar(streak: float) -> void:
@@ -413,10 +475,15 @@ class MilestoneLayout extends Part:
 			return StreakMilestoneWidget.STATUS_COMPLETED
 		return StreakMilestoneWidget.STATUS_NEXT
 
+	func setPressedCallback(callback: Callable) -> void:
+		_pressedCallback = callback
+
 	func setIsFreeze(b: bool) -> void:
 		n("_imgThumbFreeze").visible = b
 
 	func setTxtMembershipHintVisible(v: bool) -> void:
+		if is_instance_valid(_btnMembershipHint):
+			_btnMembershipHint.visible = v
 		var h = n("_txtMembershipHint")
 		if h:
 			h.visible = v

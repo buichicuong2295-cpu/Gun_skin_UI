@@ -53,6 +53,14 @@ func run() -> int:
 	room.setMyShieldActive(false)
 	_check("shield icon greyed", room.myGun.iconShield.self_modulate.r < 0.7)
 	room.setMyShieldActive(true)
+	# Cocos sibling order in imageAvatar: the red dot / my gun power (zOrder 8) over the avatar (addChild(avatar, 1))
+	var imgAva := room.myGun.imageAvatar
+	var avaIdx := room.myGun.avatar.get_index() if room.myGun.avatar else 99
+	_check("red dot over the avatar", room.myGun.avatar != null and room.myGun.avatar.get_parent() == imgAva
+		and imgAva.get_node("image_ReddotGun").get_index() > avaIdx)
+	_check("gun power over the avatar", room.myGun.labelMyGunPower.get_parent() == imgAva
+		and room.myGun.labelMyGunPower.get_index() > avaIdx)
+	_check("shield icon under the seat base (z 2 < 4)", room.myGun.iconShield.get_index() < room.myGun.imageBgUserInRoom.get_index())
 	# summon boss (INGAME_SKILL SUMMON_BOSS): the summon effect, one use a wave
 	var sb := RoomPackets.CmdReceiveIngameSkill.new()
 	sb.skillType = RoomConstants.BuffId.SUMMON_BOSS
@@ -154,9 +162,14 @@ func run() -> int:
 	LobbyModule.getInstance().myUserInfo["gold"] = 5e6
 	room.myGun.initGunItemList([], [1, 5, 25])
 	_check("super mode buttons", room.myGun.imageBgSuperMode.visible and room.myGun.imageBgSuperMode.get_children().filter(func(c): return c is SuperModeItem).size() == 3)
+	await get_tree().process_frame
+	var smLabel: Label = (room.myGun.imageBgSuperMode.get_children().filter(func(c): return c is SuperModeItem)[0] as SuperModeItem).labelType
+	var smAp := smLabel.position + smLabel.size * Vector2(0.4558, 1 - 0.4871)  # the layout's anchor point (46, 51.612) Cocos
+	_check("super mode label on its anchor point", smAp.distance_to(Vector2(46, 92 - 51.612)) < 1)
 	var p0 := room.myGun.getPower()
 	room.ReceiveSuperModeChange(1, 5)
 	_check("x5 power", room.myGun.getPower() == p0 * 5 and room.myGun._anim_super != null and room.myGun._anim_super.visible)
+	_check("x5 ring under the avatar (z 0 < 1)", room.myGun._anim_super.get_index() < room.myGun.avatar.get_index())
 	room.ReceiveSuperModeChange(1, 25)
 	_check("x25 power + effect", room.myGun.getPower() == p0 * 25 and room.get_node_or_null("EffectSuperMode") != null)
 	var pb := room.genBullet(room.myGun, Vector2(320, 900), true)
@@ -255,7 +268,7 @@ func run() -> int:
 	await _shot(shots, "items_jackpot.png")
 	var jb := room.genBullet(room.myGun, room._jackpot.getPos(), true)
 	await get_tree().create_timer(0.6).timeout
-	_check("bullet hit the jackpot", not is_instance_valid(jb))
+	_check("bullet hit the jackpot", not is_instance_valid(jb) or PoolIngame.isPooled(jb))  # back in bulletPool
 	var g1: float = room.myGun.userInfo["gold"]
 	room.onResponseFire({"userId": 1, "hordeId": 777, "amountDead": 1, "reward": 1234567, "goldBonus": 0, "gold": g1 + 1234567,
 		"exp": 10, "prize": 0, "hitRate": 0, "jackpotReward": 0})

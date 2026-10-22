@@ -1,7 +1,7 @@
 [gd_scene load_steps=19 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
-[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/popup/bangron_xanh_1.png.tres" id="125"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/frame_item_1.png.tres" id="2697"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/arrow_yellow.png.tres" id="2855"]
@@ -41,7 +41,7 @@ font_color = Color(0.38824, 0.090196, 0.51765, 1)
 bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_7"]
-font = ExtResource("9")
+font = ExtResource("2")
 font_size = 34
 font_color = Color(0.41961, 0.16078, 0.031373, 1)
 shadow_size = 1
@@ -104,7 +104,7 @@ offset_left = -122.5
 offset_right = 122.5
 offset_top = -37
 offset_bottom = 37
-pivot_offset = Vector2(122.5, 37.0)
+pivot_offset_ratio = Vector2(0.5, 0.5)
 text = "notice_text"
 metadata/localize_key = true
 horizontal_alignment = 1
@@ -131,6 +131,8 @@ horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
 autowrap_mode = 3
+grow_horizontal = 2
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
 
@@ -220,6 +222,8 @@ metadata/localize_key = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
+grow_horizontal = 2
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_7")
 mouse_filter = 2
 

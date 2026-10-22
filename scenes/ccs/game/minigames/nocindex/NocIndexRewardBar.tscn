@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/icons/icon_tokennen.png.tres" id="2"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="3"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/popup_info.png.tres" id="45"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/frame_TongTaiSan.png.tres" id="81"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/icons/icon_vitien.png.tres" id="82"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/icon_info.png.tres" id="83"]
@@ -9,7 +10,6 @@
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/button/btn_refresh.png.tres" id="85"]
 [ext_resource type="PackedScene" path="res://scenes/ccs/game/minigames/nocindex/NocIndexChangeRewardPopup.tscn" id="86"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/icons/icon_muiten.png.tres" id="87"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/popup_info.png.tres" id="88"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -97,6 +97,8 @@ metadata/localize_key = true
 vertical_alignment = 1
 clip_text = true
 autowrap_mode = 3
+grow_horizontal = 1
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_2")
 mouse_filter = 2
 visible = false
@@ -144,6 +146,8 @@ text = "1.6M"
 horizontal_alignment = 2
 vertical_alignment = 1
 clip_text = true
+grow_horizontal = 0
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
 
@@ -202,6 +206,8 @@ text = "1.6M"
 horizontal_alignment = 2
 vertical_alignment = 1
 clip_text = true
+grow_horizontal = 0
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_4")
 mouse_filter = 2
 
@@ -257,7 +263,7 @@ offset_right = 82.1757
 offset_top = -0
 offset_bottom = 230.19
 pivot_offset = Vector2(306.36189759999996, 0.0)
-texture = ExtResource("88")
+texture = ExtResource("45")
 patch_margin_left = 40
 patch_margin_right = 105
 patch_margin_top = 53
@@ -292,5 +298,7 @@ text = "txt_noc_index_ranking_candle_total"
 metadata/localize_key = true
 clip_text = true
 autowrap_mode = 3
+grow_horizontal = 1
+grow_vertical = 1
 label_settings = SubResource("LabelSettings_9")
 mouse_filter = 2

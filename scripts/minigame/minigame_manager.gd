@@ -102,7 +102,9 @@ func showPopupNotEnoughResource(minigameID: int) -> void:
 	var data: Dictionary = LobbyModule.getInstance()._data
 	var resourceName := Localization.text("txt_gold")
 	var requiredAmount = data.get("MIN_GOLD_MINIGAME", 0)
+	PopupRuleManager.setResourceId(ItemConstants.ITEM_ID.GOLD)
 	if minigameID == MINIGAME_ID.DICE_GAME_GEM:
+		PopupRuleManager.setResourceId(ItemConstants.ITEM_ID.GEM)
 		resourceName = Localization.text("txt_item_gem")
 		requiredAmount = data.get("MIN_GEM_MINIGAME", 0)
 	var message := StrUtils.formatStr(Localization.text("txt_join_minigame_not_enough_res"),

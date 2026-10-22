@@ -83,6 +83,15 @@ func _setHint(s: String) -> void:
 ## PinballMsPopupWidget / PinballMsPopupFinalWidget: tap = the gift's hint; claimed = check (+ grey wall)
 class Widget extends EventMilestoneWidget:
 	var _popup: PinballMsPopup = null
+	var _minYInTree := false
+
+	## the base reads the current-token badge's lowest y before the anchors resolve: read it again in the tree
+	func showProgress(currentAccumulate: float, percent: float) -> void:
+		var cur: Control = _nodes.get("_imgCurrentToken")
+		if not _minYInTree and is_inside_tree() and cur:
+			_minYInTree = true
+			_minCurrentTokenY = EventUiUtils.getPos(cur).y
+		super(currentAccumulate, percent)
 
 	func _onItemTouched() -> void:
 		if _popup == null or _info == null:

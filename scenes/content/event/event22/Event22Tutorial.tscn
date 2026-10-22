@@ -110,6 +110,8 @@ horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
 autowrap_mode = 3
+grow_horizontal = 2
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_1")
 mouse_filter = 2
 
@@ -272,10 +274,12 @@ text = "Hoàn thành tat ca nhiem vu hoac Nap de nhan chia khoa"
 horizontal_alignment = 1
 clip_text = true
 autowrap_mode = 3
+grow_horizontal = 2
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
 
-[node name="_imgStep_3" type="TextureRect" parent="_nodeStep_3"]
+[node name="_imgStep_3_dup1" type="TextureRect" parent="_nodeStep_3"]
 anchor_left = 0
 anchor_right = 0
 anchor_top = 1
@@ -290,7 +294,7 @@ expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.35, 0.35)
 
-[node name="Image_41" type="TextureRect" parent="_nodeStep_3/_imgStep_3"]
+[node name="Image_41" type="TextureRect" parent="_nodeStep_3/_imgStep_3_dup1"]
 anchor_left = 0
 anchor_right = 0
 anchor_top = 1
@@ -305,7 +309,7 @@ expand_mode = 1
 mouse_filter = 2
 scale = Vector2(1.5, 1.5)
 
-[node name="Image_41_0" type="TextureRect" parent="_nodeStep_3/_imgStep_3"]
+[node name="Image_41_0" type="TextureRect" parent="_nodeStep_3/_imgStep_3_dup1"]
 anchor_left = 0
 anchor_right = 0
 anchor_top = 1
@@ -363,7 +367,7 @@ offset_top = -0
 offset_bottom = -0
 mouse_filter = 2
 
-[node name="_imgStep_2" type="TextureRect" parent="_nodeStep_2"]
+[node name="_imgStep_2_dup1" type="TextureRect" parent="_nodeStep_2"]
 anchor_left = 0
 anchor_right = 0
 anchor_top = 1
@@ -377,7 +381,7 @@ texture = ExtResource("1284")
 expand_mode = 1
 mouse_filter = 2
 
-[node name="Text_13" type="Label" parent="_nodeStep_2/_imgStep_2"]
+[node name="Text_13" type="Label" parent="_nodeStep_2/_imgStep_2_dup1"]
 anchor_left = 0.6035
 anchor_right = 0.6035
 anchor_top = 0.354
@@ -409,6 +413,8 @@ text = "Hoàn thành tat ca nhiem vu hoac Nap de nhan chia khoa"
 horizontal_alignment = 1
 clip_text = true
 autowrap_mode = 3
+grow_horizontal = 2
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_6")
 mouse_filter = 2
 
@@ -509,7 +515,7 @@ offset_top = -0
 offset_bottom = -0
 mouse_filter = 2
 
-[node name="_imgStep_1" type="TextureRect" parent="_nodeStep_1"]
+[node name="_imgStep_1_dup1" type="TextureRect" parent="_nodeStep_1"]
 anchor_left = 0
 anchor_right = 0
 anchor_top = 1
@@ -523,7 +529,7 @@ texture = ExtResource("1284")
 expand_mode = 1
 mouse_filter = 2
 
-[node name="Text_13" type="Label" parent="_nodeStep_1/_imgStep_1"]
+[node name="Text_13" type="Label" parent="_nodeStep_1/_imgStep_1_dup1"]
 anchor_left = 0.5787
 anchor_right = 0.5787
 anchor_top = 0.3621
@@ -555,6 +561,8 @@ text = "Hoàn thành tat ca nhiem vu hoac Nap de nhan chia khoa"
 horizontal_alignment = 1
 clip_text = true
 autowrap_mode = 3
+grow_horizontal = 2
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_8")
 mouse_filter = 2
 

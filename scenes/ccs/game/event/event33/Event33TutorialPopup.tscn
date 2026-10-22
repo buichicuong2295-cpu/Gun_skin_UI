@@ -54,7 +54,7 @@ offset_top = -0
 offset_bottom = -0
 mouse_filter = 2
 
-[node name="puffer" type="TextureRect" parent="_nodeStep01"]
+[node name="puffer_dup1" type="TextureRect" parent="_nodeStep01"]
 anchor_left = 0
 anchor_right = 0
 anchor_top = 1
@@ -68,7 +68,7 @@ expand_mode = 1
 mouse_filter = 2
 rotation = -2.331990261461
 
-[node name="_imgBb" type="TextureRect" parent="_nodeStep01"]
+[node name="_imgBb_dup1" type="TextureRect" parent="_nodeStep01"]
 anchor_left = 0
 anchor_right = 0
 anchor_top = 1
@@ -100,7 +100,7 @@ scale = Vector2(0.194, 0.1962)
 rotation = -0.9176435051017501
 metadata/skew_rad = -0.036271
 
-[node name="_imgBb" type="TextureRect" parent="_nodeStep01"]
+[node name="_imgBb_dup2" type="TextureRect" parent="_nodeStep01"]
 anchor_left = 0
 anchor_right = 0
 anchor_top = 1
@@ -115,7 +115,7 @@ expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.1391, 0.1339)
 
-[node name="nemo" type="TextureRect" parent="_nodeStep01"]
+[node name="nemo_dup1" type="TextureRect" parent="_nodeStep01"]
 anchor_left = 0
 anchor_right = 0
 anchor_top = 1
@@ -130,7 +130,7 @@ mouse_filter = 2
 scale = Vector2(-0.3179, 0.3179)
 rotation = -1.0352350633205
 
-[node name="_imgBb" type="TextureRect" parent="_nodeStep01"]
+[node name="_imgBb_dup3" type="TextureRect" parent="_nodeStep01"]
 anchor_left = 0
 anchor_right = 0
 anchor_top = 1
@@ -162,7 +162,7 @@ mouse_filter = 2
 scale = Vector2(-0.409, 0.409)
 rotation = -2.318830478916
 
-[node name="_imgBb" type="TextureRect" parent="_nodeStep01"]
+[node name="_imgBb_dup4" type="TextureRect" parent="_nodeStep01"]
 anchor_left = 0
 anchor_right = 0
 anchor_top = 1
@@ -179,7 +179,7 @@ scale = Vector2(0.2863, 0.2863)
 rotation = -0.00103847090375
 metadata/skew_rad = 0.001038
 
-[node name="nemo" type="TextureRect" parent="_nodeStep01"]
+[node name="nemo_dup2" type="TextureRect" parent="_nodeStep01"]
 anchor_left = 0
 anchor_right = 0
 anchor_top = 1
@@ -193,7 +193,7 @@ expand_mode = 1
 mouse_filter = 2
 rotation = 4.0726664636805
 
-[node name="_imgBb" type="TextureRect" parent="_nodeStep01"]
+[node name="_imgBb_dup5" type="TextureRect" parent="_nodeStep01"]
 anchor_left = 0
 anchor_right = 0
 anchor_top = 1
@@ -497,7 +497,7 @@ pivot_offset = Vector2(130.665, 56.513000000000005)
 texture = ExtResource("773")
 expand_mode = 1
 mouse_filter = 2
-scale = Vector2(1, -1)
+flip_v = true
 
 [node name="_txtCallout01" type="Label" parent="_nodeCallout01"]
 anchor_left = 0
@@ -517,6 +517,8 @@ horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
 autowrap_mode = 3
+grow_horizontal = 2
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_2")
 mouse_filter = 2
 
@@ -563,6 +565,8 @@ horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
 autowrap_mode = 3
+grow_horizontal = 2
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
 
@@ -590,7 +594,8 @@ pivot_offset = Vector2(130.665, 56.513000000000005)
 texture = ExtResource("773")
 expand_mode = 1
 mouse_filter = 2
-scale = Vector2(-1, -1)
+flip_h = true
+flip_v = true
 
 [node name="_txtCallout03" type="Label" parent="_nodeCallout03"]
 anchor_left = 0
@@ -610,5 +615,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
 autowrap_mode = 3
+grow_horizontal = 2
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_4")
 mouse_filter = 2

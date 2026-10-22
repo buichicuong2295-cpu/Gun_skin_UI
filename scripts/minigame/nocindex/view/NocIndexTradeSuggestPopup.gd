@@ -132,7 +132,9 @@ class ItemSlotShort extends BaseNode:
 		(ui("_txtBuyAmount") as Label).text = "x" + str(_qty)
 		var txt: Label = ui("_txtPrice")
 		txt.text = NocIndexUtils.formatCandle(ceilf(_qty * price))
+		var cy := txt.position.y + txt.size.y * 0.5  # anchor (0, 0.5): the text size keeps the centre y
 		txt.size = txt.get_combined_minimum_size()
+		txt.position.y = cy - txt.size.y * 0.5
 		_layoutPriceRow()
 		_applyAffordable()
 

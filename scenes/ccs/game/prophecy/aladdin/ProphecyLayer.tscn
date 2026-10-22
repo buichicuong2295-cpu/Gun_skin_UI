@@ -1,6 +1,6 @@
 [gd_scene load_steps=59 format=3]
 
-[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/common_small_gold.png.tres" id="154"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_help.png.tres" id="173"]
@@ -43,7 +43,7 @@ bg_color = Color(1, 1, 1, 0)
 bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_6"]
-font = ExtResource("2")
+font = ExtResource("9")
 font_size = 30
 outline_size = 6
 outline_color = Color(0.16863, 0.4549, 0.12157, 1)
@@ -52,7 +52,7 @@ outline_color = Color(0.16863, 0.4549, 0.12157, 1)
 bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_8"]
-font = ExtResource("2")
+font = ExtResource("9")
 font_size = 28
 outline_size = 6
 outline_color = Color(0.16863, 0.4549, 0.12157, 1)
@@ -376,6 +376,8 @@ metadata/localize_key = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
+grow_horizontal = 2
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_6")
 mouse_filter = 2
 
@@ -461,11 +463,13 @@ offset_left = -17.7012
 offset_right = 17.7012
 offset_top = -16
 offset_bottom = 16
-pivot_offset = Vector2(17.7012, 16.0)
+pivot_offset_ratio = Vector2(0.5, 0.5)
 text = "0"
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
+grow_horizontal = 2
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_10")
 mouse_filter = 2
 scale = Vector2(0.9014, 1)
@@ -723,6 +727,8 @@ horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
 autowrap_mode = 3
+grow_horizontal = 2
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_19")
 mouse_filter = 2
 
@@ -901,6 +907,8 @@ pivot_offset = Vector2(107.8734, 16.5)
 horizontal_alignment = 2
 vertical_alignment = 1
 clip_text = true
+grow_horizontal = 0
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_24")
 mouse_filter = 2
 
@@ -948,6 +956,8 @@ pivot_offset = Vector2(112.1878, 16.5)
 horizontal_alignment = 2
 vertical_alignment = 1
 clip_text = true
+grow_horizontal = 0
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_25")
 mouse_filter = 2
 
@@ -996,6 +1006,8 @@ pivot_offset = Vector2(110.9551, 16.5)
 horizontal_alignment = 2
 vertical_alignment = 1
 clip_text = true
+grow_horizontal = 0
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_26")
 mouse_filter = 2
 
@@ -1128,6 +1140,8 @@ pivot_offset = Vector2(27.01925, 33.5)
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
+grow_horizontal = 2
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_30")
 mouse_filter = 2
 

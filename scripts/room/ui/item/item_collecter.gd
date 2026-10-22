@@ -34,7 +34,7 @@ func _init() -> void:
 	syncAllChild(Res.fm_item_collecter)
 	_imgLine = ui("_imgLine")
 	_btnFeature = ui("_btnFeature")
-	_btnFeature.z_index = 1  # setLocalZOrder(1): over the gems, under the other items
+	CCZOrder.setLocalZOrder(_btnFeature, 1)  # over the character / gems (0), under the later other items (1)
 	_initCharacter()
 
 
@@ -52,7 +52,7 @@ func _initCharacter() -> void:
 	_spriteCharacter = Sprite2D.new()
 	_spriteCharacter.name = "_spriteCharacter"
 	_spriteCharacter.texture = ResMgr.getFrame("idle_2_00003.png")
-	_imgLine.add_child(_spriteCharacter)
+	CCZOrder.addChild(_imgLine, _spriteCharacter, 0)  # under the z 1 feature button
 	_spriteCharacter.position = _cc(-25, 7)
 	_idle()
 
@@ -169,8 +169,7 @@ func _createItem(itemID: int, i: int) -> Sprite2D:
 	var item := Sprite2D.new()
 	item.name = "item"
 	item.texture = ResMgr.getFrame(ItemUtils.getItemImage(itemID))
-	item.z_index = 0 if itemID == ItemConstants.ITEM_ID.GEM else 1
-	_imgLine.add_child(item)
+	CCZOrder.addChild(_imgLine, item, 0 if itemID == ItemConstants.ITEM_ID.GEM else 1)
 	item.position = _cc(_imgLine.size.x, 0)
 	if itemID == ItemConstants.ITEM_ID.EVT03_TOKEN:
 		item.rotation_degrees = 100

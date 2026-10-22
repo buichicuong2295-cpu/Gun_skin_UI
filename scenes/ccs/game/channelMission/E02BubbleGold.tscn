@@ -255,7 +255,7 @@ pivot_offset = Vector2(62.5, 0.0)
 expand_mode = 1
 mouse_filter = 2
 
-[node name="imageFinalPrize" type="TextureRect" parent="panelProgress/progressBubbleBg/panelProgressBubble/panelFinalPrize"]
+[node name="imageFinalPrize_dup1" type="TextureRect" parent="panelProgress/progressBubbleBg/panelProgressBubble/panelFinalPrize"]
 anchor_left = 0.5
 anchor_right = 0.5
 anchor_top = 0.3
@@ -392,15 +392,22 @@ offset_right = 32.5937
 offset_top = -301.2
 offset_bottom = -14.3429
 pivot_offset = Vector2(72.70459199999999, 301.20027)
+self_modulate = Color(1, 1, 1, 0)
+mouse_filter = 2
+visible = false
+rotation = 1.570796325
+
+[node name="imageTipsBgr_flip" type="NinePatchRect" parent="panelProgress/imageTipsBgr"]
+anchor_right = 1
+anchor_bottom = 1
+pivot_offset = Vector2(50.489, 143.43)
 patch_margin_left = 50
 patch_margin_right = 50
 patch_margin_top = 39
 patch_margin_bottom = 39
 self_modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
-visible = false
 scale = Vector2(-1, 1)
-rotation = 1.570796325
 
 [node name="imageBlack" type="NinePatchRect" parent="panelProgress/imageTipsBgr"]
 anchor_left = 0
@@ -428,12 +435,14 @@ offset_left = -135.065
 offset_right = 135.065
 offset_top = -45.27
 offset_bottom = 45.27
-pivot_offset = Vector2(135.065, 45.27)
+pivot_offset_ratio = Vector2(0.5, 0.5)
 text = "tich luy khi can duoc bong bong vang"
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
 autowrap_mode = 3
+grow_horizontal = 2
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_12")
 mouse_filter = 2
 scale = Vector2(-1, 1)

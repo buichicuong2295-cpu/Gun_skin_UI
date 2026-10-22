@@ -118,8 +118,10 @@ func setQuantity(q: float) -> void:
 		width = 64
 	var bgr: Control = ui("_imgQuantityBgr")
 	UIUtils.setCocosWidth(bgr, width)
-	txt.size = Vector2(bgr.size.x, txt.size.y)
-	txt.position.x = 0
+	# JS: x at 50 % of the badge (a wider text stays centred). Offsets around the label's 0.5 anchors, not position:
+	# setQuantity also runs before the tree, where a position would ignore the anchors (16.5 px off once laid out)
+	txt.offset_left = -bgr.size.x * 0.5
+	txt.offset_right = bgr.size.x * 0.5
 
 
 ## createLabelUse(amount): "-1" falling out of the badge

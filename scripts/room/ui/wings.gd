@@ -46,7 +46,7 @@ static func _initATWWingParticle(wing: Node2D) -> void:
 	p.setAutoRemoveOnFinish(true)
 	p.blendDst = 1  # setBlendFunc(additive)
 	p._updateBlend()
-	holder.z_index = 100
+	CCZOrder.setLocalZOrder(holder, 10000)  # addChild(particle, 10000): last among the wing parts, inside the seat
 	holder.add_child(p)
 
 

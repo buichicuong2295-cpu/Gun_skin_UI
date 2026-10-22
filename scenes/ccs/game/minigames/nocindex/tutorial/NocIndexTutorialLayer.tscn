@@ -2,7 +2,7 @@
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="3"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/mls_tab_gift_2.png.tres" id="34"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/button/btn_skip.png.tres" id="163"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/button/btn_skip.png.tres" id="161"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(0, 0, 0, 0.78431)
@@ -30,16 +30,16 @@ font_size = 30
 font_color = Color(0.38824, 0.24314, 0.12941, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7"]
-texture = ExtResource("163")
+texture = ExtResource("161")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8"]
-texture = ExtResource("163")
+texture = ExtResource("161")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_9"]
-texture = ExtResource("163")
+texture = ExtResource("161")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_10"]
-texture = ExtResource("163")
+texture = ExtResource("161")
 
 [sub_resource type="LabelSettings" id="LabelSettings_11"]
 font = ExtResource("3")
@@ -114,6 +114,8 @@ metadata/html_text = true
 metadata/html_wrap = true
 clip_text = true
 autowrap_mode = 3
+grow_horizontal = 1
+grow_vertical = 1
 label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
 
@@ -132,6 +134,8 @@ metadata/localize_key = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
+grow_horizontal = 2
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_4")
 mouse_filter = 2
 
@@ -186,6 +190,8 @@ metadata/html_text = true
 metadata/html_wrap = true
 clip_text = true
 autowrap_mode = 3
+grow_horizontal = 1
+grow_vertical = 1
 label_settings = SubResource("LabelSettings_6")
 mouse_filter = 2
 
@@ -221,5 +227,7 @@ metadata/localize_key = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
+grow_horizontal = 2
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_11")
 mouse_filter = 2

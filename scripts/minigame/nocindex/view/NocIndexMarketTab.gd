@@ -216,7 +216,7 @@ class ItemSlot extends BaseNode:
 		_chart = NocIndexChartWidget.create(sz, true)
 		(ui("_nodeChart") as Control).add_child(_chart)
 		if hasUi("_imgMask2"):
-			(ui("_imgMask2") as Control).z_index = 1
+			CCZOrder.setLocalZOrder(ui("_imgMask2"), 1)  # over the chart, inside _nodeChart only
 
 	func _updateChart() -> void:
 		var data := NocIndexData.getInstance()

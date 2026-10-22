@@ -1,12 +1,16 @@
 ## Dev probe: log in on the dev server with a (new) user id and print the tutorial packets that come back
 ## (TUTORIAL_INFO_NEW: version 2 steps, TUTORIAL_BOT_INFO). Not a test, not part of run_tests.sh.
-## Run: godot --headless --path . res://tests/runner.tscn -- res://tools/scripts/probe_tutorial.gd [userId]
+## Run: godot --headless --path . res://tests/runner.tscn -- res://tools/scripts/probe_tutorial.gd [userId] [accept]
+## "accept": then send TUTORIAL_ACCEPT(true) as a new account would, and print what comes back.
 extends Node
 
 const PROTO := {
 	1705: "tutorial.ResponseTutorialInfo",
 	1741: "tutorial.ResponseTutorialBotInfo",
 	1709: "tutorial.ResponseTutorialCountUpdate",
+	1706: "tutorial.ResponseTutorialStepFinish",
+	1707: "tutorial.ResponseTutorialStepUpdate",
+	1708: "tutorial.ResponseTutorialFinish",
 }
 
 
@@ -62,4 +66,12 @@ func run() -> int:
 		print("PROBE ", id, " ", JSON.stringify(sniffer.got[id]).left(1500))
 	if sniffer.got.is_empty():
 		print("PROBE no tutorial packet")
+	if args.size() > 2 and args[2] == "accept":
+		sniffer.got.clear()
+		TutorialNetworkHandler.getInstance().sendRequestTutorialAccept(true)
+		await get_tree().create_timer(5.0).timeout
+		for id in sniffer.got:
+			print("PROBE after accept ", id, " ", JSON.stringify(sniffer.got[id]).left(1500))
+		if sniffer.got.is_empty():
+			print("PROBE after accept: no tutorial packet")
 	return 0

@@ -18,6 +18,8 @@ var _layoutNullBoss: Control
 var _layoutTokens: Control
 var _layoutAchievement: Control
 var _veil: ColorRect
+var _scrollY := 0.0
+var _contentHeight := 0.0
 
 
 func _init() -> void:
@@ -38,6 +40,9 @@ func _init() -> void:
 	btnClose = ui("btnClose")
 	btnShare = ui("btnShare")
 	_listview = ui("_listview")
+	_listview.clip_contents = true  # ListView ClipAble
+	_listview.mouse_filter = Control.MOUSE_FILTER_PASS
+	_listview.gui_input.connect(_onListViewInput)
 	_layoutPaddingTop = ui("_layoutPaddingTop")
 	_layoutBotIcon = ui("_layoutBotIcon")
 	_layoutNullBoss = ui("_layoutNullBoss")
@@ -47,11 +52,25 @@ func _init() -> void:
 	localize()
 
 
-## the veil covers the screen around the centred board
+## the veil covers the screen around the centred board (cc.winSize, anchor 0.5 at the popup origin); the parent
+## moves the popup after add_child, so it follows every transform change and viewport resize
 func _ready() -> void:
-	var vp := get_viewport_rect().size
-	_veil.position = -get_global_transform_with_canvas().origin
-	_veil.size = vp
+	set_notify_transform(true)
+	get_viewport().size_changed.connect(_syncVeil)
+	_syncVeil()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSFORM_CHANGED:
+		_syncVeil()
+
+
+func _syncVeil() -> void:
+	if not is_inside_tree():
+		return
+	var inv := get_global_transform_with_canvas().affine_inverse()
+	_veil.position = inv * Vector2.ZERO
+	_veil.size = inv.basis_xform(get_viewport_rect().size)
 
 
 func localize() -> void:
@@ -132,6 +151,7 @@ func showGui(listBoss: Array, listToken: Array, listAchievementFinished: Array) 
 		if c != _layoutPaddingTop:
 			heightTotal += c.size.y
 	_layoutPaddingTop.size.y = maxf(10, (_listview.size.y - heightTotal) / 2 - 30)
+	_scrollY = 0
 	_stackListView()
 	ActionGame.showPopup(getRootNode())
 
@@ -149,9 +169,9 @@ func _remove(n: String) -> void:
 		_nodes.erase(n)
 
 
-## ccui.ListView (vertical): children one under the other from the top, x kept
+## ccui.ListView (vertical, ClipAble): children one under the other from the top, x kept, shifted by the scroll
 func _stackListView() -> void:
-	var y := 0.0
+	var y := -_scrollY
 	for c in _listview.get_children():
 		var ctl := c as Control
 		if ctl == null:
@@ -162,6 +182,37 @@ func _stackListView() -> void:
 		ctl.size = sz
 		ctl.position = Vector2(x, y)
 		y += sz.y
+		_passTouch(ctl)
+	_contentHeight = y + _scrollY
+
+
+## the list content lets drags through to the list view (buttons keep theirs)
+static func _passTouch(n: Node) -> void:
+	if n is Control and not n is BaseButton and (n as Control).mouse_filter == Control.MOUSE_FILTER_STOP:
+		(n as Control).mouse_filter = Control.MOUSE_FILTER_PASS
+	for c in n.get_children():
+		_passTouch(c)
+
+
+## ListView scrolling: drag / wheel, clamped to the content
+func _onListViewInput(e: InputEvent) -> void:
+	var dy := 0.0
+	if e is InputEventMouseButton and e.pressed:
+		if e.button_index == MOUSE_BUTTON_WHEEL_UP:
+			dy = -40
+		elif e.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+			dy = 40
+	elif e is InputEventMouseMotion and (e.button_mask & MOUSE_BUTTON_MASK_LEFT):
+		dy = -e.relative.y
+	elif e is InputEventScreenDrag:
+		dy = -e.relative.y
+	if dy == 0:
+		return
+	var s := clampf(_scrollY + dy, 0, maxf(0, _contentHeight - _listview.size.y))
+	if s != _scrollY:
+		_scrollY = s
+		_stackListView()
+	_listview.accept_event()
 
 
 func createListBoss(listBoss: Array) -> void:
@@ -305,6 +356,7 @@ func createListAchievementFinished(list: Array) -> void:
 		a.onlyIcon()
 		icons.append(a)
 	addIconsToLayout(icons, _layoutAchievement, 5, 80, 80, 10)
+	addAnimShow(icons)
 
 
 func getAchievementItems() -> Array:

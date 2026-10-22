@@ -1,6 +1,6 @@
 ## Event24Manager — ported from src/game/event/event24/Event24Manager.js (+ network/Event24NetworkHandler.js as the
 ## inner Network, FlatBuffers ica.protocol.event24).
-## TODO(GĐ3): ShopModule.cmdSendShopInfo (pass price / pay channels), game.userData.addItemsToInventory,
+## TODO(GĐ3): game.userData.addItemsToInventory,
 ## MemberShip refresh after a membership card reward.
 class_name Event24Manager
 extends RefCounted
@@ -27,6 +27,7 @@ func getNetworkHandler() -> Network: return _network
 
 
 func showPopup() -> Node:
+	ShopModule.getInstance().cmdSendShopInfo(ShopConstant.SHOP_TYPE.SHOP_GOLD)
 	var parent := PopupManager.getParentForPopup()
 	if parent == null:
 		return null

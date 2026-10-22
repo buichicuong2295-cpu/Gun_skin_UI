@@ -31,6 +31,8 @@ var _imgRank: Node = null
 var _vipIcons: Array = []
 var _skins: Array = []
 var _medals: Array = []
+var _skinFrameDesignH := 0.0
+var _medalFrameDesignH := 0.0
 
 
 func _init() -> void:
@@ -44,6 +46,8 @@ func _init() -> void:
 	_imgBaseRebornGuild = ui("_imgBaseRebornGuild")
 	_imgFrameSkin = ui("_imgFrameSkin")
 	_imgFrameMedal = ui("_imgFrameMedal")
+	_skinFrameDesignH = _imgFrameSkin.offset_bottom - _imgFrameSkin.offset_top
+	_medalFrameDesignH = _imgFrameMedal.offset_bottom - _imgFrameMedal.offset_top
 	for n in ["_btnJoinGuild", "_btnInviteGuild"]:
 		if hasUi(n):
 			(ui(n) as CanvasItem).visible = false
@@ -144,6 +148,9 @@ func setSkins(skinIds: Array) -> void:
 	var nCol := 4
 	var nRow := maxi(ceili(n / float(nCol)), 1)
 	_imgFrameSkin.size.y = SKIN_BODY_MARGIN_TOP + SKIN_BODY_MARGIN_BOTTOM + nRow * SKIN_CELL_DY
+	# the title tab + line keep their distance to the frame top (not scaled with the body)
+	_applyTopChild(ui("_imgFrameSkinTitle"), _skinFrameDesignH)
+	_applyTopChild(ui("_imgLine1"), _skinFrameDesignH)
 	var nColActual := mini(n, nCol)
 	var bx := _imgFrameSkin.size.x * 0.5 - (nColActual - 1) * SKIN_CELL_DX * 0.5
 	for i in n:
@@ -187,6 +194,8 @@ func setMedals(medals: Array) -> void:
 	var dx := 85.0
 	var dy := 80.0
 	_imgFrameMedal.size.y = 50 + 20 + nRow * dy
+	_applyTopChild(ui("_txtMedal"), _medalFrameDesignH)
+	_applyTopChild(ui("_imgLine2"), _medalFrameDesignH)
 	for i in n:
 		_medals[i].position = Vector2(GRID_LEFT_PAD + dx * (0.5 + i % nCol), 50 + dy * (0.5 + i / nCol))
 
@@ -202,8 +211,7 @@ func _layoutDynamicFrames() -> void:
 		if not f.visible:
 			continue
 		top += MEDAL_FRAME_GAP_Y
-		if f == _imgFrameSkin:
-			top += 30  # the title tab above the frame
+		top += _frameTopOverhang(f)  # the title tab / line above the frame
 		f.set_anchors_preset(Control.PRESET_TOP_LEFT)
 		f.position = Vector2((_pnl.size.x - f.size.x) * 0.5, top)
 		top += f.size.y
@@ -211,6 +219,34 @@ func _layoutDynamicFrames() -> void:
 	_content.size = _content.custom_minimum_size
 	_pnl.size = _content.size
 
+
+## _applyTopChild(node, designH): x stays on its anchor (centred), y keeps the design distance to the frame top
+## (anchors y -> 0, offsets from the design height)
+static func _applyTopChild(node: Control, designH: float) -> void:
+	if node == null:
+		return
+	var h := node.offset_bottom - node.offset_top + (node.anchor_bottom - node.anchor_top) * designH
+	var top := node.anchor_top * designH + node.offset_top
+	node.anchor_top = 0
+	node.anchor_bottom = 0
+	node.offset_top = top
+	node.offset_bottom = top + h
+
+
+## _frameTopOverhang: how far the decoration children (title tab, line) stick out above the frame top
+func _frameTopOverhang(frame: Control) -> float:
+	var children := []
+	if frame == _imgFrameSkin:
+		children = [ui("_imgFrameSkinTitle"), ui("_imgLine1")]
+	elif frame == _imgFrameMedal:
+		children = [ui("_imgLine2")]
+	var over := 0.0
+	for c in children:
+		var ctl := c as Control
+		if ctl == null or not ctl.visible:
+			continue
+		over = maxf(over, -(ctl.anchor_top * frame.size.y + ctl.offset_top))
+	return over
 
 
 # ──────────────────────── Hints (InteractPopup.showTextHintAtNode / showItemHintAtNode) ────────────────────────

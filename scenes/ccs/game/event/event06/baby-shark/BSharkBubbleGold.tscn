@@ -192,7 +192,8 @@ texture = ExtResource("789")
 expand_mode = 1
 modulate = Color(1, 1, 1, 0.8)
 mouse_filter = 2
-scale = Vector2(-1, -1)
+flip_h = true
+flip_v = true
 
 [node name="_labelHint" type="Label" parent="_panelProgress/_imageHint"]
 anchor_left = 0.4338
@@ -203,11 +204,13 @@ offset_left = -109
 offset_right = 109
 offset_top = -71
 offset_bottom = 71
-pivot_offset = Vector2(109.0, 71.0)
+pivot_offset_ratio = Vector2(0.5, 0.5)
 text = "tich luy khi can duoc bong bong vang"
 vertical_alignment = 1
 clip_text = true
 autowrap_mode = 3
+grow_horizontal = 2
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_5")
 mouse_filter = 2
 rotation = 3.14159265

@@ -1,9 +1,12 @@
 ## OfferLayer — src/offer/view/root/OfferLayer.js + OfferLayerBase001.js, OfferLayerSpine.js and the popup themes
 ## (OfferLayer001..008: a banner picture; Spine001..004: a banner spine on the spine layout): the offer name, its hint,
 ## the countdown, the main item (amount + icon) over the bonus items (tap = item hint), the bonus percent stamp
-## (>= 300 %), the pay button (OfferNodePay). OfferPremiumLayer (themes 19..21) is its own class.
-## TODO(GĐ3): the shop's packs (gold / gem token of the pack, Event15 tokens, gold <-> gem exchange, channel rate
-## nerf arrows), offer coupons, gun skin main items, the item tooltip panel (_imgItemHint).
+## (>= 300 %), the pay buttons (OfferNodePay: one per channel with a pack for the price). The shown pack
+## (OfferNodePay.EVENT_UPDATE_PACK) scales the bonus percent and the amounts by its channel's offer rate (setOfferBuff);
+## a purchase (ShopModule.EVENT_PAY_SUCCESS_TRACKING) closes the popup. OfferPremiumLayer (themes 19..21) is its own
+## class, OfferLayerPaymentChannel (the first pay offer) extends this one.
+## TODO(GĐ3): the token row of the pack (setTokenBonus: gold / gem of the pack, Event15 tokens, gold <-> gem
+## exchange), the channel rate nerf arrows, offer coupons, gun skin main items, the item tooltip panel (_imgItemHint).
 class_name OfferLayer
 extends PopupBehavior
 
@@ -39,6 +42,9 @@ var _nodePay: OfferNodePay = null
 var _txtHint: CustomRichText = null
 var _hintDelegate: ItemHintDelegate = null
 var _nameFontSize := 35
+var _defaultShopType: int = ShopConstant.SHOP_TYPE.SHOP_GOLD  # OfferLayerBase001.DEFAULT_SHOP_TYPE
+var _pack: PaymentPackageInfo = null
+var _trackingFromFlow = null
 
 
 ## OfferLayer.create(theme): the premium themes get OfferPremiumLayer, unknown ones the 001 look
@@ -134,15 +140,29 @@ func _hintStr(s: String) -> String:
 func _initNodePay() -> void:
 	var btn: Control = ui("_btnBuy")
 	btn.visible = false
-	_nodePay = OfferNodePay.create()
+	_nodePay = OfferNodePay.create(_defaultShopType)
 	btn.get_parent().add_child(_nodePay)
 	_nodePay.position = btn.position + btn.size * 0.5
+	_nodePay.setShopType(_defaultShopType)
+	_nodePay.setLogCallback(onClickPay)
+
+
+func onClickPay() -> void:
+	OfferManager.getInstance().sendAutoPopupTracking(OfferManager.FEATURE.OFFER, OfferManager.POPUP_ACTION.PopupClickPay,
+		str(_id), _pack.channel if _pack else 0, _isAuto, 0, _trackingFromFlow)
 
 
 func _ready() -> void:
 	super()
 	OfferNetworkManager.getInstance().addDelegate(self)
 	OfferManager.getInstance().setPopup(self)
+	addListenerNode()
+
+
+## addListenerNode: the shown pack, a purchase
+func addListenerNode() -> void:
+	EventBus.addListenerToNode(self, OfferNodePay.EVENT_UPDATE_PACK, updatePack)
+	EventBus.addListenerToNode(self, ShopModule.EVENT_PAY_SUCCESS_TRACKING, onPaySuccessTracking)
 
 
 func _exit_tree() -> void:
@@ -156,6 +176,10 @@ func onOfferInfoResponse(_r) -> void:
 
 func setIsAuto(v: bool) -> void:
 	_isAuto = v
+
+
+func setTrackingFromFlow(fromFlow) -> void:
+	_trackingFromFlow = fromFlow if fromFlow is String and fromFlow != "" else null
 
 
 ## setData(offer) once the layer is in the tree (OfferManager.showOffer adds it first)
@@ -174,6 +198,8 @@ func setData(offer: Offer) -> void:
 	setEXP(offer.getEXP())
 	setItems(offer.getItems())
 	setBonusPercentage(offer.getBonusPercentage())
+	if _pack == null and _nodePay.getCurrentPack():  # onEnter
+		setPaymentPack(_nodePay.getCurrentPack())
 
 
 func getID() -> int:
@@ -200,7 +226,54 @@ func setPrice(price: float) -> void:
 
 
 func getPackPrice() -> float:
-	return 0.0
+	return _pack.price if _pack else 0.0
+
+
+## OfferNodePay.EVENT_UPDATE_PACK {"pack"}
+func updatePack(d) -> void:
+	if d is Dictionary and d.get("pack") is PaymentPackageInfo:
+		setPaymentPack(d["pack"])
+
+
+func setPaymentPack(pack: PaymentPackageInfo) -> void:
+	_pack = pack
+	setOfferBuff(pack)
+
+
+## the channel's offer rate on the bonus percent, the main item and the bonus items (coupons not ported)
+func setOfferBuff(pack: PaymentPackageInfo) -> void:
+	if pack == null:
+		return
+	var channelRate := OfferData.getInstance().getChannelRate(pack.channel)
+	setBonusPercentage(ceili(_bonusPercentage * channelRate))
+	if _mainItem and _mainItem.has_meta(&"itemId"):
+		var itemId: int = _mainItem.get_meta(&"itemId")
+		var amount := ceilf(float(_mainItem.get_meta(&"originalAmount")) * channelRate)
+		var txt := GameUtils.formatTextAmountItem(itemId, amount, 13, true)
+		if _mainItem.get_meta(&"isPercent", false):
+			txt = "+" + GameUtils.formatTextAmountItem(itemId, amount, 13, false) + "%"
+		_mainItem.setString(txt)
+	for w: Control in _bonusItems:
+		if not is_instance_valid(w) or not w.has_meta(&"itemId"):
+			continue
+		var txt := w.get_node_or_null("txtAmount") as Label
+		if txt == null:
+			continue
+		var amount := _calcNewBonusItemAmount(w, channelRate)
+		txt.text = GameUtils.formatTextAmountItem(w.get_meta(&"itemId"), amount, 4, true)
+		TextUtils.fitTextWidth(txt, w.size.x - 10)
+		var ms := txt.get_minimum_size()
+		txt.size = ms
+		txt.position = Vector2(w.size.x - 10 - ms.x, w.size.y - 20 - ms.y * 0.5)
+
+
+func _calcNewBonusItemAmount(widget: Control, channelRate: float) -> float:
+	return floorf(float(widget.get_meta(&"originalAmount")) * channelRate)
+
+
+## a purchase: the offer is bought
+func onPaySuccessTracking(_d = null) -> void:
+	hide_popup()
 
 
 func setEXP(exp: float) -> void:
@@ -258,19 +331,24 @@ func _addMainItem(item: Offer.Item) -> void:
 	text.setColor(Color8(243, 255, 47))
 	text.enableOutline(Color8(110, 47, 8), 3)
 	text.fitIconHeight()
+	text.set_meta(&"itemId", itemId)
+	text.set_meta(&"originalAmount", amount)
+	text.set_meta(&"isPercent", item.getType() == OfferConstant.ITEM_TYPE.PERCENT)
 	_mainItem = text
 
 
 ## a bonus item: the box picture (when the item has no box of its own), its icon, the amount bottom-right
-func _addBonusItem(item: Offer.Item) -> void:
+func _addBonusItem(item: Offer.Item) -> Control:
 	if item == null:
-		return
+		return null
 	var pnl: Control = ui("_pnlBonusItems")
 	var w := pnl.size.x / MAX_BONUS_ITEM
 	var h := pnl.size.y
 	var widget := Control.new()
 	widget.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	widget.size = Vector2(w, h)
+	widget.set_meta(&"itemId", item.getID())
+	widget.set_meta(&"originalAmount", item.getAmount())
 	pnl.add_child(widget)
 	_bonusItems.append(widget)
 	var bg: TextureRect = null
@@ -311,6 +389,7 @@ func _addBonusItem(item: Offer.Item) -> void:
 	txt.size = ms
 	txt.position = Vector2(w - 10 - ms.x, h - 20 - ms.y * 0.5)  # anchor (1, 0.5) at (w - 10, 20) Cocos
 	txt.visible = item.getAmount() != 0
+	return widget
 
 
 ## the bonus row centred in the panel (one fifth each), 0.55 up

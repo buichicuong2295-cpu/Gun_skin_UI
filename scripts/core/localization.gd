@@ -24,6 +24,8 @@ static func setLanguage(lang_type: int) -> bool:
 	if not _assetLanguage.has(file_name):
 		var path := GC.marketPath("localizeText/" + file_name, cfg)
 		if not FileAccess.file_exists(path):
+			path = GC.marketPath("localizeText/" + file_name)  # the build market's copy (res_vn has lang_EN too)
+		if not FileAccess.file_exists(path):
 			push_error("Localization: missing %s" % path)
 			return false
 		var data = JSON.parse_string(FileAccess.get_file_as_string(path))

@@ -3,10 +3,10 @@
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="3"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/Button_Square_Green.png.tres" id="52"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-2-vn/txt_ChucMung.png.tres" id="53"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-0/other/ranking_title.png.tres" id="108"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss-ranking/endless_boss_ranking_frame_ava_1.png.tres" id="109"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/other/txt_top_.png.tres" id="110"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-0/other/txt_1.png.tres" id="111"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-0/other/ranking_title.png.tres" id="107"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss-ranking/endless_boss_ranking_frame_ava_1.png.tres" id="108"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/other/txt_top_.png.tres" id="109"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-0/other/txt_1.png.tres" id="110"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -58,56 +58,64 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_1")
 mouse_filter = 2
 
 [node name="_layoutTouch" type="Panel" parent="_layoutPopup"]
-anchor_left = 0.5018
-anchor_right = 0.5018
-anchor_top = 0.069
-anchor_bottom = 0.069
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
 offset_left = -277.22
 offset_right = 277.22
-offset_top = -0
-offset_bottom = 952.778
-pivot_offset = Vector2(277.21985, 0.0)
+offset_top = -476.389
+offset_bottom = 476.389
+pivot_offset = Vector2(277.21985, 476.3888)
 theme_override_styles/panel = SubResource("StyleBoxFlat_2")
 mouse_filter = 0
 
-[node name="_imgTitleBG" type="NinePatchRect" parent="_layoutPopup"]
-anchor_left = 0.5181
-anchor_right = 0.5181
-anchor_top = 0.0753
-anchor_bottom = 0.3183
+[node name="_imgTitleBG" type="NinePatchRect" parent="_layoutPopup/_layoutTouch"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.1468
+anchor_bottom = 0.1468
 offset_left = -294
 offset_right = 294
-offset_top = -0
-offset_bottom = -0
+offset_top = -138
+offset_bottom = 138
 pivot_offset = Vector2(294.0, 138.0)
-texture = ExtResource("108")
+texture = ExtResource("107")
+patch_margin_left = 120
+patch_margin_right = 120
+patch_margin_top = 22
+patch_margin_bottom = 22
 mouse_filter = 2
 
-[node name="_imgTitle" type="NinePatchRect" parent="_layoutPopup/_imgTitleBG"]
+[node name="_imgTitle" type="NinePatchRect" parent="_layoutPopup/_layoutTouch/_imgTitleBG"]
 anchor_left = 0.5
 anchor_right = 0.5
-anchor_top = 0.73665
-anchor_bottom = 0.90335
+anchor_top = 0.82
+anchor_bottom = 0.82
 offset_left = -95
 offset_right = 95
-offset_top = -0
-offset_bottom = -0
-pivot_offset = Vector2(95.0, 23.0)
+offset_top = -23.0046
+offset_bottom = 23.0046
+pivot_offset = Vector2(95.0, 23.0046)
 texture = ExtResource("53")
+patch_margin_left = 62
+patch_margin_right = 62
+patch_margin_top = 22
+patch_margin_bottom = 22
 mouse_filter = 2
 
-[node name="_nodeAvatar" type="Control" parent="_layoutPopup"]
+[node name="_nodeAvatar" type="Control" parent="_layoutPopup/_layoutTouch"]
 anchor_left = 0.5
 anchor_right = 0.5
-anchor_top = 0.3633
-anchor_bottom = 0.3633
+anchor_top = 0.337
+anchor_bottom = 0.337
 offset_left = 0
 offset_right = 0
 offset_top = -0
 offset_bottom = -0
 mouse_filter = 2
 
-[node name="_avatar" type="TextureRect" parent="_layoutPopup/_nodeAvatar"]
+[node name="_avatar" type="TextureRect" parent="_layoutPopup/_layoutTouch/_nodeAvatar"]
 anchor_left = 0
 anchor_right = 0
 anchor_top = 1
@@ -120,7 +128,7 @@ pivot_offset = Vector2(42.5, 42.5)
 expand_mode = 1
 mouse_filter = 2
 
-[node name="_imgAvatarFrame" type="TextureRect" parent="_layoutPopup/_nodeAvatar"]
+[node name="_imgAvatarFrame" type="TextureRect" parent="_layoutPopup/_layoutTouch/_nodeAvatar"]
 anchor_left = 0
 anchor_right = 0
 anchor_top = 1
@@ -130,15 +138,15 @@ offset_right = 49.5
 offset_top = -48.5
 offset_bottom = 54.5
 pivot_offset = Vector2(49.5, 51.5)
-texture = ExtResource("109")
+texture = ExtResource("108")
 expand_mode = 1
 mouse_filter = 2
 
-[node name="_txtUserName" type="Label" parent="_layoutPopup"]
+[node name="_txtUserName" type="Label" parent="_layoutPopup/_layoutTouch"]
 anchor_left = 0.5
 anchor_right = 0.5
-anchor_top = 0.4201
-anchor_bottom = 0.4201
+anchor_top = 0.4101
+anchor_bottom = 0.4101
 offset_left = -77.6061
 offset_right = 77.6061
 offset_top = -18
@@ -147,49 +155,51 @@ pivot_offset = Vector2(77.60615, 18.0)
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
+grow_horizontal = 2
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
 
-[node name="_imgTitleTop" type="TextureRect" parent="_layoutPopup"]
-anchor_left = 0.4429
-anchor_right = 0.4429
-anchor_top = 0.4986
-anchor_bottom = 0.4986
+[node name="_imgTitleTop" type="TextureRect" parent="_layoutPopup/_layoutTouch"]
+anchor_left = 0.4431
+anchor_right = 0.4431
+anchor_top = 0.5006
+anchor_bottom = 0.5006
 offset_left = -66
 offset_right = 66
 offset_top = -31.5
 offset_bottom = 31.5
 pivot_offset = Vector2(66.0, 31.5)
-texture = ExtResource("110")
+texture = ExtResource("109")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(1.51, 1.51)
 
-[node name="_imgTop" type="TextureRect" parent="_layoutPopup"]
-anchor_left = 0.6612
-anchor_right = 0.6612
-anchor_top = 0.4972
-anchor_bottom = 0.4972
+[node name="_imgTop" type="TextureRect" parent="_layoutPopup/_layoutTouch"]
+anchor_left = 0.6914
+anchor_right = 0.6914
+anchor_top = 0.4992
+anchor_bottom = 0.4992
 offset_left = -16.5
 offset_right = 16.5
 offset_top = -31.5
 offset_bottom = 31.5
 pivot_offset = Vector2(16.5, 31.5)
-texture = ExtResource("111")
+texture = ExtResource("110")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(1.51, 1.51)
 
-[node name="_txtRank" type="Label" parent="_layoutPopup"]
-anchor_left = 0.6768
-anchor_right = 0.6768
+[node name="_txtRank" type="Label" parent="_layoutPopup/_layoutTouch"]
+anchor_left = 0.7068
+anchor_right = 0.7068
 anchor_top = 0.4932
 anchor_bottom = 0.4932
 offset_left = -17.5
 offset_right = 17.5
 offset_top = -42
 offset_bottom = 42
-pivot_offset = Vector2(17.5, 42.0)
+pivot_offset_ratio = Vector2(0.5, 0.5)
 text = "4"
 metadata/localize_key = true
 horizontal_alignment = 1
@@ -202,27 +212,29 @@ scale = Vector2(2.25, 2.25)
 rotation = -0.00028448866775
 metadata/skew_rad = 0.000284
 
-[node name="_txtRewardTitle" type="Label" parent="_layoutPopup"]
-anchor_left = 0.4823
-anchor_right = 0.4823
-anchor_top = 0.5854
-anchor_bottom = 0.5854
+[node name="_txtRewardTitle" type="Label" parent="_layoutPopup/_layoutTouch"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5954
+anchor_bottom = 0.5954
 offset_left = -206.5
 offset_right = 206.5
 offset_top = -21
 offset_bottom = 21
-pivot_offset = Vector2(206.5, 21.0)
+pivot_offset_ratio = Vector2(0.5, 0.5)
 text = "REWARD_TILE"
 metadata/localize_key = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
+grow_horizontal = 2
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_5")
 mouse_filter = 2
 rotation = -0.00027576202150000006
 metadata/skew_rad = 0.000276
 
-[node name="_nodeRewards" type="Control" parent="_layoutPopup"]
+[node name="_nodeRewards" type="Control" parent="_layoutPopup/_layoutTouch"]
 anchor_left = 0.5
 anchor_right = 0.5
 anchor_top = 0.71
@@ -233,11 +245,11 @@ offset_top = -0
 offset_bottom = -0
 mouse_filter = 2
 
-[node name="_layoutClaim" type="Panel" parent="_layoutPopup"]
+[node name="_layoutClaim" type="Panel" parent="_layoutPopup/_layoutTouch"]
 anchor_left = 0.5
 anchor_right = 0.5
-anchor_top = 0.86
-anchor_bottom = 0.86
+anchor_top = 0.94
+anchor_bottom = 0.94
 offset_left = -92.7039
 offset_right = 92.7039
 offset_top = -36.3158
@@ -246,7 +258,7 @@ pivot_offset = Vector2(92.70385, 36.31585)
 theme_override_styles/panel = SubResource("StyleBoxFlat_6")
 mouse_filter = 0
 
-[node name="_imgClaim" type="NinePatchRect" parent="_layoutPopup/_layoutClaim"]
+[node name="_imgClaim" type="NinePatchRect" parent="_layoutPopup/_layoutTouch/_layoutClaim"]
 anchor_left = 0
 anchor_right = 1
 anchor_top = 0
@@ -257,9 +269,13 @@ offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(92.70385, 36.31585)
 texture = ExtResource("52")
+patch_margin_left = 20
+patch_margin_right = 20
+patch_margin_top = 19
+patch_margin_bottom = 19
 mouse_filter = 2
 
-[node name="_txtClaimGift" type="Label" parent="_layoutPopup/_layoutClaim/_imgClaim"]
+[node name="_txtClaimGift" type="Label" parent="_layoutPopup/_layoutTouch/_layoutClaim/_imgClaim"]
 anchor_left = 0.5
 anchor_right = 0.5
 anchor_top = 0.4394
@@ -275,5 +291,7 @@ metadata/upper_case = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
+grow_horizontal = 2
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_7")
 mouse_filter = 2

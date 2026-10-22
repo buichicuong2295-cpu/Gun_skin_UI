@@ -1,7 +1,7 @@
 ## UnlockFeatureData — ported from src/game/unlockFeature/UnlockFeatureData.js (+ CONSTANTS.FEATURE_ID, Constants.js)
 ## Level each feature unlocks at (server packet FEATURE_LEVEL_REQUIRE, pushed after login) and the per-feature
 ## red dots. JS LobbyModule.onFeatureLevelResponse is UnlockFeatureNetworkHandler here (keeps lobby_module untouched).
-## TODO(lobby session): FeatureConfig (iconFeature.js), enableRedDotByFeatureId, PopupUnlockFeature / IconUnlockFeature
+## The unlock popup is view/PopupUnlockFeature.gd. TODO(GĐ4): IconUnlockFeature (the locked icon with its level)
 class_name UnlockFeatureData
 extends RefCounted
 
@@ -152,3 +152,66 @@ const FEATURE_ICONS := {
 
 func getIconFeatureById(featureId: int) -> String:
 	return FEATURE_ICONS.get(featureId, "")
+
+
+## UnlockFeatureData.FeatureConfig[featureId].name (localization key)
+const FEATURE_NAMES := {
+	FEATURE_ID.COMMUNITY: "TXT_COMMUNITY", FEATURE_ID.EVENT: "name_feature_event",
+	FEATURE_ID.HOPE_STAR: "name_feature_hope_star", FEATURE_ID.INBOX: "inbox_title",
+	FEATURE_ID.INVENTORY: "txt_inventory", FEATURE_ID.INVITE: "txt_invite_friend",
+	FEATURE_ID.BC_GOLD: "name_feature_bc_gold", FEATURE_ID.BC_DIAMOND: "name_feature_bc_diamond",
+	FEATURE_ID.FISH_FLIP: "name_feature_fish_flip", FEATURE_ID.BINGO: "name_feature_bingo",
+	FEATURE_ID.OFFER: "name_feature_offer", FEATURE_ID.PEARL: "txt_open_clam_title",
+	FEATURE_ID.DAILY_GIFT: "daily_title", FEATURE_ID.QUEST: "quest_title", FEATURE_ID.RANKING: "name_feature_ranking",
+	FEATURE_ID.SHOP: "name_feature_shop", FEATURE_ID.EXP_100: "txt_item_double_exp",
+	FEATURE_ID.WINGS_GOLDEN: "ATW_WING", FEATURE_ID.WINGS_BAT: "TXT_ITEM_BAT_WING",
+	FEATURE_ID.WINGS_ANGEL: "txt_item_fairy_wings", FEATURE_ID.RAINBOW_BULLET: "txt_item_trail_rainbow",
+	FEATURE_ID.SUN_BULLET: "txt_item_trail_sun", FEATURE_ID.HUD_VIP: "txt_item_hud_vip",
+	FEATURE_ID.HUD_AVATAR: "name_feature_hud_avatar", FEATURE_ID.SHIELD: "txt_item_shield",
+	FEATURE_ID.AIM: "txt_item_tracker", FEATURE_ID.FREEZE: "txt_item_freeze",
+	FEATURE_ID.DOUBLE_BULLET: "txt_item_speedup", FEATURE_ID.WINGS_1: "txt_item_butterfly_wings",
+	FEATURE_ID.WINGS_2: "txt_item_bird_wings", FEATURE_ID.WINGS_3: "txt_item_dragon_wings",
+	FEATURE_ID.WHEEL: "txt_title_diamond_slot", FEATURE_ID.REBORN: "txt_reborn", FEATURE_ID.SLOT3: "txt_slot3",
+	FEATURE_ID.POKER: "poker", FEATURE_ID.ENDLESS_BOSS: "txt_endless_boss", FEATURE_ID.STREAK: "txt_streak_name",
+	FEATURE_ID.EVENT_23: "TXT_EVENT13"
+}
+
+## UnlockFeatureData.FeatureConfig[featureId].group: the lobby button the feature lives under (STREAK has none)
+const FEATURE_GROUPS := {
+	FEATURE_ID.COMMUNITY: FEATURE_ID.COMMUNITY, FEATURE_ID.EVENT: FEATURE_ID.EVENT,
+	FEATURE_ID.HOPE_STAR: FEATURE_ID.HOPE_STAR, FEATURE_ID.INBOX: FEATURE_ID.INBOX,
+	FEATURE_ID.INVENTORY: FEATURE_ID.INVENTORY, FEATURE_ID.INVITE: FEATURE_ID.INVITE,
+	FEATURE_ID.BC_GOLD: FEATURE_ID.MINIGAME, FEATURE_ID.BC_DIAMOND: FEATURE_ID.MINIGAME,
+	FEATURE_ID.FISH_FLIP: FEATURE_ID.MINIGAME, FEATURE_ID.BINGO: FEATURE_ID.MINIGAME,
+	FEATURE_ID.OFFER: FEATURE_ID.OFFER, FEATURE_ID.PEARL: FEATURE_ID.PEARL, FEATURE_ID.DAILY_GIFT: FEATURE_ID.PEARL,
+	FEATURE_ID.QUEST: FEATURE_ID.QUEST, FEATURE_ID.RANKING: FEATURE_ID.RANKING, FEATURE_ID.SHOP: FEATURE_ID.SHOP,
+	FEATURE_ID.EXP_100: FEATURE_ID.SHOP, FEATURE_ID.WINGS_GOLDEN: FEATURE_ID.SHOP,
+	FEATURE_ID.WINGS_BAT: FEATURE_ID.SHOP, FEATURE_ID.WINGS_ANGEL: FEATURE_ID.SHOP,
+	FEATURE_ID.RAINBOW_BULLET: FEATURE_ID.SHOP, FEATURE_ID.SUN_BULLET: FEATURE_ID.SHOP,
+	FEATURE_ID.HUD_VIP: FEATURE_ID.SHOP, FEATURE_ID.HUD_AVATAR: FEATURE_ID.SHOP, FEATURE_ID.SHIELD: FEATURE_ID.SHOP,
+	FEATURE_ID.AIM: FEATURE_ID.SHOP, FEATURE_ID.FREEZE: FEATURE_ID.SHOP, FEATURE_ID.DOUBLE_BULLET: FEATURE_ID.SHOP,
+	FEATURE_ID.WINGS_1: FEATURE_ID.SHOP, FEATURE_ID.WINGS_2: FEATURE_ID.SHOP, FEATURE_ID.WINGS_3: FEATURE_ID.SHOP,
+	FEATURE_ID.WHEEL: FEATURE_ID.WHEEL, FEATURE_ID.REBORN: FEATURE_ID.REBORN, FEATURE_ID.SLOT3: FEATURE_ID.SLOT3,
+	FEATURE_ID.POKER: FEATURE_ID.MINIGAME, FEATURE_ID.ENDLESS_BOSS: FEATURE_ID.MINIGAME,
+	FEATURE_ID.EVENT_23: FEATURE_ID.EVENT
+}
+
+
+func getFeatureNameById(featureId: int) -> String:
+	return FEATURE_NAMES.get(featureId, str(featureId))
+
+
+func getGroupById(featureId: int) -> int:
+	return FEATURE_GROUPS.get(featureId, -1)
+
+
+## enableRedDotByFeatureId: the red dot of the feature's lobby button (the lobby refreshes the dots it shows)
+func enableRedDotByFeatureId(featureId: int) -> void:
+	var groupId := getGroupById(featureId)
+	if groupId < 0:
+		return
+	setRedDotFeature(groupId, true)
+	var lobby := ScreenMgr.getCurrScreen()
+	if lobby == null or not lobby.has_method(&"refreshRedDotByFeature"):
+		return
+	lobby.call(&"refreshRedDotByFeature", groupId)

@@ -173,7 +173,7 @@ func onTouchEndEvent(sender: Control) -> void:
 		_btnHelp:
 			_onBtnHelpClicked()
 		_btnPlusToken:
-			PopupManager.showPopupUnavailable()  # TODO(GĐ3): ShopModule.openShop()
+			ShopModule.getInstance().openShop()
 		_btnQuickPlay:
 			_onBtnQuickPlayClicked()
 		_btnNormalPlay:

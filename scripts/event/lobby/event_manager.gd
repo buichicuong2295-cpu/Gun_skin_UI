@@ -1,7 +1,7 @@
 ## EventManager — ported from src/game/lobby/logic/EventManager.js (+ LobbyScene.getEventIcon)
 ## Which events the lobby shows (EventInfoObject = {id, time, reddot, active}), their data by id / token id.
 ## Only ported events have data here; the others return null until they are ported (they are hidden like events the
-## server has turned off). TODO: CARD_COLLECTION, LUCKY_STAR, PICK_LUCK, PROPHECY and the other events.
+## server has turned off). TODO: CARD_COLLECTION, LUCKY_STAR, PICK_LUCK and the other events.
 class_name EventManager
 extends RefCounted
 
@@ -152,6 +152,10 @@ func getEventDataById(eventId: int) -> RootEventData:
 			return Event22Data.getInstance()
 		EID.EVENT_30:
 			return Event30Manager.getInstance().getData()
+		EID.EVENT_15:
+			return Event15Data.getInstance()
+		EID.EVENT_23:
+			return Event23Manager.getInstance().getData()
 		EID.EVENT_24:
 			return Event24Manager.getInstance().getData()
 		EID.EVENT_25:
@@ -162,8 +166,14 @@ func getEventDataById(eventId: int) -> RootEventData:
 			return Event28Manager.getInstance().getData()
 		EID.EVENT_31:
 			return Event31Data.getInstance()
+		EID.EVENT_33:
+			return Event33Manager.getInstance().getData()
+		EID.EVENT_35:
+			return Event35Manager.getInstance().getData()
 		EID.EVENT_16:
 			return Event16Data.getInstance()
+		EID.PROPHECY:
+			return ProphecyManager.getInstance().getData()
 	return null
 
 
@@ -203,6 +213,10 @@ func getEventDataByTokenId(tokenId: int) -> RootEventData:
 			return Event28Manager.getInstance().getData()
 		IID.EVENT_31_TOKEN:
 			return Event31Data.getInstance()
+		IID.EVENT_33_TOKEN:
+			return Event33Manager.getInstance().getData()
+		IID.EVENT_35_TOKEN:
+			return Event35Manager.getInstance().getData()
 		IID.EVENT16_FRUIT_BASKET:
 			return Event16Data.getInstance()
 	return null
@@ -228,5 +242,5 @@ func getEventNameByToken(tokenId: int):
 		IID.EVENT_31_TOKEN: return Localization.text("TXT_EVENT31")
 		IID.EVENT_33_TOKEN, IID.EVENT_33_SUB_TOKEN: return Localization.text("TXT_EVENT33")
 		IID.EVENT16_FRUIT_BASKET: return Event16Manager.getInstance().getConfig().getEventName()
-	# TODO: EVENT_35_TOKEN (theme name key)
+		IID.EVENT_35_TOKEN: return Localization.text(Event35Data.getEventNameKey())
 	return null

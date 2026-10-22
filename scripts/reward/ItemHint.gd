@@ -44,9 +44,16 @@ func _initCCS() -> void:
 	_imgArrow = ui("_imgArrow")
 	_txtItemName = ui("_txtItemName")
 	_txtDescription = ui("_txtDescription")
+	# top anchors, same place: out of the tree the texts' parent (_layoutInnerContent, = _layoutContent) has no size
+	# yet, so their bottom-anchored offsets move down by the content height (fixed by _layoutContent's offsets)
+	var contentH := _layoutContent.size.y
 	for n in [_txtItemName, _txtDescription]:
+		var top: float = n.offset_top + n.anchor_top * contentH
+		var h: float = n.offset_bottom - n.offset_top
 		n.anchor_top = 0
 		n.anchor_bottom = 0
+		n.offset_top = top
+		n.offset_bottom = top + h
 	_layoutContent.anchor_top = 0
 	_layoutContent.anchor_bottom = 0
 	_layoutContent.set_meta(&"_originSize", _layoutContent.size)

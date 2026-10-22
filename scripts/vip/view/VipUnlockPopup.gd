@@ -40,8 +40,9 @@ func _initRichText() -> void:
 		# CustomRichText.create("", (popup width x 0.9, 40), default font, 24) at the label's place
 		var w := (ui("_imgPopup") as Control).size.x * 0.9
 		var l := lbl as Label
-		l.offset_left -= (w - l.size.x) * 0.5
-		l.offset_right += (w - l.size.x) * 0.5
+		var grow := (w - l.size.x) * 0.5  # once: l.size follows offset_left
+		l.offset_left -= grow
+		l.offset_right += grow
 		_txtNote = CustomRichText.createFromText(l)
 	else:
 		_txtNote = lbl

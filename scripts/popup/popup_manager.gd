@@ -53,7 +53,7 @@ static func showPopupUnavailable() -> void:
 	inform(Localization.text("not_yet_available"), Emoticon.random(Emoticon.GROUP_NEGATIVE))
 
 
-## TODO(GĐ3): ok -> PopupRuleManager.popupBankruptFromUserAction (shop / bankrupt offers)
+## ok ("buy more") -> the buy popups (PopupRuleManager.popupBankruptFromUserAction, no out-of-gold popup again)
 static func showPopupOutOfGold(extra_callback: Callable = Callable()) -> void:
 	var parent := getParentForPopup()
 	if parent == null or parent.has_node("popup_out_of_gold"):
@@ -67,10 +67,13 @@ static func showPopupOutOfGold(extra_callback: Callable = Callable()) -> void:
 	popup.setButtonText(Localization.text("TXT_BUY_MORE"))
 	popup.setOkFunc(func():
 		if extra_callback.is_valid():
-			extra_callback.call())
+			extra_callback.call()
+		PopupRuleManager.clearSession()
+		PopupRuleManager.setResourceId(ItemConstants.ITEM_ID.GOLD)
+		PopupRuleManager.popupBankruptFromUserAction(true))
 
 
-## TODO(GĐ3): yes -> PopupRuleManager.popupBankruptFromUserAction (shop / bankrupt offers)
+## yes ("buy more") -> the buy popups (PopupRuleManager.popupBankruptFromUserAction, the gem as the resource)
 static func showPopupOutOfGem(extra_callback: Callable = Callable()) -> void:
 	var parent := getParentForPopup()
 	if parent == null or parent.has_node("popup_out_of_gem"):
@@ -84,7 +87,10 @@ static func showPopupOutOfGem(extra_callback: Callable = Callable()) -> void:
 	popup.setStringYes(Localization.text("TXT_BUY_MORE"))
 	popup.setYesFunc(func():
 		if extra_callback.is_valid():
-			extra_callback.call())
+			extra_callback.call()
+		PopupRuleManager.clearSession()
+		PopupRuleManager.setResourceId(ItemConstants.ITEM_ID.GEM)
+		PopupRuleManager.popupBankruptFromUserAction(true))
 	popup.setStringNo(Localization.text("TXT_SHOOT_FISH"))
 	popup.setNoFunc(func(): RoomModule.getInstance().checkGoToFreemode())
 

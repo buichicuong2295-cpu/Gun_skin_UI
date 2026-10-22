@@ -73,12 +73,12 @@ func clearOnLogin() -> void:
 
 
 ## resetSessionData: before entering free mode or login
-## TODO(GĐ3): PopupRuleManager.clearSession (POPUP_BANKRUPT_INDEX reset) with the bankrupt offers rotation
 func resetSessionData() -> void:
 	_caughtFish = []
 	_collectedItems = []
 	_achievementFinished = []
 	_activatingBuffs = {}
+	PopupRuleManager.clearSession()
 
 
 func getCaughtFish(id: int) -> Variant:

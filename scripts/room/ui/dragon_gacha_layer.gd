@@ -54,8 +54,8 @@ func _init() -> void:
 	_frame2 = ui("_frame2")
 	_aura = ui("_aura")
 	_auraMove = ui("_auraMove")
-	_aura.z_index = 1
-	_auraMove.z_index = 1
+	CCZOrder.setLocalZOrder(_aura, 1)
+	CCZOrder.setLocalZOrder(_auraMove, 1)
 	# cc.ParticleSun at the moving aura's (0, 0): life 0.2 +- 0.15, speed 20 +- 5, size 150, fire.png
 	var sun := CCParticleSystem.createSun()
 	sun.name = "particle"
@@ -74,8 +74,7 @@ func _init() -> void:
 		c.syncAllChild(Res.DragonGachaChooseCCS)
 		c.position = _center(t)
 		c.visible = false
-		c.z_index = 2
-		_frame1.add_child(c)
+		CCZOrder.addChild(_frame1, c, 2)
 		_chooses.append(c)
 	visible = false
 
@@ -166,8 +165,7 @@ func _showSpine() -> void:
 		if _spine:
 			_spine.name = "spine"
 			_spine.scale = Vector2.ONE * 0.7
-			_frame1.add_child(_spine)
-			_frame1.move_child(_spine, 0)
+			CCZOrder.addChild(_frame1, _spine, 0)  # addChild(spine, 0): over the labels, under the auras (1) / chooses (2)
 			_spine.animation_completed.connect(func(_s, _st, e):
 				var a = e.get_animation() if e else null
 				if a == null or a.get_name() == "start2":

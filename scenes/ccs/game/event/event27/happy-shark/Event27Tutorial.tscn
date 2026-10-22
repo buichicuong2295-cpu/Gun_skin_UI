@@ -83,7 +83,7 @@ pivot_offset = Vector2(130.665, 56.513000000000005)
 texture = ExtResource("773")
 expand_mode = 1
 mouse_filter = 2
-scale = Vector2(1, -1)
+flip_v = true
 
 [node name="_txtCallout01" type="Label" parent="_layoutMain/_nodeCallout01"]
 anchor_left = 0
@@ -170,7 +170,8 @@ pivot_offset = Vector2(130.665, 56.513000000000005)
 texture = ExtResource("773")
 expand_mode = 1
 mouse_filter = 2
-scale = Vector2(-1, -1)
+flip_h = true
+flip_v = true
 
 [node name="_txtCallout03" type="Label" parent="_layoutMain/_nodeCallout03"]
 anchor_left = 0

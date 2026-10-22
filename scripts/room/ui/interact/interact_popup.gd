@@ -52,6 +52,7 @@ func _init() -> void:
 	syncAllChild(CCS)
 	_layoutRoot = ui("_layoutRoot")
 	_layoutRoot.mouse_filter = Control.MOUSE_FILTER_STOP  # enableTouched(_imgPopup, swallow)
+	(ui("_imgPopup") as Control).mouse_filter = Control.MOUSE_FILTER_STOP  # the frame overhangs _layoutRoot
 	_imgAvatar = ui("_imgAvatar")
 	_txtUserName = ui("_txtUserName")
 	_txtUserLevel = ui("_txtUserLevel")
@@ -78,8 +79,8 @@ func _init() -> void:
 	_profileTab.setHintDelegate(self)
 	_profileTab.position = Vector2(_pnlTab.size.x * 0.5, 0)  # (50 %, top) Cocos
 	_itemRow = InteractItemRow.new()
-	_pnlInteractItems.add_child(_itemRow)
-	_pnlLockItems.z_index = 1
+	CCZOrder.addChild(_pnlInteractItems, _itemRow, 0)  # Z_ORDER.ITEM_ROW
+	CCZOrder.setLocalZOrder(_pnlLockItems, 1)  # Z_ORDER.LOCK_ITEMS: over the row (draw + picks follow the tree order)
 	_pnlLockItems.mouse_filter = Control.MOUSE_FILTER_STOP
 	_pnlLockItems.visible = false
 	for i in MAX_USERS:
@@ -229,9 +230,10 @@ func _updateAvatar(info: Dictionary) -> void:
 	_avatar.name = "_avatar"
 	_avatar.position = _imgAvatar.size * 0.5
 	_avatar.adaptWithSize(_imgAvatar.size.x, _imgAvatar.size.y)
-	_avatar.z_index = 1
-	_imgAvatar.add_child(_avatar)
+	CCZOrder.addChild(_imgAvatar, _avatar, 1)
 	_txtUserName.text = LobbyLayer.getDisplayName(info)
+	_txtUserName.set_meta(&"_defaultFontSize", 26)  # setFontSize(26), the size fitTextWidth starts from
+	MeowUtils.formatName(_txtUserName, 200)
 	_txtUserLevel.text = "Lv. " + str(info.get("level", 0))
 
 
@@ -403,7 +405,7 @@ class InteractItemRow extends Control:
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 		for it in LobbyModule.getInstance()._listGameItems:
 			var id := int(it.get("itemId", 0))
-			if id in HIDDEN or not ItemsManager.getInstance().checkItemCategory(id, ItemConstants.CATEGORY.INTERACT):
+			if id in HIDDEN:
 				continue
 			var item := InteractItem.new()
 			item.initItem(id, float(it.get("prizeByChannel", 0)))
@@ -470,9 +472,8 @@ class InteractItem extends BaseNode:
 		_txtPrice = TextWithIcon.createIconFirst("", "common_small_gold.png", 24, Utility.getDefaultFont())
 		_txtPrice.setIconScale(0.65)
 		_txtPrice.enableOutline(Color("#1A1A1A"), 1)
-		bg.add_child(_txtPrice)
+		CCZOrder.addChild(bg, _txtPrice, 1)
 		_txtPrice.position = Vector2(bg.size.x * 0.5, bg.size.y - 17)
-		_txtPrice.z_index = 1
 		showItemQuantity(false)
 
 
@@ -490,6 +491,12 @@ class InteractItem extends BaseNode:
 			ItemConstants.ITEM_ID.LIXI: "lucky_money_icon_freemode.png"}
 		Utility.reloadImageTexture(ui("_imgItem"), frames.get(id, ItemUtils.getItemImage(id)))
 		updateQuantity(_quantity)
+		# _refresh: the free rose restarts its countdown each time the popup opens
+		if itemId == ItemConstants.ITEM_ID.ROSE and _roseBonusAtServer > 0:
+			stopCountdownUpdateRoseAmount()
+			startCountdownAddRoseAmount(_roseBonusAtServer)
+			showItemQuantity(true)
+			updateQuantity(_quantity)
 
 	func updateQuantity(q: int) -> void:
 		_quantity = maxi(q, 0)
@@ -506,9 +513,11 @@ class InteractItem extends BaseNode:
 	# ── the free rose: +1 every TIME_TO_ADD_ROSE s (server time) up to MAX_ROSE_AMOUNT, the bar fills meanwhile
 	const TIME_TO_ADD_ROSE := 60.0
 	var _roseBonusAt := 0.0  # ms, server time of the next rose
+	var _roseBonusAtServer := 0.0  # s, the last rose given (restarts the countdown in initItem)
 	var _roseCounting := false  # only the free rose counts (startCountdownAddRoseAmount)
 
 	func startCountdownAddRoseAmount(roseBonusAt: float) -> void:
+		_roseBonusAtServer = roseBonusAt
 		_roseBonusAt = roseBonusAt * 1000 + TIME_TO_ADD_ROSE * 1000
 		_roseCounting = _quantity < MAX_ROSE_AMOUNT
 
@@ -525,6 +534,7 @@ class InteractItem extends BaseNode:
 		if remain <= 0:
 			remain = TIME_TO_ADD_ROSE * 1000
 			_roseBonusAt += TIME_TO_ADD_ROSE * 1000
+			_roseBonusAtServer = (_roseBonusAt - TIME_TO_ADD_ROSE * 1000) / 1000
 			updateQuantity(_quantity + 1)
 			if _quantity >= MAX_ROSE_AMOUNT:
 				stopCountdownUpdateRoseAmount()
@@ -559,7 +569,9 @@ class InteractItem extends BaseNode:
 			scale = Vector2.ONE * _baseScale * TOUCH_SCALE
 		else:
 			scale = Vector2.ONE * _baseScale
-			sendItem()
+			var bg: Control = ui("_imgBg")
+			if Rect2(Vector2.ZERO, bg.size).has_point(bg.get_local_mouse_position()):  # TOUCH_CANCELED: no send
+				sendItem()
 
 	## sendItem: owned ones first; else pay in gold (a toast when my gold is short); the rose is only owned
 	func sendItem() -> void:
@@ -574,11 +586,12 @@ class InteractItem extends BaseNode:
 			if _isEventItem():
 				_onCountdownUsing()
 		elif itemId == ItemConstants.ITEM_ID.ROSE:
-			RoomScene.instance.toastNotifyMess(Localization.text("notice_not_enought_item").replace("@item@", Localization.text("txt_item_rose")))
+			NotificationLayer.getInstance().notifyBot(Localization.text("notice_not_enought_item").replace("@item@", Localization.text("txt_item_rose")))
 		else:
 			var my := RoomScene.instance.myGun
 			if my and my.userInfo and my.userInfo["gold"] < _goldSend:
-				RoomScene.instance.toastNotifyMess(Localization.text("notice_not_enought_gold"))
+				if ScreenMgr.isInFreemodeScreen():
+					NotificationLayer.getInstance().notifyBot(Localization.text("notice_not_enought_gold"))
 			else:
 				rm.cmdSendIngameUseItem(target, itemId)
 
@@ -600,8 +613,7 @@ func _getHint() -> ItemHint:
 	if _hint == null or not is_instance_valid(_hint):
 		_hint = ItemHint.create()
 		_hint.visible = false
-		_hint.z_index = 20  # Z_ORDER.HINT
-		add_child(_hint)
+		CCZOrder.addChild(self, _hint, 20)  # Z_ORDER.HINT
 	return _hint
 
 

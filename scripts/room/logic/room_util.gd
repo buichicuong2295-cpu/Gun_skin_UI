@@ -109,3 +109,41 @@ static func getGunAuraBySupermode(id: int) -> String:
 	if id == 2:
 		return "Gun_Buff_1_0.png"
 	return ""
+
+
+## Utility.toMoneyString: 25000 -> "25K", 12500 -> "12.5K", 1500000 -> "1.5M" (toFixed(3) then the JS replaces;
+## each String.replace of the JS changes the first match only)
+static func toMoneyString(num: float) -> String:
+	var neg := num < 0
+	var n := absf(num)
+	var suffix := ""
+	var s := ""
+	if n >= 1000000000:
+		suffix = "B"
+		s = "%.3f" % (n / 1000000000.0)
+	elif n >= 1000000:
+		suffix = "M"
+		s = "%.3f" % (n / 1000000.0)
+	elif n >= 1000:
+		suffix = "K"
+		s = "%.3f" % (n / 1000.0)
+	else:
+		s = str(int(n)) if n == floorf(n) else str(n)
+	s = _replaceFirst(_replaceFirst(_replaceFirst(s, ".000", suffix), ".00", suffix), ".0", suffix)
+	var dot := s.find(".")
+	if dot > 0:
+		var buff := s.substr(dot + 1)
+		if buff.length() > 2 and buff[2] == "0":
+			s = s.substr(0, dot + 1) + buff.replace("0", "") + suffix
+		else:
+			s = _replaceFirst(s, ".", suffix)
+			if s.ends_with("00"):
+				s = s.substr(0, s.length() - 2)
+			if s.ends_with("0"):
+				s = s.substr(0, s.length() - 1)
+	return ("-" if neg else "") + s
+
+
+static func _replaceFirst(s: String, what: String, by: String) -> String:
+	var i := s.find(what)
+	return s if i < 0 else s.substr(0, i) + by + s.substr(i + what.length())

@@ -17,7 +17,9 @@ func _ready() -> void:
 			InviteFriendToBoardModule.getInstance(), StreakManager.getInstance().getNetworkHandler(),
 			VipNetworkHandler.getInstance(), LuckyStarNetworkHandler.getInstance(), WheelNetworkHandler.getInstance(),
 			GiftVoucherManager.getInstance().getNetwork(), BlindBoxManager.getInstance().getNetwork(),
-			RankingNewModule.getInstance().getNetwork(), SurveyManager.getInstance().getNetwork()]:
+			RankingNewModule.getInstance().getNetwork(), SurveyManager.getInstance().getNetwork(),
+			ShopModule.getInstance(), ReplaceItemsManager.getInstance().getNetwork(),
+			GuildManager.getInstance().getNetwork()]:
 		Net.addHandler(h)
 	# mini-game session: broadcast, unlock feature levels, mini-games
 	for h in [BroadcastNetworkManager.getInstance(), UnlockFeatureNetworkHandler.getInstance(),
@@ -34,7 +36,9 @@ func _ready() -> void:
 			Event22NetworkHandler.getInstance(), Event30Manager.getInstance().getNetwork(),
 			Event31NetworkHandler.getInstance(), Event28Manager.getInstance().getNetwork(),
 			Event24Manager.getInstance().getNetworkHandler(), Event25Manager.getInstance().getNetworkHandler(),
-			Event27Manager.getInstance().getNetwork()]:
+			Event27Manager.getInstance().getNetwork(), Event33Manager.getInstance().getNetwork(),
+			Event35Manager.getInstance().getNetwork(), Event23Manager.getInstance().getNetworkHandler(),
+			Event15Manager.getInstance().getNetwork(), ProphecyManager.getInstance().getNetwork()]:
 		Net.addHandler(h)
 	ScreenMgr.registerScreen(ScreenMgr.SCREEN_ID.EVENT_27, func(): return Event27Layer.new())
 	ScreenMgr.registerScreen(ScreenMgr.SCREEN_ID.EVENT_28, func(): return Event28Layer.new())
@@ -44,6 +48,11 @@ func _ready() -> void:
 	Net.addHandler(ItemsNetworkHandler.getInstance())
 	Net.addHandler(Event16NetworkHandler.getInstance())  # the festival fruits event (room drops)
 	Net.addHandler(OfferNetworkManager.getInstance())  # OFFER_INFO (offer icons in the lobby / room, bankrupt offers)
+	Net.addHandler(InviteFriendModule.getInstance())  # H5_INVITATION_* (lobby community submenu, invite friends)
+	Net.addHandler(RecommendUpdateNetworkHandler.getInstance())  # RECOMMEND_UPDATE (lobby first-enter popup)
+	Net.addHandler(CheatModule.getInstance().getHandler())  # CHEAT_SUCCESSFUL (dev cheats, non-live)
+	if get_parent() == get_tree().root:  # the real game (not under a test runner): the floating dev button
+		CheatModule.getInstance().initAssistiveTouch(get_tree())
 	LoginManager.getInstance()
 
 	ScreenMgr.registerScreen(ScreenMgr.SCREEN_ID.LOGIN, func(): return LoginScene.new())

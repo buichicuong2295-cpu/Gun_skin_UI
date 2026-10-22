@@ -32,11 +32,7 @@ func playAnimShock(userId: int) -> void:
 		sp.get_animation_state().set_animation("catch", false, 0)
 	var t := create_tween()
 	t.tween_interval(0.8)
-	t.tween_callback(func():
-		isDead = true
-		isMovingDone = true
-		if sp:
-			sp.get_animation_state().set_animation("idle", true, 0)
+	t.tween_callback(func():  # JS order: the callback (performEffectCatch, which skips a dead fish) first, then isDead
 		if callback.is_valid():
 			var cb := callback
 			callback = Callable()
@@ -44,7 +40,11 @@ func playAnimShock(userId: int) -> void:
 		else:
 			var f := create_tween()
 			f.tween_property(self, "modulate:a", 0.0, 0.25)
-			f.tween_callback(queue_free))
+			f.tween_callback(queue_free)
+		isDead = true
+		isMovingDone = true
+		if sp:
+			sp.get_animation_state().set_animation("idle", true, 0))
 	doEffectShake()
 	Sound.playSoundEffect(SoundEffects.shock)
 	if room:

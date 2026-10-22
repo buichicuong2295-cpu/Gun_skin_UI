@@ -1,6 +1,6 @@
 ## Event24Popups — the Event24 small popups (src/game/event/event24/view/): RewardPopup (milestone gifts, with the
 ## pass gifts to buy when the pass is locked), BuyPassPopup, UnlockPassPopup, ActionRewardPopup (claim-all layer).
-## TODO(GĐ3): CUSTOM_EVENT.ON_PAY_SUCCESS (shop) closes the reward / buy popups.
+## A purchase (ShopModule ON_PAY_SUCCESS) closes the reward / buy popups.
 class_name Event24Popups
 extends RefCounted
 
@@ -39,6 +39,7 @@ class RewardPopup extends PopupBehavior:
 		super()
 		set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		syncAllChild(Ccs.Event24RewardPopup)
+		EventBus.addListenerToNode(self, ShopModule.EVENT_PAY_SUCCESS, func(_d = null): hide_popup())  # ON_PAY_SUCCESS
 		_initBgr()
 		Event24Popups._remindText(ui("_txtRemindBuyTicket"))
 
@@ -93,6 +94,7 @@ class BuyPassPopup extends PopupBehavior:
 		super()
 		set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		syncAllChild(Ccs.Event24BuyPassPopup)
+		EventBus.addListenerToNode(self, ShopModule.EVENT_PAY_SUCCESS, func(_d = null): hide_popup())  # ON_PAY_SUCCESS
 		_btnClose = ui("_btnClose")
 		_initBgr()
 		Event24Popups._remindText(ui("_txtRemindBuyTicket"))

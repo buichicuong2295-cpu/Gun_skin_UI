@@ -51,10 +51,12 @@ func run() -> int:
 	ScreenMgr.registerScreen(ScreenMgr.SCREEN_ID.LOGIN, func():
 		var c := Control.new()
 		c.name = "LoginScreen"
+		c.set_anchors_preset(Control.PRESET_FULL_RECT)  # a screen fills the window (popups centre on it)
 		return c)
 	ScreenMgr.registerScreen(ScreenMgr.SCREEN_ID.LOBBY, func():
 		var c := Control.new()
 		c.name = "LobbyScreen"
+		c.set_anchors_preset(Control.PRESET_FULL_RECT)  # a screen fills the window (popups centre on it)
 		return c)
 	var entered := [false]
 	ScreenMgr.viewScreenById(ScreenMgr.SCREEN_ID.LOGIN, func(): entered[0] = true)

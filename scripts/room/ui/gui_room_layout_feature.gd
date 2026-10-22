@@ -37,8 +37,15 @@ func _init() -> void:
 	_layoutItems = ui("_layoutItems")
 	_layoutToggle = ui("_layoutToggle")
 	_imgArrow = ui("_imgArrow")
+	# top-left anchors for layoutNodes, keeping the layout's rect (its parent has no size before the tree: the rect
+	# from the inner panel's fixed size)
+	var innerSize := _layoutInner.size
+	var itemsPos := Vector2(_layoutItems.anchor_left, _layoutItems.anchor_top) * innerSize
+	var itemsEnd := Vector2(_layoutItems.anchor_right, _layoutItems.anchor_bottom) * innerSize
 	_layoutItems.set_anchors_preset(Control.PRESET_TOP_LEFT)
-	_layoutInner.mouse_filter = Control.MOUSE_FILTER_STOP
+	_layoutItems.position = itemsPos
+	_layoutItems.size = itemsEnd - itemsPos
+	_layoutInner.mouse_filter = Control.MOUSE_FILTER_IGNORE  # setTouchEnabled(false): taps between icons go through
 	_layoutToggle.mouse_filter = Control.MOUSE_FILTER_STOP
 	_layoutToggle.gui_input.connect(func(e): if InteractPopup._isClick(e): _toggleVisible(true))
 

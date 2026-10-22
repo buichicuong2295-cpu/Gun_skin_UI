@@ -286,13 +286,9 @@ offset = Vector2(0, -223.5)
 texture = ExtResource("2764")
 
 [node name="_imgContentBG" type="TextureRect" parent="Bao_04_2"]
-anchor_left = 0.5
-anchor_right = 0.5
-anchor_top = 0
-anchor_bottom = 0
-offset_left = -473
-offset_right = 0
+offset_left = -236.5
 offset_top = -447
+offset_right = 236.5
 offset_bottom = 0
 pivot_offset = Vector2(236.5, 0.0)
 texture = ExtResource("2764")
@@ -314,6 +310,8 @@ horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
 autowrap_mode = 3
+grow_vertical = 1
+grow_horizontal = 2
 label_settings = SubResource("LabelSettings_1")
 mouse_filter = 2
 

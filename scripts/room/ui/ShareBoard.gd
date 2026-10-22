@@ -129,11 +129,11 @@ func _buildNode(n: Dictionary, parent: Control, parent_h: float) -> Control:
 	c.rotation_degrees = n.get("rotation", 0)
 	c.visible = n.get("visible", true)
 	c.modulate.a = n.get("opacity", 255) / 255.0
-	c.z_index = clampi(int(n.get("z", 0)), -10, 10)
 	if n.get("role", "") != "":
 		_roles[n["role"]] = c
 		c.name = n["role"]
-	parent.add_child(c)
+	# the json children are in the Cocos arrival order with their local z (glow -3, avatar -1, title 2...)
+	CCZOrder.addChild(parent, c, int(n.get("z", 0)))
 	if kind == "avatar":
 		# new Avatar("", getAvatarType()) + setBorderVisible + adaptWithSize(w, h), centred on the node
 		c.size = Vector2.ZERO
@@ -184,6 +184,17 @@ func setUserName(user_name: String) -> void:
 		_setLabelText(t, user_name)
 
 
+## the reward Label inside the TextWithIcon _textReward (null for a layout board / none)
+func rewardLabel() -> Label:
+	var node: Control = _roles.get("_textReward")
+	if node == null or node is Label:
+		return null
+	for ch in node.get_children():
+		if ch is Label:
+			return ch
+	return null
+
+
 ## setReward: formatNumber(reward, maxChar, true), font shrinks so the text + icon fits rewardMaxWidth
 func setReward(reward: float) -> void:
 	_reward = reward
@@ -191,10 +202,15 @@ func setReward(reward: float) -> void:
 	if node is Label:  # a layout board: the reward label keeps its box (centred, next to its gold icon)
 		(node as Label).text = MeowUtils.formatNumber(reward, int(_layout.get("rewardMaxChar", 17)), true)
 		return
-	if node == null or node.get_child_count() < 1:
+	var text := rewardLabel()
+	if text == null:
 		return
-	var text := node.get_child(0) as Label
-	var icon := node.get_child(1) as Control if node.get_child_count() > 1 else null
+	# TextWithIcon: _text (z 0), _icon (z 1); a festival "background" (z -1) is sorted before them
+	var icon: Control = null
+	for ch in node.get_children():
+		if ch != text and ch is Control and CCZOrder.getLocalZOrder(ch) >= 0:
+			icon = ch
+			break
 	var maxFont: int = _layout.get("rewardFontSize", 25)
 	Utility._settings(text).font_size = maxFont
 	text.text = MeowUtils.formatNumber(reward, int(_layout.get("rewardMaxChar", 17)), true)
@@ -283,6 +299,7 @@ func hide_board() -> void:
 # ──────────────────────── Bonus percent (buff items) ────────────────────────
 
 var _bonusWidget: BoardBonusWidget = null
+const BONUS_Z3_BOARDS := ["FrogBoard", "WhealthFishBoard", "DragonBossBoard", "OctopusMermaidBoard"]
 var _nodeHighlightGold: BoardBonusWidget.HighlightGold = null
 
 
@@ -294,8 +311,8 @@ func setBonusPercent(percent: float, fishType: int = 0) -> void:
 	if buffId == ItemConstants.ITEM_ID.BUFF_DRAGON_PRIZE:
 		buffId = ItemConstants.ITEM_ID.BUFF_DRAGON_PRIZE2
 	_bonusWidget = BoardBonusWidget.new()
-	_board.add_child(_bonusWidget)
-	_bonusWidget.z_index = 1
+	# _addBonusWidget: _board.addChild(widget, 1); these boards setLocalZOrder(3) in their ctor
+	CCZOrder.addChild(_board, _bonusWidget, 3 if boardClass in BONUS_Z3_BOARDS else 1)
 	var init := _board.find_child("_bonusPosInit", true, false) as Control
 	var final := _board.find_child("_bonusPosFinal", true, false) as Control
 	_bonusWidget.position = init.position if init else Vector2(_board.size.x * 0.5, _board.size.y * 0.85)
@@ -308,8 +325,7 @@ func setBonusPercent(percent: float, fishType: int = 0) -> void:
 		return
 	_nodeHighlightGold = BoardBonusWidget.HighlightGold.new()
 	_nodeHighlightGold.setMaxChar(int(_layout.get("rewardMaxChar", 17)))
-	text.get_parent().add_child(_nodeHighlightGold)
-	_nodeHighlightGold.z_index = 1
+	CCZOrder.addChild(text.get_parent(), _nodeHighlightGold, 1)
 	_nodeHighlightGold.position = text.position + (text.size * 0.5 if text is Label else text.pivot_offset)
 	text.visible = false
 	_nodeHighlightGold.setData(_reward, percent)
@@ -435,7 +451,7 @@ func _addFruitSprite(drop: RewardItemData) -> void:
 	var amount := Utility.createText("x" + MeowUtils.formatNumber(drop.getAmount(), 9, true), 40)
 	amount.position = Vector2(-amount.get_minimum_size().x * 0.5, 50 - amount.get_minimum_size().y * 0.5)  # setDy(50)
 	node.add_child(amount)
-	_board.add_child(node)
+	CCZOrder.addChild(_board, node, 0)  # _board.addChild(_imgFruit): z 0, under the title / name / reward (z 1, 2)
 	var tr: Control = _roles.get("_textReward")
 	var y := -50.0
 	match Event16Manager.getInstance().getTheme():

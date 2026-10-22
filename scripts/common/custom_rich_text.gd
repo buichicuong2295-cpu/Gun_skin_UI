@@ -60,6 +60,7 @@ static func createFromText(text_node: Label, replace_origin: bool = true) -> Cus
 	rt.offset_top = text_node.offset_top
 	rt.offset_bottom = text_node.offset_bottom
 	rt.pivot_offset = text_node.pivot_offset
+	rt.pivot_offset_ratio = text_node.pivot_offset_ratio  # a turned / scaled Text's anchor (csd2tscn)
 	rt.scale = text_node.scale
 	rt.rotation = text_node.rotation
 	rt.visible = text_node.visible

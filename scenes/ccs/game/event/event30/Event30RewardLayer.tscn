@@ -2,14 +2,14 @@
 
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_green.png.tres" id="1"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
-[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/btn_inventory.png.tres" id="238"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30/event30_popup_gift.png.tres" id="1560"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30/event30_glow.png.tres" id="1561"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30/event30_ribbon_congratulation_2.png.tres" id="1562"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
-font = ExtResource("9")
+font = ExtResource("2")
 font_size = 38
 font_color = Color(1, 1, 0, 1)
 outline_size = 6
@@ -137,8 +137,8 @@ offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(0.0, 68.75105)
 clip_contents = true
-horizontal_scroll_mode = 1
-vertical_scroll_mode = 0
+horizontal_scroll_mode = 3
+vertical_scroll_mode = 3
 mouse_filter = 0
 
 [node name="_spineParticle" type="Control" parent="_imgPopup"]

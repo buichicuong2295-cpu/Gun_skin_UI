@@ -33,7 +33,9 @@ func run() -> int:
 	z.userList = [{"userId": 1, "seat": RoomUtil.CHAIR.BOTTOM_LEFT, "gold": 50000, "gunPower": 1, "level": 12}]
 	room.onZoneInfo(z)
 	var fl := room.getFeatureLayout()
-	_check("the room's quest icon first", fl != null and room.iconQuest != null and fl.getNodes()[0] == room.iconQuest)
+	# _initComponentsLayoutLeft order (JS): the offer container first, then the event icons, then the quest icon
+	_check("offer container first, then the quest icon", fl != null and room.iconQuest != null
+		and fl.getNodes()[0] == room._offerIconContainer and fl.getNodes().has(room.iconQuest))
 	var offer := TallIcon.new()
 	offer.texture = ResMgr.getFrame("offer_icon_002.png")
 	offer.scale = Vector2.ONE * 0.6

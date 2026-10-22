@@ -42,7 +42,29 @@ func onGameMessage(id: int, data: PackedByteArray) -> bool:
 		PacketId.EXPIRED_ITEMS_INFO:
 			onExpiredItemsInfo(InPacket.new(data))
 			return true
+		PacketId.REFUND_WARNING:
+			onRefundWarning(InPacket.new(data))
+			return true
+		PacketId.PROFILE_DAILY_ONLINE:
+			var p := InPacket.new(data)
+			updateDailyTime(p.getInt(), p.getInt())
+			return true
+		ProtoCmd.POPUP_BANKRUPT_IDS:
+			onBankruptPopup(Proto.decode("popup.ResponsePopupBankruptIDs", InPacket.new(data).getFlatBuffer()))
+			return true
 	return false
+
+
+## sendGetBankruptPopupInfo (login): the bankrupt popup ids / count -> PopupRuleManager
+func sendGetBankruptPopupInfo() -> void:
+	sendProtobuf(ProtoCmd.POPUP_BANKRUPT_IDS)
+
+
+## onBankruptPopup (popup.ResponsePopupBankruptIDs): ids (PopupID), unitShowCnt, popupBankruptTestType
+func onBankruptPopup(r: Dictionary) -> void:
+	PopupRuleManager.setMaxCnt(int(r.get("unitShowCnt", 0)))
+	PopupRuleManager.setPopupBankruptIds(r.get("ids", []) if r.get("ids") else [])
+	PopupRuleManager.setPopupBankruptTestType(str(r.get("popupBankruptTestType", "")))
 
 
 ## onConstantsResponse2 (protobuf CONSTANTS): the pinball's gems per shot / min gold / min gems, web pay, build
@@ -64,6 +86,23 @@ func onExpiredItemsInfo(p: InPacket) -> void:
 	for i in n:
 		ids.append(p.getInt())
 	_data["expiredItemIds"] = ids
+
+
+## DataLobbyModule.updateDailyTime(limitTime, onlineTime) (minutes; PROFILE_DAILY_ONLINE): the lobby's playing-time limit
+func updateDailyTime(limitTime: int, onlineTime: int) -> void:
+	_data["limitTime"] = limitTime
+	_data["onlineTime"] = onlineTime
+	_data["timeServerResponse"] = Time.get_ticks_msec()
+
+
+## onRefundWarning (RefundWarningResponse: a string): the warning the lobby shows on the next first enter
+func onRefundWarning(p: InPacket) -> void:
+	_data["warningMessage"] = p.getString()
+
+
+## DataLobbyModule: the lobby constants (evtWheelTicket / WheelGold / WheelTicket, directWebPay, ...)
+func getData() -> Dictionary:
+	return _data
 
 
 func getExpiredItemIds() -> Array:
@@ -151,7 +190,8 @@ func cmdReceiveUserInfo(cmd: CmdLobbyGetUserInfo) -> void:
 	callDelegates(&"onUserInfo", myUserInfo)
 	EventBus.dispatchCustomEvent(CustomEvent.PROFILE_UPDATED, myUserInfo)
 	if ScreenMgr.getCurScreenId() == ScreenMgr.SCREEN_ID.LOGIN:
-		ScreenMgr.viewScreenById(ScreenMgr.SCREEN_ID.LOBBY)
+		if not TutorialManager.getInstance().checkNewAccount():  # _checkNewAccount: a new account -> the tutorial room
+			ScreenMgr.viewScreenById(ScreenMgr.SCREEN_ID.LOBBY)
 
 
 func sendUpdateProfileUserInfo() -> void:

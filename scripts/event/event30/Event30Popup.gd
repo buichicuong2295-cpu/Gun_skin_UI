@@ -165,7 +165,7 @@ func _onBtnInventoryClicked() -> void:
 
 
 func _onBtnBuyTokenClicked() -> void:
-	PopupManager.showPopupUnavailable()  # TODO(GĐ3): ShopModule.openShop()
+	ShopModule.getInstance().openShop()
 
 
 func _onBtnQuickPlayClicked() -> void:

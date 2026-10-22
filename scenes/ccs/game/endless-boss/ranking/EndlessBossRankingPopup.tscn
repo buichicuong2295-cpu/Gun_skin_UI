@@ -1,6 +1,6 @@
 [gd_scene load_steps=34 format=3]
 
-[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="19"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="21"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="21"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-shop/btn_yellow.png.tres" id="35"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/dynamic-update/background_endless_boss_1.png" id="107"]
@@ -80,7 +80,7 @@ texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
 [sub_resource type="LabelSettings" id="LabelSettings_14"]
-font = ExtResource("19")
+font = ExtResource("21")
 font_size = 29
 font_color = Color(0.30196, 0.30196, 0.30196, 1)
 
@@ -238,8 +238,8 @@ offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(276.5, 0.0)
 clip_contents = true
-horizontal_scroll_mode = 0
-vertical_scroll_mode = 1
+horizontal_scroll_mode = 3
+vertical_scroll_mode = 3
 mouse_filter = 0
 
 [node name="_nodeTop1" type="Control" parent="_layoutPopup/_panelContainers/_imgPopup"]
@@ -340,10 +340,12 @@ offset_left = -265.915
 offset_right = 265.915
 offset_top = 347.099
 offset_bottom = 375.099
-pivot_offset = Vector2(265.915, 14.0)
+pivot_offset_ratio = Vector2(0.5, 0.5)
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
+grow_horizontal = 2
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_6")
 mouse_filter = 2
 rotation = -0.00027576202150000006
@@ -395,6 +397,8 @@ horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
 autowrap_mode = 3
+grow_horizontal = 2
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_8")
 mouse_filter = 2
 
@@ -430,6 +434,8 @@ metadata/localize_key = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
+grow_horizontal = 2
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_9")
 mouse_filter = 2
 

@@ -44,6 +44,7 @@ func _init() -> void:
 	_imgItem = ui("_imgItem")
 	_imgItem.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	_layoutAutoUse = ui("_layoutAutoUse")
+	_layoutAutoUse.mouse_filter = Control.MOUSE_FILTER_IGNORE  # _root takes the tap and runs _onClickAutoUse (_pressedWhileAuto)
 	_layoutAmount = ui("_layoutAmount")
 	_imgAmountBg = ui("_imgAmountBg")
 	_txtAmount = ui("_txtAmount")
@@ -255,9 +256,8 @@ func onTouchEnded() -> void:
 		_pressedWhileAuto = false
 		setIsAutoUse(false)
 		return
-	var held := _holdTimer == null  # the 0.5 s hold already ran
 	_holdTimer = null
-	if not held and not _isAutoUse and canUse():
+	if not _isAutoUse and canUse():
 		useItem()
 
 
@@ -286,7 +286,7 @@ func useItemFail() -> void:
 		return
 	var str_ := Localization.text("txt_item_buff_pegasus_fail" if _itemId == ItemConstants.ITEM_ID.BUFF_PEGASUS else "txt_not_use_item_ingame")
 	var p := room.get_global_transform_with_canvas().affine_inverse() * get_global_transform_with_canvas().origin
-	room.toastNotifyMess(str_, Vector2(room.size.x * 0.5, p.y), 1.0)
+	room.toastNotifyMess(str_, Vector2(room.size.x * 0.5, room.size.y - p.y), 1.0)  # toastNotifyMess takes y up
 
 
 ## useItem(isAutoUse): PROPHECY_USE_BUFF (not enough -> notice and no more auto use)
@@ -297,7 +297,7 @@ func useItem(isAuto: bool = false) -> void:
 	var room := RoomScene.instance
 	if not enoughAmount():
 		if room:
-			room.toastNotifyMess(Localization.text("TXT_MESS_NOT_ENOUGHT_ITEM"), Vector2(room.size.x * 0.5, room.size.y * (1 - 0.87)), 1.0)
+			room.toastNotifyMess(Localization.text("TXT_MESS_NOT_ENOUGHT_ITEM"), Vector2(room.size.x * 0.5, room.size.y * 0.87), 1.0)  # y up
 		setIsAutoUse(false)
 		return
 	if not canUse():

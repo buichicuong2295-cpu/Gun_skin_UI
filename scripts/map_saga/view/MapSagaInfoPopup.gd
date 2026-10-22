@@ -2,7 +2,7 @@
 ## Map story, unlock conditions (MapSagaQuestMilestone), membership requirement and the map's fishes (FishCell);
 ## next / previous browse the available maps. Both ccui.ScrollViews are ScrollLists (cc2gd rule 9).
 ## An unlocked dragon palace shows the "King of the sea" record panel (doExtendAction).
-## TODO(GĐ3): membership popup (MemberShipModule.showPopup); MapSagaPopup.unlockMap after an unlock.
+## TODO(GĐ3): MapSagaPopup.unlockMap after an unlock.
 ## (_txtNote / _addTextNoteMapDragon is commented out in the JS.)
 class_name MapSagaInfoPopup
 extends PopupBehavior
@@ -105,9 +105,8 @@ func _onBtnPrevClicked() -> void:
 	onChangeIndex()
 
 
-## TODO(GĐ3): MemberShipModule.showPopup()
 func _onBtnMemberShipCardClicked() -> void:
-	PopupManager.showPopupUnavailable()
+	MemberShipModule.getInstance().showPopup()
 
 
 func showInfo() -> void:

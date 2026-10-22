@@ -18,6 +18,7 @@ import argparse
 import gzip
 import json
 import plistlib
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -67,6 +68,18 @@ class Stats(dict):
         self[key] = self.get(key, 0) + n
 
 
+BMFONT_CHANNELS = re.compile(r" (alphaChnl|redChnl|greenChnl|blueChnl)=\d+")
+
+
+def copy_bmfont(src: Path, dst: Path) -> None:
+    """Cocos ignores the BMFont channel keys and draws the page texture as RGBA. Godot follows them: with
+    alphaChnl=1 (outline) / RGB=0 (glyph) it rebuilds the glyphs from one channel and the colours are lost
+    (reward_coin / number_gold_gradient came out white). Without the keys Godot keeps the RGBA texture."""
+    text = src.read_text(encoding="utf-8", errors="replace")
+    dst.write_text(BMFONT_CHANNELS.sub("", text), encoding="utf-8", newline="")
+    shutil.copystat(src, dst)
+
+
 def mirror(src_root: Path, dst_root: Path, prefix: str, stats: Stats) -> None:
     files = [p for p in src_root.rglob("*") if p.is_file() and p.suffix not in SKIP_EXT]
     sheets = {p for p in files if p.suffix == ".plist" and is_sprite_sheet(p)}
@@ -104,6 +117,10 @@ def mirror(src_root: Path, dst_root: Path, prefix: str, stats: Stats) -> None:
                 continue
             img.save(dst)
             stats.add("png from gzip-astc")
+            continue
+        if p.suffix == ".fnt":
+            copy_bmfont(p, dst)
+            stats.add("bmfont")
             continue
         shutil.copy2(p, dst)
         stats.add("copied")

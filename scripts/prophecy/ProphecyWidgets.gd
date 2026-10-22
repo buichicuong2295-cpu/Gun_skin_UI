@@ -970,7 +970,7 @@ class ButtonPay extends BaseNode:
 			return
 		var pack := _pack
 		var pay := func(): PaymentQuickPayAPI.onPay(ProphecyManager.getInstance().getView(), pack)
-		if pack.getChannel() != ShopConstant.CHANNEL.ZALOPAY:
+		if pack.getChannel() != ShopConstant.CHANNEL.ZLP:
 			pay.call()
 			return
 		# "do you want to pay the @shopType@ pack of @price@ with ZaloPay?"

@@ -4,6 +4,7 @@
 ## gifts hint of the pack (the gacha gift, the point per roll, the event tokens a payment gives), the roll (the stick
 ## box shakes, the result popup), the stick rewards fly to the resources / the inventory, then the tokens fly to the
 ## milestones and the milestone rewards pop out (InboxRewardLayer), the tutorial on the first open.
+## The Xin Xam offer icon (ProphecyOfferIcon, refreshOffer) under the milestones while the manager has an offer.
 ## TODO: the exchange currency icon of the gifts hint (addCurrencyIcon: ExchangeItemBehavior is not ported).
 class_name ProphecyLayer
 extends PopupBehavior
@@ -32,6 +33,7 @@ var _hintDelegate: ItemHintDelegate = null
 var _guideLayer: ProphecyPopups.GuideLayer = null
 var _btnRollTween: Tween = null
 var _enteredOnce := false
+var _offerIcon: ProphecyOfferIcon = null
 
 var _stickBoxWidget: ProphecyWidgets.StickBox
 var _milestoneWidget: ProphecyWidgets.MilestoneWidget
@@ -194,6 +196,7 @@ func initUI() -> void:
 	_imgStick.visible = false
 	_resultPopup.setHideCallback(_onClaimStickRewards)
 	_stickBoxWidget.randomNumber(false)
+	_initOfferIcon()
 	_layoutSkipShaking.visible = false
 	_imgInventory.visible = false
 	EventUiUtils.setY(_txtRollTodayCount, EventUiUtils.getPos(_milestoneWidget).y - 50)
@@ -267,6 +270,30 @@ func _onProphecyPointClicked() -> void:
 
 func setManager(manager: ProphecyManager) -> void:
 	_manager = manager
+	refreshOffer()
+
+
+func _initOfferIcon() -> void:
+	refreshOffer()
+
+
+## the offer icon again (a new / claimed / gone offer); before the layer is in the tree initUI makes it
+func refreshOffer() -> void:
+	if is_instance_valid(_offerIcon):
+		_offerIcon.queue_free()
+	_offerIcon = null
+	var offer = _manager.getOffer() if _manager else null
+	if offer == null or not is_inside_tree():
+		return
+	_offerIcon = ProphecyOfferIcon.create(offer)
+	_offerIcon.z_index = 100
+	add_child(_offerIcon)
+	var milestoneY := EventUiUtils.getPos(_milestoneWidget).y
+	EventUiUtils.setPos(_offerIcon, Vector2(size.x - 80, milestoneY - 130))
+
+
+func getOfferIcon() -> ProphecyOfferIcon:
+	return _offerIcon if is_instance_valid(_offerIcon) else null
 
 
 func setData(data: ProphecyData) -> void:
@@ -333,6 +360,7 @@ func _onBtnHelpClicked() -> void:
 	if not is_instance_valid(_guideLayer):
 		_guideLayer = ProphecyPopups.GuideLayer.create()
 		add_child(_guideLayer)
+		_guideLayer.z_index = 1001
 	_guideLayer.show_popup()
 
 
@@ -742,8 +770,8 @@ func updateBonusToken() -> void:
 		_relayoutBonusItem([_layoutGachaGift, _layoutProphecyPoint])
 		return
 	var rate := ShopModuleData.getInstance().getTokenRate(_nodePay.getChannel())
-	var tokens := Event15Popup.getListTokenEvent(price)
-	var ignoreNerfToken := [ItemConstants.ITEM_ID.GOLD, ItemConstants.ITEM_ID.GEM, ItemConstants.ITEM_ID.MEMBER_SHIP_TOKEN, -1]
+	var tokens := getListTokenEvent(price, _nodePay.getChannel())
+	var ignoreNerfToken := getIgnoreNerfTokenIds()
 	if tokens.is_empty():
 		_relayoutBonusItem([_layoutGachaGift, _layoutProphecyPoint])
 		return
@@ -751,10 +779,14 @@ func updateBonusToken() -> void:
 		var item := ItemCell.create()
 		var itemId: int = token["id"] if int(token["id"]) > 0 else int(token.get("extraId", 0))
 		var amount: float = token["amount"] if ignoreNerfToken.has(itemId) else floorf(token["amount"] * rate)
+		# the scale given to setIcon is the inner one of _imgItem, times the item's own (0.82 below): a real item
+		# has an inner scale 1, so a bundle has GIFT_BUNDLE_ICON_INNER_SCALE (1) to come out the same size
+		var iconScale := giftBundleIconInnerScale() if isGiftBundleMarker(itemId) else 0.6
 		if token.has("icon"):
-			item.setIcon(token["icon"], 0.6, itemId)
+			item.setIcon(token["icon"], iconScale, itemId)
 		else:
 			item.setID(itemId)
+		attachBundleOverlayIcon(item, token)
 		item.setAmount(floorf(amount))
 		item.scale = Vector2(0.82, 0.82)
 		item.setAlignVerticalCenter()
@@ -764,6 +796,54 @@ func updateBonusToken() -> void:
 		_layoutGiftsHint.add_child(item)
 	# addCurrencyIcon: TODO the currency exchange icon (ExchangeItemBehavior is not ported)
 	_relayoutBonusItem([_layoutGachaGift, _layoutProphecyPoint] + _tokens)
+
+
+# ──────────────────────── Event15Utils (the payment tokens; guarded until ported) ────────────────────────
+
+## Event15Utils.getListTokenEvent(price, channel) (the channel gives the "Offer 1st" / "Nap Lien Tuc" tokens):
+## Event15Utils when ported, else Event15Popup.getListTokenEvent (price only)
+static func getListTokenEvent(price: float, channel: int) -> Array:
+	var utils = NotifyUtil.globalClass("Event15Utils")
+	if utils:
+		for m in utils.get_script_method_list():
+			if m["name"] == "getListTokenEvent":
+				return utils.call(&"getListTokenEvent", price, channel) if m["args"].size() >= 2 \
+					else utils.call(&"getListTokenEvent", price)
+	return Event15Popup.getListTokenEvent(price)
+
+
+static func _event15UtilsConst(constName: String):
+	var utils = NotifyUtil.globalClass("Event15Utils")
+	return utils.get_script_constant_map().get(constName) if utils else null
+
+
+## GOLD / GEM / MEMBER_SHIP_TOKEN / -1 and the gift bundle markers (OFFER_1ST / EVENT25_MILESTONE): no token rate
+static func getIgnoreNerfTokenIds() -> Array:
+	var ids := [ItemConstants.ITEM_ID.GOLD, ItemConstants.ITEM_ID.GEM, ItemConstants.ITEM_ID.MEMBER_SHIP_TOKEN, -1]
+	var markers = _event15UtilsConst("GIFT_BUNDLE_MARKER_ID")
+	if markers is Dictionary:
+		for k in ["OFFER_1ST", "EVENT25_MILESTONE"]:
+			if markers.has(k):
+				ids.append(int(markers[k]))
+	return ids
+
+
+static func isGiftBundleMarker(itemId: int) -> bool:
+	var utils = NotifyUtil.globalClass("Event15Utils")
+	if utils and utils.get_script_method_list().any(func(m): return m["name"] == "isGiftBundleMarker"):
+		return bool(utils.call(&"isGiftBundleMarker", itemId))
+	return false
+
+
+static func giftBundleIconInnerScale() -> float:
+	var v = _event15UtilsConst("GIFT_BUNDLE_ICON_INNER_SCALE")
+	return float(v) if v != null else 1.0
+
+
+static func attachBundleOverlayIcon(item: Node, token) -> void:
+	var utils = NotifyUtil.globalClass("Event15Utils")
+	if utils and utils.get_script_method_list().any(func(m): return m["name"] == "attachBundleOverlayIcon"):
+		utils.call(&"attachBundleOverlayIcon", item, token)
 
 
 ## the gifts hint frame fits the items (dx 100 for 2 items, else 65)

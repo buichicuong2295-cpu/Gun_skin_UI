@@ -143,8 +143,10 @@ func addListRanking() -> void:
 			old = mini(_newRank + 5, list.size())
 			m.setMyRankOld(old)
 		list.erase(mine)
-		list.insert(old - 1, mine)
-		mine.rank = old
+		# (a copy: myRankInfo keeps its real rank)
+		var animationMine = _cloneRankInfoForAnimation(mine)
+		list.insert(old - 1, animationMine)
+		animationMine.rank = old
 		for i in range(old - 1, _newRank - 1, -1):
 			if i - 1 >= 0 and i - 1 < list.size():
 				list[i - 1].rank -= 1
@@ -164,6 +166,17 @@ func addListRanking() -> void:
 		item.updateRankInfo(p)
 		row.set_meta(&"item", item)
 		_rows.append(row)
+
+
+func _cloneRankInfoForAnimation(rankInfo):
+	if rankInfo == null:
+		return rankInfo
+	var clone := RankingNewModule.Player.new(rankInfo.userID, rankInfo.userName, rankInfo.score, rankInfo.lastUpdate,
+		rankInfo.gold, rankInfo.country)
+	clone.rank = rankInfo.rank
+	clone.avatar = rankInfo.avatar
+	clone.rewards = rankInfo.rewards
+	return clone
 
 
 func addMyRanking() -> void:

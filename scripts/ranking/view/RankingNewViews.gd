@@ -6,6 +6,9 @@
 class_name RankingNewViews
 extends RefCounted
 
+## GameTuning.POPUP_ZODER + 1: the congrat / tutorial popups go above the other popups
+const Z_ORDER_TOP := PopupManager.POPUP_ZORDER + 1
+
 ## ranks_config of RankingNewConstants.js: gift item id -> rank medal frame
 const RANK_GIFT_IMAGES := {10201: "Rank_0_0.png", 10202: "Rank_0_1.png", 10203: "Rank_0_2.png", 10206: "Rank_1_0.png",
 	10207: "Rank_1_1.png", 10208: "Rank_1_2.png", 10211: "Rank_2_0.png", 10212: "Rank_2_1.png", 10213: "Rank_2_2.png",
@@ -282,8 +285,8 @@ class TutorialLayer extends PopupBehavior:
 		if parent == null or parent.get_node_or_null("RankingNewTutorialLayer"):
 			return
 		var l := TutorialLayer.new()
-		l.z_index = 10
 		PopupManager.showLayer(l, "RankingNewTutorialLayer", parent)
+		l.z_index = RankingNewViews.Z_ORDER_TOP
 
 	func _init() -> void:
 		super()
@@ -340,6 +343,7 @@ class CongratPopup extends PopupBehavior:
 			return
 		var p := CongratPopup.new()
 		PopupManager.showLayer(p, "RankingNewPopupCongratulation", parent)
+		p.z_index = RankingNewViews.Z_ORDER_TOP
 		p.setInfo(gifts, rank, channel)
 		p.setHideCallback(cb)
 
@@ -372,6 +376,7 @@ class CongratTopPopup extends PopupBehavior:
 			return
 		var p := CongratTopPopup.new()
 		PopupManager.showLayer(p, "RankingNewPopupCongratulation", parent)
+		p.z_index = RankingNewViews.Z_ORDER_TOP
 		p.setInfo(gifts, rank)
 		p.setHideCallback(cb)
 

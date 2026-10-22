@@ -29,15 +29,17 @@ default:
   script: |
     # Chạy lệnh build
     chmod +x ./tools/ci/set_server_env.sh
-    ./tools/ci/set_server_env.sh $1 \$BUILD_FOLDER \$BUILD_OS
-    echo "=== CDN pack: \$BUILD_FOLDER/\$BUILD_OS -> \$(grep -o '"remote": *"[^"]*"' .build/\$BUILD_FOLDER/\$BUILD_OS/cdn.json) ==="
-    zunner pack-godot -cf \$BUILD_FOLDER/\$BUILD_OS
+    ./tools/ci/set_server_env.sh $1 \$CDN_FOLDER \$CDN_OS
+    echo "=== CDN pack: \$CDN_FOLDER/\$CDN_OS -> \$(grep -o '"remote": *"[^"]*"' .build/\$CDN_FOLDER/\$CDN_OS/cdn.json) ==="
+    zunner pack-godot -cf \$CDN_FOLDER/\$CDN_OS
   when: manual
   allow_failure: true
   tags:
     - shared
 EOL
 
+# jobs set CDN_FOLDER / CDN_OS, not BUILD_FOLDER / BUILD_OS: the parent pipeline forwards its global BUILD_OS
+# (android) to the child pipeline and a forwarded variable beats a job variable (an iOS job packed the Android preset)
 found=0
 for dir in .build/*/; do
     name=$(basename "$dir")
@@ -50,8 +52,8 @@ for dir in .build/*/; do
 cdn-$name-$os-$1:
   extends: .cdn-template
   variables:
-    BUILD_FOLDER: $name
-    BUILD_OS: $os
+    CDN_FOLDER: $name
+    CDN_OS: $os
 EOL
     done
 done

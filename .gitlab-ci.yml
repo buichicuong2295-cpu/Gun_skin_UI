@@ -97,14 +97,14 @@ build_cdn:
     - when: never
 
 # ── iOS (TestFlight) ────────────────────────────────────
-# .build/<MODE>/ios/config.json -> zunner build-godot -p ios (macOS runner with Xcode)
+# .build/<MODE>/ios/config.json -> zunner build-godot -p ios (macOS runner with Xcode, tag zunner_ios like the JS client)
 
 build_godot_ios:
   stage: build
   variables:
     IOS_CONFIG: "${MODE}/ios"
   tags:
-    - cocos_lib
+    - zunner_ios # the ICA JS client's iOS runner (m3 uses cocos_lib)
   script:
     - *write_config_env
     - *inject_app_name_ios

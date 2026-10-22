@@ -58,6 +58,11 @@ if [ -n "$LFS_SAMPLE" ] && lfs_is_pointer "$LFS_SAMPLE"; then
     git lfs pull || echo "WARN: git lfs pull failed"
   fi
   if lfs_is_pointer "$LFS_SAMPLE"; then
+    # no git-lfs on this runner (the macOS one): download the objects through the GitLab LFS API with the job token
+    echo "git-lfs unavailable: tools/ci/lfs_fetch.py"
+    "$PYTHON" "$(dirname "$0")/lfs_fetch.py" || echo "WARN: lfs_fetch.py failed"
+  fi
+  if lfs_is_pointer "$LFS_SAMPLE"; then
     echo "ERROR: $LFS_SAMPLE is still a Git LFS pointer: install git-lfs on this runner (brew install git-lfs; git lfs install)" >&2
     exit 1
   fi

@@ -20,6 +20,7 @@ const Z_GUI_USER := 4
 const Z_GUI_PLAYER := 5
 const Z_HIGHLIGHT := 6
 const Z_RESULT_LAYER := 7
+const RATING_MARGIN := Vector2(12, 8)
 const BLACK_LAYER_COLOR := Color(0, 0, 0, 100.0 / 255)
 const DELTA_Y_PLAYER_POS := 3.0
 const PLAYERS_POS := [
@@ -45,6 +46,7 @@ var highLightLayer: ColorRect = null
 var tutorialLayer: Control = null
 var tutoriaBlacklLayer: ColorRect = null
 var btnExit: TextureButton = null
+var imgRating: TextureRect = null
 var _pausedAt := 0
 var _laidOut := false
 
@@ -66,6 +68,7 @@ func _init() -> void:
 	_addHighLightLayer()
 	_addChatBox()
 	_addBtnExit()
+	_addRating()
 	_addIdleAnimation()
 	resetZOrders()
 	updateUserData(LobbyModule.getInstance().getMyUserInfo())
@@ -269,6 +272,23 @@ func _addBtnExit() -> void:
 		btnExit.scale = Vector2.ONE * 0.8 * 0.9)
 	btnExit.button_up.connect(func(): btnExit.scale = Vector2.ONE * 0.8)
 	btnExit.pressed.connect(onBtnQuitClicked)
+
+
+## the age rating badge (0+), bottom right (anchor (1, 0) at (winW - RATING_MARGIN.x, RATING_MARGIN.y)); "rating.png"
+## is also a login.plist frame: the loose file in particular/ is loaded
+func _addRating() -> void:
+	imgRating = TextureRect.new()
+	imgRating.name = "imgRating"
+	imgRating.texture = ResMgr.getTexture(Res.rating_png)
+	imgRating.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var sz := imgRating.texture.get_size() if imgRating.texture else Vector2.ZERO
+	add_child(imgRating)
+	imgRating.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	imgRating.offset_right = -RATING_MARGIN.x
+	imgRating.offset_left = imgRating.offset_right - sz.x
+	imgRating.offset_bottom = -RATING_MARGIN.y
+	imgRating.offset_top = imgRating.offset_bottom - sz.y
+	imgRating.z_index = Z_HUD
 
 
 func _addIdleAnimation() -> void:

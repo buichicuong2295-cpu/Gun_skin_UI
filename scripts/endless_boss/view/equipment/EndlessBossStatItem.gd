@@ -1,12 +1,13 @@
 ## EndlessBossStatItem — ported from src/game/endless-boss/view/equipment/EndlessBossStatItem.js
-## (EndlessBossStatItemBehavior + EndlessBossStatItem1..7 as `variant`) One stat line: icon, name, value
+## (EndlessBossStatItemBehavior + EndlessBossStatItem1..8 as `variant`) One stat line: icon, name, value
 ## (2 / 6: "value > next" in colours; 3 / 6: "up to" name; 5: centred icon + value on a background; 7: the width
-## follows the content).
+## follows the content; 8: icon + value, the offer popup).
 class_name EndlessBossStatItem
 extends BaseNode
 
 const LAYOUTS := {1: Ccs.EndlessBossStatItem1, 2: Ccs.EndlessBossStatItem2, 3: Ccs.EndlessBossStatItem3,
-	4: Ccs.EndlessBossStatItem4, 5: Ccs.EndlessBossStatItem5, 6: Ccs.EndlessBossStatItem6, 7: Ccs.EndlessBossStatItem7}
+	4: Ccs.EndlessBossStatItem4, 5: Ccs.EndlessBossStatItem5, 6: Ccs.EndlessBossStatItem6, 7: Ccs.EndlessBossStatItem7,
+	8: Ccs.EndlessBossStatItem8}
 
 var _variant := 1
 ## -1 = the max level line (no buff type)

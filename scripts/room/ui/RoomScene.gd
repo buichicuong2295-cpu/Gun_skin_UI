@@ -87,9 +87,16 @@ func _ready() -> void:
 	fishManager.fish_due.connect(addFishToWave)
 	myUserId = LobbyModule.getInstance().getMyUserInfo()["userId"]
 	_room.myUserId = myUserId
+	# onEnter: the free item trial popup (now, deferred: the screen may still be added, and on every update)
+	EventBus.addListenerToNode(self, RoomModule.FREE_ITEM_TRIAL_UPDATED, func(_r): _showFreeItemTrialPopupIfPending())
+	_showFreeItemTrialPopupIfPending.call_deferred()
 
 
 func _exit_tree() -> void:
+	# the trial never resumes in another room: popup / countdown / effect go with the scene, also on a disconnect
+	# or a forced leave
+	if _room:
+		_room.clearFreeItemTrialRuntime()
 	if screenId == ScreenMgr.SCREEN_ID.ROOM_DRAGON_PALACE:
 		PersonalRecordNetworkHandler.getInstance().sendPersonalRecordInfoRequest()  # DragonPalaceRoomLayer.onExit
 	for c in _touchCirclePool:
@@ -102,6 +109,128 @@ func _exit_tree() -> void:
 	OfferNetworkManager.getInstance().removeDelegate(self)
 	if instance == self:
 		instance = null
+
+
+# ──────────────────────── Free item trial (feat(free-item-trial)) ────────────────────────
+
+## _showFreeItemTrialPopupIfPending: the choice popup while the trial is PENDING, else both trial popups go
+func _showFreeItemTrialPopupIfPending() -> void:
+	if not is_inside_tree():
+		return
+	var trial = _room.freeItemTrial if _room else null
+	if trial == null or int(trial.get("state", 0)) != ProtoEnum.ingame.FreeItemTrialState.FREE_ITEM_TRIAL_STATE_PENDING:
+		PopupManager.hidePopup(FreeItemTrialChoicePopup.POPUP_NAME)
+		PopupManager.hidePopup(FreeItemTrialConfirmPopup.POPUP_NAME)
+		return
+	var options: Array = trial.get("options", [])
+	if options.size() < 1:
+		return
+	FreeItemTrialChoicePopup.showPopup(trial)
+
+
+## playFreeItemTrialGunEffect(effectData, onFinish): the selected gun flies from the popup to my gun HUD
+func playFreeItemTrialGunEffect(effectData, onFinish: Callable) -> bool:
+	if effectData == null or myGun == null or myGun.gun == null or not is_instance_valid(myGun.imageGun):
+		return false
+	var gunInfo := _room.gunPowerToGunInfo(effectData["gunPower"])
+	var effectNode := Control.new()  # 180 x 140, anchor (0.5, 0.5): a zero-size node at its centre here
+	effectNode.name = "freeItemTrialGunEffect"
+	effectNode.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var auraImageName := RoomUtil.getGunAuraBySupermode(gunInfo["gunModeId"])
+	if auraImageName != "":
+		var aura := Sprite2D.new()
+		aura.texture = ResMgr.getFrame(auraImageName)
+		aura.centered = false
+		var asz := aura.texture.get_size() if aura.texture else Vector2.ZERO
+		aura.offset = -Vector2(0.2 * asz.x, 0.5 * asz.y)  # anchor (0.2, 0.5)
+		aura.position = Vector2(180 * 0.2 - 90, 0)
+		aura.scale = Vector2.ONE * 0.7
+		aura.modulate.a = 0.8
+		effectNode.add_child(aura)
+		var at := aura.create_tween()
+		at.tween_interval(0.22)
+		at.tween_property(aura, "scale", Vector2.ONE, 0.45)
+		FrameAnim.play(aura, FrameAnim.names("Gun_Buff_" + str(gunInfo["gunModeId"] - 1) + "_", 3, 1, 1), 1.0 / 15, 0)
+	var gunImage := TextureRect.new()  # z 1: over the aura
+	gunImage.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	Utility.reloadImageTexture(gunImage, RoomUtil.GUN_NAME + str(_room.getGunIdImage(int(gunInfo["normalizeGunPower"]))) + ".png")
+	gunImage.size = gunImage.texture.get_size() if gunImage.texture else Vector2.ZERO
+	gunImage.position = -gunImage.size * 0.5
+	effectNode.add_child(gunImage)
+	return _playFreeItemTrialFlyEffect(effectNode, effectData["gunWorldPos"], _getFreeItemTrialGunHudWorldPos(), onFinish,
+		{"targetRotation": myGun.imageGun.rotation_degrees, "targetScale": 1.0, "startScale": 0.4, "popScale": 0.55})
+
+
+## the middle of the visible gun (imageGun's pivot is the cannon base at the screen edge), Cocos world
+func _getFreeItemTrialGunHudWorldPos() -> Vector2:
+	if myGun == null or myGun.gun == null or not is_instance_valid(myGun.imageGun):
+		return Vector2.ZERO
+	return GameUtils.toWorld(myGun.imageGun, Vector2(myGun.gun.getGunWidth() * 0.5, myGun.imageGun.size.y * 0.5))
+
+
+## the item starts just past the muzzle so it does not cover the gun HUD
+func _getFreeItemTrialItemStartWorldPos() -> Vector2:
+	if myGun == null or myGun.gun == null or not is_instance_valid(myGun.imageGun):
+		return Vector2.ZERO
+	return GameUtils.toWorld(myGun.imageGun, Vector2(myGun.gun.getGunWidth() + 30, myGun.imageGun.size.y * 0.5))
+
+
+## playFreeItemTrialItemEffect(effectData, onFinish): the free item flies into its item bar slot once the gun is on
+func playFreeItemTrialItemEffect(effectData, onFinish: Callable) -> bool:
+	if effectData == null or int(effectData["itemId"]) == 0 or guiSkillItemList == null or myGun == null \
+			or myGun.gun == null or not is_instance_valid(myGun.imageGun):
+		return false
+	var itemId: int = effectData["itemId"]
+	var itemNode := FreeItemTrialItemNode.create()
+	itemNode.setItem(itemId)
+	var trial = _room.freeItemTrial
+	var expireAt: float = float(trial.get("expireAt", 0)) if trial else 0.0
+	itemNode.setCountdownSeconds(maxf(0, (expireAt - RoomModule.nowMs()) / 1000.0))
+	var target := guiSkillItemList.getSkillById(itemId)
+	var targetWorldPos := GameUtils.getWorldPosition(target) if target else guiSkillItemList.getImageBgWorldPos()
+	return _playFreeItemTrialFlyEffect(itemNode.node, _getFreeItemTrialItemStartWorldPos(), targetWorldPos, func():
+			if guiSkillItemList:
+				guiSkillItemList.completeFreeItemTrialReveal(itemId, true)
+			if onFinish.is_valid():
+				onFinish.call(),
+		{"targetScale": 0.28, "startDelay": effectData.get("itemStartDelay", 0.0), "startScale": 0.5, "popScale": 0.7})
+
+
+## _playFreeItemTrialFlyEffect(node, from, to (Cocos world), onFinish, options): pops with a small jump, flies in
+## (0.45 s ease in-out) to the target scale / rotation, onFinish, fades out. node: a zero-size node at its centre
+func _playFreeItemTrialFlyEffect(effectNode: Control, fromWorldPos: Vector2, toWorldPos: Vector2, onFinish: Callable,
+		options: Dictionary = {}) -> bool:
+	if not is_instance_valid(imageBgr) or effectNode == null:
+		return false
+	var fromPos := GameUtils.toLocal(imageBgr, fromWorldPos)
+	var toPos := GameUtils.toLocal(imageBgr, toWorldPos)
+	var targetScale: float = options.get("targetScale", 0.55) if options.get("targetScale", 0) else 0.55
+	var startDelay: float = options.get("startDelay", 0.0)
+	var startScale: float = options.get("startScale", 0.85) if options.get("startScale", 0) else 0.85
+	var popScale: float = options.get("popScale", 1.15) if options.get("popScale", 0) else 1.15
+	var targetRotation: float = options.get("targetRotation", 0.0)
+	CCZOrder.addChild(imageBgr, effectNode, Z_POPUP + 2)  # zOrderPopup (201) + 1
+	effectNode.position = fromPos
+	effectNode.scale = Vector2.ONE * startScale
+	effectNode.modulate.a = 0.0 if startDelay > 0 else 1.0
+	var t := effectNode.create_tween()
+	if startDelay > 0:
+		t.tween_interval(startDelay)
+	t.tween_callback(func(): effectNode.modulate.a = 1.0)
+	# cc.jumpBy(0.22, (35, 15), 45, 1).easing(cc.easeOut(2)) with cc.scaleTo(0.22, popScale)
+	t.tween_property(effectNode, "scale", Vector2.ONE * popScale, 0.22)
+	t.parallel().tween_method(func(p: float):
+		var e := sqrt(p)  # easeOut(2): t^(1/2)
+		effectNode.position = fromPos + Vector2(35, -15) * e + Vector2(0, -45 * 4 * e * (1 - e)), 0.0, 1.0, 0.22)
+	t.tween_property(effectNode, "position", toPos, 0.45).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
+	t.parallel().tween_property(effectNode, "scale", Vector2.ONE * targetScale, 0.45)
+	t.parallel().tween_property(effectNode, "rotation_degrees", targetRotation, 0.45)
+	t.tween_callback(func():
+		if onFinish.is_valid():
+			onFinish.call())
+	t.tween_property(effectNode, "modulate:a", 0.0, 0.08)
+	t.tween_callback(effectNode.queue_free)
+	return true
 
 
 ## the room's background, or the background skin I own and wear (fish skin of type BACKGROUND)
@@ -1301,42 +1430,57 @@ func equipments(userId: int, listItem: Array) -> void:
 ## ReceiveSuperModeChange(userId, gunMode): the seat switches mode; mine refreshes item costs (+ the x25 effect)
 func ReceiveSuperModeChange(userID: int, gunMode: int) -> void:
 	var g := getUserById(userID)
+	var previousGunModeId := g._superModeId if g else 0  # GunModeId.NORMAL
 	if g:
 		g.updateSuperMode(gunMode)
 	if userID == myUserId:
 		EventBus.dispatchCustomEvent(CustomEvent.ON_SUPER_MODE_CHANGED)
 		mySuperModeChange()
-		if gunMode > 1:
+		if gunMode > 1 and g and previousGunModeId != g._superModeId:  # the effect only when the mode changes
 			playEffectChangSuperMode()
 
 
-## onUserChangeGunPower(userId, gunPower) (INGAME_CHANGE_GUN): the server's gun + super mode for a seat
-func onUserChangeGunPower(userId: int, gunPower: int) -> void:
+## onUserChangeGunPower(userId, gunPower, onSuperModeEffectFinished) (INGAME_CHANGE_GUN): the server's gun + super
+## mode for a seat; mine plays the super mode effect only when the mode changes, the callback runs after it (at once
+## without it)
+func onUserChangeGunPower(userId: int, gunPower: int, onSuperModeEffectFinished: Callable = Callable()) -> void:
 	var info := _room.gunPowerToGunInfo(gunPower)
+	var isMe := userId == myUserId
+	var previousGunModeId: int = myGun._superModeId if isMe and myGun else 0  # GunModeId.NORMAL
 	var user := getUserById(userId)
 	if user:
 		user.updateSuperMode(info["gunModeValue"])
 		if user.gunId != info["gunId"]:
 			user.changeGun(info["gunId"])
-	if userId == myUserId:
-		if info["gunModeValue"] > 1:
-			playEffectChangSuperMode()
+	if isMe:
+		var shouldPlaySuperModeEffect: bool = info["gunModeValue"] > 1 and previousGunModeId != info["gunModeId"]
+		if shouldPlaySuperModeEffect:
+			playEffectChangSuperMode(func():
+				if onSuperModeEffectFinished.is_valid():
+					onSuperModeEffectFinished.call())
 		mySuperModeChange()
+		if guiSkillItemList:
+			guiSkillItemList.refreshFreeItemTrialUI()
 		EventBus.dispatchCustomEvent(CustomEvent.ON_SUPER_MODE_CHANGED)
 		EventBus.dispatchCustomEvent(CustomEvent.ON_GUN_CHANGED)
+		if not shouldPlaySuperModeEffect and onSuperModeEffectFinished.is_valid():
+			onSuperModeEffectFinished.call()
 
 
 func mySuperModeChange() -> void:
 	guiSkillItemList.updateItemFactor()
 
 
-## EffectSuperMode: the super mode background fades in, "Bản năng vô cực" pops, it fades out (1.35 s)
-func playEffectChangSuperMode() -> void:
+## EffectSuperMode (src/game/room/ui/effect/EffectSuperMode.js): the super mode background fades in, "Bản năng vô cực"
+## pops, it fades out (1.35 s); show(onFinish): onFinish runs as it ends
+func playEffectChangSuperMode(onFinish: Callable = Callable()) -> void:
 	var bg := TextureRect.new()
 	bg.name = "EffectSuperMode"
 	bg.texture = load(Res.background_super_mode)
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	if bg.texture == null:
+		if onFinish.is_valid():
+			onFinish.call()
 		return
 	var ts := bg.texture.get_size()
 	bg.size = ts
@@ -1366,7 +1510,10 @@ func playEffectChangSuperMode() -> void:
 		s.tween_property(text, "scale", Vector2.ONE * 0.5, 0.1))
 	t.tween_interval(0.7)
 	t.tween_property(bg, "modulate:a", 0.0, 0.3)
-	t.tween_callback(bg.queue_free)
+	t.tween_callback(func():
+		if onFinish.is_valid():
+			onFinish.call()
+		bg.queue_free())
 
 
 func setLevelUpByUserId(userId: int, newLevel: int) -> void:
@@ -1398,11 +1545,25 @@ func onTouchEndEvent(sender: Control) -> void:
 
 
 ## onOk: also run after the leave request (ItemCollecter: enter the wheel)
+## An active free item trial that would lose more than exitWarningRemainingSeconds (30 s by default) asks with
+## FreeItemTrialConfirmPopup instead (close to its end the normal leave popup is enough)
 func onBtnQuitClicked(ignoreSummary: bool = false, onOk: Callable = Callable()) -> void:
-	PopupManager.showPopupConfirm("leave_zone", Localization.text("notice_confirm_leave_zone"), "emo_6.png", func():
-		_room.sendIngameLeaveZone(ignoreSummary)
-		if onOk.is_valid():
-			onOk.call())
+	var leave := func(): _leaveRoomAfterConfirm(ignoreSummary, onOk)
+	var trial = _room.freeItemTrial
+	var warnSeconds: int = int(trial.get("exitWarningRemainingSeconds", 0)) if trial else 0
+	var hasTrialWarning: bool = trial != null \
+		and int(trial.get("state", 0)) == ProtoEnum.ingame.FreeItemTrialState.FREE_ITEM_TRIAL_STATE_ACTIVE \
+		and float(trial.get("expireAt", 0)) > RoomModule.nowMs() + (warnSeconds if warnSeconds else 30) * 1000
+	if hasTrialWarning:
+		FreeItemTrialConfirmPopup.showLeave(trial, leave)
+	else:
+		PopupManager.showPopupConfirm("leave_zone", Localization.text("notice_confirm_leave_zone"), "emo_6.png", leave)
+
+
+func _leaveRoomAfterConfirm(ignoreSummary: bool = false, onOk: Callable = Callable()) -> void:
+	_room.sendIngameLeaveZone(ignoreSummary)
+	if onOk.is_valid():
+		onOk.call()
 
 
 func onBackKeyPressed() -> void:

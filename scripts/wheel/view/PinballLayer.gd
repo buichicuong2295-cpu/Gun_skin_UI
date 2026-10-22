@@ -37,6 +37,9 @@ func _init() -> void:
 	super()
 	name = "PinballLayer"
 	syncAllChild(Ccs.PinballLayer)
+	# setImageTexture("rating.png", forceLocal): the loose file in particular/, not the login.plist frame
+	if hasUi("_imgRating"):
+		(ui("_imgRating") as TextureRect).texture = ResMgr.getTexture(Res.rating_png)
 	_wheelData = WheelData.getInstance()
 	_costPerTurn = _wheelData.getCost()
 	table = Table.new(ui("_nodeTable"), self)

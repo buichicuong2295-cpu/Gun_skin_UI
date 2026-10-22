@@ -1,5 +1,5 @@
 ## OfferIcon — src/offer/view/root/OfferIcon.js + OfferIconBase001.js and the icon themes (OfferIcon001..008,
-## ZaloPay, Spine 001/002, Premium): the offer picture (glow behind), its countdown; tap = the offer popup.
+## ZLP (OfferIconZLP.js, was OfferIconZaloPay.js), Spine 001/002, Premium): the offer picture (glow behind), its countdown; tap = the offer popup.
 ## Zero-size node, origin = the icon centre (the ccs root). Hidden when the offer runs out (delegate.onIconHide).
 ## TODO(GĐ3): the coupon badge (offer coupons), the payment channel / churn icon themes (default picture for now).
 class_name OfferIcon
@@ -17,7 +17,7 @@ const THEMES := {
 	8: ["offer_icon_008.png", Vector2(0.34, 0.44), 0.75, ""],
 	10: ["offer_icon_009.png", Vector2(0.56, 0.43), 0.75, Res.spine_icon_onboard_atlas],
 	11: ["offer_icon_009.png", Vector2(0.56, 0.43), 0.75, Res.spine_icon_schedule_atlas],
-	12: ["icon_ZaloPay.png", Vector2(0.56, 0.43), 0.75, ""],
+	12: ["offer_icon_zlp.png", Vector2(0.56, 0.43), 0.75, ""],  # OfferZLPIcon
 	19: ["offer_premium_1.png", Vector2(0.56, 0.43), 0.7, ""],
 	20: ["offer_premium_2.png", Vector2(0.56, 0.43), 0.7, ""],
 	21: ["offer_premium_3.png", Vector2(0.56, 0.43), 0.7, ""],

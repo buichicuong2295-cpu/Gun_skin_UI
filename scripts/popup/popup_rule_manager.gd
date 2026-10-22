@@ -1,8 +1,12 @@
 ## PopupRuleManager — ported from src/popup/PopupRuleManager.js
 ## The bankrupt / pay for token popup flows: the buy popups by the server's popup ids (LobbyModule.onBankruptPopup,
-## POPUP_BANKRUPT_IDS: STARTER / PREMIUM_NEW / INVERSE / ONBOARD offers, the first pay offer, the piggy bank, VIP),
+## POPUP_BANKRUPT_IDS: STARTER / PREMIUM_NEW / INVERSE / ONBOARD offers, the piggy bank, VIP; OFFER_1ST is not
+## popped any more: the first pay offer is icon-only),
 ## then (bankrupt) the gold support of the day (DailyModule) or the out-of-gold popup. One flow at a time: the
 ## popups run from a queue, each one's close advances it once.
+## Also the server-driven 1st lobby flow config (LobbyModule.onAutoPopupInfo, AUTO_POPUP_INFO: lobbyIds, lobbyShowCnt,
+## popupLobbyTestType, offer1stShownChannels; LobbyLayer._checkLobbyPopups walks it) and the popupIndex of the
+## lobby / bankrupt popup logs (LogUtils.sendAutoPopupTracking -> getAutoPopupTrackingInfo).
 ## The JS singleton's state lives in static vars; the API is static, so both PopupRuleManager.popupBankrupt() and
 ## PopupRuleManager.getInstance().popupBankrupt() work.
 class_name PopupRuleManager
@@ -20,6 +24,17 @@ static var _popupCnt := 0
 ## the server's popup ids (Protobuf.popup.PopupID), SUPPORT_GOLD removed
 static var _popupIds: Array = []
 static var _popupBankruptTestType := ""
+## the current popup's place in the bankrupt flow (1-based), for the log's popupIndex
+static var _bankruptPopupIndex := 0
+## the 1st lobby flow (server-driven, no A/B: no rotating cnt / index as bankrupt, walked once per lobby enter)
+## Protobuf.popup.LobbyPopupID
+static var _lobbyIds: Array = []
+static var _lobbyShowCnt := 0
+static var _popupLobbyTestType := ""
+## the current popup's place in the lobby flow (1-based), for the log's popupIndex
+static var _lobbyPopupIndex := 0
+## the first pay offer's rotating channels (ordered as the server sends them; OfferFistPayData.getShowingChannel)
+static var _offer1stShownChannels: Array = []
 ## ItemConstants.ITEM_ID the player lacks (the piggy bank's preselected gift)
 static var _resourceId: int = ItemConstants.ITEM_ID.GOLD
 ## bankrupts since the room was entered (startSession): from the second one only the gold support
@@ -46,6 +61,12 @@ static func clearOnLogin() -> void:
 	_popupCnt = 0
 	_popupIds = []
 	_popupBankruptTestType = ""
+	_bankruptPopupIndex = 0
+	_lobbyIds = []
+	_lobbyShowCnt = 0
+	_popupLobbyTestType = ""
+	_lobbyPopupIndex = 0
+	_offer1stShownChannels = []
 	_resourceId = ItemConstants.ITEM_ID.GOLD
 	_finishPopupFlow()
 
@@ -81,7 +102,8 @@ static func _popupOffer(offerId: int) -> void:
 		OfferManager.getInstance().showOffer(offerId, parent, complete, true, fromFlow))
 
 
-## the first pay offer on the channel shown now (OfferLayerPaymentChannel, as LobbyLayer._popupFirstPayOffer)
+## the first pay offer on the channel shown now (OfferLayerPaymentChannel, as LobbyLayer._popupFirstPayOffer); kept as
+## in JS, no flow calls it any more (OFFER_1ST left the bankrupt popups)
 static func _checkPopupOffer1st() -> void:
 	var fp := OfferFistPayData.getInstance()
 	if not fp.hasOffer():
@@ -152,6 +174,7 @@ static func _beginPopupFlow(isBankruptTracking: bool) -> bool:
 	_funcsQueue = []
 	_popupFlowGeneration += 1
 	_isPopupFlowRunning = true
+	_bankruptPopupIndex = 0
 	_setBankruptTrackingActive(isBankruptTracking)
 	return true
 
@@ -199,9 +222,90 @@ static func getPopupBankruptTestType() -> String:
 	return _popupBankruptTestType
 
 
+## increments and returns the bankrupt popup's place (1-based): once, when the PopupView is logged
+static func advanceBankruptPopupIndex() -> int:
+	_bankruptPopupIndex += 1
+	return _bankruptPopupIndex
+
+
+static func getBankruptPopupIndex() -> int:
+	return _bankruptPopupIndex
+
+
 ## ArrayUtil.removeAllItems(ids, SUPPORT_GOLD)
 static func setPopupBankruptIds(ids: Array) -> void:
 	_popupIds = ids.filter(func(id): return int(id) != PopupID.SUPPORT_GOLD).map(func(id): return int(id))
+
+
+# ---------------------------------------------------------------- the 1st lobby flow (LobbyModule.onAutoPopupInfo)
+
+## Protobuf.popup.LobbyPopupID[]
+static func setLobbyPopupIds(ids) -> void:
+	_lobbyIds = (ids as Array).map(func(id): return int(id)) if ids is Array else []
+
+
+static func getLobbyPopupIds() -> Array:
+	return _lobbyIds
+
+
+static func setLobbyShowCnt(value: int) -> void:
+	_lobbyShowCnt = value
+
+
+static func getLobbyShowCnt() -> int:
+	return _lobbyShowCnt
+
+
+static func setPopupLobbyTestType(type: String) -> void:
+	_popupLobbyTestType = type
+
+
+static func getPopupLobbyTestType() -> String:
+	return _popupLobbyTestType
+
+
+## at the start of each lobby walk of lobbyIds, before the first popup logs its PopupView
+static func resetLobbyPopupIndex() -> void:
+	_lobbyPopupIndex = 0
+
+
+## increments and returns the lobby popup's place (1-based): once, when the PopupView is logged
+static func advanceLobbyPopupIndex() -> int:
+	_lobbyPopupIndex += 1
+	return _lobbyPopupIndex
+
+
+static func getLobbyPopupIndex() -> int:
+	return _lobbyPopupIndex
+
+
+## the first pay offer's rotating channels, read from the server instead of hardcoded in OfferFirstPayData: ORDERED
+## (rotation by index), kept in the server's order
+static func setOffer1stShownChannels(channelIds) -> void:
+	_offer1stShownChannels = (channelIds as Array).map(func(id): return int(id)) if channelIds is Array else []
+
+
+static func getOffer1stShownChannels() -> Array:
+	return _offer1stShownChannels
+
+
+## LogUtils.sendAutoPopupTracking's testType / popupIndex: only the lobby / bankrupt flows have them (A/B cohort +
+## place in that session's popup queue), manual keeps "" / 0. popupIndex advances exactly once, on PopupView (the
+## popup really shows); ClickPay / PaySuccess after it read the same value. -> {testType, popupIndex}
+static func getAutoPopupTrackingInfo(popupAction: String, fromFlow) -> Dictionary:
+	var testType := ""
+	var popupIndex := 0
+	if fromFlow is String and fromFlow == OfferManager.FROM_FLOW.BANKRUPT:
+		if popupAction == "PopupView":
+			advanceBankruptPopupIndex()
+		testType = _popupBankruptTestType
+		popupIndex = _bankruptPopupIndex
+	elif fromFlow is String and fromFlow == OfferManager.FROM_FLOW.LOBBY:
+		if popupAction == "PopupView":
+			advanceLobbyPopupIndex()
+		testType = _popupLobbyTestType
+		popupIndex = _lobbyPopupIndex
+	return {"testType": testType, "popupIndex": popupIndex}
 
 
 static func setMaxCnt(value: int) -> void:
@@ -221,20 +325,21 @@ static func getCurrentIndex() -> int:
 	return int(UserData.getNumberFromKey(_indexKey(), 0))
 
 
-## the next unitShowCnt ids from the saved index (wrapping, at most up to the list's end per call); the index after
-## them is saved per user
+## the next unitShowCnt ids from the saved index (at most up to the list's end per call); the index after them is
+## saved per user. The saved index is normalized first: one from a longer list no longer gets stuck when the server
+## sends a shorter one (the old `currentIndex <= length` guard hid the bankrupt popup for good)
 static func getPopupBankruptIds() -> Array:
 	var ids := []
-	var currentIndex := getCurrentIndex()
 	var n := _popupIds.size()
+	if n == 0:
+		return ids
+	var currentIndex := getCurrentIndex() % n
 	var cnt := mini(_popupCnt, n)
-	if currentIndex <= n:
-		while ids.size() < cnt:
-			currentIndex = currentIndex % n
-			ids.append(_popupIds[currentIndex])
-			currentIndex += 1
-			if currentIndex >= n:
-				break
+	while ids.size() < cnt:
+		ids.append(_popupIds[currentIndex])
+		currentIndex += 1
+		if currentIndex >= n:
+			break
 	UserData.setNumberFromKey(_indexKey(), currentIndex)
 	var unique := []  # ArrayUtil.removeDuplicates
 	for id in ids:
@@ -290,8 +395,6 @@ static func _checkPopupBuy() -> void:
 			_popupOfferByGroup(OfferConstant.GROUP.INVERSE)
 		elif id == PopupID.OFFER_ONBOARD:
 			_popupOfferByGroup(OfferConstant.GROUP.ONBOARD)
-		elif id == PopupID.OFFER_1ST:
-			_checkPopupOffer1st()
 		elif id == PopupID.PIGGY_BANK:
 			_checkPopupPiggyBank()
 		elif id == PopupID.VIP:

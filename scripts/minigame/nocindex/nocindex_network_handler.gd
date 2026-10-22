@@ -6,6 +6,7 @@ class_name NocIndexNetworkHandler
 extends RootNetworkHandler
 
 const LOG_TAG := "[NocIndexNetworkHandler]"
+const SYSTEM_MESSAGE_Z := 1040  # JS 10040: above NocIndexConfirmPopup (1030)
 ## reply to NOCINDEX_PRICE_TICK lost after this long: allow a new request
 const PRICE_REQUEST_TIMEOUT_MS := 6000
 const EV := NocIndexConstants.Event
@@ -700,4 +701,18 @@ func _parseRankingUsers(l: Array) -> Array:
 ## PoolFunction.SYSTEM_SHOW_MESSAGE_BOX
 func _showFail(result: int, where: String) -> void:
 	print("%s <_showFail> %s result = %s" % [LOG_TAG, where, result])
-	PopupManager.inform(NocIndexConstants.failMessage(result))
+	_raiseSystemMessageBox(PopupManager.inform(NocIndexConstants.failMessage(result)))
+
+
+## the message box goes on top of the NocIndex popups (they sit in the NocIndex scene, above the popup layer):
+## moved into the scene (NocIndexConfirmPopup.getPopupParent) at SYSTEM_MESSAGE_Z
+func _raiseSystemMessageBox(messageBox: Node) -> void:
+	if not is_instance_valid(messageBox):
+		return
+	var parent := NocIndexConfirmPopup.getPopupParent()
+	if not is_instance_valid(parent):
+		return
+	if messageBox.get_parent() != parent:
+		messageBox.reparent(parent, false)
+	if messageBox is CanvasItem:
+		(messageBox as CanvasItem).z_index = SYSTEM_MESSAGE_Z

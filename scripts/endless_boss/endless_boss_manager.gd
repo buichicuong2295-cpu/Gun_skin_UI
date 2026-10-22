@@ -2,12 +2,19 @@
 ## Data + network of the boss mode, the open layers (main / play / ranking / payment), play entry checks (energy, gear
 ## not worn), the tutorial stages (server steps, dialogs on the tutorial layer).
 ## The views are kept untyped (main layer, play layer, tutorial layer...): they call back into this manager.
-## TODO(GĐ3): payment layer (ShopModule.cmdSendShopInfo(SHOP_ENDLESS_BOSS) then EndlessBossPaymentLayer)
+## The boss offer (PersonalizedOffer, placement endless-boss-lobby): the PERSONALIZED_OFFER_* packets come to the
+## shared ProphecyNetworkHandler, which routes them here by placement / offer id (OFFER_PLACEMENT, onOfferResponse,
+## isOwnOffer, onSelectPaymentRewardResponse); the shop calls onOfferPaymentSuccess on a SHOP_OFFER payment.
+## The offer is a Dictionary shaped as ica.proto.payment.PersonalizedOffer (see parseOffer).
 class_name EndlessBossManager
 extends RefCounted
 
 ## after an info response (lobby red dot / mini-game menu)
 const EV_INFO := "EndlessBossInfo"
+const OFFER_PLACEMENT := "endless-boss-lobby"
+const OFFER_UPDATED_EVENT := "endless_boss_offer_updated"
+## data: the offer just paid (fired before OFFER_UPDATED_EVENT)
+const OFFER_PAID_EVENT := "endless_boss_offer_paid"
 const TS := EndlessBossData.TutorialStage
 const TSTEP := EndlessBossData.TutorialStep
 
@@ -25,6 +32,15 @@ var _currentRankingType := ProtoEnum.common.RankingType.RankingTypeNone
 var _tutorialLayer = null
 ## stage -> RewardItemData[]
 var _stageGifts := {}
+## the active boss offer (Dictionary, parseOffer) or null
+var _offer = null
+## "offerID_expiry" of the offers already auto shown this session (each offer auto shows once)
+var _autoShownOfferKeys := {}
+## {offerID, price} of the offer payment begun (beginOfferPayment), null otherwise
+var _pendingOfferPayment = null
+## Home is replaying the ascension milestones (EndlessBossHomeTab._playAscensionMilestones): play() is blocked so
+## no other play layer runs in parallel and breaks the animation / state
+var _isPlayingAscensionMilestones := false
 
 
 static func getInstance() -> EndlessBossManager:
@@ -43,6 +59,21 @@ func _init() -> void:
 func clearOnLogin() -> void:
 	_data.initOnLogin()
 	_network.initOnLogin()
+	_isPlayingAscensionMilestones = false
+	_autoShownOfferKeys = {}
+	_pendingOfferPayment = null
+	_offer = EndlessBossOfferFakeData.create() if EndlessBossOfferFakeData.isEnabled() else null
+
+
+func isPlayingAscensionMilestones() -> bool: return _isPlayingAscensionMilestones
+func setPlayingAscensionMilestones(v: bool) -> void: _isPlayingAscensionMilestones = v
+
+
+## leaving the boss screen: drop the milestones not replayed + the milestone boxes waiting (a late response goes the
+## normal blind box popup way), unlock play() if a replay was running
+func clearAscensionMilestones() -> void:
+	_data.clearAscensionMilestones()
+	_isPlayingAscensionMilestones = false
 
 
 func getData() -> EndlessBossData: return _data
@@ -75,6 +106,8 @@ func canPlay() -> bool:
 
 ## play / continue: first a reminder when a gear type is not worn (once per login)
 func play() -> void:
+	if not _data or _isPlayingAscensionMilestones:
+		return
 	var inventory := _data.getInventory()
 	if _data.isPlayInProgress() or inventory.getEnergyData().canPlay():
 		var popupType: int = EndlessBossData.PopupType.ForgotEquip
@@ -123,7 +156,10 @@ func showNotEnoughEnergyPopup() -> void:
 		popup.setMessage(popup.getMessage() + "\n" + strComeback)
 		popup.setBtnNoVisible(true)
 		popup.setStringNo(Localization.text("TXT_BUY_MORE"))
-		popup.setNoFunc(func(): showPaymentLayer(Callable(), null, "EndlessBossPaymentShow_NotEnoughEnergy"))
+		popup.setNoFunc(func():
+			var layer = getLayer()
+			if layer:
+				layer.gotoPaymentTab())
 
 
 ## PopupManager.showPopupOutOfToken(tokenNameKey)
@@ -165,14 +201,171 @@ func getPaymentIcon(): return _paymentIcon if is_instance_valid(_paymentIcon) el
 func setPaymentIcon(icon) -> void: _paymentIcon = icon
 
 
-## TODO(GĐ3): the forge (payment) layer needs ShopModule
-func showPaymentLayer(closeCallback: Callable = Callable(), _parent = null, _logKey: String = "") -> void:
-	PopupManager.showPopupUnavailable()
-	if closeCallback.is_valid():
-		closeCallback.call()
-
-
 func getPaymentData() -> EndlessBossPaymentData: return _data.getPayment()
+
+
+# ──────────────────────── the boss offer (PersonalizedOffer, placement endless-boss-lobby) ────────────────────────
+
+## the offer still valid, null when none or expired
+func getOffer():
+	if _offer != null and float(_offer.get("expiresAtMillis", 0)) <= Time.get_unix_time_from_system() * 1000.0:
+		_offer = null
+	return _offer
+
+
+## a buyable offer not auto shown yet: returned and marked shown. The key holds the expiry: the same offerID
+## (template) issued again after the cooldown is a new offer
+func consumeAutoShowOffer():
+	var offer = getOffer()
+	if offer == null or float(offer.get("price", 0)) <= 0:
+		return null
+	var key := str(offer.get("offerID", 0)) + "_" + str(offer.get("expiresAtMillis", 0))
+	if _autoShownOfferKeys.has(key):
+		return null
+	_autoShownOfferKeys[key] = true
+	return offer
+
+
+## the server issues the offer itself on a lose / time out: the list asked again for the new contract (not with
+## fake data)
+func requestOffer() -> void:
+	if EndlessBossOfferFakeData.isEnabled():
+		return
+	ProphecyManager.getInstance().getNetworkHandler().sendOfferRequest(OFFER_PLACEMENT)
+
+
+## response: ica.proto.payment.ResponsePersonalizedOfferList
+func onOfferResponse(response: Dictionary) -> void:
+	var found = null
+	for o in response.get("offers", []):
+		# price 0: not buyable in the channels of the user -> no offer (the server should not have sent it)
+		if str(o.get("placement", "")) == OFFER_PLACEMENT and float(o.get("price", 0)) > 0:
+			found = o
+			break
+	_offer = parseOffer(found) if found != null else null
+	_bindOfferGearBuffs()
+	EventBus.dispatchCustomEvent(OFFER_UPDATED_EVENT)
+
+
+## the offer gear stats = the maxBuffs of GearPreview (5069), as the shop: read from the inventory preview cache
+## (offerGearBuffs); none yet -> 5069 sent, its response fires OFFER_UPDATED_EVENT again
+func _bindOfferGearBuffs() -> void:
+	if _offer == null:
+		return
+	var config = null
+	for g in _offer.get("rewards", []):
+		config = EndlessBossUtils.getGearAndRarityConfig(int(g.get("itemId", 0)))
+		if config:
+			break
+	if not config:
+		return
+	var gearType: int = config.gearConfig.type
+	var rarityType: int = config.rarityConfig.type
+	_offer["gear"]["gearKey"] = [gearType, rarityType]
+	if not _data.getInventory().hasGearPreview(gearType, rarityType):
+		_network.sendGearPreview([{gearType = gearType, rarityType = rarityType}], "EndlessBossOfferPopup")
+
+
+## the stats of the offer gear (BuffInfo[]): the GearPreview max buffs once bound, else the offer own ones (fake data)
+func offerGearBuffs(offer) -> Array:
+	if offer == null:
+		return []
+	var gear: Dictionary = offer.get("gear", {})
+	var key = gear.get("gearKey")
+	if key is Array and key.size() == 2:
+		return _data.getInventory().getPreviewedGearMaxBuffs(key[0], key[1])
+	return gear.get("buffs", [])
+
+
+## the Gold / Gem received with the offer. The server takes it only while the contract is PENDING; it also marks the
+## boss offer as the pack about to be paid (the IAP carries no offerID), so it is sent before paying
+## (beginOfferPayment)
+func selectOfferPaymentReward(itemId: int) -> void:
+	if _offer == null:
+		return
+	_offer["selectedPaymentRewardItemId"] = itemId
+	if EndlessBossOfferFakeData.isEnabled():
+		return
+	ProphecyManager.getInstance().getNetworkHandler().sendSelectPaymentReward(int(_offer.get("offerID", 0)), itemId, true)
+
+
+## response: ica.proto.payment.ResponsePersonalizedOfferSelectPaymentReward
+func onSelectPaymentRewardResponse(response: Dictionary) -> void:
+	if _offer == null or int(_offer.get("offerID", 0)) != int(response.get("offerID", 0)):
+		return
+	_offer["selectedPaymentRewardItemId"] = int(response.get("paymentRewardItemId", 0))
+	if int(response.get("resultCode", 0)) != 0:
+		EventBus.dispatchCustomEvent(OFFER_UPDATED_EVENT)
+
+
+func cancelOfferPayment() -> void:
+	_pendingOfferPayment = null
+
+
+## this offerID is the boss offer held (to route the shared packets)
+func isOwnOffer(offerID: int) -> bool:
+	return _offer != null and int(_offer.get("offerID", 0)) == offerID
+
+
+## right before PaymentQuickPayAPI.onPay(..., SHOP_OFFER): the Gold / Gem choice sent again so the server knows the
+## next IAP is the boss offer one (when Xin Xam has an offer too). false = the offer is gone
+func beginOfferPayment(offerID: int, price: float) -> bool:
+	if getOffer() == null or int(_offer.get("offerID", 0)) != offerID:
+		return false
+	_pendingOfferPayment = {"offerID": offerID, "price": float(price)}
+	ProphecyManager.getInstance().cancelOfferPayment()
+	selectOfferPaymentReward(int(_offer.get("selectedPaymentRewardItemId", 0)))
+	return true
+
+
+## (tests)
+func getPendingOfferPayment(): return _pendingOfferPayment
+
+
+## ShopModule, a SHOP_OFFER payment done. The server granted the gifts from the snapshot; the offer popup gets
+## OFFER_PAID_EVENT to show them + fly them (not depending on the offer still in the manager).
+## true = the payment is the boss offer one
+func onOfferPaymentSuccess(paymentGross: float) -> bool:
+	var pending = _pendingOfferPayment
+	if pending == null or float(paymentGross) != float(pending["price"]):
+		return false
+	# the offer ran out / changed since the pay tap: not the payment of the offer held (as ProphecyManager)
+	if _offer == null or int(_offer.get("offerID", 0)) != int(pending["offerID"]):
+		return false
+	_pendingOfferPayment = null
+	EventBus.dispatchCustomEvent(OFFER_PAID_EVENT, _offer)
+	_offer = null
+	EventBus.dispatchCustomEvent(OFFER_UPDATED_EVENT)
+	requestOffer()
+	# the new gear reaches the inventory only through the info response snapshot (the offer returns no inventory)
+	if not EndlessBossOfferFakeData.isEnabled():
+		_network.sendInfoRequest()
+	return true
+
+
+## PersonalizedOffer (proto) -> the boss offer. The gear is always a new level 1 gear; its stats are the GearPreview
+## max buffs (offerGearBuffs). bonusPercent is offer data (GMTools), locked by the server at issue.
+static func parseOffer(offer: Dictionary) -> Dictionary:
+	var rewards := []
+	for g in offer.get("rewards", []):
+		rewards.append({"itemId": int(g.get("itemId", 0)), "amount": float(g.get("amount", 0))})
+	var paymentRewardItemIds := []
+	for i in offer.get("paymentRewardItemIds", []):
+		paymentRewardItemIds.append(int(i))
+	return {
+		"offerID": int(offer.get("offerID", 0)),
+		"placement": str(offer.get("placement", "")),
+		"expiresAtMillis": float(offer.get("expiresAtMillis", 0)),
+		"shopType": int(offer.get("shopType", 0)),
+		"rewards": rewards,
+		# the key of the payment pack, converted by the server for the user (VN only, 0 elsewhere -> no buy button)
+		"price": float(offer.get("price", 0)),
+		"priceVnd": float(offer.get("priceVnd", 0)),
+		"paymentRewardItemIds": paymentRewardItemIds,
+		"selectedPaymentRewardItemId": int(offer.get("selectedPaymentRewardItemId", 0)),
+		"bonusPercent": float(offer.get("bonusPercent", 0)),
+		"gear": {"level": 1, "buffs": []},
+	}
 
 
 ## the forge icon red dot (the boss button and the lobby mini-game button)
@@ -250,11 +443,7 @@ func finishStage(stageID: int) -> void:
 	if stageIsFinished(stageID):
 		return
 	_network.sendTutorialUpdateRequest(stageID, _giftTypeOf(stageID))
-	if stageID == TS.END_GAME:
-		(Engine.get_main_loop() as SceneTree).create_timer(3.0).timeout.connect(func():
-			var layer = getLayer()
-			if layer:
-				layer.showTipsExit())
+	# (the exit tips 3 s after END_GAME are commented out in the JS)
 
 
 ## the node a step points at

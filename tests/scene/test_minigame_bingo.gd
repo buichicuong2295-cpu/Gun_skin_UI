@@ -87,6 +87,8 @@ func run() -> int:
 		b.put_8(1); b.put_8(0))
 	_check("scene opened", await _waitFor(func(): return is_instance_valid(BingoScene.instance), 3.0))
 	var scene: BingoScene = BingoScene.instance
+	_check("rating badge: the loose particular/rating.png, bet table z", (scene.ui("_imgRating") as TextureRect).texture
+		== ResMgr.getTexture(Res.rating_png) and (scene.ui("_imgRating") as Control).z_index == BingoScene.Z_ORDER.BET_TABLE)
 	await _wait(0.3)
 	_send(PacketId.BINGO_LIST_BET, func(b): b.put_8(3); b.put_double(10000); b.put_double(50000); b.put_double(100000))
 	await _wait(0.3)

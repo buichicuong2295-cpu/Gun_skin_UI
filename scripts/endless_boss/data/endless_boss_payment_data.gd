@@ -1,7 +1,7 @@
 ## EndlessBossPaymentData — ported from src/game/endless-boss/data/payment/EndlessBossPaymentData.js
 ## "Chế tạo" (forge) purchases: daily charge / gem use limits, purchase packs, random item pools, chest rates, bought
 ## packs (red dot), chosen resource / gear type.
-## TODO(GĐ3): ShopModuleData (getShopData / checkShopResponse) once ShopModule is ported
+## The pay channels / packs: its own SHOP_ENDLESS_BOSS shop data (ShopModule routes that shop info here).
 class_name EndlessBossPaymentData
 extends RefCounted
 
@@ -20,7 +20,7 @@ var _randomItemIdMap := {}
 var _chestItemIdMap := {}
 var _defaultPackID := 0
 var _currencyId := 0
-var _shopData = null
+var _shopData: ShopModuleData = ShopModuleData.new()
 var _gearPreviewIds: Array = []
 var _chosenGear := 0
 
@@ -41,7 +41,7 @@ func resetData() -> void:
 	_chestItemIdMap.clear()
 	_currencyIds = []
 	_currencyId = 0
-	_shopData = null
+	_shopData = ShopModuleData.new()
 	_gearPreviewIds = []
 
 
@@ -200,13 +200,18 @@ func onPaymentChangeShopResponse(response: Dictionary) -> void:
 	setCurrencyId(int(response.get("chosenResourceID", 0)))
 
 
-## TODO(GĐ3): ShopModule.cmdSendShopInfo(PAYMENT_SHOP_TYPE.SHOP_ENDLESS_BOSS) + ShopModuleData
-func getShopData():
+## the SHOP_ENDLESS_BOSS channels / packs (asked again only when missing: never, it is made on reset as the JS)
+func getShopData() -> ShopModuleData:
+	if not _shopData:
+		ShopModule.getInstance().cmdSendShopInfo(ShopConstant.SHOP_TYPE.SHOP_ENDLESS_BOSS)
 	return _shopData
 
 
-## TODO(GĐ3): ShopModule shop info of SHOP_ENDLESS_BOSS
-func checkShopResponse(_shopInfoResponse) -> bool:
+## ShopModule: the SHOP_ENDLESS_BOSS shop info is mine
+func checkShopResponse(shopInfoResponse) -> bool:
+	if shopInfoResponse and int(shopInfoResponse.paymentType) == ShopConstant.SHOP_TYPE.SHOP_ENDLESS_BOSS:
+		_shopData.parseResponse(shopInfoResponse)
+		return true
 	return false
 
 

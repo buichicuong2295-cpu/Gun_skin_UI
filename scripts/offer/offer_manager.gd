@@ -2,8 +2,10 @@
 ## keeps the shown popup. The JS asks the shop info first (ShopModule.cmdSendShopInfo) — the popup opens at once here.
 ## The popup opens once the shop info arrived (its pay buttons need the packs; after SHOP_INFO_WAIT at most).
 ## Payment tracking: the pending click (offer / first pay offer) is matched with the purchase result.
-## TODO(GĐ3): offer coupons (OfferCouponData, badges, trail); LogUtils.sendAutoPopupTracking (not ported: the
-## tracking keeps its pending state, nothing is sent).
+## Offer coupons (magic wands, OfferCouponData from ResponseInventoryList.offerCoupons): the running one's percent is
+## added to the gold / gems of an offer gift (applyCouponToGiftAmount, as the server does).
+## TODO(GĐ3): the coupon badges / trail / receive popup on the offer UIs; LogUtils.sendAutoPopupTracking (not
+## ported: the tracking keeps its pending state, nothing is sent).
 class_name OfferManager
 extends RefCounted
 
@@ -12,7 +14,8 @@ const POPUP_OFFER := "POPUP_OFFER"  # CONSTANTS.NODE_NAME.POPUP_OFFER + id
 const FEATURE := {OFFER = "Offer", OFFER_1ST = "Offer_1st"}
 const POPUP_ACTION := {PopupShow = "PopupShow", PopupView = "PopupView", PopupViewClick = "PopupViewClick",
 	PopupClickPay = "PopupClickPay", PopupPaySuccess = "PopupPaySuccess"}
-const FROM_FLOW := {LOBBY = "1st_lobby", BANKRUPT = "bankrupt"}
+const FROM_FLOW := {LOBBY = "1st_lobby", BANKRUPT = "bankrupt", MANUAL = "manual", MAILBOX = "mailbox",
+	FREEMODE_END = "freemode_end"}
 const SHOP_INFO_WAIT := 3.0  # s: no SHOP_INFO answer -> the popup opens with the cached shop data
 
 static var _inst: OfferManager = null
@@ -21,6 +24,8 @@ var _popup: Node = null
 var _pendingOfferPaymentTracking = null  # {popupName, offerId, channelId, isAuto, fromFlow, minPrice}
 var _pendingOfferFirstPayTracking = null  # {channelId, isAuto, fromFlow}
 var _waitingCheckCouponType = null  # OfferConstant.OFFER_COUPON.WAITING_TYPE
+var _offerCoupons: Array = []  # OfferCouponData
+var _isCouponTrailAnimated := false
 
 
 static func getInstance() -> OfferManager:
@@ -34,6 +39,8 @@ func clearOnLogin() -> void:
 	_pendingOfferPaymentTracking = null
 	_pendingOfferFirstPayTracking = null
 	_waitingCheckCouponType = null
+	_offerCoupons = []
+	_isCouponTrailAnimated = false
 
 
 func setPopup(popup: Node) -> void:
@@ -159,6 +166,81 @@ func createIcons(types: Array, onePerGroup: bool = false, iconScale: float = 1.0
 	return icons
 
 
+# ──────────────────────── Offer coupons ────────────────────────
+
+func setOfferCoupons(coupons: Array) -> void:
+	_offerCoupons = coupons
+	onUpdateOfferCoupons()
+
+
+## LobbyModule.cmdReceiveInventory: ResponseInventoryList.offerCoupons ({itemId, expiredSec: [s]}) -> setOfferCoupons
+func setOfferCouponsFromProto(offerCoupons) -> void:
+	var coupons := []
+	for oc in (offerCoupons if offerCoupons is Array else []):
+		if not (oc is Dictionary) or not (oc.get("expiredSec") is Array) or (oc["expiredSec"] as Array).is_empty():
+			continue
+		coupons.append(OfferCouponData.create(int(oc.get("itemId", 0)), oc["expiredSec"]))
+	setOfferCoupons(coupons)
+
+
+func getOfferCoupons() -> Array:
+	return _offerCoupons
+
+
+## the coupon views are not ported: the waiting check just ends
+func onUpdateOfferCoupons() -> void:
+	pass  # TODO(GĐ3): _processWhenReceiveOfferCoupon (RECEIVE) / refreshOfferIconCoupon (USE)
+
+
+## the coupon that runs out first, still running
+func getNextExpiringCoupon() -> OfferCouponData:
+	var minSec := -1.0
+	var minCoupon: OfferCouponData = null
+	for coupon: OfferCouponData in _offerCoupons:
+		if coupon == null:
+			continue
+		var sec := coupon.getMinExpiredSeconds()
+		if sec > 0 and (minSec < 0 or sec < minSec) and not TimeUtil.isExpired(sec):
+			minSec = sec
+			minCoupon = coupon
+	return minCoupon
+
+
+## the coupon that runs out last
+func getMaxExpiringCoupon() -> OfferCouponData:
+	var maxSec := -1.0
+	var maxCoupon: OfferCouponData = null
+	for coupon: OfferCouponData in _offerCoupons:
+		if coupon == null:
+			continue
+		var sec := coupon.getMaxExpiredSeconds()
+		if sec > 0 and (maxSec < 0 or sec > maxSec) and not TimeUtil.isExpired(sec):
+			maxSec = sec
+			maxCoupon = coupon
+	return maxCoupon
+
+
+## % bonus of the running magic wand (0 without one)
+func getActiveCouponPercent() -> float:
+	var coupon := getNextExpiringCoupon()
+	if coupon == null or coupon.isExpired():
+		return 0.0
+	return maxf(0.0, coupon.getPercentValue())
+
+
+## the amount of an offer gift (e.g. the Offer 1st gift) with the magic wand bonus: the server adds
+## floor(amount * percent / 100) to the gold / gems of an offer gift (DBUserInbox.appendOffer)
+func applyCouponToGiftAmount(itemId: int, amount: float) -> float:
+	if not OfferConstant.OFFER_COUPON.AFFECTED_ITEM_IDS.has(itemId):
+		return amount
+	return amount + floorf(amount * getActiveCouponPercent() / 100.0)
+
+
+## the coupon trail flies once a session (offer popup / shop gift panel share the flag)
+func isCouponTrailAnimated() -> bool: return _isCouponTrailAnimated
+func setCouponTrailAnimated(v: bool) -> void: _isCouponTrailAnimated = v
+
+
 # ──────────────────────── Purchase / tracking ────────────────────────
 
 ## a purchase went through: the coupons are checked when the inventory comes (coupons not ported)
@@ -169,8 +251,9 @@ func onShopBuySuccess() -> void:
 func markOfferFirstPayClickTracking(channelId: int, isAuto: bool, fromFlow) -> void:
 	_pendingOfferPaymentTracking = null
 	_pendingOfferFirstPayTracking = null
+	# Offer 1st is manual-only now: a missing fromFlow is MANUAL (else its PaySuccess / revenue is never logged)
 	if not (fromFlow is String) or fromFlow == "":
-		return
+		fromFlow = FROM_FLOW.MANUAL
 	_pendingOfferFirstPayTracking = {"channelId": channelId, "isAuto": isAuto, "fromFlow": fromFlow}
 
 
@@ -196,19 +279,18 @@ func sendOfferPaySuccessTracking(channelId: int, revenue: float) -> bool:
 	return true
 
 
-## an offer pay click remembers the flow (matched by sendOfferPaySuccessTracking); popups from a flow are logged
+## an offer pay click remembers the flow (matched by sendOfferPaySuccessTracking); every popup is logged, a missing
+## fromFlow (opened by hand) as MANUAL
 func sendAutoPopupTracking(popupName: String, popupAction: String, offerId = "", channelId: int = 0,
 		isAuto: bool = false, _revenue: float = 0, fromFlow = null) -> void:
+	if not (fromFlow is String) or fromFlow == "":
+		fromFlow = FROM_FLOW.MANUAL
 	if popupName == FEATURE.OFFER and popupAction == POPUP_ACTION.PopupClickPay:
 		var popup = getPopup()
 		var minPrice: float = popup.getPackPrice() if popup and popup.has_method(&"getPackPrice") else 0.0
 		_pendingOfferFirstPayTracking = null
-		_pendingOfferPaymentTracking = null
-		if fromFlow is String and fromFlow != "":
-			_pendingOfferPaymentTracking = {"popupName": popupName, "offerId": str(offerId), "channelId": channelId,
-				"isAuto": isAuto, "fromFlow": fromFlow, "minPrice": minPrice}
-	if not (fromFlow is String) or fromFlow == "":
-		return
+		_pendingOfferPaymentTracking = {"popupName": popupName, "offerId": str(offerId), "channelId": channelId,
+			"isAuto": isAuto, "fromFlow": fromFlow, "minPrice": minPrice}
 	pass  # TODO(GĐ3): LogUtils.sendAutoPopupTracking(popupName, popupAction, offerId, isAuto, {channelId, revenue}, fromFlow)
 
 

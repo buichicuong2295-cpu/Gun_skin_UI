@@ -23,7 +23,6 @@ var _btnTabEquipment: EndlessBossShopTabButton = null
 var _btnTabSkin: EndlessBossShopTabButton = null
 var _curBtnTab: EndlessBossShopTabButton = null
 var _isWaitingBuyResponse := false
-var _btnPayment: EndlessBossPaymentIcon = null
 var _grid: EndlessBossUi.Grid = null
 
 
@@ -48,7 +47,6 @@ func _ready() -> void:
 	if not is_inside_tree():
 		return
 	_initTableView()
-	_initBtnPayment()
 	reloadShopPacks()
 
 
@@ -99,13 +97,6 @@ func _initTableView() -> void:
 		maxCol += 1
 	_grid.setMaxColumn(maxCol)
 	_grid.setPaddingBottom(130)
-
-
-func _initBtnPayment() -> void:
-	_btnPayment = EndlessBossPaymentIcon.create(0.7, "EndlessBossPaymentShow_Shop")
-	var main: Control = ui("_layoutMain")
-	main.add_child(_btnPayment)
-	EventUiUtils.setPos(_btnPayment, Vector2(50, main.size.y - 125))
 
 
 func setSelected(isSelected: bool) -> void:

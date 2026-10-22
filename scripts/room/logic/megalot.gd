@@ -466,22 +466,26 @@ static func _pickRandomIndices(total: int, n: int) -> Array:
 
 # ──────────────────────── MegalotRemainTimeBehavior ────────────────────────
 
-## startRemainTimeCountdown(seconds): once per boss; red blink from <= 5 s, a pulse every second
+## startRemainTimeCountdown(seconds): starts or syncs the countdown from the server info (57ca58ec1f): later calls
+## only update the remain time, no second schedule; red blink from <= 5 s, a pulse every second
 func startRemainTimeCountdown(remainTime: float) -> void:
-	if _remainTimeStarted:
-		return
-	_remainTimeStarted = true
 	_remainTime = maxi(0, floori(remainTime))
 	_refreshRemainTimeText()
 	if _remainTime <= 0:
+		_stopRemainTimeCountdown()
 		return
 	if _remainTime <= REMAIN_TIME_WARNING_THRESHOLD:
-		_enableRemainTimeWarning()
+		if not _remainTimeWarning:
+			_enableRemainTimeWarning()
+	if _remainTimeStarted:
+		return
+	_remainTimeStarted = true
 	_remainTick = 0
 
 
 func _stopRemainTimeCountdown() -> void:
 	_remainTick = -1
+	_remainTimeStarted = false
 	for t in [_blinkTween, _pulseTween]:
 		if t and t.is_valid():
 			t.kill()

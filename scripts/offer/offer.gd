@@ -145,6 +145,10 @@ class Item extends RefCounted:
 	func getImageName() -> String: return ItemUtils.getIconBox(_id)
 	func getItemName() -> String: return ItemUtils.getName(_id)
 	func hasIconBox() -> bool: return ItemUtils.hasIconBox(_id)
+	## a custom picture (a gift bundle token: Event15Utils.GIFT_BUNDLE_MARKER_ID), "" = the item's own
+	var _icon := ""
+	func setIcon(v: String) -> void: _icon = v
+	func getIcon() -> String: return _icon
 
 
 ## OfferPremium: the PREMIUM_NEW offers as one offer (the second one's look), 2+ still running

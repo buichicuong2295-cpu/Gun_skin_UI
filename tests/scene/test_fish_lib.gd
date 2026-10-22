@@ -45,6 +45,22 @@ func run() -> int:
 	var cells := layer.getFishLibTab().getCells()
 	_check("fish library: cells", cells.size() > 10 and cells.size() == FishConfigManager.getInstance().getListConfig().size())
 	await _shot("fishlib_list")
+	# the festival mermaid's prize sent by the server (event16 info, 0618d4cc0c) over the fish_config value
+	var FT := RoomConstants.FishType
+	Event16Data.getInstance().setFestivalMermaidPrize(0)
+	_check("no festival prize: no extend info", not FishConfigManager.getInstance().getExtendInfo().has(FT.FESTIVAL_FISH))
+	Event16Data.getInstance().setFestivalMermaidPrize(120)
+	var ext := FishConfigManager.getInstance().getExtendInfo()
+	_check("festival prize extend info", ext.get(FT.FESTIVAL_FISH, {}).get("prize", 0) == 120)
+	var festCfg := FishConfigManager.getInstance().getConfigByID(FT.FESTIVAL_FISH)
+	if festCfg:
+		var info := FishInfoLayer.showForFish(festCfg)
+		await get_tree().create_timer(0.3).timeout
+		_check("festival fish info: {prize} / {item} / {eventName} filled", info != null
+			and not info.customTextInfo("{prize}|{item}|{eventName}").contains("{") and info.customTextInfo("{prize}") == "120")
+		if info:
+			info.queue_free()
+	Event16Data.getInstance().setFestivalMermaidPrize(0)
 	layer.onBtnExitClicked()
 	await get_tree().create_timer(0.2).timeout
 	_check("closed", scene.get_node_or_null(FishLibLayer.NODE_NAME) == null)

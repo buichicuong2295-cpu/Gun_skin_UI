@@ -74,6 +74,16 @@ func getConfigByID(id: int) -> FishConfigData:
 	return null
 
 
+## getExtendInfo: {fish id: {prize, icon, nameKey, frame}} over the fish_config values of the fish-lib cells —
+## the festival mermaid's prize sent by the server in the event16 info (0: the fish_config value stays, 0618d4cc0c)
+func getExtendInfo() -> Dictionary:
+	var info := {}
+	var festivalMermaidPrize: float = Event16Data.getInstance().getFestivalMermaidPrize()
+	if festivalMermaidPrize > 0:
+		info[RoomConstants.FishType.FESTIVAL_FISH] = {"prize": festivalMermaidPrize}
+	return info
+
+
 func getScene():
 	return _scene if is_instance_valid(_scene) else null
 

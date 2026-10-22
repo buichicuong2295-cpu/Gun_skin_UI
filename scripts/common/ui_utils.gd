@@ -43,6 +43,8 @@ static func setCocosPosition(node: Control, p: Vector2) -> void:
 
 ## UIUtils.setPositionByPercent(node, px, py): position at a fraction of the parent size (Cocos y up)
 static func setPositionByPercent(node: Control, px: float, py: float) -> void:
+	if not is_instance_valid(node):
+		return
 	var parent := node.get_parent() as Control
 	if parent:
 		setCocosPosition(node, Vector2(parent.size.x * px, parent.size.y * py))

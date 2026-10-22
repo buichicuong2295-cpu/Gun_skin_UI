@@ -101,6 +101,57 @@ func run() -> int:
 	(tab._skins[0].get_node("hintHit") as Control).gui_input.emit(click)
 	await get_tree().create_timer(0.3).timeout
 	_check("skin hint by item id", pop.getHint().getCurrentItemID() == 30001)
+	# the medal / skin cells are reused (InteractProfileTab cell pool): the same data is not rebuilt, new cells come a
+	# few a frame, a smaller list hides the extra cells, the hint reads the skin the cell holds now
+	var cell0 = tab._skins[0]
+	tab.setSkins([30001, 30002])
+	_check("same skins: not rebuilt", tab._skins.size() == 2 and tab._skins[0] == cell0)
+	var many := []
+	for i in 20:
+		many.append(30001 + i % 2)
+	tab.setSkins(many)
+	_check("20 skins: 2 reused + 8 new this frame", tab._skins.size() == 10 and tab._skins[0] == cell0
+		and tab.getSkinCount() == 20)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	await get_tree().process_frame
+	_check("20 skins: all made in the next frames", tab._skins.size() == 20
+		and tab._skins.all(func(c): return c.visible) and not tab.is_processing())
+	tab.setSkins([30002])
+	_check("1 skin: the other cells hidden", tab._skins.size() == 20 and tab._skins[0].visible
+		and tab._skins.slice(1).all(func(c): return not c.visible) and tab.getSkinCount() == 1)
+	(tab._skins[0].get_node("hintHit") as Control).gui_input.emit(click)
+	await get_tree().create_timer(0.3).timeout
+	_check("reused skin cell hint", pop.getHint().getCurrentItemID() == 30002)
+	tab.setSkins([30001, 30002])
+	# the membership frame: the Than Long / Con Bang spine icon over it; Con Bang's frame + name block lower
+	pop.showMemberShip(MemberShipConstants.MEMBER_ID.THAN_LONG)
+	_check("Than Long spine icon", pop.getMemberShipSpine() != null and pop._memberShipSpineAnim == "ThanLong")
+	pop.showMemberShip(MemberShipConstants.MEMBER_ID.CON_BANG)
+	_check("Con Bang spine icon + name 6 lower", pop.getMemberShipSpine() != null and pop._memberShipSpineAnim == "ConBang"
+		and is_equal_approx(pop._layoutName.position.y, 6 - pop._layoutName.pivot_offset.y))
+	_check("Con Bang name effect", pop._txtUserName.has_meta(&"_memberShipName") and pop._txtUserName.material != null)
+	pop.showMemberShip(2)
+	_check("other rank: no name effect", not pop._txtUserName.has_meta(&"_memberShipName"))
+	_check("other rank: spine hidden, name back", pop.getMemberShipSpine() == null
+		and is_equal_approx(pop._layoutName.position.y, -pop._layoutName.pivot_offset.y))
+	pop.showMemberShip(0)
+	# an event item (lucky money) is shown only when owned: none -> its slot hidden, the row laid out again
+	var items0: Array = lobby._listGameItems
+	lobby._listGameItems = items0 + [{"itemId": ID.LIXI, "prizeByChannel": 0}]
+	var row := InteractPopup.InteractItemRow.new()
+	add_child(row)
+	row.layoutInWidth(600)
+	var lixi = row.getItems().filter(func(it): return it.itemId == ID.LIXI)[0]
+	var cash = row.getItems().filter(func(it): return it.itemId == ID.CASH)[0]
+	var cashX: float = cash.position.x
+	_check("no lucky money: slot hidden", not lixi.visible and not lixi.isAvailable())
+	lixi.updateQuantity(2)
+	_check("lucky money owned: slot shown, row laid out again", lixi.visible and cash.position.x != cashX)
+	lixi.updateQuantity(0)
+	_check("lucky money used up: hidden again", not lixi.visible and is_equal_approx(cash.position.x, cashX))
+	row.queue_free()
+	lobby._listGameItems = items0
 	if shots != "":
 		await RenderingServer.frame_post_draw
 		get_viewport().get_texture().get_image().save_png(shots.path_join("interact_popup.png"))

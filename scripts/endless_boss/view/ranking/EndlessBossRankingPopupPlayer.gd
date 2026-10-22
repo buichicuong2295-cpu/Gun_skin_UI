@@ -84,5 +84,5 @@ func onOtherUserInfo() -> void:
 		_nodeTabEquipment.updateUserInfo(userInfo)
 		_nodeTabSkin.updateUserInfo(userInfo)
 		(ui("_txtPower") as Label).text = MeowUtils.formatNumber(userInfo.getTotalPower(), 9, true)
-		(ui("_txtAchievement") as Label).text = Localization.text("txt_map_format").replace("%s", str(userInfo.getFinishedScenarioID())) \
-			.replace("%d", str(userInfo.getFinishedScenarioID()))
+		(ui("_txtAchievement") as Label).text = Localization.text("txt_map_format").replace("%s", userInfo.getDisplayScenarioText()) \
+			.replace("%d", userInfo.getDisplayScenarioText())

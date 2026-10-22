@@ -181,6 +181,8 @@ func onRetain() -> void:
 	_fruitPool = []
 	_currentFruitId = -1
 	_currentFruitIndex = 0
+	_fruitTween = null
+	_isReview = false
 	for n in keep:
 		if n:
 			(n as CanvasItem).modulate = Color.WHITE
@@ -407,6 +409,10 @@ func setUpForReview(fishType: int) -> void:
 	meta = getMeta(type)
 	spriteScale = meta.get("spriteScale", 1.0)
 	_initSprite()
+	if type == RoomConstants.FishType.FESTIVAL_FISH:  # FestivalFish.setUpForReview: no bubble
+		_isReview = true
+		if _imgBubble:
+			_imgBubble.visible = false
 	if _isPegasus():  # Pegasus.setUpForReview: upright
 		if spineSkin:
 			spineSkin.rotation_degrees = 0
@@ -1090,14 +1096,16 @@ var _fruitPool: Array = []
 var _currentFruitId := -1
 var _currentFruitIndex := 0
 var _fruitTimer := 0.0
+var _isReview := false
+var _fruitTween: Tween = null  # the running fruit spin (stopped by _showBasket)
 
 
-## the theme's spine (captured with the default theme; Lac Viet sits 15 lower: +45 instead of +60)
+## the theme's spine (captured with the default theme; Lac Viet / Black Friday sit 15 lower: +45 instead of +60)
 func _festivalSpine(sp: Dictionary) -> Dictionary:
 	var mgr := Event16Manager.getInstance()
 	var s := sp.duplicate()
 	s["atlas"] = mgr.getFishSpineAtlas()
-	if mgr.getTheme() == Event16Constants.THEME.LAC_VIET:
+	if mgr.getTheme() in [Event16Constants.THEME.LAC_VIET, Event16Constants.THEME.BLACK_FRIDAY]:
 		s["y"] = float(s.get("y", 0)) - 15
 	return s
 
@@ -1124,31 +1132,54 @@ func _initFestivalRewards() -> void:
 
 func _festivalAppear() -> void:
 	setFruitByGunPower(RoomModule.getInstance().getCurrentGunPower())
-	for e in [CustomEvent.ON_GUN_CHANGED, CustomEvent.ON_SUPER_MODE_CHANGED]:
+	for e in [CustomEvent.ON_GUN_CHANGED, CustomEvent.ON_SUPER_MODE_CHANGED, CustomEvent.EVENT16_BASKET_CHANGED]:
 		EventBus.addListenerToNode(self, e, func(_d = null): setFruitByGunPower(RoomModule.getInstance().getCurrentGunPower()))
 
 
-## the fruits of my gun power (Event16 ingame drops); one after the other every second
+## the fruits of my gun power (Event16 ingame drops, getInGameDropPool); one after the other every second.
+## Basket mode: only the basket, shown still. Nothing to show (e.g. today's baskets all received): no bubble
+## (set before the pool compare, as reset() shows the bubble again while the old pool is empty too)
 func setFruitByGunPower(gunPower: int) -> void:
 	if _imgFruit == null:
 		return
-	var pool: Array = Event16Data.getInstance().getFruitsWithGunId(gunPower)
+	var pool: Array = Event16Data.getInstance().getInGameDropPool(gunPower)
+	_imgBubble.visible = not _isReview and not pool.is_empty()
 	if pool == _fruitPool:
 		return
 	_fruitPool = pool
 	if _fruitPool.is_empty():
 		_imgFruit.visible = false
+	elif _isBasketPool():
+		_showBasket()
 	else:
 		_imgFruit.visible = true
 		_currentFruitIndex = 0
 		_changeFruit()
 
 
+## _isBasketPool: the basket mode pool (the basket only) — it stands still, no spinning / hiding as the fruits
+func _isBasketPool() -> bool:
+	return _fruitPool.size() == 1 and int(_fruitPool[0]) == ItemConstants.ITEM_ID.EVENT16_FRUIT_BASKET
+
+
+func _showBasket() -> void:
+	if _fruitTween and _fruitTween.is_valid():  # stopAllActions
+		_fruitTween.kill()
+	_currentFruitId = int(_fruitPool[0])
+	_imgFruit.texture = Event16Manager.getInstance().getFrame(Event16Constants.getFruitImageFromId(_currentFruitId))
+	_imgFruit.rotation_degrees = 0
+	_imgFruit.scale = Vector2.ONE
+	_imgFruit.visible = true
+
+
 func _changeFruit() -> void:
+	if _isBasketPool():
+		return
 	if _currentFruitIndex >= _fruitPool.size():
 		_currentFruitIndex = 0
 		if _fruitPool.size() == 1:
 			var t := _imgFruit.create_tween().set_parallel()  # _hideFruit
+			_fruitTween = t
 			t.tween_property(_imgFruit, "rotation_degrees", _imgFruit.rotation_degrees + 720, 0.1).set_ease(Tween.EASE_IN)
 			t.tween_property(_imgFruit, "scale", Vector2.ZERO, 0.1)
 			return
@@ -1164,6 +1195,7 @@ func setFruit(fruitId: int) -> void:
 	_currentFruitId = fruitId
 	var tex := Event16Manager.getInstance().getFrame(Event16Constants.getFruitImageFromId(fruitId))
 	var t := _imgFruit.create_tween()
+	_fruitTween = t
 	t.set_parallel()
 	t.tween_property(_imgFruit, "rotation_degrees", _imgFruit.rotation_degrees + 720, 0.1).set_ease(Tween.EASE_IN)
 	t.tween_property(_imgFruit, "scale", Vector2.ONE * 0.3, 0.1)

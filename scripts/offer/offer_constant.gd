@@ -23,7 +23,11 @@ const ICON_HEIGHT := 85.0
 const GROUP := {ONBOARD = 2, PREMIUM = 4, PAID = 8, INVERSE = 16, STARTER = 32, ZALO_PAY = 128, SEGMENT = 256,
 	PREMIUM_NEW = 512}
 
-const OFFER_COUPON := {SECONDS_PER_ITEM = 86400, WAITING_TYPE = {USE = "USE", RECEIVE = "RECEIVE"}}
+## AFFECTED_ITEM_IDS: the items the magic wand (offer coupon) bonus adds to; TEXT_COLOR / TEXT_OUTLINE_COLOR: an
+## amount with that bonus added (as OfferLayerBase001._animUpdateTxtAmount)
+const OFFER_COUPON := {SECONDS_PER_ITEM = 86400, WAITING_TYPE = {USE = "USE", RECEIVE = "RECEIVE"},
+	AFFECTED_ITEM_IDS = [ItemConstants.ITEM_ID.GEM, ItemConstants.ITEM_ID.GOLD],
+	TEXT_COLOR = "#12ff00", TEXT_OUTLINE_COLOR = "#11340e"}
 
 ## OFFER_CONFIG
 const HINT_STROKE := "<stroke = 2;#4D300F>"

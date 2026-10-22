@@ -28,6 +28,8 @@ var _optimizeLayout := false
 var _isShowing := false
 var _posY := 0.0  # imageBg top (Godot y) when shown
 var _moveTween: Tween = null
+var _itemListInitialized := false
+var _pendingFreeTrialRevealItemIds: Array = []  # the trial items waiting for the item flight (beginFreeItemTrialReveal)
 
 
 func _init() -> void:
@@ -73,6 +75,10 @@ func _init() -> void:
 			_onShowAndHidePressed())
 	imageBg.visible = false
 	_posY = imageBg.position.y
+
+
+func _ready() -> void:
+	EventBus.addListenerToNode(self, RoomModule.FREE_ITEM_TRIAL_UPDATED, func(_r): _onFreeItemTrialUpdated())
 
 
 ## showAndHide: anchor (0.5, 0) at 50 % / 1 % of imageBg (kept at the bottom when the panel grows)
@@ -121,6 +127,9 @@ func initItemSkillListInRoom(listSkillsData: Array) -> void:
 		showAndHide.visible = true
 		show_()
 	showTip.call_deferred()
+	_itemListInitialized = true
+	_ensureFreeTrialItems()
+	updateItemFactor()
 
 
 func createItem(item: ItemData) -> ButtonItemSkill:
@@ -240,13 +249,15 @@ func updatePos(reset: bool) -> void:
 	layoutItems()
 
 
-## the item started: its "using" ring runs, the amount goes down
+## the item started: its "using" ring runs, the amount goes down (not for a free trial item: the server did not
+## take one while I hold the trial gun)
 func startUsingItem(itemID: int) -> void:
 	var b: ButtonItemSkill = getSkillById(itemID)
 	if b and b.item and not b.item.isUsing():
 		b.item.startCountdown(ItemSkill.TypeCountDown.Using)
-		b.item.use()
-		ItemsManager.getInstance().addItemInventoryAmount(itemID, -1)  # game.userData.removeItemFromInventory
+		if not b.isFreeTrialItem():
+			b.item.use()
+			ItemsManager.getInstance().addItemInventoryAmount(itemID, -1)  # game.userData.removeItemFromInventory
 
 
 func canUseItem(itemID: int) -> bool:
@@ -313,10 +324,11 @@ func coolDown(itemID: int) -> void:
 		return
 	coolDownTimeMap[itemID] = Time.get_ticks_msec()
 	if s.item:
-		if s.getAmount() <= 0:
+		# the using ring ends even without items left, e.g. the server turned a trial item off at a gun change
+		s.item.remainTime = 0
+		if s.getAmount() <= 0 and not s.isFreeTrialItem():
 			_handleDepletedItem(s)
 			return
-		s.item.remainTime = 0
 		EnableItem(itemID, true)
 		s.item.startCountdown(ItemSkill.TypeCountDown.Cooldown)
 
@@ -327,7 +339,7 @@ func updateItemSkillAfterUsed(itemId: int) -> void:
 	if s:
 		if (s.itemId == ID.BOMB or s.itemId == ID.BOMB_5) and s.item:
 			s.item.use()
-		if s.getAmount() <= 0:
+		if s.getAmount() <= 0 and not s.isFreeTrialItem():
 			if s.itemId == ID.SPEED_UP or s.itemId == ID.TRACKER:
 				get_tree().create_timer(0.5).timeout.connect(func():
 					if is_instance_valid(self):
@@ -406,6 +418,7 @@ func updateStatus() -> void:
 func updateItemFactor() -> void:
 	for s in listSkills:
 		s.updateItemFactor()
+	refreshFreeItemTrialUI()
 
 
 func canChangSuperMode() -> bool:
@@ -418,7 +431,7 @@ func canChangSuperMode() -> bool:
 func addItemQuantity(itemID: int, amount: float) -> void:
 	var s: ButtonItemSkill = getSkillById(itemID)
 	if s:
-		s.item.setQuantity(s.item.quantity + amount)
+		s.setQuantity(s.item.quantity + amount)
 		s.refreshAvailability()
 	else:
 		addNewSkillItem(itemID, amount)
@@ -439,7 +452,7 @@ func updateItems() -> void:
 		desired[it.getId()] = true
 		var s: ButtonItemSkill = getSkillById(it.getId())
 		if s:
-			s.item.setQuantity(it.getAmount())
+			s.setQuantity(it.getAmount())
 			s.refreshAvailability()
 		else:
 			addNewSkillItem(it.getId(), it.getAmount(), true)
@@ -468,6 +481,108 @@ func addNewSkillItem(itemID: int, amount: float, skipLayout: bool = false) -> vo
 	var remain := s.item.coolDownTime - (Time.get_ticks_msec() - start) / 1000.0
 	if remain > 0:
 		s.item.startCountdown(ItemSkill.TypeCountDown.Cooldown, remain)
+
+
+# ──────────────────────── Free item trial ────────────────────────
+
+func _onFreeItemTrialUpdated() -> void:
+	updateItemFactor()
+
+
+## a button for each free item I do not own (quantity 0, marked synthetic so it can go again instead of becoming a
+## fake owned item); like the JS, addNewSkillItem only makes it for the always-visible items
+func _ensureFreeTrialItems() -> void:
+	if not _itemListInitialized or not _isFreeItemTrialAvailableForCurrentGun():
+		return
+	for id in RoomModule.getInstance().freeItemTrial.get("freeItemIds", []):
+		var itemId := int(id)
+		if getSkillById(itemId):
+			continue
+		addNewSkillItem(itemId, 0)
+		var s := getSkillById(itemId)
+		if s:
+			s.isFreeTrialSynthetic = true
+			if isFreeItemTrialRevealPending(itemId):
+				s.beginFreeTrialReveal()
+				s.visible = false
+
+
+## the trial buttons are locked until the item lands (the synthetic ones hidden), so "Free" never shows before the
+## flight
+func beginFreeItemTrialReveal(itemIds: Array) -> void:
+	_pendingFreeTrialRevealItemIds = []
+	for id in itemIds:
+		_pendingFreeTrialRevealItemIds.append(int(id))
+	for s in listSkills:
+		if s == null or not is_instance_valid(s) or not isFreeItemTrialRevealPending(s.itemId):
+			continue
+		s.beginFreeTrialReveal()
+		if s.isFreeTrialSynthetic and s.getAmount() <= 0:
+			s.visible = false
+		s.updateFreeTrialDisplay()
+
+
+func isFreeItemTrialRevealPending(itemId: int) -> bool:
+	return _pendingFreeTrialRevealItemIds.has(itemId)
+
+
+## completeFreeItemTrialReveal(animatedItemId, playEffect): the pending buttons show / unlock, the landed one jellies
+func completeFreeItemTrialReveal(animatedItemId: int, playEffect: bool) -> void:
+	var pending := _pendingFreeTrialRevealItemIds.duplicate()
+	_pendingFreeTrialRevealItemIds = []
+	for s in listSkills:
+		if s and is_instance_valid(s) and pending.has(s.itemId):
+			s.visible = true
+			s.completeFreeTrialReveal()
+	updateItemFactor()
+	var animated := getSkillById(animatedItemId)
+	if playEffect and animated:
+		animated.playFreeItemTrialRevealEffect()
+
+
+func _isFreeItemTrialAvailableForCurrentGun() -> bool:
+	var trial = RoomModule.getInstance().freeItemTrial
+	if trial == null or int(trial.get("state", 0)) != ProtoEnum.ingame.FreeItemTrialState.FREE_ITEM_TRIAL_STATE_ACTIVE 			or RoomScene.instance == null or RoomScene.instance.myGun == null 			or float(trial.get("expireAt", 0)) <= RoomModule.nowMs():
+		return false
+	return int(trial.get("selectedGunPower", 0)) == RoomScene.instance.myGun.getPower()
+
+
+func refreshFreeItemTrialUI() -> void:
+	_ensureFreeTrialItems()
+	for s in listSkills:
+		if s and is_instance_valid(s):
+			s.updateFreeTrialDisplay()
+	_removeUnavailableFreeTrialItems()
+
+
+## only the quantity-0 buttons made for the trial go; real inventory buttons stay
+func _removeUnavailableFreeTrialItems() -> void:
+	for i in range(listSkills.size() - 1, -1, -1):
+		var s: ButtonItemSkill = listSkills[i]
+		if s == null or not is_instance_valid(s) or not s.isFreeTrialSynthetic or s.getAmount() > 0 or s.isFreeTrialItem():
+			continue
+		listSkills.remove_at(i)
+		s.queue_free()
+		updatePos(true)
+
+
+func turnOffConfiguredTrialItemAutoUse() -> void:
+	var trial = RoomModule.getInstance().freeItemTrial
+	var itemIds: Array = trial.get("freeItemIds", []) if trial else []
+	for s in listSkills:
+		if s and is_instance_valid(s) and itemIds.has(s.getItemID()):
+			s.enableAutoUse(false)
+
+
+## showQuickBuyButton (ad3af17844: the "+" after the tutorial)
+func showQuickBuyButton() -> void:
+	if btnQuickBuy and is_instance_valid(btnQuickBuy):
+		btnQuickBuy.visible = true
+
+
+## getImageBgWorldPos: the centre of the panel (Cocos world)
+func getImageBgWorldPos() -> Vector2:
+	return GameUtils.toWorld(imageBg, imageBg.size * 0.5)
 
 
 func turnOffAllAutoUse() -> void:

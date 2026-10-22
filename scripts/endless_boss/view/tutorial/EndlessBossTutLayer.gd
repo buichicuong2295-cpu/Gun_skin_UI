@@ -55,6 +55,12 @@ func skip() -> void:
 	EndlessBossManager.getInstance().skip(_curStageID)
 
 
+## the PopupBehavior close (back key, a tap outside) disabled: the tutorial ends only by finishStage() / skip(). Closed
+## midway the layer would go with the highlighted node (e.g. the player at stage 5) and the game stays paused
+func _onBtnCloseClicked() -> void:
+	pass
+
+
 func _onTap() -> void:
 	EventBus.dispatchCustomEvent(CustomEvent.ENDLESS_BOSS_TAP, null)
 

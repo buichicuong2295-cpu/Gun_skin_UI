@@ -3,7 +3,7 @@
 ## (ShopModule.getCacheShopData(shopType)) that has a pack for the price, the cheapest such pack (channel logo + its
 ## price, the old price struck out on a discount), paged with prev / next (NodePayBehavior). Switching or laying out
 ## dispatches EVENT_UPDATE_PACK {"pack": PaymentPackageInfo}. A tap pays the pack on its channel
-## (PaymentQuickPayAPI.onPay; ZaloPay asks ShopModule.showPopupConfirmZLP first).
+## (PaymentQuickPayAPI.onPay; ZLP asks ShopModule.showPopupConfirmZLP first).
 ## Port only: with no shop data yet (no channel has a pack) one button shows the price and opens the gold shop at it
 ## (ShopModule.openShop), so a caller that did not ask the shop info (Event25) still sells.
 ## TODO(GĐ3): LogUtils.logPaymentAction(OFFER, CLICK) in OfferButtonPay.onPay (logging is not ported).
@@ -244,7 +244,7 @@ class ButtonPay extends BaseNode:
 			if _logCallback.is_valid():
 				_logCallback.call()
 			PaymentQuickPayAPI.onPay(getParentForPopup(), _pack, _channel)
-		if _channel != ShopConstant.CHANNEL.ZALOPAY:
+		if _channel != ShopConstant.CHANNEL.ZLP:
 			callback.call()
 			return
 		var message := Localization.text("txt_zlp_confirm_payment").replace("@price@", _txtPrice.text) \

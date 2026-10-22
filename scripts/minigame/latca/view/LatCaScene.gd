@@ -69,6 +69,7 @@ func _init() -> void:
 	super()
 	_initColors()
 	syncAllChild(Res.LCaScene)
+	_reloadRatingTexture()
 	offTouchSound()
 	_addGuiLatCaTimer()
 	_addGuiLatCaUser()
@@ -81,6 +82,13 @@ func _init() -> void:
 	_localize()
 	_initGoldBar()
 	_initSpineNpc()
+
+
+## "rating.png" is both a loose file in texture/particular/ and a frame of login.plist: the layout resolved the login
+## frame (wrong picture), load the loose file
+func _reloadRatingTexture() -> void:
+	if hasUi("imgRating"):
+		(ui("imgRating") as TextureRect).texture = ResMgr.getTexture(Res.rating_png)
 
 
 func _initColors() -> void:

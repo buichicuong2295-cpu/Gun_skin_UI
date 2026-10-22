@@ -2,8 +2,9 @@
 ## (POPUP_BANKRUPT_IDS decoded, SUPPORT_GOLD dropped) and their rotation per user; the bankrupt flow opens the
 ## INVERSE offer then the PREMIUM_NEW one (bankrupt tracking), then the out-of-gold popup; each close moves the queue
 ## once; a second bankrupt in the session goes straight to the gold support; popupPayForToken opens only the buy
-## popups; a flow running drops new ones; the first pay offer by OFFER_1ST; the out-of-gold "buy more" -> the buy
-## popups.
+## popups; a flow running drops new ones; OFFER_1ST no longer pops the first pay offer (icon-only); the out-of-gold
+## "buy more" -> the buy popups. A stale saved index (longer list before) is normalized; the AUTO_POPUP_INFO lobby
+## config (setters / clearOnLogin) and the lobby / bankrupt popupIndex + testType of the popup logs.
 ## Run: godot --path . res://tests/runner.tscn -- res://tests/scene/test_popup_rule.gd [shot_dir]
 extends Node
 
@@ -167,6 +168,14 @@ func run() -> int:
 		and PopupRuleManager.getCurrentIndex() == 3)
 	_check("rotation 3: wraps to inverse + premium", PopupRuleManager.getPopupBankruptIds() == [PID.OFFER_INVERSE, PID.OFFER_PREMIUM]
 		and PopupRuleManager.getCurrentIndex() == 2)
+	UserData.setNumberFromKey(PopupRuleManager._indexKey(), 7)  # saved while the server sent a longer list
+	_check("stale index 7 on 3 ids: normalized (7 % 3 = 1): premium + starter",
+		PopupRuleManager.getPopupBankruptIds() == [PID.OFFER_PREMIUM, PID.OFFER_STATER]
+		and PopupRuleManager.getCurrentIndex() == 3)
+	PopupRuleManager.setPopupBankruptIds([])
+	_check("no ids: nothing, index kept", PopupRuleManager.getPopupBankruptIds() == [] and PopupRuleManager.getCurrentIndex() == 3)
+	_setServerIds([PID.OFFER_INVERSE, PID.SUPPORT_GOLD, PID.OFFER_PREMIUM, PID.OFFER_STATER], 2)
+	_testAutoPopupInfo()
 	UserData.currentUserId = 990003
 	_check("index saved per user", PopupRuleManager.getCurrentIndex() == 0)
 	UserData.currentUserId = 990002
@@ -268,7 +277,42 @@ func run() -> int:
 	return _finish(scene0)
 
 
-## OFFER_1ST: the first pay offer (ATM channel with the gift) through OfferLayerPaymentChannel
+## AUTO_POPUP_INFO (LobbyModule.onAutoPopupInfo) -> the lobby flow config; the popupIndex / testType of the logs
+func _testAutoPopupInfo() -> void:
+	var LID := ProtoEnum.popup.LobbyPopupID
+	LobbyModule.getInstance().onAutoPopupInfo({"lobbyIds": [LID.LOBBY_VIP, LID.LOBBY_OFFER], "lobbyShowCnt": 2,
+		"popupLobbyTestType": "B", "offer1stShownChannels": [CH.ZLP, CH.ATM]})
+	_check("auto popup info: lobby ids / cnt / test type / first pay channels (server order)",
+		PopupRuleManager.getLobbyPopupIds() == [LID.LOBBY_VIP, LID.LOBBY_OFFER] and PopupRuleManager.getLobbyShowCnt() == 2
+		and PopupRuleManager.getPopupLobbyTestType() == "B"
+		and PopupRuleManager.getOffer1stShownChannels() == [CH.ZLP, CH.ATM])
+	var FF := OfferManager.FROM_FLOW
+	PopupRuleManager.resetLobbyPopupIndex()
+	var v1 := PopupRuleManager.getAutoPopupTrackingInfo("PopupView", FF.LOBBY)
+	var c1 := PopupRuleManager.getAutoPopupTrackingInfo("PopupClickPay", FF.LOBBY)
+	var v2 := PopupRuleManager.getAutoPopupTrackingInfo("PopupView", FF.LOBBY)
+	_check("lobby log: PopupView advances (1, 2), ClickPay reads, test type B",
+		v1 == {"testType": "B", "popupIndex": 1} and c1 == {"testType": "B", "popupIndex": 1} and v2["popupIndex"] == 2)
+	var m := PopupRuleManager.getAutoPopupTrackingInfo("PopupView", "manual")
+	_check("manual log: no test type / index", m == {"testType": "", "popupIndex": 0})
+	var b1 := PopupRuleManager.getAutoPopupTrackingInfo("PopupView", FF.BANKRUPT)
+	_check("bankrupt log: own index 1, test type A", b1 == {"testType": "A", "popupIndex": 1}
+		and PopupRuleManager.getLobbyPopupIndex() == 2)
+	PopupRuleManager._beginPopupFlow(false)
+	_check("a new flow resets the bankrupt index", PopupRuleManager.getBankruptPopupIndex() == 0)
+	PopupRuleManager.clearFuncQueue()
+	var ids: Array = PopupRuleManager._popupIds.duplicate()
+	var cnt: int = PopupRuleManager._popupCnt
+	PopupRuleManager.clearOnLogin()
+	_check("clearOnLogin: lobby config cleared", PopupRuleManager.getLobbyPopupIds() == [] and PopupRuleManager.getLobbyShowCnt() == 0
+		and PopupRuleManager.getPopupLobbyTestType() == "" and PopupRuleManager.getOffer1stShownChannels() == []
+		and PopupRuleManager.getLobbyPopupIndex() == 0)
+	PopupRuleManager._popupIds = ids
+	PopupRuleManager._popupCnt = cnt
+	PopupRuleManager.setPopupBankruptTestType("A")
+
+
+## OFFER_1ST left the bankrupt popups (the first pay offer is icon-only): no popup, the flow just ends
 func _testFirstPay() -> void:
 	for k in ["TIME", "CHANNEL_IDS", "CHANNEL", "DAY"]:
 		UserData.setStringFromKey(OfferFistPayData.KEY + "_" + k + "_990002", "")
@@ -282,12 +326,11 @@ func _testFirstPay() -> void:
 	PopupRuleManager.popupBankruptFromUserAction(true)
 	await _wait(0.8)
 	var popup := _screen.get_node_or_null(OfferLayerPaymentChannel.NODE_NAME + str(CH.ATM))
-	_check("OFFER_1ST: the first pay popup, flow running", popup != null and PopupRuleManager.isPopupFlowRunning())
+	_check("OFFER_1ST: no first pay popup, flow ended (ignorePopupOutOfGold)", popup == null
+		and not PopupRuleManager.isPopupFlowRunning() and _outOfGold() == null)
 	if popup:
-		await _shot("popup_rule_first_pay.png")
 		popup.hide_popup()
 		await _wait(0.6)
-	_check("first pay closed: flow ended (ignorePopupOutOfGold)", not PopupRuleManager.isPopupFlowRunning() and _outOfGold() == null)
 	fp.clearOnLogin()
 
 

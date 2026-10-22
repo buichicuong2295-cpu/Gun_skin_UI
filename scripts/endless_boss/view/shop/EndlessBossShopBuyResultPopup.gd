@@ -109,6 +109,11 @@ func _onClaimPressed() -> void:
 	hide_popup()
 
 
+## a popup used outside the shop (e.g. the offer) has nothing to share (_layoutClaim is already centred by its percent x)
+func hideShareButton() -> void:
+	(ui("_layoutShare") as Control).visible = false
+
+
 func _onSharePressed() -> void:
 	(ui("_layoutShare") as Control).visible = false
 	EventUiUtils.setX(ui("_layoutClaim"), 0)

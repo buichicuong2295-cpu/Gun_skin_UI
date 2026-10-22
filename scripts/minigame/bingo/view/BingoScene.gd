@@ -104,6 +104,9 @@ func _initCCS() -> void:
 	lbl.set_anchors_preset(Control.PRESET_TOP_LEFT)
 	lbl.size = Vector2(91, 44)
 	lbl.position = Vector2(0, 74 * (0.5 - 0.44)) - lbl.size * 0.5
+	# setImageTexture("rating.png", forceLocal): the loose file in particular/, not the login.plist frame
+	if hasUi("_imgRating"):
+		(ui("_imgRating") as TextureRect).texture = ResMgr.getTexture(Res.rating_png)
 
 
 func _localize() -> void:
@@ -163,6 +166,8 @@ func _initGUI() -> void:
 func _initZOrder() -> void:
 	_guiMermaid.z_index = Z_ORDER.MERMAID
 	(ui("_imgTable") as Control).z_index = Z_ORDER.BET_TABLE
+	if hasUi("_imgRating"):
+		(ui("_imgRating") as Control).z_index = Z_ORDER.BET_TABLE
 	guiUser.z_index = Z_ORDER.USER
 	# inside the table (Godot z adds up): number box / bet light above the bet button, all under the players
 	for n in ["_imgNumberBox", "_imgBtnBet", "_imgLightBet"]:

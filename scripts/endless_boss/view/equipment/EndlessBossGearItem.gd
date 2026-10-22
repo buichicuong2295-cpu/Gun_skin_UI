@@ -67,11 +67,11 @@ func setData(type: int, data) -> void:
 		level = int(data.get("level", 1))
 	if not _data:
 		(ui("_imgBgrEmpty") as Control).visible = true
-		(ui("_imgBgr") as Control).visible = false
+		(ui("_layoutBgr") as Control).visible = false
 		UIUtils.loadTexture(ui("_imgIconEmpty"), _getImgName(gearName, 0))
 		return
 	(ui("_imgBgrEmpty") as Control).visible = false
-	(ui("_imgBgr") as Control).visible = true
+	(ui("_layoutBgr") as Control).visible = true
 	if not _isInPaymentShop:
 		UIUtils.loadTexture(ui("_imgBgr"), _getImgName("bgr", rarity))
 	UIUtils.loadTexture(ui("_imgTagBgr"), _getImgName("tag", rarity))
@@ -95,6 +95,7 @@ func _getImgName(subName: String, rarity: int = -1) -> String:
 func setPressedCallback(callback: Callable) -> void:
 	if not _pressedCallback.is_valid() and callback.is_valid():
 		GameUtils.initPressableWidget(ui("_root"), _onPressed)
+		GameUtils.initPressableWidget(ui("_imgChangeArrow"), _onPressed)
 	_pressedCallback = callback
 
 
@@ -181,11 +182,20 @@ func setImgBrokenVisible(v: bool) -> void:
 	t.tween_property(img, "scale", Vector2.ONE * 0.95, 0.5).set_trans(Tween.TRANS_QUINT).set_ease(Tween.EASE_OUT)
 
 
-func setInShopPaymentState() -> void:
+## isSelected2: the forge chosen gear (the selected frame 2 + the change arrow, a bigger icon)
+func setInShopPaymentState(isSelected2: bool = false) -> void:
 	_isInPaymentShop = true
 	(ui("_imgTagBgr") as Control).visible = false
 	(ui("_txtLevel") as Control).visible = false
-	UIUtils.loadTexture(ui("_imgBgr"), "endless-boss-payment/chest-rate/gear_chosen_bg.png")
+	if not isSelected2:
+		UIUtils.loadTexture(ui("_imgBgr"), "endless-boss-payment/chest-rate/gear_chosen_bg.png")
+	else:
+		(ui("_imgBgr") as Control).visible = false
+		(ui("_imgSelected2") as Control).visible = true
+		(ui("_imgChangeArrow") as Control).visible = true
+		var icon: Control = ui("_imgIcon")
+		icon.pivot_offset = icon.size * 0.5
+		icon.scale = Vector2.ONE * 1.2
 
 
 func setIsSelected(v: bool) -> void:

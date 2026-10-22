@@ -1,6 +1,7 @@
 ## OfferFistPayData — src/offer/data/OfferFirstPayData.js (the JS name, typo kept): the first pay offer. The pay
 ## channels of the gold shop (else the gem shop) whose packs carry gifts, each shown for an hour (_cycleLife) in turn
-## (ATM / ZaloPay / VietQR), one a day from the first again; a purchase on a channel removes it. The order, the
+## (the kinds PopupRuleManager.getOffer1stShownChannels lists, from the server; ATM / ZLP / VietQR until it came), one a
+## day from the first again; a purchase on a channel removes it. The order, the
 ## shown channel, its start time and the day are cached per user (UserData). No packets of its own: the channels
 ## come from SHOP_INFO (LoginManager asks the gold / gem shops).
 ## Port: the data initialises once the shop has channels (JS: at the first getInstance after login, even empty);
@@ -11,7 +12,8 @@ extends RefCounted
 
 const KEY := "OfferFistPayData"
 const KEY_SHOW_CLIENT_LOG := "OfferFistPayKeyShow"
-const SHOWN_CHANNELS := [ShopConstant.CHANNEL.ATM, ShopConstant.CHANNEL.ZALOPAY, ShopConstant.CHANNEL.BANK_TRANSFER]
+## the shown kinds before ResponseAutoPopupInfo came (else no icon)
+const SHOWN_CHANNELS := [ShopConstant.CHANNEL.ATM, ShopConstant.CHANNEL.ZLP, ShopConstant.CHANNEL.BANK_TRANSFER]
 
 static var _instance: OfferFistPayData = null
 
@@ -105,6 +107,14 @@ func cacheOnLogout() -> void:
 		cacheData()
 
 
+## the shop info came back with new gifts (a membership rank change: the Offer 1st follows the tier): the channels
+## with gifts again from the shop cache, the rotating channel / its start time kept
+func refreshChannels() -> void:
+	if not _initialized:
+		return
+	_initChannels()
+
+
 func checkAndInitData() -> void:
 	if not Net.getIsLoggedIn():
 		return
@@ -124,16 +134,40 @@ func getChannels() -> Array:
 	return _channels
 
 
+## the first pay gift of exactly this channel (not the one rotating on the popup / icon, see getShowingChannel): each
+## pay UI asks for the channel it pays on. PaymentChannelInfo or null
+func getGiftForChannel(channelId: int) -> PaymentChannelInfo:
+	for c in _channels:
+		if c and c.getChannel() == channelId:
+			return c
+	return null
+
+
+## PopupRuleManager.getOffer1stShownChannels (ResponseAutoPopupInfo.offer1stShownChannels, in the server's order);
+## looked up at run time until the popup port has it; SHOWN_CHANNELS when empty
+static func getShownChannelIds() -> Array:
+	var ids = null
+	var script: Script = PopupRuleManager
+	for m in script.get_script_method_list():
+		if m.name == "getOffer1stShownChannels":
+			ids = script.call(&"getOffer1stShownChannels")
+			break
+	if not (ids is Array) or (ids as Array).is_empty():
+		return SHOWN_CHANNELS
+	return (ids as Array).map(func(v): return int(v))
+
+
 ## {"channel": PaymentChannelInfo, "remainTime": s} of the channel shown now, or null. Past its hour the next one
-## shows (a new day: the first). As in JS the index is found among the shown kinds (ATM / ZaloPay / VietQR) but
-## taken from all the channels.
+## shows (a new day: the first). The index is found and taken on the same list: the channels of the shown kinds
+## (getShownChannelIds) — taking it from all the channels shifted it onto kinds outside the list (Zing, SMS...).
 func getShowingChannel():
 	var now := TimeUtil.now()
-	var nChannel := _channels.size()
+	var shownChannelIds := getShownChannelIds()
+	var shownChannels: Array = _channels.filter(func(c): return c and shownChannelIds.has(c.getChannel()))
+	var nChannel := shownChannels.size()
 	if nChannel == 0:
 		return null
-	var channelIds: Array = _channels.map(func(c): return c.getChannel())
-	var filteredChannelIds: Array = channelIds.filter(func(id): return SHOWN_CHANNELS.has(id))
+	var filteredChannelIds: Array = shownChannels.map(func(c): return c.getChannel())
 	var elapsedTime := now - _beginTime
 	var showIndex := maxi(0, filteredChannelIds.find(_currentShownChannel)) if _currentShownChannel else 0
 	if elapsedTime < 0 or elapsedTime > _cycleLife:
@@ -147,7 +181,7 @@ func getShowingChannel():
 			showIndex = filteredChannelIds.find(_currentShownChannel) + 1
 			if showIndex >= nChannel:
 				showIndex = 0
-	var channel: PaymentChannelInfo = _channels[showIndex] if showIndex >= 0 and showIndex < nChannel else null
+	var channel: PaymentChannelInfo = shownChannels[showIndex] if showIndex >= 0 and showIndex < nChannel else null
 	if channel == null:
 		return null
 	_currentShownChannel = channel.getChannel()
@@ -216,5 +250,6 @@ func checkAndSendLogBITool(_action: String, _channelId: int = -1) -> void:
 	pass  # TODO(GĐ3): LogUtils.sendBIToolLog(action, getExtraDataPopupBankrupt(OFFER_1ST, action, channelId))
 
 
+## a manual open (no fromFlow) is logged too, as MANUAL (OfferManager.sendAutoPopupTracking)
 func sendAutoPopupTracking(action: String, channelId: int = 0, isAuto: bool = false, fromFlow = null) -> void:
 	OfferManager.getInstance().sendAutoPopupTracking(OfferManager.FEATURE.OFFER_1ST, action, "0", channelId, isAuto, 0, fromFlow)

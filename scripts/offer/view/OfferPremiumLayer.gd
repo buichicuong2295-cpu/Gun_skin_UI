@@ -188,7 +188,7 @@ func _setBonusPercentage(box: Control, percent: int) -> void:
 
 
 ## the panel's offer paid on its shop's default channel (the cheapest pack for its price; the channel panel is not
-## ported); ZaloPay asks first (ShopModule.showPopupConfirmBuy). No shop data: the gold shop at the price.
+## ported); ZLP asks first (ShopModule.showPopupConfirmBuy). No shop data: the gold shop at the price.
 func _onBuy(panel: Control) -> void:
 	var i := _panels.find(panel)
 	var offer: Offer = _offers[i] if i >= 0 and i < _offers.size() else null

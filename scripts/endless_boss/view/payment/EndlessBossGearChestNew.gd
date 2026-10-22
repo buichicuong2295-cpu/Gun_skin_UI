@@ -6,6 +6,15 @@ extends BaseNode
 var _itemID := 0
 
 
+static func create() -> EndlessBossGearChestNew:
+	var c := EndlessBossGearChestNew.new()
+	c.syncAllChild(Ccs.EndlessBossGearChestNew)
+	c.size = Vector2.ZERO
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	LayoutUtils.freezeAnchors(c._rootNode)
+	return c
+
+
 static func adoptFrom(placeholder: Control) -> EndlessBossGearChestNew:
 	var c := EndlessBossGearChestNew.new()
 	EventUiUtils.adopt(c, placeholder)

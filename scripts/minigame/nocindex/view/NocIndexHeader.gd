@@ -1,7 +1,8 @@
 ## NocIndexHeader — ported from src/game/mini-game/menu/nocindex/view/NocIndexHeader.js (layout Ccs.NocIndexHeader)
 ## Top of NocIndex: avatar, title, candle balance (tap -> funding tab; the number runs, frozen while a collect
 ## effect flies), session flag "Phiên N/total" + remaining time, next price update countdown + progress, the reward
-## estimate bar, close button. The countdown panel slides away on the ranking / funding tabs.
+## estimate bar, close button. The countdown panel slides away on the ranking / funding tabs, and moves right when
+## the offer icon stands on its left (setTimeBarShiftX).
 ## TODO(GĐ3): HUD avatar frame
 class_name NocIndexHeader
 extends BaseNode
@@ -15,6 +16,7 @@ var _onBalanceClicked: Callable = Callable()
 var _closeCb: Callable = Callable()
 var _imgTimeHomePos = null
 var _imgTimeShown := true
+var _imgTimeShiftX := 0.0  # `_imgTime` moved right off its layout place (room for the offer icon on its left)
 var _rewardBar: NocIndexRewardBar = null
 var _rankingTotal: NocIndexRankingTotalReward = null
 var _timeTween: Tween = null
@@ -167,24 +169,73 @@ func setRankingTotalVisible(showRankingTotal: bool) -> void:
 ## the countdown panel slides up and hides (ranking / funding) or drops back (ease back)
 func setTimeBarVisible(v: bool, animated: bool = true) -> void:
 	var img: Control = ui("_imgTime")
-	if _imgTimeHomePos == null:
-		_imgTimeHomePos = img.position
+	_captureTimeHome()
 	if _imgTimeShown == v:
 		return
 	_imgTimeShown = v
-	var home: Vector2 = _imgTimeHomePos
-	var hidePos := home - Vector2(0, img.size.y + TIME_HIDE_MARGIN)
 	if _timeTween:
 		_timeTween.kill()
 	if not animated:
-		img.position = home if v else hidePos
+		img.position = _getTimeTargetPos(v)
 		img.visible = v
 		return
-	_timeTween = img.create_tween()
 	if v:
 		img.visible = true
-		img.position = hidePos
-		_timeTween.tween_property(img, "position", home, TIME_ANIM_DUR).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		img.position = _getTimeTargetPos(false)  # from above
+	_runTimeAnim(v)
+
+
+## move `_imgTime` sideways off its layout place (the scene makes room for the offer icon on its left, the pair
+## centred); 0 = back to the layout centre
+func setTimeBarShiftX(shiftX: float) -> void:
+	_captureTimeHome()
+	if absf(_imgTimeShiftX - shiftX) < 0.01:
+		return
+	_imgTimeShiftX = shiftX
+	var img: Control = ui("_imgTime")
+	if _timeTween and _timeTween.is_running():  # sliding: run again to the new target
+		_timeTween.kill()
+		_runTimeAnim(_imgTimeShown)
 	else:
-		_timeTween.tween_property(img, "position", hidePos, TIME_ANIM_DUR).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
+		img.position = _getTimeTargetPos(_imgTimeShown)
+
+
+## the countdown panel's width (header local units)
+func getTimeBarWidth() -> float:
+	var img: Control = ui("_imgTime")
+	return img.size.x * img.scale.x
+
+
+## the countdown panel's centre at its layout place (not shifted), global
+func getTimeBarHomeGlobalPos() -> Vector2:
+	_captureTimeHome()
+	var img: Control = ui("_imgTime")
+	var parent := img.get_parent() as CanvasItem
+	var c: Vector2 = _imgTimeHomePos + img.size * 0.5
+	return parent.get_global_transform() * c if parent else c
+
+
+## the layout place of `_imgTime`, once (after the layout placed it)
+func _captureTimeHome() -> void:
+	if _imgTimeHomePos == null:
+		_imgTimeHomePos = (ui("_imgTime") as Control).position
+
+
+## where `_imgTime` goes: shown = home + shift, hidden = slid up
+func _getTimeTargetPos(v: bool) -> Vector2:
+	var img: Control = ui("_imgTime")
+	var home: Vector2 = _imgTimeHomePos
+	var p := Vector2(home.x + _imgTimeShiftX, home.y)
+	return p if v else p - Vector2(0, img.size.y + TIME_HIDE_MARGIN)
+
+
+## slide `_imgTime` from where it is to the shown / hidden target
+func _runTimeAnim(v: bool) -> void:
+	var img: Control = ui("_imgTime")
+	var target := _getTimeTargetPos(v)
+	_timeTween = img.create_tween()
+	if v:
+		_timeTween.tween_property(img, "position", target, TIME_ANIM_DUR).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	else:
+		_timeTween.tween_property(img, "position", target, TIME_ANIM_DUR).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
 		_timeTween.tween_callback(func(): img.visible = false)

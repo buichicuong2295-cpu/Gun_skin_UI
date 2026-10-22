@@ -1,7 +1,9 @@
 ## EndlessBossRankingPopup — ported from src/game/endless-boss/view/ranking/EndlessBossRankingPopup.js
 ## (+ timerBehavior) The ranking tab: power / membership ranking tabs, title (group or membership card icon), time
 ## left, the top 3, ranks 4+ in a list, my row (tap = scroll to me + pop), the note; empty view when no ranking;
-## "finished" + continue once the table ended; a pending reward is claimed then shown (rewards popup).
+## "finished" + continue once the table ended; a pending reward is claimed then shown (rewards popup). Embedded in the
+## ranking-common hub (_rankingCommonEmbedded): no show effect, the active ranking tab auto selected on the table
+## responses until the user picks one.
 ## TODO(GĐ6): btnTool / EndlessBossRankingCheat (dev servers only)
 class_name EndlessBossRankingPopup
 extends EndlessBossTab
@@ -23,6 +25,10 @@ var _layoutPopupOriginalX := 0.0
 var _exp := 0.0
 var _timer: Timer = null
 var _laidOut := false
+## set by RankingCommonPopup when it embeds this tab (no show effect, no endless boss layer)
+var _rankingCommonEmbedded := false
+var _rankingTabManualSelected := false
+var _rankingTabAutoSelecting := false
 
 
 static func create() -> EndlessBossRankingPopup:
@@ -46,6 +52,7 @@ func _initPopup() -> void:
 	(ui("btnTool") as Control).visible = false
 	(ui("_layoutFinished") as Control).visible = false
 	GameUtils.initPressableWidget(ui("_imgContinue"), _onBtnContinue)
+	EventBus.addListenerToNode(self, CustomEvent.ENDLESS_BOSS_RANKING_INFO, func(_d): _onInfoResponse())
 	EventBus.addListenerToNode(self, CustomEvent.ENDLESS_BOSS_RANKING_CLAIM, _onClaimSuccess)
 	EventBus.addListenerToNode(self, CustomEvent.ENDLESS_BOSS_RANKING_TABLE, func(_d): _onResponseTable())
 	_initTabs()
@@ -55,19 +62,38 @@ func _initPopup() -> void:
 func _initTabs() -> void:
 	_btnTabs = [EndlessBossRankingTabButton.adoptFrom(ui("_btnRanking1")), EndlessBossRankingTabButton.adoptFrom(ui("_btnRanking2"))]
 	var rankingData := EndlessBossManager.getInstance().getData().getAllRankingData()
-	if rankingData.size() < 2:
-		(ui("_panelTabs") as Control).visible = false
-		return
-	for i in _btnTabs.size():
+	_syncTabsVisible(rankingData)
+	for i in mini(_btnTabs.size(), rankingData.size()):
 		_btnTabs[i].setRankingData(rankingData[i])
 		_btnTabs[i].setPressCallback(_onBtnTabPressed)
+
+
+## the tabs show with 2 rankings of which one at least has something (a table, a reward, players)
+func _syncTabsVisible(rankingData = null) -> void:
+	if not hasUi("_panelTabs"):
+		return
+	if rankingData == null:
+		rankingData = EndlessBossManager.getInstance().getData().getAllRankingData()
+	(ui("_panelTabs") as Control).visible = rankingData.size() >= 2 and _hasAnyAvailableRankingData(rankingData)
+
+
+static func _hasAnyAvailableRankingData(rankingData: Array) -> bool:
+	for d in rankingData:
+		if d and (d.hasCurrentTable() or d.hasReward() or d.getNumUser() > 0):
+			return true
+	return false
 
 
 func _onBtnTabPressed(tab) -> void:
 	if tab.getRankingType() == EndlessBossManager.getInstance().getCurrentRankingType():
 		return
+	if not _rankingTabAutoSelecting:
+		_rankingTabManualSelected = true
 	for btn in _btnTabs:
 		btn.setSelected(btn == tab)
+	# (the tab button sets the type only when this popup is the manager's ranking popup)
+	if EndlessBossManager.getInstance().getCurrentRankingType() != tab.getRankingType():
+		setRankingType(tab.getRankingType())
 
 
 ## onEnter: the list needs the laid out popup
@@ -79,7 +105,10 @@ func _ready() -> void:
 	_layoutPopupOriginalX = (ui("_panelContainers") as Control).position.x
 	_initTableView()
 	_laidOut = true
-	selectDefaultTab()
+	if not _rankingCommonEmbedded:
+		selectDefaultTab()
+	elif _data:
+		_syncData()
 
 
 func _exit_tree() -> void:
@@ -150,22 +179,49 @@ func claimSuccess() -> void:
 	Sound.playSoundEffect(SoundEffects.endless_boss_ranking_top)
 
 
+## (embedded in the ranking hub there is no boss layer: enter the boss mode, then its home)
 func _onBtnContinue() -> void:
-	EndlessBossManager.getInstance().getLayer().gotoHomeTab()
+	var manager := EndlessBossManager.getInstance()
+	var layer = manager.getLayer()
+	if layer:
+		layer.gotoHomeTab()
+		return
+	manager.getNetwork().sendEnterRequest(func():
+		var l = manager.getLayer()
+		if l:
+			l.gotoHomeTab())
+	EventBus.dispatchCustomEvent(CustomEvent.ENDLESS_BOSS_HAND_TAP, null)
 
 
 func setRankingType(type: int) -> void:
 	var mgr := EndlessBossManager.getInstance()
 	mgr.setCurrentRankingType(type)
-	_data = mgr.getData().getRankingData(type)
+	var endlessBossData := mgr.getData()
+	_data = endlessBossData.getRankingData(type)
+	if not _data:
+		_data = endlessBossData.addRankingData(type)
 	if not _data:
 		return
 	_data.updateLastScore()
 	if _data.hasReward():
 		mgr.getNetwork().sendRankingClaimRequest(type)
 	syncData()
-	playEffectShow()
+	if not _rankingCommonEmbedded:
+		playEffectShow()
 	EventBus.dispatchCustomEvent(CustomEvent.ENDLESS_BOSS_RANKING_CHANGE_TAB, false)
+
+
+## ENDLESS_BOSS_RANKING_INFO: the data of the current type again (a reward -> claimed)
+func _onInfoResponse() -> void:
+	if not is_instance_valid(self):
+		return
+	var currentType := EndlessBossManager.getInstance().getCurrentRankingType()
+	_data = EndlessBossManager.getInstance().getData().getRankingData(currentType)
+	if not _data:
+		return
+	if _data.hasReward():
+		EndlessBossManager.getInstance().getNetwork().sendRankingClaimRequest(currentType)
+	_syncData()
 
 
 func syncData() -> void:
@@ -211,10 +267,12 @@ func _onClaimSuccess(response) -> void:
 
 func _onResponseTable() -> void:
 	if is_instance_valid(self):
+		_autoSelectDefaultTabIfNeeded()
 		_syncData()
 
 
 func _syncData() -> void:
+	_syncTabsVisible()
 	if not _data:
 		return
 	if not _data.hasCurrentTable() and not _data.hasReward() and _data.getNumUser() <= 0:
@@ -245,6 +303,7 @@ func _updateTitle() -> void:
 	txt.size.x = txt.get_combined_minimum_size().x
 	if _data.getType() == ProtoEnum.common.RankingType.RankingTypeEndlessBossMembership:
 		Utility.reloadImageTexture(icon, MemberShipModule.getInstance().getCurrentCardIcon()["normalIcon"])
+		MemberShipUtils.applyIconSpine(icon, MemberShipData.getInstance().getCurrentMemberId(), true)
 		EventUiUtils.setX(txt, (ui("_imgTitle") as Control).size.x * 0.02)
 		EventUiUtils.setX(icon, EventUiUtils.getPos(txt).x + txt.size.x + 5)
 		var ts := icon.texture.get_size() if icon.texture else _iconOriginalSize
@@ -330,28 +389,55 @@ func updateStatus() -> void:
 	TextUtils.fitTextWidth(note, 520)
 
 
+## embedded: the table responses pick the active tab until the user chose one
+func _autoSelectDefaultTabIfNeeded() -> void:
+	if not _rankingCommonEmbedded or _rankingTabManualSelected:
+		return
+	selectDefaultTab()
+
+
+## a reward to claim first, else the active ranking ending first (an ended one only as a fallback), else the first
 func selectDefaultTab() -> void:
 	var mgr := EndlessBossManager.getInstance()
 	mgr.setCurrentRankingType(ProtoEnum.common.RankingType.RankingTypeNone)
 	var rankingData := mgr.getData().getAllRankingData()
+	var tab = null
 	if rankingData.size() >= 2:
 		var minExp: RankingDataBehavior = null
+		var fallback: RankingDataBehavior = null
 		for r in rankingData:
 			if r and r.hasReward():
 				minExp = r
 				break
-			elif r.hasCurrentTable() and (minExp == null or r.getEXP() < minExp.getEXP()):
-				minExp = r
+			elif r and r.hasCurrentTable():
+				if fallback == null:
+					fallback = r
+				if _isRankingDataActive(r) and (minExp == null or r.getEXP() < minExp.getEXP()):
+					minExp = r
+		if minExp == null:
+			minExp = fallback
 		if minExp:
-			for tab in _btnTabs:
-				if tab.getRankingType() == minExp.getType():
-					_onBtnTabPressed(tab)
-					return
+			for t in _btnTabs:
+				if t.getRankingType() == minExp.getType():
+					tab = t
 		else:
-			_onBtnTabPressed(_btnTabs[0])
+			tab = _btnTabs[0]
 	elif rankingData.size() == 1:
 		# one ranking: the tabs are hidden (the JS presses the first, not bound, tab)
 		setRankingType(rankingData[0].getType())
+		return
+	else:
+		tab = _btnTabs[0]
+	if tab:
+		_rankingTabAutoSelecting = true
+		_onBtnTabPressed(tab)
+		_rankingTabAutoSelecting = false
+
+
+static func _isRankingDataActive(rankingData: RankingDataBehavior) -> bool:
+	if not rankingData or not rankingData.hasCurrentTable():
+		return false
+	return rankingData.getEXP() > Time.get_unix_time_from_system()
 
 
 # ──────────────────────── hints ────────────────────────

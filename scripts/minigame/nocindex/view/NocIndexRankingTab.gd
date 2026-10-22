@@ -15,6 +15,9 @@ const SCROLL_EDGE_EPS := 2.0
 const POP_DUR := 0.5
 const MIN_PLAYERS_FOR_REWARD := 5
 const CANDLE_ICON_TAG := "<img src=#icons/icon_tokennen.png width=40 height=40>"
+## the "go to NocIndex" button under the empty text when embedded in RankingCommonPopup
+const ENTRY_BUTTON_TEXTURE := "btn_direct_yellow.png"
+const ENTRY_BUTTON_GAP := 14.0
 
 var _users: Array = []
 var _list: ScrollList = null
@@ -32,6 +35,9 @@ var _hintDelegate: ItemHintDelegate = null
 var _remainTimer: Timer = null
 var _claimTween: Tween = null
 var _claimScale := Vector2.ONE
+## embedded in RankingCommonPopup: the entry button under the empty text, the claim goes through the scene
+var _rankingCommonEntryEnabled := false
+var _btnRankingCommonEntry: TextureButton = null
 
 
 static func adoptFrom(placeholder: Control) -> NocIndexRankingTab:
@@ -98,7 +104,8 @@ func fit(sz: Vector2) -> void:
 		_wireDailyClaim())
 	EventBus.addListenerToNode(self, NocIndexConstants.Event.InfoLoaded, func(_d):
 		_onRankingSnapshot()
-		_refreshList())
+		_refreshList()
+		_wireDailyClaim())
 	(ui("btnTool") as Control).visible = false
 	_nodeMine.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	NocIndexUi.pressable(_nodeMine.ui("_panelContainer"), _onTapMine)
@@ -190,6 +197,62 @@ func _onClaimGiftClicked() -> void:
 	var scene = NocIndexManager.getInstance().getScene()
 	if scene:
 		scene.claimDailyRankingByUser()
+		return
+	_claimDailyRankingFromEmbeddedTab()
+
+
+## embedded (no scene): the server takes the claim in the scene's flow only: close the hub, open the scene on the
+## ranking tab, it claims once the session info is in (NocIndexManager.openAndClaimDailyRanking)
+func _claimDailyRankingFromEmbeddedTab() -> void:
+	if not NocIndexData.getInstance().getPendingDailyRankingReward():
+		return
+	_hideRankingCommonPopup()
+	NocIndexManager.getInstance().openAndClaimDailyRanking()
+
+
+func _hideRankingCommonPopup() -> void:
+	var popup = RankingCommonModule.getInstance().getPopup()
+	if popup and popup.has_method(&"hide_popup"):
+		popup.hide_popup()
+
+
+## RankingCommonPopup: the entry button (to the NocIndex scene) shows under the empty text
+func setRankingCommonEntryEnabled(enabled: bool) -> void:
+	_rankingCommonEntryEnabled = enabled
+	if enabled and _btnRankingCommonEntry == null and hasUi("_layoutUsers"):
+		var btn := TextureButton.new()
+		btn.name = "_btnRankingCommonEntry"
+		UIUtils.loadButtonTextures(btn, ENTRY_BUTTON_TEXTURE, ENTRY_BUTTON_TEXTURE, ENTRY_BUTTON_TEXTURE)
+		btn.size = btn.texture_normal.get_size() if btn.texture_normal else Vector2(90, 64)
+		btn.z_index = 5
+		btn.visible = false
+		btn.pressed.connect(_onRankingCommonEntryClicked)
+		ui("_layoutUsers").add_child(btn)
+		_btnRankingCommonEntry = btn
+	_syncRankingCommonEntryButton()
+
+
+func _syncRankingCommonEntryButton() -> void:
+	if not _btnRankingCommonEntry:
+		return
+	var empty: Control = ui("_txtEmpty")
+	var v := _rankingCommonEntryEnabled and empty.visible
+	_btnRankingCommonEntry.visible = v
+	if not v:
+		return
+	# under the text; above it when the claim button is there
+	var b := _btnRankingCommonEntry
+	var x := empty.position.x + empty.size.x * 0.5 - b.size.x * 0.5
+	var y := empty.position.y + empty.size.y + ENTRY_BUTTON_GAP
+	var claim: Control = ui("_btnClaimGift")
+	if claim.visible and claim.get_parent() == b.get_parent() and y + b.size.y > claim.position.y - ENTRY_BUTTON_GAP:
+		y = empty.position.y - ENTRY_BUTTON_GAP - b.size.y
+	b.position = Vector2(x, y)
+
+
+func _onRankingCommonEntryClicked() -> void:
+	_hideRankingCommonPopup()
+	NocIndexManager.getInstance().goToMinigame()
 
 
 ## the closed table of a pending reward, else the live one
@@ -256,6 +319,7 @@ func _minPlayersForReward() -> int:
 func _applyEmptyState(empty: bool) -> void:
 	(ui("_panelTop") as Control).visible = not empty
 	(ui("_txtEmpty") as Control).visible = empty
+	_syncRankingCommonEntryButton()
 	_nodeTop1.visible = not empty
 	_nodeTop2.visible = not empty
 	_nodeTop3.visible = not empty

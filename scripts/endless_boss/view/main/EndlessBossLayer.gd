@@ -1,21 +1,23 @@
 ## EndlessBossLayer — ported from src/game/endless-boss/view/main/EndlessBossLayer.js (+ EndlessBossScene)
 ## The boss mode screen (SCREEN_ID.ENDLESS_BOSS): top HUD (energy bar / timer, pearl, flame, tooltips, info icon),
-## the bottom tabs (shop, equipment, home, skin, ranking) with their layouts created on first use, currency
-## animations, collect effects after a play, the server responses forwarded to the tabs.
+## the bottom tabs (payment / forge, shop, home, equipment, ranking) with their layouts created on first use (the
+## skin tab is a sub-tab sharing the equipment slot), currency animations (the HUD holds back the ascension milestone
+## currencies not flown yet), collect effects after a play, the server responses forwarded to the tabs.
 ## TODO(GĐ6): cheat touches on the tooltips (ENDLESSBOSSADDITEM)
 class_name EndlessBossLayer
 extends BaseNode
 
 ## EndlessBossLayer.TABS (layoutCls -> the tab script)
+## (the tab scripts load by path: a missing one shows the "unavailable" popup)
 const TABS := [
+	{name = "txt_endless_boss_payment", img = "endless-boss-payment/icon_Loren.png", layoutCls = "payment",
+		serverLogName = "Payment", script = "res://scripts/endless_boss/view/payment/EndlessBossPaymentLayer.gd"},
 	{name = "txt_shop", img = "endless-boss-lobby/icon_shop.png", layoutCls = "shop", serverLogName = "Shop",
 		script = "res://scripts/endless_boss/view/shop/EndlessBossShopTab.gd"},
-	{name = "txt_equipment", img = "endless-boss-lobby/icon_equip.png", layoutCls = "equipment", serverLogName = "Equipment",
-		script = "res://scripts/endless_boss/view/equipment/EndlessBossEquipmentTab.gd"},
 	{name = "txt_play_now", img = "endless-boss-lobby/icon_home.png", layoutCls = "home", serverLogName = "Home",
 		script = "res://scripts/endless_boss/view/home/EndlessBossHomeTab.gd"},
-	{name = "txt_skin", img = "endless-boss-lobby/icon_skin.png", layoutCls = "skin", serverLogName = "Skin",
-		script = "res://scripts/endless_boss/view/skin/EndlessBossSkinTab.gd"},
+	{name = "txt_equipment", img = "endless-boss-lobby/icon_equip.png", layoutCls = "equipment", serverLogName = "Equipment",
+		script = "res://scripts/endless_boss/view/equipment/EndlessBossEquipmentTab.gd"},
 	{name = "txt_ranking", img = "endless-boss-lobby/icon_ranking.png", layoutCls = "ranking", serverLogName = "Ranking",
 		script = "res://scripts/endless_boss/view/ranking/EndlessBossRankingPopup.gd"},
 ]
@@ -27,15 +29,17 @@ var _network: EndlessBossNetworkHandler = null
 var _data: EndlessBossData = null
 var _inventory: EndlessBossInventoryData = null
 var _shop: EndlessBossShopData = null
-## EndlessBossTabButton (shop, equipment, home, skin, ranking)
+## EndlessBossTabButton (payment, shop, home, equipment, ranking)
 var _btnTabs: Array = []
+var _btnTabPayment: EndlessBossTabButton = null
 var _btnTabShop: EndlessBossTabButton = null
 var _btnTabEquipment: EndlessBossTabButton = null
 var _btnTabHome: EndlessBossTabButton = null
-var _btnTabSkin: EndlessBossTabButton = null
 var _btnTabRanking: EndlessBossTabButton = null
 ## tab id -> the tab layout
 var _layoutTabs := {}
+## the skin sub-tab (shares the equipment slot, not in _layoutTabs)
+var _skinTab = null
 var _energyTimer: EndlessBossEnergyTimer = null
 var _btnExit: EndlessBossExitButton = null
 var _buyEnergyPopup = null
@@ -70,10 +74,10 @@ func _init() -> void:
 	_data = _manager.getData()
 	_inventory = _data.getInventory()
 	_shop = _data.getShop()
+	_btnTabPayment = EndlessBossTabButton.adoptFrom(ui("_btnTabPayment"))
 	_btnTabShop = EndlessBossTabButton.adoptFrom(ui("_btnTabShop"))
 	_btnTabEquipment = EndlessBossTabButton.adoptFrom(ui("_btnTabEquipment"))
 	_btnTabHome = EndlessBossTabButton.adoptFrom(ui("_btnTabHome"))
-	_btnTabSkin = EndlessBossTabButton.adoptFrom(ui("_btnTabSkin"))
 	_btnTabRanking = EndlessBossRankingButton.adoptFrom(ui("_btnTabRanking"))
 	_energyTimer = EndlessBossEnergyTimer.adoptFrom(ui("_energyTimer"))
 	_btnExit = EndlessBossExitButton.adoptFrom(ui("_btnExit"))
@@ -93,12 +97,15 @@ func _initUI() -> void:
 
 
 func _initTabs() -> void:
-	_btnTabs = [_btnTabShop, _btnTabEquipment, _btnTabHome, _btnTabSkin, _btnTabRanking]
+	_btnTabs = [_btnTabPayment, _btnTabShop, _btnTabHome, _btnTabEquipment, _btnTabRanking]
 	for i in _btnTabs.size():
 		var config: Dictionary = TABS[i]
 		var btn: EndlessBossTabButton = _btnTabs[i]
 		btn.setData(EndlessBossTabButton.Data.create(i + 1, Localization.text(config.name), config.img, config.layoutCls))
 		btn.setPressCallback(_onBtnTabPressed)
+		btn.setLayer(self)
+		if btn == _btnTabPayment:
+			btn.enablePaymentIcon()
 	_onBtnTabPressed(_btnTabHome)
 
 
@@ -138,10 +145,10 @@ func _input(e: InputEvent) -> void:
 
 
 func updateCurrencies(useAnim: bool = false, useTemp: bool = false) -> void:
-	var finalFlame := _inventory.getFlame()
+	var finalFlame := _getDisplayCurrency(ItemConstants.ITEM_ID.ENDLESS_BOSS_FLAME, _inventory.getFlame())
 	var finalPearl: float
 	if not useTemp:
-		finalPearl = _inventory.getPearl()
+		finalPearl = _getDisplayCurrency(ItemConstants.ITEM_ID.ENDLESS_BOSS_PEARL, _inventory.getPearl())
 	else:
 		finalPearl = _inventory.getTempPearl()
 		_inventory.setTempPearl(0)
@@ -163,15 +170,20 @@ static func _setNumber(txt: Label, v: float) -> void:
 func updateCurrencyByItemID(itemID: int) -> void:
 	match itemID:
 		ItemConstants.ITEM_ID.ENDLESS_BOSS_PEARL:
-			var finalPearl := _inventory.getPearl()
+			var finalPearl := _getDisplayCurrency(itemID, _inventory.getPearl())
 			_updateTxtCurrency(ui("_txtPearl"), _pearl, finalPearl)
 			_pearl = finalPearl
 		ItemConstants.ITEM_ID.ENDLESS_BOSS_FLAME:
-			var finalFlame := _inventory.getFlame()
+			var finalFlame := _getDisplayCurrency(itemID, _inventory.getFlame())
 			_updateTxtCurrency(ui("_txtFlame"), _flame, finalFlame)
 			_flame = finalFlame
 		ItemConstants.ITEM_ID.ENDLESS_BOSS_ENERGY:
 			updateEnergy()
+
+
+## the HUD number: minus the ascension milestone gifts not flown yet (the server already added them to the total)
+func _getDisplayCurrency(itemID: int, amount: float) -> float:
+	return maxf(0, amount - _data.getReservedAscensionCurrency(itemID))
 
 
 func updateEnergy() -> void:
@@ -181,7 +193,7 @@ func updateEnergy() -> void:
 
 func _updateEnergy() -> void:
 	var energyData := _inventory.getEnergyData()
-	var energy := energyData.getEnergy()
+	var energy := _getDisplayCurrency(ItemConstants.ITEM_ID.ENDLESS_BOSS_ENERGY, energyData.getEnergy())
 	var capacity := energyData.getCapacity()
 	(ui("_txtEnergy") as Label).text = MeowUtils.formatNumber(energy, 5) + "/" + MeowUtils.formatNumber(capacity, 5)
 	var percent := clampf(energy / capacity, 0, 1) if capacity > 0 else 0.0
@@ -195,7 +207,7 @@ func _updateEnergy() -> void:
 
 ## the number runs (green when it goes up) then pulses
 func _updateTxtCurrency(txt: Label, fromAmount: float, toAmount: float) -> void:
-	_setNumber(txt, fromAmount)
+	txt.text = MeowUtils.formatNumber(fromAmount, 7)
 	txt.scale = Vector2.ONE
 	Utility.setTextColor(txt, Color.WHITE)
 	if fromAmount == toAmount:
@@ -208,7 +220,8 @@ func _updateTxtCurrency(txt: Label, fromAmount: float, toAmount: float) -> void:
 		t.tween_property(txt, "scale", Vector2.ONE * 1.2, 0.4)
 		t.tween_interval(0.5)
 		t.tween_property(txt, "scale", Vector2.ONE, 0.4)
-		t.tween_callback(func(): Utility.setTextColor(txt, Color.WHITE)))
+		t.tween_callback(func(): Utility.setTextColor(txt, Color.WHITE)),
+		func(number: float): return MeowUtils.formatNumber(number, 7))
 
 
 func _enter_tree() -> void:
@@ -217,12 +230,18 @@ func _enter_tree() -> void:
 	if not EndlessBossConfig.EBOrbit.isInitialized():
 		EndlessBossConfig.EBOrbit.initFromFile(Res.endless_boss_orbit_bin)
 		EndlessBossConfig.EBBody.initFromFile(Res.endless_boss_circle_body)
+	# the server opens more pay channels by level / play time, but the Gold / Gem shop cache is asked again in a few
+	# places only: a stale channel list loses the Gold / Gem choice of the payment tab / the offer popup -> asked
+	# again on entering
+	ShopModule.getInstance().cmdSendShopInfo(ShopConstant.SHOP_TYPE.SHOP_GOLD)
+	ShopModule.getInstance().cmdSendShopInfo(ShopConstant.SHOP_TYPE.SHOP_DIAMOND)
 
 
 func _exit_tree() -> void:
 	_stopBgm()
 	if EndlessBossManager.getInstance().getLayer() == self:
 		EndlessBossManager.getInstance().setLayer(null)
+	EndlessBossManager.getInstance().clearAscensionMilestones()
 
 
 func _playBgm() -> void:
@@ -245,6 +264,11 @@ func _onBtnTabPressed(sender: EndlessBossTabButton, isGotoDefaultSubTab: bool = 
 	disableInfoIcon()
 	for btn in _btnTabs:
 		btn.setSelected(btn == sender)
+	# Equipment / Skin are 2 sub-tabs sharing the equipment slot; _skinTab is not in _layoutTabs, so leaving it is
+	# handled here (the chosen skins sent) before hiding it
+	if is_instance_valid(_skinTab) and _skinTab.isSelected():
+		_network.sendSkinSelect(_inventory.getSelectedSkinIDs())
+		_skinTab.setSelected(false)
 	var id := sender.getID()
 	if not _layoutTabs.has(id):
 		var layout = script.create()
@@ -263,9 +287,7 @@ func _onBtnTabPressed(sender: EndlessBossTabButton, isGotoDefaultSubTab: bool = 
 		if tab.isSelected():
 			curTab = tab
 	if is_instance_valid(oldTab) and oldTab != curTab:
-		if oldTab == getSkinTab():
-			_network.sendSkinSelect(_inventory.getSelectedSkinIDs())
-		elif oldTab == _getShopTab():
+		if oldTab == _getShopTab():
 			_shop.updateCacheFinishedScenario()
 		elif oldTab == _getEquipmentTab():
 			_inventory.updateGearsAsOld()
@@ -299,9 +321,22 @@ func _getLayoutTab(layoutCls: String):
 
 
 func _getHomeTab(): return _getLayoutTab("home")
+func getHomeTab(): return _getHomeTab()
 func _getEquipmentTab(): return _getLayoutTab("equipment")
 func _getShopTab(): return _getLayoutTab("shop")
-func getSkinTab(): return _getLayoutTab("skin")
+func getSkinTab(): return _skinTab if is_instance_valid(_skinTab) else null
+func getPaymentTab(): return _getLayoutTab("payment")
+
+
+func _ensureSkinTab():
+	if not is_instance_valid(_skinTab):
+		var cls = load("res://scripts/endless_boss/view/skin/EndlessBossSkinTab.gd")
+		_skinTab = cls.create()
+		_skinTab.setServerLogName("Skin")
+		_skinTab.setEndlessBossLayer(self)
+		_skinTab.setSelected(false)
+		(ui("_layoutTab") as Control).add_child(_skinTab)
+	return _skinTab
 
 
 func getBtnTab(layoutCls: String) -> EndlessBossTabButton:
@@ -324,10 +359,13 @@ func onPlayLayerExit() -> void:
 		homeTab.onPlayLayerExit()
 		var resultType := _data.getLastPlayResultType()
 		_data.setLastPlayResultType(0)
+		# a new offer (if any) first, the stronger popup once it closes
 		funcShowStrongerPopup = func():
 			get_tree().create_timer(0.5).timeout.connect(func():
 				if is_instance_valid(homeTab):
-					homeTab.checkShowStrongerPopup(resultType))
+					homeTab.checkShowOfferPopup(resultType, func():
+						if is_instance_valid(homeTab):
+							homeTab.checkShowStrongerPopup(resultType)))
 	_reloadAll(false)
 	var newScores := []
 	for r in _data.getAllRankingData():
@@ -335,13 +373,20 @@ func onPlayLayerExit() -> void:
 			var newScore: float = r.getScoreUpdate()
 			if newScore > 0:
 				newScores.append(ItemData.create(r.getScoreID(), newScore))
-	var cb := funcShowStrongerPopup if newScores.is_empty() else Callable()
-	var delay := animCollectItems([], _inventory.getPlayResultRewards(), null, null, cb)
+	# the rewards fly -> the ascension progress bar (+ the milestone popups) -> the stronger popup, one after the other
+	var onLastRewardCollected := func():
+		if is_instance_valid(homeTab):
+			homeTab.playAscensionProgress(funcShowStrongerPopup)
+	var cb: Callable = onLastRewardCollected if newScores.is_empty() else Callable()
+	# the normal items fly to the Home inventory bag, like the milestone / shop gifts
+	var homeInventory = homeTab.getImgInventory() if homeTab else null
+	var delay := animCollectItems([], _inventory.getPlayResultRewards(), homeInventory,
+		homeTab if homeInventory else null, cb)
 	_inventory.setPlayResultRewards(null)
 	var center := size * 0.5
 	for i in newScores.size():
 		var last := i == newScores.size() - 1
-		effectClaimItem(center, newScores[i].getId(), newScores[i].getAmount(), delay, funcShowStrongerPopup if last else Callable())
+		effectClaimItem(center, newScores[i].getId(), newScores[i].getAmount(), delay, onLastRewardCollected if last else Callable())
 		delay += 0.5
 
 
@@ -371,6 +416,18 @@ func gotoEquipmentTab() -> void:
 	_onBtnTabPressed(_btnTabEquipment)
 
 
+func gotoSkinTab() -> void:
+	_onBtnTabPressed(_btnTabEquipment, false)
+	var equipmentTab = _getEquipmentTab()
+	if equipmentTab:
+		equipmentTab.setSelected(false)
+	_ensureSkinTab().setSelected(true)
+
+
+func gotoPaymentTab() -> void:
+	_onBtnTabPressed(_btnTabPayment)
+
+
 func _reloadAll(isUpdateCurrencies: bool, useAnimCurrencies: bool = true) -> void:
 	var homeTab = _getHomeTab()
 	if homeTab:
@@ -394,14 +451,22 @@ func _updateRedDots() -> void:
 	_btnTabShop.setRedDotVisible(_shop.hasRedDot())
 
 
+func setBtnTabPaymentRedDotVisible(v: bool) -> void:
+	var paymentTab = getPaymentTab()
+	if paymentTab and paymentTab.visible:
+		v = false
+	_btnTabPayment.setRedDotVisible(v)
+
+
 ## gears fly to the equipment tab, currencies to the HUD, skins to the skin tab, other items to imgInventory
+## onCurrencyCollected(itemID, amount): each currency reaching the HUD, before the number is read again
 ## returns the total delay
-func animCollectItems(gearItems, normalItems, imgInventory = null, imgInventoryParent = null, callback: Callable = Callable()) -> float:
+func animCollectItems(gearItems, normalItems, imgInventory = null, imgInventoryParent = null, callback: Callable = Callable(),
+		onCurrencyCollected: Callable = Callable()) -> float:
 	var delay := 0.0
 	delay += animCollectGears(gearItems)
-	if not normalItems:
-		if callback.is_valid():
-			get_tree().create_timer(delay).timeout.connect(callback)
+	if not normalItems or normalItems.is_empty():
+		_callAfterDelay(callback, delay)
 		return delay
 	if delay > 0:
 		delay += 0.3
@@ -412,7 +477,9 @@ func animCollectItems(gearItems, normalItems, imgInventory = null, imgInventoryP
 		var amount: float = item.getAmount()
 		if EndlessBossUtils.isEndlessBossItem(itemID):
 			if EndlessBossUtils.isCurrency(itemID):
-				_animCollectCurrency(itemID, amount, delay, cb)
+				_animCollectCurrency(itemID, amount, delay, cb, onCurrencyCollected)
+			else:
+				_callAfterDelay(cb, delay)
 		elif EndlessBossUtils.isSkin(itemID):
 			_animCollectSkin(itemID, amount, delay, cb)
 		else:
@@ -452,29 +519,47 @@ func _after(delay: float, cb: Callable) -> void:
 				cb.call())
 
 
+## (the skins fly to the equipment tab: the skin tab is its sub-tab)
 func _animCollectSkin(skinID: int, amount: float, delay: float, callback: Callable) -> void:
-	_after(delay, func(): GameUtils.collectItem(skinID, amount, null, _btnTabSkin, self, 0, callback, 5))
+	_after(delay, func():
+		if not is_instance_valid(_btnTabEquipment):
+			if callback.is_valid():
+				callback.call()
+			return
+		GameUtils.collectItem(skinID, amount, null, _btnTabEquipment, self, 0, callback, 5))
 
 
-func _animCollectCurrency(itemID: int, amount: float, delay: float, callback: Callable) -> void:
+## onCollected(itemID, amount): called before updateCurrencyByItemID
+func _animCollectCurrency(itemID: int, amount: float, delay: float, callback: Callable,
+		onCollected: Callable = Callable()) -> void:
 	var desNode: CanvasItem = null
 	match itemID:
 		ItemConstants.ITEM_ID.ENDLESS_BOSS_FLAME: desNode = ui("_imgFlame")
 		ItemConstants.ITEM_ID.ENDLESS_BOSS_PEARL: desNode = ui("_imgPearl")
 		ItemConstants.ITEM_ID.ENDLESS_BOSS_ENERGY: desNode = ui("_imgEnergy")
-	if not desNode:
-		return
 	_after(delay, func():
+		# no destination: still collected + called back
+		if not is_instance_valid(desNode):
+			if onCollected.is_valid():
+				onCollected.call(itemID, amount)
+			if callback.is_valid():
+				callback.call()
+			return
 		GameUtils.collectItem(itemID, amount, null, desNode, self, 0, func():
+			if onCollected.is_valid():
+				onCollected.call(itemID, amount)
 			updateCurrencyByItemID(itemID)
 			if callback.is_valid():
 				callback.call(), 5))
 
 
 func _animCollectNormalItem(itemID: int, amount: float, imgInventory, imgInventoryParent, delay: float, callback: Callable) -> void:
-	if not is_instance_valid(imgInventory) or not is_instance_valid(imgInventoryParent):
-		return
 	_after(delay, func():
+		# nowhere to fly to (e.g. the play rewards without an imgInventory): still done
+		if not is_instance_valid(imgInventory) or not is_instance_valid(imgInventoryParent):
+			if callback.is_valid():
+				callback.call()
+			return
 		imgInventory.visible = true
 		imgInventory.modulate.a = 1
 		GameUtils.collectItem(itemID, amount, null, imgInventory, imgInventoryParent, 0, func():
@@ -483,8 +568,21 @@ func _animCollectNormalItem(itemID: int, amount: float, imgInventory, imgInvento
 				callback.call(), 5))
 
 
+## the branches without a fly animation still call back when the item would have started flying
+func _callAfterDelay(callback: Callable, delay: float) -> void:
+	if not callback.is_valid():
+		return
+	_after(delay, callback)
+
+
 func onInfoResponse(_response = null) -> void:
 	_reloadAll(true)
+
+
+## the inventory was parsed again by the network handler: reload so the equipment tab reads the new gears
+## (it caches its gear list, read again only on a full reload)
+func onPurchaseUse(_response = null) -> void:
+	_reloadAll(false)
 
 
 func onGearSelectResponse(response) -> void:

@@ -187,7 +187,7 @@ class FishLibTab extends Control:
 		top.size = top.custom_minimum_size
 		top.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_list.add_item(top)
-		var extend = null  # TODO(GĐ4): FishConfigManager.getExtendInfo (fish extend infos)
+		var extend := FishConfigManager.getInstance().getExtendInfo()
 		var row: Control = null
 		for i in configs.size():
 			var cfg = configs[i]
@@ -195,7 +195,7 @@ class FishLibTab extends Control:
 				continue
 			var cell := FishCell.new()
 			cell.setInfo(cfg)
-			if extend is Dictionary and extend.has(cfg.getID()):
+			if extend.has(cfg.getID()):
 				cell.setExtendInfo(extend[cfg.getID()])
 			_cells.append(cell)
 			var col := i % N_ITEMS_PER_ROW

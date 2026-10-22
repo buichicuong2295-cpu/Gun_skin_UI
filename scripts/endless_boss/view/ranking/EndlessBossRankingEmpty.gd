@@ -44,10 +44,27 @@ func _close() -> void:
 	pass
 
 
+## (embedded in the ranking hub there is no boss layer: enter the boss mode first)
 func _onBtnPlay() -> void:
 	var mgr := EndlessBossManager.getInstance()
-	mgr.getLayer().gotoHomeTab()
-	mgr.play()
+	var layer = mgr.getLayer()
+	if layer:
+		layer.gotoHomeTab()
+		_playIfIntroductionFinished(mgr)
+		return
+	mgr.getNetwork().sendEnterRequest(func():
+		var l = mgr.getLayer()
+		if l:
+			l.gotoHomeTab()
+			_playIfIntroductionFinished(mgr))
+
+
+## before the INTRODUCTION tutorial only back to Home (the tutorial leads to Play Now): playing at once would run the
+## Home tutorial over the fight one (MOVEMENT_GUIDE), sharing the layer and overwriting each other stage -> no chain
+## to BOSS_GUIDE, the game stays paused
+static func _playIfIntroductionFinished(mgr: EndlessBossManager) -> void:
+	if mgr.stageIsFinished(EndlessBossData.TutorialStage.INTRODUCTION):
+		mgr.play()
 
 
 func show_popup() -> void:

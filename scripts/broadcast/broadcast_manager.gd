@@ -34,6 +34,11 @@ func getBroadcast() -> BroadcastData:
 	return _broadcasts.pop_front() if not _broadcasts.is_empty() else null
 
 
+## getQueueSize: broadcasts still waiting in the queue
+func getQueueSize() -> int:
+	return _broadcasts.size()
+
+
 func setInterval(interval: float) -> void:
 	_interval = interval
 
@@ -50,7 +55,18 @@ func broadcast() -> void:
 	_lastBroadCastTime = Time.get_unix_time_from_system()
 
 
+## forceShowNextBroadcast (cheat): skip the interval, show the next queued broadcast now (cuts the running one).
+## false when the queue is empty or there is no BroadcastLayer
+func forceShowNextBroadcast() -> bool:
+	var layer := getBroadcastLayer()
+	if not layer or _broadcasts.is_empty():
+		return false
+	layer.broadcast(getBroadcast())
+	broadcast()
+	return true
+
+
 func broadcast_msg(msg: String) -> void:
 	var layer := getBroadcastLayer()
 	if layer:
-		layer.broadcast(msg, -1)
+		layer.broadcast(BroadcastData.new(msg))

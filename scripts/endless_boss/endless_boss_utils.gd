@@ -172,7 +172,9 @@ static func sortBuffs(buffs) -> void:
 
 static func getStrStatValue(type: int, value: float, isPlus: bool) -> String:
 	var percentValue := snappedf(value * 100, 0.01)
-	var strValue := MeowUtils.formatNumber(value, 13, true)
+	# number stats (Attack, HP...) of the Option B gears can be .5 (e.g. +2.5 Attack / level); the fight rounds them
+	# (Math.round, Buffs.getBuffValueInt) so the display rounds too
+	var strValue := MeowUtils.formatNumber(floorf(value + 0.5), 13, true)
 	var strPercentValue := MeowUtils.formatNumber(percentValue, 13, true)
 	var B := ProtoEnum.endless_boss.BuffType
 	var s := ""
@@ -425,3 +427,10 @@ static func removeFromItemSet(itemSet: ItemSet, itemId: int) -> void:
 		ItemConstants.CATEGORY.HUD: itemSet.setHUD(null)
 		ItemConstants.CATEGORY.TRAIL: itemSet.setTrail(null)
 		ItemConstants.CATEGORY.SHIELD: itemSet.setShield(null)
+
+
+## the shared "Màn X": "{loop}-{map}" (2 digits each) inside the ascension, else the scenario id
+static func formatDisplayScenario(scenarioID: int, ascensionLoop: int, ascensionMap: int) -> String:
+	if ascensionLoop > 0:
+		return str(ascensionLoop).pad_zeros(2) + "-" + str(ascensionMap).pad_zeros(2)
+	return str(scenarioID)

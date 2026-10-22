@@ -1,7 +1,10 @@
 ## EndlessBossHomeTab — ported from src/game/endless-boss/view/home/EndlessBossHomeTab.js
-## The "play" tab: my avatar / name / id / power, the map (background, wave, boss + island spines, "map - scenario",
-## recommended power), play button with the energy cost and the "in progress" tooltip, the win streak panel and its
-## callout, the forge icon on the left.
+## The "play" tab: my avatar / name / id / power, the map (background, wave, boss + island spines, "scenario - map"),
+## play button with the energy cost and the "in progress" tooltip, the "map gifts" bar (the rewards of the next map +
+## the streak panel), the ascension progress bar (EndlessBossMapProgress, tap the chest = its gifts), the boss offer
+## icon on the left (while an offer is active). Back from a play: the rewards fly, then the ascension milestones
+## granted meanwhile play one by one (the bar slides to the milestone, the chest shakes, the "cleared" popup, its gifts
+## fly), then the new offer popup (lose / time out), then the stronger popup.
 ## TODO(GĐ6): the cheat tool (EndlessBossHomeCheat)
 ## TODO(GĐ3): HUD avatar frame (ItemConfig.getEndlessBossAvatarFrame)
 class_name EndlessBossHomeTab
@@ -23,18 +26,29 @@ var _manager: EndlessBossManager = null
 var _data: EndlessBossData = null
 var _inventory: EndlessBossInventoryData = null
 var _network: EndlessBossNetworkHandler = null
+## EndlessBossHomeTab.MAP_REWARDS: the cells shrink to fit _imgMapRewardsFrame
+const MAP_REWARDS := {CELL_WIDTH = 50, GRID_MARGIN = 10}
+
 var _cacheMapID := 0
-var _streakCalloutToggle := false
 var _spineWave: EventSpine = null
 var _spineBoss: EventSpine = null
 var _spineMapIcon: EventSpine = null
 var _gridViewLeft: GridView = null
-var _btnPayment: EndlessBossPaymentIcon = null
+var _gridViewMapRewards: GridView = null
+var _mapRewardsHint: ItemHintDelegate = null
+var _mapChestHint: ItemHint = null
+var _streakPanel: EndlessBossStreakPanel = null
+var _mapProgress: EndlessBossMapProgress = null
 var _userAvatar: Avatar = null
 var _txtBtnPlayCost: TextWithIcon = null
 var _txtBtnQuickPlayCost: TextWithIcon = null
-var _streakBuffTexts: Array = []
 var _playTooltipY = null
+## called once playAscensionProgress() played it all
+var _onAscensionProgressDone: Callable = Callable()
+## the bar reached the current map; waiting for the milestone gifts to land before _onAscensionProgressDone
+var _isAscensionProgressSlid := false
+## the milestone gift flights running
+var _flyingMilestoneRewards := 0
 
 
 static func create() -> EndlessBossHomeTab:
@@ -50,10 +64,13 @@ func _init_tab() -> void:
 	_inventory = _data.getInventory()
 	_inventory.updateStats(false)
 	_network = _manager.getNetwork()
-	_streakBuffTexts = [ui("_txtPearlStreakBuff"), ui("_txtFlameStreakBuff")]
+	_streakPanel = EndlessBossStreakPanel.adoptFrom(ui("_streakPanel"))
+	_mapProgress = EndlessBossMapProgress.adoptFrom(ui("_mapProgress"))
+	(ui("_imgInventory") as CanvasItem).modulate.a = 0
 	_initAvatar()
 	_initUserInfo()
 	_initGridViewRight()
+	_initMapRewards()
 	_reloadPower()
 	_reloadStreak()
 	_initEvents()
@@ -63,6 +80,7 @@ func _init_tab() -> void:
 func _adjust() -> void:
 	var dH := size.y - 1136
 	(ui("_nodeMapSuggest") as Control).position.y -= dH * 0.4
+	(ui("_txtMap") as Control).position.y -= dH * 0.4
 
 
 func _ready() -> void:
@@ -74,6 +92,8 @@ func _ready() -> void:
 	_updatePlayInProgress()
 	_gridViewLeft.position = Vector2(10 - _gridViewLeft.getMargin(), (ui("_root") as Control).size.y * (1 - 0.67))
 	_updateMapInfo()
+	_reloadMapRewards()
+	_mapProgress.reload()
 
 
 func _initAvatar() -> void:
@@ -95,6 +115,8 @@ func _initUserInfo() -> void:
 
 ## a new map: wave once, the boss and the island spines again, then the entry animation
 func _updateMapInfo() -> void:
+	if not _data.getScenarioInfo():
+		return
 	var prevMapID := _cacheMapID
 	_reloadScenario()
 	if prevMapID == _cacheMapID:
@@ -109,15 +131,16 @@ func _updateMapInfo() -> void:
 	if is_instance_valid(_spineBoss):
 		_spineBoss.queue_free()
 	_spineBoss = EventSpine.create(config.spine_boss if config else Res.spine_endless_boss_lobby_boss_octopus)
-	_spineBoss.z_index = 1
 	nodeMapIcon.add_child(_spineBoss)
+	# (sibling order, not z_index: a z_index lifts the spines over the map gifts bar drawn after the map)
+	EventUiUtils.setLocalZOrder(_spineBoss, 1)
 	_spineBoss.position = Vector2(0, 100)
 	_spineBoss.scale = Vector2.ONE * (config.spine_boss_scale if config else 0.5)
 	_spineBoss.visible = false
 	if not is_instance_valid(_spineMapIcon):
 		_spineMapIcon = EventSpine.create(Res.spine_endless_boss_lobby_land, "idle", true)
-		_spineMapIcon.z_index = 2
 		nodeMapIcon.add_child(_spineMapIcon)
+		EventUiUtils.setLocalZOrder(_spineMapIcon, 2)
 		_spineMapIcon.position = Vector2(0, 150)
 		_spineMapIcon.scale = Vector2.ONE * 0.5
 	playEnterAnimation(0.5)
@@ -174,8 +197,8 @@ func startSpineBoss(spine: EventSpine) -> void:
 			t.parallel().tween_property(spine, "modulate:a", 1.0, 0.2)
 			t.tween_callback(func(): _runSequence(spine, ["skill_step1", "skill_step1_charge", "skill_step1_charge", "idle"]))
 			var water := EventSpine.create(Res.spine_endless_boss_lobby_fx_water_splash, "animation", true)
-			water.z_index = 1
 			(ui("_nodeMapIcon") as Control).add_child(water)
+			EventUiUtils.setLocalZOrder(water, 1)
 			water.scale = Vector2.ONE * 0.5
 			water.position = Vector2(0, 45)
 
@@ -221,7 +244,7 @@ func _updatePlayInProgress() -> void:
 		_txtBtnPlayCost.visible = true
 
 
-## the forge icon in a one-column grid on the left
+## the offer icon in a one-column grid on the left
 func _initGridViewRight() -> void:
 	var margin := 25.0
 	var root: Control = ui("_root")
@@ -229,19 +252,178 @@ func _initGridViewRight() -> void:
 	_gridViewLeft.setMargin(margin)
 	root.add_child(_gridViewLeft)
 	_gridViewLeft.position = Vector2(10 - margin, root.size.y * (1 - 0.67))
-	_btnPayment = EndlessBossPaymentIcon.create(0.7, "EndlessBossPaymentShow_Home")
-	EndlessBossUi.setGridCells(_gridViewLeft, [_btnPayment])
+	_reloadOfferIcon()
+
+
+## the offer icon only while an offer is valid; expired -> out of the grid
+func _reloadOfferIcon(_d = null) -> void:
+	if not is_instance_valid(_gridViewLeft):
+		return
+	var offer = _manager.getOffer()
+	if offer == null:
+		_gridViewLeft.setCells([], true)
+		return
+	var offerIcon := EndlessBossOfferIcon.create(offer)
+	offerIcon.setExpiredCallback(func(_icon = null): _reloadOfferIcon())
+	EndlessBossUi.setGridCells(_gridViewLeft, [offerIcon])
+
+
+func getOfferIcon() -> EndlessBossOfferIcon:
+	for c in _gridViewLeft.getCells():
+		if c is EndlessBossOfferIcon and is_instance_valid(c) and not c.is_queued_for_deletion():
+			return c
+	return null
+
+
+## the "map gifts" grid of the next map
+func _initMapRewards() -> void:
+	_gridViewMapRewards = GridView.create()
+	_gridViewMapRewards.setMargin(MAP_REWARDS.GRID_MARGIN)
+	(ui("_nodeMapRewardsGrid") as Control).add_child(_gridViewMapRewards)
+	_mapRewardsHint = ItemHintDelegate.new(self)
+
+
+## filled again from ScenarioInfo.mapRewards; an old server without the field -> empty: the frame / title hidden,
+## the streak panel alone (centred)
+func _reloadMapRewards() -> void:
+	var rewards := _data.getMapRewards()
+	var hasRewards := not rewards.is_empty()
+	var bar: Control = ui("_imgMapRewardsBar")
+	(ui("_imgMapRewardsFrame") as Control).visible = hasRewards
+	(ui("_txtMapRewardsTitle") as Control).visible = hasRewards
+	if not hasRewards:
+		EventUiUtils.setX(_streakPanel, bar.size.x * 0.5)
+		_gridViewMapRewards.clear()
+		return
+	EventUiUtils.setX(_streakPanel, bar.size.x * 0.22)
+	var cells := []
+	for reward in rewards:
+		var cell := ItemCell.createWithData(reward)
+		cell.setItemSize(Vector2(MAP_REWARDS.CELL_WIDTH, MAP_REWARDS.CELL_WIDTH))
+		var itemId: int = reward.getID()
+		cell.setItemTouchCallback(true, func(sender: Control, _type: int):
+			_mapRewardsHint.showItemHintAtNode(itemId, 5, sender, 30))
+		var txtAmount := cell.getTxtAmount()
+		Utility.setTextColor(txtAmount, Color("#FFFF00"))
+		Utility.setOutline(txtAmount, Color.BLACK, 2)
+		cells.append(cell)
+	_gridViewMapRewards.setMaxColumn(cells.size())
+	_gridViewMapRewards.setCells(cells, true)  # (anchor 0.5, 0.5 on the grid node: GridView keeps its centre)
+
+
+## the gifts of the next milestone; a tap again on the chest closes the hint (not reopened)
+func _onMapChestPressed() -> void:
+	var rewards := _data.getNextMilestoneRewards()
+	if rewards.is_empty():
+		return
+	var hint := _getMapChestHint()
+	if hint._isShown or hint._isHiding or hint.visible:
+		hint.hide_hint()
+		return
+	var box := _mapProgress.getMapChest().get_global_rect()
+	# Cocos (box.x + width / 2, box.y + 10): 10 px above the bottom of the chest
+	var p := get_global_transform().affine_inverse() * Vector2(box.position.x + box.size.x * 0.5, box.end.y - 10)
+	hint.position = p
+	var title := Localization.text("txt_endless_boss_scenario").replace("{scenario}", str(_data.getNextMilestoneMap()))
+	hint.showGifts(title, rewards, 5)
+
+
+func _getMapChestHint() -> ItemHint:
+	if not is_instance_valid(_mapChestHint):
+		_mapChestHint = ItemHint.create()
+		_mapChestHint.visible = false
+		add_child(_mapChestHint)
+	return _mapChestHint
+
+
+## the milestones granted in the last plays, oldest first: the bar slides to the map of the milestone -> the
+## "claim" popup -> the next one. Queue empty: the bar slides to the current map
+func _playAscensionMilestones() -> void:
+	var milestone: EndlessBossData.AscensionMilestone = _data.shiftAscensionMilestone() if _data.isInAscensionLoop() else null
+	if milestone == null:
+		_manager.setPlayingAscensionMilestones(false)
+		# milestones not played (e.g. no longer in the ascension) -> the held currencies released, the HUD real again
+		if _data.hasReservedAscensionCurrencies():
+			_data.clearReservedAscensionCurrencies()
+			if _endlessBossLayer:
+				_endlessBossLayer.updateCurrencies(true)
+		# the bar slides along with the last milestone gifts flying; both done -> the replay is done
+		_mapProgress.reload(true, func():
+			_isAscensionProgressSlid = true
+			_checkAscensionProgressDone())
+		return
+	_manager.setPlayingAscensionMilestones(true)
+	_mapProgress.playMilestone(milestone, func(): _showAscensionMilestonePopup(milestone))
+
+
+func _showAscensionMilestonePopup(milestone: EndlessBossData.AscensionMilestone) -> void:
+	var displayRewards := _buildMilestoneDisplayRewards(milestone)
+	var popup := EndlessBossAscensionMilestonePopup.showPopup(_endlessBossLayer if _endlessBossLayer else self,
+		milestone.loop, milestone.map, displayRewards)
+	# the gifts fly on the claim tap, the bar waits for the popup to be gone (else it runs hidden behind it)
+	popup.setCloseCallback(func():
+		if is_instance_valid(self):
+			_claimAscensionMilestone(milestone, displayRewards))
+	popup.setHideDoneCallback(func():
+		if is_instance_valid(self):
+			_playAscensionMilestones())
+
+
+## the gifts of the milestone popup: the blind boxes resolved are replaced by what is inside (no blind box popup);
+## a box without its response yet (rare) still shows the box icon
+func _buildMilestoneDisplayRewards(milestone: EndlessBossData.AscensionMilestone) -> Array:
+	var boxQueue := milestone.blindBoxes.duplicate()
+	var result := []
+	for gift in milestone.rewards:
+		if not _isBlindBox(gift):
+			result.append(gift)
+			continue
+		for i in int(gift.getAmount()):
+			var box = boxQueue.pop_front() if not boxQueue.is_empty() else null
+			if box and box.rewards != null:
+				result.append_array(box.rewards)
+			else:
+				result.append(gift)
+	return result
+
+
+## displayRewards fly to the HUD (no blind box popup). The boxes without a response now leave the waiting list
+## (a late response goes the normal way)
+func _claimAscensionMilestone(milestone: EndlessBossData.AscensionMilestone, displayRewards: Array) -> void:
+	_flyingMilestoneRewards += 1
+	var items := displayRewards.filter(func(gift): return not _isBlindBox(gift))
+	if _endlessBossLayer:
+		_endlessBossLayer.animCollectItems(null, items, ui("_imgInventory"), self, func():
+			if not is_instance_valid(self):
+				return
+			_flyingMilestoneRewards -= 1
+			_checkAscensionProgressDone(),
+			func(itemID: int, amount: float): _data.releaseAscensionCurrency(itemID, amount))
+	else:
+		_flyingMilestoneRewards -= 1
+	for box in milestone.blindBoxes:
+		if box.rewards == null:
+			_data.abandonAscensionBlindBox(box)
+
+
+func _isBlindBox(gift) -> bool:
+	return ItemsManager.getInstance().checkItemGroup(gift.getID(), ItemConstants.GROUP.BLIND_BOX)
+
+
+func getImgInventory() -> Control: return ui("_imgInventory")
+func getMapProgress() -> EndlessBossMapProgress: return _mapProgress
+func getStreakPanel() -> EndlessBossStreakPanel: return _streakPanel
+func getMapRewardsGrid() -> GridView: return _gridViewMapRewards
+func getMapChestHint() -> ItemHint: return _mapChestHint
 
 
 func _initEvents() -> void:
 	GameUtils.initPressableWidget(ui("_imgBtnPlay"), _onBtnPlayPressed)
 	(ui("_btnTool") as Control).visible = false
-	GameUtils.initPressableWidget(ui("_imgStreakIcon"), onStreakCalloutToggle)
-	var pnl: Control = ui("_pnlStreak")
-	pnl.mouse_filter = Control.MOUSE_FILTER_STOP
-	pnl.gui_input.connect(func(e: InputEvent):
-		if e is InputEventMouseButton and not e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
-			onStreakCalloutToggle())
+	_streakPanel.setCalloutEnabled(true)
+	GameUtils.initPressableWidget(_mapProgress.getMapChest(), _onMapChestPressed)
+	# the boss offer from the server (a new list, paid) -> the icon drawn again; bound to the node
+	EventBus.addListenerToNode(self, EndlessBossManager.OFFER_UPDATED_EVENT, _reloadOfferIcon)
 
 
 ## the introduction tutorial keeps the layer untouchable until the boss shows
@@ -255,13 +437,22 @@ func setSelected(isSelected: bool) -> void:
 	super(isSelected)
 	if isSelected:
 		reloadAll()
+		# the offer is active 24 h: reopening the app / the lobby must get the running contract too
+		_manager.requestOffer()
 
 
 func reloadAll() -> void:
+	# relogin / reconnect: initOnLogin() cleared the scenario, the server has not sent it again yet
+	if not _data.getScenarioInfo():
+		return
 	if is_inside_tree():
 		_updateMapInfo()
 	_reloadPower()
 	_reloadStreak()
+	if is_inside_tree():
+		_reloadMapRewards()
+		_mapProgress.reload()
+	_reloadOfferIcon()
 
 
 func _reloadScenario() -> void:
@@ -270,84 +461,18 @@ func _reloadScenario() -> void:
 	var config = MAPS.get(mapID)
 	if config == null:
 		return
-	var mapName: String = Localization.text(config.name) + " - " + Localization.text("txt_endless_boss_scenario")
-	mapName = mapName.replace("{scenario}", "%02d" % _data.getCurrentScenarioID())
+	var mapName := Localization.text("txt_endless_boss_scenario").replace("{scenario}", _data.getDisplayScenarioText())
+	mapName += " - " + Localization.text(config.name)
 	(ui("_txtMap") as Label).text = mapName
 	UIUtils.loadTexture(ui("_bgr"), config.bgr)
-	(ui("_txtSuggestPower") as Label).text = MeowUtils.formatNumber(_data.getScenarioRecommendedPower(), 13)
 
 
 func _reloadPower() -> void:
 	(ui("_txtUserPower") as Label).text = MeowUtils.formatNumber(_inventory.getTotalPower(), 13)
 
 
-## endless_boss.StreakInfo: the bonus of today, the state line and icon
 func _reloadStreak() -> void:
-	var streakInfo = _data.getStreakInfo()
-	var pnl: Control = ui("_pnlStreak")
-	if not streakInfo:
-		pnl.visible = false
-		return
-	pnl.visible = true
-	var currentDay: int = streakInfo.currentDay
-	var dayInfo = getStreakTodayInfo(streakInfo.streakDays, currentDay)
-	var nextInfo = getStreakNextInfo(streakInfo.streakDays, currentDay)
-	var buffValue: float = dayInfo.multiplier * 100 - 100 if dayInfo else 0.0
-	for t in _streakBuffTexts:
-		(t as Label).text = "+" + _num(buffValue) + "%"
-	(ui("_txtStreakDay") as Label).text = str(currentDay)
-	var S := ProtoEnum.endless_boss.StreakState
-	var T := ProtoEnum.endless_boss.StreakTodayStatus
-	var info := ""
-	var icon := "endless-boss-lobby/icon_fire_streak.png"
-	if streakInfo.todayStatus == T.Played:
-		var tomorrow: float = (nextInfo.multiplier * 100 if nextInfo and nextInfo.day - currentDay == 1 else dayInfo.multiplier * 100) - 100
-		info = Localization.text("txt_endless_boss_streak_comeback_tomorrow").replace("{value}", _num(tomorrow) + "%")
-	elif streakInfo.state == S.Broken:
-		info = Localization.text("txt_endless_boss_streak_broken")
-		icon = "endless-boss-lobby/icon_fire_streak_freeze.png"
-	elif streakInfo.state == S.Alive:
-		var value: float = dayInfo.multiplier * 100 - 100 if dayInfo else 0.0
-		if value > 0:
-			info = Localization.text("txt_endless_boss_streak_play_now").replace("{value}", _num(value) + "%")
-		else:
-			info = Localization.text("txt_endless_boss_streak_note")
-		icon = "endless-boss-lobby/icon_fire_streak_waiting.png"
-	(ui("_txtStreakInfo") as Label).text = info
-	UIUtils.loadTexture(ui("_imgStreakIcon"), icon)
-	playAction("streakCalloutInit")
-
-
-## JS number -> string (no trailing .0)
-static func _num(v: float) -> String:
-	return str(int(v)) if is_equal_approx(v, roundf(v)) else str(snappedf(v, 0.01))
-
-
-func onStreakCalloutToggle() -> void:
-	_streakCalloutToggle = not _streakCalloutToggle
-	if _streakCalloutToggle:
-		(ui("_streakCallout") as CanvasItem).modulate.a = 1
-		playAction("streakCalloutPopIn")
-	else:
-		playAction("streakCalloutPopOut")
-
-
-## StreakDay with the biggest day <= currentDay
-func getStreakTodayInfo(streakDays: Array, currentDay: int):
-	var info = null
-	for d in streakDays:
-		if d and d.day <= currentDay and (info == null or d.day >= info.day):
-			info = d
-	return info
-
-
-## StreakDay with the smallest day > currentDay
-func getStreakNextInfo(streakDays: Array, currentDay: int):
-	var info = null
-	for d in streakDays:
-		if d and d.day > currentDay and (info == null or d.day < info.day):
-			info = d
-	return info
+	_streakPanel.reload()
 
 
 func getBtnPlay() -> Control: return ui("_imgBtnPlay")
@@ -360,6 +485,46 @@ func _onBtnPlayPressed() -> void:
 func onPlayLayerExit() -> void:
 	_updatePlayInProgress()
 	_updateMapInfo()
+	# ResponsePlayResult came with the new ScenarioInfo -> the gifts of the next map changed too
+	_reloadMapRewards()
+	# the bar waits for the rewards to fly (playAscensionProgress) -> kept as is: no reloadAll() drawing over it, no
+	# play meanwhile
+	_manager.setPlayingAscensionMilestones(true)
+
+
+## the progress bar + the ascension milestones once the play rewards flew. callback: when all is played (the bar on
+## the current map, the milestone gifts landed)
+func playAscensionProgress(callback: Callable = Callable()) -> void:
+	_onAscensionProgressDone = callback
+	_isAscensionProgressSlid = false
+	_playAscensionMilestones()
+
+
+func _checkAscensionProgressDone() -> void:
+	if not _isAscensionProgressSlid or _flyingMilestoneRewards > 0:
+		return
+	_isAscensionProgressSlid = false
+	var callback := _onAscensionProgressDone
+	_onAscensionProgressDone = Callable()
+	if callback.is_valid():
+		callback.call()
+
+
+## the server issues the boss offer on a lose / time out. A new offer (never auto shown) opens its popup, the
+## callback (the stronger popup) once it closes; no new offer: the callback at once
+func checkShowOfferPopup(resultType: int, callback: Callable = Callable()) -> void:
+	var playLayer = _manager.getPlayLayer()
+	var R := ProtoEnum.endless_boss.PlayResultType
+	var isDefeat := resultType == R.PlayResultTypeLose or resultType == R.PlayResultTypeTimeRunOut
+	if isDefeat and not (playLayer and is_instance_valid(playLayer) and playLayer.visible \
+			and not playLayer.is_queued_for_deletion()):
+		var offer = _manager.consumeAutoShowOffer()
+		var popup = EndlessBossOfferPopup.showPopup(offer) if offer != null else null
+		if popup:
+			popup.setHideCallback(callback)
+			return
+	if callback.is_valid():
+		callback.call()
 
 
 ## once per login after a lost / timed out play

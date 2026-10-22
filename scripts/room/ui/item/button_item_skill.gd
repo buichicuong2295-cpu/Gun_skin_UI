@@ -1,5 +1,7 @@
 ## ButtonItemSkill — src/game/room/ui/item/ItemSkill.js: the item button of the room skill bar (room_button_skill_<id>),
 ## tap = use, hold 0.5 s = auto use (the "auto" badge), grey when it cannot be used.
+## Free item trial (feat(free-item-trial)): while I hold the trial gun of the server, the trial items are free (the
+## "Free" badge with the trial countdown instead of the amount) and usable without any left.
 class_name ButtonItemSkill
 extends TextureButton
 
@@ -18,6 +20,12 @@ var _ended := false
 var imgAutoUse: TextureButton
 var _baseScale := Vector2.ZERO
 var _scaleTween: Tween = null
+var isFreeTrialSynthetic := false  # a quantity-0 button made only for the free trial (GuiSkillItemList)
+var freeTrialBadge: Control = null
+var txtFreeTrialTime: Label = null
+var _freeTrialTimer: Timer = null
+var _freeTrialRevealState = null  # {mouseFilter, color} while the item flies in (beginFreeTrialReveal)
+var _revealTween: Tween = null  # action tag 10520
 
 
 func _init(p_itemId: int = 0, p_quantity: float = 0) -> void:
@@ -33,6 +41,7 @@ func _init(p_itemId: int = 0, p_quantity: float = 0) -> void:
 	add_child(item)
 	item.position = Vector2(0, size.y - item.size.y)  # ItemSkill at (0, 0), Cocos bottom-left
 	initAutoUse()
+	initFreeTrialBadge()
 	button_down.connect(_onTouchBegan)
 	pressed.connect(func(): _ended = true; _onTouchEnded())
 	button_up.connect(func():
@@ -56,14 +65,160 @@ func initAutoUse() -> void:
 func setQuantity(q: float) -> void:
 	if item:
 		item.setQuantity(q)
+	updateFreeTrialDisplay()
 
 
 func getItemID() -> int:
 	return itemId
 
 
+## isFreeTrialItem: an active, not expired trial lists this item and I hold its gun (the timer goes on after a gun
+## change, but the Free price / UI only shows on the trial gun the server confirmed)
+func isFreeTrialItem() -> bool:
+	var room := RoomScene.instance
+	if room == null or room.myGun == null:
+		return false
+	var trial = RoomModule.getInstance().freeItemTrial
+	if trial == null or int(trial.get("state", 0)) != ProtoEnum.ingame.FreeItemTrialState.FREE_ITEM_TRIAL_STATE_ACTIVE:
+		return false
+	if float(trial.get("expireAt", 0)) <= RoomModule.nowMs():
+		return false
+	if not (trial.get("freeItemIds", []) as Array).has(itemId):
+		return false
+	return int(trial.get("selectedGunPower", 0)) == room.myGun.getPower()
+
+
+## initFreeTrialBadge: an 80 x 80 badge at the centre (Cocos points inside it, y up): the "Free" tag + its text
+## turned -45 deg, the time frame + the countdown
+func initFreeTrialBadge() -> void:
+	const BADGE := Vector2(80, 80)
+	freeTrialBadge = Control.new()
+	freeTrialBadge.name = "freeTrialBadge"
+	freeTrialBadge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	freeTrialBadge.size = BADGE
+	freeTrialBadge.position = size * 0.5 - BADGE * 0.5
+	var imgFreeTrial := TextureRect.new()
+	imgFreeTrial.name = "imgFreeTrial"
+	imgFreeTrial.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	imgFreeTrial.texture = ResMgr.getFrame("free_item_trial_tag_free.png")
+	_placeBadgeChild(imgFreeTrial, imgFreeTrial.texture.get_size() if imgFreeTrial.texture else Vector2.ZERO, Vector2(28, 53))
+	imgFreeTrial.scale = Vector2.ONE * 0.8
+	var txtFreeTrial := Utility.createText(_capitalizeFirst(Localization.text("txt_free")), 20)  # createUTLabel(20)
+	txtFreeTrial.name = "txtFreeTrial"
+	Utility.setOutline(txtFreeTrial, Color8(180, 0, 0), 1)
+	_placeBadgeChild(txtFreeTrial, Vector2(60, 30), Vector2(22, 62))
+	txtFreeTrial.rotation_degrees = -45
+	var imgFreeTrialTime := NinePatchRect.new()  # scale 9, 64 x 21, x 1.2
+	imgFreeTrialTime.name = "imgFreeTrialTime"
+	imgFreeTrialTime.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	imgFreeTrialTime.texture = ResMgr.getFrame("free_item_trial_item_time.png")
+	if imgFreeTrialTime.texture:
+		var ts := imgFreeTrialTime.texture.get_size()
+		imgFreeTrialTime.patch_margin_left = int(ts.x / 3)
+		imgFreeTrialTime.patch_margin_right = int(ts.x / 3)
+		imgFreeTrialTime.patch_margin_top = int(ts.y / 3)
+		imgFreeTrialTime.patch_margin_bottom = int(ts.y / 3)
+	_placeBadgeChild(imgFreeTrialTime, Vector2(64, 21), Vector2(40, 16.8))
+	imgFreeTrialTime.scale = Vector2.ONE * 1.2
+	txtFreeTrialTime = Utility.createText("", 20)  # createLabelNumber(20)
+	txtFreeTrialTime.name = "txtFreeTrialTime"
+	var numberFont := Utility.getNumberFont()
+	if numberFont:
+		Utility._settings(txtFreeTrialTime).font = numberFont
+	Utility.setOutline(txtFreeTrialTime, Color8(140, 30, 10), 1)
+	freeTrialBadge.add_child(txtFreeTrialTime)
+	Utility.setCenter(txtFreeTrialTime, Vector2(40, 19.8), BADGE.y)
+	CCZOrder.addChild(self, freeTrialBadge, 20)
+	_freeTrialTimer = Timer.new()
+	_freeTrialTimer.name = "freeTrialTimer"
+	_freeTrialTimer.wait_time = 1.0
+	_freeTrialTimer.timeout.connect(_updateFreeTrialCountdown)
+	add_child(_freeTrialTimer)
+	updateFreeTrialDisplay()
+
+
+func _placeBadgeChild(c: Control, sz: Vector2, cocosCentre: Vector2) -> void:
+	freeTrialBadge.add_child(c)
+	c.size = sz
+	c.pivot_offset = sz * 0.5
+	c.position = Vector2(cocosCentre.x, freeTrialBadge.size.y - cocosCentre.y) - sz * 0.5
+
+
+## StrUtils.capitalizeFirst
+static func _capitalizeFirst(text: String) -> String:
+	return text.left(1).to_upper() + text.substr(1) if text.length() > 0 else text
+
+
+## the Free badge waits for the item flight (else the target button turns Free before the icon lands)
+func updateFreeTrialDisplay() -> void:
+	if freeTrialBadge == null or item == null:
+		return
+	var room := RoomScene.instance
+	var skillList: GuiSkillItemList = room.guiSkillItemList if room else null
+	var revealPending := skillList != null and skillList.isFreeItemTrialRevealPending(itemId)
+	var show := isFreeTrialItem() and not revealPending
+	freeTrialBadge.visible = show
+	_setNormalQuantityVisible(not show)
+	_freeTrialTimer.stop()
+	if show:
+		_updateFreeTrialCountdown()
+		if freeTrialBadge.visible and _freeTrialTimer.is_inside_tree():
+			_freeTrialTimer.start()
+
+
+## playFreeItemTrialRevealEffect: a jelly squash on arrival
+func playFreeItemTrialRevealEffect() -> void:
+	var s := scale
+	if _revealTween and _revealTween.is_valid():
+		_revealTween.kill()
+	_revealTween = create_tween()
+	_revealTween.tween_property(self, "scale", Vector2(s.x * 1.15, s.y * 0.88), 7 / 30.0)
+	_revealTween.tween_property(self, "scale", Vector2(s.x * 0.92, s.y * 1.08), 6 / 30.0)
+	_revealTween.tween_property(self, "scale", s, 5 / 30.0)
+
+
+func _updateFreeTrialCountdown() -> void:
+	var trial = RoomModule.getInstance().freeItemTrial
+	var expireAt: float = float(trial.get("expireAt", 0)) if trial else 0.0
+	var remainSeconds := maxf(0, (expireAt - RoomModule.nowMs()) / 1000.0)
+	if remainSeconds <= 0 or not isFreeTrialItem():
+		freeTrialBadge.visible = false
+		_setNormalQuantityVisible(true)
+		_freeTrialTimer.stop()
+		var room := RoomScene.instance
+		if remainSeconds <= 0 and isFreeTrialSynthetic and room and room.guiSkillItemList:
+			room.guiSkillItemList._removeUnavailableFreeTrialItems()
+		return
+	txtFreeTrialTime.text = TimeUtil.toMMSS(ceilf(remainSeconds))
+
+
+func _setNormalQuantityVisible(v: bool) -> void:
+	var hasQuantity := item.quantity > 0 and itemId != ID.AUTO_SHOOT
+	item.imageQuantity.visible = v and hasQuantity
+	item.labelQuantity.visible = v and hasQuantity
+
+
+## beginFreeTrialReveal: input off while the item flies, the look kept (the normal enable / disable flow would grey
+## the button during the flight)
+func beginFreeTrialReveal() -> void:
+	if _freeTrialRevealState == null:
+		_freeTrialRevealState = {"mouseFilter": mouse_filter, "color": modulate}
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	modulate = _freeTrialRevealState["color"]
+
+
+func completeFreeTrialReveal() -> void:
+	if _freeTrialRevealState == null:
+		return
+	mouse_filter = _freeTrialRevealState["mouseFilter"]
+	_freeTrialRevealState = null
+
+
 func setEnableItem(isEnabled: bool) -> void:
 	if item and item.isCooldown():
+		return
+	if _freeTrialRevealState != null:
+		modulate = _freeTrialRevealState["color"]
 		return
 	_isItemEnabled = isEnabled
 	refreshAvailability()
@@ -71,7 +226,7 @@ func setEnableItem(isEnabled: bool) -> void:
 
 ## setColor(128 grey) when it cannot be used (Widget colour cascades to the item)
 func refreshAvailability() -> void:
-	var on := _isItemEnabled and item.enoughAmount() and not item.isUsing()
+	var on := _isItemEnabled and (item.enoughAmount() or isFreeTrialItem()) and not item.isUsing()
 	modulate = Color.WHITE if on else Color8(128, 128, 128)
 
 
@@ -101,7 +256,7 @@ func _onTouchEnded() -> void:
 	if _longPressTriggered:
 		_longPressTriggered = false
 		return
-	if not isAutoUse or not item.enoughAmount():
+	if not isAutoUse or (not item.enoughAmount() and not isFreeTrialItem()):
 		useItem(false)
 
 
@@ -117,7 +272,7 @@ func _onTouchCancelled() -> void:
 func scheduleEnableAutoUse() -> void:
 	if item == null or lock:
 		return
-	if not item.enoughAmount():
+	if not item.enoughAmount() and not isFreeTrialItem():
 		_longPressTriggered = true
 		return
 	var room := RoomScene.instance
@@ -141,6 +296,9 @@ func getAmount() -> float:
 func updateItemFactor() -> void:
 	if item:
 		item.updateItemFactor()
+		if _freeTrialRevealState != null:
+			modulate = _freeTrialRevealState["color"]
+			return
 		refreshAvailability()
 
 
@@ -164,7 +322,7 @@ func useItem(isActiveFromAuto: bool) -> void:
 	var room := RoomScene.instance
 	if item == null:
 		return
-	if not item.enoughAmount():
+	if not item.enoughAmount() and not isFreeTrialItem():
 		var isManualClick := not isActiveFromAuto and not _longPressTriggered
 		enableAutoUse(false)
 		if not isManualClick:

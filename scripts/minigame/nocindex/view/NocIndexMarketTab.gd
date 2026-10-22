@@ -9,6 +9,7 @@ extends BaseNode
 
 const SLOT_GAP := 3.0
 const LIST_PAD := 12.0
+const LIST_TOP_OFFSET := 34.0  # extra top padding: room for the offer icon beside the header timer
 
 var _items: Array = []
 var _list: ScrollList = null
@@ -50,8 +51,10 @@ func _buildList() -> void:
 	_list.position = Vector2.ZERO
 	_list.size = panel.size
 	_list.item_clicked.connect(_onSlotClicked)
-	var pad := Control.new()  # setPaddings([LIST_PAD, 0, LIST_PAD, 0])
-	pad.custom_minimum_size = Vector2(1, LIST_PAD - SLOT_GAP)
+	# setPaddings([LIST_PAD + LIST_TOP_OFFSET, 0, LIST_PAD, 0]): the top always leaves room for the offer icon (it
+	# reaches down into the list), offer or not, so the list is not rebuilt when the offer changes
+	var pad := Control.new()
+	pad.custom_minimum_size = Vector2(1, LIST_PAD + LIST_TOP_OFFSET - SLOT_GAP)
 	pad.size = pad.custom_minimum_size
 	_list.add_item(pad)
 	for i in _items.size():
@@ -62,7 +65,7 @@ func _buildList() -> void:
 			_firstTradeBtn = slot.ui("_btnBuy")
 			_firstSellBtn = slot.ui("_btnSell")
 	var padB := Control.new()
-	padB.custom_minimum_size = pad.custom_minimum_size
+	padB.custom_minimum_size = Vector2(1, LIST_PAD - SLOT_GAP)
 	padB.size = padB.custom_minimum_size
 	_list.add_item(padB)
 

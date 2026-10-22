@@ -6,6 +6,7 @@ class_name NocIndexConfirmPopup
 extends PopupBehavior
 
 const SCENE_NAME := "NocIndexConfirmPopup"
+const Z_ORDER := 1030  # JS 10030: above NocIndexRankingRewardsPopup (1020) and NocIndexOfferPopup (1002)
 
 var _yesCb: Callable = Callable()
 var _noCb: Callable = Callable()
@@ -82,9 +83,18 @@ func _onNoPressed() -> void: _dismiss(_noCb)
 func _onBtnCloseClicked() -> void: _dismiss(_noCb)
 
 
+## the NocIndex scene, else the popup layer (the running scene): the embedded ranking tab has no NocIndex scene
+static func getPopupParent() -> Node:
+	var parent := NocIndexManager.getInstance().getScene()
+	if is_instance_valid(parent):
+		return parent
+	parent = PopupManager.getParentForPopup()
+	return parent if is_instance_valid(parent) else null
+
+
 ## in the NocIndex scene (replacing an older one)
 func showPopup() -> void:
-	var parent := NocIndexManager.getInstance().getScene()
+	var parent := getPopupParent()
 	if not is_instance_valid(parent):
 		return
 	var old := parent.get_node_or_null(SCENE_NAME)
@@ -92,6 +102,6 @@ func showPopup() -> void:
 		old.name = SCENE_NAME + "_old"
 		old.queue_free()
 	name = SCENE_NAME
-	z_index = 103
+	z_index = Z_ORDER
 	parent.add_child(self)
 	show_popup()

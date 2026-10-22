@@ -1,5 +1,6 @@
 ## OfferLayer — src/offer/view/root/OfferLayer.js + OfferLayerBase001.js, OfferLayerSpine.js and the popup themes
-## (OfferLayer001..008: a banner picture; Spine001..004: a banner spine on the spine layout): the offer name, its hint,
+## (OfferLayer001..008: a banner picture; Spine001..004: a banner spine on the spine layout; OfferZLPPopup — was
+## OfferZaloPayPopup — theme 12: the ZLP banner, ZLP pay buttons only, green, the offer's discount): the offer name, its hint,
 ## the countdown, the main item (amount + icon) over the bonus items (tap = item hint), the bonus percent stamp
 ## (>= 300 %), the pay buttons (OfferNodePay: one per channel with a pack for the price). The shown pack
 ## (OfferNodePay.EVENT_UPDATE_PACK) scales the bonus percent and the amounts by its channel's offer rate (setOfferBuff);
@@ -26,6 +27,7 @@ const THEMES := {
 	8: ["base", "offer_popup_001.png", "", "", Vector2.ZERO, 1.0, Vector2.ZERO],
 	10: ["spine", "offer_popup_border.png", Res.spine_onboard_banner_atlas, "idle", Vector2.ZERO, 1.0, Vector2(592, 857)],
 	11: ["spine", "", Res.spine_schedule_banner_atlas, "anim", Vector2(0, 0), 1.0, Vector2.ZERO],
+	12: ["base", "popup_zlp_2.png", "", "", Vector2.ZERO, 1.0, Vector2.ZERO],  # OfferZLPPopup
 }
 
 var _offer: Offer = null
@@ -198,12 +200,24 @@ func setData(offer: Offer) -> void:
 	setEXP(offer.getEXP())
 	setItems(offer.getItems())
 	setBonusPercentage(offer.getBonusPercentage())
+	if _theme == OfferConstant.THEME.THEME_REPAY_ZLP:
+		_setZLPData(offer)
 	if _pack == null and _nodePay.getCurrentPack():  # onEnter
 		setPaymentPack(_nodePay.getCurrentPack())
 
 
 func getID() -> int:
 	return _id
+
+
+## OfferZLPPopup.setData: ZLP only, the offer's discount, green buttons, the hint at 40 % of the banner (Cocos y)
+func _setZLPData(offer: Offer) -> void:
+	_nodePay.setChannel(ShopConstant.CHANNEL.ZLP)
+	_nodePay.setDiscount(offer.getDiscount())
+	_nodePay.loadBtnsPayFile("btn_green_2.png")
+	var parent := _txtHint.get_parent() as Control
+	if parent:
+		_txtHint.position.y = parent.size.y - (ui("_imgBanner") as Control).size.y * 0.40 - _txtHint.size.y * 0.5
 
 
 func setOfferName(n: String) -> void:
@@ -364,7 +378,7 @@ func _addBonusItem(item: Offer.Item) -> Control:
 		bg.position = Vector2(w, h) * 0.5 - bg.size * 0.5
 		widget.add_child(bg)
 	var img := TextureRect.new()
-	img.texture = ResMgr.getFrame(item.getImageName())
+	img.texture = ResMgr.getFrame(item.getIcon() if item.getIcon() != "" else item.getImageName())
 	if img.texture == null:
 		img.texture = ResMgr.getFrame(item.getMainImageName())
 	if img.texture:

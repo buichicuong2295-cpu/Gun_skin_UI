@@ -18,6 +18,8 @@ var _phases: Array = []
 var _phaseSkins: Array = []
 var _currentPhase := 0
 var _isTransitioningPhase := false
+## the defeat played -> no animation (idle / atk / hit) may play over it any more
+var _isDefeated := false
 
 
 ## endless_boss.MonsterConfig
@@ -250,7 +252,7 @@ func _canPlayAnimFire() -> bool: return true
 
 
 func _animFire() -> void:
-	if not _canPlayAnimFire():
+	if _isDefeated or not _canPlayAnimFire():
 		return
 	_spineBoss.setAnimation(0, _getSpineAnimAtkName(), false)
 	_lastAimFireTimestamp = _currentTimestamp
@@ -260,7 +262,7 @@ func _canPlayAnimIdle() -> bool: return true
 
 
 func _animIdle() -> void:
-	if not _canPlayAnimIdle():
+	if _isDefeated or not _canPlayAnimIdle():
 		return
 	_spineBoss.setTimeScale(1)
 	_spineBoss.setAnimation(0, _getSpineAnimIdleName(), true)
@@ -270,13 +272,14 @@ func _canPlayAnimCriticalHit() -> bool: return true
 
 
 func _animCriticalHit() -> void:
-	if not _canPlayAnimCriticalHit():
+	if _isDefeated or not _canPlayAnimCriticalHit():
 		return
 	_spineBoss.setTimeScale(1)
 	_spineBoss.setAnimation(0, _getSpineAnimHitName(), false)
 
 
 func _runCaughtAction() -> void:
+	_isDefeated = true
 	_spineBoss.setTimeScale(1)
 	_spineBoss.setAnimation(0, _getSpineAnimDefeatName(), false)
 

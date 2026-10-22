@@ -19,8 +19,8 @@ static func getBoardClass(fishType: int, boardType: int = -1) -> String:
 				RoomModule.BOARD_TYPE.DRAGON_MECHA: return "MechaDragonBoard"
 			return "SmallDragonBoard"
 		FT.JACKPOT:
-			# JackpotBoard.create(skin, channel)
-			match JackpotInfo.getInstance().getSkin():
+			# JackpotBoard.create(boardType || skin, channel): boardType overrides the skin (tests only, 9d35b63e5b)
+			match boardType if boardType > 0 else JackpotInfo.getInstance().getSkin():
 				JackpotInfo.SKIN.CRAB: return "CrabJackpotBoard"
 				JackpotInfo.SKIN.DRAGON: return "DragonJackpotBoard"
 				JackpotInfo.SKIN.LION: return "LionJackpotBoard"
@@ -80,6 +80,7 @@ static func showShareBoard(room: RoomScene, user: GuiUserInRoom, fishType: int, 
 	board.setHordeId(hordeId)
 	board.setUserId(user.userInfo["userId"])
 	board.setUserName(LobbyLayer.getDisplayName(user.userInfo))
+	board.setMemberShipLevel(int(user.userInfo.get("memberShipLevel", 0)))
 	board.setAvatar(str(user.userInfo.get("avatar", "")))
 	board.setReward(reward)
 	board.z_index = RoomScene.Z_MY_BOARD if isMe else RoomScene.Z_FISH_BOARD  # zOrderMyBoard / zOrderFishBoard
@@ -100,6 +101,7 @@ static func showShareBoardOther(room: RoomScene, userId: int, userName: String, 
 	board.setIsMe(false)
 	board.setHordeId(hordeId)
 	board.setUserId(userId)
+	# only for a player of another table (the Megalot jelly winner): no rank known here -> the plain name
 	board.setUserName(userName if userName != "" else str(userId))
 	board.setAvatar(AvatarModule.getInstance().checkAndSendAvatarReq(userId))
 	board.setReward(reward)

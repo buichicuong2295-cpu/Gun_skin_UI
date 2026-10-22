@@ -1,26 +1,140 @@
-# You can override the included template(s) by including variable overrides
-# SAST customization: https://docs.gitlab.com/ee/user/application_security/sast/#customizing-the-sast-settings
-# Secret Detection customization: https://docs.gitlab.com/ee/user/application_security/secret_detection/pipeline/#customization
-# Dependency Scanning customization: https://docs.gitlab.com/ee/user/application_security/dependency_scanning/#customizing-the-dependency-scanning-settings
-# Container Scanning customization: https://docs.gitlab.com/ee/user/application_security/container_scanning/#customizing-the-container-scanning-settings
-# Note that environment variables can be set in several places
-# See https://docs.gitlab.com/ee/ci/variables/#cicd-variable-precedence
+# GitLab CI/CD for the ICA Godot client (ica_gd)
+# Modelled on the MeoDuKy2 Godot client (m3/clientGodotMaster): zunner build-godot / pack-godot.
+#
+# Trigger:
+#   - Web UI (manual): Run pipeline, choose BUILD_TYPE / MODE / OS
+#   - CLI: TRIGGER_SOURCE=cli + BUILD_TYPE / MODE / OS through the API
+#
+# Configs: .build/<MODE>/<os>/ (config.json, version.json, cdn.json, icons/, keystore/)
+#   MODE dev / sandbox / live = the game server the build connects to (written into res://config_env.json,
+#   which is gitignored: without it the client would connect to the local server).
+workflow:
+  rules:
+    - if: '$TRIGGER_SOURCE == "cli"'
+    - if: '$CI_PIPELINE_SOURCE == "web"'
+    - when: never
+
 stages:
-- build
-- test
-- deploy
-- review
-- dast
-- staging
-- canary
-- production
-- incremental rollout 10%
-- incremental rollout 25%
-- incremental rollout 50%
-- incremental rollout 100%
-- performance
-- cleanup
-sast:
-  stage: test
-include:
-- template: Auto-DevOps.gitlab-ci.yml
+  - build
+
+variables:
+  BUILD_TYPE:
+    value: "android_godot"
+    options:
+      - "android_godot" # APK via zunner build-godot
+      - "ios_godot" # IPA (TestFlight) via zunner build-godot
+      - "cdn" # PCK export + upload to the CDN via zunner pack-godot
+    description: "What to build"
+  MODE:
+    value: "dev"
+    options:
+      - "dev" # dev server
+      - "sandbox" # sandbox server
+      - "live" # live server (cheats off)
+    description: "Game server + config folder .build/${MODE}/<os>"
+  OS:
+    value: "android"
+    options:
+      - "android"
+      - "ios"
+      - "both" # CDN only: android then ios
+    description: "CDN target platform (only used when BUILD_TYPE=cdn)"
+  GIT_SUBMODULE_STRATEGY: recursive
+  GIT_SUBMODULE_UPDATE_FLAGS: --force
+  GIT_LFS_SKIP_SMUDGE: "0"
+
+# ── Helpers ─────────────────────────────────────────────
+
+# res://config_env.json picks the game server (GC.loadEnv); it is gitignored, so each build writes it.
+.write_config_env: &write_config_env
+  - |
+    printf '{\n    "ServerConnect": "%s"\n}\n' "$MODE" > config_env.json
+    echo "config_env.json:"; cat config_env.json
+
+# app name from the platform config -> project.godot (config/name)
+.inject_app_name_android: &inject_app_name_android
+  - |
+    APP_NAME=$(python3 -c "import json; print(json.load(open('.build/$ANDROID_CONFIG/config.json', encoding='utf-8')).get('app_name', 'ICÁ'))")
+    echo "Setting app name to: $APP_NAME"
+    sed -i "s/config\/name=\"[^\"]*\"/config\/name=\"$APP_NAME\"/" project.godot
+    grep "config/name" project.godot
+
+.inject_app_name_ios: &inject_app_name_ios
+  - |
+    APP_NAME=$(python3 -c "import json; print(json.load(open('.build/$IOS_CONFIG/config.json', encoding='utf-8')).get('app_name', 'ICÁ'))")
+    echo "Setting app name to: $APP_NAME"
+    sed -i '' "s/config\/name=\"[^\"]*\"/config\/name=\"$APP_NAME\"/" project.godot
+    grep "config/name" project.godot
+
+# ── CDN (PCK) ───────────────────────────────────────────
+# .build/<MODE>/<os>/cdn.json -> zunner pack-godot (exports the .pck and uploads it to the CDN)
+
+build_cdn:
+  stage: build
+  image:
+    name: zcr-pub.zingplay.com/zps-user/zunner:zunner_test
+    pull_policy: always
+  tags:
+    - shared
+  script:
+    - |
+      if [ "$OS" = "both" ]; then OS_LIST="android ios"; else OS_LIST="$OS"; fi
+      echo "CDN target platform(s): $OS_LIST"
+      for os in $OS_LIST; do
+        CDN_CONFIG="${MODE}/${os}"
+        echo "=== Building CDN for: $CDN_CONFIG ==="
+        if [ ! -f ".build/${CDN_CONFIG}/cdn.json" ]; then
+          echo "ERROR: .build/${CDN_CONFIG}/cdn.json not found"
+          exit 1
+        fi
+        # pack-godot resets tracked files between packs: write the server env inside the loop
+        printf '{\n    "ServerConnect": "%s"\n}\n' "$MODE" > config_env.json
+        zunner pack-godot -cf "$CDN_CONFIG"
+      done
+  rules:
+    - if: '$TRIGGER_SOURCE == "cli" && $BUILD_TYPE == "cdn"'
+    - if: '$CI_PIPELINE_SOURCE == "web" && $BUILD_TYPE == "cdn"'
+    - when: never
+
+# ── iOS (TestFlight) ────────────────────────────────────
+# .build/<MODE>/ios/config.json -> zunner build-godot -p ios (macOS runner with Xcode)
+
+build_godot_ios:
+  stage: build
+  variables:
+    IOS_CONFIG: "${MODE}/ios"
+  tags:
+    - cocos_lib
+  script:
+    - *write_config_env
+    - *inject_app_name_ios
+    - |
+      echo "Building iOS with config: $IOS_CONFIG"
+      zunner build-godot -p ios -cf "$IOS_CONFIG"
+  rules:
+    - if: '$TRIGGER_SOURCE == "cli" && $BUILD_TYPE == "ios_godot"'
+    - if: '$CI_PIPELINE_SOURCE == "web" && $BUILD_TYPE == "ios_godot"'
+    - when: never
+
+# ── Android (APK) ───────────────────────────────────────
+# .build/<MODE>/android/config.json (+ keystore/, icons/) -> zunner build-godot
+
+build_godot_android:
+  stage: build
+  variables:
+    ANDROID_CONFIG: "${MODE}/android"
+  image:
+    name: zcr-pub.zingplay.com/zps-user/zunner:zunner_test
+    pull_policy: always
+  tags:
+    - shared
+  script:
+    - *write_config_env
+    - *inject_app_name_android
+    - |
+      echo "Building Android with config: $ANDROID_CONFIG"
+      zunner build-godot -cf "$ANDROID_CONFIG"
+  rules:
+    - if: '$TRIGGER_SOURCE == "cli" && $BUILD_TYPE == "android_godot"'
+    - if: '$CI_PIPELINE_SOURCE == "web" && $BUILD_TYPE == "android_godot"'
+    - when: never

@@ -6,7 +6,7 @@
 ## Shop info goes first to the features that own a shop type (Prophecy / EndlessBoss payment data / NocIndex /
 ## CardCollection .checkShopResponse(cmd), when ported), else to the shop data.
 ## TODO(GĐ4): Google / Apple IAP (native), the SEA SMS / OTP flows, the credit-card flows of other markets,
-## OfferFistPayData.onPaySuccess, the ZaloPay deep link (native), appsflyer.
+## the ZaloPay deep link (native), appsflyer.
 class_name ShopModule
 extends RootNetworkHandler
 
@@ -382,6 +382,7 @@ func cmdReceiveShopBuyInfo(cmd: ShopBuyInfoResponse) -> void:
 	var screen := ScreenMgr.getCurrScreen()
 	if screen and screen.has_method(&"refreshProfile"):
 		screen.call(&"refreshProfile")
+	_callIf("OfferFistPayData", &"onPaySuccess", [cmd.channel])
 	_callIf("OfferManager", &"onShopBuySuccess", [])
 	if cmd.isOffer:
 		_callIf("OfferManager", &"sendOfferPaySuccessTracking", [cmd.channel, cmd.gross])

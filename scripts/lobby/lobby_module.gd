@@ -49,7 +49,22 @@ func onGameMessage(id: int, data: PackedByteArray) -> bool:
 			var p := InPacket.new(data)
 			updateDailyTime(p.getInt(), p.getInt())
 			return true
+		ProtoCmd.POPUP_BANKRUPT_IDS:
+			onBankruptPopup(Proto.decode("popup.ResponsePopupBankruptIDs", InPacket.new(data).getFlatBuffer()))
+			return true
 	return false
+
+
+## sendGetBankruptPopupInfo (login): the bankrupt popup ids / count -> PopupRuleManager
+func sendGetBankruptPopupInfo() -> void:
+	sendProtobuf(ProtoCmd.POPUP_BANKRUPT_IDS)
+
+
+## onBankruptPopup (popup.ResponsePopupBankruptIDs): ids (PopupID), unitShowCnt, popupBankruptTestType
+func onBankruptPopup(r: Dictionary) -> void:
+	PopupRuleManager.setMaxCnt(int(r.get("unitShowCnt", 0)))
+	PopupRuleManager.setPopupBankruptIds(r.get("ids", []) if r.get("ids") else [])
+	PopupRuleManager.setPopupBankruptTestType(str(r.get("popupBankruptTestType", "")))
 
 
 ## onConstantsResponse2 (protobuf CONSTANTS): the pinball's gems per shot / min gold / min gems, web pay, build

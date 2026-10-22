@@ -1,7 +1,7 @@
 ## Event25Layer — ported from src/game/event/event25/view/Event25Layer.js (layout Res.EVENT25_LAYER_CCS)
 ## (+ Event25Slot.js, Event25Gift.js, Event25HintGift.js as inner classes): one row per day (ccui.ScrollView ->
 ## ScrollList), free / paid rewards, claim, the average bonus, the time left. Tapping outside closes it.
-## TODO(GĐ3): the auto popup tracking (LogUtils), payment itself (OfferNodePay answers "unavailable"); Event25NotiPopup
+## TODO(GĐ3): the auto popup tracking (LogUtils); Event25NotiPopup
 ## (only opened by an EVENT25_SHOW_NOTI_DIALOG event nothing dispatches).
 class_name Event25Layer
 extends PopupBehavior

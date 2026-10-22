@@ -2,7 +2,7 @@
 ## layout offer_premium_layer_1_ccs): the two offers of an OfferPremium side by side, each with its main item, its
 ## bonus items (3 per row), its bonus percent stamp and its buy button (the offer's price); one countdown, the name.
 ## TODO(GĐ3): payment channel panel (OfferChannelPanel), the packs' price / tokens per channel (ShopModule),
-## gold <-> gem exchange, coupons. A buy says "unavailable" until the payment is ported.
+## gold <-> gem exchange, coupons. A buy pays the cheapest pack of the default channel for the offer's price.
 class_name OfferPremiumLayer
 extends PopupBehavior
 
@@ -68,7 +68,8 @@ func _adjust(cfg: Array) -> void:
 		Utility.setOutline(txtName, Color.TRANSPARENT, 0)  # disableEffect
 		TextUtils.fitTextWidth(txtName, 315)
 	var place := func(n: Control, pp: Vector2) -> void:
-		n.position = Vector2(banner.size.x * pp.x, banner.size.y * (1 - pp.y)) - n.size * 0.5
+		# setPositionPercent places the anchor point (= the layout's pivot; _imgTime's is its bottom centre)
+		n.position = Vector2(banner.size.x * pp.x, banner.size.y * (1 - pp.y)) - n.pivot_offset
 	if cfg[3] != null:
 		place.call(imgTime, cfg[3])
 		place.call(_panels[0], cfg[4])
@@ -186,8 +187,22 @@ func _setBonusPercentage(box: Control, percent: int) -> void:
 	TextUtils.fitTextWidth(pc, bg.size.x - 10)
 
 
-func _onBuy(_panel: Control) -> void:
-	PopupManager.showPopupUnavailable()  # PaymentQuickPayAPI.onPay(parent, panel pack, channel)
+## the panel's offer paid on its shop's default channel (the cheapest pack for its price; the channel panel is not
+## ported); ZaloPay asks first (ShopModule.showPopupConfirmBuy). No shop data: the gold shop at the price.
+func _onBuy(panel: Control) -> void:
+	var i := _panels.find(panel)
+	var offer: Offer = _offers[i] if i >= 0 and i < _offers.size() else null
+	if offer == null:
+		return
+	var main := offer.getMainItem()
+	var shopType: int = main.getID() if main and main.getID() == ShopConstant.SHOP_TYPE.SHOP_DIAMOND else ShopConstant.SHOP_TYPE.SHOP_GOLD
+	var pack := ShopModule.getInstance().getMinPackForPrice(shopType, offer.getPrice())
+	if pack == null:
+		ShopModule.getInstance().openShop(shopType, 0, offer.getPrice())
+		return
+	OfferManager.getInstance().sendAutoPopupTracking(OfferManager.FEATURE.OFFER, OfferManager.POPUP_ACTION.PopupClickPay,
+		str(offer.getID()), pack.channel, _isAuto, 0, null)
+	ShopModule.getInstance().showPopupConfirmBuy(self, pack, pack.channel)
 
 
 func _process(dt: float) -> void:

@@ -61,6 +61,13 @@ func requestAfterLogin() -> void:
 	BlindBoxManager.getInstance().getNetwork().sendGetBlindBoxInfo()  # LoginManager (ItemsNetworkHandler)
 	RankingNewModule.getInstance().checkAndReqInfo()  # MenuLayer.reqFeaturesInfo
 	ShopModule.getInstance().reset()  # LoginManager (a new login: the shop caches start over)
+	ShopModule.getInstance().cmdSendShopInfo(ShopConstant.SHOP_TYPE.SHOP_GOLD)  # requestPaymentInfo (first pay offer)
+	ShopModule.getInstance().cmdSendShopInfo(ShopConstant.SHOP_TYPE.SHOP_DIAMOND)
+	if OfferFistPayData.peekInstance():
+		OfferFistPayData.peekInstance().clearOnLogin()
+	OfferManager.getInstance().clearOnLogin()
+	PopupRuleManager.clearOnLogin()  # LoginManager resetModules
+	LobbyModule.getInstance().sendGetBankruptPopupInfo()
 	ShopModule.getInstance().sendZaloPayPromoRequest()  # MenuLayer.reqFeaturesInfo
 	ReplaceItemsManager.getInstance().requestExchangeSkinInfo()  # LoginManager
 	GuildManager.getInstance().clearOnLogin()  # LoginManager resetModules (+ GuildNetworkClient)
@@ -78,6 +85,8 @@ func requestAfterLogin() -> void:
 
 func logout() -> void:
 	GuildManager.getInstance().cacheOnLogout()  # LoginManager.cacheOnLogout
+	if OfferFistPayData.peekInstance():
+		OfferFistPayData.peekInstance().cacheOnLogout()  # LoginManager.cacheOnLogout
 	LoginNetworkManager.getInstance().sendLogoutRequest()
 	Net.disconnectServer()
 	ScreenMgr.viewScreenById(ScreenMgr.SCREEN_ID.LOGIN)

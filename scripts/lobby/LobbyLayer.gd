@@ -657,6 +657,8 @@ func checkPopups() -> void:
 		_checkWarningPopup()
 		_checkChangelogPopup()
 		_checkShowReplaceItemsPopup()
+		_checkOfferPopup()
+		_checkFirstPayOfferPopup()
 		_checkEventsPopup()
 		_checkEvent25Popup()
 		_checkCheckInPopup()
@@ -786,6 +788,35 @@ func _checkChangelogPopup() -> void:
 		_addFuncToQueue(func():
 			PopupManager.markPopup(POPUP_ID.CHANGELOG)
 			MailModule.getInstance().showChangelogPopup(_checkFuncsQueue))
+
+
+## _checkOfferPopup: each main menu / wheel offer (not the inverse group) pops once, in turn
+func _checkOfferPopup() -> void:
+	if not PopupManager.canPopup(POPUP_ID.OFFER):
+		return
+	for offer in OfferData.getInstance().getOffersByTypes([OfferConstant.TYPE.MAIN_MENU, OfferConstant.TYPE.WHEEL]):
+		if offer and offer.getGroup() != OfferConstant.GROUP.INVERSE:
+			var id: int = offer.getID()
+			_addFuncToQueue(func():
+				PopupManager.markPopup(POPUP_ID.OFFER)
+				OfferManager.getInstance().showOffer(id, self, _checkFuncsQueue, true, OfferManager.FROM_FLOW.LOBBY))
+
+
+## _checkFirstPayOfferPopup: the first pay offer (a pay channel with gifts), once
+func _checkFirstPayOfferPopup() -> void:
+	if PopupManager.canPopup(POPUP_ID.OFFER_FIRST_PAY) and OfferFistPayData.getInstance().hasOffer():
+		_addFuncToQueue(_popupFirstPayOffer)
+
+
+## the channel shown now; OfferLayerPaymentChannel.showOffer calls _checkFuncsQueue once (close / hide / not shown)
+func _popupFirstPayOffer() -> void:
+	var channelInfo = OfferFistPayData.getInstance().getShowingChannel()
+	if channelInfo == null:
+		_checkFuncsQueue()
+		return
+	PopupManager.markPopup(POPUP_ID.OFFER_FIRST_PAY)
+	OfferLayerPaymentChannel.showOffer(channelInfo["channel"], channelInfo["remainTime"], self, _checkFuncsQueue, true,
+		OfferManager.FROM_FLOW.LOBBY)
 
 
 ## _checkEventsPopup: the running events' banners (a banner's "play" opens its event and ends the queue, as in JS)

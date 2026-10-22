@@ -1,7 +1,6 @@
 ## Event33Manager — ported from src/game/event/event33/Event33Manager.js (+ network/Event33NetworkHandler.js as the
 ## inner Network). Wheel event: Event33Popup (the gift wheel x the multiplier wheel), the grand prize milestones.
 ## ResourceDownloader / LoaderJS groups: everything ships with the build.
-## TODO(GĐ3): PopupRuleManager.popupPayForToken (out of token "buy more").
 class_name Event33Manager
 extends RootEventManager
 
@@ -67,7 +66,7 @@ func showPopupOutOfToken() -> void:
 	popup.setEmo("event33_token.png")
 	if popup.imageEmo:  # getEmoObject().setScale(1.4)
 		popup.imageEmo.scale = Vector2(1.4, 1.4)
-	popup.setYesFunc(func(): PopupManager.showPopupUnavailable())  # TODO(GĐ3): PopupRuleManager.popupPayForToken()
+	popup.setYesFunc(func(): PopupRuleManager.popupPayForToken())
 
 
 ## true (and the popup shown) when the token is under the mode's cost

@@ -53,6 +53,37 @@ func run() -> int:
 	if args.size() > 1 and DisplayServer.get_name() != "headless":
 		await RenderingServer.frame_post_draw
 		get_viewport().get_texture().get_image().save_png(args[1].path_join("offer_lobby.png"))
+	# the gold shop asked at login (LoginManager.requestPaymentInfo): the offers' pay buttons, the first pay offer
+	var gold := ShopModule.getInstance().getCacheShopData(ShopConstant.SHOP_TYPE.SHOP_GOLD)
+	_check("gold shop info at login", await _waitFor(func(): return gold.getListChannelsData().size() > 0, 8.0))
+	print("GOLD CHANNELS ", gold.getListChannelsData().map(func(c): return "%d(%d packs, gifts=%s)" % [c.channel, c.listPacks.size(), c.haveGift()]))
+	var fp := OfferFistPayData.getInstance()
+	print("FIRST PAY initialised=%s hasOffer=%s channels=%s" % [fp.isInitialized(), fp.hasOffer(), fp.getChannels().map(func(c): return c.channel)])
+	# an offer popup (the lobby queue's, else opened): one pay button per channel with a pack for its price
+	var layer: OfferLayer = null
+	await _waitFor(func():
+		for ch in lobby.get_children():
+			if ch is OfferLayer and not ch is OfferLayerPaymentChannel:
+				layer = ch
+				return true
+		return false, 5.0)
+	if layer == null and offers.size() > 0:
+		var o: Offer = offers.values()[0]
+		OfferManager.getInstance().showOffer(o.getID(), lobby)
+		await _waitFor(func(): return lobby.get_node_or_null(OfferManager.POPUP_OFFER + str(o.getID())) is OfferLayer, 6.0)
+		layer = lobby.get_node_or_null(OfferManager.POPUP_OFFER + str(o.getID())) as OfferLayer
+	if layer:
+		await get_tree().create_timer(1.0).timeout
+		var np := layer._nodePay
+		var pack := np.getCurrentPack() if np else null
+		print("OFFER POPUP price=%s buttons=%d channel=%d pack=%s" % [layer._price, np._btns.size() if np else 0,
+			np.getCurrentChannel() if np else 0, pack.price if pack else "-"])
+		_check("offer popup: pay buttons with a pack", np != null and np._btns.size() > 0 and pack != null and pack.price >= layer._price)
+		if args.size() > 1 and DisplayServer.get_name() != "headless":
+			await RenderingServer.frame_post_draw
+			get_viewport().get_texture().get_image().save_png(args[1].path_join("offer_live_popup.png"))
+	else:
+		print("no offer popup (OfferLayer theme) to check")
 	print("UNHANDLED ", Net.unhandled.keys().map(func(k): return "%d %s" % [k, PacketId.getMessageName(k)]))
 	Net.disconnectServer()
 	return _fail

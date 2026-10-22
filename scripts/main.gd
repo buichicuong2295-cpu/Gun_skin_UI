@@ -65,6 +65,7 @@ func _ready() -> void:
 		ScreenMgr.registerScreen(id, func(): return RoomScene.createForScreen(id))
 	Net.disconnected.connect(_onDisconnected)
 
+	ResourceManager.enabled = true  # screens load their resources behind the LoaderScene (boot: the first load)
 	ScreenMgr.viewScreenById(ScreenMgr.SCREEN_ID.LOGIN)
 
 

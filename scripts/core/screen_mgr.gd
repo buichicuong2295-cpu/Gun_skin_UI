@@ -44,14 +44,18 @@ func hasScreen(screen_id: int) -> bool:
 
 
 ## viewScreenById(screenId, enteredCallback, drawedCallback): duplicate calls while loading the same screen are ignored
-func viewScreenById(screen_id: int, entered_callback: Callable = Callable(), drawed_callback: Callable = Callable()) -> void:
+func viewScreenById(screen_id: int, entered_callback: Callable = Callable(), drawed_callback: Callable = Callable(),
+		skip_load_res := false) -> void:
 	if _nextScreenId == screen_id:
 		return
 	if not _factories.has(screen_id):
 		push_error("ScreenMgr: no screen registered for id %d" % screen_id)
 		return
 	_nextScreenId = screen_id
-	# resource preloading (LoaderScene) is done by each screen's own loader in the port
+	# LoaderScene: the screen's resources (ResourceManager.getResourcesForScene) behind the loading screen first;
+	# nothing to load (cached, or ResourceManager off as in tests) -> the screen on the next frame, as before
+	if not skip_load_res and LoaderScene.loadForScreen(screen_id, _runScene.bind(screen_id, entered_callback, drawed_callback)):
+		return
 	_runScene.call_deferred(screen_id, entered_callback, drawed_callback)
 
 

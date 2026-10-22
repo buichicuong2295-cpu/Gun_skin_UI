@@ -1,0 +1,28 @@
+material ck
+{
+    technique diamond_facet
+    {
+        pass 0
+        {
+            shader
+            {
+                vertexShader = res/shaders/BaseVsh.vsh
+                fragmentShader = res/shaders/DiamondFacet.fsh
+                    // Custom uniforms (u_seed la vec2, ShaderUtils.diamondFacet tu set random theo tung sprite)
+                    u_time = 0.0
+                    u_period = 36.0
+                    u_aspect = 1.0
+                    u_cells = 3.5
+                    u_jitter = 0.3
+                    u_tilt = 0.9
+                    u_sharp = 6.5
+                    u_glint = 2.6
+                    u_spin = 12.0
+                    u_sweeps = 8.0
+                    u_edge = 0.22
+                    u_star = 1.0
+                    u_starRate = 0.35
+            }
+        }
+    }
+}

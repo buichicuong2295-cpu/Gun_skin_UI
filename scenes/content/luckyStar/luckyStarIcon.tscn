@@ -1,14 +1,14 @@
 [gd_scene load_steps=18 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
-[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/check_in_checkbox.png.tres" id="391"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/Countdown_Luckystar_00.png.tres" id="825"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/Icon_Coc.png.tres" id="2337"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/NgoisaohyVong_Icon.png.tres" id="2338"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/frame_quantity.png.tres" id="2339"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/frame_time_quest.png.tres" id="2340"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/LoadingSpinner.png.tres" id="2341"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/check_in_checkbox.png.tres" id="396"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/Countdown_Luckystar_00.png.tres" id="2327"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/Icon_Coc.png.tres" id="2328"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/NgoisaohyVong_Icon.png.tres" id="2329"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/frame_quantity.png.tres" id="2330"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/frame_time_quest.png.tres" id="2331"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/LoadingSpinner.png.tres" id="2332"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -26,7 +26,7 @@ outline_color = Color(0, 0.2, 0.33725, 1)
 bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_5"]
-font = ExtResource("2")
+font = ExtResource("9")
 font_size = 22
 font_color = Color(0.60392, 0.22353, 0.058824, 1)
 
@@ -71,7 +71,7 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(48.0, 48.0)
-texture = ExtResource("825")
+texture = ExtResource("2327")
 expand_mode = 1
 mouse_filter = 2
 
@@ -85,7 +85,7 @@ offset_right = 64
 offset_top = -53
 offset_bottom = 53
 pivot_offset = Vector2(64.0, 53.0)
-texture = ExtResource("2337")
+texture = ExtResource("2328")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.73, 0.73)
@@ -100,7 +100,7 @@ offset_right = 57
 offset_top = -147.43
 offset_bottom = -36.43
 pivot_offset = Vector2(57.0, 55.5)
-texture = ExtResource("2338")
+texture = ExtResource("2329")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.35, 0.35)
@@ -141,7 +141,11 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(43.21535, 0.0)
-texture = ExtResource("2339")
+texture = ExtResource("2330")
+patch_margin_left = 30
+patch_margin_right = 30
+patch_margin_top = 6
+patch_margin_bottom = 6
 mouse_filter = 2
 
 [node name="_txtNumFish" type="Label" parent="_imgBg/_layoutProgress/_layoutProgressText"]
@@ -185,7 +189,11 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(42.5, 15.0)
-texture = ExtResource("2340")
+texture = ExtResource("2331")
+patch_margin_left = 28
+patch_margin_right = 28
+patch_margin_top = 8
+patch_margin_bottom = 8
 mouse_filter = 2
 
 [node name="_txtTime" type="Label" parent="_imgBg/_layoutProgress/_layoutTimeLeft"]
@@ -216,7 +224,7 @@ offset_right = 23
 offset_top = -19
 offset_bottom = 19
 pivot_offset = Vector2(23.0, 19.0)
-texture = ExtResource("391")
+texture = ExtResource("396")
 expand_mode = 1
 mouse_filter = 2
 
@@ -243,7 +251,7 @@ offset_right = 64
 offset_top = -64
 offset_bottom = 64
 pivot_offset = Vector2(64.0, 64.0)
-texture = ExtResource("2341")
+texture = ExtResource("2332")
 expand_mode = 1
 modulate = Color(0.10196, 0.10196, 0.10196, 1)
 mouse_filter = 0

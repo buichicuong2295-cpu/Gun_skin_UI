@@ -1,6 +1,8 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event28/e28-train/gift-options/slot_gif_building.png.tres" id="1314"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event28/e28-train/gift-options/select_slot_gif_building.png.tres" id="1315"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -55,6 +57,7 @@ offset_right = 159
 offset_top = -116.5
 offset_bottom = 116.5
 pivot_offset = Vector2(159.0, 116.5)
+texture = ExtResource("1314")
 expand_mode = 1
 mouse_filter = 2
 
@@ -68,6 +71,7 @@ offset_right = 321.14
 offset_top = -257.99
 offset_bottom = 7.01
 pivot_offset = Vector2(167.5, 132.5)
+texture = ExtResource("1315")
 expand_mode = 1
 mouse_filter = 2
 

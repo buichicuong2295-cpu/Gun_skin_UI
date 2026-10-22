@@ -180,6 +180,14 @@ func _present(n, holder: Control, probe: Node, after: Callable = Callable()) -> 
 	await get_tree().create_timer(0.4).timeout
 	if probe:
 		probe.scan()
+	var shots := OS.get_environment("SMOKE_SHOTS")
+	if shots != "" and is_instance_valid(n):
+		# a picture of the view for the rendered comparison with the JS build (tools: jsref capture), 1.5 s after show
+		await get_tree().create_timer(1.1).timeout
+		await RenderingServer.frame_post_draw
+		var sc = n.get_script()
+		var nm: String = sc.get_global_name() if sc and sc.get_global_name() != "" else str(n.name)
+		get_viewport().get_texture().get_image().save_png(shots.path_join(nm + ".png"))
 	if is_instance_valid(n):
 		n.queue_free()
 	await get_tree().process_frame
@@ -242,6 +250,10 @@ func _shopPack():
 ## view only shown by another method, a layout instanced by a plain script)
 func _cases() -> Array:
 	var out := [
+		# BroadcastWidget1/2/3 (hidden until a broadcast runs)
+		{path = "res://scripts/broadcast/BroadcastWidget.gd", args = [1], tag = " 1", after = func(n): n.visible = true},
+		{path = "res://scripts/broadcast/BroadcastWidget.gd", args = [2], tag = " 2", after = func(n): n.visible = true},
+		{path = "res://scripts/broadcast/BroadcastWidget.gd", args = [3], tag = " 3", after = func(n): n.visible = true},
 		{path = EB + "EndlessBossItemReward.gd", args = [1]},
 		{path = EB + "equipment/EndlessBossEquipmentGuide.gd", call = "showPopup"},
 		{path = EB + "equipment/EndlessBossGearPopup.gd", call = "showPopup", argsFn = func(): return [null, _gear()]},
@@ -283,6 +295,13 @@ func _cases() -> Array:
 		{path = "res://scripts/minigame/nocindex/view/NocIndexMilestone.gd", inner = "MilestonePopup", call = "new",
 			after = func(n): n.add_child(n._createMilestoneWidget())},
 		{path = "res://scripts/minigame/slot_three/view/OracleSphereScene.gd", call = "new"},
+		{path = "res://scripts/minigame/nocindex/view/NocIndexOfferPopup.gd", tag = " repay",
+			setup = func(): NocIndexData.getInstance().setOffer(NocIndexOfferData.create({offerID = 1, placement = "nocindex",
+				variant = "REPAY", expiresAtMillis = NocIndexUtils.nowMs() + 600000, priceVnd = 50000, price = 50000.0,
+				bonusPercent = 20, promoRemainingToday = 2, promoMaxPerDay = 3})),
+			argsFn = func(): return [NocIndexManager.getInstance().getOffer(), "icon"],
+			teardown = func(): NocIndexData.getInstance().setOffer(null)},
+		{path = "res://scripts/minigame/nocindex/view/NocIndexButtonPay.gd"},
 		{path = "res://scripts/wheel/view/pinball_milestone_reward_widget.gd"},
 		{path = "res://scripts/wheel/view/PinballMsPopup.gd", call = "new",
 			after = func(n): n.add_child(n._createMilestoneWidget())},
@@ -315,4 +334,11 @@ func _cases() -> Array:
 			teardown = func(): Event27Manager.getInstance().getData().setTheme(1)})
 	for b in range(12, 27):  # the Dragon5Board element boards (ShareBoard.DRAGON5_LAYOUTS)
 		out.append({path = "res://scripts/room/ui/ShareBoard.gd", call = "createDragon5", args = [b], tag = " %d" % b})
+	for k in RankingCommonIcon.LAYOUTS:  # the ranking hub icon, one layout per leading type
+		out.append({path = "res://scripts/ranking_common/view/RankingCommonIcon.gd", args = [k], tag = " " + k,
+			setup = func(): RankingCommonModule.cheatAddFullData(true, ProtoEnum.ranking.RankingType.Royal),
+			teardown = func(): RankingCommonModule.cheatAddFullData(false)})
+	for v in [-1, 1, 2, 3]:  # the royal rows: mine, top 1..3 (the generic loop builds the plain row)
+		out.append({path = "res://scripts/ranking_common/view/royal/RankingCommonRoyalMilestone.gd", args = [v],
+			tag = " %d" % v})
 	return out

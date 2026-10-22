@@ -1,8 +1,8 @@
 [gd_scene load_steps=5 format=3]
 
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/guild_league_progress_bg.png.tres" id="2128"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/guild_league_progress.png.tres" id="2129"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/guild_league_bubble.png.tres" id="2130"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/guild_league_progress_bg.png.tres" id="2117"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/guild_league_progress.png.tres" id="2118"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/guild_league_bubble.png.tres" id="2119"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -67,7 +67,11 @@ offset_right = 21
 offset_top = -0
 offset_bottom = 844.994
 pivot_offset = Vector2(21.0, 0.0)
-texture = ExtResource("2128")
+texture = ExtResource("2117")
+patch_margin_left = 3
+patch_margin_right = 3
+patch_margin_top = 177
+patch_margin_bottom = 223
 mouse_filter = 2
 
 [node name="_imgProgress" type="NinePatchRect" parent="_pnl/_scrollView/_scrollView_Content/_imgProgressBgr"]
@@ -80,7 +84,11 @@ offset_right = 11
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(11.0, 0.0)
-texture = ExtResource("2129")
+texture = ExtResource("2118")
+patch_margin_left = 3
+patch_margin_right = 3
+patch_margin_top = 85
+patch_margin_bottom = 101
 mouse_filter = 2
 
 [node name="_imgAccum" type="TextureRect" parent="_pnl/_scrollView/_scrollView_Content/_imgProgressBgr"]
@@ -93,6 +101,6 @@ offset_right = 61
 offset_top = -19
 offset_bottom = 19
 pivot_offset = Vector2(61.0, 19.0)
-texture = ExtResource("2130")
+texture = ExtResource("2119")
 expand_mode = 1
 mouse_filter = 2

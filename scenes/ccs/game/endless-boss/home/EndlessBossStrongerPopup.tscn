@@ -1,12 +1,12 @@
 [gd_scene load_steps=16 format=3]
 
-[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="21"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/stat/btn_green.png.tres" id="32"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/stat/btn_blue.png.tres" id="43"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/stat/btn_yellow.png.tres" id="81"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-stronger/glow.png.tres" id="121"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-stronger/popup.png.tres" id="122"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-2-vn/txt_endless_boss_stronger.png.tres" id="123"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/stat/btn_green.png.tres" id="468"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/stat/btn_blue.png.tres" id="523"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/stat/btn_yellow.png.tres" id="524"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-stronger/glow.png.tres" id="596"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-stronger/popup.png.tres" id="597"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-0-vn/txt_endless_boss_stronger.png.tres" id="598"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(0, 0, 0, 0.69804)
@@ -21,7 +21,7 @@ bg_color = Color(1, 1, 1, 0)
 bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_5"]
-font = ExtResource("21")
+font = ExtResource("9")
 font_size = 24
 outline_size = 1
 outline_color = Color(0, 0, 0, 1)
@@ -30,7 +30,7 @@ shadow_color = Color(0, 0, 0, 1)
 shadow_offset = Vector2(0.0, 1.0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_6"]
-font = ExtResource("21")
+font = ExtResource("9")
 font_size = 24
 outline_size = 1
 outline_color = Color(0, 0, 0, 1)
@@ -39,7 +39,7 @@ shadow_color = Color(0, 0, 0, 1)
 shadow_offset = Vector2(0.0, 1.0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_7"]
-font = ExtResource("21")
+font = ExtResource("9")
 font_size = 24
 outline_size = 1
 outline_color = Color(0, 0, 0, 1)
@@ -48,7 +48,7 @@ shadow_color = Color(0, 0, 0, 1)
 shadow_offset = Vector2(0.0, 1.0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_8"]
-font = ExtResource("21")
+font = ExtResource("9")
 font_size = 24
 outline_size = 6
 outline_color = Color(0.50196, 0.31765, 0.21569, 1)
@@ -107,7 +107,7 @@ offset_right = 320
 offset_top = -206
 offset_bottom = 206
 pivot_offset = Vector2(320.0, 206.0)
-texture = ExtResource("121")
+texture = ExtResource("596")
 expand_mode = 1
 mouse_filter = 2
 
@@ -121,7 +121,7 @@ offset_right = 309
 offset_top = -236
 offset_bottom = 236
 pivot_offset = Vector2(309.0, 236.0)
-texture = ExtResource("122")
+texture = ExtResource("597")
 expand_mode = 1
 mouse_filter = 2
 
@@ -148,7 +148,7 @@ offset_right = 131.5
 offset_top = -58
 offset_bottom = 58
 pivot_offset = Vector2(131.5, 58.0)
-texture = ExtResource("123")
+texture = ExtResource("598")
 expand_mode = 1
 mouse_filter = 2
 
@@ -162,7 +162,7 @@ offset_right = 87
 offset_top = -42.5
 offset_bottom = 42.5
 pivot_offset = Vector2(87.0, 42.5)
-texture = ExtResource("43")
+texture = ExtResource("523")
 patch_margin_left = 64
 patch_margin_right = 64
 patch_margin_top = 28
@@ -200,7 +200,7 @@ offset_right = 87
 offset_top = -42.5
 offset_bottom = 42.5
 pivot_offset = Vector2(87.0, 42.5)
-texture = ExtResource("32")
+texture = ExtResource("468")
 patch_margin_left = 64
 patch_margin_right = 64
 patch_margin_top = 28
@@ -238,7 +238,7 @@ offset_right = 87
 offset_top = -42.5
 offset_bottom = 42.5
 pivot_offset = Vector2(87.0, 42.5)
-texture = ExtResource("81")
+texture = ExtResource("524")
 patch_margin_left = 64
 patch_margin_right = 64
 patch_margin_top = 28

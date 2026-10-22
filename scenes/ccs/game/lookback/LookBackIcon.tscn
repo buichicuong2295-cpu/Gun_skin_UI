@@ -1,23 +1,39 @@
 [gd_scene load_steps=11 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/common_reddot.png.tres" id="331"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_calendar.png.tres" id="2318"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/common_reddot.png.tres" id="336"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_calendar.png.tres" id="2308"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2"]
-texture = ExtResource("2318")
+texture = ExtResource("2308")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
-texture = ExtResource("2318")
+texture = ExtResource("2308")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
-texture = ExtResource("2318")
+texture = ExtResource("2308")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5"]
-texture = ExtResource("2318")
+texture = ExtResource("2308")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="LabelSettings" id="LabelSettings_6"]
 font = ExtResource("2")
@@ -103,7 +119,7 @@ offset_right = 15.5
 offset_top = -15.5
 offset_bottom = 15.5
 pivot_offset = Vector2(15.5, 15.5)
-texture = ExtResource("331")
+texture = ExtResource("336")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.75, 0.75)

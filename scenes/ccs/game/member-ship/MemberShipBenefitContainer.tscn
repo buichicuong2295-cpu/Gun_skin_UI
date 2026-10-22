@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/member-ship-0/frame_member_ship_1.png.tres" id="2429"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/member-ship-1/frame_member_ship_1.png.tres" id="2422"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
 font = ExtResource("9")
@@ -30,7 +30,11 @@ offset_right = 214
 offset_top = -53
 offset_bottom = 53
 pivot_offset = Vector2(214.0, 53.0)
-texture = ExtResource("2429")
+texture = ExtResource("2422")
+patch_margin_left = 50
+patch_margin_right = 237
+patch_margin_top = 4
+patch_margin_bottom = 102
 mouse_filter = 2
 
 [node name="_txtBenefit" type="Label" parent="_imgBox"]

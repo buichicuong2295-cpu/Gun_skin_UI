@@ -1,9 +1,9 @@
 [gd_scene load_steps=6 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/icon_tracker.png.tres" id="745"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_ticket_buff.png.tres" id="1718"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_btn_arrow.png.tres" id="1719"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/icon_tracker.png.tres" id="1131"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_ticket_buff.png.tres" id="1581"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_btn_arrow.png.tres" id="1582"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
 font = ExtResource("9")
@@ -28,7 +28,11 @@ offset_right = 50
 offset_top = -50
 offset_bottom = 50
 pivot_offset = Vector2(50.0, 50.0)
-texture = ExtResource("1718")
+texture = ExtResource("1581")
+patch_margin_left = 30
+patch_margin_right = 30
+patch_margin_top = 30
+patch_margin_bottom = 30
 mouse_filter = 2
 
 [node name="_imgBuffIcon" type="TextureRect" parent="."]
@@ -41,7 +45,7 @@ offset_right = 30.0013
 offset_top = -49.194
 offset_bottom = 10.806
 pivot_offset = Vector2(30.0, 30.0)
-texture = ExtResource("745")
+texture = ExtResource("1131")
 expand_mode = 1
 mouse_filter = 2
 
@@ -73,6 +77,6 @@ offset_right = 90
 offset_top = -15
 offset_bottom = 15
 pivot_offset = Vector2(20.0, 15.0)
-texture = ExtResource("1719")
+texture = ExtResource("1582")
 expand_mode = 1
 mouse_filter = 2

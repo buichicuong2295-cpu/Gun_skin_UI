@@ -2,14 +2,14 @@
 
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/icons/icon_tokennen.png.tres" id="2"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="3"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/popup_info.png.tres" id="45"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/frame_TongTaiSan.png.tres" id="81"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/icons/icon_vitien.png.tres" id="82"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/icon_info.png.tres" id="83"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-0/board_frame/frame_QuaCuoiPhien.png.tres" id="84"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/button/btn_refresh.png.tres" id="85"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/minigames/nocindex/NocIndexChangeRewardPopup.tscn" id="86"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/icons/icon_muiten.png.tres" id="87"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/popup_info.png.tres" id="48"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/frame_TongTaiSan.png.tres" id="84"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/icons/icon_vitien.png.tres" id="85"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/icon_info.png.tres" id="86"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/frame_QuaCuoiPhien.png.tres" id="87"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/button/btn_refresh.png.tres" id="88"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/minigames/nocindex/NocIndexChangeRewardPopup.tscn" id="89"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/icons/icon_muiten.png.tres" id="90"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -31,28 +31,28 @@ outline_size = 6
 outline_color = Color(0.38824, 0.24314, 0.12941, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5"]
-texture = ExtResource("85")
+texture = ExtResource("88")
 texture_margin_left = 19.0
 texture_margin_right = 14.0
 texture_margin_top = 17.0
 texture_margin_bottom = 19.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6"]
-texture = ExtResource("85")
+texture = ExtResource("88")
 texture_margin_left = 19.0
 texture_margin_right = 14.0
 texture_margin_top = 17.0
 texture_margin_bottom = 19.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7"]
-texture = ExtResource("85")
+texture = ExtResource("88")
 texture_margin_left = 19.0
 texture_margin_right = 14.0
 texture_margin_top = 17.0
 texture_margin_bottom = 19.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8"]
-texture = ExtResource("85")
+texture = ExtResource("88")
 texture_margin_left = 19.0
 texture_margin_right = 14.0
 texture_margin_top = 17.0
@@ -113,7 +113,7 @@ offset_right = 200
 offset_top = -33
 offset_bottom = 33
 pivot_offset = Vector2(0.0, 33.0)
-texture = ExtResource("81")
+texture = ExtResource("84")
 expand_mode = 1
 mouse_filter = 2
 
@@ -153,11 +153,11 @@ mouse_filter = 2
 
 [node name="icon_info_1_0" type="Sprite2D" parent="_panelContainer/_imgBgCandle"]
 position = Vector2(32.605, 30.422)
-texture = ExtResource("82")
+texture = ExtResource("85")
 
 [node name="icon_info_1" type="Sprite2D" parent="_panelContainer/_imgBgCandle"]
 position = Vector2(6.5501, 6.6161)
-texture = ExtResource("83")
+texture = ExtResource("86")
 scale = Vector2(0.6, 0.6)
 
 [node name="_imgBg" type="NinePatchRect" parent="_panelContainer"]
@@ -170,7 +170,7 @@ offset_right = 0
 offset_top = -33
 offset_bottom = 33
 pivot_offset = Vector2(190.0, 33.0)
-texture = ExtResource("84")
+texture = ExtResource("87")
 patch_margin_left = 72
 patch_margin_right = 72
 patch_margin_top = 21
@@ -227,7 +227,7 @@ theme_override_styles/disabled = SubResource("StyleBoxTexture_7")
 theme_override_styles/hover = SubResource("StyleBoxTexture_8")
 mouse_filter = 0
 
-[node name="_chooseRewards" parent="_panelContainer" instance=ExtResource("86")]
+[node name="_chooseRewards" parent="_panelContainer" instance=ExtResource("89")]
 anchor_left = 0.6928
 anchor_right = 0.6928
 anchor_top = 1
@@ -248,7 +248,7 @@ offset_right = 236.78
 offset_top = -53.7615
 offset_bottom = -19.7615
 pivot_offset = Vector2(19.5, 17.0)
-texture = ExtResource("87")
+texture = ExtResource("90")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.62, 0.62)
@@ -263,7 +263,7 @@ offset_right = 82.1757
 offset_top = -0
 offset_bottom = 230.19
 pivot_offset = Vector2(306.36189759999996, 0.0)
-texture = ExtResource("45")
+texture = ExtResource("48")
 patch_margin_left = 40
 patch_margin_right = 105
 patch_margin_top = 53
@@ -280,7 +280,7 @@ offset_right = 23.5
 offset_top = -24
 offset_bottom = 24
 pivot_offset = Vector2(23.5, 24.0)
-texture = ExtResource("82")
+texture = ExtResource("85")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(1.66, 1.66)

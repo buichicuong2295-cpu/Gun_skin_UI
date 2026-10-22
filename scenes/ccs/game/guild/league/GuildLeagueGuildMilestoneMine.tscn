@@ -1,9 +1,11 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_rank_up_1.png.tres" id="2027"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/guild_badge_2.png.tres" id="2110"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/guild_league_my_tab.png.tres" id="2113"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_rank_up_1.png.tres" id="2012"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/guild_badge_2.png.tres" id="2099"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-3/guild-league/Slot_Current_Guild.png.tres" id="2100"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-3/guild-league/Box_Rank_3.png.tres" id="2101"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/guild_league_my_tab.png.tres" id="2102"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
 font = ExtResource("9")
@@ -32,6 +34,7 @@ offset_right = 296.5
 offset_top = -111
 offset_bottom = 19
 pivot_offset = Vector2(296.5, 130.0)
+texture = ExtResource("2100")
 expand_mode = 1
 mouse_filter = 2
 
@@ -45,6 +48,7 @@ offset_right = 30.5
 offset_top = -31
 offset_bottom = 31
 pivot_offset = Vector2(30.5, 31.0)
+texture = ExtResource("2101")
 expand_mode = 1
 mouse_filter = 2
 
@@ -76,7 +80,7 @@ offset_right = 86.5
 offset_top = -32
 offset_bottom = 32
 pivot_offset = Vector2(86.5, 32.0)
-texture = ExtResource("2113")
+texture = ExtResource("2102")
 expand_mode = 1
 modulate = Color(0, 0, 0, 1)
 mouse_filter = 2
@@ -91,7 +95,7 @@ offset_right = 47
 offset_top = -37
 offset_bottom = 37
 pivot_offset = Vector2(47.0, 37.0)
-texture = ExtResource("2110")
+texture = ExtResource("2099")
 expand_mode = 1
 mouse_filter = 2
 
@@ -105,7 +109,7 @@ offset_right = 33.3569
 offset_top = -38.6405
 offset_bottom = 1.3595
 pivot_offset = Vector2(17.0, 20.0)
-texture = ExtResource("2027")
+texture = ExtResource("2012")
 expand_mode = 1
 mouse_filter = 2
 

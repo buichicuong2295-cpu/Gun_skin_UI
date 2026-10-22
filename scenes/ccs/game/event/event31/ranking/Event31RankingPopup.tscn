@@ -1,14 +1,14 @@
 [gd_scene load_steps=18 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31/e31_title_bar.png.tres" id="1598"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31/e31_btn_close.png.tres" id="1599"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31/e31_btn_yellow.png.tres" id="1601"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31/event31_shadow.png.tres" id="1641"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31-ranking/e31_popup_BXH.png.tres" id="1658"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/event/event31/ranking/Event31RankingMilestoneTop1.tscn" id="1659"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/event/event31/ranking/Event31RankingMilestoneTop2.tscn" id="1660"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/event/event31/ranking/Event31RankingMilestoneTop3.tscn" id="1661"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31/e31_title_bar.png.tres" id="1461"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31/e31_btn_close.png.tres" id="1462"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31/e31_btn_yellow.png.tres" id="1464"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31/event31_shadow.png.tres" id="1504"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31-ranking/e31_popup_BXH.png.tres" id="1521"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/event/event31/ranking/Event31RankingMilestoneTop1.tscn" id="1522"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/event/event31/ranking/Event31RankingMilestoneTop2.tscn" id="1523"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/event/event31/ranking/Event31RankingMilestoneTop3.tscn" id="1524"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -18,16 +18,32 @@ font = ExtResource("9")
 font_size = 16
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
-texture = ExtResource("1599")
+texture = ExtResource("1462")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
-texture = ExtResource("1599")
+texture = ExtResource("1462")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5"]
-texture = ExtResource("1599")
+texture = ExtResource("1462")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6"]
-texture = ExtResource("1599")
+texture = ExtResource("1462")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="LabelSettings" id="LabelSettings_7"]
 font = ExtResource("9")
@@ -58,7 +74,7 @@ offset_right = 282.5
 offset_top = -470.5
 offset_bottom = 470.5
 pivot_offset = Vector2(282.5, 470.5)
-texture = ExtResource("1658")
+texture = ExtResource("1521")
 expand_mode = 1
 mouse_filter = 0
 
@@ -73,7 +89,7 @@ offset_top = -0
 offset_bottom = -0
 mouse_filter = 2
 
-[node name="_userTop1" parent="_imgPopup/_nodeTop1" instance=ExtResource("1659")]
+[node name="_userTop1" parent="_imgPopup/_nodeTop1" instance=ExtResource("1522")]
 anchor_left = 0
 anchor_right = 0
 anchor_top = 1
@@ -95,7 +111,7 @@ offset_top = -0
 offset_bottom = -0
 mouse_filter = 2
 
-[node name="_userTop2" parent="_imgPopup/_nodeTop2" instance=ExtResource("1660")]
+[node name="_userTop2" parent="_imgPopup/_nodeTop2" instance=ExtResource("1523")]
 anchor_left = 0
 anchor_right = 0
 anchor_top = 1
@@ -117,7 +133,7 @@ offset_top = -0
 offset_bottom = -0
 mouse_filter = 2
 
-[node name="_userTop3" parent="_imgPopup/_nodeTop3" instance=ExtResource("1661")]
+[node name="_userTop3" parent="_imgPopup/_nodeTop3" instance=ExtResource("1524")]
 anchor_left = 0
 anchor_right = 0
 anchor_top = 1
@@ -151,7 +167,7 @@ offset_right = 261
 offset_top = -32
 offset_bottom = 32
 pivot_offset = Vector2(261.0, 32.0)
-texture = ExtResource("1641")
+texture = ExtResource("1504")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(1.06, 0.71)
@@ -202,7 +218,7 @@ offset_right = 94
 offset_top = -7.5
 offset_bottom = 75.5
 pivot_offset = Vector2(94.0, 41.5)
-texture = ExtResource("1601")
+texture = ExtResource("1464")
 expand_mode = 1
 mouse_filter = 2
 
@@ -234,7 +250,7 @@ offset_right = 120
 offset_top = -45
 offset_bottom = 45
 pivot_offset = Vector2(120.0, 45.0)
-texture = ExtResource("1598")
+texture = ExtResource("1461")
 expand_mode = 1
 mouse_filter = 2
 

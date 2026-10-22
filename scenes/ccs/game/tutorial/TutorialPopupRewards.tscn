@@ -2,7 +2,7 @@
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_orange.png.tres" id="106"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/common_chat_speed.png.tres" id="773"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/common_chat_speed.png.tres" id="1242"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -32,15 +32,31 @@ bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_9"]
 texture = ExtResource("106")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_10"]
 texture = ExtResource("106")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_11"]
 texture = ExtResource("106")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_12"]
 texture = ExtResource("106")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="LabelSettings" id="LabelSettings_13"]
 font = ExtResource("2")
@@ -99,7 +115,11 @@ offset_right = 196.678
 offset_top = -467.249
 offset_bottom = -0
 pivot_offset = Vector2(196.67845, 467.2489)
-texture = ExtResource("773")
+texture = ExtResource("1242")
+patch_margin_left = 122
+patch_margin_right = 125
+patch_margin_top = 69
+patch_margin_bottom = 80
 modulate = Color(1, 1, 1, 0.85098)
 mouse_filter = 2
 

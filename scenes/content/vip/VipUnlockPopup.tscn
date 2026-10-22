@@ -2,24 +2,40 @@
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_close_moso.png.tres" id="120"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/button_green_glow.png.tres" id="1777"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/vip/vip_popup.png.tres" id="2827"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/popup/bangron_water.png.tres" id="2828"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/vip/vip_icon_gold.png.tres" id="3224"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/vip/vip_fx.png.tres" id="3256"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/vip/box_deep_blue.png.tres" id="3257"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/button_green_glow.png.tres" id="1738"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/vip/vip_popup.png.tres" id="2829"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/popup/bangron_water.png.tres" id="2830"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/vip/vip_icon_gold.png.tres" id="3277"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/vip/vip_fx.png.tres" id="3309"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/vip/box_deep_blue.png.tres" id="3310"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1"]
-texture = ExtResource("1777")
+texture = ExtResource("1738")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2"]
-texture = ExtResource("1777")
+texture = ExtResource("1738")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
-texture = ExtResource("1777")
+texture = ExtResource("1738")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
-texture = ExtResource("1777")
+texture = ExtResource("1738")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="LabelSettings" id="LabelSettings_5"]
 font = ExtResource("9")
@@ -47,15 +63,31 @@ outline_color = Color(0.11765, 0.47843, 0.78431, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_9"]
 texture = ExtResource("120")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_10"]
 texture = ExtResource("120")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_11"]
 texture = ExtResource("120")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_12"]
 texture = ExtResource("120")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [node name="Layer" type="Control"]
 offset_right = 640
@@ -72,7 +104,11 @@ offset_right = 275
 offset_top = -365
 offset_bottom = 365
 pivot_offset = Vector2(275.0, 365.0)
-texture = ExtResource("2827")
+texture = ExtResource("2829")
+patch_margin_left = 218
+patch_margin_right = 218
+patch_margin_top = 299
+patch_margin_bottom = 299
 mouse_filter = 2
 
 [node name="_btnOK" type="Button" parent="_imgPopup"]
@@ -120,7 +156,7 @@ offset_right = 220
 offset_top = -218.5
 offset_bottom = 218.5
 pivot_offset = Vector2(220.0, 218.5)
-texture = ExtResource("3256")
+texture = ExtResource("3309")
 expand_mode = 1
 mouse_filter = 2
 
@@ -134,7 +170,7 @@ offset_right = 106.5
 offset_top = -113
 offset_bottom = 113
 pivot_offset = Vector2(106.5, 113.0)
-texture = ExtResource("3224")
+texture = ExtResource("3277")
 expand_mode = 1
 mouse_filter = 2
 
@@ -148,7 +184,11 @@ offset_right = 179.5
 offset_top = -88.5
 offset_bottom = 88.5
 pivot_offset = Vector2(179.5, 88.5)
-texture = ExtResource("3257")
+texture = ExtResource("3310")
+patch_margin_left = 194
+patch_margin_right = 144
+patch_margin_top = 76
+patch_margin_bottom = 73
 mouse_filter = 2
 
 [node name="_txtPaySuccess" type="Label" parent="_imgPopup"]
@@ -197,7 +237,7 @@ offset_right = 290
 offset_top = -123.5
 offset_bottom = 123.5
 pivot_offset = Vector2(290.0, 123.5)
-texture = ExtResource("2828")
+texture = ExtResource("2830")
 expand_mode = 1
 mouse_filter = 2
 

@@ -1,20 +1,20 @@
 [gd_scene load_steps=8 format=3]
 
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/common_reddot.png.tres" id="18"]
-[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="19"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss-ranking/rank_tab_selected.png.tres" id="285"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss-ranking/rank_tab_normal.png.tres" id="286"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/common_reddot.png.tres" id="336"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss-ranking/rank_tab_selected.png.tres" id="738"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss-ranking/rank_tab_normal.png.tres" id="739"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_2"]
-font = ExtResource("19")
+font = ExtResource("2")
 font_size = 28
 font_color = Color(0.098039, 0.18039, 0.38824, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_3"]
-font = ExtResource("19")
+font = ExtResource("2")
 font_size = 28
 outline_size = 1
 outline_color = Color(0, 0, 0, 1)
@@ -51,7 +51,7 @@ offset_right = 126
 offset_top = -34.5
 offset_bottom = 34.5
 pivot_offset = Vector2(126.0, 34.5)
-texture = ExtResource("285")
+texture = ExtResource("738")
 expand_mode = 1
 mouse_filter = 2
 visible = false
@@ -66,7 +66,7 @@ offset_right = 126
 offset_top = -34.5
 offset_bottom = 34.5
 pivot_offset = Vector2(126.0, 34.5)
-texture = ExtResource("286")
+texture = ExtResource("739")
 expand_mode = 1
 mouse_filter = 2
 
@@ -131,7 +131,7 @@ offset_right = 15.5
 offset_top = -15.5
 offset_bottom = 15.5
 pivot_offset = Vector2(15.5, 15.5)
-texture = ExtResource("18")
+texture = ExtResource("336")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.8, 0.8)

@@ -1,8 +1,11 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/common_gold.png.tres" id="198"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/common_gold.png.tres" id="199"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/streak/streak/daily-rewards/base.png.tres" id="3168"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/streak/streak/daily-rewards/check.png.tres" id="3169"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/streak/streak/daily-rewards/uncheck.png.tres" id="3170"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -89,6 +92,7 @@ offset_right = 30
 offset_top = -35
 offset_bottom = 35
 pivot_offset = Vector2(30.0, 35.0)
+texture = ExtResource("3168")
 expand_mode = 1
 modulate = Color(0.9098, 0.88235, 0.7451, 1)
 mouse_filter = 2
@@ -103,7 +107,11 @@ offset_right = 30
 offset_top = -112.22
 offset_bottom = -0
 pivot_offset = Vector2(30.0, 112.22)
-self_modulate = Color(1, 1, 1, 0)
+texture = ExtResource("3168")
+patch_margin_left = 19
+patch_margin_right = 19
+patch_margin_top = 23
+patch_margin_bottom = 23
 modulate = Color(0.91765, 0.88235, 0.75294, 1)
 mouse_filter = 2
 visible = false
@@ -118,7 +126,7 @@ offset_right = 30
 offset_top = -30
 offset_bottom = 30
 pivot_offset = Vector2(30.0, 30.0)
-texture = ExtResource("198")
+texture = ExtResource("199")
 expand_mode = 1
 mouse_filter = 2
 
@@ -134,8 +142,10 @@ offset_bottom = -13.3713
 mouse_filter = 2
 
 [node name="_imgCheck" type="Sprite2D" parent="_layoutRoot/_nodeStatus"]
+texture = ExtResource("3169")
 
 [node name="_imgMissed" type="Sprite2D" parent="_layoutRoot/_nodeStatus"]
+texture = ExtResource("3170")
 
 [node name="_txtReward" type="Label" parent="_layoutRoot"]
 anchor_left = 0.5

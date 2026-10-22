@@ -1,37 +1,53 @@
 [gd_scene load_steps=15 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/glow/wheel_eff_congrate2.png.tres" id="135"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/popup_03.png" id="377"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-0-vn/ChucMung.png.tres" id="796"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/room_btn_share.png.tres" id="2328"]
-[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="3306"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/mascot/inviteFriendCharacter.png.tres" id="3437"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/currency/SupperGold.png.tres" id="3438"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/popup_03.png" id="382"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/room_btn_share.png.tres" id="2318"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="3361"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/mascot/inviteFriendCharacter.png.tres" id="3445"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/currency/SupperGold.png.tres" id="3446"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-0-vn/ChucMung.png.tres" id="3447"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1"]
-texture = ExtResource("2328")
+texture = ExtResource("2318")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2"]
-texture = ExtResource("2328")
+texture = ExtResource("2318")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
-texture = ExtResource("2328")
+texture = ExtResource("2318")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
-texture = ExtResource("2328")
+texture = ExtResource("2318")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="LabelSettings" id="LabelSettings_5"]
-font = ExtResource("3306")
+font = ExtResource("3361")
 font_size = 65
 font_color = Color(0.090196, 0.27843, 0.023529, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_6"]
-font = ExtResource("3306")
+font = ExtResource("3361")
 font_size = 33
 font_color = Color(0.047059, 0.21961, 0.38431, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_7"]
-font = ExtResource("3306")
+font = ExtResource("3361")
 font_size = 60
 font_color = Color(1, 0.85098, 0.25098, 1)
 outline_size = 9
@@ -53,7 +69,11 @@ offset_right = 293.5
 offset_top = -370
 offset_bottom = 370
 pivot_offset = Vector2(293.5, 370.0)
-texture = ExtResource("377")
+texture = ExtResource("382")
+patch_margin_left = 193
+patch_margin_right = 193
+patch_margin_top = 197
+patch_margin_bottom = 197
 mouse_filter = 2
 
 [node name="image_Congrate" type="TextureRect" parent="image_Bgr"]
@@ -81,7 +101,7 @@ offset_right = 534.165
 offset_top = -347.39
 offset_bottom = -193.39
 pivot_offset = Vector2(147.0, 77.0)
-texture = ExtResource("3438")
+texture = ExtResource("3446")
 expand_mode = 1
 mouse_filter = 2
 
@@ -95,7 +115,7 @@ offset_right = 284.254
 offset_top = -482.609
 offset_bottom = -141.609
 pivot_offset = Vector2(117.0, 170.5)
-texture = ExtResource("3437")
+texture = ExtResource("3445")
 expand_mode = 1
 mouse_filter = 2
 
@@ -109,7 +129,7 @@ offset_right = 288
 offset_top = -196
 offset_bottom = 196
 pivot_offset = Vector2(288.0, 196.0)
-texture = ExtResource("796")
+texture = ExtResource("3447")
 expand_mode = 1
 mouse_filter = 2
 

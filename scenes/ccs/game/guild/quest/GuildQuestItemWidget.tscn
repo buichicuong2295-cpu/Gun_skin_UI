@@ -1,8 +1,10 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=14 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_clock.png.tres" id="8"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/guild/quest/GuildQuestTypeIcon.tscn" id="2193"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/guild/quest/GuildQuestTypeIcon.tscn" id="2181"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-quest/quest_item_box_2.png.tres" id="2185"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-quest/quest_item_box.png.tres" id="2186"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -65,11 +67,11 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(265.5, 72.5)
+texture = ExtResource("2185")
 patch_margin_left = 25
 patch_margin_right = 25
 patch_margin_top = 25
 patch_margin_bottom = 25
-self_modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
 
 [node name="_txtDescription" type="Label" parent="_root"]
@@ -127,11 +129,11 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(72.5, 70.0)
+texture = ExtResource("2186")
 patch_margin_left = 6
 patch_margin_right = 6
 patch_margin_top = 6
 patch_margin_bottom = 6
-self_modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
 
 [node name="_btnAccep" type="Panel" parent="_root/_layoutAccept"]
@@ -166,7 +168,7 @@ grow_vertical = 2
 label_settings = SubResource("LabelSettings_6")
 mouse_filter = 2
 
-[node name="_questIcon" parent="_root" instance=ExtResource("2193")]
+[node name="_questIcon" parent="_root" instance=ExtResource("2181")]
 anchor_left = 0
 anchor_right = 0
 anchor_top = 0.483

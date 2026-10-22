@@ -1,8 +1,8 @@
 [gd_scene load_steps=6 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/icon_freeze.png.tres" id="2417"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/icon_defrost.png.tres" id="2418"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/icon_freeze.png.tres" id="2411"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/icon_defrost.png.tres" id="2412"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
 font = ExtResource("9")
@@ -25,7 +25,7 @@ offset_bottom = 0
 
 [node name="_imgIcon" type="Sprite2D" parent="."]
 position = Vector2(21.491, -0.6517)
-texture = ExtResource("2417")
+texture = ExtResource("2411")
 scale = Vector2(0.35, 0.35)
 
 [node name="_txtInfo1" type="Label" parent="."]
@@ -48,7 +48,7 @@ mouse_filter = 2
 
 [node name="_imgIcon_0" type="Sprite2D" parent="."]
 position = Vector2(57.491, -1.9451)
-texture = ExtResource("2418")
+texture = ExtResource("2412")
 scale = Vector2(0.33, 0.33)
 
 [node name="_txtInfo2" type="Label" parent="."]

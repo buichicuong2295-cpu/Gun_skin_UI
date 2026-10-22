@@ -2,10 +2,10 @@
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_orange.png.tres" id="47"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/icon_tracker.png.tres" id="745"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event22/event22_frame_gitf.png.tres" id="1293"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event22/event22_frame_token_3.png.tres" id="1295"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event22/event22_gitf_bar.png.tres" id="1299"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event22/event22_frame_gitf.png.tres" id="1124"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event22/event22_frame_token_3.png.tres" id="1126"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event22/event22_gitf_bar.png.tres" id="1130"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/icon_tracker.png.tres" id="1131"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -61,7 +61,7 @@ offset_right = 104.5
 offset_top = -45
 offset_bottom = 45
 pivot_offset = Vector2(104.5, 45.0)
-texture = ExtResource("1299")
+texture = ExtResource("1130")
 expand_mode = 1
 mouse_filter = 0
 
@@ -75,7 +75,7 @@ offset_right = 25
 offset_top = -50
 offset_bottom = -0
 pivot_offset = Vector2(25.0, 50.0)
-texture = ExtResource("745")
+texture = ExtResource("1131")
 expand_mode = 1
 mouse_filter = 2
 
@@ -108,7 +108,11 @@ offset_right = 77.1768
 offset_top = -18
 offset_bottom = 18
 pivot_offset = Vector2(77.1768, 18.0)
-texture = ExtResource("1295")
+texture = ExtResource("1126")
+patch_margin_left = 18
+patch_margin_right = 18
+patch_margin_top = 18
+patch_margin_bottom = 17
 mouse_filter = 2
 
 [node name="_txtClaimed" type="Label" parent="_layout/_imgMilestone/_imgCheck"]
@@ -175,7 +179,7 @@ offset_right = 30.5
 offset_top = -31
 offset_bottom = 31
 pivot_offset = Vector2(0.0, 31.0)
-texture = ExtResource("1293")
+texture = ExtResource("1124")
 expand_mode = 1
 mouse_filter = 2
 

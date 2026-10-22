@@ -1,59 +1,107 @@
 [gd_scene load_steps=46 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/change_arrow.png.tres" id="750"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-0-vn/txt_member_ship_1.png.tres" id="2445"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_off_left.png.tres" id="2868"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_on_left.png.tres" id="2869"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_off_middle.png.tres" id="2870"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_on_middle.png.tres" id="2871"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_off_right.png.tres" id="2872"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_on_right.png.tres" id="2873"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_info_blue.png.tres" id="2875"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_close_red_1.png.tres" id="2876"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/profile-0/frame_line.png.tres" id="2878"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/profile-ui/btn_profile_active.png.tres" id="2879"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/profile-1/frame_profile_3.png.tres" id="2883"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/dynamic-update/profile_popup_4.png" id="2885"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/change_arrow.png.tres" id="288"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-0-vn/txt_member_ship_1.png.tres" id="2438"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_off_left.png.tres" id="2871"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_on_left.png.tres" id="2872"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_off_middle.png.tres" id="2873"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_on_middle.png.tres" id="2874"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_off_right.png.tres" id="2875"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_on_right.png.tres" id="2876"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_info_blue.png.tres" id="2878"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_close_red_1.png.tres" id="2879"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/profile-0/frame_line.png.tres" id="2881"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/profile-ui/btn_profile_active.png.tres" id="2882"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/profile-1/frame_profile_3.png.tres" id="2886"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/dynamic-update/profile_popup_4.png" id="2888"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2"]
-texture = ExtResource("750")
+texture = ExtResource("288")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
-texture = ExtResource("750")
+texture = ExtResource("288")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
-texture = ExtResource("750")
+texture = ExtResource("288")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5"]
-texture = ExtResource("750")
+texture = ExtResource("288")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6"]
-texture = ExtResource("2876")
+texture = ExtResource("2879")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7"]
-texture = ExtResource("2876")
+texture = ExtResource("2879")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8"]
-texture = ExtResource("2876")
+texture = ExtResource("2879")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_9"]
-texture = ExtResource("2876")
+texture = ExtResource("2879")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_10"]
-texture = ExtResource("2868")
+texture = ExtResource("2871")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_11"]
-texture = ExtResource("2868")
+texture = ExtResource("2871")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_12"]
-texture = ExtResource("2869")
+texture = ExtResource("2872")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_13"]
-texture = ExtResource("2868")
+texture = ExtResource("2871")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="LabelSettings" id="LabelSettings_14"]
 font = ExtResource("9")
@@ -61,48 +109,96 @@ font_size = 24
 font_color = Color(0.22745, 0.4902, 0.0039216, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_15"]
-texture = ExtResource("2870")
+texture = ExtResource("2873")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_16"]
-texture = ExtResource("2870")
+texture = ExtResource("2873")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_17"]
-texture = ExtResource("2871")
+texture = ExtResource("2874")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_18"]
-texture = ExtResource("2870")
+texture = ExtResource("2873")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="LabelSettings" id="LabelSettings_19"]
 font = ExtResource("9")
 font_size = 24
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_20"]
-texture = ExtResource("2870")
+texture = ExtResource("2873")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_21"]
-texture = ExtResource("2870")
+texture = ExtResource("2873")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_22"]
-texture = ExtResource("2871")
+texture = ExtResource("2874")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_23"]
-texture = ExtResource("2870")
+texture = ExtResource("2873")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="LabelSettings" id="LabelSettings_24"]
 font = ExtResource("9")
 font_size = 24
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_25"]
-texture = ExtResource("2872")
+texture = ExtResource("2875")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_26"]
-texture = ExtResource("2872")
+texture = ExtResource("2875")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_27"]
-texture = ExtResource("2873")
+texture = ExtResource("2876")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_28"]
-texture = ExtResource("2872")
+texture = ExtResource("2875")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="LabelSettings" id="LabelSettings_29"]
 font = ExtResource("9")
@@ -129,7 +225,7 @@ offset_right = 293
 offset_top = -568
 offset_bottom = 568
 pivot_offset = Vector2(293.0, 568.0)
-texture = ExtResource("2885")
+texture = ExtResource("2888")
 expand_mode = 1
 mouse_filter = 2
 
@@ -156,7 +252,7 @@ offset_right = 508.929
 offset_top = -89.7305
 offset_bottom = -45.7305
 pivot_offset = Vector2(20.5, 22.0)
-texture = ExtResource("2875")
+texture = ExtResource("2878")
 expand_mode = 1
 mouse_filter = 2
 
@@ -230,7 +326,7 @@ offset_right = 242
 offset_top = -33
 offset_bottom = 33
 pivot_offset = Vector2(242.0, 33.0)
-texture = ExtResource("2883")
+texture = ExtResource("2886")
 expand_mode = 1
 mouse_filter = 2
 
@@ -244,7 +340,7 @@ offset_right = 3.5
 offset_top = -24
 offset_bottom = 24
 pivot_offset = Vector2(3.5, 24.0)
-texture = ExtResource("2878")
+texture = ExtResource("2881")
 expand_mode = 1
 mouse_filter = 2
 
@@ -258,7 +354,7 @@ offset_right = 3.5
 offset_top = -24
 offset_bottom = 24
 pivot_offset = Vector2(3.5, 24.0)
-texture = ExtResource("2878")
+texture = ExtResource("2881")
 expand_mode = 1
 mouse_filter = 2
 
@@ -272,7 +368,7 @@ offset_right = 3.5
 offset_top = -24
 offset_bottom = 24
 pivot_offset = Vector2(3.5, 24.0)
-texture = ExtResource("2878")
+texture = ExtResource("2881")
 expand_mode = 1
 mouse_filter = 2
 
@@ -286,7 +382,7 @@ offset_right = 62
 offset_top = -36
 offset_bottom = 36
 pivot_offset = Vector2(62.0, 36.0)
-texture = ExtResource("2879")
+texture = ExtResource("2882")
 expand_mode = 1
 mouse_filter = 2
 visible = false
@@ -441,7 +537,7 @@ offset_right = 423.257
 offset_top = -15.5
 offset_bottom = 15.5
 pivot_offset = Vector2(60.0, 15.5)
-texture = ExtResource("2445")
+texture = ExtResource("2438")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(1.2, 1.2)

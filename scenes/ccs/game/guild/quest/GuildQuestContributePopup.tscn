@@ -1,16 +1,24 @@
-[gd_scene load_steps=40 format=3]
+[gd_scene load_steps=48 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/ui_pannel_capsule_small.png.tres" id="32"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_exit_red.png.tres" id="174"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/common_reddot.png.tres" id="331"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/guild_contribute_point.png.tres" id="2044"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/ShapeRoundedRectangle_40px_15px.png.tres" id="2062"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/dynamic-update/guild_bgr_6.png" id="2182"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/offer-coupon/OfferCouponRewardItem.tscn" id="2186"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/frame_time.png.tres" id="2187"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/ui_icon_plus.png.tres" id="2188"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/common_reddot.png.tres" id="336"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-quest/clock.png.tres" id="593"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-contribute/frame_XP_progress_2.png.tres" id="1979"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-contribute/frame_XP_progress_3.png.tres" id="1980"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-info/icon_XP.png.tres" id="1981"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/guild_contribute_point.png.tres" id="2029"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/ShapeRoundedRectangle_40px_15px.png.tres" id="2047"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-contribute/btn_yellow.png.tres" id="2052"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/dynamic-update/guild_bgr_6.png" id="2170"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-3/guild-quest/popup_6.png.tres" id="2171"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-quest/btn_info.png.tres" id="2172"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/offer-coupon/offer-coupon/tab_Quest.png.tres" id="2173"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/offer-coupon/OfferCouponRewardItem.tscn" id="2174"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-quest/frame_time.png.tres" id="2175"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/ui_icon_plus.png.tres" id="2176"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -135,28 +143,28 @@ shadow_color = Color(0, 0, 0, 1)
 shadow_offset = Vector2(0.0, 1.0)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_25"]
-texture = ExtResource("2188")
+texture = ExtResource("2176")
 texture_margin_left = 15.0
 texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_26"]
-texture = ExtResource("2188")
+texture = ExtResource("2176")
 texture_margin_left = 15.0
 texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_27"]
-texture = ExtResource("2188")
+texture = ExtResource("2176")
 texture_margin_left = 15.0
 texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_28"]
-texture = ExtResource("2188")
+texture = ExtResource("2176")
 texture_margin_left = 15.0
 texture_margin_right = 15.0
 texture_margin_top = 11.0
@@ -190,7 +198,7 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(320.0, 568.0)
-texture = ExtResource("2182")
+texture = ExtResource("2170")
 expand_mode = 1
 mouse_filter = 2
 
@@ -217,11 +225,11 @@ offset_right = 316
 offset_top = 0.0002
 offset_bottom = 1090
 pivot_offset = Vector2(316.0, 0.0)
+texture = ExtResource("2171")
 patch_margin_left = 130
 patch_margin_right = 130
 patch_margin_top = 340
 patch_margin_bottom = 150
-self_modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
 
 [node name="_txtTitle" type="Label" parent="_layoutPopup/_layoutContent"]
@@ -278,11 +286,11 @@ offset_right = 0
 offset_top = -21
 offset_bottom = 21
 pivot_offset = Vector2(183.2628, 21.0)
+texture = ExtResource("1979")
 patch_margin_left = 17
 patch_margin_right = 17
 patch_margin_top = 13
 patch_margin_bottom = 13
-self_modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
 
 [node name="_imgProgress" type="NinePatchRect" parent="_layoutPopup/_layoutContent/_layoutXPProgress/_layoutProgress"]
@@ -295,11 +303,11 @@ offset_right = 0
 offset_top = -12.5
 offset_bottom = 12.5
 pivot_offset = Vector2(0.0, 12.5)
+texture = ExtResource("1980")
 patch_margin_left = 14
 patch_margin_right = 14
 patch_margin_top = 8
 patch_margin_bottom = 8
-self_modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
 
 [node name="_txtProgress" type="Label" parent="_layoutPopup/_layoutContent/_layoutXPProgress/_layoutProgress"]
@@ -327,6 +335,7 @@ offset_right = 513.35
 offset_top = -22.5
 offset_bottom = 22.5
 pivot_offset = Vector2(20.5, 22.5)
+texture = ExtResource("1981")
 expand_mode = 1
 mouse_filter = 2
 
@@ -340,7 +349,7 @@ offset_right = 109
 offset_top = -47
 offset_bottom = -13
 pivot_offset = Vector2(41.0, 17.0)
-texture = ExtResource("2062")
+texture = ExtResource("2047")
 patch_margin_left = 15
 patch_margin_right = 15
 patch_margin_top = 15
@@ -390,6 +399,7 @@ offset_right = 28
 offset_top = -30.5
 offset_bottom = 30.5
 pivot_offset = Vector2(28.0, 30.5)
+texture = ExtResource("2172")
 expand_mode = 1
 mouse_filter = 2
 
@@ -472,11 +482,11 @@ offset_right = 273.64
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(274.635, 0.0)
+texture = ExtResource("2173")
 patch_margin_left = 16
 patch_margin_right = 16
 patch_margin_top = 16
 patch_margin_bottom = 16
-self_modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
 
 [node name="_txtDescription" type="Label" parent="_layoutPopup/_layoutContent/_nodeCouponInfo/_layoutCouponInfo"]
@@ -500,7 +510,7 @@ grow_vertical = 2
 label_settings = SubResource("LabelSettings_12")
 mouse_filter = 2
 
-[node name="_couponRewardItem" parent="_layoutPopup/_layoutContent/_nodeCouponInfo/_layoutCouponInfo" instance=ExtResource("2186")]
+[node name="_couponRewardItem" parent="_layoutPopup/_layoutContent/_nodeCouponInfo/_layoutCouponInfo" instance=ExtResource("2174")]
 anchor_left = 0
 anchor_right = 0
 anchor_top = 0.5
@@ -573,11 +583,11 @@ offset_right = 86.5
 offset_top = -33
 offset_bottom = 33
 pivot_offset = Vector2(86.5, 33.0)
+texture = ExtResource("2052")
 patch_margin_left = 21
 patch_margin_right = 21
 patch_margin_top = 21
 patch_margin_bottom = 21
-self_modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
 
 [node name="_txtContribute" type="Label" parent="_layoutPopup/_layoutContent/_layoutBtnContribute"]
@@ -607,7 +617,7 @@ offset_right = 182.069
 offset_top = -71.6183
 offset_bottom = -40.6183
 pivot_offset = Vector2(15.5, 15.5)
-texture = ExtResource("331")
+texture = ExtResource("336")
 expand_mode = 1
 mouse_filter = 2
 
@@ -634,7 +644,7 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(90.4535, 22.71575)
-texture = ExtResource("2187")
+texture = ExtResource("2175")
 patch_margin_left = 20
 patch_margin_right = 20
 patch_margin_top = 14
@@ -651,6 +661,7 @@ offset_right = 41.8351
 offset_top = -48.796
 offset_bottom = -2.796
 pivot_offset = Vector2(19.5, 23.0)
+texture = ExtResource("593")
 expand_mode = 1
 mouse_filter = 2
 
@@ -740,7 +751,7 @@ offset_right = 85
 offset_top = -50
 offset_bottom = 50
 pivot_offset = Vector2(50.0, 50.0)
-texture = ExtResource("2044")
+texture = ExtResource("2029")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.65, 0.65)

@@ -1,9 +1,12 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene load_steps=16 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_green_5.png.tres" id="2277"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/offer-coupon/OfferCouponParticle.tscn" id="2714"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_green_5.png.tres" id="2267"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/offer-coupon/offer-coupon/Board_popup.png.tres" id="2484"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/offer-coupon/offer-coupon/Title_popup.png.tres" id="2485"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/offer-coupon/OfferCouponParticle.tscn" id="2715"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/offer-coupon/offer-coupon/Staff_Icon.png.tres" id="2716"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -79,6 +82,7 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(244.49325, 278.00605)
+texture = ExtResource("2484")
 expand_mode = 1
 mouse_filter = 2
 
@@ -133,7 +137,7 @@ offset_top = -0
 offset_bottom = -0
 mouse_filter = 2
 
-[node name="_couponEffect" parent="_layoutPopup/_nodeItem" instance=ExtResource("2714")]
+[node name="_couponEffect" parent="_layoutPopup/_nodeItem" instance=ExtResource("2715")]
 anchor_left = 0
 anchor_right = 0
 anchor_top = 1
@@ -154,6 +158,7 @@ offset_right = 110.5
 offset_top = -119
 offset_bottom = 119
 pivot_offset = Vector2(110.5, 119.0)
+texture = ExtResource("2716")
 expand_mode = 1
 mouse_filter = 2
 
@@ -167,11 +172,11 @@ offset_right = 142
 offset_top = 55
 offset_bottom = 125
 pivot_offset = Vector2(142.0, 35.0)
+texture = ExtResource("2485")
 patch_margin_left = 93
 patch_margin_right = 93
 patch_margin_top = 5
 patch_margin_bottom = 4
-self_modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
 
 [node name="_txtItemName" type="Label" parent="_layoutPopup/_nodeItem/_imgItemNameBg"]
@@ -251,7 +256,7 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(89.498, 35.49985)
-texture = ExtResource("2277")
+texture = ExtResource("2267")
 expand_mode = 1
 mouse_filter = 2
 

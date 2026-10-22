@@ -7,13 +7,13 @@
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/Box_Info_01.png.tres" id="21"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/Box_Info_02.png.tres" id="22"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_green.png.tres" id="131"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/timer_background.png.tres" id="761"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/box_reward.png.tres" id="906"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_GG_IAP.png.tres" id="1017"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_plus_2.png.tres" id="1336"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/offer_bonus.png.tres" id="594"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_plus_2.png.tres" id="643"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/timer_background.png.tres" id="775"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_GG_IAP.png.tres" id="870"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/offer_popup_008.png" id="2689"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/popup/bangron_draft.png.tres" id="2690"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/offer_bonus.png.tres" id="2691"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/box_reward.png.tres" id="2691"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/frame_item_2.png.tres" id="2692"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/frame_channel.png.tres" id="2693"]
 
@@ -55,15 +55,31 @@ shadow_offset = Vector2(2.0, 2.0)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6"]
 texture = ExtResource("131")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7"]
 texture = ExtResource("131")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8"]
 texture = ExtResource("131")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_9"]
 texture = ExtResource("131")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="LabelSettings" id="LabelSettings_10"]
 font = ExtResource("2")
@@ -75,15 +91,31 @@ shadow_offset = Vector2(0.0, 2.0)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_11"]
 texture = ExtResource("20")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_12"]
 texture = ExtResource("20")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_13"]
 texture = ExtResource("20")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_14"]
 texture = ExtResource("20")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="LabelSettings" id="LabelSettings_15"]
 font = ExtResource("2")
@@ -212,7 +244,11 @@ offset_right = 270
 offset_top = -110
 offset_bottom = 110
 pivot_offset = Vector2(270.0, 110.0)
-texture = ExtResource("906")
+texture = ExtResource("2691")
+patch_margin_left = 44
+patch_margin_right = 44
+patch_margin_top = 44
+patch_margin_bottom = 44
 mouse_filter = 2
 
 [node name="_pnlBonusItems" type="Panel" parent="_layoutPopup/_imgItemContainer"]
@@ -238,7 +274,7 @@ offset_right = 63.5384
 offset_top = -66.0261
 offset_bottom = 63.5384
 pivot_offset = Vector2(66.02606920000001, 66.02606920000001)
-texture = ExtResource("2691")
+texture = ExtResource("594")
 expand_mode = 1
 mouse_filter = 2
 visible = false
@@ -290,6 +326,10 @@ offset_top = -0
 offset_bottom = 119
 pivot_offset = Vector2(239.5, 0.0)
 texture = ExtResource("2692")
+patch_margin_left = 238
+patch_margin_right = 238
+patch_margin_top = 59
+patch_margin_bottom = 59
 mouse_filter = 2
 visible = false
 
@@ -303,7 +343,7 @@ offset_right = 27
 offset_top = -24
 offset_bottom = 22
 pivot_offset = Vector2(27.0, 23.0)
-texture = ExtResource("1336")
+texture = ExtResource("643")
 expand_mode = 1
 mouse_filter = 2
 visible = false
@@ -400,7 +440,7 @@ offset_right = 37
 offset_top = -37
 offset_bottom = 37
 pivot_offset = Vector2(37.0, 37.0)
-texture = ExtResource("1017")
+texture = ExtResource("870")
 expand_mode = 1
 mouse_filter = 2
 
@@ -443,7 +483,7 @@ offset_right = 67.58
 offset_top = -58.2781
 offset_bottom = -12.7643
 pivot_offset = Vector2(67.58, 45.5138)
-texture = ExtResource("761")
+texture = ExtResource("775")
 expand_mode = 1
 mouse_filter = 2
 

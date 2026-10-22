@@ -7,21 +7,21 @@
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/box_number_normal.png.tres" id="153"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/common_small_gold.png.tres" id="154"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/hotpot/hotpot_plate.png.tres" id="166"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/hotpot/hotpot_user_table.png.tres" id="188"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/hotpot/hotpot_user.png.tres" id="189"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/hotpot/hotbot_frame_bet.png.tres" id="190"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/hotpot/hotpot_element_1.png.tres" id="191"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/hotpot/hotpot_element_15.png.tres" id="192"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/hotpot/hotpot_element_4.png.tres" id="193"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/hotpot/hotpot_element_2.png.tres" id="194"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/hotpot/hotpot_element_8.png.tres" id="195"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/hotpot/hotpot_btn_bet.png.tres" id="196"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/hotpot/hotpot_frame_coin.png.tres" id="197"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/common_gold.png.tres" id="198"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_add_circle_1.png.tres" id="199"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/hotpot/hotpot_autobet_frame.png.tres" id="200"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/hotpot/hotpot_frame_check.png.tres" id="201"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/hotpot/hotpot_icon_check.png.tres" id="202"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/hotpot/hotpot_user_table.png.tres" id="189"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/hotpot/hotpot_user.png.tres" id="190"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/hotpot/hotbot_frame_bet.png.tres" id="191"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/hotpot/hotpot_element_1.png.tres" id="192"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/hotpot/hotpot_element_15.png.tres" id="193"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/hotpot/hotpot_element_4.png.tres" id="194"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/hotpot/hotpot_element_2.png.tres" id="195"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/hotpot/hotpot_element_8.png.tres" id="196"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/hotpot/hotpot_btn_bet.png.tres" id="197"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/hotpot/hotpot_frame_coin.png.tres" id="198"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/common_gold.png.tres" id="199"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_add_circle_1.png.tres" id="200"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/hotpot/hotpot_autobet_frame.png.tres" id="201"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/hotpot/hotpot_frame_check.png.tres" id="202"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/hotpot/hotpot_icon_check.png.tres" id="203"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
 font = ExtResource("2")
@@ -118,28 +118,60 @@ shadow_color = Color(0, 0, 0, 1)
 shadow_offset = Vector2(1.0, 1.0)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_13"]
-texture = ExtResource("199")
+texture = ExtResource("200")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_14"]
-texture = ExtResource("199")
+texture = ExtResource("200")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_15"]
-texture = ExtResource("199")
+texture = ExtResource("200")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_16"]
-texture = ExtResource("199")
+texture = ExtResource("200")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_17"]
-texture = ExtResource("201")
+texture = ExtResource("202")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_18"]
-texture = ExtResource("201")
+texture = ExtResource("202")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_19"]
-texture = ExtResource("201")
+texture = ExtResource("202")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_20"]
-texture = ExtResource("201")
+texture = ExtResource("202")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="LabelSettings" id="LabelSettings_21"]
 font = ExtResource("9")
@@ -180,7 +212,7 @@ offset_right = -67.4971
 offset_top = -69
 offset_bottom = 29
 pivot_offset = Vector2(124.5, 49.0)
-texture = ExtResource("189")
+texture = ExtResource("190")
 expand_mode = 1
 mouse_filter = 2
 
@@ -194,7 +226,7 @@ offset_right = 208.5
 offset_top = -35.5
 offset_bottom = 35.5
 pivot_offset = Vector2(208.5, 35.5)
-texture = ExtResource("190")
+texture = ExtResource("191")
 expand_mode = 1
 mouse_filter = 2
 
@@ -209,6 +241,10 @@ offset_top = -17
 offset_bottom = 17
 pivot_offset = Vector2(37.5, 17.0)
 texture = ExtResource("142")
+patch_margin_left = 24
+patch_margin_right = 24
+patch_margin_top = 11
+patch_margin_bottom = 11
 mouse_filter = 2
 
 [node name="_labelWait" type="Label" parent="_imgBox/_imgWaitBox"]
@@ -239,7 +275,7 @@ offset_right = 154.5
 offset_top = -49
 offset_bottom = 49
 pivot_offset = Vector2(154.5, 49.0)
-texture = ExtResource("188")
+texture = ExtResource("189")
 expand_mode = 1
 mouse_filter = 2
 
@@ -282,7 +318,7 @@ offset_right = 42.5
 offset_top = -34.5
 offset_bottom = 34.5
 pivot_offset = Vector2(42.5, 34.5)
-texture = ExtResource("191")
+texture = ExtResource("192")
 expand_mode = 1
 mouse_filter = 2
 
@@ -344,7 +380,7 @@ offset_right = 29.5
 offset_top = -39
 offset_bottom = 39
 pivot_offset = Vector2(29.5, 39.0)
-texture = ExtResource("192")
+texture = ExtResource("193")
 expand_mode = 1
 mouse_filter = 2
 
@@ -406,7 +442,7 @@ offset_right = 32
 offset_top = -31.5
 offset_bottom = 31.5
 pivot_offset = Vector2(32.0, 31.5)
-texture = ExtResource("193")
+texture = ExtResource("194")
 expand_mode = 1
 mouse_filter = 2
 
@@ -467,7 +503,7 @@ offset_right = 34.5
 offset_top = -45
 offset_bottom = 45
 pivot_offset = Vector2(34.5, 45.0)
-texture = ExtResource("194")
+texture = ExtResource("195")
 expand_mode = 1
 mouse_filter = 2
 
@@ -528,7 +564,7 @@ offset_right = 28
 offset_top = -34
 offset_bottom = 34
 pivot_offset = Vector2(28.0, 34.0)
-texture = ExtResource("195")
+texture = ExtResource("196")
 expand_mode = 1
 mouse_filter = 2
 
@@ -591,9 +627,9 @@ offset_right = -165.631
 offset_top = -186.03
 offset_bottom = -135.03
 pivot_offset = Vector2(37.5, 25.5)
-texture_normal = ExtResource("196")
-texture_pressed = ExtResource("196")
-texture_disabled = ExtResource("196")
+texture_normal = ExtResource("197")
+texture_pressed = ExtResource("197")
+texture_disabled = ExtResource("197")
 ignore_texture_size = true
 stretch_mode = 0
 mouse_filter = 0
@@ -641,9 +677,9 @@ offset_right = -78.631
 offset_top = -185.5
 offset_bottom = -134.5
 pivot_offset = Vector2(37.5, 25.5)
-texture_normal = ExtResource("196")
-texture_pressed = ExtResource("196")
-texture_disabled = ExtResource("196")
+texture_normal = ExtResource("197")
+texture_pressed = ExtResource("197")
+texture_disabled = ExtResource("197")
 ignore_texture_size = true
 stretch_mode = 0
 mouse_filter = 0
@@ -691,9 +727,9 @@ offset_right = 11.3695
 offset_top = -185.5
 offset_bottom = -134.5
 pivot_offset = Vector2(37.5, 25.5)
-texture_normal = ExtResource("196")
-texture_pressed = ExtResource("196")
-texture_disabled = ExtResource("196")
+texture_normal = ExtResource("197")
+texture_pressed = ExtResource("197")
+texture_disabled = ExtResource("197")
 ignore_texture_size = true
 stretch_mode = 0
 mouse_filter = 0
@@ -779,7 +815,7 @@ offset_right = 65
 offset_top = -18
 offset_bottom = 18
 pivot_offset = Vector2(65.0, 18.0)
-texture = ExtResource("197")
+texture = ExtResource("198")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.65, 0.65)
@@ -812,7 +848,7 @@ offset_right = 50
 offset_top = -50
 offset_bottom = 50
 pivot_offset = Vector2(50.0, 50.0)
-texture = ExtResource("198")
+texture = ExtResource("199")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.45, 0.45)
@@ -843,7 +879,11 @@ offset_right = 75.5
 offset_top = -25
 offset_bottom = 25
 pivot_offset = Vector2(75.5, 25.0)
-texture = ExtResource("200")
+texture = ExtResource("201")
+patch_margin_left = 49
+patch_margin_right = 49
+patch_margin_top = 16
+patch_margin_bottom = 16
 mouse_filter = 2
 
 [node name="_btnAutoBet" type="Button" parent="_imgBox/_imgAutoBetFrame"]
@@ -872,7 +912,7 @@ offset_right = 16
 offset_top = -0
 offset_bottom = 35
 pivot_offset = Vector2(16.0, 0.0)
-texture = ExtResource("202")
+texture = ExtResource("203")
 expand_mode = 1
 mouse_filter = 2
 

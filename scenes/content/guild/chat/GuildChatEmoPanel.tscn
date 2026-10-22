@@ -1,20 +1,36 @@
 [gd_scene load_steps=8 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_close.png.tres" id="107"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/guild_box_1.png.tres" id="1984"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/guild_box_3.png.tres" id="1985"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/guild_box_1.png.tres" id="1968"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/guild_box_3.png.tres" id="1969"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1"]
 texture = ExtResource("107")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2"]
 texture = ExtResource("107")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
 texture = ExtResource("107")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
 texture = ExtResource("107")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [node name="Node" type="Control"]
 
@@ -32,7 +48,11 @@ offset_right = 275
 offset_top = -0
 offset_bottom = 130
 pivot_offset = Vector2(275.0, 0.0)
-texture = ExtResource("1984")
+texture = ExtResource("1968")
+patch_margin_left = 128
+patch_margin_right = 128
+patch_margin_top = 30
+patch_margin_bottom = 30
 mouse_filter = 2
 
 [node name="_imgBox" type="NinePatchRect" parent="_imgPanel"]
@@ -45,7 +65,11 @@ offset_right = 0
 offset_top = -55
 offset_bottom = 55
 pivot_offset = Vector2(266.75, 55.0)
-texture = ExtResource("1985")
+texture = ExtResource("1969")
+patch_margin_left = 99
+patch_margin_right = 99
+patch_margin_top = 30
+patch_margin_bottom = 30
 mouse_filter = 2
 
 [node name="_btnClose" type="Button" parent="_imgPanel"]

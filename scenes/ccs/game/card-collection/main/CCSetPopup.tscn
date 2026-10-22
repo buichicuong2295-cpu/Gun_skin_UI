@@ -3,33 +3,65 @@
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_close.png.tres" id="107"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_green.png.tres" id="131"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/card_collection_popup_1.png.tres" id="262"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/card-collection/main/CCCardSetPanel.tscn" id="313"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/card_collection_icon_card_common_2.png.tres" id="314"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/card_collection_popup_1.png.tres" id="267"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/card-collection/main/CCCardSetPanel.tscn" id="318"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/card_collection_icon_card_common_2.png.tres" id="319"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1"]
 texture = ExtResource("107")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2"]
 texture = ExtResource("107")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
 texture = ExtResource("107")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
 texture = ExtResource("107")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5"]
 texture = ExtResource("131")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6"]
 texture = ExtResource("131")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7"]
 texture = ExtResource("131")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8"]
 texture = ExtResource("131")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="LabelSettings" id="LabelSettings_9"]
 font = ExtResource("9")
@@ -52,7 +84,11 @@ offset_right = 290
 offset_top = -506.562
 offset_bottom = 506.562
 pivot_offset = Vector2(290.0, 506.562)
-texture = ExtResource("262")
+texture = ExtResource("267")
+patch_margin_left = 151
+patch_margin_right = 125
+patch_margin_top = 339
+patch_margin_bottom = 98
 mouse_filter = 2
 
 [node name="_btnClose" type="Button" parent="_imgPopup"]
@@ -71,7 +107,7 @@ theme_override_styles/disabled = SubResource("StyleBoxTexture_3")
 theme_override_styles/hover = SubResource("StyleBoxTexture_4")
 mouse_filter = 0
 
-[node name="_setPanel" parent="_imgPopup" instance=ExtResource("313")]
+[node name="_setPanel" parent="_imgPopup" instance=ExtResource("318")]
 anchor_left = 0.5
 anchor_right = 0.5
 anchor_top = 0.13
@@ -123,7 +159,7 @@ offset_right = 208.661
 offset_top = -101.08
 offset_bottom = -43.0802
 pivot_offset = Vector2(32.5, 29.0)
-texture = ExtResource("314")
+texture = ExtResource("319")
 expand_mode = 1
 mouse_filter = 2
 

@@ -1,12 +1,12 @@
 [gd_scene load_steps=15 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_green_1.png.tres" id="241"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/exchange-gun-skin/exchange_skin_popup.png.tres" id="1785"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/exchange-gun-skin/exchange_skin_title_board.png.tres" id="1786"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-0-vn/exchange_skin_title.png.tres" id="1787"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/exchange-gun-skin/exchange_skin_reward_board.png.tres" id="1788"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/exchange-gun-skin/exchange_skin_line.png.tres" id="1789"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_green_1.png.tres" id="242"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/exchange-gun-skin/exchange_skin_popup.png.tres" id="1750"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/exchange-gun-skin/exchange_skin_title_board.png.tres" id="1751"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-0-vn/exchange_skin_title.png.tres" id="1752"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/exchange-gun-skin/exchange_skin_reward_board.png.tres" id="1753"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/exchange-gun-skin/exchange_skin_line.png.tres" id="1754"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
 font = ExtResource("9")
@@ -23,16 +23,32 @@ outline_size = 6
 outline_color = Color(0.5451, 0.16863, 0.90196, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
-texture = ExtResource("241")
+texture = ExtResource("242")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
-texture = ExtResource("241")
+texture = ExtResource("242")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5"]
-texture = ExtResource("241")
+texture = ExtResource("242")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6"]
-texture = ExtResource("241")
+texture = ExtResource("242")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="LabelSettings" id="LabelSettings_7"]
 font = ExtResource("9")
@@ -55,7 +71,7 @@ offset_right = 320
 offset_top = -504
 offset_bottom = 504
 pivot_offset = Vector2(320.0, 504.0)
-texture = ExtResource("1785")
+texture = ExtResource("1750")
 expand_mode = 1
 mouse_filter = 2
 
@@ -69,7 +85,7 @@ offset_right = 235
 offset_top = -114
 offset_bottom = 114
 pivot_offset = Vector2(235.0, 114.0)
-texture = ExtResource("1786")
+texture = ExtResource("1751")
 expand_mode = 1
 mouse_filter = 2
 
@@ -83,7 +99,7 @@ offset_right = 532.543
 offset_top = -269.856
 offset_bottom = 78.1439
 pivot_offset = Vector2(258.5, 174.0)
-texture = ExtResource("1787")
+texture = ExtResource("1752")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.5, 0.5)
@@ -137,7 +153,7 @@ offset_right = 192.5
 offset_top = -35
 offset_bottom = 35
 pivot_offset = Vector2(192.5, 35.0)
-texture = ExtResource("1788")
+texture = ExtResource("1753")
 expand_mode = 1
 mouse_filter = 2
 
@@ -170,7 +186,7 @@ offset_right = 209
 offset_top = -17.5
 offset_bottom = 17.5
 pivot_offset = Vector2(209.0, 17.5)
-texture = ExtResource("1789")
+texture = ExtResource("1754")
 expand_mode = 1
 mouse_filter = 2
 

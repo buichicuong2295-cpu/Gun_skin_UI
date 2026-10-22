@@ -1,24 +1,23 @@
-[gd_scene load_steps=26 format=3]
+[gd_scene load_steps=25 format=3]
 
-[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="21"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/endless-boss/equipment/EndlessBossGearItem.tscn" id="23"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/frame_1.png.tres" id="39"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/frame_2.png.tres" id="40"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/btn_green.png.tres" id="42"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/dynamic-update/background_endless_boss_evolve.png" id="50"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/evolve/pipe_fusion.png.tres" id="51"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/evolve/icon_plus.png.tres" id="52"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/evolve/icon_arrow.png.tres" id="53"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/evolve/tooltip_evolve_2.png.tres" id="54"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/endless-boss/equipment/EndlessBossStatItem6.tscn" id="55"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/evolve/frame_pin.png.tres" id="56"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/evolve/battery.png.tres" id="57"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/evolve/tooltip_evolve_1.png.tres" id="58"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/evolve/btn_yellow2.png.tres" id="59"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/evolve/iconb_back.png.tres" id="60"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/stat/tooltip.png.tres" id="61"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/endless-boss/equipment/EndlessBossEvolveSuccessPopup.tscn" id="62"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/endless-boss/equipment/EndlessBossEvolveFailPopup.tscn" id="63"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/endless-boss/equipment/EndlessBossGearItem.tscn" id="455"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/frame_1.png.tres" id="477"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/frame_2.png.tres" id="478"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/dynamic-update/background_endless_boss_evolve.png" id="491"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/evolve/pipe_fusion.png.tres" id="492"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/evolve/icon_plus.png.tres" id="493"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/evolve/icon_arrow.png.tres" id="494"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/evolve/tooltip_evolve_2.png.tres" id="495"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/endless-boss/equipment/EndlessBossStatItem6.tscn" id="496"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/evolve/frame_pin.png.tres" id="497"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/evolve/battery.png.tres" id="498"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/evolve/tooltip_evolve_1.png.tres" id="499"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/evolve/btn_yellow2.png.tres" id="500"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/evolve/iconb_back.png.tres" id="501"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/stat/tooltip.png.tres" id="502"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/endless-boss/equipment/EndlessBossEvolveSuccessPopup.tscn" id="503"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/endless-boss/equipment/EndlessBossEvolveFailPopup.tscn" id="504"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -27,7 +26,7 @@ bg_color = Color(1, 1, 1, 0)
 bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_3"]
-font = ExtResource("21")
+font = ExtResource("9")
 font_size = 22
 outline_size = 1
 outline_color = Color(0, 0, 0, 1)
@@ -36,7 +35,7 @@ shadow_color = Color(0, 0, 0, 1)
 shadow_offset = Vector2(0.0, 2.0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_4"]
-font = ExtResource("21")
+font = ExtResource("9")
 font_size = 28
 outline_size = 1
 outline_color = Color(0, 0, 0, 1)
@@ -45,7 +44,7 @@ shadow_color = Color(0, 0, 0, 1)
 shadow_offset = Vector2(0.0, 2.0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_5"]
-font = ExtResource("21")
+font = ExtResource("9")
 font_size = 28
 outline_size = 1
 outline_color = Color(0, 0, 0, 1)
@@ -54,7 +53,7 @@ shadow_color = Color(0, 0, 0, 1)
 shadow_offset = Vector2(0.0, 2.0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_6"]
-font = ExtResource("21")
+font = ExtResource("9")
 font_size = 24
 font_color = Color(0.66667, 0.66667, 0.65882, 1)
 
@@ -73,7 +72,7 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(320.512, 571.97595)
-texture = ExtResource("50")
+texture = ExtResource("491")
 expand_mode = 1
 mouse_filter = 2
 
@@ -113,7 +112,7 @@ offset_right = 196.5
 offset_top = -157
 offset_bottom = 157
 pivot_offset = Vector2(196.5, 157.0)
-texture = ExtResource("51")
+texture = ExtResource("492")
 expand_mode = 1
 mouse_filter = 2
 
@@ -127,7 +126,7 @@ offset_right = 163
 offset_top = -94.5
 offset_bottom = -55.5
 pivot_offset = Vector2(20.0, 19.5)
-texture = ExtResource("52")
+texture = ExtResource("493")
 expand_mode = 1
 mouse_filter = 2
 
@@ -141,7 +140,7 @@ offset_right = 293
 offset_top = -94.5
 offset_bottom = -55.5
 pivot_offset = Vector2(20.0, 19.5)
-texture = ExtResource("52")
+texture = ExtResource("493")
 expand_mode = 1
 mouse_filter = 2
 
@@ -155,11 +154,11 @@ offset_right = 103
 offset_top = -167
 offset_bottom = -109
 pivot_offset = Vector2(26.0, 29.0)
-texture = ExtResource("53")
+texture = ExtResource("494")
 expand_mode = 1
 mouse_filter = 2
 
-[node name="_chosenGearItem1" parent="_root/_layoutMain/_imgPipe" instance=ExtResource("23")]
+[node name="_chosenGearItem1" parent="_root/_layoutMain/_imgPipe" instance=ExtResource("455")]
 anchor_left = 0
 anchor_right = 0
 anchor_top = 1
@@ -171,7 +170,7 @@ offset_bottom = -58
 mouse_filter = 2
 scale = Vector2(0.78, 0.78)
 
-[node name="_chosenGearItem2" parent="_root/_layoutMain/_imgPipe" instance=ExtResource("23")]
+[node name="_chosenGearItem2" parent="_root/_layoutMain/_imgPipe" instance=ExtResource("455")]
 anchor_left = 0
 anchor_right = 0
 anchor_top = 1
@@ -183,7 +182,7 @@ offset_bottom = -58
 mouse_filter = 2
 scale = Vector2(0.78, 0.78)
 
-[node name="_chosenGearItem3" parent="_root/_layoutMain/_imgPipe" instance=ExtResource("23")]
+[node name="_chosenGearItem3" parent="_root/_layoutMain/_imgPipe" instance=ExtResource("455")]
 anchor_left = 0
 anchor_right = 0
 anchor_top = 1
@@ -195,7 +194,7 @@ offset_bottom = -58
 mouse_filter = 2
 scale = Vector2(0.78, 0.78)
 
-[node name="_resultGearItem" parent="_root/_layoutMain/_imgPipe" instance=ExtResource("23")]
+[node name="_resultGearItem" parent="_root/_layoutMain/_imgPipe" instance=ExtResource("455")]
 anchor_left = 0
 anchor_right = 0
 anchor_top = 1
@@ -217,14 +216,14 @@ offset_right = 488.5
 offset_top = -304.5
 offset_bottom = -165.5
 pivot_offset = Vector2(0.0, 69.5)
-texture = ExtResource("54")
+texture = ExtResource("495")
 patch_margin_left = 13
 patch_margin_right = 13
 patch_margin_top = 12
 patch_margin_bottom = 12
 mouse_filter = 2
 
-[node name="_statItemMaxLevel" parent="_root/_layoutMain/_imgPipe/_imgResultTooltip" instance=ExtResource("55")]
+[node name="_statItemMaxLevel" parent="_root/_layoutMain/_imgPipe/_imgResultTooltip" instance=ExtResource("496")]
 anchor_left = 0.52
 anchor_right = 0.52
 anchor_top = 0.22
@@ -235,7 +234,7 @@ offset_top = -0
 offset_bottom = -0
 mouse_filter = 2
 
-[node name="_statItem1" parent="_root/_layoutMain/_imgPipe/_imgResultTooltip" instance=ExtResource("55")]
+[node name="_statItem1" parent="_root/_layoutMain/_imgPipe/_imgResultTooltip" instance=ExtResource("496")]
 anchor_left = 0.52
 anchor_right = 0.52
 anchor_top = 0.47
@@ -246,7 +245,7 @@ offset_top = -0
 offset_bottom = -0
 mouse_filter = 2
 
-[node name="_statItem2" parent="_root/_layoutMain/_imgPipe/_imgResultTooltip" instance=ExtResource("55")]
+[node name="_statItem2" parent="_root/_layoutMain/_imgPipe/_imgResultTooltip" instance=ExtResource("496")]
 anchor_left = 0.52
 anchor_right = 0.52
 anchor_top = 0.72
@@ -267,7 +266,7 @@ offset_right = 79
 offset_top = -17
 offset_bottom = 17
 pivot_offset = Vector2(79.0, 17.0)
-texture = ExtResource("56")
+texture = ExtResource("497")
 expand_mode = 1
 mouse_filter = 2
 
@@ -281,7 +280,7 @@ offset_right = 22
 offset_top = -8.5
 offset_bottom = 8.5
 pivot_offset = Vector2(22.0, 8.5)
-texture = ExtResource("57")
+texture = ExtResource("498")
 patch_margin_left = 10
 patch_margin_right = 10
 patch_margin_top = 5
@@ -298,7 +297,7 @@ offset_right = 22
 offset_top = -8.5
 offset_bottom = 8.5
 pivot_offset = Vector2(22.0, 8.5)
-texture = ExtResource("57")
+texture = ExtResource("498")
 patch_margin_left = 10
 patch_margin_right = 10
 patch_margin_top = 5
@@ -315,7 +314,7 @@ offset_right = 22
 offset_top = -8.5
 offset_bottom = 8.5
 pivot_offset = Vector2(22.0, 8.5)
-texture = ExtResource("57")
+texture = ExtResource("498")
 patch_margin_left = 10
 patch_margin_right = 10
 patch_margin_top = 5
@@ -332,7 +331,7 @@ offset_right = 115
 offset_top = -31.5
 offset_bottom = 31.5
 pivot_offset = Vector2(115.0, 31.5)
-texture = ExtResource("58")
+texture = ExtResource("499")
 patch_margin_left = 10
 patch_margin_right = 10
 patch_margin_top = 10
@@ -371,7 +370,7 @@ offset_right = 79.5
 offset_top = -30
 offset_bottom = 30
 pivot_offset = Vector2(79.5, 30.0)
-texture = ExtResource("59")
+texture = ExtResource("500")
 expand_mode = 1
 mouse_filter = 2
 visible = false
@@ -405,7 +404,7 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(320.0, 580.0416)
-texture = ExtResource("39")
+texture = ExtResource("477")
 patch_margin_left = 12
 patch_margin_right = 12
 patch_margin_top = 18
@@ -422,7 +421,7 @@ offset_right = 0
 offset_top = -485
 offset_bottom = -0
 pivot_offset = Vector2(308.992, 485.0)
-texture = ExtResource("40")
+texture = ExtResource("478")
 patch_margin_left = 40
 patch_margin_right = 40
 patch_margin_top = 127
@@ -454,11 +453,11 @@ offset_right = 36.5
 offset_top = 21.7037
 offset_bottom = 82.7037
 pivot_offset = Vector2(36.5, 30.5)
-texture = ExtResource("60")
+texture = ExtResource("501")
 expand_mode = 1
 mouse_filter = 2
 
-[node name="_imgBtnQuickMerge" type="TextureRect" parent="_root/_layoutMain/_imgBgrGearItems"]
+[node name="_imgBtnQuickMerge" type="NinePatchRect" parent="_root/_layoutMain/_imgBgrGearItems"]
 anchor_left = 0.77
 anchor_right = 0.77
 anchor_top = 0
@@ -468,8 +467,11 @@ offset_right = 112
 offset_top = 21.304
 offset_bottom = 81.304
 pivot_offset = Vector2(112.0, 30.0)
-texture = ExtResource("42")
-expand_mode = 1
+texture = ExtResource("500")
+patch_margin_left = 64
+patch_margin_right = 64
+patch_margin_top = 28
+patch_margin_bottom = 28
 mouse_filter = 2
 
 [node name="_txtQuickMerge" type="Label" parent="_root/_layoutMain/_imgBgrGearItems/_imgBtnQuickMerge"]
@@ -501,7 +503,7 @@ offset_right = 140.5
 offset_top = -58
 offset_bottom = -0
 pivot_offset = Vector2(140.5, 58.0)
-texture = ExtResource("61")
+texture = ExtResource("502")
 expand_mode = 1
 mouse_filter = 2
 visible = false
@@ -525,7 +527,7 @@ grow_vertical = 2
 label_settings = SubResource("LabelSettings_6")
 mouse_filter = 2
 
-[node name="_successPopup" parent="_root" instance=ExtResource("62")]
+[node name="_successPopup" parent="_root" instance=ExtResource("503")]
 anchor_left = 0
 anchor_right = 0
 anchor_top = 1
@@ -538,7 +540,7 @@ pivot_offset = Vector2(0.0, 1136.0)
 mouse_filter = 2
 visible = false
 
-[node name="_failPopup" parent="_root" instance=ExtResource("63")]
+[node name="_failPopup" parent="_root" instance=ExtResource("504")]
 anchor_left = 0
 anchor_right = 0
 anchor_top = 1

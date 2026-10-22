@@ -1,50 +1,82 @@
 [gd_scene load_steps=32 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_green.png.tres" id="1"]
-[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_orange.png.tres" id="106"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/btn_inventory.png.tres" id="238"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/card_collection_bg_gift.png.tres" id="277"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/card_collection_item_gold_pack.png.tres" id="282"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/change_arrow.png.tres" id="283"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/card_collection_title_noc.png.tres" id="303"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/card-collection/main/CCAlbum.tscn" id="304"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/btn_inventory.png.tres" id="239"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/card_collection_bg_gift.png.tres" id="282"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/card_collection_item_gold_pack.png.tres" id="287"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/change_arrow.png.tres" id="288"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/card_collection_title_noc.png.tres" id="308"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/card-collection/main/CCAlbum.tscn" id="309"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2"]
-texture = ExtResource("238")
+texture = ExtResource("239")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
-texture = ExtResource("238")
+texture = ExtResource("239")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
-texture = ExtResource("238")
+texture = ExtResource("239")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5"]
-texture = ExtResource("238")
+texture = ExtResource("239")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6"]
 texture = ExtResource("106")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7"]
 texture = ExtResource("106")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8"]
 texture = ExtResource("106")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_9"]
 texture = ExtResource("106")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="LabelSettings" id="LabelSettings_10"]
-font = ExtResource("9")
+font = ExtResource("2")
 font_size = 32
 font_color = Color(0.55294, 0.043137, 0.043137, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_11"]
-font = ExtResource("9")
+font = ExtResource("2")
 font_size = 30
 outline_size = 9
 outline_color = Color(0, 0, 0, 1)
@@ -78,16 +110,32 @@ shadow_color = Color(0, 0.50196, 0, 1)
 shadow_offset = Vector2(0.0, 1.0)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_16"]
-texture = ExtResource("238")
+texture = ExtResource("239")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_17"]
-texture = ExtResource("238")
+texture = ExtResource("239")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_18"]
-texture = ExtResource("238")
+texture = ExtResource("239")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_19"]
-texture = ExtResource("238")
+texture = ExtResource("239")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="Animation" id="Anim_0"]
 resource_name = "default"
@@ -547,7 +595,7 @@ offset_right = 219
 offset_top = -128.5
 offset_bottom = 128.5
 pivot_offset = Vector2(219.0, 128.5)
-texture = ExtResource("303")
+texture = ExtResource("308")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.001, 0.95)
@@ -571,7 +619,7 @@ grow_vertical = 2
 label_settings = SubResource("LabelSettings_12")
 mouse_filter = 2
 
-[node name="_albumWidget" parent="_layout" instance=ExtResource("304")]
+[node name="_albumWidget" parent="_layout" instance=ExtResource("309")]
 anchor_left = 0.5
 anchor_right = 0.5
 anchor_top = 0.544
@@ -593,7 +641,7 @@ offset_right = 221.5
 offset_top = -70.5
 offset_bottom = 70.5
 pivot_offset = Vector2(221.5, 70.5)
-texture = ExtResource("277")
+texture = ExtResource("282")
 expand_mode = 1
 modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
@@ -609,7 +657,7 @@ offset_right = 455.465
 offset_top = -163.114
 offset_bottom = -89.1137
 pivot_offset = Vector2(33.5, 37.0)
-texture = ExtResource("283")
+texture = ExtResource("288")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.7, 0.7)
@@ -624,7 +672,7 @@ offset_right = 194.319
 offset_top = -56.5
 offset_bottom = 56.5
 pivot_offset = Vector2(78.0, 56.5)
-texture = ExtResource("282")
+texture = ExtResource("287")
 expand_mode = 1
 mouse_filter = 2
 

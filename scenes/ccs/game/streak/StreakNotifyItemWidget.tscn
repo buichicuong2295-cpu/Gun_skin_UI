@@ -1,7 +1,9 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/map-saga/frame_quest.png.tres" id="3108"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/streak/streak/frame_quest.png.tres" id="3160"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/streak/streak/frame_quest2.png.tres" id="3161"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/streak/streak/icon_check.png.tres" id="3196"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -49,7 +51,11 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(222.5, 57.5)
-texture = ExtResource("3108")
+texture = ExtResource("3160")
+patch_margin_left = 33
+patch_margin_right = 33
+patch_margin_top = 20
+patch_margin_bottom = 25
 mouse_filter = 2
 
 [node name="_layoutIcon" type="Panel" parent="_layoutRoot"]
@@ -75,7 +81,11 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(40.0, 40.0)
-self_modulate = Color(1, 1, 1, 0)
+texture = ExtResource("3161")
+patch_margin_left = 19
+patch_margin_right = 19
+patch_margin_top = 19
+patch_margin_bottom = 19
 mouse_filter = 2
 
 [node name="_imgStreakIcon" type="NinePatchRect" parent="_layoutRoot/_layoutIcon"]
@@ -88,7 +98,11 @@ offset_right = 28
 offset_top = -29.5
 offset_bottom = 29.5
 pivot_offset = Vector2(28.0, 29.5)
-self_modulate = Color(1, 1, 1, 0)
+texture = ExtResource("3196")
+patch_margin_left = 19
+patch_margin_right = 19
+patch_margin_top = 19
+patch_margin_bottom = 19
 mouse_filter = 2
 
 [node name="_txtStreakValue" type="Label" parent="_layoutRoot/_layoutIcon"]

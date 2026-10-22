@@ -3,25 +3,41 @@
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_clock.png.tres" id="8"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/common_reddot.png.tres" id="331"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_lock.png.tres" id="841"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/stamp_red.png.tres" id="2407"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/ui_pannel_capsule_big.png.tres" id="2410"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-2-vn/new_2.png.tres" id="2411"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/ui_frame_time_brown.png.tres" id="2412"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/ui_btn_square_01.png.tres" id="2413"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/common_reddot.png.tres" id="336"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_lock.png.tres" id="1164"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/stamp_red.png.tres" id="2401"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/ui_pannel_capsule_big.png.tres" id="2404"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-1-vn/new_2.png.tres" id="2405"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/ui_frame_time_brown.png.tres" id="2406"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/ui_btn_square_01.png.tres" id="2407"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1"]
-texture = ExtResource("2413")
+texture = ExtResource("2407")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2"]
-texture = ExtResource("2413")
+texture = ExtResource("2407")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
-texture = ExtResource("2413")
+texture = ExtResource("2407")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
-texture = ExtResource("2413")
+texture = ExtResource("2407")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="LabelSettings" id="LabelSettings_5"]
 font = ExtResource("2")
@@ -196,7 +212,11 @@ offset_right = 0
 offset_top = -17.5
 offset_bottom = 17.5
 pivot_offset = Vector2(75.0, 17.5)
-texture = ExtResource("2410")
+texture = ExtResource("2404")
+patch_margin_left = 38
+patch_margin_right = 37
+patch_margin_top = 18
+patch_margin_bottom = 17
 mouse_filter = 2
 
 [node name="_textLifeTime" type="Label" parent="_btnItem/_frameLifeTime"]
@@ -227,7 +247,7 @@ offset_right = 15.5
 offset_top = -15.5
 offset_bottom = 15.5
 pivot_offset = Vector2(15.5, 15.5)
-texture = ExtResource("331")
+texture = ExtResource("336")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.7, 0.7)
@@ -242,7 +262,7 @@ offset_right = 50.8822
 offset_top = -26.7293
 offset_bottom = 26.7293
 pivot_offset = Vector2(0.0, 26.72925)
-texture = ExtResource("2411")
+texture = ExtResource("2405")
 expand_mode = 1
 mouse_filter = 2
 
@@ -256,7 +276,7 @@ offset_right = 145.836
 offset_top = -173.338
 offset_bottom = -99.3378
 pivot_offset = Vector2(35.0, 37.0)
-texture = ExtResource("2407")
+texture = ExtResource("2401")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.75, 0.75)
@@ -291,7 +311,7 @@ offset_right = 117.997
 offset_top = -223.188
 offset_bottom = -201.188
 pivot_offset = Vector2(52.5, 11.0)
-texture = ExtResource("2412")
+texture = ExtResource("2406")
 expand_mode = 1
 modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
@@ -370,6 +390,6 @@ offset_right = 32.5
 offset_top = -79
 offset_bottom = -5
 pivot_offset = Vector2(32.5, 37.0)
-texture = ExtResource("841")
+texture = ExtResource("1164")
 expand_mode = 1
 mouse_filter = 2

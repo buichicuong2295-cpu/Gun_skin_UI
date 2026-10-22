@@ -1,8 +1,8 @@
 [gd_scene load_steps=5 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-fall/fruit_icon_20802.png.tres" id="1044"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-common/e16_fruit_amount_bg.png.tres" id="1200"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-black-friday/fruit_icon_20802.png.tres" id="919"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-black-friday/e16_fruit_amount_bg.png.tres" id="1068"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
 font = ExtResource("9")
@@ -24,7 +24,11 @@ offset_right = 40
 offset_top = -21.2175
 offset_bottom = 18.7825
 pivot_offset = Vector2(40.0, 20.0)
-texture = ExtResource("1200")
+texture = ExtResource("1068")
+patch_margin_left = 38
+patch_margin_right = 28
+patch_margin_top = 13
+patch_margin_bottom = 13
 mouse_filter = 2
 
 [node name="_imgFruit" type="TextureRect" parent="_imgBg"]
@@ -37,7 +41,7 @@ offset_right = 54
 offset_top = -49
 offset_bottom = 49
 pivot_offset = Vector2(54.0, 49.0)
-texture = ExtResource("1044")
+texture = ExtResource("919")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.45, 0.45)

@@ -1,4 +1,4 @@
-## FbsEnum — GENERATED from client_master tools/protocol @ 093e7a9f (flatbuffers .fbs enums). Do not edit.
+## FbsEnum — GENERATED from client_master tools/protocol @ 34c8a2d5 (flatbuffers .fbs enums). Do not edit.
 ## Usage: ica.protocol.common.ErrorCode.Success -> FbsEnum.common.ErrorCode.Success
 ## Regenerate: node tools/pipeline/gen_fbs_schema.js
 class_name FbsEnum

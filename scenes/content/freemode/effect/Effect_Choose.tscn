@@ -1,8 +1,8 @@
 [gd_scene load_steps=7 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/freemode/frames/board-dragon-1/Earth_Aura_Choose.png.tres" id="1911"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/freemode/frames/board-dragon-2/Aura_Light.png.tres" id="1912"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/freemode/frames/board-dragon-1/Earth_Aura_Choose.png.tres" id="1879"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/freemode/frames/board-dragon-2/Aura_Light.png.tres" id="1880"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
 font = ExtResource("2")
@@ -227,22 +227,22 @@ offset_right = 0
 offset_bottom = 0
 
 [node name="_aura_1" type="Sprite2D" parent="."]
-texture = ExtResource("1911")
+texture = ExtResource("1879")
 scale = Vector2(1.0167, 1.0167)
 
 [node name="_aura_2" type="Sprite2D" parent="."]
-texture = ExtResource("1911")
+texture = ExtResource("1879")
 modulate = Color(1, 1, 1, 0.85882)
 scale = Vector2(1.05, 1.05)
 
 [node name="_aura_light_1" type="Sprite2D" parent="."]
 position = Vector2(0, -0.0001)
-texture = ExtResource("1912")
+texture = ExtResource("1880")
 modulate = Color(1, 1, 0.41569, 0.33333)
 scale = Vector2(1.1618, 1.1618)
 
 [node name="_aura_light_2" type="Sprite2D" parent="."]
-texture = ExtResource("1912")
+texture = ExtResource("1880")
 modulate = Color(1, 1, 0, 0.33333)
 scale = Vector2(1.1618, 1.1618)
 

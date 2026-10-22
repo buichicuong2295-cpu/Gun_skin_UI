@@ -1,0 +1,77 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event36-0/event36_btn_2.png.tres" id="1640"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event36-0/event36_icon_down.png.tres" id="1641"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1"]
+font = ExtResource("9")
+font_size = 28
+font_color = Color(1, 0.98039, 0.36078, 1)
+outline_size = 6
+outline_color = Color(0.51765, 0.15294, 0.047059, 1)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_imgPlay" type="TextureRect" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -76.5
+offset_right = 76.5
+offset_top = -46.5
+offset_bottom = 46.5
+pivot_offset = Vector2(76.5, 46.5)
+texture = ExtResource("1640")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtPlay" type="Label" parent="_imgPlay"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.2688
+anchor_bottom = 0.2688
+offset_left = -82.5
+offset_right = 82.5
+offset_top = -21.5
+offset_bottom = 21.5
+pivot_offset = Vector2(82.5, 21.5)
+text = "txt_dive_now"
+metadata/localize_key = true
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_1")
+mouse_filter = 2
+
+[node name="_imgPlayIcon" type="TextureRect" parent="_imgPlay"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -12
+offset_right = 12
+offset_top = -12.5
+offset_bottom = 12.5
+pivot_offset = Vector2(12.0, 12.5)
+texture = ExtResource("1641")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_btn" type="Button" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -78.6265
+offset_right = 78.6265
+offset_top = -48.7261
+offset_bottom = 48.7261
+pivot_offset = Vector2(78.62655, 48.7261)
+mouse_filter = 0

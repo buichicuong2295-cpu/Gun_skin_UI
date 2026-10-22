@@ -1,13 +1,13 @@
 [gd_scene load_steps=12 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/blind-box/blind_box_step_1.png.tres" id="207"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/blind-box/blind_box_step_2.png.tres" id="216"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/blind-box/blind_box_step_white_1.png.tres" id="217"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/blind-box/blind_box_step_3.png.tres" id="218"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/blind-box/blind_box_step_white_2.png.tres" id="219"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/blind-box/blind_box_step_white_3.png.tres" id="220"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/blind-box/blind_box_star.png.tres" id="221"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/blind-box/blind_box_step_1.png.tres" id="208"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/blind-box/blind_box_step_2.png.tres" id="217"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/blind-box/blind_box_step_white_1.png.tres" id="218"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/blind-box/blind_box_step_3.png.tres" id="219"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/blind-box/blind_box_step_white_2.png.tres" id="220"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/blind-box/blind_box_step_white_3.png.tres" id="221"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/blind-box/blind_box_star.png.tres" id="222"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
 font = ExtResource("9")
@@ -640,11 +640,10 @@ offset_right = 0
 offset_bottom = 0
 
 [node name="step_1_1" type="Sprite2D" parent="."]
-position = Vector2(-0.0001, -290.5)
+position = Vector2(-0.0001, 69.501)
 offset = Vector2(0, -99.5)
-texture = ExtResource("207")
+texture = ExtResource("208")
 modulate = Color(1, 1, 1, 0)
-scale = Vector2(0.8, 1.2)
 
 [node name="_txtAmount" type="Label" parent="step_1_1"]
 anchor_left = 0
@@ -667,41 +666,41 @@ mouse_filter = 2
 [node name="step_2_2" type="Sprite2D" parent="."]
 position = Vector2(0.8588, 69.5)
 offset = Vector2(0, -100)
-texture = ExtResource("216")
+texture = ExtResource("217")
 modulate = Color(1, 1, 1, 0)
 
 [node name="step_2_Light_3" type="Sprite2D" parent="step_2_2"]
-position = Vector2(-5.109, -139.44)
+position = Vector2(-7.109, -137.44)
 offset = Vector2(40, -54)
-texture = ExtResource("217")
+texture = ExtResource("218")
+modulate = Color(1, 1, 1, 0)
+scale = Vector2(1.4, 1.4)
 
 [node name="step_3_4" type="Sprite2D" parent="."]
 position = Vector2(0.0002, 69.5)
 offset = Vector2(0, -105.5)
-texture = ExtResource("218")
-modulate = Color(1, 1, 1, 0)
+texture = ExtResource("219")
 
 [node name="step_3_light_5" type="Sprite2D" parent="step_3_4"]
 position = Vector2(10.84, -131.85)
-texture = ExtResource("219")
-modulate = Color(1, 1, 1, 0)
+texture = ExtResource("220")
+scale = Vector2(1.3782, 1.3782)
 
 [node name="step_3_White_6" type="Sprite2D" parent="step_3_4"]
 position = Vector2(-0.36, -104.59)
-texture = ExtResource("220")
+texture = ExtResource("221")
 modulate = Color(1, 1, 1, 0)
 
 [node name="Star_7" type="Sprite2D" parent="."]
-position = Vector2(12.291, -45.637)
-texture = ExtResource("221")
-modulate = Color(1, 1, 1, 0)
-scale = Vector2(0.1, 0.1)
+position = Vector2(-110.2, -157.36)
+texture = ExtResource("222")
+rotation = -0.7999419911402501
 
 [node name="Star_7_0" type="Sprite2D" parent="."]
-position = Vector2(12.291, -45.637)
-texture = ExtResource("221")
-modulate = Color(1, 1, 1, 0)
-scale = Vector2(0.1, 0.1)
+position = Vector2(71.228, -198.28)
+texture = ExtResource("222")
+scale = Vector2(0.5, 0.5)
+rotation = -1.0284980924155003
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {

@@ -1,21 +1,21 @@
-[gd_scene load_steps=35 format=3]
+[gd_scene load_steps=36 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_clock.png.tres" id="8"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-tet/e16_board_tet.png.tres" id="1171"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-tet/e16_frame_item_5.png.tres" id="1172"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-tet/e16_bottom_bar.png.tres" id="1173"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-fall/e16_ui_frame_time.png.tres" id="1174"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-fall/e16_shadow.png.tres" id="1175"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-tet/e16_top_bar.png.tres" id="1176"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-tet/e16_string_2.png.tres" id="1177"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-tet/e16_string_1.png.tres" id="1178"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-fall/e16_btn_close.png.tres" id="1179"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-fall/e16_btn_info.png.tres" id="1180"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-tet/e16_title_bg.png.tres" id="1181"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-e16-vn/txt_mua_trai_chin_1.png.tres" id="1182"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_tet.png.tres" id="1183"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-tet/e16_board_tet.png.tres" id="1039"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-tet/e16_frame_item_5.png.tres" id="1040"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-tet/e16_bottom_bar.png.tres" id="1041"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-black-friday/e16_ui_frame_time.png.tres" id="1042"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-black-friday/e16_shadow.png.tres" id="1043"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-tet/e16_top_bar.png.tres" id="1044"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-tet/e16_string_2.png.tres" id="1045"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-tet/e16_string_1.png.tres" id="1046"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-black-friday/e16_btn_close.png.tres" id="1047"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-black-friday/e16_btn_info.png.tres" id="1048"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-tet/e16_title_bg.png.tres" id="1049"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-e16-vn/txt_mua_trai_chin_1.png.tres" id="1050"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_tet.png.tres" id="1051"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -36,33 +36,63 @@ font_color = Color(0.96863, 0.76471, 0.35294, 1)
 bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6"]
-texture = ExtResource("1179")
+texture = ExtResource("1047")
+texture_margin_left = 15.0
+texture_margin_right = 17.0
+texture_margin_top = 8.0
+texture_margin_bottom = 59.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7"]
-texture = ExtResource("1179")
+texture = ExtResource("1047")
+texture_margin_left = 15.0
+texture_margin_right = 17.0
+texture_margin_top = 8.0
+texture_margin_bottom = 59.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8"]
-texture = ExtResource("1179")
+texture = ExtResource("1047")
+texture_margin_left = 15.0
+texture_margin_right = 17.0
+texture_margin_top = 8.0
+texture_margin_bottom = 59.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_9"]
-texture = ExtResource("1179")
+texture = ExtResource("1047")
+texture_margin_left = 15.0
+texture_margin_right = 17.0
+texture_margin_top = 8.0
+texture_margin_bottom = 59.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_10"]
-texture = ExtResource("1180")
+texture = ExtResource("1048")
+texture_margin_left = 15.0
+texture_margin_right = 31.0
+texture_margin_top = 7.0
+texture_margin_bottom = 55.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_11"]
-texture = ExtResource("1180")
+texture = ExtResource("1048")
+texture_margin_left = 15.0
+texture_margin_right = 31.0
+texture_margin_top = 7.0
+texture_margin_bottom = 55.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_12"]
-texture = ExtResource("1180")
+texture = ExtResource("1048")
+texture_margin_left = 15.0
+texture_margin_right = 31.0
+texture_margin_top = 7.0
+texture_margin_bottom = 55.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_13"]
-texture = ExtResource("1180")
+texture = ExtResource("1048")
+texture_margin_left = 15.0
+texture_margin_right = 31.0
+texture_margin_top = 7.0
+texture_margin_bottom = 55.0
 
-[sub_resource type="LabelSettings" id="LabelSettings_14"]
-font = ExtResource("2")
-font_size = 25
-font_color = Color(0.42353, 0.16863, 0.047059, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_14"]
+bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_15"]
 font = ExtResource("2")
@@ -70,6 +100,11 @@ font_size = 25
 font_color = Color(0.42353, 0.16863, 0.047059, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_16"]
+font = ExtResource("2")
+font_size = 25
+font_color = Color(0.42353, 0.16863, 0.047059, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_17"]
 font = ExtResource("2")
 font_size = 25
 font_color = Color(0.42353, 0.16863, 0.047059, 1)
@@ -238,94 +273,46 @@ tracks/12/keys = {
 tracks/13/type = "value"
 tracks/13/imported = false
 tracks/13/enabled = true
-tracks/13/path = NodePath("_layoutPopup/_btnPay:modulate:a")
+tracks/13/path = NodePath("_layoutPopup/_pnlButtons:visible")
 tracks/13/interp = 1
 tracks/13/loop_wrap = true
 tracks/13/keys = {
-"times": PackedFloat32Array(0.50002, 0.70003),
+"times": PackedFloat32Array(0, 0.50002),
 "transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [0, 1]
+"update": 1,
+"values": [false, true]
 }
 tracks/14/type = "value"
 tracks/14/imported = false
 tracks/14/enabled = true
-tracks/14/path = NodePath("_layoutPopup/_btnPay:visible")
+tracks/14/path = NodePath("_layoutPopup/_pnlButtons:modulate:a")
 tracks/14/interp = 1
 tracks/14/loop_wrap = true
 tracks/14/keys = {
-"times": PackedFloat32Array(0, 0.50002),
+"times": PackedFloat32Array(0.50002, 0.70003),
 "transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [false, true]
+"update": 0,
+"values": [0, 1]
 }
 tracks/15/type = "value"
 tracks/15/imported = false
 tracks/15/enabled = true
-tracks/15/path = NodePath("_layoutPopup/_btnPlayNow:modulate:a")
+tracks/15/path = NodePath("_layoutPopup:scale")
 tracks/15/interp = 1
 tracks/15/loop_wrap = true
 tracks/15/keys = {
-"times": PackedFloat32Array(0.50002, 0.70003),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [0, 1]
-}
-tracks/16/type = "value"
-tracks/16/imported = false
-tracks/16/enabled = true
-tracks/16/path = NodePath("_layoutPopup/_btnPlayNow:visible")
-tracks/16/interp = 1
-tracks/16/loop_wrap = true
-tracks/16/keys = {
-"times": PackedFloat32Array(0, 0.50002),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [false, true]
-}
-tracks/17/type = "value"
-tracks/17/imported = false
-tracks/17/enabled = true
-tracks/17/path = NodePath("_layoutPopup/_btnRate:modulate:a")
-tracks/17/interp = 1
-tracks/17/loop_wrap = true
-tracks/17/keys = {
-"times": PackedFloat32Array(0.50002, 0.70003),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [0, 1]
-}
-tracks/18/type = "value"
-tracks/18/imported = false
-tracks/18/enabled = true
-tracks/18/path = NodePath("_layoutPopup/_btnRate:visible")
-tracks/18/interp = 1
-tracks/18/loop_wrap = true
-tracks/18/keys = {
-"times": PackedFloat32Array(0, 0.50002),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [false, true]
-}
-tracks/19/type = "value"
-tracks/19/imported = false
-tracks/19/enabled = true
-tracks/19/path = NodePath("_layoutPopup:scale")
-tracks/19/interp = 1
-tracks/19/loop_wrap = true
-tracks/19/keys = {
 "times": PackedFloat32Array(0.90004),
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Vector2(1, 1)]
 }
-tracks/20/type = "value"
-tracks/20/imported = false
-tracks/20/enabled = true
-tracks/20/path = NodePath("_layoutPopup:modulate:a")
-tracks/20/interp = 1
-tracks/20/loop_wrap = true
-tracks/20/keys = {
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("_layoutPopup:modulate:a")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
 "times": PackedFloat32Array(0.90004),
 "transitions": PackedFloat32Array(1),
 "update": 0,
@@ -496,94 +483,46 @@ tracks/12/keys = {
 tracks/13/type = "value"
 tracks/13/imported = false
 tracks/13/enabled = true
-tracks/13/path = NodePath("_layoutPopup/_btnPay:modulate:a")
+tracks/13/path = NodePath("_layoutPopup/_pnlButtons:visible")
 tracks/13/interp = 1
 tracks/13/loop_wrap = true
 tracks/13/keys = {
-"times": PackedFloat32Array(0.50002, 0.70003),
+"times": PackedFloat32Array(0, 0.50002),
 "transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [0, 1]
+"update": 1,
+"values": [false, true]
 }
 tracks/14/type = "value"
 tracks/14/imported = false
 tracks/14/enabled = true
-tracks/14/path = NodePath("_layoutPopup/_btnPay:visible")
+tracks/14/path = NodePath("_layoutPopup/_pnlButtons:modulate:a")
 tracks/14/interp = 1
 tracks/14/loop_wrap = true
 tracks/14/keys = {
-"times": PackedFloat32Array(0, 0.50002),
+"times": PackedFloat32Array(0.50002, 0.70003),
 "transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [false, true]
+"update": 0,
+"values": [0, 1]
 }
 tracks/15/type = "value"
 tracks/15/imported = false
 tracks/15/enabled = true
-tracks/15/path = NodePath("_layoutPopup/_btnPlayNow:modulate:a")
+tracks/15/path = NodePath("_layoutPopup:scale")
 tracks/15/interp = 1
 tracks/15/loop_wrap = true
 tracks/15/keys = {
-"times": PackedFloat32Array(0.50002, 0.70003),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [0, 1]
-}
-tracks/16/type = "value"
-tracks/16/imported = false
-tracks/16/enabled = true
-tracks/16/path = NodePath("_layoutPopup/_btnPlayNow:visible")
-tracks/16/interp = 1
-tracks/16/loop_wrap = true
-tracks/16/keys = {
-"times": PackedFloat32Array(0, 0.50002),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [false, true]
-}
-tracks/17/type = "value"
-tracks/17/imported = false
-tracks/17/enabled = true
-tracks/17/path = NodePath("_layoutPopup/_btnRate:modulate:a")
-tracks/17/interp = 1
-tracks/17/loop_wrap = true
-tracks/17/keys = {
-"times": PackedFloat32Array(0.50002, 0.70003),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [0, 1]
-}
-tracks/18/type = "value"
-tracks/18/imported = false
-tracks/18/enabled = true
-tracks/18/path = NodePath("_layoutPopup/_btnRate:visible")
-tracks/18/interp = 1
-tracks/18/loop_wrap = true
-tracks/18/keys = {
-"times": PackedFloat32Array(0, 0.50002),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [false, true]
-}
-tracks/19/type = "value"
-tracks/19/imported = false
-tracks/19/enabled = true
-tracks/19/path = NodePath("_layoutPopup:scale")
-tracks/19/interp = 1
-tracks/19/loop_wrap = true
-tracks/19/keys = {
 "times": PackedFloat32Array(0.90004),
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Vector2(1, 1)]
 }
-tracks/20/type = "value"
-tracks/20/imported = false
-tracks/20/enabled = true
-tracks/20/path = NodePath("_layoutPopup:modulate:a")
-tracks/20/interp = 1
-tracks/20/loop_wrap = true
-tracks/20/keys = {
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("_layoutPopup:modulate:a")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
 "times": PackedFloat32Array(0.90004),
 "transitions": PackedFloat32Array(1),
 "update": 0,
@@ -624,9 +563,12 @@ offset_right = 300
 offset_top = -385
 offset_bottom = 385
 pivot_offset = Vector2(300.0, 385.0)
-texture = ExtResource("1171")
+texture = ExtResource("1039")
+patch_margin_left = 52
+patch_margin_right = 52
+patch_margin_top = 52
+patch_margin_bottom = 52
 mouse_filter = 2
-scale = Vector2(1, 0.1)
 
 [node name="_imgTokenBg" type="NinePatchRect" parent="_layoutPopup"]
 anchor_left = 0
@@ -635,11 +577,14 @@ anchor_top = 1
 anchor_bottom = 1
 offset_left = 14.9542
 offset_right = 585.045
-offset_top = -777.687
-offset_bottom = -667.687
+offset_top = -692.77
+offset_bottom = -582.77
 pivot_offset = Vector2(285.0456, 0.0)
-texture = ExtResource("1172")
-modulate = Color(1, 1, 1, 0)
+texture = ExtResource("1040")
+patch_margin_left = 90
+patch_margin_right = 91
+patch_margin_top = 36
+patch_margin_bottom = 36
 mouse_filter = 2
 
 [node name="_layoutMyFruit" type="Panel" parent="_layoutPopup/_imgTokenBg"]
@@ -684,7 +629,7 @@ offset_right = 292.5
 offset_top = -560.729
 offset_bottom = -0
 pivot_offset = Vector2(292.5, 560.7286)
-modulate = Color(1, 1, 1, 0)
+modulate = Color(1, 1, 1, 0.94902)
 mouse_filter = 0
 
 [node name="_imgBottomBar" type="TextureRect" parent="_layoutPopup"]
@@ -692,31 +637,28 @@ anchor_left = 0
 anchor_right = 0
 anchor_top = 1
 anchor_bottom = 1
-offset_left = -25.2881
-offset_right = 612.712
-offset_top = -404.68
-offset_bottom = -246.68
+offset_left = -21.18
+offset_right = 616.82
+offset_top = -31.0583
+offset_bottom = 126.942
 pivot_offset = Vector2(319.0, 79.0)
-texture = ExtResource("1173")
+texture = ExtResource("1041")
 expand_mode = 1
 mouse_filter = 2
 
 [node name="_imgTimeBg" type="TextureRect" parent="_layoutPopup/_imgBottomBar"]
 anchor_left = 0.5
 anchor_right = 0.5
-anchor_top = 0.65
-anchor_bottom = 0.65
+anchor_top = 0.78
+anchor_bottom = 0.78
 offset_left = -81.5
 offset_right = 81.5
 offset_top = -17.5
 offset_bottom = 17.5
 pivot_offset = Vector2(81.5, 17.5)
-texture = ExtResource("1174")
+texture = ExtResource("1042")
 expand_mode = 1
-modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
-visible = false
-scale = Vector2(1.1, 1.1)
 
 [node name="_txtTime" type="Label" parent="_layoutPopup/_imgBottomBar/_imgTimeBg"]
 anchor_left = 0.52
@@ -761,21 +703,24 @@ offset_right = 0
 offset_top = -53
 offset_bottom = -0
 pivot_offset = Vector2(319.0, 53.0)
-texture = ExtResource("1175")
+texture = ExtResource("1043")
+patch_margin_left = 34
+patch_margin_top = 17
+patch_margin_bottom = 6
 modulate = Color(1, 1, 1, 0.6)
 mouse_filter = 2
 
 [node name="_imgTopBar" type="TextureRect" parent="_layoutPopup"]
 anchor_left = 0.5
 anchor_right = 0.5
-anchor_top = 0.3911
-anchor_bottom = 0.3911
+anchor_top = 0
+anchor_bottom = 0
 offset_left = -319
 offset_right = 319
 offset_top = -37.5
 offset_bottom = 37.5
 pivot_offset = Vector2(319.0, 37.5)
-texture = ExtResource("1176")
+texture = ExtResource("1044")
 expand_mode = 1
 mouse_filter = 2
 
@@ -789,9 +734,8 @@ offset_right = 52.8442
 offset_top = -76.189
 offset_bottom = 89.811
 pivot_offset = Vector2(23.3728, 0.0)
-texture = ExtResource("1177")
+texture = ExtResource("1045")
 expand_mode = 1
-modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
 
 [node name="_imgString2" type="TextureRect" parent="_layoutPopup/_imgTopBar"]
@@ -804,9 +748,8 @@ offset_right = 616.408
 offset_top = -76.339
 offset_bottom = 94.661
 pivot_offset = Vector2(9.296100000000001, 0.0)
-texture = ExtResource("1178")
+texture = ExtResource("1046")
 expand_mode = 1
-modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
 
 [node name="_layoutButtons" type="Panel" parent="_layoutPopup"]
@@ -820,7 +763,6 @@ offset_top = -50
 offset_bottom = 50
 pivot_offset = Vector2(320.0, 50.0)
 theme_override_styles/panel = SubResource("StyleBoxFlat_5")
-modulate = Color(1, 1, 1, 0)
 mouse_filter = 0
 
 [node name="_btnClose" type="Button" parent="_layoutPopup/_layoutButtons"]
@@ -865,11 +807,10 @@ offset_right = 274.061
 offset_top = -245.6
 offset_bottom = 61.4
 pivot_offset = Vector2(274.9392, 245.60000000000002)
-texture = ExtResource("1181")
+texture = ExtResource("1049")
 expand_mode = 1
-modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
-scale = Vector2(0.01, 0.01)
+scale = Vector2(1.0025, 1.0025)
 
 [node name="_imgTitle" type="TextureRect" parent="_layoutPopup/_imgTitleBg"]
 anchor_left = 0.5
@@ -881,30 +822,41 @@ offset_right = 223
 offset_top = -48
 offset_bottom = 48
 pivot_offset = Vector2(223.0, 48.0)
-texture = ExtResource("1182")
+texture = ExtResource("1050")
 expand_mode = 1
 mouse_filter = 2
 
-[node name="_btnPay" type="TextureButton" parent="_layoutPopup"]
-anchor_left = 0.2
-anchor_right = 0.2
+[node name="_pnlButtons" type="Panel" parent="_layoutPopup"]
+anchor_left = 0
+anchor_right = 1
 anchor_top = 1
 anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -25
+offset_bottom = 37
+pivot_offset = Vector2(300.0, 31.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_14")
+mouse_filter = 2
+
+[node name="_btnPay" type="TextureButton" parent="_layoutPopup/_pnlButtons"]
+anchor_left = 0.2
+anchor_right = 0.2
+anchor_top = 0.5
+anchor_bottom = 0.5
 offset_left = -90
 offset_right = 90
-offset_top = -21.5
-offset_bottom = 33.5
+offset_top = -27.5
+offset_bottom = 27.5
 pivot_offset = Vector2(90.0, 27.5)
-texture_normal = ExtResource("1183")
-texture_pressed = ExtResource("1183")
-texture_disabled = ExtResource("1183")
+texture_normal = ExtResource("1051")
+texture_pressed = ExtResource("1051")
+texture_disabled = ExtResource("1051")
 ignore_texture_size = true
 stretch_mode = 0
-modulate = Color(1, 1, 1, 0)
 mouse_filter = 0
-visible = false
 
-[node name="_txtPay" type="Label" parent="_layoutPopup/_btnPay"]
+[node name="_txtPay" type="Label" parent="_layoutPopup/_pnlButtons/_btnPay"]
 anchor_left = 0.44
 anchor_right = 0.44
 anchor_top = 0.43
@@ -919,29 +871,27 @@ horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_14")
+label_settings = SubResource("LabelSettings_15")
 mouse_filter = 2
 
-[node name="_btnPlayNow" type="TextureButton" parent="_layoutPopup"]
+[node name="_btnPlayNow" type="TextureButton" parent="_layoutPopup/_pnlButtons"]
 anchor_left = 0.5
 anchor_right = 0.5
-anchor_top = 1
-anchor_bottom = 1
+anchor_top = 0.5
+anchor_bottom = 0.5
 offset_left = -90
 offset_right = 90
-offset_top = -21.5
-offset_bottom = 33.5
+offset_top = -27.5
+offset_bottom = 27.5
 pivot_offset = Vector2(90.0, 27.5)
-texture_normal = ExtResource("1183")
-texture_pressed = ExtResource("1183")
-texture_disabled = ExtResource("1183")
+texture_normal = ExtResource("1051")
+texture_pressed = ExtResource("1051")
+texture_disabled = ExtResource("1051")
 ignore_texture_size = true
 stretch_mode = 0
-modulate = Color(1, 1, 1, 0)
 mouse_filter = 0
-visible = false
 
-[node name="_txtPlayNow" type="Label" parent="_layoutPopup/_btnPlayNow"]
+[node name="_txtPlayNow" type="Label" parent="_layoutPopup/_pnlButtons/_btnPlayNow"]
 anchor_left = 0.45
 anchor_right = 0.45
 anchor_top = 0.43
@@ -956,29 +906,27 @@ horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_15")
+label_settings = SubResource("LabelSettings_16")
 mouse_filter = 2
 
-[node name="_btnRate" type="TextureButton" parent="_layoutPopup"]
+[node name="_btnRate" type="TextureButton" parent="_layoutPopup/_pnlButtons"]
 anchor_left = 0.8
 anchor_right = 0.8
-anchor_top = 1
-anchor_bottom = 1
+anchor_top = 0.5
+anchor_bottom = 0.5
 offset_left = -90
 offset_right = 90
-offset_top = -21.5
-offset_bottom = 33.5
+offset_top = -27.5
+offset_bottom = 27.5
 pivot_offset = Vector2(90.0, 27.5)
-texture_normal = ExtResource("1183")
-texture_pressed = ExtResource("1183")
-texture_disabled = ExtResource("1183")
+texture_normal = ExtResource("1051")
+texture_pressed = ExtResource("1051")
+texture_disabled = ExtResource("1051")
 ignore_texture_size = true
 stretch_mode = 0
-modulate = Color(1, 1, 1, 0)
 mouse_filter = 0
-visible = false
 
-[node name="_txtRate" type="Label" parent="_layoutPopup/_btnRate"]
+[node name="_txtRate" type="Label" parent="_layoutPopup/_pnlButtons/_btnRate"]
 anchor_left = 0.45
 anchor_right = 0.45
 anchor_top = 0.43
@@ -993,7 +941,18 @@ horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_16")
+label_settings = SubResource("LabelSettings_17")
+mouse_filter = 2
+
+[node name="_nodeBasketLimit" type="Control" parent="_layoutPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = 52.4
+offset_bottom = 52.4
 mouse_filter = 2
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]

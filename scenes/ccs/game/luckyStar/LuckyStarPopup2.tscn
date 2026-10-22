@@ -3,16 +3,16 @@
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_green.png.tres" id="1"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_orange.png.tres" id="106"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/gun-n-bullet/new_gun_11.png.tres" id="769"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/icon_refresh.png.tres" id="903"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/common_diamond.png.tres" id="912"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/Icon_Coc.png.tres" id="2337"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/NgoiSaoHyVong_Board2.png" id="2344"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/frame_circle.png.tres" id="2345"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/super_mode/Gun_Buff_1_1.png.tres" id="2346"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/frame_time_2.png.tres" id="2347"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-1-vn/NgoisaohyVong2.png.tres" id="2348"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_close_2.png.tres" id="2349"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/gun-n-bullet/new_gun_11.png.tres" id="845"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/common_diamond.png.tres" id="887"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/Icon_Coc.png.tres" id="2328"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/icon_refresh.png.tres" id="2335"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/NgoiSaoHyVong_Board2.png" id="2336"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/frame_circle.png.tres" id="2337"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/super_mode/Gun_Buff_1_1.png.tres" id="2338"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/frame_time_2.png.tres" id="2339"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-0-vn/NgoisaohyVong2.png.tres" id="2340"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_close_2.png.tres" id="2341"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -79,16 +79,32 @@ shadow_color = Color(1, 1, 1, 1)
 shadow_offset = Vector2(0.0, 1.0)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_14"]
-texture = ExtResource("2349")
+texture = ExtResource("2341")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_15"]
-texture = ExtResource("2349")
+texture = ExtResource("2341")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_16"]
-texture = ExtResource("2349")
+texture = ExtResource("2341")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_17"]
-texture = ExtResource("2349")
+texture = ExtResource("2341")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [node name="Layer" type="Control"]
 offset_right = 640
@@ -118,7 +134,7 @@ offset_right = 302.5
 offset_top = -486.5
 offset_bottom = 486.5
 pivot_offset = Vector2(302.5, 486.5)
-texture = ExtResource("2344")
+texture = ExtResource("2336")
 expand_mode = 1
 mouse_filter = 2
 
@@ -145,7 +161,7 @@ offset_right = 165
 offset_top = -58.5
 offset_bottom = 58.5
 pivot_offset = Vector2(0.0, 58.5)
-texture = ExtResource("2345")
+texture = ExtResource("2337")
 expand_mode = 1
 mouse_filter = 2
 
@@ -172,7 +188,7 @@ offset_right = 64
 offset_top = -53
 offset_bottom = 53
 pivot_offset = Vector2(64.0, 53.0)
-texture = ExtResource("2337")
+texture = ExtResource("2328")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.9, 0.9)
@@ -202,7 +218,7 @@ offset_right = 125
 offset_top = -61.5
 offset_bottom = 61.5
 pivot_offset = Vector2(0.0, 61.5)
-texture = ExtResource("769")
+texture = ExtResource("845")
 expand_mode = 1
 mouse_filter = 2
 
@@ -216,7 +232,7 @@ offset_right = 360
 offset_top = -108
 offset_bottom = 108
 pivot_offset = Vector2(0.0, 108.0)
-texture = ExtResource("2346")
+texture = ExtResource("2338")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.95, 0.95)
@@ -296,7 +312,11 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(103.0, 20.5)
-texture = ExtResource("2347")
+texture = ExtResource("2339")
+patch_margin_left = 64
+patch_margin_right = 64
+patch_margin_top = 13
+patch_margin_bottom = 13
 mouse_filter = 2
 
 [node name="_txtTime" type="Label" parent="_layoutRoot/_layoutContent/_layoutDuration"]
@@ -346,7 +366,7 @@ offset_right = 180.5
 offset_top = -114.5
 offset_bottom = 114.5
 pivot_offset = Vector2(180.5, 114.5)
-texture = ExtResource("2348")
+texture = ExtResource("2340")
 expand_mode = 1
 mouse_filter = 2
 
@@ -434,7 +454,7 @@ offset_right = 16.11
 offset_top = -16.42
 offset_bottom = 16.42
 pivot_offset = Vector2(16.11, 16.42)
-texture = ExtResource("903")
+texture = ExtResource("2335")
 expand_mode = 1
 mouse_filter = 2
 
@@ -448,7 +468,7 @@ offset_right = 22.48
 offset_top = -9.305
 offset_bottom = 9.305
 pivot_offset = Vector2(0.0, 9.305)
-texture = ExtResource("912")
+texture = ExtResource("887")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(1.4, 1.4)

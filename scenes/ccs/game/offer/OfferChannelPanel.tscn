@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3]
 
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/frame_payment.png.tres" id="360"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/frame_payment.png.tres" id="365"]
 
 [node name="Node" type="Control"]
 
@@ -18,5 +18,9 @@ offset_right = 270
 offset_top = -54.5
 offset_bottom = 54.5
 pivot_offset = Vector2(270.0, 54.5)
-texture = ExtResource("360")
+texture = ExtResource("365")
+patch_margin_left = 27
+patch_margin_right = 27
+patch_margin_top = 20
+patch_margin_bottom = 20
 mouse_filter = 2

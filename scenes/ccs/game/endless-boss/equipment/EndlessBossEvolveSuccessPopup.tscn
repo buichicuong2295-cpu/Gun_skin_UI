@@ -1,11 +1,11 @@
 [gd_scene load_steps=16 format=3]
 
-[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="21"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/endless-boss/equipment/EndlessBossGearItem.tscn" id="23"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/evolve/icon_refund.png.tres" id="46"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/evolve/frame_ghepdoi.png.tres" id="47"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/stat/gear_header_rarity_1.png.tres" id="48"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/endless-boss/equipment/EndlessBossStatItem3.tscn" id="49"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/endless-boss/equipment/EndlessBossGearItem.tscn" id="455"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/evolve/icon_refund.png.tres" id="487"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/evolve/frame_ghepdoi.png.tres" id="488"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/stat/gear_header_rarity_1.png.tres" id="489"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/endless-boss/equipment/EndlessBossStatItem3.tscn" id="490"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(0, 0, 0, 0.69804)
@@ -14,7 +14,7 @@ bg_color = Color(0, 0, 0, 0.69804)
 bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_3"]
-font = ExtResource("21")
+font = ExtResource("9")
 font_size = 32
 font_color = Color(0.99608, 1, 0.99608, 1)
 outline_size = 6
@@ -27,7 +27,7 @@ shadow_offset = Vector2(0.0, 2.0)
 bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_5"]
-font = ExtResource("21")
+font = ExtResource("9")
 font_size = 40
 outline_size = 6
 outline_color = Color(0.29412, 0.2902, 0.2902, 1)
@@ -36,19 +36,19 @@ shadow_color = Color(0.29412, 0.2902, 0.2902, 1)
 shadow_offset = Vector2(0.0, 2.0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_6"]
-font = ExtResource("21")
+font = ExtResource("9")
 font_size = 21
 font_color = Color(0.29412, 0.2902, 0.2902, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_7"]
-font = ExtResource("21")
+font = ExtResource("9")
 font_size = 30
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8"]
 bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_9"]
-font = ExtResource("21")
+font = ExtResource("9")
 font_size = 24
 
 [node name="Layer" type="Control"]
@@ -92,7 +92,7 @@ offset_right = 227
 offset_top = 154
 offset_bottom = 218
 pivot_offset = Vector2(227.0, 0.0)
-texture = ExtResource("47")
+texture = ExtResource("488")
 expand_mode = 1
 mouse_filter = 2
 
@@ -128,7 +128,7 @@ pivot_offset = Vector2(61.0, 0.0)
 theme_override_styles/panel = SubResource("StyleBoxFlat_4")
 mouse_filter = 2
 
-[node name="_gearItem" parent="_root/_layoutGearItem" instance=ExtResource("23")]
+[node name="_gearItem" parent="_root/_layoutGearItem" instance=ExtResource("455")]
 anchor_left = 0.5
 anchor_right = 0.5
 anchor_top = 0.5
@@ -168,7 +168,7 @@ offset_right = 77
 offset_top = 478.5
 offset_bottom = 503.5
 pivot_offset = Vector2(77.0, 0.0)
-texture = ExtResource("48")
+texture = ExtResource("489")
 expand_mode = 1
 mouse_filter = 2
 
@@ -190,7 +190,7 @@ grow_vertical = 2
 label_settings = SubResource("LabelSettings_6")
 mouse_filter = 2
 
-[node name="_statItemMaxLevel" parent="_root" instance=ExtResource("49")]
+[node name="_statItemMaxLevel" parent="_root" instance=ExtResource("490")]
 anchor_left = 0.5
 anchor_right = 0.5
 anchor_top = 0
@@ -201,7 +201,7 @@ offset_top = 533
 offset_bottom = 533
 mouse_filter = 2
 
-[node name="_statItem1" parent="_root" instance=ExtResource("49")]
+[node name="_statItem1" parent="_root" instance=ExtResource("490")]
 anchor_left = 0.5
 anchor_right = 0.5
 anchor_top = 0
@@ -212,7 +212,7 @@ offset_top = 573
 offset_bottom = 573
 mouse_filter = 2
 
-[node name="_statItem2" parent="_root" instance=ExtResource("49")]
+[node name="_statItem2" parent="_root" instance=ExtResource("490")]
 anchor_left = 0.5
 anchor_right = 0.5
 anchor_top = 0
@@ -233,7 +233,7 @@ offset_right = 252
 offset_top = 706
 offset_bottom = 725
 pivot_offset = Vector2(252.0, 0.0)
-texture = ExtResource("46")
+texture = ExtResource("487")
 expand_mode = 1
 mouse_filter = 2
 

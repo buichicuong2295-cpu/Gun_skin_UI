@@ -2,25 +2,41 @@
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_close.png.tres" id="107"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/guild_box_1.png.tres" id="1984"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/guild_box_2.png.tres" id="2020"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild_tab_1.png.tres" id="2024"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild_tab_2.png.tres" id="2028"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/emoticon/emo_13.png.tres" id="2029"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild_search_box_2.png.tres" id="2030"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/search_icon_2.png.tres" id="2031"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/guild_box_1.png.tres" id="1968"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/guild_box_2.png.tres" id="2005"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild_tab_1.png.tres" id="2009"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild_tab_2.png.tres" id="2013"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/emoticon/emo_13.png.tres" id="2014"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild_search_box_2.png.tres" id="2015"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/search_icon_2.png.tres" id="2016"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1"]
-texture = ExtResource("2028")
+texture = ExtResource("2013")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 42.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2"]
-texture = ExtResource("2028")
+texture = ExtResource("2013")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 42.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
-texture = ExtResource("2024")
+texture = ExtResource("2009")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 42.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
-texture = ExtResource("2028")
+texture = ExtResource("2013")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 42.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="LabelSettings" id="LabelSettings_5"]
 font = ExtResource("9")
@@ -28,16 +44,32 @@ font_size = 30
 font_color = Color(0.41569, 0.21176, 0.05098, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6"]
-texture = ExtResource("2028")
+texture = ExtResource("2013")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 42.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7"]
-texture = ExtResource("2028")
+texture = ExtResource("2013")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 42.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8"]
-texture = ExtResource("2024")
+texture = ExtResource("2009")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 42.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_9"]
-texture = ExtResource("2028")
+texture = ExtResource("2013")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 42.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="LabelSettings" id="LabelSettings_10"]
 font = ExtResource("9")
@@ -70,15 +102,31 @@ font_color = Color(0.60392, 0.41569, 0.26667, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_17"]
 texture = ExtResource("107")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_18"]
 texture = ExtResource("107")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_19"]
 texture = ExtResource("107")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_20"]
 texture = ExtResource("107")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [node name="Layer" type="Control"]
 offset_right = 640
@@ -95,7 +143,11 @@ offset_right = 300
 offset_top = -280
 offset_bottom = 280
 pivot_offset = Vector2(300.0, 280.0)
-texture = ExtResource("1984")
+texture = ExtResource("1968")
+patch_margin_left = 155
+patch_margin_right = 163
+patch_margin_top = 159
+patch_margin_bottom = 186
 mouse_filter = 2
 
 [node name="_btnMail" type="Button" parent="_imgPopup"]
@@ -190,7 +242,11 @@ offset_right = 287.5
 offset_top = -0
 offset_bottom = 503.486
 pivot_offset = Vector2(287.5, 0.0)
-texture = ExtResource("2020")
+texture = ExtResource("2005")
+patch_margin_left = 143
+patch_margin_right = 143
+patch_margin_top = 179
+patch_margin_bottom = 179
 mouse_filter = 2
 
 [node name="_listViewMail" type="Control" parent="_imgPopup/_pnlMail/_imgMailBox"]
@@ -228,7 +284,11 @@ offset_right = 287.5
 offset_top = -0
 offset_bottom = 440
 pivot_offset = Vector2(287.5, 0.0)
-texture = ExtResource("2020")
+texture = ExtResource("2005")
+patch_margin_left = 143
+patch_margin_right = 143
+patch_margin_top = 179
+patch_margin_bottom = 179
 mouse_filter = 2
 
 [node name="_listViewInvite" type="Control" parent="_imgPopup/_pnlInvite/_imgInviteBox"]
@@ -267,7 +327,7 @@ offset_right = 75
 offset_top = -75
 offset_bottom = 75
 pivot_offset = Vector2(75.0, 75.0)
-texture = ExtResource("2029")
+texture = ExtResource("2014")
 expand_mode = 1
 mouse_filter = 2
 
@@ -299,7 +359,7 @@ offset_right = 217
 offset_top = -22
 offset_bottom = 22
 pivot_offset = Vector2(217.0, 22.0)
-texture = ExtResource("2030")
+texture = ExtResource("2015")
 expand_mode = 1
 mouse_filter = 2
 
@@ -313,7 +373,7 @@ offset_right = 14.5
 offset_top = -15.5
 offset_bottom = 15.5
 pivot_offset = Vector2(14.5, 15.5)
-texture = ExtResource("2031")
+texture = ExtResource("2016")
 expand_mode = 1
 mouse_filter = 2
 
@@ -362,7 +422,7 @@ offset_right = 0
 offset_top = -22
 offset_bottom = 22
 pivot_offset = Vector2(190.96, 22.0)
-texture = ExtResource("2030")
+texture = ExtResource("2015")
 expand_mode = 1
 modulate = Color(1, 1, 1, 0)
 mouse_filter = 2

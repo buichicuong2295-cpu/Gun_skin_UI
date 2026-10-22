@@ -1,7 +1,12 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=16 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-1-vn/ChucMung_11.png.tres" id="2054"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-3/guild-level-up/congrat-frame-title.png.tres" id="2038"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-2-vn/ChucMung_11.png.tres" id="2039"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-3/guild-level-up/congrat-popup.png.tres" id="2040"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-3/guild-level-up/congrat-popup-light.png.tres" id="2041"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-3/guild-level-up/level_frame.png.tres" id="2042"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-3/guild-level-up/benefit-frame.png.tres" id="2043"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -228,6 +233,7 @@ offset_right = 237
 offset_top = -659.36
 offset_bottom = -541.36
 pivot_offset = Vector2(237.0, 59.0)
+texture = ExtResource("2038")
 expand_mode = 1
 mouse_filter = 2
 
@@ -241,7 +247,7 @@ offset_right = 139
 offset_top = -34
 offset_bottom = 34
 pivot_offset = Vector2(139.0, 34.0)
-texture = ExtResource("2054")
+texture = ExtResource("2039")
 expand_mode = 1
 mouse_filter = 2
 
@@ -255,11 +261,11 @@ offset_right = 290
 offset_top = -273
 offset_bottom = 273
 pivot_offset = Vector2(290.0, 273.0)
+texture = ExtResource("2040")
 patch_margin_left = 58
 patch_margin_right = 58
 patch_margin_top = 75
 patch_margin_bottom = 177
-self_modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
 
 [node name="_nodeLevelUp" type="Control" parent="_layoutRoot"]
@@ -283,6 +289,7 @@ offset_right = 179.5
 offset_top = -137.5
 offset_bottom = 193.5
 pivot_offset = Vector2(179.5, 165.5)
+texture = ExtResource("2041")
 expand_mode = 1
 modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
@@ -299,6 +306,7 @@ offset_right = 66
 offset_top = -68
 offset_bottom = 68
 pivot_offset = Vector2(66.0, 68.0)
+texture = ExtResource("2042")
 expand_mode = 1
 mouse_filter = 2
 
@@ -370,11 +378,11 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(179.0795, 77.9707)
+texture = ExtResource("2043")
 patch_margin_left = 14
 patch_margin_right = 14
 patch_margin_top = 14
 patch_margin_bottom = 14
-self_modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
 
 [node name="_nodeBenefit" type="Control" parent="_layoutRoot/_layoutBenefit"]

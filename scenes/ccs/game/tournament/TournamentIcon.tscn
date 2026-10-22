@@ -1,26 +1,42 @@
 [gd_scene load_steps=15 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/common_reddot.png.tres" id="331"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_trophy.png.tres" id="3203"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/Rank1.png.tres" id="3204"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/up.png.tres" id="3205"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/down.png.tres" id="3206"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/common_reddot.png.tres" id="336"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_trophy.png.tres" id="3256"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/Rank1.png.tres" id="3257"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/up.png.tres" id="3258"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/down.png.tres" id="3259"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2"]
-texture = ExtResource("3203")
+texture = ExtResource("3256")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
-texture = ExtResource("3203")
+texture = ExtResource("3256")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
-texture = ExtResource("3203")
+texture = ExtResource("3256")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5"]
-texture = ExtResource("3203")
+texture = ExtResource("3256")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="LabelSettings" id="LabelSettings_6"]
 font = ExtResource("2")
@@ -125,7 +141,7 @@ offset_right = 15.5
 offset_top = -15.5
 offset_bottom = 15.5
 pivot_offset = Vector2(15.5, 15.5)
-texture = ExtResource("331")
+texture = ExtResource("336")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.75, 0.75)
@@ -140,7 +156,7 @@ offset_right = 18.5
 offset_top = -18.5
 offset_bottom = 18.5
 pivot_offset = Vector2(18.5, 18.5)
-texture = ExtResource("3204")
+texture = ExtResource("3257")
 expand_mode = 1
 mouse_filter = 2
 
@@ -172,7 +188,7 @@ offset_right = 11.38
 offset_top = -24.77
 offset_bottom = -0
 pivot_offset = Vector2(11.38, 24.77)
-texture = ExtResource("3205")
+texture = ExtResource("3258")
 expand_mode = 1
 mouse_filter = 2
 
@@ -186,6 +202,6 @@ offset_right = 11.38
 offset_top = -0
 offset_bottom = 24.77
 pivot_offset = Vector2(11.38, 0.0)
-texture = ExtResource("3206")
+texture = ExtResource("3259")
 expand_mode = 1
 mouse_filter = 2

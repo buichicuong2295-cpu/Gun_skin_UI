@@ -1,9 +1,9 @@
 [gd_scene load_steps=7 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/common_gold.png.tres" id="65"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/evenPickLuck/eventPickLuck_Tree_Pot.png.tres" id="2760"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/evenPickLuck/eventPickLuck_Tree_Body.png.tres" id="2761"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/evenPickLuck/eventPickLuck_Tree_Baolixi.png.tres" id="2762"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/evenPickLuck/eventPickLuck_Tree_Pot.png.tres" id="2761"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/evenPickLuck/eventPickLuck_Tree_Body.png.tres" id="2762"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/evenPickLuck/eventPickLuck_Tree_Baolixi.png.tres" id="2763"]
 
 [sub_resource type="Animation" id="Anim_0"]
 resource_name = "default"
@@ -579,13 +579,13 @@ offset_bottom = 0
 [node name="tree_Pot" type="Sprite2D" parent="."]
 position = Vector2(-0.4902, 254.5)
 offset = Vector2(0, -143.5)
-texture = ExtResource("2760")
+texture = ExtResource("2761")
 scale = Vector2(1.0217, 0.9783)
 
 [node name="tree_Body" type="Sprite2D" parent="tree_Pot"]
 position = Vector2(-2.22, -191.24)
 offset = Vector2(0, -268)
-texture = ExtResource("2761")
+texture = ExtResource("2762")
 scale = Vector2(0.94, 1.1489)
 
 [node name="xu_1" type="Sprite2D" parent="tree_Pot/tree_Body"]
@@ -633,39 +633,39 @@ rotation = 0.11344640125000001
 [node name="_baolixi_1" type="Sprite2D" parent="tree_Pot/tree_Body"]
 position = Vector2(206.44, -371.88)
 offset = Vector2(0, 52)
-texture = ExtResource("2762")
+texture = ExtResource("2763")
 rotation = -0.13613568150000002
 
 [node name="_baolixi_2" type="Sprite2D" parent="tree_Pot/tree_Body"]
 position = Vector2(95.12, -318.22)
 offset = Vector2(0, 52)
-texture = ExtResource("2762")
+texture = ExtResource("2763")
 rotation = 0.15126245010975004
 
 [node name="_baolixi_3" type="Sprite2D" parent="tree_Pot/tree_Body"]
 position = Vector2(-95.82, -260.16)
 offset = Vector2(0, 52)
-texture = ExtResource("2762")
+texture = ExtResource("2763")
 scale = Vector2(-1, 1)
 rotation = -0.19664101060975003
 
 [node name="_baolixi_4" type="Sprite2D" parent="tree_Pot/tree_Body"]
 position = Vector2(-192.51, -327.01)
 offset = Vector2(0, 52)
-texture = ExtResource("2762")
+texture = ExtResource("2763")
 scale = Vector2(-1, 1)
 rotation = 0.13613568150000002
 
 [node name="_baolixi_5" type="Sprite2D" parent="tree_Pot/tree_Body"]
 position = Vector2(31.75, -422.57)
 offset = Vector2(0, 52)
-texture = ExtResource("2762")
+texture = ExtResource("2763")
 rotation = 0.21176603389025003
 
 [node name="_baolixi_6" type="Sprite2D" parent="tree_Pot/tree_Body"]
 position = Vector2(-69.8, -486.45)
 offset = Vector2(0, 52)
-texture = ExtResource("2762")
+texture = ExtResource("2763")
 scale = Vector2(-1, 1)
 rotation = 0.15126245010975004
 

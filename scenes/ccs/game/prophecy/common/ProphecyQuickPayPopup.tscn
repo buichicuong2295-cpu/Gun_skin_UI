@@ -3,12 +3,12 @@
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_close.png.tres" id="107"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/card_collection_title_bar_gradient.png.tres" id="305"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/event/event15/fishy-bank/Event15ChannelPanel.tscn" id="602"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_green_5.png.tres" id="2277"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/profile-1/popup_reborn.png.tres" id="2376"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/aladdin/prophecy_token_slot.png.tres" id="2976"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/FortuneCookie_Icon.png.tres" id="3002"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/card_collection_title_bar_gradient.png.tres" id="310"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/event/event15/fishy-bank/Event15ChannelPanel.tscn" id="595"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_green_5.png.tres" id="2267"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/profile-1/popup_reborn.png.tres" id="2368"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/aladdin/prophecy_token_slot.png.tres" id="2980"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/FortuneCookie_Icon.png.tres" id="3020"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
 font = ExtResource("9")
@@ -46,28 +46,28 @@ texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6"]
-texture = ExtResource("2277")
+texture = ExtResource("2267")
 texture_margin_left = 52.0
 texture_margin_right = 52.0
 texture_margin_top = 23.0
 texture_margin_bottom = 23.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7"]
-texture = ExtResource("2277")
+texture = ExtResource("2267")
 texture_margin_left = 52.0
 texture_margin_right = 52.0
 texture_margin_top = 23.0
 texture_margin_bottom = 23.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8"]
-texture = ExtResource("2277")
+texture = ExtResource("2267")
 texture_margin_left = 52.0
 texture_margin_right = 52.0
 texture_margin_top = 23.0
 texture_margin_bottom = 23.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_9"]
-texture = ExtResource("2277")
+texture = ExtResource("2267")
 texture_margin_left = 52.0
 texture_margin_right = 52.0
 texture_margin_top = 23.0
@@ -133,7 +133,7 @@ offset_right = 242
 offset_top = -319.5
 offset_bottom = 319.5
 pivot_offset = Vector2(242.0, 319.5)
-texture = ExtResource("2376")
+texture = ExtResource("2368")
 expand_mode = 1
 mouse_filter = 2
 
@@ -147,7 +147,7 @@ offset_right = 186.5
 offset_top = -42
 offset_bottom = 42
 pivot_offset = Vector2(186.5, 42.0)
-texture = ExtResource("305")
+texture = ExtResource("310")
 expand_mode = 1
 mouse_filter = 2
 
@@ -179,7 +179,7 @@ offset_right = 93.2246
 offset_top = -108.424
 offset_bottom = 19.5755
 pivot_offset = Vector2(64.0, 64.0)
-texture = ExtResource("3002")
+texture = ExtResource("3020")
 expand_mode = 1
 mouse_filter = 2
 
@@ -210,7 +210,7 @@ offset_top = -75.9998
 offset_bottom = -75.9998
 mouse_filter = 2
 
-[node name="_layoutChannel" parent="_imgPopup/_nodePayment" instance=ExtResource("602")]
+[node name="_layoutChannel" parent="_imgPopup/_nodePayment" instance=ExtResource("595")]
 anchor_left = 0
 anchor_right = 0
 anchor_top = 1
@@ -281,7 +281,7 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(128.18835, 38.0)
-texture = ExtResource("2976")
+texture = ExtResource("2980")
 patch_margin_left = 15
 patch_margin_right = 15
 patch_margin_top = 15

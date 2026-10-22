@@ -1,7 +1,8 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/ShapeRoundedRectangle_40px_15px.png.tres" id="2062"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/ShapeRoundedRectangle_40px_15px.png.tres" id="2047"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-quest/frame_loose_glow.png.tres" id="2156"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -50,7 +51,7 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(302.5, 415.0)
-texture = ExtResource("2062")
+texture = ExtResource("2047")
 patch_margin_left = 15
 patch_margin_right = 15
 patch_margin_top = 15
@@ -81,11 +82,11 @@ offset_right = 277.5
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(277.5, 17.5)
+texture = ExtResource("2156")
 patch_margin_left = 183
 patch_margin_right = 183
 patch_margin_top = 6
 patch_margin_bottom = 6
-self_modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
 
 [node name="_txtTitle" type="Label" parent="_root/_layoutTitle"]

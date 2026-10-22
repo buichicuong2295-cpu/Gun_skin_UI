@@ -4,23 +4,39 @@
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_orange.png.tres" id="47"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_close.png.tres" id="107"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/card_collection_popup_1.png.tres" id="262"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/universal_card_icon_2.png.tres" id="294"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/card-collection/main/CCCardItem.tscn" id="370"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/card_collection_btn_change_card.png.tres" id="373"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/card_collection_bg_text.png.tres" id="374"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/card_collection_popup_1.png.tres" id="267"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/universal_card_icon_2.png.tres" id="299"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/card-collection/main/CCCardItem.tscn" id="375"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/card_collection_btn_change_card.png.tres" id="378"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/card_collection_bg_text.png.tres" id="379"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1"]
 texture = ExtResource("107")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2"]
 texture = ExtResource("107")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
 texture = ExtResource("107")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
 texture = ExtResource("107")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="LabelSettings" id="LabelSettings_5"]
 font = ExtResource("9")
@@ -79,7 +95,11 @@ offset_right = 583.273
 offset_top = -760.498
 offset_bottom = -282.403
 pivot_offset = Vector2(273.22065, 239.04765)
-texture = ExtResource("262")
+texture = ExtResource("267")
+patch_margin_left = 140
+patch_margin_right = 140
+patch_margin_top = 349
+patch_margin_bottom = 98
 mouse_filter = 2
 
 [node name="_btnClose" type="Button" parent="_imgPopup"]
@@ -98,7 +118,7 @@ theme_override_styles/disabled = SubResource("StyleBoxTexture_3")
 theme_override_styles/hover = SubResource("StyleBoxTexture_4")
 mouse_filter = 0
 
-[node name="_cardWidget" parent="_imgPopup" instance=ExtResource("370")]
+[node name="_cardWidget" parent="_imgPopup" instance=ExtResource("375")]
 anchor_left = 0.5
 anchor_right = 0.5
 anchor_top = 0.2969
@@ -191,7 +211,7 @@ offset_right = 162.5
 offset_top = -59.5
 offset_bottom = 59.5
 pivot_offset = Vector2(162.5, 59.5)
-texture = ExtResource("373")
+texture = ExtResource("378")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.85, 0.85)
@@ -206,7 +226,7 @@ offset_right = 94.9934
 offset_top = -100.093
 offset_bottom = -28.0932
 pivot_offset = Vector2(37.0, 36.0)
-texture = ExtResource("294")
+texture = ExtResource("299")
 expand_mode = 1
 mouse_filter = 2
 
@@ -274,7 +294,7 @@ offset_right = 94
 offset_top = -25
 offset_bottom = 25
 pivot_offset = Vector2(94.0, 25.0)
-texture = ExtResource("374")
+texture = ExtResource("379")
 expand_mode = 1
 mouse_filter = 2
 

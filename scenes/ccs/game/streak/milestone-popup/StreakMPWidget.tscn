@@ -1,8 +1,12 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=14 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/icon_tracker.png.tres" id="745"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_calendar.png.tres" id="3123"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/icon_tracker.png.tres" id="1131"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/streak/streak/icon_calendar.png.tres" id="3175"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/streak/streak/milestone/btn_2.png.tres" id="3176"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/streak/streak/milestone/btn_1.png.tres" id="3177"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/streak/streak/milestone/frame.png.tres" id="3182"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/streak/streak/milestone/frame_prize.png.tres" id="3183"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -59,6 +63,7 @@ offset_right = 111
 offset_top = -51
 offset_bottom = 51
 pivot_offset = Vector2(111.0, 51.0)
+texture = ExtResource("3182")
 expand_mode = 1
 mouse_filter = 2
 
@@ -83,7 +88,7 @@ offset_right = -8.763
 offset_top = -56.1475
 offset_bottom = 23.8525
 pivot_offset = Vector2(40.0, 80.0)
-texture = ExtResource("745")
+texture = ExtResource("1131")
 expand_mode = 1
 mouse_filter = 2
 
@@ -97,7 +102,11 @@ offset_right = 93.0592
 offset_top = -25.2689
 offset_bottom = 18.7311
 pivot_offset = Vector2(45.5, 22.0)
-self_modulate = Color(1, 1, 1, 0)
+texture = ExtResource("3183")
+patch_margin_left = 40
+patch_margin_right = 40
+patch_margin_top = 13
+patch_margin_bottom = 13
 mouse_filter = 2
 
 [node name="_txtItemAmount" type="Label" parent="_layout/_imgMilestone/_nodeItem/_imgAmount"]
@@ -138,6 +147,7 @@ offset_right = 61.5
 offset_top = -1.14
 offset_bottom = 38.86
 pivot_offset = Vector2(61.5, 20.0)
+texture = ExtResource("3176")
 expand_mode = 1
 mouse_filter = 2
 
@@ -184,6 +194,7 @@ offset_right = 61.5
 offset_top = -22
 offset_bottom = 22
 pivot_offset = Vector2(61.5, 22.0)
+texture = ExtResource("3177")
 expand_mode = 1
 mouse_filter = 2
 
@@ -217,7 +228,7 @@ offset_right = 34
 offset_top = -28.25
 offset_bottom = 28.25
 pivot_offset = Vector2(34.0, 28.25)
-texture = ExtResource("3123")
+texture = ExtResource("3175")
 expand_mode = 1
 mouse_filter = 2
 

@@ -1,33 +1,29 @@
-[gd_scene load_steps=19 format=3]
+[gd_scene load_steps=22 format=3]
 
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/common_reddot.png.tres" id="18"]
-[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="21"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/endless-boss/equipment/EndlessBossGearItem.tscn" id="23"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/dynamic-update/background_endless_boss_equip.png" id="36"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/endless-boss/skin/EndlessBossPlayerSkin.tscn" id="37"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/endless-boss/equipment/EndlessBossTotalStatContainer.tscn" id="38"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/frame_1.png.tres" id="39"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/frame_2.png.tres" id="40"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/btn_yellow.png.tres" id="41"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/btn_green.png.tres" id="42"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/stat/btn_blue.png.tres" id="43"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/endless-boss/equipment/EndlessBossEvolveTab.tscn" id="44"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/common_reddot.png.tres" id="336"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/endless-boss/equipment/EndlessBossGearItem.tscn" id="455"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/dynamic-update/background_endless_boss_equip.png" id="472"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/endless-boss/skin/EndlessBossPlayerSkin.tscn" id="473"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/endless-boss/equipment/EndlessBossTotalStatContainer.tscn" id="474"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/endless-boss/equipment/EndlessBossEquipmentTabButton.tscn" id="475"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/trangbi_line.png.tres" id="476"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/frame_1.png.tres" id="477"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/frame_2.png.tres" id="478"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/btn_yellow.png.tres" id="479"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/icon_drop_down.png.tres" id="480"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/btn_green.png.tres" id="481"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/endless-boss/equipment/EndlessBossEvolveTab.tscn" id="482"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
 
-[sub_resource type="LabelSettings" id="LabelSettings_2"]
-font = ExtResource("21")
-font_size = 28
-outline_size = 1
-outline_color = Color(0, 0, 0, 1)
-shadow_size = 1
-shadow_color = Color(0, 0, 0, 1)
-shadow_offset = Vector2(0.0, 2.0)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2"]
+bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_3"]
-font = ExtResource("21")
-font_size = 28
+font = ExtResource("9")
+font_size = 30
 outline_size = 1
 outline_color = Color(0, 0, 0, 1)
 shadow_size = 1
@@ -35,8 +31,8 @@ shadow_color = Color(0, 0, 0, 1)
 shadow_offset = Vector2(0.0, 2.0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_4"]
-font = ExtResource("21")
-font_size = 28
+font = ExtResource("9")
+font_size = 30
 outline_size = 1
 outline_color = Color(0, 0, 0, 1)
 shadow_size = 1
@@ -44,11 +40,20 @@ shadow_color = Color(0, 0, 0, 1)
 shadow_offset = Vector2(0.0, 2.0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_5"]
-font = ExtResource("21")
-font_size = 36
+font = ExtResource("9")
+font_size = 30
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 1
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(0.0, 2.0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_6"]
-font = ExtResource("21")
+font = ExtResource("9")
+font_size = 36
+
+[sub_resource type="LabelSettings" id="LabelSettings_7"]
+font = ExtResource("9")
 font_size = 28
 outline_size = 1
 outline_color = Color(0, 0, 0, 1)
@@ -71,7 +76,7 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(320.0, 568.0)
-texture = ExtResource("36")
+texture = ExtResource("472")
 expand_mode = 1
 mouse_filter = 2
 
@@ -88,7 +93,7 @@ pivot_offset = Vector2(320.0, 568.0)
 theme_override_styles/panel = SubResource("StyleBoxFlat_1")
 mouse_filter = 2
 
-[node name="_nodePlayerSkin" parent="_root" instance=ExtResource("37")]
+[node name="_nodePlayerSkin" parent="_root" instance=ExtResource("473")]
 anchor_left = 0.5
 anchor_right = 0.5
 anchor_top = 0.34
@@ -100,11 +105,11 @@ offset_bottom = -0
 mouse_filter = 2
 scale = Vector2(1.1, 1.1)
 
-[node name="_selectedGearItem1" parent="_root" instance=ExtResource("23")]
+[node name="_selectedGearItem1" parent="_root" instance=ExtResource("455")]
 anchor_left = 0.105
 anchor_right = 0.105
-anchor_top = 0.115
-anchor_bottom = 0.115
+anchor_top = 0.125
+anchor_bottom = 0.125
 offset_left = 0
 offset_right = 0
 offset_top = -0
@@ -112,11 +117,11 @@ offset_bottom = -0
 mouse_filter = 2
 scale = Vector2(0.85, 0.85)
 
-[node name="_selectedGearItem2" parent="_root" instance=ExtResource("23")]
+[node name="_selectedGearItem2" parent="_root" instance=ExtResource("455")]
 anchor_left = 0.105
 anchor_right = 0.105
-anchor_top = 0.215
-anchor_bottom = 0.215
+anchor_top = 0.225
+anchor_bottom = 0.225
 offset_left = 0
 offset_right = 0
 offset_top = -0
@@ -124,11 +129,11 @@ offset_bottom = -0
 mouse_filter = 2
 scale = Vector2(0.85, 0.85)
 
-[node name="_selectedGearItem3" parent="_root" instance=ExtResource("23")]
+[node name="_selectedGearItem3" parent="_root" instance=ExtResource("455")]
 anchor_left = 0.105
 anchor_right = 0.105
-anchor_top = 0.315
-anchor_bottom = 0.315
+anchor_top = 0.325
+anchor_bottom = 0.325
 offset_left = 0
 offset_right = 0
 offset_top = -0
@@ -136,11 +141,11 @@ offset_bottom = -0
 mouse_filter = 2
 scale = Vector2(0.85, 0.85)
 
-[node name="_selectedGearItem4" parent="_root" instance=ExtResource("23")]
+[node name="_selectedGearItem4" parent="_root" instance=ExtResource("455")]
 anchor_left = 0.895
 anchor_right = 0.895
-anchor_top = 0.115
-anchor_bottom = 0.115
+anchor_top = 0.125
+anchor_bottom = 0.125
 offset_left = 0
 offset_right = 0
 offset_top = -0
@@ -148,11 +153,11 @@ offset_bottom = -0
 mouse_filter = 2
 scale = Vector2(0.85, 0.85)
 
-[node name="_selectedGearItem5" parent="_root" instance=ExtResource("23")]
+[node name="_selectedGearItem5" parent="_root" instance=ExtResource("455")]
 anchor_left = 0.895
 anchor_right = 0.895
-anchor_top = 0.215
-anchor_bottom = 0.215
+anchor_top = 0.225
+anchor_bottom = 0.225
 offset_left = 0
 offset_right = 0
 offset_top = -0
@@ -160,11 +165,11 @@ offset_bottom = -0
 mouse_filter = 2
 scale = Vector2(0.85, 0.85)
 
-[node name="_selectedGearItem6" parent="_root" instance=ExtResource("23")]
+[node name="_selectedGearItem6" parent="_root" instance=ExtResource("455")]
 anchor_left = 0.895
 anchor_right = 0.895
-anchor_top = 0.315
-anchor_bottom = 0.315
+anchor_top = 0.325
+anchor_bottom = 0.325
 offset_left = 0
 offset_right = 0
 offset_top = -0
@@ -172,28 +177,80 @@ offset_bottom = -0
 mouse_filter = 2
 scale = Vector2(0.8, 0.8)
 
-[node name="_totalStatContainer" parent="_root" instance=ExtResource("38")]
+[node name="_totalStatContainer" parent="_root" instance=ExtResource("474")]
 anchor_left = 0.5
 anchor_right = 0.5
-anchor_top = 0.48
-anchor_bottom = 0.48
+anchor_top = 0.4875
+anchor_bottom = 0.4875
 offset_left = 0
 offset_right = 0
 offset_top = -0
 offset_bottom = -0
 mouse_filter = 2
 
+[node name="_layoutBtnTabs" type="Panel" parent="_root"]
+anchor_left = 0.0282
+anchor_right = 0.9717
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -576
+offset_bottom = -515
+pivot_offset = Vector2(0.0, 61.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_2")
+mouse_filter = 0
+
+[node name="_btnTabGears" parent="_root/_layoutBtnTabs" instance=ExtResource("475")]
+anchor_left = 0.25
+anchor_right = 0.25
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_btnTabSkins" parent="_root/_layoutBtnTabs" instance=ExtResource("475")]
+anchor_left = 0.75
+anchor_right = 0.75
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_imgLine" type="NinePatchRect" parent="_root"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -519.5
+offset_bottom = -500.5
+pivot_offset = Vector2(320.0, 9.5)
+texture = ExtResource("476")
+patch_margin_left = 211
+patch_margin_right = 211
+patch_margin_top = 6
+patch_margin_bottom = 6
+mouse_filter = 2
+
 [node name="_imgBgrGearItems" type="NinePatchRect" parent="_root"]
 anchor_left = 0
 anchor_right = 1
-anchor_top = 0.4894
+anchor_top = 0.547
 anchor_bottom = 1
 offset_left = 0
 offset_right = 0
 offset_top = -0
 offset_bottom = -0
-pivot_offset = Vector2(320.0, 580.0416)
-texture = ExtResource("39")
+pivot_offset = Vector2(320.0, 514.608)
+texture = ExtResource("477")
 patch_margin_left = 12
 patch_margin_right = 12
 patch_margin_top = 18
@@ -207,59 +264,77 @@ anchor_top = 1
 anchor_bottom = 1
 offset_left = 0
 offset_right = 0
-offset_top = -485
+offset_top = -433
 offset_bottom = -0
-pivot_offset = Vector2(308.992, 485.0)
-texture = ExtResource("40")
+pivot_offset = Vector2(308.992, 433.0)
+texture = ExtResource("478")
 patch_margin_left = 40
 patch_margin_right = 40
 patch_margin_top = 127
 patch_margin_bottom = 11
 mouse_filter = 2
 
-[node name="_imgBtnSort" type="TextureRect" parent="_root/_imgBgrGearItems"]
-anchor_left = 0.23
-anchor_right = 0.23
+[node name="_imgBtnSort" type="NinePatchRect" parent="_root/_imgBgrGearItems"]
+anchor_left = 0.19
+anchor_right = 0.19
 anchor_top = 0
 anchor_bottom = 0
-offset_left = -112
-offset_right = 112
-offset_top = 21.304
-offset_bottom = 81.304
-pivot_offset = Vector2(112.0, 30.0)
-texture = ExtResource("41")
+offset_left = -91
+offset_right = 91
+offset_top = 16.608
+offset_bottom = 74.608
+pivot_offset = Vector2(91.0, 29.0)
+texture = ExtResource("479")
+patch_margin_left = 64
+patch_margin_right = 95
+patch_margin_top = 28
+patch_margin_bottom = 28
+mouse_filter = 2
+
+[node name="_imgSortArrow" type="TextureRect" parent="_root/_imgBgrGearItems/_imgBtnSort"]
+anchor_left = 0.9
+anchor_right = 0.9
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -14.5
+offset_right = 14.5
+offset_top = -10
+offset_bottom = 10
+pivot_offset = Vector2(14.5, 10.0)
+texture = ExtResource("480")
 expand_mode = 1
 mouse_filter = 2
 
 [node name="_txtSort" type="Label" parent="_root/_imgBgrGearItems/_imgBtnSort"]
-anchor_left = 0.42
-anchor_right = 0.42
+anchor_left = 0.43
+anchor_right = 0.43
 anchor_top = 0.4
 anchor_bottom = 0.4
-offset_left = -83.5
-offset_right = 83.5
-offset_top = -20.5
-offset_bottom = 20.5
-pivot_offset = Vector2(83.5, 20.5)
-text = "Theo độ hiếm"
+offset_left = -70
+offset_right = 70
+offset_top = -22
+offset_bottom = 22
+pivot_offset = Vector2(70.0, 22.0)
+text = "txt_categorize"
+metadata/localize_key = true
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_2")
+label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
 
 [node name="_imgBtnMerge" type="NinePatchRect" parent="_root/_imgBgrGearItems"]
-anchor_left = 0.84
-anchor_right = 0.84
+anchor_left = 0.81
+anchor_right = 0.81
 anchor_top = 0
 anchor_bottom = 0
-offset_left = -85
-offset_right = 85
-offset_top = 21.3016
-offset_bottom = 81.3016
-pivot_offset = Vector2(85.0, 30.0)
-texture = ExtResource("42")
+offset_left = -91
+offset_right = 91
+offset_top = 16.608
+offset_bottom = 74.608
+pivot_offset = Vector2(91.0, 29.0)
+texture = ExtResource("479")
 patch_margin_left = 64
 patch_margin_right = 64
 patch_margin_top = 28
@@ -271,18 +346,18 @@ anchor_left = 0.5
 anchor_right = 0.5
 anchor_top = 0.4
 anchor_bottom = 0.4
-offset_left = -38
-offset_right = 38
-offset_top = -20.5
-offset_bottom = 20.5
-pivot_offset = Vector2(38.0, 20.5)
+offset_left = -40.5
+offset_right = 40.5
+offset_top = -22
+offset_bottom = 22
+pivot_offset = Vector2(40.5, 22.0)
 text = "txt_merge"
 metadata/localize_key = true
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_3")
+label_settings = SubResource("LabelSettings_4")
 mouse_filter = 2
 
 [node name="_imgBtnMergeRedDot" type="TextureRect" parent="_root/_imgBgrGearItems/_imgBtnMerge"]
@@ -295,22 +370,22 @@ offset_right = 15.5
 offset_top = -15.5
 offset_bottom = 15.5
 pivot_offset = Vector2(15.5, 15.5)
-texture = ExtResource("18")
+texture = ExtResource("336")
 expand_mode = 1
 mouse_filter = 2
 visible = false
 
 [node name="_imgBtnQuickEquip" type="NinePatchRect" parent="_root/_imgBgrGearItems"]
-anchor_left = 0.56
-anchor_right = 0.56
+anchor_left = 0.5
+anchor_right = 0.5
 anchor_top = 0
 anchor_bottom = 0
-offset_left = -85
-offset_right = 85
-offset_top = 21.3
-offset_bottom = 81.3
-pivot_offset = Vector2(85.0, 30.0)
-texture = ExtResource("43")
+offset_left = -91
+offset_right = 91
+offset_top = 16.608
+offset_bottom = 74.608
+pivot_offset = Vector2(91.0, 29.0)
+texture = ExtResource("479")
 patch_margin_left = 64
 patch_margin_right = 64
 patch_margin_top = 28
@@ -322,18 +397,18 @@ anchor_left = 0.5
 anchor_right = 0.5
 anchor_top = 0.4
 anchor_bottom = 0.4
-offset_left = -69
-offset_right = 69
-offset_top = -20.5
-offset_bottom = 20.5
-pivot_offset = Vector2(69.0, 20.5)
+offset_left = -74.5
+offset_right = 74.5
+offset_top = -22
+offset_bottom = 22
+pivot_offset = Vector2(74.5, 22.0)
 text = "txt_quick_equip"
 metadata/localize_key = true
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_4")
+label_settings = SubResource("LabelSettings_5")
 mouse_filter = 2
 
 [node name="_imgBtnQuickEquipRedDot" type="TextureRect" parent="_root/_imgBgrGearItems/_imgBtnQuickEquip"]
@@ -346,7 +421,7 @@ offset_right = 15.5
 offset_top = -15.5
 offset_bottom = 15.5
 pivot_offset = Vector2(15.5, 15.5)
-texture = ExtResource("18")
+texture = ExtResource("336")
 expand_mode = 1
 mouse_filter = 2
 visible = false
@@ -382,7 +457,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_5")
+label_settings = SubResource("LabelSettings_6")
 mouse_filter = 2
 
 [node name="_imgBtnViewShop" type="TextureRect" parent="_root/_imgBgrGearItems/_txtGearItemsEmpty"]
@@ -395,7 +470,7 @@ offset_right = 112
 offset_top = 10
 offset_bottom = 70
 pivot_offset = Vector2(112.0, 30.0)
-texture = ExtResource("42")
+texture = ExtResource("481")
 expand_mode = 1
 mouse_filter = 2
 
@@ -415,10 +490,10 @@ horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_6")
+label_settings = SubResource("LabelSettings_7")
 mouse_filter = 2
 
-[node name="_evolveTab" parent="_root" instance=ExtResource("44")]
+[node name="_evolveTab" parent="_root" instance=ExtResource("482")]
 anchor_left = 0
 anchor_right = 0
 anchor_top = 1

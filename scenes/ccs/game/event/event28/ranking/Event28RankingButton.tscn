@@ -1,13 +1,43 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/common_reddot.png.tres" id="331"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_rank_up_1.png.tres" id="657"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/common_reddot.png.tres" id="336"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_rank_up_1.png.tres" id="699"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event28/e28-train/ranking/battery_item_01.png.tres" id="1356"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event28/e28-train/ranking/light_behind_number.png.tres" id="1357"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
 
-[sub_resource type="LabelSettings" id="LabelSettings_2"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2"]
+texture = ExtResource("1356")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
+texture = ExtResource("1356")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
+texture = ExtResource("1356")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5"]
+texture = ExtResource("1356")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_6"]
 font = ExtResource("9")
 font_size = 45
 font_color = Color(1, 0.96078, 0.20392, 1)
@@ -43,6 +73,10 @@ offset_right = 103.5
 offset_top = -106
 offset_bottom = 106
 pivot_offset = Vector2(103.5, 106.0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_2")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_3")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_4")
+theme_override_styles/hover = SubResource("StyleBoxTexture_5")
 mouse_filter = 0
 scale = Vector2(0.85, 0.85)
 
@@ -56,7 +90,7 @@ offset_right = 114.311
 offset_top = -128.181
 offset_bottom = -97.1809
 pivot_offset = Vector2(15.5, 15.5)
-texture = ExtResource("331")
+texture = ExtResource("336")
 expand_mode = 1
 mouse_filter = 2
 
@@ -81,6 +115,7 @@ offset_right = 50
 offset_top = -41.5
 offset_bottom = 41.5
 pivot_offset = Vector2(50.0, 41.5)
+texture = ExtResource("1357")
 expand_mode = 1
 modulate = Color(1, 1, 1, 0.69804)
 mouse_filter = 2
@@ -100,7 +135,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_2")
+label_settings = SubResource("LabelSettings_6")
 mouse_filter = 2
 
 [node name="_imgRankStatus" type="TextureRect" parent="_layoutRoot/_nodeRank"]
@@ -113,7 +148,7 @@ offset_right = 40.631
 offset_top = -35.3762
 offset_bottom = 4.6238
 pivot_offset = Vector2(17.0, 20.0)
-texture = ExtResource("657")
+texture = ExtResource("699")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.75, 0.75)

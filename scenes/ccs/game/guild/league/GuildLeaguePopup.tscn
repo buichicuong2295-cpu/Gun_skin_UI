@@ -1,14 +1,18 @@
-[gd_scene load_steps=30 format=3]
+[gd_scene load_steps=34 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_help.png.tres" id="70"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_exit_red.png.tres" id="174"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild_league_user_tab.png.tres" id="1275"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_rank_up_1.png.tres" id="2027"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/dynamic-update/guild_bgr_4.png" id="2082"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/guild_medal_1.png.tres" id="2092"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/guild_badge_1.png.tres" id="2126"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild_league_user_tab.png.tres" id="1103"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-info/XP_progress_2.png.tres" id="1988"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_rank_up_1.png.tres" id="2012"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/dynamic-update/guild_bgr_4.png" id="2067"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/guild_medal_1.png.tres" id="2077"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-3/guild-league/Box_Rank_3.png.tres" id="2101"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-3/guild-league/Box_Rank_2.png.tres" id="2113"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-3/guild-league/Button_More.png.tres" id="2114"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/guild_badge_1.png.tres" id="2115"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
 font = ExtResource("2")
@@ -151,7 +155,7 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(320.0, 568.0)
-texture = ExtResource("2082")
+texture = ExtResource("2067")
 patch_margin_left = 211
 patch_margin_right = 211
 patch_margin_top = 150
@@ -222,6 +226,7 @@ offset_right = -205.5
 offset_top = -41
 offset_bottom = 23
 pivot_offset = Vector2(32.5, 32.0)
+texture = ExtResource("2113")
 expand_mode = 1
 mouse_filter = 2
 
@@ -294,6 +299,7 @@ offset_right = 275.5
 offset_top = 41
 offset_bottom = 103
 pivot_offset = Vector2(80.5, 31.0)
+texture = ExtResource("2114")
 expand_mode = 1
 mouse_filter = 2
 
@@ -365,6 +371,7 @@ offset_right = -207.5
 offset_top = -40
 offset_bottom = 22
 pivot_offset = Vector2(30.5, 31.0)
+texture = ExtResource("2101")
 expand_mode = 1
 mouse_filter = 2
 
@@ -396,7 +403,7 @@ offset_right = 17
 offset_top = -30
 offset_bottom = 10
 pivot_offset = Vector2(17.0, 20.0)
-texture = ExtResource("2027")
+texture = ExtResource("2012")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.9, 0.9)
@@ -411,7 +418,7 @@ offset_right = -115
 offset_top = -46
 offset_bottom = 28
 pivot_offset = Vector2(47.0, 37.0)
-texture = ExtResource("2126")
+texture = ExtResource("2115")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.84, 0.84)
@@ -443,7 +450,7 @@ offset_right = 274.5
 offset_top = -42.5
 offset_bottom = 24.5
 pivot_offset = Vector2(97.5, 33.5)
-texture = ExtResource("1275")
+texture = ExtResource("1103")
 expand_mode = 1
 modulate = Color(0, 0, 0, 1)
 mouse_filter = 2
@@ -458,7 +465,7 @@ offset_right = -191.5
 offset_top = 15.5
 offset_bottom = 138.5
 pivot_offset = Vector2(61.5, 61.5)
-texture = ExtResource("2092")
+texture = ExtResource("2077")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.61, 0.61)
@@ -473,6 +480,7 @@ offset_right = 275.5
 offset_top = 44
 offset_bottom = 106
 pivot_offset = Vector2(80.5, 31.0)
+texture = ExtResource("2114")
 expand_mode = 1
 mouse_filter = 2
 
@@ -545,11 +553,11 @@ offset_right = -150.5
 offset_top = 68
 offset_bottom = 108
 pivot_offset = Vector2(57.5, 20.0)
+texture = ExtResource("1988")
 patch_margin_left = 58
 patch_margin_right = 57
 patch_margin_top = 9
 patch_margin_bottom = 9
-self_modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
 
 [node name="_txtTimeLeftFish" type="Label" parent="_imgBgr/_nodeFish/_imgTimeLeftFish"]
@@ -589,6 +597,7 @@ offset_right = 275.5
 offset_top = 58
 offset_bottom = 120
 pivot_offset = Vector2(80.5, 31.0)
+texture = ExtResource("2114")
 expand_mode = 1
 mouse_filter = 2
 

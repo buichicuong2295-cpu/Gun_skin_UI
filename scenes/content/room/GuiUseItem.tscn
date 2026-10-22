@@ -2,32 +2,32 @@
 
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_close.png.tres" id="20"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_orange.png.tres" id="47"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_orange_disabled.png.tres" id="3055"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/common_toast_bg.png.tres" id="3401"]
-[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="3455"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_green.png.tres" id="3478"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_orange_disabled.png.tres" id="3479"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/guild_medal_4.png.tres" id="3481"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/member-ship-0/frame_member_ship_5.png.tres" id="3482"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_orange_disabled.png.tres" id="1931"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/common_toast_bg.png.tres" id="3410"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="3465"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_green.png.tres" id="3488"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_orange_disabled.png.tres" id="3489"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/guild_medal_4.png.tres" id="3491"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/member-ship-0/frame_member_ship_5.png.tres" id="3492"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
-font = ExtResource("3455")
+font = ExtResource("3465")
 font_size = 26
 outline_size = 1
 outline_color = Color(0, 0.50196, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_2"]
-font = ExtResource("3455")
+font = ExtResource("3465")
 font_size = 28
 font_color = Color(0.33333, 0.070588, 0.011765, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_3"]
-font = ExtResource("3455")
+font = ExtResource("3465")
 font_size = 28
 font_color = Color(0.086275, 0.24706, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_4"]
-font = ExtResource("3455")
+font = ExtResource("3465")
 font_size = 28
 font_color = Color(0.086275, 0.24706, 0, 1)
 
@@ -35,28 +35,44 @@ font_color = Color(0.086275, 0.24706, 0, 1)
 bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_6"]
-font = ExtResource("3455")
+font = ExtResource("3465")
 font_size = 23
 outline_size = 6
 outline_color = Color(0.039216, 0.32549, 0.46667, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_7"]
-font = ExtResource("3455")
+font = ExtResource("3465")
 font_size = 28
 outline_size = 6
 outline_color = Color(0.039216, 0.32549, 0.46667, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8"]
 texture = ExtResource("20")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_9"]
 texture = ExtResource("20")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_10"]
 texture = ExtResource("20")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_11"]
 texture = ExtResource("20")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [node name="Layer" type="Control"]
 offset_right = 640
@@ -120,7 +136,7 @@ offset_bottom = 38.5
 pivot_offset = Vector2(92.0, 38.5)
 texture_normal = ExtResource("47")
 texture_pressed = ExtResource("47")
-texture_disabled = ExtResource("3055")
+texture_disabled = ExtResource("1931")
 ignore_texture_size = true
 stretch_mode = 0
 mouse_filter = 0
@@ -180,9 +196,9 @@ offset_right = 98
 offset_top = -42.5
 offset_bottom = 42.5
 pivot_offset = Vector2(98.0, 42.5)
-texture_normal = ExtResource("3478")
-texture_pressed = ExtResource("3478")
-texture_disabled = ExtResource("3479")
+texture_normal = ExtResource("3488")
+texture_pressed = ExtResource("3488")
+texture_disabled = ExtResource("3489")
 ignore_texture_size = true
 stretch_mode = 0
 mouse_filter = 0
@@ -219,9 +235,9 @@ offset_right = 98
 offset_top = -42.5
 offset_bottom = 42.5
 pivot_offset = Vector2(98.0, 42.5)
-texture_normal = ExtResource("3478")
-texture_pressed = ExtResource("3478")
-texture_disabled = ExtResource("3479")
+texture_normal = ExtResource("3488")
+texture_pressed = ExtResource("3488")
+texture_disabled = ExtResource("3489")
 ignore_texture_size = true
 stretch_mode = 0
 mouse_filter = 0
@@ -271,7 +287,7 @@ offset_right = 146
 offset_top = -31
 offset_bottom = 31
 pivot_offset = Vector2(146.0, 31.0)
-texture = ExtResource("3401")
+texture = ExtResource("3410")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.8, 0.8)
@@ -315,7 +331,7 @@ offset_right = 225
 offset_top = -35
 offset_bottom = 35
 pivot_offset = Vector2(225.0, 35.0)
-texture = ExtResource("3401")
+texture = ExtResource("3410")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.8, 0.8)
@@ -360,7 +376,7 @@ offset_right = 58
 offset_top = -58.5
 offset_bottom = 58.5
 pivot_offset = Vector2(58.0, 58.5)
-texture = ExtResource("3481")
+texture = ExtResource("3491")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.5, 0.5)
@@ -375,7 +391,11 @@ offset_right = 259.5
 offset_top = -0
 offset_bottom = 838.324
 pivot_offset = Vector2(259.5, 0.0)
-texture = ExtResource("3482")
+texture = ExtResource("3492")
+patch_margin_left = 169
+patch_margin_right = 290
+patch_margin_top = 441
+patch_margin_bottom = 371
 mouse_filter = 2
 scale = Vector2(1, 0.96)
 

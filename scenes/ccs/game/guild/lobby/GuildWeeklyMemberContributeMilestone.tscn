@@ -1,8 +1,11 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=14 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/gui_icon_leader.png.tres" id="1982"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/gui_icon_leader.png.tres" id="1966"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-info/icon_XP.png.tres" id="1981"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-info/frame_diemconghien_2.png.tres" id="1995"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-3/guild-weekly-contribute/slot_rank.png.tres" id="2145"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -65,11 +68,11 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(287.0, 42.5)
+texture = ExtResource("2145")
 patch_margin_left = 92
 patch_margin_right = 30
 patch_margin_top = 27
 patch_margin_bottom = 27
-self_modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
 
 [node name="_txtNumber" type="Label" parent="_pnl"]
@@ -100,7 +103,7 @@ offset_right = 17.5
 offset_top = -0
 offset_bottom = 32
 pivot_offset = Vector2(17.5, 0.0)
-texture = ExtResource("1982")
+texture = ExtResource("1966")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.73, 0.73)
@@ -186,11 +189,11 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(90.5, 20.0)
+texture = ExtResource("1995")
 patch_margin_left = 13
 patch_margin_right = 13
 patch_margin_top = 10
 patch_margin_bottom = 10
-self_modulate = Color(1, 1, 1, 0)
 modulate = Color(0.38431, 0.38431, 0.38431, 1)
 mouse_filter = 2
 
@@ -222,5 +225,6 @@ offset_right = 25
 offset_top = -25
 offset_bottom = 25
 pivot_offset = Vector2(25.0, 25.0)
+texture = ExtResource("1981")
 expand_mode = 1
 mouse_filter = 2

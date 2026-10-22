@@ -1,14 +1,15 @@
-[gd_scene load_steps=20 format=3]
+[gd_scene load_steps=21 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/common_small_gold.png.tres" id="154"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_online.png.tres" id="1981"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/gui_icon_leader.png.tres" id="1982"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild_member_milestone.png.tres" id="2007"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/gui_icon_stt.png.tres" id="2008"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_offline.png.tres" id="2009"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-0/guild_contribute_point_small.png.tres" id="2011"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_online.png.tres" id="1965"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/gui_icon_leader.png.tres" id="1966"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild_member_milestone.png.tres" id="1992"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/gui_icon_stt.png.tres" id="1993"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_offline.png.tres" id="1994"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-info/frame_diemconghien_2.png.tres" id="1995"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/guild_contribute_point_small.png.tres" id="1996"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -84,7 +85,11 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(271.99, 45.235)
-texture = ExtResource("2007")
+texture = ExtResource("1992")
+patch_margin_left = 204
+patch_margin_right = 204
+patch_margin_top = 27
+patch_margin_bottom = 27
 mouse_filter = 2
 
 [node name="_imgNumberBox" type="TextureRect" parent="_pnl"]
@@ -97,7 +102,7 @@ offset_right = 41.7
 offset_top = -15.5
 offset_bottom = 15.5
 pivot_offset = Vector2(13.5, 15.5)
-texture = ExtResource("2008")
+texture = ExtResource("1993")
 expand_mode = 1
 mouse_filter = 2
 
@@ -129,7 +134,7 @@ offset_right = 17.5
 offset_top = -16
 offset_bottom = 16
 pivot_offset = Vector2(17.5, 16.0)
-texture = ExtResource("1982")
+texture = ExtResource("1966")
 expand_mode = 1
 mouse_filter = 2
 visible = false
@@ -213,7 +218,7 @@ offset_right = 20
 offset_top = -11
 offset_bottom = 11
 pivot_offset = Vector2(0.0, 11.0)
-texture = ExtResource("1981")
+texture = ExtResource("1965")
 expand_mode = 1
 mouse_filter = 2
 visible = false
@@ -246,7 +251,7 @@ offset_right = 20
 offset_top = -11
 offset_bottom = 11
 pivot_offset = Vector2(0.0, 11.0)
-texture = ExtResource("2009")
+texture = ExtResource("1994")
 expand_mode = 1
 mouse_filter = 2
 
@@ -335,7 +340,11 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(68.24605, 15.5)
-self_modulate = Color(1, 1, 1, 0)
+texture = ExtResource("1995")
+patch_margin_left = 13
+patch_margin_right = 13
+patch_margin_top = 10
+patch_margin_bottom = 10
 mouse_filter = 2
 
 [node name="_txtContributePoint" type="Label" parent="_pnl/_layoutContributePoint"]
@@ -366,6 +375,6 @@ offset_right = 20
 offset_top = -21
 offset_bottom = 21
 pivot_offset = Vector2(20.0, 21.0)
-texture = ExtResource("2011")
+texture = ExtResource("1996")
 expand_mode = 1
 mouse_filter = 2

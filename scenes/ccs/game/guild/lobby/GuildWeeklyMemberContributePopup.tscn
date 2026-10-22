@@ -1,7 +1,8 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_close.png.tres" id="107"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-3/guild-weekly-contribute/banner_rank.png.tres" id="2146"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -44,11 +45,11 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(308.0, 434.5)
+texture = ExtResource("2146")
 patch_margin_left = 21
 patch_margin_right = 21
 patch_margin_top = 83
 patch_margin_bottom = 46
-self_modulate = Color(1, 1, 1, 0)
 mouse_filter = 0
 
 [node name="_layoutClose" type="Panel" parent="_layoutPopup"]

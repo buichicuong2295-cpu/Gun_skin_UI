@@ -1,9 +1,9 @@
 [gd_scene load_steps=12 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31-ranking/e31_chest_gold_1.png.tres" id="1591"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31/e31_bar_chest.png.tres" id="1592"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31/e31_btn_exchange.png.tres" id="1593"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31-ranking/e31_chest_gold_1.png.tres" id="1454"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31/e31_bar_chest.png.tres" id="1455"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31/e31_btn_exchange.png.tres" id="1456"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -13,16 +13,32 @@ font = ExtResource("9")
 font_size = 28
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
-texture = ExtResource("1593")
+texture = ExtResource("1456")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
-texture = ExtResource("1593")
+texture = ExtResource("1456")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5"]
-texture = ExtResource("1593")
+texture = ExtResource("1456")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6"]
-texture = ExtResource("1593")
+texture = ExtResource("1456")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="LabelSettings" id="LabelSettings_7"]
 font = ExtResource("9")
@@ -62,7 +78,7 @@ offset_right = 90
 offset_top = -180
 offset_bottom = -0
 pivot_offset = Vector2(90.0, 180.0)
-texture = ExtResource("1591")
+texture = ExtResource("1454")
 expand_mode = 1
 mouse_filter = 2
 
@@ -76,7 +92,7 @@ offset_right = 75.5
 offset_top = -20.5
 offset_bottom = 20.5
 pivot_offset = Vector2(75.5, 20.5)
-texture = ExtResource("1592")
+texture = ExtResource("1455")
 expand_mode = 1
 mouse_filter = 2
 

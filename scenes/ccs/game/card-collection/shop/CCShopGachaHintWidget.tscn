@@ -1,8 +1,9 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/item_hint_bubble_speech2.png.tres" id="344"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/Bubble_Speech_Arrow2.png.tres" id="345"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-payment/popup_hint_1.png.tres" id="348"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/item_hint_bubble_speech2.png.tres" id="349"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/Bubble_Speech_Arrow2.png.tres" id="350"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -69,7 +70,11 @@ offset_right = 225
 offset_top = -380.22
 offset_bottom = -3.13
 pivot_offset = Vector2(225.0, 377.0901)
-self_modulate = Color(1, 1, 1, 0)
+texture = ExtResource("348")
+patch_margin_left = 141
+patch_margin_right = 35
+patch_margin_top = 23
+patch_margin_bottom = 57
 mouse_filter = 2
 
 [node name="_layoutItemsBuff" type="Panel" parent="_root/_layoutRandomItems"]
@@ -145,7 +150,11 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(107.5348, 24.32)
-texture = ExtResource("344")
+texture = ExtResource("349")
+patch_margin_left = 11
+patch_margin_right = 11
+patch_margin_top = 11
+patch_margin_bottom = 11
 mouse_filter = 2
 
 [node name="_txtEndlessBossPaymentPoint" type="Label" parent="_root/_layoutEndlessBossPaymentPoint"]
@@ -178,5 +187,9 @@ offset_right = 74.4195
 offset_top = -2.9699
 offset_bottom = 20.0301
 pivot_offset = Vector2(17.0, 23.0)
-texture = ExtResource("345")
+texture = ExtResource("350")
+patch_margin_left = 11
+patch_margin_right = 11
+patch_margin_top = 7
+patch_margin_bottom = 7
 mouse_filter = 2

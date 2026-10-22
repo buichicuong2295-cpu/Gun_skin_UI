@@ -2,14 +2,14 @@
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-0/e31_sub_token.png.tres" id="1607"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31-ranking/e31_popup_bg_2.png.tres" id="1636"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31-ranking/e31_progress_bar_bgr_2.png.tres" id="1637"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31-ranking/e31_progress_bar_short_2.png.tres" id="1638"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31-ranking/e31_special_milestone_bar.png.tres" id="1639"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31/e31_bar_milestone.png.tres" id="1640"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31/event31_shadow.png.tres" id="1641"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31-ranking/e31_coin.png.tres" id="1642"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/e31_sub_token.png.tres" id="1470"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31-ranking/e31_popup_bg_2.png.tres" id="1499"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31-ranking/e31_progress_bar_bgr_2.png.tres" id="1500"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31-ranking/e31_progress_bar_short_2.png.tres" id="1501"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31-ranking/e31_special_milestone_bar.png.tres" id="1502"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31/e31_bar_milestone.png.tres" id="1503"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31/event31_shadow.png.tres" id="1504"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31-ranking/e31_coin.png.tres" id="1505"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -78,7 +78,11 @@ offset_right = 253
 offset_top = -142
 offset_bottom = 142
 pivot_offset = Vector2(253.0, 142.0)
-texture = ExtResource("1636")
+texture = ExtResource("1499")
+patch_margin_left = 166
+patch_margin_right = 166
+patch_margin_top = 93
+patch_margin_bottom = 93
 mouse_filter = 2
 
 [node name="_panelProgress" type="Panel" parent="_layout"]
@@ -105,7 +109,11 @@ offset_right = 39.5
 offset_top = -432.83
 offset_bottom = 51
 pivot_offset = Vector2(39.5, 483.83)
-texture = ExtResource("1637")
+texture = ExtResource("1500")
+patch_margin_left = 11
+patch_margin_right = 11
+patch_margin_top = 48
+patch_margin_bottom = 45
 mouse_filter = 2
 
 [node name="_imgProgress" type="NinePatchRect" parent="_layout/_panelProgress/_imgProgressBgr"]
@@ -118,7 +126,11 @@ offset_right = 13
 offset_top = -80.7884
 offset_bottom = -4
 pivot_offset = Vector2(13.0, 76.7884)
-texture = ExtResource("1638")
+texture = ExtResource("1501")
+patch_margin_left = 11
+patch_margin_right = 12
+patch_margin_top = 11
+patch_margin_bottom = 11
 mouse_filter = 2
 
 [node name="_imgProgressMax" type="NinePatchRect" parent="_layout/_panelProgress/_imgProgressBgr"]
@@ -131,7 +143,11 @@ offset_right = 49.5
 offset_top = -101.502
 offset_bottom = -4
 pivot_offset = Vector2(12.0, 97.5018)
-texture = ExtResource("1638")
+texture = ExtResource("1501")
+patch_margin_left = 11
+patch_margin_right = 12
+patch_margin_top = 11
+patch_margin_bottom = 11
 modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
 
@@ -145,7 +161,7 @@ offset_right = 61.5
 offset_top = -61
 offset_bottom = 61
 pivot_offset = Vector2(61.5, 61.0)
-texture = ExtResource("1639")
+texture = ExtResource("1502")
 expand_mode = 1
 mouse_filter = 2
 
@@ -159,7 +175,7 @@ offset_right = 50
 offset_top = -50
 offset_bottom = 50
 pivot_offset = Vector2(50.0, 50.0)
-texture = ExtResource("1607")
+texture = ExtResource("1470")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.67, 0.67)
@@ -192,7 +208,7 @@ offset_right = 98
 offset_top = -30
 offset_bottom = 30
 pivot_offset = Vector2(0.0, 30.0)
-texture = ExtResource("1640")
+texture = ExtResource("1503")
 expand_mode = 1
 mouse_filter = 2
 
@@ -224,7 +240,7 @@ offset_right = 267
 offset_top = -81.3
 offset_bottom = -17.3
 pivot_offset = Vector2(267.0, 32.0)
-texture = ExtResource("1641")
+texture = ExtResource("1504")
 expand_mode = 1
 mouse_filter = 2
 
@@ -251,7 +267,7 @@ offset_right = 142.5
 offset_top = -223
 offset_bottom = -0
 pivot_offset = Vector2(142.5, 223.0)
-texture = ExtResource("1642")
+texture = ExtResource("1505")
 expand_mode = 1
 mouse_filter = 2
 

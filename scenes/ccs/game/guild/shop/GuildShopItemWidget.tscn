@@ -1,11 +1,14 @@
-[gd_scene load_steps=17 format=3]
+[gd_scene load_steps=20 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-0/icon_bomb.png.tres" id="706"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-0/guild_contribute_point_small.png.tres" id="2011"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/frame_time.png.tres" id="2187"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_green_2.png.tres" id="2210"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-quest/clock.png.tres" id="593"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-0/icon_bomb.png.tres" id="749"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/guild_contribute_point_small.png.tres" id="1996"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-quest/frame_time.png.tres" id="2175"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-shop/tab_1.png.tres" id="2196"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-shop/icon_hiem.png.tres" id="2197"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-shop/btn_green_2.png.tres" id="2198"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -87,11 +90,11 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(95.3, 165.0)
+texture = ExtResource("2196")
 patch_margin_left = 63
 patch_margin_right = 63
 patch_margin_top = 77
 patch_margin_bottom = 110
-self_modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
 
 [node name="_txtName" type="Label" parent="_root"]
@@ -122,7 +125,7 @@ offset_right = 50
 offset_top = -50
 offset_bottom = 50
 pivot_offset = Vector2(50.0, 50.0)
-texture = ExtResource("706")
+texture = ExtResource("749")
 expand_mode = 1
 mouse_filter = 2
 
@@ -136,6 +139,7 @@ offset_right = 170.5
 offset_top = -264
 offset_bottom = -208
 pivot_offset = Vector2(33.5, 28.0)
+texture = ExtResource("2197")
 expand_mode = 1
 mouse_filter = 2
 
@@ -197,7 +201,7 @@ offset_right = 79.5
 offset_top = -33.5
 offset_bottom = 33.5
 pivot_offset = Vector2(79.5, 33.5)
-texture = ExtResource("2210")
+texture = ExtResource("2198")
 expand_mode = 1
 mouse_filter = 2
 
@@ -228,7 +232,7 @@ offset_right = 128.98
 offset_top = -21
 offset_bottom = 21
 pivot_offset = Vector2(20.0, 21.0)
-texture = ExtResource("2011")
+texture = ExtResource("1996")
 expand_mode = 1
 mouse_filter = 2
 
@@ -256,7 +260,7 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(100.0, 22.71575)
-texture = ExtResource("2187")
+texture = ExtResource("2175")
 patch_margin_left = 20
 patch_margin_right = 20
 patch_margin_top = 14
@@ -273,6 +277,7 @@ offset_right = 41.8351
 offset_top = -48.796
 offset_bottom = -2.796
 pivot_offset = Vector2(19.5, 23.0)
+texture = ExtResource("593")
 expand_mode = 1
 mouse_filter = 2
 

@@ -1,7 +1,7 @@
 [gd_scene load_steps=11 format=3]
 
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/streak/streak/icon_calendar.png.tres" id="1"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/streak/streak/icon_calendar.png.tres" id="3175"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -175,7 +175,11 @@ offset_right = 68
 offset_top = -56.5
 offset_bottom = 56.5
 pivot_offset = Vector2(68.0, 56.5)
-texture = ExtResource("1")
+texture = ExtResource("3175")
+patch_margin_left = 61
+patch_margin_right = 60
+patch_margin_top = 37
+patch_margin_bottom = 37
 mouse_filter = 2
 
 [node name="_pnlStreakNumber" type="Panel" parent="_layoutPopup/_nodeStreakNumber"]

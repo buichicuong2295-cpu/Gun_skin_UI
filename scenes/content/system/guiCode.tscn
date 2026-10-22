@@ -4,49 +4,81 @@
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_orange.png.tres" id="47"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/common_input.png.tres" id="126"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/popup_01.png" id="130"]
-[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="3306"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="3361"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1"]
 texture = ExtResource("20")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2"]
 texture = ExtResource("20")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
 texture = ExtResource("20")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
 texture = ExtResource("20")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5"]
 texture = ExtResource("47")
+texture_margin_left = 90.0
+texture_margin_right = 90.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6"]
 texture = ExtResource("47")
+texture_margin_left = 90.0
+texture_margin_right = 90.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7"]
 texture = ExtResource("47")
+texture_margin_left = 90.0
+texture_margin_right = 90.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8"]
 texture = ExtResource("47")
+texture_margin_left = 90.0
+texture_margin_right = 90.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="LabelSettings" id="LabelSettings_9"]
-font = ExtResource("3306")
+font = ExtResource("3361")
 font_size = 30
 font_color = Color(0.33333, 0.070588, 0.011765, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_10"]
-font = ExtResource("3306")
+font = ExtResource("3361")
 font_size = 45
 font_color = Color(0.039216, 0.32549, 0.46667, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_11"]
-font = ExtResource("3306")
+font = ExtResource("3361")
 font_size = 32
 font_color = Color(0.039216, 0.32549, 0.46667, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_12"]
-font = ExtResource("3306")
+font = ExtResource("3361")
 font_size = 30
 font_color = Color(1, 0, 0, 1)
 
@@ -171,6 +203,10 @@ offset_top = -38
 offset_bottom = 38
 pivot_offset = Vector2(210.0, 38.0)
 texture = ExtResource("126")
+patch_margin_left = 25
+patch_margin_right = 25
+patch_margin_top = 25
+patch_margin_bottom = 25
 mouse_filter = 2
 
 [node name="label_Info" type="Label" parent="image_Bgr"]

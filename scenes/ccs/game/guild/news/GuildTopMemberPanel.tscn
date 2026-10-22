@@ -1,6 +1,7 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-3/guild-news/popup.png.tres" id="2164"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -48,10 +49,10 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(298.0, 220.765)
+texture = ExtResource("2164")
 patch_margin_right = 201
 patch_margin_top = 106
 patch_margin_bottom = 115
-self_modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
 
 [node name="_txtTitle" type="Label" parent="_root"]

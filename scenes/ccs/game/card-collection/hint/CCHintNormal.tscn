@@ -1,9 +1,9 @@
 [gd_scene load_steps=12 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/cc_hint_board_2.png.tres" id="257"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/card_collection_back.png.tres" id="258"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/cc_hint_arrow.png.tres" id="259"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/cc_hint_board_2.png.tres" id="262"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/card_collection_back.png.tres" id="263"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/cc_hint_arrow.png.tres" id="264"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -140,7 +140,11 @@ offset_right = 126.055
 offset_top = -47.22
 offset_bottom = 47.22
 pivot_offset = Vector2(126.055, 47.22)
-texture = ExtResource("257")
+texture = ExtResource("262")
+patch_margin_left = 36
+patch_margin_right = 46
+patch_margin_top = 11
+patch_margin_bottom = 11
 mouse_filter = 2
 
 [node name="_txtItemName" type="Label" parent="_root/_layoutContent/_layoutInnerContent"]
@@ -172,7 +176,7 @@ offset_right = 265.349
 offset_top = -146.38
 offset_bottom = 58.6199
 pivot_offset = Vector2(79.0, 102.5)
-texture = ExtResource("258")
+texture = ExtResource("263")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.3, 0.3)
@@ -224,7 +228,11 @@ offset_right = 14
 offset_top = -20
 offset_bottom = -0
 pivot_offset = Vector2(14.0, 20.0)
-texture = ExtResource("259")
+texture = ExtResource("264")
+patch_margin_left = 11
+patch_margin_right = 11
+patch_margin_top = 7
+patch_margin_bottom = 7
 mouse_filter = 2
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]

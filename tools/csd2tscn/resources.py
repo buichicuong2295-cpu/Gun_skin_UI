@@ -112,12 +112,27 @@ class ResourceRegistry:
         plist_stem = atlas_godot.rsplit("/", 1)[1].rsplit(".", 1)[0]
         return f"{atlas_dir}/frames/{plist_stem}/{sprite_filename}.tres"
 
-    def register_texture(self, csd_path: str) -> Optional[int]:
+    def register_texture(self, csd_path: str, local: bool = False) -> Optional[int]:
         """Register a texture resource. Returns resource ID or None if skip.
 
         If sprite_lookup is available and the sprite is found in an atlas,
         registers the .tres AtlasTexture file as ext_resource.
+        local: ccs-parser UserData "LocalTexture" (UIUtils.setImageTexture(img, file, true)): the loose image file even
+        when an atlas has a frame of that name (rating.png is both a loose file and a login.plist frame).
         """
+        if local:
+            normalized = self._normalize_path(csd_path)
+            key = normalized + "#local"
+            if key in self._resources:
+                return self._resources[key][0]
+            loose = self._file_index.get(normalized.rsplit("/", 1)[-1])
+            if not loose:
+                return self.register_texture(csd_path)
+            rid = self._next_id
+            self._next_id += 1
+            self._resources[key] = (rid, "Texture2D", loose)
+            self._scene_paths[key] = loose
+            return rid
         normalized = self._normalize_path(csd_path)
         godot_path = self.remap_path(normalized)
         if godot_path is None:
@@ -158,6 +173,36 @@ class ResourceRegistry:
         self._resources[normalized] = (rid, "Texture2D", csd_path.strip())
         return rid
 
+    def texture_size(self, csd_path: str) -> Optional[tuple[int, int]]:
+        """The source size (px) of a layout texture: its atlas frame's sourceSize, or the loose PNG's header.
+        None when unknown (Scale9Origin* insets need it: the right / bottom insets are size - origin - width)."""
+        normalized = self._normalize_path(csd_path)
+        if not normalized:
+            return None
+        if self._sprite_lookup is not None:
+            names = []
+            m = re.match(r"(?:.*/)?sprite-sheets/[^/]+/(.+)$", normalized)
+            if m:
+                names.append(m.group(1))
+            if "/" in normalized:
+                names.append(normalized)
+            names.append(normalized.split("/")[-1])
+            for nm in names:
+                frame = self._sprite_lookup.find(nm)
+                if frame is not None:
+                    return (frame.source_w, frame.source_h)
+        godot_path = self._file_index.get(normalized.rsplit("/", 1)[-1])
+        if godot_path and godot_path.startswith("res://") and self._output_root is not None:
+            p = Path(self._output_root) / godot_path[len("res://"):]
+            try:
+                with open(p, "rb") as f:
+                    head = f.read(24)
+                if head[:8] == b"\x89PNG\r\n\x1a\n":
+                    return (int.from_bytes(head[16:20], "big"), int.from_bytes(head[20:24], "big"))
+            except OSError:
+                return None
+        return None
+
     def register_scene(self, csd_path: str) -> Optional[int]:
         """Register a scene (.csd → .tscn) resource. Returns resource ID or None."""
         normalized = self._normalize_path(csd_path)
@@ -194,11 +239,13 @@ class ResourceRegistry:
         self._resources[normalized] = (rid, "FontFile", csd_path.strip())
         return rid
 
-    def get_id(self, csd_path: str) -> Optional[int]:
-        """Get the resource ID for a previously registered path.
+    def get_id(self, csd_path: str, local: bool = False) -> Optional[int]:
+        """Get the resource ID for a previously registered path (local: the LocalTexture loose file).
 
         Returns None if the resource file does not exist on disk.
         """
+        if local and (self._normalize_path(csd_path) + "#local") in self._resources:
+            return self._resources[self._normalize_path(csd_path) + "#local"][0]
         normalized = self._normalize_path(csd_path)
         if normalized in self._resources:
             rtype = self._resources[normalized][1]

@@ -1,7 +1,7 @@
 [gd_scene load_steps=6 format=3]
 
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/wheel-boss/WheelBossGoldBar.png.tres" id="2703"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-0-vn/superSpin_textSpin.png.tres" id="3174"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/wheel-boss/WheelBossGoldBar.png.tres" id="2704"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-0-vn/superSpin_textSpin.png.tres" id="3226"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -50,7 +50,11 @@ offset_right = 232.01
 offset_top = -78.5
 offset_bottom = 78.5
 pivot_offset = Vector2(232.01005, 78.5)
-texture = ExtResource("2703")
+texture = ExtResource("2704")
+patch_margin_left = 73
+patch_margin_right = 89
+patch_margin_top = 31
+patch_margin_bottom = 31
 mouse_filter = 2
 
 [node name="_layoutContainer" type="Panel" parent="_root"]
@@ -332,6 +336,6 @@ offset_right = 55
 offset_top = -22
 offset_bottom = 22
 pivot_offset = Vector2(55.0, 22.0)
-texture = ExtResource("3174")
+texture = ExtResource("3226")
 expand_mode = 1
 mouse_filter = 2

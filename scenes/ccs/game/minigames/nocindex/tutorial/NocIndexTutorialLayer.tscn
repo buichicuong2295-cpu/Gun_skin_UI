@@ -1,8 +1,8 @@
 [gd_scene load_steps=15 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="3"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/mls_tab_gift_2.png.tres" id="34"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/button/btn_skip.png.tres" id="161"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/mls_tab_gift_2.png.tres" id="37"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/button/btn_skip.png.tres" id="171"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(0, 0, 0, 0.78431)
@@ -30,16 +30,32 @@ font_size = 30
 font_color = Color(0.38824, 0.24314, 0.12941, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7"]
-texture = ExtResource("161")
+texture = ExtResource("171")
+texture_margin_left = 23.0
+texture_margin_right = 17.0
+texture_margin_top = 17.0
+texture_margin_bottom = 20.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8"]
-texture = ExtResource("161")
+texture = ExtResource("171")
+texture_margin_left = 23.0
+texture_margin_right = 17.0
+texture_margin_top = 17.0
+texture_margin_bottom = 20.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_9"]
-texture = ExtResource("161")
+texture = ExtResource("171")
+texture_margin_left = 23.0
+texture_margin_right = 17.0
+texture_margin_top = 17.0
+texture_margin_bottom = 20.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_10"]
-texture = ExtResource("161")
+texture = ExtResource("171")
+texture_margin_left = 23.0
+texture_margin_right = 17.0
+texture_margin_top = 17.0
+texture_margin_bottom = 20.0
 
 [sub_resource type="LabelSettings" id="LabelSettings_11"]
 font = ExtResource("3")
@@ -86,7 +102,11 @@ offset_right = 248.944
 offset_top = -182.27
 offset_bottom = 5.94145
 pivot_offset = Vector2(248.94395, 94.10595)
-texture = ExtResource("34")
+texture = ExtResource("37")
+patch_margin_left = 81
+patch_margin_right = 81
+patch_margin_top = 40
+patch_margin_bottom = 40
 mouse_filter = 2
 
 [node name="_nodeChar1" type="Control" parent="_panelTooltip"]
@@ -162,7 +182,11 @@ offset_right = 248.944
 offset_top = -367.063
 offset_bottom = -178.851
 pivot_offset = Vector2(248.94395, 0.0)
-texture = ExtResource("34")
+texture = ExtResource("37")
+patch_margin_left = 81
+patch_margin_right = 81
+patch_margin_top = 40
+patch_margin_bottom = 40
 mouse_filter = 2
 
 [node name="_nodeChar2" type="Control" parent="_panelWelcome"]

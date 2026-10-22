@@ -1,12 +1,13 @@
-[gd_scene load_steps=16 format=3]
+[gd_scene load_steps=17 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_rank_up_1.png.tres" id="2027"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/guild/league/GuildLeagueDetailTab.tscn" id="2078"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/guild_frame_info_1.png.tres" id="2080"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/guild_medal_2.png.tres" id="2081"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/dynamic-update/guild_frame_user.png" id="2084"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/guild_badge_5.png.tres" id="2086"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_rank_up_1.png.tres" id="2012"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/guild/league/GuildLeagueDetailTab.tscn" id="2063"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/guild_frame_info_1.png.tres" id="2065"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/guild_medal_2.png.tres" id="2066"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/dynamic-update/guild_frame_user.png" id="2069"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-3/guild-league/Slot_Guild_Info.png.tres" id="2070"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/guild_badge_5.png.tres" id="2071"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -70,14 +71,14 @@ offset_right = 303.5
 offset_top = -972
 offset_bottom = -0
 pivot_offset = Vector2(303.5, 972.0)
-texture = ExtResource("2084")
+texture = ExtResource("2069")
 patch_margin_left = 200
 patch_margin_right = 200
 patch_margin_top = 500
 patch_margin_bottom = 100
 mouse_filter = 2
 
-[node name="_tab" parent="." instance=ExtResource("2078")]
+[node name="_tab" parent="." instance=ExtResource("2063")]
 anchor_left = 0
 anchor_right = 0
 anchor_top = 1
@@ -122,11 +123,11 @@ offset_right = 82
 offset_top = -69
 offset_bottom = 69
 pivot_offset = Vector2(82.0, 69.0)
+texture = ExtResource("2070")
 patch_margin_left = 45
 patch_margin_right = 45
 patch_margin_top = 45
 patch_margin_bottom = 45
-self_modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
 
 [node name="_imgGuildBadge" type="TextureRect" parent="_layoutHeader/_nodeGuildInfo"]
@@ -139,7 +140,7 @@ offset_right = 47
 offset_top = -46
 offset_bottom = 28
 pivot_offset = Vector2(47.0, 37.0)
-texture = ExtResource("2086")
+texture = ExtResource("2071")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.7, 0.7)
@@ -208,7 +209,7 @@ offset_right = 190.5
 offset_top = -19
 offset_bottom = 19
 pivot_offset = Vector2(190.5, 19.0)
-texture = ExtResource("2080")
+texture = ExtResource("2065")
 expand_mode = 1
 mouse_filter = 2
 
@@ -222,7 +223,7 @@ offset_right = 80.5
 offset_top = -77.5
 offset_bottom = 45.5
 pivot_offset = Vector2(62.5, 61.5)
-texture = ExtResource("2081")
+texture = ExtResource("2066")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.5, 0.5)
@@ -273,7 +274,7 @@ offset_right = 338.124
 offset_top = -44.9815
 offset_bottom = -4.9815
 pivot_offset = Vector2(17.0, 20.0)
-texture = ExtResource("2027")
+texture = ExtResource("2012")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(1.2, 1.2)

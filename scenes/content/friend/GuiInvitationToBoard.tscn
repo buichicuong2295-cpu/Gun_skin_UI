@@ -1,59 +1,91 @@
 [gd_scene load_steps=20 format=3]
 
-[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="3306"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/invite-friend-to-board/Invite_Friend_To_Board_Loading_Spinner.png.tres" id="3409"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/invite-friend-to-board/Invite_Friend_To_Board_Board.png.tres" id="3414"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/invite-friend-to-board/Invite_Friend_To_Board_Green_Button.png.tres" id="3415"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/invite-friend-to-board/Invite_Friend_To_Board_Red_Button.png.tres" id="3416"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="3361"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/invite-friend-to-board/Invite_Friend_To_Board_Loading_Spinner.png.tres" id="3418"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/invite-friend-to-board/Invite_Friend_To_Board_Board.png.tres" id="3422"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/invite-friend-to-board/Invite_Friend_To_Board_Green_Button.png.tres" id="3423"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/invite-friend-to-board/Invite_Friend_To_Board_Red_Button.png.tres" id="3424"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_2"]
-font = ExtResource("3306")
+font = ExtResource("3361")
 font_size = 30
 font_color = Color(0.039216, 0.082353, 0.2902, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_3"]
-font = ExtResource("3306")
+font = ExtResource("3361")
 font_size = 22
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
-texture = ExtResource("3415")
+texture = ExtResource("3423")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5"]
-texture = ExtResource("3415")
+texture = ExtResource("3423")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6"]
-texture = ExtResource("3415")
+texture = ExtResource("3423")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7"]
-texture = ExtResource("3415")
+texture = ExtResource("3423")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="LabelSettings" id="LabelSettings_8"]
-font = ExtResource("3306")
+font = ExtResource("3361")
 font_size = 26
 font_color = Color(0.090196, 0.35294, 0, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_9"]
-texture = ExtResource("3416")
+texture = ExtResource("3424")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_10"]
-texture = ExtResource("3416")
+texture = ExtResource("3424")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_11"]
-texture = ExtResource("3416")
+texture = ExtResource("3424")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_12"]
-texture = ExtResource("3416")
+texture = ExtResource("3424")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="LabelSettings" id="LabelSettings_13"]
-font = ExtResource("3306")
+font = ExtResource("3361")
 font_size = 26
 font_color = Color(0.37647, 0.066667, 0.027451, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_14"]
-font = ExtResource("3306")
+font = ExtResource("3361")
 font_size = 20
 
 [node name="Node" type="Control"]
@@ -85,7 +117,7 @@ offset_right = 166.5
 offset_top = -90.5
 offset_bottom = 90.5
 pivot_offset = Vector2(166.5, 90.5)
-texture = ExtResource("3414")
+texture = ExtResource("3422")
 expand_mode = 1
 mouse_filter = 2
 
@@ -184,7 +216,7 @@ offset_right = 20
 offset_top = -20
 offset_bottom = 20
 pivot_offset = Vector2(20.0, 20.0)
-texture = ExtResource("3409")
+texture = ExtResource("3418")
 expand_mode = 1
 mouse_filter = 2
 visible = false
@@ -234,7 +266,7 @@ offset_right = 20
 offset_top = -20
 offset_bottom = 20
 pivot_offset = Vector2(20.0, 20.0)
-texture = ExtResource("3409")
+texture = ExtResource("3418")
 expand_mode = 1
 mouse_filter = 2
 visible = false

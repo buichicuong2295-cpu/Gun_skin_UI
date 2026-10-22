@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3]
 
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/freemode/frames/interact/interact_frame_item_container.png.tres" id="1913"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/freemode/frames/interact/interact_frame_item_container.png.tres" id="1881"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -35,7 +35,11 @@ offset_right = 190
 offset_top = -125
 offset_bottom = 125
 pivot_offset = Vector2(190.0, 125.0)
-texture = ExtResource("1913")
+texture = ExtResource("1881")
+patch_margin_left = 62
+patch_margin_right = 59
+patch_margin_top = 42
+patch_margin_bottom = 34
 mouse_filter = 2
 
 [node name="_scrollView" type="ScrollContainer" parent="_pnlTab/_imgContainer"]

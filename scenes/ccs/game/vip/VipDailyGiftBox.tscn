@@ -1,18 +1,18 @@
 [gd_scene load_steps=24 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_green.png.tres" id="1"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/streak/streak/frame_Vip1.png.tres" id="2"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/streak/streak/frame_Vip2.png.tres" id="3"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/streak/streak/frame_item.png.tres" id="4"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/streak/streak/txt_VIP.png.tres" id="5"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/common_small_diamond.png.tres" id="340"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_orange_disabled.png.tres" id="392"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_clock.png.tres" id="679"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/common_small_gold.png.tres" id="1221"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/ShapeRoundedRectangle_64px.png.tres" id="2207"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/vip/btn_next_yellow_vip.png.tres" id="3231"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/vip/vip_board_time_1.png.tres" id="3233"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-0/common_small_diamond.png.tres" id="345"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_orange_disabled.png.tres" id="397"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_clock.png.tres" id="721"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/common_small_gold.png.tres" id="1990"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/ShapeRoundedRectangle_64px.png.tres" id="2195"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/streak/streak/frame_Vip1.png.tres" id="3282"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/streak/streak/frame_Vip2.png.tres" id="3283"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/vip/btn_next_yellow_vip.png.tres" id="3284"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/streak/streak/frame_item.png.tres" id="3285"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/vip/vip_board_time_1.png.tres" id="3286"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/streak/streak/txt_VIP.png.tres" id="3287"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -81,7 +81,11 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(299.5062, 0.0)
-texture = ExtResource("2")
+texture = ExtResource("3282")
+patch_margin_left = 24
+patch_margin_right = 26
+patch_margin_top = 97
+patch_margin_bottom = 26
 mouse_filter = 2
 
 [node name="_imgGiftBox2" type="NinePatchRect" parent="_layoutRoot"]
@@ -94,7 +98,11 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(304.5, 247.8264)
-texture = ExtResource("3")
+texture = ExtResource("3283")
+patch_margin_left = 24
+patch_margin_right = 26
+patch_margin_top = 24
+patch_margin_bottom = 24
 mouse_filter = 2
 
 [node name="_layoutSelectGift" type="Panel" parent="_layoutRoot"]
@@ -120,7 +128,11 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(224.735, 80.555)
-texture = ExtResource("2207")
+texture = ExtResource("2195")
+patch_margin_left = 21
+patch_margin_right = 21
+patch_margin_top = 22
+patch_margin_bottom = 22
 modulate = Color(0.5098, 0.43922, 0.97647, 1)
 mouse_filter = 2
 
@@ -134,7 +146,11 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(176.75405, 0.0)
-texture = ExtResource("2207")
+texture = ExtResource("2195")
+patch_margin_left = 21
+patch_margin_right = 21
+patch_margin_top = 22
+patch_margin_bottom = 22
 modulate = Color(0.44314, 0.37647, 0.89412, 1)
 mouse_filter = 2
 
@@ -161,7 +177,7 @@ offset_right = 0
 offset_top = -27.808
 offset_bottom = 27.192
 pivot_offset = Vector2(40.0, 27.808000000000003)
-texture = ExtResource("3231")
+texture = ExtResource("3284")
 expand_mode = 1
 mouse_filter = 2
 
@@ -175,7 +191,7 @@ offset_right = 48
 offset_top = -78
 offset_bottom = -0
 pivot_offset = Vector2(48.0, 78.0)
-texture = ExtResource("4")
+texture = ExtResource("3285")
 expand_mode = 1
 mouse_filter = 2
 
@@ -189,7 +205,7 @@ offset_right = 20
 offset_top = -20
 offset_bottom = 20
 pivot_offset = Vector2(20.0, 20.0)
-texture = ExtResource("1221")
+texture = ExtResource("1990")
 expand_mode = 1
 mouse_filter = 2
 
@@ -216,7 +232,7 @@ offset_right = 0
 offset_top = -27.808
 offset_bottom = 27.192
 pivot_offset = Vector2(40.0, 27.808000000000003)
-texture = ExtResource("3231")
+texture = ExtResource("3284")
 expand_mode = 1
 mouse_filter = 2
 flip_h = true
@@ -231,7 +247,7 @@ offset_right = 48
 offset_top = -78
 offset_bottom = -0
 pivot_offset = Vector2(48.0, 78.0)
-texture = ExtResource("4")
+texture = ExtResource("3285")
 expand_mode = 1
 mouse_filter = 2
 
@@ -245,7 +261,7 @@ offset_right = 20
 offset_top = -20
 offset_bottom = 20
 pivot_offset = Vector2(20.0, 20.0)
-texture = ExtResource("340")
+texture = ExtResource("345")
 expand_mode = 1
 mouse_filter = 2
 
@@ -261,7 +277,7 @@ offset_bottom = 42.5
 pivot_offset = Vector2(98.0, 42.5)
 texture_normal = ExtResource("1")
 texture_pressed = ExtResource("1")
-texture_disabled = ExtResource("392")
+texture_disabled = ExtResource("397")
 ignore_texture_size = true
 stretch_mode = 0
 mouse_filter = 0
@@ -357,7 +373,7 @@ offset_right = 61
 offset_top = -64.96
 offset_bottom = -39.96
 pivot_offset = Vector2(61.0, 0.0)
-texture = ExtResource("3233")
+texture = ExtResource("3286")
 expand_mode = 1
 mouse_filter = 2
 
@@ -389,7 +405,7 @@ offset_right = 41.4805
 offset_top = -40.9858
 offset_bottom = 15.0142
 pivot_offset = Vector2(23.5, 28.0)
-texture = ExtResource("679")
+texture = ExtResource("721")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.4, 0.4)
@@ -424,7 +440,7 @@ offset_right = 176.358
 offset_top = -324.498
 offset_bottom = -271.498
 pivot_offset = Vector2(48.5, 26.5)
-texture = ExtResource("5")
+texture = ExtResource("3287")
 expand_mode = 1
 mouse_filter = 2
 

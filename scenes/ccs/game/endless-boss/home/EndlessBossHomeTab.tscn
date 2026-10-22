@@ -1,55 +1,38 @@
-[gd_scene load_steps=42 format=3]
+[gd_scene load_steps=39 format=3]
 
-[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="19"]
-[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="21"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-equip/total-stat/power/icon_power.png.tres" id="82"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/dynamic-update/background_endless_boss_1.png" id="107"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-lobby/frame_info.png.tres" id="108"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-lobby/ava_frame_power.png.tres" id="109"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-lobby/frame_info_2.png.tres" id="110"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-lobby/frame_power.png.tres" id="111"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-lobby/btn_yellow.png.tres" id="112"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-lobby/icon_fire_streak_bg.png.tres" id="113"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-lobby/icon_fire_streak.png.tres" id="114"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_endless_boss_pearl_small.png.tres" id="115"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_endless_boss_flame_small.png.tres" id="116"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/board_choose_reward.png.tres" id="117"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/item_hint_bubble_speech.png.tres" id="118"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-lobby/btn_green.png.tres" id="119"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/button_white.png.tres" id="120"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/rating.png" id="188"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-equip/total-stat/power/icon_power.png.tres" id="525"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/dynamic-update/background_endless_boss_1.png" id="559"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-lobby/frame_power.png.tres" id="560"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/endless-boss/home/EndlessBossMapProgress.tscn" id="561"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-lobby/frame_info.png.tres" id="562"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-lobby/ava_frame_power.png.tres" id="563"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-lobby/frame_info_2.png.tres" id="564"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-lobby/frame_reward.png.tres" id="565"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-lobby/frame_reward_level.png.tres" id="566"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-lobby/icon_plus.png.tres" id="567"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/endless-boss/EndlessBossStreakPanel.tscn" id="568"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-lobby/btn_yellow.png.tres" id="569"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/item_hint_bubble_speech.png.tres" id="570"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-lobby/btn_green.png.tres" id="571"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/button_white.png.tres" id="572"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/btn_inventory.png.tres" id="573"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
 
-[sub_resource type="LabelSettings" id="LabelSettings_2"]
-font = ExtResource("21")
-font_size = 26
-font_color = Color(0.99608, 0.93333, 0, 1)
-outline_size = 1
-outline_color = Color(0, 0, 0, 1)
-
-[sub_resource type="LabelSettings" id="LabelSettings_3"]
-font = ExtResource("21")
-font_size = 24
-font_color = Color(0.99216, 0.89804, 0.72941, 1)
-outline_size = 6
-outline_color = Color(0.14118, 0.2549, 0.49412, 1)
-
-[sub_resource type="LabelSettings" id="LabelSettings_4"]
-font = ExtResource("21")
-font_size = 24
-font_color = Color(0, 0.78039, 1, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2"]
 bg_color = Color(1, 1, 1, 0)
 
-[sub_resource type="LabelSettings" id="LabelSettings_6"]
-font = ExtResource("21")
+[sub_resource type="LabelSettings" id="LabelSettings_3"]
+font = ExtResource("9")
 font_size = 36
 font_color = Color(0.62745, 0.12941, 0.062745, 1)
 
-[sub_resource type="LabelSettings" id="LabelSettings_7"]
-font = ExtResource("21")
+[sub_resource type="LabelSettings" id="LabelSettings_4"]
+font = ExtResource("9")
 font_size = 22
 outline_size = 1
 outline_color = Color(0, 0, 0, 1)
@@ -57,8 +40,8 @@ shadow_size = 1
 shadow_color = Color(0, 0, 0, 1)
 shadow_offset = Vector2(0.0, 1.0)
 
-[sub_resource type="LabelSettings" id="LabelSettings_8"]
-font = ExtResource("21")
+[sub_resource type="LabelSettings" id="LabelSettings_5"]
+font = ExtResource("9")
 font_size = 40
 outline_size = 6
 outline_color = Color(0, 0, 0, 1)
@@ -66,30 +49,51 @@ shadow_size = 1
 shadow_color = Color(0, 0, 0, 1)
 shadow_offset = Vector2(0.0, 2.0)
 
+[sub_resource type="LabelSettings" id="LabelSettings_6"]
+font = ExtResource("9")
+font_size = 26
+font_color = Color(0.99608, 0.93333, 0, 1)
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_7"]
+font = ExtResource("9")
+font_size = 24
+font_color = Color(0.99216, 0.89804, 0.72941, 1)
+outline_size = 6
+outline_color = Color(0.14118, 0.2549, 0.49412, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_8"]
+font = ExtResource("9")
+font_size = 24
+font_color = Color(0, 0.78039, 1, 1)
+
 [sub_resource type="LabelSettings" id="LabelSettings_9"]
-font = ExtResource("21")
-font_size = 34
-font_color = Color(0.61961, 0.13333, 0.023529, 1)
+font = ExtResource("9")
+font_size = 26
+outline_size = 6
+outline_color = Color(0.14118, 0.21961, 0.47059, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_10"]
-font = ExtResource("21")
-font_size = 24
-outline_size = 6
+font = ExtResource("9")
+font_size = 35
+outline_size = 1
 outline_color = Color(0, 0, 0, 1)
+shadow_size = 1
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(0.0, 2.0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_11"]
-font = ExtResource("21")
-font_size = 24
-outline_size = 6
-outline_color = Color(0, 0, 0, 1)
+font = ExtResource("9")
+font_size = 28
+font_color = Color(0.52549, 0.25882, 0.090196, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_12"]
-font = ExtResource("21")
-font_size = 25
-font_color = Color(0.61961, 0.13333, 0.023529, 1)
+font = ExtResource("9")
+font_size = 24
 
 [sub_resource type="LabelSettings" id="LabelSettings_13"]
-font = ExtResource("21")
+font = ExtResource("9")
 font_size = 35
 outline_size = 1
 outline_color = Color(0, 0, 0, 1)
@@ -98,284 +102,42 @@ shadow_color = Color(0, 0, 0, 1)
 shadow_offset = Vector2(0.0, 2.0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_14"]
-font = ExtResource("21")
-font_size = 28
-font_color = Color(0.52549, 0.25882, 0.090196, 1)
-
-[sub_resource type="LabelSettings" id="LabelSettings_15"]
-font = ExtResource("21")
-font_size = 24
-
-[sub_resource type="LabelSettings" id="LabelSettings_16"]
-font = ExtResource("21")
-font_size = 35
-outline_size = 1
-outline_color = Color(0, 0, 0, 1)
-shadow_size = 1
-shadow_color = Color(0, 0, 0, 1)
-shadow_offset = Vector2(0.0, 2.0)
-
-[sub_resource type="LabelSettings" id="LabelSettings_17"]
-font = ExtResource("21")
+font = ExtResource("9")
 font_size = 28
 font_color = Color(0.070588, 0.40784, 0.011765, 1)
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_15"]
+texture = ExtResource("572")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_16"]
+texture = ExtResource("572")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_17"]
+texture = ExtResource("572")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_18"]
-texture = ExtResource("120")
+texture = ExtResource("572")
 texture_margin_left = 15.0
 texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_19"]
-texture = ExtResource("120")
-texture_margin_left = 15.0
-texture_margin_right = 15.0
-texture_margin_top = 11.0
-texture_margin_bottom = 11.0
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_20"]
-texture = ExtResource("120")
-texture_margin_left = 15.0
-texture_margin_right = 15.0
-texture_margin_top = 11.0
-texture_margin_bottom = 11.0
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_21"]
-texture = ExtResource("120")
-texture_margin_left = 15.0
-texture_margin_right = 15.0
-texture_margin_top = 11.0
-texture_margin_bottom = 11.0
-
-[sub_resource type="LabelSettings" id="LabelSettings_22"]
-font = ExtResource("19")
+[sub_resource type="LabelSettings" id="LabelSettings_19"]
+font = ExtResource("2")
 font_size = 29
 font_color = Color(0.30196, 0.30196, 0.30196, 1)
-
-[sub_resource type="Animation" id="Anim_0"]
-resource_name = "default"
-length = 0.83333
-loop_mode = 0
-step = 0.016667
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("_root/_imgBtnPlay/_pnlStreak/_streakCallout:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5, 0.53333, 0.58333, 0.83333),
-"transitions": PackedFloat32Array(1, 1, 1, -1.6, 1),
-"update": 0,
-"values": [Vector2(-155.84, -179.27), Vector2(-155.84, -179.27), Vector2(-155.84, -179.27), Vector2(-155.84, -179.27), Vector2(-155.84, -179.27)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("_root/_imgBtnPlay/_pnlStreak/_streakCallout:scale")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.5, 0.53333, 0.58333, 0.83333),
-"transitions": PackedFloat32Array(1, 1, 1, -1.6, 1),
-"update": 0,
-"values": [Vector2(0.0001, 0.0001), Vector2(1, 1), Vector2(0.0001, 0.0001), Vector2(1, 1), Vector2(0.0001, 0.0001)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("_root/_imgBtnPlay/_pnlStreak/_streakCallout:rotation")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.5, 0.53333, 0.58333, 0.83333),
-"transitions": PackedFloat32Array(1, 1, 1, -1.6, 1),
-"update": 0,
-"values": [-2.3562, 0, 0, 0, 0]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("_root/_imgBtnPlay/_pnlStreak/_streakCallout:modulate:a")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.53333, 0.58333, 0.83333),
-"transitions": PackedFloat32Array(1, 1, -1.6, 1),
-"update": 0,
-"values": [1, 1, 1, 0]
-}
-
-[sub_resource type="Animation" id="Anim_1"]
-resource_name = "streakCalloutPopIn"
-length = 0.5
-loop_mode = 0
-step = 0.016667
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("_root/_imgBtnPlay/_pnlStreak/_streakCallout:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(-155.84, -179.27), Vector2(-155.84, -179.27)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("_root/_imgBtnPlay/_pnlStreak/_streakCallout:scale")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.5),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(0.0001, 0.0001), Vector2(1, 1)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("_root/_imgBtnPlay/_pnlStreak/_streakCallout:rotation")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.5),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [-2.3562, 0]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("_root/_imgBtnPlay/_pnlStreak/_streakCallout:modulate:a")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [1]
-}
-
-[sub_resource type="Animation" id="Anim_2"]
-resource_name = "streakCalloutPopOut"
-length = 0.25
-loop_mode = 0
-step = 0.016667
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("_root/_imgBtnPlay/_pnlStreak/_streakCallout:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.25),
-"transitions": PackedFloat32Array(-1.6, 1),
-"update": 0,
-"values": [Vector2(-155.84, -179.27), Vector2(-155.84, -179.27)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("_root/_imgBtnPlay/_pnlStreak/_streakCallout:scale")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.25),
-"transitions": PackedFloat32Array(-1.6, 1),
-"update": 0,
-"values": [Vector2(1, 1), Vector2(0.0001, 0.0001)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("_root/_imgBtnPlay/_pnlStreak/_streakCallout:rotation")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.25),
-"transitions": PackedFloat32Array(-1.6, 1),
-"update": 0,
-"values": [0, 0]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("_root/_imgBtnPlay/_pnlStreak/_streakCallout:modulate:a")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.25),
-"transitions": PackedFloat32Array(-1.6, 1),
-"update": 0,
-"values": [1, 0]
-}
-
-[sub_resource type="Animation" id="Anim_3"]
-resource_name = "streakCalloutInit"
-length = 0
-loop_mode = 0
-step = 0.016667
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("_root/_imgBtnPlay/_pnlStreak/_streakCallout:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(-155.84, -179.27)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("_root/_imgBtnPlay/_pnlStreak/_streakCallout:scale")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(0.0001, 0.0001)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("_root/_imgBtnPlay/_pnlStreak/_streakCallout:rotation")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [0]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("_root/_imgBtnPlay/_pnlStreak/_streakCallout:modulate:a")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [1]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimLib_default"]
-_data = {
-"default": SubResource("Anim_0"),
-"streakCalloutPopIn": SubResource("Anim_1"),
-"streakCalloutPopOut": SubResource("Anim_2"),
-"streakCalloutInit": SubResource("Anim_3")
-}
 
 [node name="Layer" type="Control"]
 offset_right = 640
@@ -392,7 +154,7 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(320.0, 568.0)
-texture = ExtResource("107")
+texture = ExtResource("559")
 expand_mode = 1
 mouse_filter = 2
 
@@ -409,135 +171,6 @@ pivot_offset = Vector2(320.0, 568.0)
 theme_override_styles/panel = SubResource("StyleBoxFlat_1")
 mouse_filter = 2
 
-[node name="_imgUserInfoBgr" type="NinePatchRect" parent="_root"]
-anchor_left = 0.025
-anchor_right = 0.975
-anchor_top = 0
-anchor_bottom = 0
-offset_left = 0
-offset_right = 0
-offset_top = 102.24
-offset_bottom = 162.24
-pivot_offset = Vector2(304.0, 0.0)
-texture = ExtResource("108")
-patch_margin_left = 175
-patch_margin_right = 175
-patch_margin_top = 19
-patch_margin_bottom = 19
-mouse_filter = 2
-
-[node name="_imgUserPowerBgr" type="NinePatchRect" parent="_root/_imgUserInfoBgr"]
-anchor_left = 0
-anchor_right = 0
-anchor_top = 1.13
-anchor_bottom = 1.13
-offset_left = 87.4304
-offset_right = 317.43
-offset_top = -17.5
-offset_bottom = 17.5
-pivot_offset = Vector2(0.0, 17.5)
-texture = ExtResource("109")
-patch_margin_left = 59
-patch_margin_right = 70
-patch_margin_top = 11
-patch_margin_bottom = 20
-mouse_filter = 2
-
-[node name="_imgUserAvatar" type="TextureRect" parent="_root/_imgUserInfoBgr"]
-anchor_left = 0
-anchor_right = 0
-anchor_top = 1
-anchor_bottom = 1
-offset_left = -5
-offset_right = 115
-offset_top = -80
-offset_bottom = 40
-expand_mode = 1
-mouse_filter = 2
-
-[node name="_imgUserPowerIcon" type="TextureRect" parent="_root/_imgUserInfoBgr"]
-anchor_left = 0
-anchor_right = 0
-anchor_top = 1.13
-anchor_bottom = 1.13
-offset_left = 121.6
-offset_right = 196.6
-offset_top = -33
-offset_bottom = 33
-pivot_offset = Vector2(0.0, 33.0)
-texture = ExtResource("82")
-expand_mode = 1
-mouse_filter = 2
-scale = Vector2(0.62, 0.62)
-
-[node name="_txtUserPower" type="Label" parent="_root/_imgUserInfoBgr"]
-anchor_left = 0
-anchor_right = 0
-anchor_top = 1.07
-anchor_bottom = 1.07
-offset_left = 170.24
-offset_right = 283.24
-offset_top = -19
-offset_bottom = 19
-pivot_offset = Vector2(0.0, 19.0)
-text = "8,888,888"
-vertical_alignment = 1
-grow_horizontal = 1
-grow_vertical = 2
-label_settings = SubResource("LabelSettings_2")
-mouse_filter = 2
-
-[node name="_txtUserName" type="Label" parent="_root/_imgUserInfoBgr"]
-anchor_left = 0
-anchor_right = 0
-anchor_top = 0.45
-anchor_bottom = 0.45
-offset_left = 121.6
-offset_right = 381.6
-offset_top = -18.5
-offset_bottom = 18.5
-pivot_offset = Vector2(0.0, 18.5)
-vertical_alignment = 1
-clip_text = true
-grow_horizontal = 1
-grow_vertical = 2
-label_settings = SubResource("LabelSettings_3")
-mouse_filter = 2
-
-[node name="_imgUserIDBgr" type="NinePatchRect" parent="_root/_imgUserInfoBgr"]
-anchor_left = 1
-anchor_right = 1
-anchor_top = 0.475
-anchor_bottom = 0.475
-offset_left = -198.24
-offset_right = -18.24
-offset_top = -15.5
-offset_bottom = 15.5
-pivot_offset = Vector2(180.0, 15.5)
-texture = ExtResource("110")
-patch_margin_left = 90
-patch_margin_right = 90
-patch_margin_top = 10
-patch_margin_bottom = 10
-mouse_filter = 2
-
-[node name="_txtUserID" type="Label" parent="_root/_imgUserInfoBgr/_imgUserIDBgr"]
-anchor_left = 0
-anchor_right = 0
-anchor_top = 0.4
-anchor_bottom = 0.4
-offset_left = 16
-offset_right = 172
-offset_top = -16.5
-offset_bottom = 16.5
-pivot_offset = Vector2(156.0, 16.5)
-horizontal_alignment = 2
-vertical_alignment = 1
-grow_horizontal = 0
-grow_vertical = 2
-label_settings = SubResource("LabelSettings_4")
-mouse_filter = 2
-
 [node name="_layoutMapIcon" type="Panel" parent="_root"]
 anchor_left = 0.5
 anchor_right = 0.5
@@ -548,7 +181,7 @@ offset_right = 202
 offset_top = -218
 offset_bottom = 218
 pivot_offset = Vector2(202.0, 218.0)
-theme_override_styles/panel = SubResource("StyleBoxFlat_5")
+theme_override_styles/panel = SubResource("StyleBoxFlat_2")
 mouse_filter = 2
 
 [node name="_nodeMapIcon" type="Control" parent="_root/_layoutMapIcon"]
@@ -572,6 +205,7 @@ offset_right = 0
 offset_top = -622
 offset_bottom = -622
 mouse_filter = 2
+visible = false
 
 [node name="_imgSuggestPowerBgr" type="TextureRect" parent="_root/_layoutMapIcon/_nodeMapSuggest"]
 anchor_left = 0
@@ -583,7 +217,7 @@ offset_right = 151.5
 offset_top = -25
 offset_bottom = 25
 pivot_offset = Vector2(151.5, 25.0)
-texture = ExtResource("111")
+texture = ExtResource("560")
 expand_mode = 1
 mouse_filter = 2
 
@@ -597,7 +231,7 @@ offset_right = 37.5
 offset_top = -33
 offset_bottom = 33
 pivot_offset = Vector2(37.5, 33.0)
-texture = ExtResource("82")
+texture = ExtResource("525")
 expand_mode = 1
 mouse_filter = 2
 
@@ -616,7 +250,7 @@ horizontal_alignment = 2
 vertical_alignment = 1
 grow_horizontal = 0
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_6")
+label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
 
 [node name="_txtSuggestPowerTitle" type="Label" parent="_root/_layoutMapIcon/_nodeMapSuggest/_imgSuggestPowerBgr"]
@@ -635,24 +269,249 @@ horizontal_alignment = 2
 vertical_alignment = 1
 grow_horizontal = 0
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_7")
+label_settings = SubResource("LabelSettings_4")
 mouse_filter = 2
 
-[node name="_txtMap" type="Label" parent="_root/_layoutMapIcon/_nodeMapSuggest"]
-anchor_left = 0
-anchor_right = 0
+[node name="_txtMap" type="Label" parent="_root/_layoutMapIcon"]
+anchor_left = 0.5
+anchor_right = 0.5
 anchor_top = 1
 anchor_bottom = 1
 offset_left = -133
 offset_right = 133
-offset_top = 40.9988
-offset_bottom = 100.999
+offset_top = -579
+offset_bottom = -519
 pivot_offset = Vector2(133.0, 30.0)
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
+label_settings = SubResource("LabelSettings_5")
+mouse_filter = 2
+
+[node name="_mapProgress" parent="_root" instance=ExtResource("561")]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0
+anchor_bottom = 0
+offset_left = 0
+offset_right = 0
+offset_top = 94.24
+offset_bottom = 94.24
+mouse_filter = 2
+
+[node name="_imgUserInfoBgr" type="NinePatchRect" parent="_root"]
+anchor_left = 0.025
+anchor_right = 0.975
+anchor_top = 0
+anchor_bottom = 0
+offset_left = 0
+offset_right = 0
+offset_top = 104.24
+offset_bottom = 164.24
+pivot_offset = Vector2(304.0, 0.0)
+texture = ExtResource("562")
+patch_margin_left = 175
+patch_margin_right = 175
+patch_margin_top = 19
+patch_margin_bottom = 19
+mouse_filter = 2
+
+[node name="_imgUserPowerBgr" type="NinePatchRect" parent="_root/_imgUserInfoBgr"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1.13
+anchor_bottom = 1.13
+offset_left = 80.43
+offset_right = 288.43
+offset_top = -17.5
+offset_bottom = 17.5
+pivot_offset = Vector2(0.0, 17.5)
+texture = ExtResource("563")
+patch_margin_left = 59
+patch_margin_right = 70
+patch_margin_top = 11
+patch_margin_bottom = 20
+mouse_filter = 2
+
+[node name="_imgUserAvatar" type="TextureRect" parent="_root/_imgUserInfoBgr"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -7
+offset_right = 103
+offset_top = -75
+offset_bottom = 35
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgUserPowerIcon" type="TextureRect" parent="_root/_imgUserInfoBgr"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1.13
+anchor_bottom = 1.13
+offset_left = 111.6
+offset_right = 186.6
+offset_top = -33
+offset_bottom = 33
+pivot_offset = Vector2(0.0, 33.0)
+texture = ExtResource("525")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.62, 0.62)
+
+[node name="_txtUserPower" type="Label" parent="_root/_imgUserInfoBgr"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1.07
+anchor_bottom = 1.07
+offset_left = 160.24
+offset_right = 273.24
+offset_top = -19
+offset_bottom = 19
+pivot_offset = Vector2(0.0, 19.0)
+text = "8,888,888"
+vertical_alignment = 1
+grow_horizontal = 1
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_6")
+mouse_filter = 2
+
+[node name="_txtUserName" type="Label" parent="_root/_imgUserInfoBgr"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0.45
+anchor_bottom = 0.45
+offset_left = 111.6
+offset_right = 371.6
+offset_top = -18.5
+offset_bottom = 18.5
+pivot_offset = Vector2(0.0, 18.5)
+vertical_alignment = 1
+clip_text = true
+grow_horizontal = 1
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_7")
+mouse_filter = 2
+
+[node name="_imgUserIDBgr" type="NinePatchRect" parent="_root/_imgUserInfoBgr"]
+anchor_left = 1
+anchor_right = 1
+anchor_top = 0.475
+anchor_bottom = 0.475
+offset_left = -198.24
+offset_right = -18.24
+offset_top = -15.5
+offset_bottom = 15.5
+pivot_offset = Vector2(180.0, 15.5)
+texture = ExtResource("564")
+patch_margin_left = 90
+patch_margin_right = 90
+patch_margin_top = 10
+patch_margin_bottom = 10
+mouse_filter = 2
+
+[node name="_txtUserID" type="Label" parent="_root/_imgUserInfoBgr/_imgUserIDBgr"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0.4
+anchor_bottom = 0.4
+offset_left = 16
+offset_right = 172
+offset_top = -16.5
+offset_bottom = 16.5
+pivot_offset = Vector2(156.0, 16.5)
+horizontal_alignment = 2
+vertical_alignment = 1
+grow_horizontal = 0
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_8")
+mouse_filter = 2
+
+[node name="_imgMapRewardsBar" type="TextureRect" parent="_root"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -308.5
+offset_right = 308.5
+offset_top = -301.16
+offset_bottom = -208.16
+pivot_offset = Vector2(308.5, 46.5)
+texture = ExtResource("565")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgMapRewardsFrame" type="TextureRect" parent="_root/_imgMapRewardsBar"]
+anchor_left = 0.7075
+anchor_right = 0.7075
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -174.5
+offset_right = 174.5
+offset_top = -35
+offset_bottom = 35
+pivot_offset = Vector2(174.5, 35.0)
+texture = ExtResource("566")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_nodeMapRewardsGrid" type="Control" parent="_root/_imgMapRewardsBar"]
+anchor_left = 0.7075
+anchor_right = 0.7075
+anchor_top = 0.5484
+anchor_bottom = 0.5484
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_txtMapRewardsTitle" type="Label" parent="_root/_imgMapRewardsBar"]
+anchor_left = 0.7075
+anchor_right = 0.7075
+anchor_top = 0
+anchor_bottom = 0
+offset_left = -170
+offset_right = 170
+offset_top = -16
+offset_bottom = 16
+pivot_offset = Vector2(170.0, 16.0)
+text = "txt_endless_boss_available_rewards"
+metadata/localize_key = true
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_9")
+mouse_filter = 2
+
+[node name="_imgMapRewardsPlus" type="TextureRect" parent="_root/_imgMapRewardsBar"]
+anchor_left = 0.436
+anchor_right = 0.436
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -22
+offset_right = 22
+offset_top = -21
+offset_bottom = 21
+pivot_offset = Vector2(22.0, 21.0)
+texture = ExtResource("567")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="_streakPanel" parent="_root/_imgMapRewardsBar" instance=ExtResource("568")]
+anchor_left = 0.22
+anchor_right = 0.22
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -46.5
+offset_bottom = -46.5
 mouse_filter = 2
 
 [node name="_imgBtnPlay" type="TextureRect" parent="_root"]
@@ -662,157 +521,11 @@ anchor_top = 1
 anchor_bottom = 1
 offset_left = -127.5
 offset_right = 127.5
-offset_top = -231.76
-offset_bottom = -131.76
+offset_top = -212
+offset_bottom = -112
 pivot_offset = Vector2(127.5, 50.0)
-texture = ExtResource("112")
+texture = ExtResource("569")
 expand_mode = 1
-mouse_filter = 2
-
-[node name="_pnlStreak" type="TextureRect" parent="_root/_imgBtnPlay"]
-anchor_left = 0.5275
-anchor_right = 0.5275
-anchor_top = 1
-anchor_bottom = 1
-offset_left = -131
-offset_right = 131
-offset_top = -150.41
-offset_bottom = -95.4097
-pivot_offset = Vector2(131.0, 27.5)
-texture = ExtResource("113")
-expand_mode = 1
-mouse_filter = 2
-
-[node name="_imgStreakIcon" type="TextureRect" parent="_root/_imgBtnPlay/_pnlStreak"]
-anchor_left = 0
-anchor_right = 0
-anchor_top = 1
-anchor_bottom = 1
-offset_left = -24.4312
-offset_right = 35.5688
-offset_top = -64.631
-offset_bottom = 4.369
-pivot_offset = Vector2(30.0, 34.5)
-texture = ExtResource("114")
-expand_mode = 1
-mouse_filter = 2
-
-[node name="_txtStreakDay" type="Label" parent="_root/_imgBtnPlay/_pnlStreak/_imgStreakIcon"]
-anchor_left = 0.5
-anchor_right = 0.5
-anchor_top = 0.579
-anchor_bottom = 0.579
-offset_left = -18
-offset_right = 18
-offset_top = -23.5
-offset_bottom = 23.5
-pivot_offset = Vector2(18.0, 23.5)
-text = "52"
-horizontal_alignment = 1
-vertical_alignment = 1
-grow_horizontal = 2
-grow_vertical = 2
-label_settings = SubResource("LabelSettings_9")
-mouse_filter = 2
-
-[node name="_imgPearlStreakBuff" type="TextureRect" parent="_root/_imgBtnPlay/_pnlStreak"]
-anchor_left = 0.25
-anchor_right = 0.25
-anchor_top = 0.45
-anchor_bottom = 0.45
-offset_left = -17.5
-offset_right = 17.5
-offset_top = -18.5
-offset_bottom = 18.5
-pivot_offset = Vector2(17.5, 18.5)
-texture = ExtResource("115")
-expand_mode = 1
-mouse_filter = 2
-
-[node name="_txtPearlStreakBuff" type="Label" parent="_root/_imgBtnPlay/_pnlStreak/_imgPearlStreakBuff"]
-anchor_left = 0
-anchor_right = 0
-anchor_top = 1
-anchor_bottom = 1
-offset_left = 24.2039
-offset_right = 86.2039
-offset_top = -32.2232
-offset_bottom = 4.7768
-pivot_offset = Vector2(0.0, 18.5)
-text = "+25%"
-horizontal_alignment = 1
-vertical_alignment = 1
-grow_horizontal = 1
-grow_vertical = 2
-label_settings = SubResource("LabelSettings_10")
-mouse_filter = 2
-
-[node name="_imgFlameStreakBuff" type="TextureRect" parent="_root/_imgBtnPlay/_pnlStreak"]
-anchor_left = 0.65
-anchor_right = 0.65
-anchor_top = 0.45
-anchor_bottom = 0.45
-offset_left = -20.5
-offset_right = 20.5
-offset_top = -20
-offset_bottom = 20
-pivot_offset = Vector2(20.5, 20.0)
-texture = ExtResource("116")
-expand_mode = 1
-mouse_filter = 2
-
-[node name="_txtFlameStreakBuff" type="Label" parent="_root/_imgBtnPlay/_pnlStreak/_imgFlameStreakBuff"]
-anchor_left = 0
-anchor_right = 0
-anchor_top = 1
-anchor_bottom = 1
-offset_left = 24.2039
-offset_right = 86.2039
-offset_top = -32.2232
-offset_bottom = 4.7768
-pivot_offset = Vector2(0.0, 18.5)
-text = "+25%"
-horizontal_alignment = 1
-vertical_alignment = 1
-grow_horizontal = 1
-grow_vertical = 2
-label_settings = SubResource("LabelSettings_11")
-mouse_filter = 2
-
-[node name="_streakCallout" type="TextureRect" parent="_root/_imgBtnPlay/_pnlStreak"]
-anchor_left = 0
-anchor_right = 0
-anchor_top = 1
-anchor_bottom = 1
-offset_left = -155.837
-offset_right = 94.1635
-offset_top = -234.266
-offset_bottom = -64.2663
-pivot_offset = Vector2(154.65, 170.0)
-texture = ExtResource("117")
-expand_mode = 1
-mouse_filter = 2
-scale = Vector2(0.0001, 0.0001)
-rotation = -2.3561944875000003
-
-[node name="_txtStreakInfo" type="Label" parent="_root/_imgBtnPlay/_pnlStreak/_streakCallout"]
-anchor_left = 0.5021
-anchor_right = 0.5021
-anchor_top = 0.4647
-anchor_bottom = 0.4647
-offset_left = -106.899
-offset_right = 106.899
-offset_top = -68.1774
-offset_bottom = 68.1774
-pivot_offset = Vector2(106.89855, 68.1774)
-text = "Text Label"
-horizontal_alignment = 1
-vertical_alignment = 1
-clip_text = true
-autowrap_mode = 3
-grow_horizontal = 2
-grow_vertical = 2
-label_settings = SubResource("LabelSettings_12")
 mouse_filter = 2
 
 [node name="_txtBtnPlay" type="Label" parent="_root/_imgBtnPlay"]
@@ -831,7 +544,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_13")
+label_settings = SubResource("LabelSettings_10")
 mouse_filter = 2
 
 [node name="_txtBtnPlayCost" type="Label" parent="_root/_imgBtnPlay"]
@@ -850,7 +563,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_14")
+label_settings = SubResource("LabelSettings_11")
 mouse_filter = 2
 
 [node name="_imgPlayTooltip" type="TextureRect" parent="_root/_imgBtnPlay"]
@@ -863,9 +576,10 @@ offset_right = 103.5
 offset_top = -141
 offset_bottom = -0
 pivot_offset = Vector2(103.5, 141.0)
-texture = ExtResource("118")
+texture = ExtResource("570")
 expand_mode = 1
 mouse_filter = 2
+visible = false
 
 [node name="_txtPlayTooltip" type="Label" parent="_root/_imgBtnPlay/_imgPlayTooltip"]
 anchor_left = 0.5
@@ -885,7 +599,7 @@ clip_text = true
 autowrap_mode = 3
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_15")
+label_settings = SubResource("LabelSettings_12")
 mouse_filter = 2
 
 [node name="_imgBtnQuickPlay" type="TextureRect" parent="_root"]
@@ -895,10 +609,10 @@ anchor_top = 1
 anchor_bottom = 1
 offset_left = -127.5
 offset_right = 127.5
-offset_top = -231.76
-offset_bottom = -131.76
+offset_top = -210
+offset_bottom = -110
 pivot_offset = Vector2(127.5, 50.0)
-texture = ExtResource("119")
+texture = ExtResource("571")
 expand_mode = 1
 mouse_filter = 2
 visible = false
@@ -919,7 +633,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_16")
+label_settings = SubResource("LabelSettings_13")
 mouse_filter = 2
 
 [node name="_txtBtnQuickPlayCost" type="Label" parent="_root/_imgBtnQuickPlay"]
@@ -938,7 +652,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_17")
+label_settings = SubResource("LabelSettings_14")
 mouse_filter = 2
 
 [node name="_btnTool" type="Button" parent="_root"]
@@ -948,13 +662,13 @@ anchor_top = 0
 anchor_bottom = 0
 offset_left = -50
 offset_right = 50
-offset_top = 163.12
-offset_bottom = 223.12
+offset_top = 376
+offset_bottom = 436
 pivot_offset = Vector2(50.0, 30.0)
-theme_override_styles/normal = SubResource("StyleBoxTexture_18")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_19")
-theme_override_styles/disabled = SubResource("StyleBoxTexture_20")
-theme_override_styles/hover = SubResource("StyleBoxTexture_21")
+theme_override_styles/normal = SubResource("StyleBoxTexture_15")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_16")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_17")
+theme_override_styles/hover = SubResource("StyleBoxTexture_18")
 mouse_filter = 0
 
 [node name="_txtTool" type="Label" parent="_root/_btnTool"]
@@ -970,10 +684,35 @@ pivot_offset = Vector2(32.0, 20.0)
 text = "Tools"
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_22")
+label_settings = SubResource("LabelSettings_19")
 mouse_filter = 2
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-"": SubResource("AnimLib_default")
-}
+[node name="_imgRating" type="TextureRect" parent="_root"]
+anchor_left = 1
+anchor_right = 1
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -231
+offset_right = 0
+offset_top = -382
+offset_bottom = -330
+pivot_offset = Vector2(231.0, 52.0)
+texture = ExtResource("188")
+expand_mode = 1
+modulate = Color(1, 1, 1, 0.84706)
+mouse_filter = 2
+
+[node name="_imgInventory" type="TextureRect" parent="_root"]
+anchor_left = 0.905
+anchor_right = 0.905
+anchor_top = 0
+anchor_bottom = 0
+offset_left = -45.5
+offset_right = 45.5
+offset_top = 285.5
+offset_bottom = 376.5
+pivot_offset = Vector2(45.5, 45.5)
+texture = ExtResource("573")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.8, 0.8)

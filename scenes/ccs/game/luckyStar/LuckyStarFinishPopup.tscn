@@ -1,9 +1,9 @@
 [gd_scene load_steps=14 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/room_btn_share.png.tres" id="990"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-0-vn/ChucMung.png.tres" id="2326"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/Chucmung_Board.png" id="2334"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/room_btn_share.png.tres" id="836"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-0-vn/ChucMung.png.tres" id="2316"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/Chucmung_Board.png" id="2324"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
 font = ExtResource("9")
@@ -19,16 +19,32 @@ outline_size = 6
 outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
-texture = ExtResource("990")
+texture = ExtResource("836")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
-texture = ExtResource("990")
+texture = ExtResource("836")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5"]
-texture = ExtResource("990")
+texture = ExtResource("836")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6"]
-texture = ExtResource("990")
+texture = ExtResource("836")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="LabelSettings" id="LabelSettings_7"]
 font = ExtResource("9")
@@ -62,7 +78,7 @@ offset_right = 307
 offset_top = -282
 offset_bottom = 282
 pivot_offset = Vector2(307.0, 282.0)
-texture = ExtResource("2334")
+texture = ExtResource("2324")
 expand_mode = 1
 mouse_filter = 2
 
@@ -76,7 +92,7 @@ offset_right = 288
 offset_top = -196
 offset_bottom = 196
 pivot_offset = Vector2(288.0, 196.0)
-texture = ExtResource("2326")
+texture = ExtResource("2316")
 expand_mode = 1
 mouse_filter = 2
 

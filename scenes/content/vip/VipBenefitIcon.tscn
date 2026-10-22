@@ -1,8 +1,8 @@
 [gd_scene load_steps=6 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/vip/vip_background_benefit.png.tres" id="3220"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/atw_token.png.tres" id="3221"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/vip/vip_background_benefit.png.tres" id="3273"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/atw_token.png.tres" id="3274"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
 font = ExtResource("9")
@@ -30,7 +30,11 @@ offset_right = 92.5
 offset_top = -24.5
 offset_bottom = 24.5
 pivot_offset = Vector2(92.5, 24.5)
-texture = ExtResource("3220")
+texture = ExtResource("3273")
+patch_margin_left = 55
+patch_margin_right = 55
+patch_margin_top = 16
+patch_margin_bottom = 16
 mouse_filter = 2
 
 [node name="_imgIcon" type="TextureRect" parent="_imgBox"]
@@ -43,7 +47,7 @@ offset_right = 40
 offset_top = -40
 offset_bottom = 40
 pivot_offset = Vector2(40.0, 40.0)
-texture = ExtResource("3221")
+texture = ExtResource("3274")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.9, 0.9)
@@ -75,7 +79,7 @@ offset_left = -30
 offset_right = 30
 offset_top = -14
 offset_bottom = 14
-pivot_offset = Vector2(30.0, 14.0)
+pivot_offset_ratio = Vector2(0.5, 0.5)
 text = "+500%"
 horizontal_alignment = 1
 vertical_alignment = 1

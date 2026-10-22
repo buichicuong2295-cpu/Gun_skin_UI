@@ -1,58 +1,90 @@
 [gd_scene load_steps=58 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
-[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/common_gold.png.tres" id="43"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_help.png.tres" id="46"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_exit_red.png.tres" id="174"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/btn_inventory.png.tres" id="756"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/common_diamond.png.tres" id="912"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_plus_1.png.tres" id="1064"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_plus_green.png.tres" id="1236"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/dynamic-update/event33_bgr.png" id="1672"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event33/event33_tube.png.tres" id="1673"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/img_frame_token_container.png.tres" id="1674"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/event33_token.png.tres" id="1675"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/event/event33/Event33WheelGift.tscn" id="1676"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/event/event33/Event33WheelMultiple.tscn" id="1677"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/event/event33/Event33GrandPrize.tscn" id="1678"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event33/event33_btn_normal_play.png.tres" id="1679"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event33/event33_slot_button.png.tres" id="1680"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/event/event33/Event33NodeMode.tscn" id="1681"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event33/event33_btn_quick_play.png.tres" id="1682"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event33/event33_icon_speed.png.tres" id="1683"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/card-collection/main/CCChangeRewardPopup.tscn" id="1684"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/rating.png" id="188"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/btn_inventory.png.tres" id="766"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/common_diamond.png.tres" id="887"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_plus_1.png.tres" id="904"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/dynamic-update/event33_bgr.png" id="1540"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/img_frame_token_container.png.tres" id="1541"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/event33_token.png.tres" id="1542"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_plus_green.png.tres" id="1543"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/event/event33/Event33WheelGift.tscn" id="1544"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/event/event33/Event33WheelMultiple.tscn" id="1545"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/event/event33/Event33GrandPrize.tscn" id="1546"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event33/event33_btn_normal_play.png.tres" id="1547"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event33/event33_slot_button.png.tres" id="1548"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/event/event33/Event33NodeMode.tscn" id="1549"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event33/event33_btn_quick_play.png.tres" id="1550"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event33/event33_icon_speed.png.tres" id="1551"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/card-collection/main/CCChangeRewardPopup.tscn" id="1552"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(0.58824, 0.78431, 1, 0.4)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2"]
 texture = ExtResource("174")
+texture_margin_left = 26.0
+texture_margin_right = 26.0
+texture_margin_top = 27.0
+texture_margin_bottom = 27.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
 texture = ExtResource("174")
+texture_margin_left = 26.0
+texture_margin_right = 26.0
+texture_margin_top = 27.0
+texture_margin_bottom = 27.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
 texture = ExtResource("174")
+texture_margin_left = 26.0
+texture_margin_right = 26.0
+texture_margin_top = 27.0
+texture_margin_bottom = 27.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5"]
 texture = ExtResource("174")
+texture_margin_left = 26.0
+texture_margin_right = 26.0
+texture_margin_top = 27.0
+texture_margin_bottom = 27.0
 
 [sub_resource type="LabelSettings" id="LabelSettings_6"]
 font = ExtResource("2")
 font_size = 28
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7"]
-texture = ExtResource("1064")
+texture = ExtResource("904")
+texture_margin_left = 13.0
+texture_margin_right = 13.0
+texture_margin_top = 14.0
+texture_margin_bottom = 14.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8"]
-texture = ExtResource("1064")
+texture = ExtResource("904")
+texture_margin_left = 13.0
+texture_margin_right = 13.0
+texture_margin_top = 14.0
+texture_margin_bottom = 14.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_9"]
-texture = ExtResource("1064")
+texture = ExtResource("904")
+texture_margin_left = 13.0
+texture_margin_right = 13.0
+texture_margin_top = 14.0
+texture_margin_bottom = 14.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_10"]
-texture = ExtResource("1064")
+texture = ExtResource("904")
+texture_margin_left = 13.0
+texture_margin_right = 13.0
+texture_margin_top = 14.0
+texture_margin_bottom = 14.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_11"]
 bg_color = Color(1, 1, 1, 0)
@@ -79,16 +111,32 @@ shadow_color = Color(0, 0, 0, 1)
 shadow_offset = Vector2(0.0, 1.0)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_17"]
-texture = ExtResource("1236")
+texture = ExtResource("1543")
+texture_margin_left = 14.0
+texture_margin_right = 14.0
+texture_margin_top = 15.0
+texture_margin_bottom = 15.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_18"]
-texture = ExtResource("1236")
+texture = ExtResource("1543")
+texture_margin_left = 14.0
+texture_margin_right = 14.0
+texture_margin_top = 15.0
+texture_margin_bottom = 15.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_19"]
-texture = ExtResource("1236")
+texture = ExtResource("1543")
+texture_margin_left = 14.0
+texture_margin_right = 14.0
+texture_margin_top = 15.0
+texture_margin_bottom = 15.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_20"]
-texture = ExtResource("1236")
+texture = ExtResource("1543")
+texture_margin_left = 14.0
+texture_margin_right = 14.0
+texture_margin_top = 15.0
+texture_margin_bottom = 15.0
 
 [sub_resource type="LabelSettings" id="LabelSettings_21"]
 font = ExtResource("2")
@@ -100,34 +148,50 @@ shadow_color = Color(0, 0, 0, 1)
 shadow_offset = Vector2(0.0, 1.0)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_22"]
-texture = ExtResource("1236")
+texture = ExtResource("1543")
+texture_margin_left = 14.0
+texture_margin_right = 14.0
+texture_margin_top = 15.0
+texture_margin_bottom = 15.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_23"]
-texture = ExtResource("1236")
+texture = ExtResource("1543")
+texture_margin_left = 14.0
+texture_margin_right = 14.0
+texture_margin_top = 15.0
+texture_margin_bottom = 15.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_24"]
-texture = ExtResource("1236")
+texture = ExtResource("1543")
+texture_margin_left = 14.0
+texture_margin_right = 14.0
+texture_margin_top = 15.0
+texture_margin_bottom = 15.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_25"]
-texture = ExtResource("1236")
+texture = ExtResource("1543")
+texture_margin_left = 14.0
+texture_margin_right = 14.0
+texture_margin_top = 15.0
+texture_margin_bottom = 15.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_26"]
-texture = ExtResource("756")
+texture = ExtResource("766")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_27"]
-texture = ExtResource("756")
+texture = ExtResource("766")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_28"]
-texture = ExtResource("756")
+texture = ExtResource("766")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_29"]
-texture = ExtResource("756")
+texture = ExtResource("766")
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_30"]
 bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_31"]
-font = ExtResource("2")
+font = ExtResource("9")
 font_size = 50
 font_color = Color(1, 0.78824, 0.31373, 1)
 outline_size = 9
@@ -140,13 +204,13 @@ bg_color = Color(1, 1, 1, 0)
 bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_34"]
-font = ExtResource("2")
+font = ExtResource("9")
 font_size = 30
 outline_size = 6
 outline_color = Color(0.64706, 0.16471, 0.16471, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_35"]
-font = ExtResource("2")
+font = ExtResource("9")
 font_size = 26
 outline_size = 6
 outline_color = Color(0.50196, 0, 0.50196, 1)
@@ -179,7 +243,7 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(320.0, 568.0)
-texture = ExtResource("1672")
+texture = ExtResource("1540")
 expand_mode = 1
 mouse_filter = 2
 
@@ -209,7 +273,6 @@ offset_right = 0
 offset_top = -137
 offset_bottom = 137
 pivot_offset = Vector2(260.0, 137.0)
-texture = ExtResource("1673")
 expand_mode = 1
 mouse_filter = 2
 
@@ -223,10 +286,23 @@ offset_right = 0
 offset_top = -137
 offset_bottom = 137
 pivot_offset = Vector2(260.0, 137.0)
-texture = ExtResource("1673")
 expand_mode = 1
 mouse_filter = 2
 flip_h = true
+
+[node name="_imgRating" type="TextureRect" parent="_layoutBgr"]
+anchor_left = 1
+anchor_right = 1
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -231
+offset_right = 0
+offset_top = -52
+offset_bottom = -0
+pivot_offset = Vector2(231.0, 52.0)
+texture = ExtResource("188")
+expand_mode = 1
+mouse_filter = 2
 
 [node name="_imgFrameToken" type="TextureRect" parent="."]
 anchor_left = 0.1432
@@ -238,7 +314,7 @@ offset_right = 75
 offset_top = -215.62
 offset_bottom = -170.62
 pivot_offset = Vector2(75.0, 22.5)
-texture = ExtResource("1674")
+texture = ExtResource("1541")
 expand_mode = 1
 mouse_filter = 2
 
@@ -252,7 +328,7 @@ offset_right = 50
 offset_top = -45.5
 offset_bottom = 45.5
 pivot_offset = Vector2(50.0, 45.5)
-texture = ExtResource("1675")
+texture = ExtResource("1542")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.65, 0.65)
@@ -330,7 +406,7 @@ offset_right = 70
 offset_top = -22.5
 offset_bottom = 22.5
 pivot_offset = Vector2(70.0, 22.5)
-texture = ExtResource("1674")
+texture = ExtResource("1541")
 expand_mode = 1
 mouse_filter = 2
 
@@ -392,7 +468,7 @@ offset_right = 70
 offset_top = -22.5
 offset_bottom = 22.5
 pivot_offset = Vector2(70.0, 22.5)
-texture = ExtResource("1674")
+texture = ExtResource("1541")
 expand_mode = 1
 mouse_filter = 2
 
@@ -406,7 +482,7 @@ offset_right = 50
 offset_top = -50
 offset_bottom = 50
 pivot_offset = Vector2(50.0, 50.0)
-texture = ExtResource("912")
+texture = ExtResource("887")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.6, 0.6)
@@ -474,7 +550,7 @@ pivot_offset = Vector2(320.0, 568.0)
 theme_override_styles/panel = SubResource("StyleBoxFlat_30")
 mouse_filter = 2
 
-[node name="_wheelGift" parent="_layoutWheel" instance=ExtResource("1676")]
+[node name="_wheelGift" parent="_layoutWheel" instance=ExtResource("1544")]
 anchor_left = 0.5
 anchor_right = 0.5
 anchor_top = 0.41
@@ -529,7 +605,7 @@ expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.6, 0.6)
 
-[node name="_wheelMultiple" parent="_layoutWheel" instance=ExtResource("1677")]
+[node name="_wheelMultiple" parent="_layoutWheel" instance=ExtResource("1545")]
 anchor_left = 0.5
 anchor_right = 0.5
 anchor_top = 0.41
@@ -553,7 +629,7 @@ pivot_offset = Vector2(320.0, 49.5)
 theme_override_styles/panel = SubResource("StyleBoxFlat_32")
 mouse_filter = 2
 
-[node name="_grandPrize" parent="_layoutGrandPrize" instance=ExtResource("1678")]
+[node name="_grandPrize" parent="_layoutGrandPrize" instance=ExtResource("1546")]
 anchor_left = 0.5
 anchor_right = 0.5
 anchor_top = 0.5
@@ -587,7 +663,7 @@ offset_right = 117
 offset_top = -180
 offset_bottom = -20
 pivot_offset = Vector2(117.0, 160.0)
-texture = ExtResource("1679")
+texture = ExtResource("1547")
 expand_mode = 1
 mouse_filter = 2
 
@@ -611,8 +687,8 @@ label_settings = SubResource("LabelSettings_34")
 mouse_filter = 2
 
 [node name="_imgTokenContainer" type="NinePatchRect" parent="_layoutBtnTurn/_imgNormalPlay"]
-anchor_left = 0.4829
-anchor_right = 0.4829
+anchor_left = 0.5598
+anchor_right = 0.5598
 anchor_top = 1
 anchor_bottom = 1
 offset_left = -75
@@ -620,11 +696,15 @@ offset_right = 75
 offset_top = -96
 offset_bottom = -44
 pivot_offset = Vector2(75.0, 26.0)
-texture = ExtResource("1680")
+texture = ExtResource("1548")
+patch_margin_left = 54
+patch_margin_right = 66
+patch_margin_top = 10
+patch_margin_bottom = 10
 modulate = Color(1, 1, 1, 0.8549)
 mouse_filter = 2
 
-[node name="_nodeMode" parent="_layoutBtnTurn/_imgNormalPlay" instance=ExtResource("1681")]
+[node name="_nodeMode" parent="_layoutBtnTurn/_imgNormalPlay" instance=ExtResource("1549")]
 anchor_left = 0.5
 anchor_right = 0.5
 anchor_top = 1
@@ -636,16 +716,20 @@ offset_bottom = -62
 mouse_filter = 2
 
 [node name="_imgTokenNormal" type="NinePatchRect" parent="_layoutBtnTurn/_imgNormalPlay"]
-anchor_left = 0.222
-anchor_right = 0.222
+anchor_left = 0.198
+anchor_right = 0.198
 anchor_top = 1
 anchor_bottom = 1
 offset_left = -50
 offset_right = 50
-offset_top = -115.5
-offset_bottom = -24.5
+offset_top = -118.025
+offset_bottom = -27.0246
 pivot_offset = Vector2(50.0, 45.5)
-texture = ExtResource("1675")
+texture = ExtResource("1542")
+patch_margin_left = 34
+patch_margin_right = 34
+patch_margin_top = 10
+patch_margin_bottom = 10
 mouse_filter = 2
 scale = Vector2(0.8, 0.8)
 
@@ -659,7 +743,7 @@ offset_right = 84
 offset_top = -56
 offset_bottom = 56
 pivot_offset = Vector2(84.0, 56.0)
-texture = ExtResource("1682")
+texture = ExtResource("1550")
 expand_mode = 1
 mouse_filter = 2
 
@@ -673,7 +757,7 @@ offset_right = 38.5
 offset_top = -31
 offset_bottom = 31
 pivot_offset = Vector2(38.5, 31.0)
-texture = ExtResource("1683")
+texture = ExtResource("1551")
 expand_mode = 1
 mouse_filter = 2
 
@@ -696,7 +780,7 @@ grow_vertical = 2
 label_settings = SubResource("LabelSettings_35")
 mouse_filter = 2
 
-[node name="_changeRewardPopup" parent="." instance=ExtResource("1684")]
+[node name="_changeRewardPopup" parent="." instance=ExtResource("1552")]
 anchor_left = 0
 anchor_right = 0
 anchor_top = 1

@@ -2,39 +2,71 @@
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_close.png.tres" id="107"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_green_1.png.tres" id="241"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30-ranking/event30_ranking_popup.png.tres" id="1581"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/event/event30/ranking/Event30RankingMilestoneTop1.tscn" id="1582"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/event/event30/ranking/Event30RankingMilestoneTop2.tscn" id="1583"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/event/event30/ranking/Event30RankingMilestoneTop3.tscn" id="1584"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30-ranking/event30_ranking_title_bar.png.tres" id="1585"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_green_1.png.tres" id="242"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30-ranking/event30_ranking_popup.png.tres" id="1444"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/event/event30/ranking/Event30RankingMilestoneTop1.tscn" id="1445"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/event/event30/ranking/Event30RankingMilestoneTop2.tscn" id="1446"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/event/event30/ranking/Event30RankingMilestoneTop3.tscn" id="1447"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30-ranking/event30_ranking_title_bar.png.tres" id="1448"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2"]
 texture = ExtResource("107")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
 texture = ExtResource("107")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
 texture = ExtResource("107")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5"]
 texture = ExtResource("107")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6"]
-texture = ExtResource("241")
+texture = ExtResource("242")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7"]
-texture = ExtResource("241")
+texture = ExtResource("242")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8"]
-texture = ExtResource("241")
+texture = ExtResource("242")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_9"]
-texture = ExtResource("241")
+texture = ExtResource("242")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="LabelSettings" id="LabelSettings_10"]
 font = ExtResource("9")
@@ -72,7 +104,11 @@ offset_right = 305
 offset_top = -516.5
 offset_bottom = 516.5
 pivot_offset = Vector2(305.0, 516.5)
-texture = ExtResource("1581")
+texture = ExtResource("1444")
+patch_margin_left = 150
+patch_margin_right = 138
+patch_margin_top = 303
+patch_margin_bottom = 284
 mouse_filter = 2
 
 [node name="_pnl" type="Panel" parent="_imgPopup"]
@@ -125,12 +161,13 @@ anchor_left = 0.5
 anchor_right = 0.5
 anchor_top = 0.356
 anchor_bottom = 0.356
-offset_left = -70.5
-offset_right = 70.5
+offset_left = -67
+offset_right = 67
 offset_top = -25.5
 offset_bottom = 25.5
-pivot_offset = Vector2(70.5, 25.5)
-text = "Nhan Qua"
+pivot_offset = Vector2(67.0, 25.5)
+text = "txt_claim"
+metadata/localize_key = true
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
@@ -149,7 +186,7 @@ offset_top = -0
 offset_bottom = -0
 mouse_filter = 2
 
-[node name="_userTop1" parent="_imgPopup/_nodeTop1" instance=ExtResource("1582")]
+[node name="_userTop1" parent="_imgPopup/_nodeTop1" instance=ExtResource("1445")]
 anchor_left = 0
 anchor_right = 0
 anchor_top = 1
@@ -171,7 +208,7 @@ offset_top = -0
 offset_bottom = -0
 mouse_filter = 2
 
-[node name="_userTop2" parent="_imgPopup/_nodeTop2" instance=ExtResource("1583")]
+[node name="_userTop2" parent="_imgPopup/_nodeTop2" instance=ExtResource("1446")]
 anchor_left = 0
 anchor_right = 0
 anchor_top = 1
@@ -193,7 +230,7 @@ offset_top = -0
 offset_bottom = -0
 mouse_filter = 2
 
-[node name="_userTop3" parent="_imgPopup/_nodeTop3" instance=ExtResource("1584")]
+[node name="_userTop3" parent="_imgPopup/_nodeTop3" instance=ExtResource("1447")]
 anchor_left = 0
 anchor_right = 0
 anchor_top = 1
@@ -232,7 +269,7 @@ offset_right = 188.5
 offset_top = -65
 offset_bottom = 65
 pivot_offset = Vector2(188.5, 65.0)
-texture = ExtResource("1585")
+texture = ExtResource("1448")
 expand_mode = 1
 mouse_filter = 2
 

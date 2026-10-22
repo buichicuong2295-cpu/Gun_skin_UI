@@ -1,14 +1,14 @@
 [gd_scene load_steps=21 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="3"]
-[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="12"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/other/mls_progress_1.png.tres" id="24"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-0/other/mls_progress_2.png.tres" id="25"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/mls_frame_number.png.tres" id="27"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-0/board_frame/popup_3.png.tres" id="30"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-0-vn/txt_QuaTichLuy.png.tres" id="31"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/minigames/nocindex/milestone/NocIndexMilestoneFinalWidget.tscn" id="32"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_close_4.png.tres" id="33"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="15"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-0/other/mls_progress_1.png.tres" id="27"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-0/other/mls_progress_2.png.tres" id="28"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/mls_frame_number.png.tres" id="30"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-0/board_frame/popup_3.png.tres" id="33"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-2-vn/txt_QuaTichLuy.png.tres" id="34"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/minigames/nocindex/milestone/NocIndexMilestoneFinalWidget.tscn" id="35"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_close_4.png.tres" id="36"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(0, 0, 0, 0.23137)
@@ -17,7 +17,7 @@ bg_color = Color(0, 0, 0, 0.23137)
 bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_3"]
-font = ExtResource("12")
+font = ExtResource("15")
 font_size = 24
 font_color = Color(0.63137, 0.07451, 0, 1)
 
@@ -28,16 +28,32 @@ bg_color = Color(1, 1, 1, 0)
 bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6"]
-texture = ExtResource("33")
+texture = ExtResource("36")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7"]
-texture = ExtResource("33")
+texture = ExtResource("36")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8"]
-texture = ExtResource("33")
+texture = ExtResource("36")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_9"]
-texture = ExtResource("33")
+texture = ExtResource("36")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="LabelSettings" id="LabelSettings_10"]
 font = ExtResource("3")
@@ -89,7 +105,11 @@ offset_right = 292
 offset_top = -475
 offset_bottom = 475
 pivot_offset = Vector2(292.0, 475.0)
-texture = ExtResource("30")
+texture = ExtResource("33")
+patch_margin_left = 172
+patch_margin_right = 172
+patch_margin_top = 93
+patch_margin_bottom = 93
 mouse_filter = 0
 
 [node name="_imgTitle" type="TextureRect" parent="_layout/_panelContainers"]
@@ -102,7 +122,7 @@ offset_right = 126
 offset_top = -27
 offset_bottom = 27
 pivot_offset = Vector2(126.0, 27.0)
-texture = ExtResource("31")
+texture = ExtResource("34")
 expand_mode = 1
 mouse_filter = 2
 
@@ -134,7 +154,11 @@ offset_right = 0
 offset_top = -23.5
 offset_bottom = 23.5
 pivot_offset = Vector2(97.0, 23.5)
-texture = ExtResource("27")
+texture = ExtResource("30")
+patch_margin_left = 34
+patch_margin_right = 34
+patch_margin_top = 16
+patch_margin_bottom = 16
 mouse_filter = 2
 
 [node name="_txtCurrentToken" type="Label" parent="_layout/_panelContainers/_scrollView/_scrollView_Content/_imgCurrentToken"]
@@ -165,7 +189,11 @@ offset_right = 22.5
 offset_top = -589
 offset_bottom = -0
 pivot_offset = Vector2(22.5, 589.0)
-texture = ExtResource("24")
+texture = ExtResource("27")
+patch_margin_left = 11
+patch_margin_right = 11
+patch_margin_top = 48
+patch_margin_bottom = 45
 mouse_filter = 2
 
 [node name="_imgProgress" type="NinePatchRect" parent="_layout/_panelContainers/_scrollView/_scrollView_Content/_imgProgressBgr"]
@@ -178,7 +206,11 @@ offset_right = 37
 offset_top = -87.9581
 offset_bottom = -11
 pivot_offset = Vector2(14.5, 76.9581)
-texture = ExtResource("25")
+texture = ExtResource("28")
+patch_margin_left = 11
+patch_margin_right = 12
+patch_margin_top = 11
+patch_margin_bottom = 11
 mouse_filter = 2
 
 [node name="_panelBottom" type="Panel" parent="_layout/_panelContainers/_scrollView/_scrollView_Content"]
@@ -207,7 +239,7 @@ pivot_offset = Vector2(250.0, 271.0)
 theme_override_styles/panel = SubResource("StyleBoxFlat_5")
 mouse_filter = 2
 
-[node name="_finalMilestone" parent="_layout/_panelContainers/_imgBgrTop" instance=ExtResource("32")]
+[node name="_finalMilestone" parent="_layout/_panelContainers/_imgBgrTop" instance=ExtResource("35")]
 anchor_left = 0.5156
 anchor_right = 0.5156
 anchor_top = 0.6004

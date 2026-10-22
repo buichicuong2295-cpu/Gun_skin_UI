@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3]
 
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/blind-box/BlindBoxCombineAnim.tscn" id="212"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/blind-box/BlindBoxCombineAnim.tscn" id="213"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -23,7 +23,7 @@ pivot_offset = Vector2(320.0, 568.0)
 theme_override_styles/panel = SubResource("StyleBoxFlat_1")
 mouse_filter = 0
 
-[node name="_combineAnim" parent="_panelTouch" instance=ExtResource("212")]
+[node name="_combineAnim" parent="_panelTouch" instance=ExtResource("213")]
 anchor_left = 0.5
 anchor_right = 0.5
 anchor_top = 0.5

@@ -1,8 +1,9 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_green_5.png.tres" id="2277"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-1-vn/ChucMung_12.png.tres" id="3114"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_green_5.png.tres" id="2267"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-2-vn/ChucMung_12.png.tres" id="3166"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/streak/streak/popup.png.tres" id="3205"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -52,6 +53,7 @@ offset_right = 301.5
 offset_top = -383.5
 offset_bottom = 383.5
 pivot_offset = Vector2(301.5, 383.5)
+texture = ExtResource("3205")
 expand_mode = 1
 mouse_filter = 2
 
@@ -65,7 +67,7 @@ offset_right = 207
 offset_top = -38
 offset_bottom = 38
 pivot_offset = Vector2(207.0, 38.0)
-texture = ExtResource("3114")
+texture = ExtResource("3166")
 expand_mode = 1
 mouse_filter = 2
 
@@ -143,7 +145,11 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(95.0, 35.0)
-texture = ExtResource("2277")
+texture = ExtResource("2267")
+patch_margin_left = 59
+patch_margin_right = 59
+patch_margin_top = 23
+patch_margin_bottom = 23
 mouse_filter = 2
 
 [node name="_txtClaim" type="Label" parent="_layoutPopup/_layoutClaim"]

@@ -1,7 +1,10 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-2-vn/txt_choi_oi.png.tres" id="2190"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-quest/frame_loose_glow.png.tres" id="2156"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-quest/riibon_3.png.tres" id="2177"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-2-vn/txt_choi_oi.png.tres" id="2178"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-quest/frame_loose.png.tres" id="2179"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -70,11 +73,11 @@ offset_right = 201
 offset_top = -197
 offset_bottom = 197
 pivot_offset = Vector2(201.0, 197.0)
+texture = ExtResource("2177")
 patch_margin_left = 6
 patch_margin_right = 6
 patch_margin_top = 6
 patch_margin_bottom = 6
-self_modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
 
 [node name="_imgHeader" type="TextureRect" parent="_layoutPopup"]
@@ -87,7 +90,7 @@ offset_right = 116
 offset_top = -579.68
 offset_bottom = -511.68
 pivot_offset = Vector2(116.0, 34.0)
-texture = ExtResource("2190")
+texture = ExtResource("2178")
 expand_mode = 1
 mouse_filter = 2
 
@@ -133,6 +136,7 @@ offset_right = 289.385
 offset_top = -104
 offset_bottom = 104
 pivot_offset = Vector2(289.385, 104.0)
+texture = ExtResource("2156")
 expand_mode = 1
 mouse_filter = 2
 
@@ -146,6 +150,7 @@ offset_right = 258
 offset_top = -126
 offset_bottom = 126
 pivot_offset = Vector2(258.0, 126.0)
+texture = ExtResource("2179")
 expand_mode = 1
 mouse_filter = 2
 

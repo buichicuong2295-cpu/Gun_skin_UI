@@ -2,10 +2,10 @@
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_exit_red.png.tres" id="174"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/dynamic-update/guild_bgr_2.png" id="1276"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-2-vn/title_cai_dat.png.tres" id="1782"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/guild_medal_2.png.tres" id="2107"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/guild_league_bar.png.tres" id="2114"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/dynamic-update/guild_bgr_2.png" id="1104"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-1-vn/title_cai_dat.png.tres" id="1743"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/guild_medal_2.png.tres" id="2096"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/guild_league_bar.png.tres" id="2103"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(0.58824, 0.78431, 1, 0.4)
@@ -33,15 +33,31 @@ shadow_offset = Vector2(1.0, 1.0)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5"]
 texture = ExtResource("174")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6"]
 texture = ExtResource("174")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7"]
 texture = ExtResource("174")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8"]
 texture = ExtResource("174")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [node name="Layer" type="Control"]
 offset_right = 640
@@ -58,7 +74,11 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(320.0, 568.0)
-texture = ExtResource("1276")
+texture = ExtResource("1104")
+patch_margin_left = 275
+patch_margin_right = 314
+patch_margin_top = 303
+patch_margin_bottom = 284
 mouse_filter = 2
 
 [node name="_pnl" type="Panel" parent="_imgPopup"]
@@ -102,7 +122,7 @@ offset_right = 265
 offset_top = -52.5
 offset_bottom = 52.5
 pivot_offset = Vector2(265.0, 52.5)
-texture = ExtResource("2114")
+texture = ExtResource("2103")
 expand_mode = 1
 mouse_filter = 2
 
@@ -116,7 +136,7 @@ offset_right = 81.5161
 offset_top = -61.5
 offset_bottom = 61.5
 pivot_offset = Vector2(62.5, 61.5)
-texture = ExtResource("2107")
+texture = ExtResource("2096")
 expand_mode = 1
 mouse_filter = 2
 
@@ -130,7 +150,7 @@ offset_right = 150
 offset_top = -62.5
 offset_bottom = 62.5
 pivot_offset = Vector2(150.0, 62.5)
-texture = ExtResource("1782")
+texture = ExtResource("1743")
 expand_mode = 1
 mouse_filter = 2
 

@@ -1,11 +1,14 @@
-[gd_scene load_steps=15 format=3]
+[gd_scene load_steps=18 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/common_diamond.png.tres" id="66"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/callout_01.png.tres" id="830"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/currency/SupperGold.png.tres" id="1685"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/ui_btn_check.png.tres" id="2611"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/callout_01.png.tres" id="782"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/currency/SupperGold.png.tres" id="1555"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/ui_btn_check.png.tres" id="2607"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/wheel/pinball-milestone/milestone_01_vertical.png.tres" id="3319"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/wheel/pinball-milestone/milestone_02_vertical.png.tres" id="3320"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/wheel/pinball-milestone/frame_token.png.tres" id="3324"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(0.58824, 0.78431, 1, 0.4)
@@ -100,7 +103,7 @@ offset_right = 147
 offset_top = -77
 offset_bottom = 77
 pivot_offset = Vector2(147.0, 77.0)
-texture = ExtResource("1685")
+texture = ExtResource("1555")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.8, 0.8)
@@ -162,7 +165,7 @@ offset_right = 30
 offset_top = -31.5
 offset_bottom = 31.5
 pivot_offset = Vector2(30.0, 31.5)
-texture = ExtResource("2611")
+texture = ExtResource("2607")
 expand_mode = 1
 mouse_filter = 2
 
@@ -190,11 +193,11 @@ offset_right = 17
 offset_top = -52
 offset_bottom = 51
 pivot_offset = Vector2(17.0, 103.0)
+texture = ExtResource("3319")
 patch_margin_left = 11
 patch_margin_right = 11
 patch_margin_top = 38
 patch_margin_bottom = 45
-self_modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
 
 [node name="_imgProgress" type="NinePatchRect" parent="_layout/_panelProgress/_imgProgressBgr"]
@@ -207,11 +210,11 @@ offset_right = 12
 offset_top = -48.7145
 offset_bottom = -4
 pivot_offset = Vector2(12.0, 44.7145)
+texture = ExtResource("3320")
 patch_margin_left = 11
 patch_margin_right = 12
 patch_margin_top = 11
 patch_margin_bottom = 11
-self_modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
 
 [node name="_imgProgressMax" type="NinePatchRect" parent="_layout/_panelProgress/_imgProgressBgr"]
@@ -224,11 +227,11 @@ offset_right = 12
 offset_top = -93.4975
 offset_bottom = -0
 pivot_offset = Vector2(12.0, 93.4975)
+texture = ExtResource("3320")
 patch_margin_left = 11
 patch_margin_right = 12
 patch_margin_top = 11
 patch_margin_bottom = 11
-self_modulate = Color(1, 1, 1, 0)
 modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
 
@@ -242,6 +245,7 @@ offset_right = 220.48
 offset_top = -48.5
 offset_bottom = 48.5
 pivot_offset = Vector2(48.5, 48.5)
+texture = ExtResource("3324")
 expand_mode = 1
 mouse_filter = 2
 
@@ -287,7 +291,7 @@ offset_right = 96
 offset_top = -20
 offset_bottom = 20
 pivot_offset = Vector2(0.0, 20.0)
-texture = ExtResource("830")
+texture = ExtResource("782")
 expand_mode = 1
 mouse_filter = 2
 

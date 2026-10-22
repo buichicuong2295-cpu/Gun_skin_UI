@@ -1,10 +1,10 @@
 [gd_scene load_steps=11 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="3"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/frame_title.png.tres" id="51"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/Button_Square_Green.png.tres" id="52"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-2-vn/txt_ChucMung.png.tres" id="53"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-0/other/glow_3.png.tres" id="54"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-0/board_frame/frame_title.png.tres" id="54"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/Button_Square_Green.png.tres" id="55"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-2-vn/txt_ChucMung.png.tres" id="56"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/other/glow_3.png.tres" id="57"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -66,7 +66,11 @@ offset_right = 229.5
 offset_top = -51
 offset_bottom = 51
 pivot_offset = Vector2(229.5, 51.0)
-texture = ExtResource("51")
+texture = ExtResource("54")
+patch_margin_left = 120
+patch_margin_right = 120
+patch_margin_top = 22
+patch_margin_bottom = 22
 mouse_filter = 2
 
 [node name="_imgTitle" type="TextureRect" parent="_layoutPopup/_imgTitleBG"]
@@ -79,7 +83,7 @@ offset_right = 95
 offset_top = -23
 offset_bottom = 23
 pivot_offset = Vector2(95.0, 23.0)
-texture = ExtResource("53")
+texture = ExtResource("56")
 expand_mode = 1
 mouse_filter = 2
 
@@ -114,7 +118,7 @@ offset_right = 176.5
 offset_top = -497
 offset_bottom = -0
 pivot_offset = Vector2(176.5, 497.0)
-texture = ExtResource("54")
+texture = ExtResource("57")
 expand_mode = 1
 mouse_filter = 2
 
@@ -152,7 +156,11 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(92.70385, 36.31585)
-texture = ExtResource("52")
+texture = ExtResource("55")
+patch_margin_left = 20
+patch_margin_right = 20
+patch_margin_top = 19
+patch_margin_bottom = 19
 mouse_filter = 2
 
 [node name="_txtClaimGift" type="Label" parent="_layoutPopup/_layoutClaim/_imgClaim"]

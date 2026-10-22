@@ -1,11 +1,11 @@
 [gd_scene load_steps=8 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event15/event15_progress_milestone.png.tres" id="1005"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event15/event15_progress_milestone_green.png.tres" id="1006"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event15/event15_container_token.png.tres" id="1007"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event15/event15_icon_big_gojo.png.tres" id="1008"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event15/event15_token_frame.png.tres" id="1009"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event15/event15_progress_milestone.png.tres" id="858"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event15/event15_progress_milestone_green.png.tres" id="859"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event15/event15_container_token.png.tres" id="860"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event15/event15_icon_big_gojo.png.tres" id="861"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event15/event15_token_frame.png.tres" id="862"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
 font = ExtResource("9")
@@ -29,7 +29,9 @@ offset_right = 256
 offset_top = -12.5
 offset_bottom = 12.5
 pivot_offset = Vector2(256.0, 12.5)
-texture = ExtResource("1005")
+texture = ExtResource("858")
+patch_margin_left = 252
+patch_margin_right = 232
 mouse_filter = 2
 
 [node name="_imgProgress" type="NinePatchRect" parent="_imgProgressBg"]
@@ -42,7 +44,9 @@ offset_right = 200
 offset_top = -6.5
 offset_bottom = 6.5
 pivot_offset = Vector2(0.0, 6.5)
-texture = ExtResource("1006")
+texture = ExtResource("859")
+patch_margin_left = 15
+patch_margin_right = 13
 mouse_filter = 2
 
 [node name="_imgBgToken" type="TextureRect" parent="_imgProgressBg"]
@@ -55,7 +59,7 @@ offset_right = 20
 offset_top = -35
 offset_bottom = 35
 pivot_offset = Vector2(35.0, 35.0)
-texture = ExtResource("1007")
+texture = ExtResource("860")
 expand_mode = 1
 mouse_filter = 2
 
@@ -69,7 +73,7 @@ offset_right = 100
 offset_top = -100
 offset_bottom = 100
 pivot_offset = Vector2(100.0, 100.0)
-texture = ExtResource("1008")
+texture = ExtResource("861")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.3, 0.3)
@@ -84,7 +88,7 @@ offset_right = 19.5
 offset_top = 12.4518
 offset_bottom = 44.4518
 pivot_offset = Vector2(34.5, 16.0)
-texture = ExtResource("1009")
+texture = ExtResource("862")
 expand_mode = 1
 mouse_filter = 2
 

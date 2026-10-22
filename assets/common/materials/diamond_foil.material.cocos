@@ -1,0 +1,21 @@
+material ck
+{
+    technique diamond_foil
+    {
+        pass 0
+        {
+            shader
+            {
+                vertexShader = res/shaders/BaseVsh.vsh
+                fragmentShader = res/shaders/DiamondFoil.fsh
+                    // Custom uniforms
+                    u_time = 0.0
+                    u_speed = 0.25
+                    u_bands = 22.0
+                    u_specSharp = 16.0
+                    u_sat = 0.5
+                    u_bright = 1.0
+            }
+        }
+    }
+}

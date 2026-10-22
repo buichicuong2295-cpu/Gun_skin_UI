@@ -1,7 +1,10 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/guild/location/GuildLocationDropdown.tscn" id="2166"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-info/frame_location_2.png.tres" id="2150"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-info/icon_location_popout.png.tres" id="2151"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-info/icon_location_1.png.tres" id="2152"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/guild/location/GuildLocationDropdown.tscn" id="2153"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -101,11 +104,11 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(182.4846, 14.99935)
+texture = ExtResource("2150")
 patch_margin_left = 8
 patch_margin_right = 14
 patch_margin_top = 6
 patch_margin_bottom = 6
-self_modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
 scale = Vector2(-1, 1)
 
@@ -119,11 +122,11 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(28.0, 14.99935)
+texture = ExtResource("2150")
 patch_margin_left = 6
 patch_margin_right = 6
 patch_margin_top = 6
 patch_margin_bottom = 6
-self_modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
 
 [node name="_imgArrow" type="TextureRect" parent="_layoutRoot/_imgBackground2"]
@@ -136,6 +139,7 @@ offset_right = 22.2
 offset_top = -5.5
 offset_bottom = 5.5
 pivot_offset = Vector2(8.0, 5.5)
+texture = ExtResource("2151")
 expand_mode = 1
 mouse_filter = 2
 
@@ -149,6 +153,7 @@ offset_right = 9
 offset_top = -11.5
 offset_bottom = 11.5
 pivot_offset = Vector2(9.0, 11.5)
+texture = ExtResource("2152")
 expand_mode = 1
 mouse_filter = 2
 
@@ -171,7 +176,7 @@ grow_vertical = 2
 label_settings = SubResource("LabelSettings_2")
 mouse_filter = 2
 
-[node name="_dropdown" parent="_layoutRoot" instance=ExtResource("2166")]
+[node name="_dropdown" parent="_layoutRoot" instance=ExtResource("2153")]
 anchor_left = 0.4723
 anchor_right = 0.4723
 anchor_top = 1

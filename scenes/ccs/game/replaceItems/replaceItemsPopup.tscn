@@ -1,12 +1,12 @@
 [gd_scene load_steps=19 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
-[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/popup/bangron_xanh_1.png.tres" id="125"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/frame_item_1.png.tres" id="2697"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/arrow_yellow.png.tres" id="2855"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_orange.png.tres" id="2991"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/frame_item_11.png.tres" id="3050"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/arrow_yellow.png.tres" id="2858"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_orange.png.tres" id="2995"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/frame_item_11.png.tres" id="3102"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -41,7 +41,7 @@ font_color = Color(0.38824, 0.090196, 0.51765, 1)
 bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_7"]
-font = ExtResource("2")
+font = ExtResource("9")
 font_size = 34
 font_color = Color(0.41961, 0.16078, 0.031373, 1)
 shadow_size = 1
@@ -159,7 +159,11 @@ offset_right = 138.5
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(138.5, 0.0)
-texture = ExtResource("3050")
+texture = ExtResource("3102")
+patch_margin_left = 138
+patch_margin_right = 139
+patch_margin_top = 112
+patch_margin_bottom = 35
 mouse_filter = 2
 
 [node name="_txtItemsRemovedTitle" type="Label" parent="_root/_itemsRemoved"]
@@ -204,7 +208,11 @@ offset_right = 0
 offset_top = -38.5
 offset_bottom = 38.5
 pivot_offset = Vector2(71.0973, 38.5)
-texture = ExtResource("2991")
+texture = ExtResource("2995")
+patch_margin_left = 15
+patch_margin_right = 15
+patch_margin_top = 23
+patch_margin_bottom = 23
 mouse_filter = 2
 
 [node name="_txtClaim" type="Label" parent="_root/_itemsRemoved/_layoutClaim"]
@@ -264,6 +272,10 @@ offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(138.5, 0.0)
 texture = ExtResource("2697")
+patch_margin_left = 138
+patch_margin_right = 139
+patch_margin_top = 112
+patch_margin_bottom = 35
 mouse_filter = 2
 
 [node name="_txtItemsNewTitle" type="Label" parent="_root/_itemsNew"]
@@ -308,7 +320,7 @@ offset_right = 15.5
 offset_top = -26
 offset_bottom = 26
 pivot_offset = Vector2(15.5, 26.0)
-texture = ExtResource("2855")
+texture = ExtResource("2858")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(1.5, 1.5)

@@ -1,16 +1,16 @@
 [gd_scene load_steps=14 format=3]
 
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/poker/card_12.png.tres" id="2794"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/poker/poker_effect_flare.png.tres" id="2811"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/poker/poker_effect_coin_1.png.tres" id="2812"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/poker/poker_effect_coin_2.png.tres" id="2813"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/poker/poker_effect_coin_3.png.tres" id="2814"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/poker/poker_effect_diamond.png.tres" id="2815"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/poker/card_10.png.tres" id="2816"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/poker/card_11.png.tres" id="2817"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/poker/card_13.png.tres" id="2818"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/poker/card_14.png.tres" id="2819"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-1-vn/txt_straight_flush.png.tres" id="2820"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/poker/card_12.png.tres" id="2795"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/poker/poker_effect_flare.png.tres" id="2812"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/poker/poker_effect_coin_1.png.tres" id="2813"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/poker/poker_effect_coin_2.png.tres" id="2814"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/poker/poker_effect_coin_3.png.tres" id="2815"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/poker/poker_effect_diamond.png.tres" id="2816"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/poker/card_10.png.tres" id="2817"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/poker/card_11.png.tres" id="2818"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/poker/card_13.png.tres" id="2819"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/poker/card_14.png.tres" id="2820"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-2-vn/txt_straight_flush.png.tres" id="2821"]
 
 [sub_resource type="Animation" id="Anim_0"]
 resource_name = "default"
@@ -966,13 +966,13 @@ mouse_filter = 2
 rotation = 3.4906585000000003
 
 [node name="_imgFlare1" type="Sprite2D" parent="_nodeBack/_nodeFlare"]
-texture = ExtResource("2811")
+texture = ExtResource("2812")
 modulate = Color(1, 0.8, 0.45882, 0.69804)
 scale = Vector2(2.5, 2.5)
 
 [node name="_imgFlare2" type="Sprite2D" parent="_nodeBack/_nodeFlare"]
 position = Vector2(0.3074, 0.8441)
-texture = ExtResource("2811")
+texture = ExtResource("2812")
 modulate = Color(1, 0.8, 0.45882, 0.69804)
 scale = Vector2(2.3, 2.3)
 
@@ -997,7 +997,7 @@ offset_right = 251.141
 offset_top = -40.1989
 offset_bottom = 32.8011
 pivot_offset = Vector2(48.0, 36.5)
-texture = ExtResource("2812")
+texture = ExtResource("2813")
 expand_mode = 1
 mouse_filter = 2
 rotation = 0.48321534681350004
@@ -1012,7 +1012,7 @@ offset_right = -82.1184
 offset_top = -121.886
 offset_bottom = -55.8858
 pivot_offset = Vector2(39.0, 33.0)
-texture = ExtResource("2813")
+texture = ExtResource("2814")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1026,7 +1026,7 @@ offset_right = 109.221
 offset_top = -133.657
 offset_bottom = -91.6572
 pivot_offset = Vector2(21.5, 21.0)
-texture = ExtResource("2814")
+texture = ExtResource("2815")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1040,7 +1040,7 @@ offset_right = -201.76
 offset_top = -35.7971
 offset_bottom = 6.2029
 pivot_offset = Vector2(21.5, 21.0)
-texture = ExtResource("2814")
+texture = ExtResource("2815")
 expand_mode = 1
 modulate = Color(1, 1, 1, 0.81176)
 mouse_filter = 2
@@ -1057,7 +1057,7 @@ offset_right = -1.6777
 offset_top = -164.975
 offset_bottom = -106.975
 pivot_offset = Vector2(20.0, 29.0)
-texture = ExtResource("2815")
+texture = ExtResource("2816")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1093,7 +1093,7 @@ offset_right = 93
 offset_top = -462
 offset_bottom = -206
 pivot_offset = Vector2(93.0, 512.0)
-texture = ExtResource("2816")
+texture = ExtResource("2817")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.5, 0.5)
@@ -1109,7 +1109,7 @@ offset_right = 90
 offset_top = -486
 offset_bottom = -230
 pivot_offset = Vector2(93.0, 512.0)
-texture = ExtResource("2817")
+texture = ExtResource("2818")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.5, 0.5)
@@ -1125,7 +1125,7 @@ offset_right = 93
 offset_top = -491
 offset_bottom = -235
 pivot_offset = Vector2(93.0, 512.0)
-texture = ExtResource("2794")
+texture = ExtResource("2795")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.5, 0.5)
@@ -1140,7 +1140,7 @@ offset_right = 93
 offset_top = -486
 offset_bottom = -230
 pivot_offset = Vector2(93.0, 512.0)
-texture = ExtResource("2818")
+texture = ExtResource("2819")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.5, 0.5)
@@ -1156,7 +1156,7 @@ offset_right = 93
 offset_top = -473
 offset_bottom = -217
 pivot_offset = Vector2(93.0, 512.0)
-texture = ExtResource("2819")
+texture = ExtResource("2820")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.5, 0.5)
@@ -1194,7 +1194,7 @@ offset_right = 162
 offset_top = 147
 offset_bottom = 205
 pivot_offset = Vector2(162.0, 29.0)
-texture = ExtResource("2820")
+texture = ExtResource("2821")
 expand_mode = 1
 mouse_filter = 2
 

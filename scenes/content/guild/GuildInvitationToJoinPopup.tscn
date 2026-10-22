@@ -2,24 +2,40 @@
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_close.png.tres" id="107"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/guild_box_1.png.tres" id="1984"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/guild_box_2.png.tres" id="2020"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild_tab_1.png.tres" id="2024"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/guild_box_1.png.tres" id="1968"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/guild_box_2.png.tres" id="2005"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild_tab_1.png.tres" id="2009"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2"]
 texture = ExtResource("107")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
 texture = ExtResource("107")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
 texture = ExtResource("107")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5"]
 texture = ExtResource("107")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="LabelSettings" id="LabelSettings_6"]
 font = ExtResource("9")
@@ -41,7 +57,11 @@ offset_right = 300
 offset_top = -280
 offset_bottom = 280
 pivot_offset = Vector2(300.0, 280.0)
-texture = ExtResource("1984")
+texture = ExtResource("1968")
+patch_margin_left = 155
+patch_margin_right = 163
+patch_margin_top = 159
+patch_margin_bottom = 186
 mouse_filter = 2
 
 [node name="_pnl" type="Panel" parent="_imgPopup"]
@@ -67,7 +87,11 @@ offset_right = 287.5
 offset_top = -0
 offset_bottom = 503.486
 pivot_offset = Vector2(287.5, 0.0)
-texture = ExtResource("2020")
+texture = ExtResource("2005")
+patch_margin_left = 143
+patch_margin_right = 143
+patch_margin_top = 179
+patch_margin_bottom = 179
 mouse_filter = 2
 
 [node name="_listView" type="Control" parent="_imgPopup/_pnl/_imgBox"]
@@ -108,7 +132,11 @@ offset_right = 183
 offset_top = -90
 offset_bottom = -0
 pivot_offset = Vector2(0.0, 90.0)
-texture = ExtResource("2024")
+texture = ExtResource("2009")
+patch_margin_left = 60
+patch_margin_right = 60
+patch_margin_top = 42
+patch_margin_bottom = 11
 mouse_filter = 2
 
 [node name="_txtInvite" type="Label" parent="_imgPopup/_imgTab"]

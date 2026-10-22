@@ -1,9 +1,9 @@
 [gd_scene load_steps=12 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/BoardRanking.png.tres" id="3035"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/RankDefault.png.tres" id="3046"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/hud/avatar_frame_square.png.tres" id="3210"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/hud/avatar_frame_square.png.tres" id="1715"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/BoardRanking.png.tres" id="3052"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/RankDefault.png.tres" id="3063"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -69,7 +69,11 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(250.0, 45.0)
-texture = ExtResource("3035")
+texture = ExtResource("3052")
+patch_margin_left = 188
+patch_margin_right = 188
+patch_margin_top = 34
+patch_margin_bottom = 34
 mouse_filter = 2
 
 [node name="_bgr" type="Panel" parent="_container"]
@@ -96,7 +100,7 @@ offset_right = 19.5
 offset_top = -18.5
 offset_bottom = 18.5
 pivot_offset = Vector2(19.5, 18.5)
-texture = ExtResource("3046")
+texture = ExtResource("3063")
 expand_mode = 1
 mouse_filter = 2
 
@@ -141,7 +145,7 @@ offset_right = 27.8696
 offset_top = -29.0813
 offset_bottom = 29.0813
 pivot_offset = Vector2(27.8696, 29.0813)
-texture = ExtResource("3210")
+texture = ExtResource("1715")
 expand_mode = 1
 mouse_filter = 2
 

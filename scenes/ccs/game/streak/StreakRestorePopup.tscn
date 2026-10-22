@@ -1,10 +1,11 @@
-[gd_scene load_steps=15 format=3]
+[gd_scene load_steps=16 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/common_small_diamond.png.tres" id="340"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_square_gray.png.tres" id="2025"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_green_5.png.tres" id="2277"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/frame_time.png.tres" id="3136"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-0/common_small_diamond.png.tres" id="345"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_square_gray.png.tres" id="2010"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_green_5.png.tres" id="2267"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/streak/streak/frame_quest3-1.png.tres" id="3187"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/streak/streak/frame_time.png.tres" id="3188"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -75,7 +76,11 @@ offset_right = 0
 offset_top = -65
 offset_bottom = 65
 pivot_offset = Vector2(299.035, 65.0)
-self_modulate = Color(1, 1, 1, 0)
+texture = ExtResource("3187")
+patch_margin_left = 30
+patch_margin_right = 30
+patch_margin_top = 42
+patch_margin_bottom = 42
 mouse_filter = 2
 
 [node name="_nodeOptions" type="Control" parent="_layoutRoot"]
@@ -112,7 +117,11 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(95.0, 30.0)
-texture = ExtResource("2277")
+texture = ExtResource("2267")
+patch_margin_left = 59
+patch_margin_right = 59
+patch_margin_top = 23
+patch_margin_bottom = 23
 mouse_filter = 2
 
 [node name="_txtKeep" type="Label" parent="_layoutRoot/_nodeOptions/_layoutYes"]
@@ -158,7 +167,7 @@ offset_right = 50
 offset_top = -25
 offset_bottom = 25
 pivot_offset = Vector2(0.0, 25.0)
-texture = ExtResource("340")
+texture = ExtResource("345")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.5, 0.5)
@@ -186,7 +195,11 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(95.0, 30.0)
-texture = ExtResource("2025")
+texture = ExtResource("2010")
+patch_margin_left = 27
+patch_margin_right = 27
+patch_margin_top = 23
+patch_margin_bottom = 23
 mouse_filter = 2
 
 [node name="_txtNo" type="Label" parent="_layoutRoot/_nodeOptions/_layoutNo"]
@@ -230,7 +243,7 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(185.0, 18.0)
-texture = ExtResource("3136")
+texture = ExtResource("3188")
 expand_mode = 1
 mouse_filter = 2
 

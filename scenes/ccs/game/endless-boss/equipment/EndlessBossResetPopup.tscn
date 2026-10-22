@@ -1,12 +1,12 @@
 [gd_scene load_steps=15 format=3]
 
-[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="21"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/endless-boss/equipment/EndlessBossGearItem.tscn" id="23"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/stat/btn_green.png.tres" id="32"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/reset/popup_stat_reset.png.tres" id="84"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/reset/btn_cancel.png.tres" id="85"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/reset/icon_lv_reset.png.tres" id="86"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/reset/frame_item_reset.png.tres" id="87"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/endless-boss/equipment/EndlessBossGearItem.tscn" id="455"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/stat/btn_green.png.tres" id="468"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/reset/popup_stat_reset.png.tres" id="527"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/reset/btn_cancel.png.tres" id="528"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/reset/icon_lv_reset.png.tres" id="529"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/reset/frame_item_reset.png.tres" id="530"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(0, 0, 0, 0.69804)
@@ -18,7 +18,7 @@ bg_color = Color(1, 1, 1, 0)
 bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_4"]
-font = ExtResource("21")
+font = ExtResource("9")
 font_size = 30
 font_color = Color(0.2549, 0.30588, 0.5451, 1)
 
@@ -26,11 +26,11 @@ font_color = Color(0.2549, 0.30588, 0.5451, 1)
 bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_6"]
-font = ExtResource("21")
+font = ExtResource("9")
 font_size = 24
 
 [sub_resource type="LabelSettings" id="LabelSettings_7"]
-font = ExtResource("21")
+font = ExtResource("9")
 font_size = 30
 outline_size = 1
 outline_color = Color(0, 0, 0, 1)
@@ -79,7 +79,7 @@ offset_right = 256
 offset_top = -259.5
 offset_bottom = 259.5
 pivot_offset = Vector2(256.0, 259.5)
-texture = ExtResource("84")
+texture = ExtResource("527")
 expand_mode = 1
 mouse_filter = 2
 
@@ -106,7 +106,7 @@ offset_right = 28.5
 offset_top = -28.5
 offset_bottom = 28.5
 pivot_offset = Vector2(28.5, 28.5)
-texture = ExtResource("85")
+texture = ExtResource("528")
 expand_mode = 1
 mouse_filter = 2
 
@@ -129,7 +129,7 @@ grow_vertical = 2
 label_settings = SubResource("LabelSettings_4")
 mouse_filter = 2
 
-[node name="_gearItem" parent="_root" instance=ExtResource("23")]
+[node name="_gearItem" parent="_root" instance=ExtResource("455")]
 anchor_left = 0.5
 anchor_right = 0.5
 anchor_top = 0.32
@@ -151,7 +151,7 @@ offset_right = 19
 offset_top = -21.5
 offset_bottom = 21.5
 pivot_offset = Vector2(19.0, 21.5)
-texture = ExtResource("86")
+texture = ExtResource("529")
 expand_mode = 1
 mouse_filter = 2
 
@@ -165,7 +165,7 @@ offset_right = 166
 offset_top = -52.5
 offset_bottom = 52.5
 pivot_offset = Vector2(166.0, 52.5)
-texture = ExtResource("87")
+texture = ExtResource("530")
 patch_margin_left = 14
 patch_margin_right = 14
 patch_margin_top = 12
@@ -214,7 +214,7 @@ offset_right = 77
 offset_top = -30
 offset_bottom = 30
 pivot_offset = Vector2(77.0, 30.0)
-texture = ExtResource("32")
+texture = ExtResource("468")
 expand_mode = 1
 mouse_filter = 2
 

@@ -1,6 +1,13 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=21 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event28/e28-train/banner_event.png.tres" id="1316"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event28/e28-train/building/MuiCaMau.png.tres" id="1317"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event28/e28-train/guide/slot_info_tut.png.tres" id="1351"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event28/e28-train/battery_item.png.tres" id="1352"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event28/e28-train/guide/icon_arrow_tutorial.png.tres" id="1353"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event28/e28-train/item_event.png.tres" id="1354"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event28/e28-train/guide/popup_gif_tut.png.tres" id="1355"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -112,9 +119,9 @@ offset_right = 227.5
 offset_top = -0
 offset_bottom = 138
 pivot_offset = Vector2(227.5, 0.0)
+texture = ExtResource("1316")
 patch_margin_left = 80
 patch_margin_right = 80
-self_modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
 
 [node name="_txtHeaderTitle" type="Label" parent="_layoutPopup/_pnlHeaderArea"]
@@ -157,7 +164,7 @@ offset_right = 0
 offset_top = -101.5
 offset_bottom = 101.5
 pivot_offset = Vector2(255.0, 101.5)
-self_modulate = Color(1, 1, 1, 0)
+texture = ExtResource("1351")
 mouse_filter = 2
 
 [node name="_imgCloverLarge" type="TextureRect" parent="_layoutPopup/_pnlStep1"]
@@ -170,6 +177,7 @@ offset_right = 44
 offset_top = -54
 offset_bottom = 54
 pivot_offset = Vector2(44.0, 54.0)
+texture = ExtResource("1352")
 expand_mode = 1
 mouse_filter = 2
 
@@ -217,11 +225,11 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(255.0, 101.5)
+texture = ExtResource("1351")
 patch_margin_left = 168
 patch_margin_right = 168
 patch_margin_top = 66
 patch_margin_bottom = 66
-self_modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
 
 [node name="_imgArrowS1ToS2" type="TextureRect" parent="_layoutPopup/_pnlStep2"]
@@ -234,6 +242,7 @@ offset_right = 28
 offset_top = -20.5
 offset_bottom = 20.5
 pivot_offset = Vector2(28.0, 20.5)
+texture = ExtResource("1353")
 expand_mode = 1
 mouse_filter = 2
 
@@ -247,6 +256,7 @@ offset_right = 40.5
 offset_top = -43.5
 offset_bottom = 43.5
 pivot_offset = Vector2(40.5, 43.5)
+texture = ExtResource("1354")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(1.5, 1.5)
@@ -295,11 +305,11 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(255.0, 152.7601)
+texture = ExtResource("1351")
 patch_margin_left = 184
 patch_margin_right = 118
 patch_margin_top = 67
 patch_margin_bottom = 51
-self_modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
 
 [node name="_imgArrowS2ToS3" type="TextureRect" parent="_layoutPopup/_pnlStep3"]
@@ -312,6 +322,7 @@ offset_right = 28
 offset_top = -20.5
 offset_bottom = 20.5
 pivot_offset = Vector2(28.0, 20.5)
+texture = ExtResource("1353")
 expand_mode = 1
 mouse_filter = 2
 
@@ -325,6 +336,7 @@ offset_right = 161.5
 offset_top = -148
 offset_bottom = 148
 pivot_offset = Vector2(161.5, 148.0)
+texture = ExtResource("1317")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.6, 0.6)
@@ -403,9 +415,9 @@ offset_right = 129
 offset_top = -54.5
 offset_bottom = 54.5
 pivot_offset = Vector2(139.0, 54.5)
+texture = ExtResource("1355")
 patch_margin_left = 57
 patch_margin_right = 30
-self_modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
 
 [node name="_nodeRewards" type="Control" parent="_layoutPopup/_pnlStep3/_nodeDesc3/_nodeBubbleReward3"]

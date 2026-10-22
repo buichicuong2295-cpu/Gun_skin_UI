@@ -3,16 +3,16 @@
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_guild_league_score.png.tres" id="113"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_help.png.tres" id="173"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/common_reddot.png.tres" id="331"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/guild_medal_1.png.tres" id="2092"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/guild_league_frame_tab_1.png" id="2115"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/guild_league_frame_tab_2.png.tres" id="2116"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/guild_league_frame_info.png.tres" id="2117"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/popup/wanted_frame.png.tres" id="2118"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/guild_league_frame_time.png.tres" id="2119"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/guild_league_tag_level.png.tres" id="2120"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/guild_league_tab.png.tres" id="2122"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/guild_league_tab_btn.png.tres" id="2123"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/common_reddot.png.tres" id="336"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/guild_medal_1.png.tres" id="2077"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/guild_league_frame_tab_1.png" id="2104"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/guild_league_frame_tab_2.png.tres" id="2105"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/guild_league_frame_info.png.tres" id="2106"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/popup/wanted_frame.png.tres" id="2107"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/guild_league_frame_time.png.tres" id="2108"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/guild_league_tag_level.png.tres" id="2109"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/guild_league_tab.png.tres" id="2111"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/guild_league_tab_btn.png.tres" id="2112"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -31,15 +31,31 @@ bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5"]
 texture = ExtResource("173")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6"]
 texture = ExtResource("173")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7"]
 texture = ExtResource("173")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8"]
 texture = ExtResource("173")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="LabelSettings" id="LabelSettings_9"]
 font = ExtResource("9")
@@ -103,7 +119,11 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(320.0, 0.0)
-texture = ExtResource("2115")
+texture = ExtResource("2104")
+patch_margin_left = 243
+patch_margin_right = 262
+patch_margin_top = 433
+patch_margin_bottom = 344
 mouse_filter = 2
 
 [node name="_imgFrameInfo" type="TextureRect" parent="_pnl"]
@@ -116,7 +136,7 @@ offset_right = 0
 offset_top = -860.5
 offset_bottom = -689.5
 pivot_offset = Vector2(320.0, 85.5)
-texture = ExtResource("2116")
+texture = ExtResource("2105")
 expand_mode = 1
 mouse_filter = 2
 
@@ -130,7 +150,7 @@ offset_right = 215.5
 offset_top = -81
 offset_bottom = 81
 pivot_offset = Vector2(215.5, 81.0)
-texture = ExtResource("2117")
+texture = ExtResource("2106")
 expand_mode = 1
 mouse_filter = 2
 
@@ -144,7 +164,7 @@ offset_right = 166
 offset_top = -16.5
 offset_bottom = 16.5
 pivot_offset = Vector2(166.0, 16.5)
-texture = ExtResource("2118")
+texture = ExtResource("2107")
 expand_mode = 1
 mouse_filter = 2
 
@@ -192,7 +212,7 @@ offset_right = 101
 offset_top = -16
 offset_bottom = 16
 pivot_offset = Vector2(101.0, 16.0)
-texture = ExtResource("2119")
+texture = ExtResource("2108")
 expand_mode = 1
 mouse_filter = 2
 
@@ -254,7 +274,7 @@ offset_right = 61.5
 offset_top = -61.5
 offset_bottom = 61.5
 pivot_offset = Vector2(61.5, 61.5)
-texture = ExtResource("2092")
+texture = ExtResource("2077")
 expand_mode = 1
 mouse_filter = 2
 
@@ -268,7 +288,7 @@ offset_right = 0
 offset_top = -32.5
 offset_bottom = 32.5
 pivot_offset = Vector2(73.0, 32.5)
-texture = ExtResource("2120")
+texture = ExtResource("2109")
 expand_mode = 1
 mouse_filter = 2
 
@@ -326,7 +346,7 @@ offset_right = 306
 offset_top = -42
 offset_bottom = -0
 pivot_offset = Vector2(306.0, 42.0)
-texture = ExtResource("2122")
+texture = ExtResource("2111")
 expand_mode = 1
 mouse_filter = 2
 
@@ -366,7 +386,7 @@ offset_right = 112
 offset_top = -28
 offset_bottom = 28
 pivot_offset = Vector2(112.0, 28.0)
-texture = ExtResource("2123")
+texture = ExtResource("2112")
 expand_mode = 1
 mouse_filter = 2
 
@@ -410,7 +430,7 @@ offset_right = 201.474
 offset_top = -55.2937
 offset_bottom = -24.2937
 pivot_offset = Vector2(15.5, 15.5)
-texture = ExtResource("331")
+texture = ExtResource("336")
 expand_mode = 1
 mouse_filter = 2
 visible = false

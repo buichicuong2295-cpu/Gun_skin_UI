@@ -1,25 +1,28 @@
-[gd_scene load_steps=40 format=3]
+[gd_scene load_steps=43 format=3]
 
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-payment/price_btn.png.tres" id="1"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-payment/round_btn_blue.png.tres" id="2"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-payment/skip_icon.png.tres" id="3"]
-[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_exit_red.png.tres" id="174"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/btn_inventory.png.tres" id="238"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/cc_back_light_2.png.tres" id="310"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/cc_back_light_1.png.tres" id="311"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/common_reddot.png.tres" id="331"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/common_small_diamond.png.tres" id="340"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/dynamic-update/card_collection_shop_background.png" id="346"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/cc_shop_table.png.tres" id="347"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/cc_chain.png.tres" id="348"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/cc_shop_title_bar.png.tres" id="349"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/cc_shop_gift_board.png.tres" id="353"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/cc_tag_sale.png.tres" id="355"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/card-collection/shop/CCShopNodePay.tscn" id="357"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/card-collection/shop/CCShopPaymentChannel.tscn" id="358"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/cc_shop_text_bg.png.tres" id="359"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/btn_inventory.png.tres" id="239"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/cc_back_light_2.png.tres" id="315"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/cc_back_light_1.png.tres" id="316"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/common_reddot.png.tres" id="336"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-payment/price_btn.png.tres" id="344"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-0/common_small_diamond.png.tres" id="345"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/dynamic-update/card_collection_shop_background.png" id="351"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/cc_shop_table.png.tres" id="352"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/cc_chain.png.tres" id="353"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/cc_shop_title_bar.png.tres" id="354"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-2-vn/cc_title.png.tres" id="355"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-payment/round_btn_blue.png.tres" id="356"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-payment/skip_icon.png.tres" id="357"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/cc_shop_gift_board.png.tres" id="358"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-2-vn/cc_title_magic_card_shop.png.tres" id="359"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/cc_tag_sale.png.tres" id="360"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-0-vn/cc_title_unique.png.tres" id="361"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/card-collection/shop/CCShopNodePay.tscn" id="362"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/card-collection/shop/CCShopPaymentChannel.tscn" id="363"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/cc_shop_text_bg.png.tres" id="364"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -48,7 +51,7 @@ bg_color = Color(1, 1, 1, 0)
 bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_9"]
-font = ExtResource("9")
+font = ExtResource("2")
 font_size = 30
 outline_size = 6
 outline_color = Color(0.16863, 0.4549, 0.12157, 1)
@@ -57,7 +60,7 @@ outline_color = Color(0.16863, 0.4549, 0.12157, 1)
 bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_11"]
-font = ExtResource("9")
+font = ExtResource("2")
 font_size = 28
 outline_size = 6
 outline_color = Color(0.16863, 0.4549, 0.12157, 1)
@@ -209,7 +212,7 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(323.2, 573.68)
-texture = ExtResource("346")
+texture = ExtResource("351")
 expand_mode = 1
 mouse_filter = 2
 
@@ -235,7 +238,7 @@ offset_right = 150
 offset_top = -281
 offset_bottom = -0
 pivot_offset = Vector2(150.0, 281.0)
-texture = ExtResource("347")
+texture = ExtResource("352")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(2, 2)
@@ -276,7 +279,7 @@ offset_right = 466.769
 offset_top = -266.926
 offset_bottom = -67.9258
 pivot_offset = Vector2(10.0, 99.5)
-texture = ExtResource("348")
+texture = ExtResource("353")
 expand_mode = 1
 mouse_filter = 2
 
@@ -290,7 +293,7 @@ offset_right = 194.732
 offset_top = -267.221
 offset_bottom = -68.2212
 pivot_offset = Vector2(10.0, 99.5)
-texture = ExtResource("348")
+texture = ExtResource("353")
 expand_mode = 1
 mouse_filter = 2
 
@@ -304,7 +307,7 @@ offset_right = 201.5
 offset_top = -74.5
 offset_bottom = 74.5
 pivot_offset = Vector2(201.5, 74.5)
-texture = ExtResource("349")
+texture = ExtResource("354")
 expand_mode = 1
 mouse_filter = 2
 
@@ -318,6 +321,7 @@ offset_right = 141.5
 offset_top = -34.5
 offset_bottom = 34.5
 pivot_offset = Vector2(141.5, 34.5)
+texture = ExtResource("355")
 expand_mode = 1
 mouse_filter = 2
 
@@ -358,7 +362,7 @@ offset_right = 38
 offset_top = -39.5
 offset_bottom = 39.5
 pivot_offset = Vector2(38.0, 39.5)
-texture = ExtResource("2")
+texture = ExtResource("356")
 expand_mode = 1
 mouse_filter = 2
 
@@ -372,7 +376,7 @@ offset_right = 17
 offset_top = -18
 offset_bottom = 18
 pivot_offset = Vector2(17.0, 18.0)
-texture = ExtResource("3")
+texture = ExtResource("357")
 expand_mode = 1
 mouse_filter = 2
 
@@ -432,7 +436,11 @@ offset_right = 0
 offset_top = -52.5
 offset_bottom = 52.5
 pivot_offset = Vector2(126.0, 52.5)
-texture = ExtResource("1")
+texture = ExtResource("344")
+patch_margin_left = 75
+patch_margin_right = 71
+patch_margin_top = 31
+patch_margin_bottom = 46
 mouse_filter = 2
 scale = Vector2(0.85, 0.85)
 
@@ -479,7 +487,7 @@ offset_right = 25
 offset_top = -25
 offset_bottom = 25
 pivot_offset = Vector2(25.0, 25.0)
-texture = ExtResource("340")
+texture = ExtResource("345")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.7, 0.7)
@@ -525,7 +533,7 @@ offset_right = 22.5
 offset_top = -22.5
 offset_bottom = 22.5
 pivot_offset = Vector2(22.5, 22.5)
-texture = ExtResource("331")
+texture = ExtResource("336")
 expand_mode = 1
 mouse_filter = 2
 
@@ -572,7 +580,11 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(237.99755, 96.15)
-texture = ExtResource("353")
+texture = ExtResource("358")
+patch_margin_left = 167
+patch_margin_right = 238
+patch_margin_top = 101
+patch_margin_bottom = 49
 mouse_filter = 2
 
 [node name="_nodeRewards" type="Control" parent="_layoutUI/_layoutElements/_layoutGiftsHint"]
@@ -607,7 +619,7 @@ offset_right = 121.5
 offset_top = -146.5
 offset_bottom = 96.5
 pivot_offset = Vector2(121.5, 121.5)
-texture = ExtResource("310")
+texture = ExtResource("315")
 expand_mode = 1
 mouse_filter = 2
 visible = false
@@ -622,7 +634,7 @@ offset_right = 86
 offset_top = -111
 offset_bottom = 61
 pivot_offset = Vector2(86.0, 86.0)
-texture = ExtResource("311")
+texture = ExtResource("316")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(1.75, 1.75)
@@ -637,6 +649,7 @@ offset_right = 127.5
 offset_top = 5
 offset_bottom = 95
 pivot_offset = Vector2(127.5, 45.0)
+texture = ExtResource("359")
 expand_mode = 1
 mouse_filter = 2
 
@@ -650,7 +663,7 @@ offset_right = 251.174
 offset_top = -1.7011
 offset_bottom = 83.2989
 pivot_offset = Vector2(43.0, 42.5)
-texture = ExtResource("355")
+texture = ExtResource("360")
 expand_mode = 1
 mouse_filter = 2
 
@@ -664,6 +677,7 @@ offset_right = 32
 offset_top = -28.5
 offset_bottom = 28.5
 pivot_offset = Vector2(32.0, 28.5)
+texture = ExtResource("361")
 expand_mode = 1
 mouse_filter = 2
 
@@ -678,7 +692,7 @@ offset_top = -162
 offset_bottom = -162
 mouse_filter = 2
 
-[node name="_nodePay" parent="_layoutUI/_layoutElements/_nodePayment" instance=ExtResource("357")]
+[node name="_nodePay" parent="_layoutUI/_layoutElements/_nodePayment" instance=ExtResource("362")]
 anchor_left = 0
 anchor_right = 0
 anchor_top = 1
@@ -690,7 +704,7 @@ offset_bottom = 7
 mouse_filter = 2
 scale = Vector2(0.9, 0.9)
 
-[node name="_layoutChannel" parent="_layoutUI/_layoutElements/_nodePayment" instance=ExtResource("358")]
+[node name="_layoutChannel" parent="_layoutUI/_layoutElements/_nodePayment" instance=ExtResource("363")]
 anchor_left = 0
 anchor_right = 0
 anchor_top = 1
@@ -752,7 +766,11 @@ offset_right = 184.5
 offset_top = 142.592
 offset_bottom = 204.592
 pivot_offset = Vector2(184.5, 31.0)
-texture = ExtResource("359")
+texture = ExtResource("364")
+patch_margin_left = 162
+patch_margin_right = 151
+patch_margin_top = 19
+patch_margin_bottom = 19
 mouse_filter = 2
 
 [node name="_txtRollTodayCount" type="Label" parent="_layoutUI/_layoutElements/_imgBgrRollTodayCount"]
@@ -784,7 +802,7 @@ offset_right = 45.5
 offset_top = -239.822
 offset_bottom = -148.822
 pivot_offset = Vector2(45.5, 45.5)
-texture = ExtResource("238")
+texture = ExtResource("239")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.83, 0.83)

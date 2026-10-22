@@ -216,7 +216,7 @@ class TSCNConverter:
             if isinstance(fdata, dict) and fdata.get("Type") != "Default":
                 path = fdata.get("Path", "")
                 if path and not _is_layout(path):
-                    self.res.register_texture(path)
+                    self.res.register_texture(path, _is_local_texture(node))
 
         # Fonts
         fdata = props.get("FontResource")
@@ -588,9 +588,16 @@ class TSCNConverter:
         if off_x != 0 or off_y != 0:
             lines.append(f"offset = Vector2({off_x:.5g}, {off_y:.5g})")
 
-    def _texture_ref(self, csd_path: str) -> str | None:
-        """Return a texture reference string (ExtResource)."""
-        rid = self.res.get_id(csd_path)
+    def _tex_size(self, node: CSDNode, key: str = "FileData") -> tuple[int, int] | None:
+        """the source size of the node's texture (Scale9Origin* insets need it)"""
+        fdata = node.properties.get(key)
+        if not isinstance(fdata, dict) or fdata.get("Type") == "Default":
+            return None
+        return self.res.texture_size(fdata.get("Path", ""))
+
+    def _texture_ref(self, csd_path: str, node: CSDNode | None = None) -> str | None:
+        """Return a texture reference string (ExtResource); node: its UserData "LocalTexture" picks the loose file."""
+        rid = self.res.get_id(csd_path, node is not None and _is_local_texture(node))
         if rid is None:
             return None
         self._used_ext_ids.add(rid)
@@ -599,7 +606,7 @@ class TSCNConverter:
     def _emit_texture_rect(self, lines: list[str], node: CSDNode):
         fdata = node.properties.get("FileData")
         if isinstance(fdata, dict) and fdata.get("Type") != "Default":
-            ref = self._texture_ref(fdata.get("Path", ""))
+            ref = self._texture_ref(fdata.get("Path", ""), node)
             if ref:
                 lines.append(f'texture = {ref}')
         lines.append("expand_mode = 1")
@@ -608,12 +615,12 @@ class TSCNConverter:
         fdata = node.properties.get("FileData")
         has_texture = False
         if isinstance(fdata, dict) and fdata.get("Type") != "Default":
-            ref = self._texture_ref(fdata.get("Path", ""))
+            ref = self._texture_ref(fdata.get("Path", ""), node)
             if ref:
                 lines.append(f'texture = {ref}')
                 has_texture = True
 
-        margins = clamp_nine_patch_margins(scale9_margins(node), node.size[0], node.size[1])
+        margins = clamp_nine_patch_margins(scale9_margins(node, self._tex_size(node)), node.size[0], node.size[1])
         for k, v in margins.items():
             if v > 0:
                 lines.append(f"{k} = {v}")
@@ -784,7 +791,7 @@ class TSCNConverter:
         props = node.properties
         # clamped to the size like a NinePatchRect: a StyleBoxTexture's margins are the Button's minimum size, larger
         # margins grew the button past its Cocos size (Cocos squeezes the cap insets instead)
-        margins = clamp_nine_patch_margins(scale9_margins(node), node.size[0], node.size[1])
+        margins = clamp_nine_patch_margins(scale9_margins(node, self._tex_size(node, "NormalFileData")), node.size[0], node.size[1])
         ml = margins["patch_margin_left"]
         mr = margins["patch_margin_right"]
         mt = margins["patch_margin_top"]
@@ -839,7 +846,7 @@ class TSCNConverter:
         # Godot TextureProgressBar needs nine_patch_stretch to do the same.
         lines.append("nine_patch_stretch = true")
         if props.get("Scale9Enable") == "True":
-            margins = scale9_margins(node)
+            margins = scale9_margins(node, self._tex_size(node, "ImageFileData"))
             for csd_key, godot_key in [
                 ("patch_margin_left", "stretch_margin_left"),
                 ("patch_margin_right", "stretch_margin_right"),
@@ -943,7 +950,7 @@ class TSCNConverter:
     def _emit_sprite(self, lines: list[str], node: CSDNode):
         fdata = node.properties.get("FileData")
         if isinstance(fdata, dict) and fdata.get("Type") != "Default":
-            ref = self._texture_ref(fdata.get("Path", ""))
+            ref = self._texture_ref(fdata.get("Path", ""), node)
             if ref:
                 lines.append(f'texture = {ref}')
 
@@ -1136,3 +1143,8 @@ def _shift_layout_line(line: str, sx: float, sy: float) -> str:
         return f"position = Vector2({float(vm.group(1)) + sx:.5g}, {float(vm.group(2)) + sy:.5g})"
     d = sx if key in ("offset_left", "offset_right") else sy
     return f"{key} = {float(val) + d:.5g}"
+
+
+def _is_local_texture(node) -> bool:
+    """ccs-parser UserData "LocalTexture": the image is a loose file (UIUtils.setImageTexture(img, file, true))"""
+    return "LocalTexture" in str(node.properties.get("UserData", "") or "")

@@ -2,14 +2,14 @@
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_close.png.tres" id="69"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_elipse_yellow.png.tres" id="984"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_blue_2.png.tres" id="1766"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_green_5.png.tres" id="2277"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/dynamic-update/background_congrat_member.png" id="2436"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/member-ship-0/member_card_1.png.tres" id="2437"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/member-ship-0/member_icon_1.png.tres" id="2438"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/gift-voucher/voucher_container_2.png.tres" id="2461"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/gift-voucher/GiftVoucherToolTip2.tscn" id="2462"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_elipse_yellow.png.tres" id="829"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_blue_2.png.tres" id="1630"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_green_5.png.tres" id="2267"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/member-ship-0/member_card_1.png.tres" id="2430"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/member-ship-1/member_icon_1.png.tres" id="2431"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/dynamic-update/background_congrat_member.png" id="2454"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/gift-voucher/voucher_container_2.png.tres" id="2455"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/gift-voucher/GiftVoucherToolTip2.tscn" id="2456"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
 font = ExtResource("9")
@@ -79,7 +79,7 @@ offset_right = 319.5
 offset_top = -414.434
 offset_bottom = 414.434
 pivot_offset = Vector2(319.5, 414.4338)
-texture = ExtResource("2436")
+texture = ExtResource("2454")
 patch_margin_left = 192
 patch_margin_right = 243
 patch_margin_top = 686
@@ -114,7 +114,7 @@ offset_right = 80.5
 offset_top = -104
 offset_bottom = 104
 pivot_offset = Vector2(80.5, 104.0)
-texture = ExtResource("2437")
+texture = ExtResource("2430")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.95, 0.95)
@@ -129,7 +129,7 @@ offset_right = 43
 offset_top = -52.5
 offset_bottom = 52.5
 pivot_offset = Vector2(43.0, 52.5)
-texture = ExtResource("2438")
+texture = ExtResource("2431")
 expand_mode = 1
 mouse_filter = 2
 
@@ -164,7 +164,7 @@ offset_right = 224.5
 offset_top = -206.5
 offset_bottom = 206.5
 pivot_offset = Vector2(224.5, 206.5)
-texture = ExtResource("2461")
+texture = ExtResource("2455")
 expand_mode = 1
 mouse_filter = 2
 
@@ -223,7 +223,7 @@ offset_right = 89.5
 offset_top = -35.5
 offset_bottom = 35.5
 pivot_offset = Vector2(89.5, 35.5)
-texture = ExtResource("2277")
+texture = ExtResource("2267")
 expand_mode = 1
 mouse_filter = 2
 
@@ -270,7 +270,7 @@ offset_right = 89.5
 offset_top = -36.5
 offset_bottom = 36.5
 pivot_offset = Vector2(89.5, 36.5)
-texture = ExtResource("1766")
+texture = ExtResource("1630")
 expand_mode = 1
 mouse_filter = 2
 
@@ -316,7 +316,7 @@ offset_right = 92.5
 offset_top = -31.5
 offset_bottom = 31.5
 pivot_offset = Vector2(92.5, 31.5)
-texture = ExtResource("984")
+texture = ExtResource("829")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.8, 0.8)
@@ -369,7 +369,7 @@ texture = ExtResource("69")
 expand_mode = 1
 mouse_filter = 2
 
-[node name="_tooltip" parent="_imgPopup" instance=ExtResource("2462")]
+[node name="_tooltip" parent="_imgPopup" instance=ExtResource("2456")]
 anchor_left = 0
 anchor_right = 0
 anchor_top = 1

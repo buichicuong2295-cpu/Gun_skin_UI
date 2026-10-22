@@ -4,12 +4,12 @@
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_clock.png.tres" id="8"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_orange.png.tres" id="106"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-info/event16_btn_rate.png.tres" id="1057"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-fall/e16_ui_frame_time.png.tres" id="1085"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-fall/e16_btn_close.png.tres" id="1112"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-fall/e16_btn_info.png.tres" id="1113"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-fall/event16_board.png.tres" id="1147"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-e16-vn/txt_mua_trai_chin_10.png.tres" id="1148"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-info/event16_btn_rate.png.tres" id="898"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-black-friday/e16_ui_frame_time.png.tres" id="953"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-black-friday/e16_btn_close.png.tres" id="980"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-black-friday/e16_btn_info.png.tres" id="981"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-black-friday/event16_board.png.tres" id="1015"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-e16-vn/txt_mua_trai_chin_10.png.tres" id="1016"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -18,43 +18,91 @@ bg_color = Color(1, 1, 1, 0)
 bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
-texture = ExtResource("1112")
+texture = ExtResource("980")
+texture_margin_left = 15.0
+texture_margin_right = 16.0
+texture_margin_top = 8.0
+texture_margin_bottom = 60.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
-texture = ExtResource("1112")
+texture = ExtResource("980")
+texture_margin_left = 15.0
+texture_margin_right = 16.0
+texture_margin_top = 8.0
+texture_margin_bottom = 60.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5"]
-texture = ExtResource("1112")
+texture = ExtResource("980")
+texture_margin_left = 15.0
+texture_margin_right = 16.0
+texture_margin_top = 8.0
+texture_margin_bottom = 60.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6"]
-texture = ExtResource("1112")
+texture = ExtResource("980")
+texture_margin_left = 15.0
+texture_margin_right = 16.0
+texture_margin_top = 8.0
+texture_margin_bottom = 60.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7"]
-texture = ExtResource("1113")
+texture = ExtResource("981")
+texture_margin_left = 15.0
+texture_margin_right = 16.0
+texture_margin_top = 8.0
+texture_margin_bottom = 60.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8"]
-texture = ExtResource("1113")
+texture = ExtResource("981")
+texture_margin_left = 15.0
+texture_margin_right = 16.0
+texture_margin_top = 8.0
+texture_margin_bottom = 60.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_9"]
-texture = ExtResource("1113")
+texture = ExtResource("981")
+texture_margin_left = 15.0
+texture_margin_right = 16.0
+texture_margin_top = 8.0
+texture_margin_bottom = 60.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_10"]
-texture = ExtResource("1113")
+texture = ExtResource("981")
+texture_margin_left = 15.0
+texture_margin_right = 16.0
+texture_margin_top = 8.0
+texture_margin_bottom = 60.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_11"]
 bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_12"]
 texture = ExtResource("106")
+texture_margin_left = 30.0
+texture_margin_right = 28.0
+texture_margin_top = 17.0
+texture_margin_bottom = 20.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_13"]
 texture = ExtResource("106")
+texture_margin_left = 30.0
+texture_margin_right = 28.0
+texture_margin_top = 17.0
+texture_margin_bottom = 20.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_14"]
 texture = ExtResource("106")
+texture_margin_left = 30.0
+texture_margin_right = 28.0
+texture_margin_top = 17.0
+texture_margin_bottom = 20.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_15"]
 texture = ExtResource("106")
+texture_margin_left = 30.0
+texture_margin_right = 28.0
+texture_margin_top = 17.0
+texture_margin_bottom = 20.0
 
 [sub_resource type="LabelSettings" id="LabelSettings_16"]
 font = ExtResource("2")
@@ -63,15 +111,31 @@ font_color = Color(0.42353, 0.16863, 0.047059, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_17"]
 texture = ExtResource("106")
+texture_margin_left = 30.0
+texture_margin_right = 28.0
+texture_margin_top = 17.0
+texture_margin_bottom = 20.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_18"]
 texture = ExtResource("106")
+texture_margin_left = 30.0
+texture_margin_right = 28.0
+texture_margin_top = 17.0
+texture_margin_bottom = 20.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_19"]
 texture = ExtResource("106")
+texture_margin_left = 30.0
+texture_margin_right = 28.0
+texture_margin_top = 17.0
+texture_margin_bottom = 20.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_20"]
 texture = ExtResource("106")
+texture_margin_left = 30.0
+texture_margin_right = 28.0
+texture_margin_top = 17.0
+texture_margin_bottom = 20.0
 
 [sub_resource type="LabelSettings" id="LabelSettings_21"]
 font = ExtResource("2")
@@ -89,16 +153,32 @@ font = ExtResource("9")
 font_size = 20
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_24"]
-texture = ExtResource("1057")
+texture = ExtResource("898")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_25"]
-texture = ExtResource("1057")
+texture = ExtResource("898")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_26"]
-texture = ExtResource("1057")
+texture = ExtResource("898")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_27"]
-texture = ExtResource("1057")
+texture = ExtResource("898")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="LabelSettings" id="LabelSettings_28"]
 font = ExtResource("9")
@@ -133,7 +213,7 @@ offset_right = 302
 offset_top = -514.5
 offset_bottom = 514.5
 pivot_offset = Vector2(302.0, 514.5)
-texture = ExtResource("1147")
+texture = ExtResource("1015")
 expand_mode = 1
 mouse_filter = 2
 
@@ -205,7 +285,7 @@ offset_right = 97
 offset_top = -35
 offset_bottom = 35
 pivot_offset = Vector2(97.0, 35.0)
-texture = ExtResource("1148")
+texture = ExtResource("1016")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.9, 0.9)
@@ -315,7 +395,7 @@ offset_right = 80.5
 offset_top = -20
 offset_bottom = 20
 pivot_offset = Vector2(80.5, 20.0)
-texture = ExtResource("1085")
+texture = ExtResource("953")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(1.1, 1.1)
@@ -370,6 +450,17 @@ clip_text = true
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_23")
+mouse_filter = 2
+
+[node name="_nodeBasketLimit" type="Control" parent="_imgPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -29.6
+offset_bottom = -29.6
 mouse_filter = 2
 
 [node name="_btnRate" type="Button" parent="_imgPopup"]

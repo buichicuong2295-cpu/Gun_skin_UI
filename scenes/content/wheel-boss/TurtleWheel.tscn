@@ -1,8 +1,8 @@
 [gd_scene load_steps=6 format=3]
 
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/wheel-boss/WheelBossGoldBar.png.tres" id="2703"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/wheel-boss/WheelBossArrow.png.tres" id="2704"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/glow/animation_glow_01.png.tres" id="3305"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/wheel-boss/WheelBossGoldBar.png.tres" id="2704"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/wheel-boss/WheelBossArrow.png.tres" id="2705"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/glow/animation_glow_01.png.tres" id="3359"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -26,7 +26,7 @@ offset_right = 250.375
 offset_top = -237.596
 offset_bottom = 263.404
 pivot_offset = Vector2(251.20139999999998, 239.6784)
-texture = ExtResource("3305")
+texture = ExtResource("3359")
 expand_mode = 1
 mouse_filter = 2
 
@@ -62,7 +62,11 @@ offset_right = 232.01
 offset_top = -78.4998
 offset_bottom = 78.5002
 pivot_offset = Vector2(232.01005, 78.5)
-texture = ExtResource("2703")
+texture = ExtResource("2704")
+patch_margin_left = 73
+patch_margin_right = 89
+patch_margin_top = 31
+patch_margin_bottom = 31
 mouse_filter = 2
 
 [node name="_layoutContainer" type="Panel" parent="_root"]
@@ -99,7 +103,7 @@ offset_right = 189
 offset_top = -401
 offset_bottom = -0
 pivot_offset = Vector2(189.0, 401.0)
-texture = ExtResource("2704")
+texture = ExtResource("2705")
 expand_mode = 1
 mouse_filter = 2
 

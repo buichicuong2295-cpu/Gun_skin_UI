@@ -1,9 +1,9 @@
 [gd_scene load_steps=13 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/event/event31/Event31Chest.tscn" id="1594"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31/e31_btn_grey.png.tres" id="1595"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31/e31_btn_green.png.tres" id="1596"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/event/event31/Event31Chest.tscn" id="1457"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31/e31_btn_grey.png.tres" id="1458"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31/e31_btn_green.png.tres" id="1459"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -18,16 +18,32 @@ shadow_color = Color(0.10196, 0.10196, 0.10196, 1)
 shadow_offset = Vector2(0.0, 2.0)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
-texture = ExtResource("1595")
+texture = ExtResource("1458")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
-texture = ExtResource("1595")
+texture = ExtResource("1458")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5"]
-texture = ExtResource("1595")
+texture = ExtResource("1458")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6"]
-texture = ExtResource("1595")
+texture = ExtResource("1458")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="LabelSettings" id="LabelSettings_7"]
 font = ExtResource("9")
@@ -58,7 +74,7 @@ pivot_offset = Vector2(175.0, 0.0)
 theme_override_styles/panel = SubResource("StyleBoxFlat_1")
 mouse_filter = 2
 
-[node name="_chest" parent="_panelContainer" instance=ExtResource("1594")]
+[node name="_chest" parent="_panelContainer" instance=ExtResource("1457")]
 anchor_left = 0
 anchor_right = 0
 anchor_top = 1
@@ -134,7 +150,7 @@ offset_right = 77
 offset_top = -111.532
 offset_bottom = -37.5262
 pivot_offset = Vector2(77.0, 37.0029)
-texture = ExtResource("1596")
+texture = ExtResource("1459")
 expand_mode = 1
 mouse_filter = 0
 

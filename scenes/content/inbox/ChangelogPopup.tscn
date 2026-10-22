@@ -2,8 +2,8 @@
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_close.png.tres" id="107"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/popup_changelog.png" id="2350"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/popup_changelog_banner.png" id="2351"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/popup_changelog.png" id="2342"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/popup_changelog_banner.png" id="2343"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
 font = ExtResource("9")
@@ -14,15 +14,31 @@ outline_color = Color(0.31765, 0.039216, 0.031373, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2"]
 texture = ExtResource("107")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
 texture = ExtResource("107")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
 texture = ExtResource("107")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5"]
 texture = ExtResource("107")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="LabelSettings" id="LabelSettings_6"]
 font = ExtResource("9")
@@ -47,7 +63,11 @@ offset_right = 291
 offset_top = -344.5
 offset_bottom = 344.5
 pivot_offset = Vector2(291.0, 344.5)
-texture = ExtResource("2350")
+texture = ExtResource("2342")
+patch_margin_left = 193
+patch_margin_right = 193
+patch_margin_top = 303
+patch_margin_bottom = 303
 mouse_filter = 2
 
 [node name="_imgBanner" type="TextureRect" parent="_imgPopup"]
@@ -60,7 +80,7 @@ offset_right = 510.5
 offset_top = -565
 offset_bottom = -403
 pivot_offset = Vector2(240.5, 81.0)
-texture = ExtResource("2351")
+texture = ExtResource("2343")
 expand_mode = 1
 mouse_filter = 2
 

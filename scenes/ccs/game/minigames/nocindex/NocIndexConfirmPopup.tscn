@@ -1,10 +1,10 @@
 [gd_scene load_steps=13 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="3"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/mls_tab_gift_2.png.tres" id="34"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/button/btn_cancel_.png.tres" id="47"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/frame_title.png.tres" id="51"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/Button_Square_Green.png.tres" id="52"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/mls_tab_gift_2.png.tres" id="37"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/button/btn_cancel_.png.tres" id="50"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-0/board_frame/frame_title.png.tres" id="54"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/Button_Square_Green.png.tres" id="55"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -64,7 +64,11 @@ offset_right = 222.053
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(222.053, 177.5568)
-texture = ExtResource("34")
+texture = ExtResource("37")
+patch_margin_left = 40
+patch_margin_right = 40
+patch_margin_top = 40
+patch_margin_bottom = 40
 mouse_filter = 0
 
 [node name="_imgTitleBG" type="NinePatchRect" parent="_layoutPopup/_imgPanel"]
@@ -77,7 +81,11 @@ offset_right = 176.257
 offset_top = -51
 offset_bottom = 51
 pivot_offset = Vector2(176.2568, 51.0)
-texture = ExtResource("51")
+texture = ExtResource("54")
+patch_margin_left = 120
+patch_margin_right = 120
+patch_margin_top = 22
+patch_margin_bottom = 22
 mouse_filter = 2
 
 [node name="_txtTitle" type="Label" parent="_layoutPopup/_imgPanel/_imgTitleBG"]
@@ -132,9 +140,9 @@ offset_right = 29
 offset_top = -31
 offset_bottom = 31
 pivot_offset = Vector2(29.0, 31.0)
-texture_normal = ExtResource("47")
-texture_pressed = ExtResource("47")
-texture_disabled = ExtResource("47")
+texture_normal = ExtResource("50")
+texture_pressed = ExtResource("50")
+texture_disabled = ExtResource("50")
 ignore_texture_size = true
 stretch_mode = 0
 mouse_filter = 0
@@ -162,7 +170,11 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(91.9715, 36.31585)
-texture = ExtResource("52")
+texture = ExtResource("55")
+patch_margin_left = 20
+patch_margin_right = 20
+patch_margin_top = 19
+patch_margin_bottom = 19
 mouse_filter = 2
 
 [node name="_txtYes" type="Label" parent="_layoutPopup/_layoutYes/_imgYes"]
@@ -208,7 +220,11 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(91.9715, 36.31585)
-texture = ExtResource("52")
+texture = ExtResource("55")
+patch_margin_left = 20
+patch_margin_right = 20
+patch_margin_top = 19
+patch_margin_bottom = 19
 mouse_filter = 2
 
 [node name="_txtNo" type="Label" parent="_layoutPopup/_layoutNo/_imgNo"]

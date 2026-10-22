@@ -1,8 +1,8 @@
 [gd_scene load_steps=4 format=3]
 
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30/event30_gift_board.png.tres" id="1540"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30/event30_icon_gift.png.tres" id="1541"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30/event30_divider.png.tres" id="1542"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30/event30_gift_board.png.tres" id="1392"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30/event30_icon_gift.png.tres" id="1393"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30/event30_divider.png.tres" id="1394"]
 
 [node name="Node" type="Control"]
 
@@ -20,7 +20,10 @@ offset_right = 278.024
 offset_top = -179
 offset_bottom = 179
 pivot_offset = Vector2(277.29015, 179.0)
-texture = ExtResource("1540")
+texture = ExtResource("1392")
+patch_margin_left = 132
+patch_margin_right = 98
+patch_margin_bottom = 357
 mouse_filter = 2
 
 [node name="_imgIconGift" type="TextureRect" parent="_imgContainer"]
@@ -33,7 +36,7 @@ offset_right = 53.35
 offset_top = -186.832
 offset_bottom = -137.832
 pivot_offset = Vector2(22.5, 24.5)
-texture = ExtResource("1541")
+texture = ExtResource("1393")
 expand_mode = 1
 mouse_filter = 2
 
@@ -80,7 +83,7 @@ offset_right = 2.5
 offset_top = -65
 offset_bottom = 65
 pivot_offset = Vector2(2.5, 65.0)
-texture = ExtResource("1542")
+texture = ExtResource("1394")
 expand_mode = 1
 mouse_filter = 2
 
@@ -94,6 +97,6 @@ offset_right = 2.5
 offset_top = -50
 offset_bottom = 50
 pivot_offset = Vector2(2.5, 50.0)
-texture = ExtResource("1542")
+texture = ExtResource("1394")
 expand_mode = 1
 mouse_filter = 2

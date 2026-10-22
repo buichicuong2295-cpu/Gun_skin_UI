@@ -3,21 +3,37 @@
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/check_in_checkbox.png.tres" id="78"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_close.png.tres" id="107"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/guild_box_1.png.tres" id="1984"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/guild_box_3.png.tres" id="1985"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/guild_editbox.png.tres" id="2015"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/guild_box_1.png.tres" id="1968"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/guild_box_3.png.tres" id="1969"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/guild_editbox.png.tres" id="2000"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1"]
 texture = ExtResource("107")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2"]
 texture = ExtResource("107")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
 texture = ExtResource("107")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
 texture = ExtResource("107")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="LabelSettings" id="LabelSettings_5"]
 font = ExtResource("9")
@@ -40,7 +56,11 @@ offset_right = 275
 offset_top = -0
 offset_bottom = 166.571
 pivot_offset = Vector2(275.0, 0.0)
-texture = ExtResource("1984")
+texture = ExtResource("1968")
+patch_margin_left = 128
+patch_margin_right = 128
+patch_margin_top = 30
+patch_margin_bottom = 30
 mouse_filter = 2
 
 [node name="_imgBox" type="NinePatchRect" parent="_imgPanel"]
@@ -53,7 +73,11 @@ offset_right = 0
 offset_top = -0
 offset_bottom = 102.65
 pivot_offset = Vector2(266.75, 0.0)
-texture = ExtResource("1985")
+texture = ExtResource("1969")
+patch_margin_left = 99
+patch_margin_right = 99
+patch_margin_top = 30
+patch_margin_bottom = 30
 mouse_filter = 2
 
 [node name="_imgChoosen" type="TextureRect" parent="_imgPanel/_imgBox"]
@@ -66,7 +90,7 @@ offset_right = 114.52
 offset_top = -91.5489
 offset_bottom = -11.5489
 pivot_offset = Vector2(52.5, 40.0)
-texture = ExtResource("2015")
+texture = ExtResource("2000")
 expand_mode = 1
 mouse_filter = 2
 

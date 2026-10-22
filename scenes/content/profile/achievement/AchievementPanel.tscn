@@ -1,16 +1,16 @@
 [gd_scene load_steps=26 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/timer_background.png.tres" id="761"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/common_chat_speed.png.tres" id="773"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/build_up_box_item.png.tres" id="850"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_lock_body.png.tres" id="1961"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_lock_head.png.tres" id="1962"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/achieve_icon.png.tres" id="2845"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/board.png.tres" id="2849"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/QuestTransBar.png.tres" id="2850"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/QuestGreenBar.png.tres" id="2851"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/chest/QuestChest_02.png.tres" id="2852"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/timer_background.png.tres" id="775"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/common_chat_speed.png.tres" id="1242"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_lock_body.png.tres" id="1939"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_lock_head.png.tres" id="1940"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/achieve_icon.png.tres" id="2847"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/board.png.tres" id="2851"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/QuestTransBar.png.tres" id="2852"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/QuestGreenBar.png.tres" id="2853"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/chest/QuestChest_02.png.tres" id="2854"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/build_up_box_item.png.tres" id="2855"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(0.58824, 0.78431, 1, 0.4)
@@ -51,16 +51,32 @@ font_size = 26
 font_color = Color(0.039216, 0.32549, 0.46667, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_9"]
-texture = ExtResource("2852")
+texture = ExtResource("2854")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_10"]
-texture = ExtResource("2852")
+texture = ExtResource("2854")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_11"]
-texture = ExtResource("2852")
+texture = ExtResource("2854")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_12"]
-texture = ExtResource("2852")
+texture = ExtResource("2854")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="LabelSettings" id="LabelSettings_13"]
 font = ExtResource("2")
@@ -116,7 +132,7 @@ offset_right = 514.002
 offset_top = -656.5
 offset_bottom = -13.5004
 pivot_offset = Vector2(259.0, 643.0)
-texture = ExtResource("2849")
+texture = ExtResource("2851")
 expand_mode = 1
 mouse_filter = 2
 
@@ -189,7 +205,7 @@ offset_right = 32.5
 offset_top = -483.081
 offset_bottom = -422.081
 pivot_offset = Vector2(32.5, 30.5)
-texture = ExtResource("1961")
+texture = ExtResource("1939")
 expand_mode = 1
 mouse_filter = 2
 
@@ -203,7 +219,7 @@ offset_right = 62.2359
 offset_top = -72.774
 offset_bottom = -30.774
 pivot_offset = Vector2(21.5, 21.0)
-texture = ExtResource("1962")
+texture = ExtResource("1940")
 expand_mode = 1
 mouse_filter = 2
 
@@ -235,7 +251,7 @@ offset_right = 97.6014
 offset_top = -223
 offset_bottom = -157.268
 pivot_offset = Vector2(97.6014, 32.86575)
-texture = ExtResource("761")
+texture = ExtResource("775")
 expand_mode = 1
 mouse_filter = 2
 
@@ -267,7 +283,7 @@ offset_right = 444.43
 offset_top = 3.9
 offset_bottom = 38.9
 pivot_offset = Vector2(205.0, 17.5)
-texture = ExtResource("2850")
+texture = ExtResource("2852")
 expand_mode = 1
 mouse_filter = 2
 
@@ -296,7 +312,7 @@ offset_left = -0.0001
 offset_right = 410
 offset_top = -34.4999
 offset_bottom = -1.4999
-texture_progress = ExtResource("2851")
+texture_progress = ExtResource("2853")
 min_value = 0
 max_value = 100
 value = 50.0
@@ -329,7 +345,7 @@ offset_right = 117.245
 offset_top = -166.757
 offset_bottom = -66.8956
 pivot_offset = Vector2(20.271799239999996, 99.8615)
-texture = ExtResource("773")
+texture = ExtResource("1242")
 expand_mode = 1
 mouse_filter = 2
 flip_h = true
@@ -351,7 +367,11 @@ mouse_filter = 2
 anchor_right = 1
 anchor_bottom = 1
 pivot_offset = Vector2(31.5, 31)
-texture = ExtResource("850")
+texture = ExtResource("2855")
+patch_margin_left = 20
+patch_margin_right = 20
+patch_margin_top = 20
+patch_margin_bottom = 20
 mouse_filter = 2
 scale = Vector2(-1, 1)
 
@@ -411,6 +431,6 @@ offset_right = 19.0265
 offset_top = -29.174
 offset_bottom = 29.174
 pivot_offset = Vector2(19.0265, 29.17395)
-texture = ExtResource("2845")
+texture = ExtResource("2847")
 expand_mode = 1
 mouse_filter = 2

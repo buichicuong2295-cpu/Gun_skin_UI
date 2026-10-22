@@ -1,0 +1,586 @@
+[gd_scene load_steps=21 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/stat/btn_green.png.tres" id="468"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/dynamic-update/background_endless_boss_filter.png" id="547"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss3/endless-boss-lobby/congrat/ribbon.png.tres" id="548"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-1-vn/txt_congrat.png.tres" id="549"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-0-vn/txt_phadao.png.tres" id="550"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss3/endless-boss-lobby/congrat/glow_1.png.tres" id="551"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss3/endless-boss-lobby/congrat/glow_2.png.tres" id="552"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss3/endless-boss-lobby/congrat/frame_title.png.tres" id="553"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss3/endless-boss-lobby/congrat/chest_close.png.tres" id="554"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss3/endless-boss-lobby/congrat/chest_open.png.tres" id="555"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss3/endless-boss-lobby/congrat/badge.png.tres" id="556"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font = ExtResource("9")
+font_size = 30
+
+[sub_resource type="LabelSettings" id="LabelSettings_3"]
+font = ExtResource("9")
+font_size = 26
+font_color = Color(0.19608, 0.32941, 0.68235, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_4"]
+font = ExtResource("9")
+font_size = 32
+outline_size = 9
+outline_color = Color(0.62745, 0.27451, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_5"]
+font = ExtResource("9")
+font_size = 30
+outline_size = 6
+outline_color = Color(0.62745, 0.27451, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_6"]
+font = ExtResource("9")
+font_size = 30
+outline_size = 6
+outline_color = Color(0.11765, 0.35294, 0, 1)
+
+[sub_resource type="Animation" id="Anim_0"]
+resource_name = "default"
+length = 0.96667
+loop_mode = 0
+step = 0.016667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("_root/_nodeContent/_nodeRewardsGrid:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.7, 0.9),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.0001, 0.0001), Vector2(0.0001, 0.0001), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("_root/_nodeContent/_nodeRewardsGrid:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("_root/_nodeContent/_nodeChest/_imgChestClose:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5, 0.66667),
+"transitions": PackedFloat32Array(-1.6, 0.5, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.05, 1.05), Vector2(1.12, 0.85)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("_root/_nodeContent/_nodeChest/_imgChestClose:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5),
+"transitions": PackedFloat32Array(-1.6, -1.6, -1.6, -1.6, -1.6, -1.6, -1.6, -1.6, -1.6, -1.6, -1.6),
+"update": 0,
+"values": [0, -0.069813, 0.069813, -0.087266, 0.087266, -0.10472, 0.10472, -0.12217, 0.12217, -0.13963, 0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("_root/_nodeContent/_nodeChest/_imgChestClose:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.66667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("_root/_nodeContent/_nodeChest/_imgChestOpen:scale")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.66667, 0.75, 0.96667),
+"transitions": PackedFloat32Array(0.5, 1, 1),
+"update": 0,
+"values": [Vector2(0.85, 1.3), Vector2(1.3, 1.15), Vector2(1, 1)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("_root/_nodeContent/_nodeChest/_imgChestOpen:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.66667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("_root/_nodeContent/_nodeChest/_imgBadge:scale")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.73333, 0.93333),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.0001, 0.0001), Vector2(0.0001, 0.0001), Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Anim_1"]
+resource_name = "chestOpen"
+length = 0.96667
+loop_mode = 0
+step = 0.016667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("_root/_nodeContent/_nodeRewardsGrid:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.7, 0.9),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.0001, 0.0001), Vector2(0.0001, 0.0001), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("_root/_nodeContent/_nodeRewardsGrid:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("_root/_nodeContent/_nodeChest/_imgChestClose:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5, 0.66667),
+"transitions": PackedFloat32Array(-1.6, 0.5, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.05, 1.05), Vector2(1.12, 0.85)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("_root/_nodeContent/_nodeChest/_imgChestClose:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5),
+"transitions": PackedFloat32Array(-1.6, -1.6, -1.6, -1.6, -1.6, -1.6, -1.6, -1.6, -1.6, -1.6, -1.6),
+"update": 0,
+"values": [0, -0.069813, 0.069813, -0.087266, 0.087266, -0.10472, 0.10472, -0.12217, 0.12217, -0.13963, 0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("_root/_nodeContent/_nodeChest/_imgChestClose:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.66667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("_root/_nodeContent/_nodeChest/_imgChestOpen:scale")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.66667, 0.75, 0.96667),
+"transitions": PackedFloat32Array(0.5, 1, 1),
+"update": 0,
+"values": [Vector2(0.85, 1.3), Vector2(1.3, 1.15), Vector2(1, 1)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("_root/_nodeContent/_nodeChest/_imgChestOpen:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.66667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("_root/_nodeContent/_nodeChest/_imgBadge:scale")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.73333, 0.93333),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.0001, 0.0001), Vector2(0.0001, 0.0001), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimLib_default"]
+_data = {
+"default": SubResource("Anim_0"),
+"chestOpen": SubResource("Anim_1")
+}
+
+[node name="Layer" type="Control"]
+offset_right = 640
+offset_bottom = 1136
+mouse_filter = 2
+
+[node name="_imgBgr" type="TextureRect" parent="."]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(320.0, 568.0)
+texture = ExtResource("547")
+expand_mode = 1
+mouse_filter = 0
+
+[node name="_root" type="Panel" parent="."]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(0.0, 1136.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 2
+
+[node name="_nodeHeader" type="Control" parent="_root"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0
+anchor_bottom = 0
+offset_left = 0
+offset_right = 0
+offset_top = 245
+offset_bottom = 245
+mouse_filter = 2
+
+[node name="_imgRibbon" type="TextureRect" parent="_root/_nodeHeader"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -298
+offset_right = 298
+offset_top = -160
+offset_bottom = 160
+pivot_offset = Vector2(298.0, 160.0)
+texture = ExtResource("548")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgTxtCongrat" type="TextureRect" parent="_root/_nodeHeader"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -210
+offset_right = 210
+offset_top = -98
+offset_bottom = 18
+pivot_offset = Vector2(210.0, 58.0)
+texture = ExtResource("549")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgTxtPhaDao" type="TextureRect" parent="_root/_nodeHeader"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -78
+offset_right = 78
+offset_top = -3.5
+offset_bottom = 41.5
+pivot_offset = Vector2(78.0, 22.5)
+texture = ExtResource("550")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtYouReceived" type="Label" parent="_root/_nodeHeader"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -127.5
+offset_right = 127.5
+offset_top = 96
+offset_bottom = 138
+pivot_offset = Vector2(127.5, 21.0)
+text = "TXT_TITLE_REWARD"
+metadata/localize_key = true
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_2")
+mouse_filter = 2
+
+[node name="_nodeContent" type="Control" parent="_root"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5599
+anchor_bottom = 0.5599
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_imgGlow" type="TextureRect" parent="_root/_nodeContent"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -320
+offset_right = 320
+offset_top = -250
+offset_bottom = 366
+pivot_offset = Vector2(320.0, 308.0)
+texture = ExtResource("551")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgGlowPlatform" type="TextureRect" parent="_root/_nodeContent"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -278
+offset_right = 278
+offset_top = 205.5
+offset_bottom = 302.5
+pivot_offset = Vector2(278.0, 48.5)
+texture = ExtResource("552")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgRewardsTitle" type="TextureRect" parent="_root/_nodeContent"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -106.5
+offset_right = 106.5
+offset_top = -225
+offset_bottom = -157
+pivot_offset = Vector2(106.5, 34.0)
+texture = ExtResource("553")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtRewardsTitle" type="Label" parent="_root/_nodeContent/_imgRewardsTitle"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 62.5
+offset_right = 150.5
+offset_top = -54
+offset_bottom = -18
+pivot_offset = Vector2(44.0, 18.0)
+text = "txt_reward"
+metadata/localize_key = true
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_3")
+mouse_filter = 2
+
+[node name="_nodeRewardsGrid" type="Control" parent="_root/_nodeContent"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -71
+offset_bottom = -71
+mouse_filter = 2
+visible = false
+scale = Vector2(0.0001, 0.0001)
+
+[node name="_nodeChest" type="Control" parent="_root/_nodeContent"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 25
+offset_right = 25
+offset_top = 144
+offset_bottom = 144
+mouse_filter = 2
+
+[node name="_imgChestClose" type="TextureRect" parent="_root/_nodeContent/_nodeChest"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -154.5
+offset_right = 154.5
+offset_top = -103.5
+offset_bottom = 137.5
+pivot_offset = Vector2(154.5, 120.5)
+texture = ExtResource("554")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgChestOpen" type="TextureRect" parent="_root/_nodeContent/_nodeChest"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -139.5
+offset_right = 139.5
+offset_top = -137.5
+offset_bottom = 137.5
+pivot_offset = Vector2(139.5, 137.5)
+texture = ExtResource("555")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+scale = Vector2(0.85, 1.3)
+
+[node name="_imgBadge" type="TextureRect" parent="_root/_nodeContent/_nodeChest"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -91
+offset_right = 27
+offset_top = -14.5
+offset_bottom = 114.5
+pivot_offset = Vector2(59.0, 64.5)
+texture = ExtResource("556")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.0001, 0.0001)
+
+[node name="_txtBadgeTitle" type="Label" parent="_root/_nodeContent/_nodeChest/_imgBadge"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.32
+anchor_bottom = 0.32
+offset_left = -28
+offset_right = 28
+offset_top = -25.5
+offset_bottom = 25.5
+pivot_offset = Vector2(28.0, 25.5)
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_4")
+mouse_filter = 2
+
+[node name="_txtBadge" type="Label" parent="_root/_nodeContent/_nodeChest/_imgBadge"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.55
+anchor_bottom = 0.55
+offset_left = -34.5
+offset_right = 34.5
+offset_top = -23
+offset_bottom = 23
+pivot_offset = Vector2(34.5, 23.0)
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_5")
+mouse_filter = 2
+
+[node name="_particleStar" type="Control" parent="_root/_nodeContent"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 25
+offset_right = 25
+offset_top = 110
+offset_bottom = 110
+mouse_filter = 2
+
+[node name="_imgBtnClaim" type="NinePatchRect" parent="_root"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -82.5
+offset_right = 82.5
+offset_top = -162.5
+offset_bottom = -87.5
+pivot_offset = Vector2(82.5, 37.5)
+texture = ExtResource("468")
+patch_margin_left = 53
+patch_margin_right = 53
+patch_margin_top = 23
+patch_margin_bottom = 23
+mouse_filter = 2
+scale = Vector2(1.1, 1.1)
+
+[node name="_txtBtnClaim" type="Label" parent="_root/_imgBtnClaim"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.4
+anchor_bottom = 0.4
+offset_left = -57
+offset_right = 57
+offset_top = -23
+offset_bottom = 23
+pivot_offset = Vector2(57.0, 23.0)
+text = "txt_take_gift"
+metadata/localize_key = true
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_6")
+mouse_filter = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimLib_default")
+}

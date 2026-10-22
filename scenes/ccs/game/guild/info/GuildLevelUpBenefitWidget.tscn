@@ -1,6 +1,8 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-3/guild-level-up/benefit-frame-3.png.tres" id="2036"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-3/guild-level-up/benefit-member-icon.png.tres" id="2037"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -55,6 +57,7 @@ offset_right = 33.5
 offset_top = -33
 offset_bottom = 33
 pivot_offset = Vector2(33.5, 33.0)
+texture = ExtResource("2036")
 expand_mode = 1
 mouse_filter = 2
 
@@ -68,6 +71,7 @@ offset_right = 24.5
 offset_top = -26.5
 offset_bottom = 26.5
 pivot_offset = Vector2(24.5, 26.5)
+texture = ExtResource("2037")
 expand_mode = 1
 mouse_filter = 2
 

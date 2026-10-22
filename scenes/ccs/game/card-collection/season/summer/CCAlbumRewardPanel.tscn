@@ -1,17 +1,17 @@
 [gd_scene load_steps=20 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/card_collection_title.png.tres" id="263"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/card_collection_tab_red.png.tres" id="276"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/card_collection_bg_gift.png.tres" id="277"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/card_collection_process_gift_bar.png.tres" id="278"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/card_collection_process_gift_bar_full.png.tres" id="279"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/record_album_small_1.png.tres" id="280"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/card_collection_icon_chest.png.tres" id="281"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/card_collection_item_gold_pack.png.tres" id="282"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/change_arrow.png.tres" id="283"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/card_collection_icon_time.png.tres" id="285"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/cc_bg_text.png.tres" id="332"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/card_collection_title.png.tres" id="268"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/card_collection_tab_red.png.tres" id="281"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/card_collection_bg_gift.png.tres" id="282"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/card_collection_process_gift_bar.png.tres" id="283"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/card_collection_process_gift_bar_full.png.tres" id="284"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/record_album_small_1.png.tres" id="285"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/card_collection_icon_chest.png.tres" id="286"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/card_collection_item_gold_pack.png.tres" id="287"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/change_arrow.png.tres" id="288"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/card_collection_icon_time.png.tres" id="290"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/cc_bg_text.png.tres" id="337"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
 font = ExtResource("9")
@@ -67,7 +67,7 @@ offset_right = 196.5
 offset_top = -332
 offset_bottom = -249
 pivot_offset = Vector2(196.5, 83.0)
-texture = ExtResource("263")
+texture = ExtResource("268")
 expand_mode = 1
 mouse_filter = 2
 
@@ -81,7 +81,7 @@ offset_right = 51
 offset_top = -55
 offset_bottom = -0
 pivot_offset = Vector2(51.0, 55.0)
-texture = ExtResource("276")
+texture = ExtResource("281")
 expand_mode = 1
 mouse_filter = 2
 
@@ -131,7 +131,7 @@ offset_right = 221.5
 offset_top = -174.501
 offset_bottom = -33.5006
 pivot_offset = Vector2(221.5, 70.5)
-texture = ExtResource("277")
+texture = ExtResource("282")
 expand_mode = 1
 mouse_filter = 2
 
@@ -145,7 +145,11 @@ offset_right = 213.833
 offset_top = -35
 offset_bottom = 5
 pivot_offset = Vector2(213.83275, 40.0)
-texture = ExtResource("278")
+texture = ExtResource("283")
+patch_margin_left = 66
+patch_margin_right = 65
+patch_margin_top = 13
+patch_margin_bottom = 13
 mouse_filter = 2
 
 [node name="_imgProgress" type="NinePatchRect" parent="_imgGiftContainer/_imgProgressBg"]
@@ -158,7 +162,11 @@ offset_right = 0
 offset_top = -15
 offset_bottom = 15
 pivot_offset = Vector2(0.0, 15.0)
-texture = ExtResource("279")
+texture = ExtResource("284")
+patch_margin_left = 60
+patch_margin_right = 60
+patch_margin_top = 9
+patch_margin_bottom = 9
 mouse_filter = 2
 
 [node name="_txtProgress" type="Label" parent="_imgGiftContainer/_imgProgressBg"]
@@ -189,7 +197,7 @@ offset_right = 29.5
 offset_top = -35
 offset_bottom = 35
 pivot_offset = Vector2(29.5, 35.0)
-texture = ExtResource("280")
+texture = ExtResource("285")
 expand_mode = 1
 mouse_filter = 2
 
@@ -203,7 +211,7 @@ offset_right = 43.5
 offset_top = -40.5
 offset_bottom = 40.5
 pivot_offset = Vector2(43.5, 40.5)
-texture = ExtResource("281")
+texture = ExtResource("286")
 expand_mode = 1
 mouse_filter = 2
 
@@ -253,7 +261,7 @@ offset_right = 194.319
 offset_top = -147.978
 offset_bottom = -34.9781
 pivot_offset = Vector2(78.0, 56.5)
-texture = ExtResource("282")
+texture = ExtResource("287")
 expand_mode = 1
 mouse_filter = 2
 
@@ -267,7 +275,7 @@ offset_right = 455.465
 offset_top = -163.114
 offset_bottom = -89.1137
 pivot_offset = Vector2(33.5, 37.0)
-texture = ExtResource("283")
+texture = ExtResource("288")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.7, 0.7)
@@ -282,7 +290,11 @@ offset_right = 181.988
 offset_top = -235.163
 offset_bottom = -196.163
 pivot_offset = Vector2(181.98785, 19.5)
-texture = ExtResource("332")
+texture = ExtResource("337")
+patch_margin_left = 70
+patch_margin_right = 66
+patch_margin_top = 12
+patch_margin_bottom = 12
 mouse_filter = 2
 
 [node name="_txtNote" type="Label" parent="_imgNote"]
@@ -314,7 +326,7 @@ offset_right = 77.5
 offset_top = -21.6187
 offset_bottom = 19.3813
 pivot_offset = Vector2(77.5, 20.5)
-texture = ExtResource("285")
+texture = ExtResource("290")
 expand_mode = 1
 mouse_filter = 2
 

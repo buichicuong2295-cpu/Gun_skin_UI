@@ -1,9 +1,9 @@
 [gd_scene load_steps=11 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/evenPickLuck/eventPickLuck_Milestone_01.png.tres" id="2768"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/evenPickLuck/eventPickLuck_Milestone_02.png.tres" id="2769"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/evenPickLuck/eventPickLuck_token_baolixi.png.tres" id="2770"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/evenPickLuck/eventPickLuck_Milestone_01.png.tres" id="2769"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/evenPickLuck/eventPickLuck_Milestone_02.png.tres" id="2770"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/evenPickLuck/eventPickLuck_token_baolixi.png.tres" id="2771"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
 font = ExtResource("9")
@@ -62,7 +62,7 @@ offset_right = 244.5
 offset_top = -13.5
 offset_bottom = 13.5
 pivot_offset = Vector2(244.5, 13.5)
-texture = ExtResource("2768")
+texture = ExtResource("2769")
 expand_mode = 1
 mouse_filter = 2
 
@@ -76,7 +76,11 @@ offset_right = 482.47
 offset_top = -10.5
 offset_bottom = 10.5
 pivot_offset = Vector2(0.0, 10.5)
-texture = ExtResource("2769")
+texture = ExtResource("2770")
+patch_margin_left = 9
+patch_margin_right = 10
+patch_margin_top = 6
+patch_margin_bottom = 6
 mouse_filter = 2
 
 [node name="_nodeGift1" type="Control" parent="_imgProgressBg"]
@@ -100,7 +104,7 @@ offset_right = 39.4916
 offset_top = -24.9864
 offset_bottom = 59.0136
 pivot_offset = Vector2(33.5, 42.0)
-texture = ExtResource("2770")
+texture = ExtResource("2771")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.4, 0.4)
@@ -144,7 +148,7 @@ offset_right = 40.2444
 offset_top = -24.9185
 offset_bottom = 59.0815
 pivot_offset = Vector2(33.5, 42.0)
-texture = ExtResource("2770")
+texture = ExtResource("2771")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.4, 0.4)
@@ -188,7 +192,7 @@ offset_right = 41.967
 offset_top = -23.7529
 offset_bottom = 60.2471
 pivot_offset = Vector2(33.5, 42.0)
-texture = ExtResource("2770")
+texture = ExtResource("2771")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.4, 0.4)
@@ -232,7 +236,7 @@ offset_right = 40.5812
 offset_top = -24.6062
 offset_bottom = 59.3938
 pivot_offset = Vector2(33.5, 42.0)
-texture = ExtResource("2770")
+texture = ExtResource("2771")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.4, 0.4)
@@ -276,7 +280,7 @@ offset_right = 38.1668
 offset_top = -25.3539
 offset_bottom = 58.6461
 pivot_offset = Vector2(33.5, 42.0)
-texture = ExtResource("2770")
+texture = ExtResource("2771")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.4, 0.4)
@@ -309,7 +313,7 @@ offset_right = 17.7739
 offset_top = -42
 offset_bottom = 42
 pivot_offset = Vector2(33.5, 42.0)
-texture = ExtResource("2770")
+texture = ExtResource("2771")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.75, 0.75)

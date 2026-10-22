@@ -1,7 +1,13 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=17 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/icon_check_01.png.tres" id="826"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event28/e28-train/FX_building.png.tres" id="1306"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event28/e28-train/building/NhaHatLon.png.tres" id="1307"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/icon_check_01.png.tres" id="1308"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event28/e28-train/slot_gif_on_building_center.png.tres" id="1310"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event28/e28-train/slot_gif_on_building_side.png.tres" id="1311"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event28/e28-train/slot_gif_on_building_01_center.png.tres" id="1312"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event28/e28-train/slot_gif_on_building_01_side.png.tres" id="1313"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -2763,6 +2769,7 @@ offset_right = 151
 offset_top = -191.5
 offset_bottom = 191.5
 pivot_offset = Vector2(151.0, 191.5)
+texture = ExtResource("1306")
 expand_mode = 1
 mouse_filter = 2
 visible = false
@@ -2771,6 +2778,7 @@ scale = Vector2(0.7, 0.7)
 [node name="_spriteImage" type="Sprite2D" parent="_root"]
 position = Vector2(136, 242.4)
 offset = Vector2(0, -125.5)
+texture = ExtResource("1307")
 scale = Vector2(0.75, 0.75)
 
 [node name="_layoutTouch" type="Panel" parent="_root"]
@@ -2799,7 +2807,7 @@ offset_right = 163.127
 offset_top = -122.991
 offset_bottom = -66.991
 pivot_offset = Vector2(27.5, 28.0)
-texture = ExtResource("826")
+texture = ExtResource("1308")
 expand_mode = 1
 mouse_filter = 2
 visible = false
@@ -2878,6 +2886,7 @@ offset_right = 88.495
 offset_top = -137
 offset_bottom = -0
 pivot_offset = Vector2(9.495, 137.0)
+texture = ExtResource("1310")
 expand_mode = 1
 modulate = Color(1, 1, 1, 0.8)
 mouse_filter = 2
@@ -2892,11 +2901,11 @@ offset_right = 0
 offset_top = -0
 offset_bottom = 126
 pivot_offset = Vector2(30.0, 0.0)
+texture = ExtResource("1311")
 patch_margin_left = 19
 patch_margin_right = 9
 patch_margin_top = 41
 patch_margin_bottom = 41
-self_modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
 
 [node name="_imgBgNormalRight" type="NinePatchRect" parent="_root/_layoutRewards/_layoutBgRewards/_imgBgNormal"]
@@ -2909,11 +2918,11 @@ offset_right = 0
 offset_top = -0
 offset_bottom = 126
 pivot_offset = Vector2(30.0, 0.0)
+texture = ExtResource("1311")
 patch_margin_left = 19
 patch_margin_right = 9
 patch_margin_top = 41
 patch_margin_bottom = 41
-self_modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
 scale = Vector2(-1, 1)
 
@@ -2927,11 +2936,11 @@ offset_right = 108.495
 offset_top = -191
 offset_bottom = -0
 pivot_offset = Vector2(9.495, 191.0)
+texture = ExtResource("1312")
 patch_margin_left = 6
 patch_margin_right = 6
 patch_margin_top = 50
 patch_margin_bottom = 50
-self_modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
 visible = false
 
@@ -2945,11 +2954,11 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(80.0, 0.0)
+texture = ExtResource("1313")
 patch_margin_left = 47
 patch_margin_right = 4
 patch_margin_top = 41
 patch_margin_bottom = 41
-self_modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
 
 [node name="_imgBgSpecialRight" type="NinePatchRect" parent="_root/_layoutRewards/_layoutBgRewards/_imgBgSpecial"]
@@ -2962,11 +2971,11 @@ offset_right = 0
 offset_top = -0
 offset_bottom = 185
 pivot_offset = Vector2(182.0, 0.0)
+texture = ExtResource("1313")
 patch_margin_left = 47
 patch_margin_right = 4
 patch_margin_top = 41
 patch_margin_bottom = 41
-self_modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
 scale = Vector2(-1, 1)
 

@@ -1,28 +1,40 @@
 [gd_scene load_steps=10 format=3]
 
-[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="3306"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/common_trans.png.tres" id="3330"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_square_yellow.png.tres" id="3394"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="3361"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/common_trans.png.tres" id="3385"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_square_yellow.png.tres" id="3403"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
-font = ExtResource("3306")
+font = ExtResource("3361")
 font_size = 30
 font_color = Color(0.26667, 0.36863, 0.47059, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2"]
-texture = ExtResource("3394")
+texture = ExtResource("3403")
+texture_margin_left = 41.0
+texture_margin_right = 33.0
+texture_margin_top = 4.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
-texture = ExtResource("3394")
+texture = ExtResource("3403")
+texture_margin_left = 41.0
+texture_margin_right = 33.0
+texture_margin_top = 4.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
-texture = ExtResource("3394")
+texture = ExtResource("3403")
+texture_margin_left = 41.0
+texture_margin_right = 33.0
+texture_margin_top = 4.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5"]
-texture = ExtResource("3394")
+texture = ExtResource("3403")
+texture_margin_left = 41.0
+texture_margin_right = 33.0
+texture_margin_top = 4.0
 
 [sub_resource type="LabelSettings" id="LabelSettings_6"]
-font = ExtResource("3306")
+font = ExtResource("3361")
 font_size = 27
 font_color = Color(0.54902, 0.1098, 0.098039, 1)
 
@@ -55,7 +67,7 @@ offset_right = 0
 offset_top = -53
 offset_bottom = 53
 pivot_offset = Vector2(247.5, 53.0)
-texture = ExtResource("3330")
+texture = ExtResource("3385")
 expand_mode = 1
 mouse_filter = 2
 

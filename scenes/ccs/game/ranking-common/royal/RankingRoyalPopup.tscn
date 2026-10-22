@@ -1,0 +1,338 @@
+[gd_scene load_steps=20 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_close.png.tres" id="69"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31/e31_btn_yellow.png.tres" id="1464"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ranking-common/ranking_royal_popup.png.tres" id="3096"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/ranking-common/royal/RankingRoyalMilestoneTop1.tscn" id="3097"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/ranking-common/royal/RankingRoyalMilestoneTop2.tscn" id="3098"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/ranking-common/royal/RankingRoyalMilestoneTop3.tscn" id="3099"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ranking-common/ranking_royal_title_banner.png.tres" id="3100"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ranking-common/ranking_royal_line.png.tres" id="3101"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font = ExtResource("9")
+font_size = 24
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
+texture = ExtResource("69")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
+texture = ExtResource("69")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5"]
+texture = ExtResource("69")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6"]
+texture = ExtResource("69")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_7"]
+font = ExtResource("9")
+font_size = 34
+outline_size = 6
+outline_color = Color(0, 0.41176, 0.1098, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_8"]
+font = ExtResource("9")
+font_size = 20
+font_color = Color(0.086275, 0.82353, 1, 1)
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 1
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(1.0, 1.0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_9"]
+font = ExtResource("9")
+font_size = 35
+font_color = Color(0.97647, 0.77255, 0.11373, 1)
+outline_size = 1
+outline_color = Color(0.64706, 0.16471, 0.16471, 1)
+shadow_size = 1
+shadow_color = Color(0.64706, 0.16471, 0.16471, 1)
+shadow_offset = Vector2(1.0, 1.0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_10"]
+font = ExtResource("9")
+font_size = 20
+
+[node name="Layer" type="Control"]
+offset_right = 640
+offset_bottom = 1136
+mouse_filter = 2
+
+[node name="_imgPopup" type="TextureRect" parent="."]
+anchor_left = 0.4987
+anchor_right = 0.4987
+anchor_top = 0.525
+anchor_bottom = 0.525
+offset_left = -271
+offset_right = 271
+offset_top = -457.5
+offset_bottom = 457.5
+pivot_offset = Vector2(271.0, 457.5)
+texture = ExtResource("3096")
+expand_mode = 1
+mouse_filter = 0
+
+[node name="_nodeTop1" type="Control" parent="_imgPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.1694
+anchor_bottom = 0.1694
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_userTop1" parent="_imgPopup/_nodeTop1" instance=ExtResource("3097")]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_nodeTop2" type="Control" parent="_imgPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.2889
+anchor_bottom = 0.2889
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_userTop2" parent="_imgPopup/_nodeTop2" instance=ExtResource("3098")]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_nodeTop3" type="Control" parent="_imgPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.4072
+anchor_bottom = 0.4072
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_userTop3" parent="_imgPopup/_nodeTop3" instance=ExtResource("3099")]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2
+
+[node name="_pnl" type="Panel" parent="_imgPopup"]
+anchor_left = 0.0197
+anchor_right = 0.9803
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -465.111
+offset_bottom = -15.1051
+pivot_offset = Vector2(260.3226, 0.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 0
+
+[node name="_txtNote" type="Label" parent="_imgPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.0776
+anchor_bottom = 0.0776
+offset_left = -265.685
+offset_right = 265.685
+offset_top = -28.2247
+offset_bottom = 28.2247
+pivot_offset_ratio = Vector2(0.5, 0.5)
+text = "BXH se duoc cap nhap luc 11:00 hang ngay"
+metadata/html_text = true
+metadata/html_wrap = true
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+autowrap_mode = 3
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_2")
+mouse_filter = 2
+rotation = -0.0003054326187500001
+metadata/skew_rad = 0.000305
+
+[node name="_btnClose" type="Button" parent="_imgPopup"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 479.816
+offset_right = 555.816
+offset_top = -933.526
+offset_bottom = -854.526
+pivot_offset = Vector2(38.0, 39.5)
+theme_override_styles/normal = SubResource("StyleBoxTexture_3")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_4")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_5")
+theme_override_styles/hover = SubResource("StyleBoxTexture_6")
+mouse_filter = 0
+
+[node name="_btnClaimBar" type="TextureRect" parent="_imgPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -94
+offset_right = 94
+offset_top = -7.5
+offset_bottom = 75.5
+pivot_offset = Vector2(94.0, 41.5)
+texture = ExtResource("1464")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="_txtClaimGift" type="Label" parent="_imgPopup/_btnClaimBar"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -70.5
+offset_right = 70.5
+offset_top = -71.95
+offset_bottom = -20.95
+pivot_offset = Vector2(70.5, 25.5)
+text = "Nhan Qua"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_7")
+mouse_filter = 2
+
+[node name="_imgTitle" type="TextureRect" parent="_imgPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = -0.0109
+anchor_bottom = -0.0109
+offset_left = -152
+offset_right = 152
+offset_top = -63.5
+offset_bottom = 63.5
+pivot_offset = Vector2(152.0, 63.5)
+texture = ExtResource("3100")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtTitle" type="Label" parent="_imgPopup/_imgTitle"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.3106
+anchor_bottom = 0.3106
+offset_left = -62.5
+offset_right = 62.5
+offset_top = -15
+offset_bottom = 15
+pivot_offset = Vector2(62.5, 15.0)
+text = "TXT_RANKING"
+metadata/localize_key = true
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_8")
+mouse_filter = 2
+
+[node name="_txtTitle1" type="Label" parent="_imgPopup/_imgTitle"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5704
+anchor_bottom = 0.5704
+offset_left = -130.5
+offset_right = 130.5
+offset_top = -25.5
+offset_bottom = 25.5
+pivot_offset = Vector2(130.5, 25.5)
+text = "txt_ranking_royal"
+metadata/localize_key = true
+metadata/upper_case = true
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_9")
+mouse_filter = 2
+
+[node name="_imgLine" type="TextureRect" parent="_imgPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.4738
+anchor_bottom = 0.4738
+offset_left = -277
+offset_right = 277
+offset_top = -9.5
+offset_bottom = 9.5
+pivot_offset = Vector2(277.0, 9.5)
+texture = ExtResource("3101")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtNote1" type="Label" parent="_imgPopup"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1.0126
+anchor_bottom = 1.0126
+offset_left = -281.01
+offset_right = 281.01
+offset_top = -41.169
+offset_bottom = 41.169
+pivot_offset_ratio = Vector2(0.5, 0.5)
+text = "BXH se duoc cap nhap luc 11:00 hang ngay"
+metadata/html_text = true
+metadata/html_wrap = true
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+autowrap_mode = 3
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_10")
+mouse_filter = 2
+rotation = -0.0003054326187500001
+metadata/skew_rad = 0.000305

@@ -1,10 +1,15 @@
-[gd_scene load_steps=17 format=3]
+[gd_scene load_steps=22 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/offer-coupon/OfferCouponRewardItem.tscn" id="2186"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/frame_time.png.tres" id="2187"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-0-vn/title_nhiem_vu_2.png.tres" id="2200"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-quest/clock.png.tres" id="593"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-quest/btn_info.png.tres" id="2172"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/offer-coupon/offer-coupon/tab_Quest.png.tres" id="2173"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/offer-coupon/OfferCouponRewardItem.tscn" id="2174"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-quest/frame_time.png.tres" id="2175"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-quest/popup_4.png.tres" id="2187"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-2-vn/title_nhiem_vu_2.png.tres" id="2188"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-quest/btn_cancel.png.tres" id="2189"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -79,11 +84,11 @@ offset_right = 311.01
 offset_top = -488.41
 offset_bottom = 488.41
 pivot_offset = Vector2(311.01, 488.41)
+texture = ExtResource("2187")
 patch_margin_left = 6
 patch_margin_right = 6
 patch_margin_top = 214
 patch_margin_bottom = 171
-self_modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
 
 [node name="_imgTitle" type="TextureRect" parent="_layoutPopup"]
@@ -96,7 +101,7 @@ offset_right = 111.186
 offset_top = -31.005
 offset_bottom = 33.995
 pivot_offset = Vector2(101.814, 31.005)
-texture = ExtResource("2200")
+texture = ExtResource("2188")
 expand_mode = 1
 mouse_filter = 2
 
@@ -123,6 +128,7 @@ offset_right = 28
 offset_top = -30
 offset_bottom = 30
 pivot_offset = Vector2(28.0, 30.0)
+texture = ExtResource("2189")
 expand_mode = 1
 mouse_filter = 2
 
@@ -150,6 +156,7 @@ offset_right = 28
 offset_top = -30.5
 offset_bottom = 30.5
 pivot_offset = Vector2(28.0, 30.5)
+texture = ExtResource("2172")
 expand_mode = 1
 mouse_filter = 2
 
@@ -232,11 +239,11 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(274.135, 0.0)
+texture = ExtResource("2173")
 patch_margin_left = 16
 patch_margin_right = 16
 patch_margin_top = 16
 patch_margin_bottom = 16
-self_modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
 
 [node name="_txtDescription" type="Label" parent="_layoutPopup/_nodeCouponInfo/_layoutCouponInfo"]
@@ -260,7 +267,7 @@ grow_vertical = 2
 label_settings = SubResource("LabelSettings_7")
 mouse_filter = 2
 
-[node name="_couponRewardItem" parent="_layoutPopup/_nodeCouponInfo/_layoutCouponInfo" instance=ExtResource("2186")]
+[node name="_couponRewardItem" parent="_layoutPopup/_nodeCouponInfo/_layoutCouponInfo" instance=ExtResource("2174")]
 anchor_left = 0
 anchor_right = 0
 anchor_top = 0.5
@@ -333,7 +340,7 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(90.4535, 22.71575)
-texture = ExtResource("2187")
+texture = ExtResource("2175")
 patch_margin_left = 20
 patch_margin_right = 20
 patch_margin_top = 14
@@ -350,6 +357,7 @@ offset_right = 41.8351
 offset_top = -48.796
 offset_bottom = -2.796
 pivot_offset = Vector2(19.5, 23.0)
+texture = ExtResource("593")
 expand_mode = 1
 mouse_filter = 2
 

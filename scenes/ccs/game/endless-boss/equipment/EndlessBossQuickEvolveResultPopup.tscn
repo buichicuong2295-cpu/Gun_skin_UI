@@ -1,8 +1,8 @@
 [gd_scene load_steps=11 format=3]
 
-[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="21"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/evolve/icon_refund.png.tres" id="46"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/evolve/frame_ghepdoi.png.tres" id="47"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/evolve/icon_refund.png.tres" id="487"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/evolve/frame_ghepdoi.png.tres" id="488"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(0, 0, 0, 0.69804)
@@ -11,7 +11,7 @@ bg_color = Color(0, 0, 0, 0.69804)
 bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_3"]
-font = ExtResource("21")
+font = ExtResource("9")
 font_size = 32
 font_color = Color(0.99608, 1, 0.99608, 1)
 outline_size = 6
@@ -21,18 +21,18 @@ shadow_color = Color(0.1098, 0.16863, 0.71765, 1)
 shadow_offset = Vector2(0.0, 2.0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_4"]
-font = ExtResource("21")
+font = ExtResource("9")
 font_size = 26
 
 [sub_resource type="LabelSettings" id="LabelSettings_5"]
-font = ExtResource("21")
+font = ExtResource("9")
 font_size = 30
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6"]
 bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_7"]
-font = ExtResource("21")
+font = ExtResource("9")
 font_size = 24
 
 [node name="Layer" type="Control"]
@@ -76,7 +76,7 @@ offset_right = 227
 offset_top = 154
 offset_bottom = 218
 pivot_offset = Vector2(227.0, 0.0)
-texture = ExtResource("47")
+texture = ExtResource("488")
 expand_mode = 1
 mouse_filter = 2
 
@@ -145,7 +145,7 @@ offset_right = 252
 offset_top = 706
 offset_bottom = 725
 pivot_offset = Vector2(252.0, 0.0)
-texture = ExtResource("46")
+texture = ExtResource("487")
 expand_mode = 1
 mouse_filter = 2
 

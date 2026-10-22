@@ -2,20 +2,36 @@
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_close.png.tres" id="107"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/frame_ui_blink_box.png.tres" id="213"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/dynamic-update/frame_secret_skin.png" id="214"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/frame_ui_blink_box.png.tres" id="214"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/dynamic-update/frame_secret_skin.png" id="215"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1"]
 texture = ExtResource("107")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2"]
 texture = ExtResource("107")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
 texture = ExtResource("107")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
 texture = ExtResource("107")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="LabelSettings" id="LabelSettings_5"]
 font = ExtResource("9")
@@ -57,7 +73,11 @@ offset_right = 302.384
 offset_top = -450.509
 offset_bottom = 450.509
 pivot_offset = Vector2(302.38415, 450.50905)
-texture = ExtResource("213")
+texture = ExtResource("214")
+patch_margin_left = 40
+patch_margin_right = 35
+patch_margin_top = 49
+patch_margin_bottom = 45
 mouse_filter = 2
 
 [node name="_btnClose" type="Button" parent="_imgPopup"]
@@ -105,7 +125,7 @@ offset_right = 133.5
 offset_top = -179.5
 offset_bottom = 179.5
 pivot_offset = Vector2(133.5, 179.5)
-texture = ExtResource("214")
+texture = ExtResource("215")
 expand_mode = 1
 mouse_filter = 2
 

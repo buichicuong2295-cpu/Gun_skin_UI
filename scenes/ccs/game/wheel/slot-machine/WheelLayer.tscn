@@ -4,12 +4,12 @@
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/ui_pannel_capsule_small.png.tres" id="32"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/common_diamond.png.tres" id="33"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/common_gold.png.tres" id="43"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/icon_medal.png.tres" id="45"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-0/icon_medal.png.tres" id="45"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_help.png.tres" id="46"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_bet_small.png.tres" id="150"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/btn_inventory.png.tres" id="756"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_bet_large.png.tres" id="777"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/ui_pannel_capsule_small.png.tres" id="1340"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/btn_inventory.png.tres" id="766"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_bet_large.png.tres" id="767"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/ui_pannel_capsule_small.png.tres" id="1191"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
 font = ExtResource("9")
@@ -85,28 +85,60 @@ outline_size = 6
 outline_color = Color(0.082353, 0.25098, 0.37255, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_13"]
-texture = ExtResource("756")
+texture = ExtResource("766")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_14"]
-texture = ExtResource("756")
+texture = ExtResource("766")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_15"]
-texture = ExtResource("756")
+texture = ExtResource("766")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_16"]
-texture = ExtResource("756")
+texture = ExtResource("766")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_17"]
 texture = ExtResource("46")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_18"]
 texture = ExtResource("46")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_19"]
 texture = ExtResource("46")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_20"]
 texture = ExtResource("46")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="Animation" id="Anim_0"]
 resource_name = "default"
@@ -382,6 +414,10 @@ offset_top = -23
 offset_bottom = 23
 pivot_offset = Vector2(95.17485, 23.0)
 texture = ExtResource("32")
+patch_margin_left = 64
+patch_margin_right = 64
+patch_margin_top = 15
+patch_margin_bottom = 15
 mouse_filter = 2
 scale = Vector2(0.9, 0.9)
 
@@ -458,8 +494,8 @@ offset_right = 58.5
 offset_top = -40.5
 offset_bottom = 40.5
 pivot_offset = Vector2(58.5, 40.5)
-texture_normal = ExtResource("777")
-texture_pressed = ExtResource("777")
+texture_normal = ExtResource("767")
+texture_pressed = ExtResource("767")
 texture_disabled = ExtResource("150")
 ignore_texture_size = true
 stretch_mode = 0
@@ -493,8 +529,8 @@ offset_right = 58.5
 offset_top = -40.5
 offset_bottom = 40.5
 pivot_offset = Vector2(58.5, 40.5)
-texture_normal = ExtResource("777")
-texture_pressed = ExtResource("777")
+texture_normal = ExtResource("767")
+texture_pressed = ExtResource("767")
 texture_disabled = ExtResource("150")
 ignore_texture_size = true
 stretch_mode = 0
@@ -528,8 +564,8 @@ offset_right = 58.5
 offset_top = -40.5
 offset_bottom = 40.5
 pivot_offset = Vector2(58.5, 40.5)
-texture_normal = ExtResource("777")
-texture_pressed = ExtResource("777")
+texture_normal = ExtResource("767")
+texture_pressed = ExtResource("767")
 texture_disabled = ExtResource("150")
 ignore_texture_size = true
 stretch_mode = 0
@@ -668,7 +704,11 @@ offset_right = 228.111
 offset_top = -23
 offset_bottom = 23
 pivot_offset = Vector2(168.1111, 23.0)
-texture = ExtResource("1340")
+texture = ExtResource("1191")
+patch_margin_left = 53
+patch_margin_right = 53
+patch_margin_top = 15
+patch_margin_bottom = 15
 mouse_filter = 2
 
 [node name="_txtGold" type="Label" parent="_nodeHUD/_frameGold"]
@@ -714,7 +754,11 @@ offset_right = 44.7412
 offset_top = 48.1625
 offset_bottom = 94.1625
 pivot_offset = Vector2(74.7412, 23.0)
-texture = ExtResource("1340")
+texture = ExtResource("1191")
+patch_margin_left = 53
+patch_margin_right = 53
+patch_margin_top = 15
+patch_margin_bottom = 15
 mouse_filter = 2
 
 [node name="_txtDiamond" type="Label" parent="_nodeHUD/_frameDiamond"]
@@ -759,7 +803,11 @@ offset_right = 227.517
 offset_top = 45.9455
 offset_bottom = 91.9455
 pivot_offset = Vector2(74.7412, 23.0)
-texture = ExtResource("1340")
+texture = ExtResource("1191")
+patch_margin_left = 53
+patch_margin_right = 53
+patch_margin_top = 15
+patch_margin_bottom = 15
 mouse_filter = 2
 
 [node name="_txtShell" type="Label" parent="_nodeHUD/_frameShell"]

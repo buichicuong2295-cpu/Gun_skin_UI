@@ -4,12 +4,12 @@
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_clock.png.tres" id="8"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_help.png.tres" id="70"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_help.png.tres" id="173"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/common_reddot.png.tres" id="331"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/ui_btn_square.png.tres" id="2409"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/open_clam/moso_shadow.png.tres" id="2718"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/open_clam/moso_highlight.png.tres" id="2721"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/open_clam/shadow_info_moso.png.tres" id="2722"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/open_clam/clam_05_a.png.tres" id="2731"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/common_reddot.png.tres" id="336"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/ui_btn_square.png.tres" id="2403"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/open_clam/moso_shadow.png.tres" id="2719"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/open_clam/moso_highlight.png.tres" id="2722"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/open_clam/shadow_info_moso.png.tres" id="2723"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/open_clam/clam_05_a.png.tres" id="2732"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -52,15 +52,31 @@ outline_color = Color(0.33333, 0.070588, 0.011765, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8"]
 texture = ExtResource("173")
+texture_margin_left = 7.0
+texture_margin_right = 7.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_9"]
 texture = ExtResource("70")
+texture_margin_left = 7.0
+texture_margin_right = 7.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_10"]
 texture = ExtResource("70")
+texture_margin_left = 7.0
+texture_margin_right = 7.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_11"]
 texture = ExtResource("173")
+texture_margin_left = 7.0
+texture_margin_right = 7.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_12"]
 bg_color = Color(0.52157, 0.52157, 0.52157, 0.81961)
@@ -303,7 +319,7 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(96.0, 154.0)
-texture = ExtResource("2409")
+texture = ExtResource("2403")
 expand_mode = 1
 mouse_filter = 2
 
@@ -317,7 +333,7 @@ offset_right = 15.5
 offset_top = -15.5
 offset_bottom = 15.5
 pivot_offset = Vector2(15.5, 15.5)
-texture = ExtResource("331")
+texture = ExtResource("336")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.7, 0.7)
@@ -416,7 +432,7 @@ offset_right = 60.5
 offset_top = -11
 offset_bottom = 11
 pivot_offset = Vector2(60.5, 11.0)
-texture = ExtResource("2718")
+texture = ExtResource("2719")
 expand_mode = 1
 mouse_filter = 2
 
@@ -430,7 +446,7 @@ offset_right = 94
 offset_top = -72.5
 offset_bottom = 72.5
 pivot_offset = Vector2(94.0, 72.5)
-texture = ExtResource("2721")
+texture = ExtResource("2722")
 expand_mode = 1
 mouse_filter = 2
 
@@ -455,7 +471,7 @@ offset_right = 105.609
 offset_top = -179.029
 offset_bottom = 29.9706
 pivot_offset = Vector2(104.39099999999999, 179.0294)
-texture = ExtResource("2731")
+texture = ExtResource("2732")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.9, 0.9)
@@ -470,7 +486,11 @@ offset_right = 105.5
 offset_top = -68.44
 offset_bottom = 68.44
 pivot_offset = Vector2(105.5, 68.44)
-texture = ExtResource("2722")
+texture = ExtResource("2723")
+patch_margin_left = 62
+patch_margin_right = 62
+patch_margin_top = 45
+patch_margin_bottom = 45
 mouse_filter = 2
 scale = Vector2(0.9, 0.9)
 

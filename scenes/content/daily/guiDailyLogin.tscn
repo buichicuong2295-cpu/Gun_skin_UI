@@ -2,33 +2,49 @@
 
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/login/common_title_bgr.png.tres" id="10"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_close.png.tres" id="20"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/popup_03.png" id="377"]
-[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="3306"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-1-vn/title_diem_danh.png.tres" id="3334"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/popup_03.png" id="382"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="3361"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-2-vn/title_diem_danh.png.tres" id="3389"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
-font = ExtResource("3306")
+font = ExtResource("3361")
 font_size = 26
 font_color = Color(0.10588, 0.33725, 0.48235, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_2"]
-font = ExtResource("3306")
+font = ExtResource("3361")
 font_size = 50
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
 texture = ExtResource("20")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
 texture = ExtResource("20")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5"]
 texture = ExtResource("20")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6"]
 texture = ExtResource("20")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="LabelSettings" id="LabelSettings_7"]
-font = ExtResource("3306")
+font = ExtResource("3361")
 font_size = 18
 
 [node name="Node" type="Control"]
@@ -47,7 +63,11 @@ offset_right = 293.5
 offset_top = -460
 offset_bottom = 460
 pivot_offset = Vector2(293.5, 460.0)
-texture = ExtResource("377")
+texture = ExtResource("382")
+patch_margin_left = 196
+patch_margin_right = 196
+patch_margin_top = 300
+patch_margin_bottom = 300
 mouse_filter = 2
 
 [node name="image_ListDaily" type="TextureRect" parent="image_Bgr"]
@@ -88,7 +108,7 @@ offset_right = 175
 offset_top = -50
 offset_bottom = 50
 pivot_offset = Vector2(175.0, 50.0)
-texture = ExtResource("3334")
+texture = ExtResource("3389")
 expand_mode = 1
 mouse_filter = 2
 

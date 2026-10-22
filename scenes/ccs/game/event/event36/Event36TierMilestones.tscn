@@ -1,0 +1,69 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event36-1/event36_callout.png.tres" id="1688"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event36-1/event36_ship_mini.png.tres" id="1689"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/event/event36/Event36ChestFinal.tscn" id="1690"]
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+[node name="_scrollView" type="ScrollContainer" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -100.5
+offset_right = 100.5
+offset_top = -0
+offset_bottom = 295
+pivot_offset = Vector2(100.5, 0.0)
+clip_contents = true
+horizontal_scroll_mode = 3
+vertical_scroll_mode = 3
+mouse_filter = 0
+
+[node name="_scrollView_Content" type="Control" parent="_scrollView"]
+custom_minimum_size = Vector2(201, 300)
+
+[node name="_imgCallout" type="TextureRect" parent="_scrollView/_scrollView_Content"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0.41
+anchor_bottom = 0.41
+offset_left = 128.001
+offset_right = 196.001
+offset_top = -21
+offset_bottom = 21
+pivot_offset = Vector2(34.0, 21.0)
+texture = ExtResource("1688")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgShip" type="TextureRect" parent="_scrollView/_scrollView_Content/_imgCallout"]
+anchor_left = 0.6
+anchor_right = 0.6
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -15.5
+offset_right = 15.5
+offset_top = -15
+offset_bottom = 15
+pivot_offset = Vector2(15.5, 15.0)
+texture = ExtResource("1689")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_finalChest" parent="." instance=ExtResource("1690")]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 4.9998
+offset_right = 4.9998
+offset_top = 333.679
+offset_bottom = 333.679
+mouse_filter = 2
+scale = Vector2(0.9, 0.9)

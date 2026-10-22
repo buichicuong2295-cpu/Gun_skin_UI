@@ -1,11 +1,11 @@
 [gd_scene load_steps=10 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30/event30_sub_token.png.tres" id="738"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30-ranking/event30_ranking_milestone_2.png.tres" id="1571"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30-ranking/event30_ranking_tar_bar.png.tres" id="1572"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30-ranking/event30_frame_avatar.png.tres" id="1573"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30-ranking/event30_ranking_divide_1.png.tres" id="1574"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30/event30_sub_token.png.tres" id="1384"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30-ranking/event30_ranking_milestone_2.png.tres" id="1434"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30-ranking/event30_ranking_tar_bar.png.tres" id="1435"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30-ranking/event30_frame_avatar.png.tres" id="1436"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30-ranking/event30_ranking_divide_1.png.tres" id="1437"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
 font = ExtResource("9")
@@ -38,7 +38,11 @@ offset_right = 285
 offset_top = -59
 offset_bottom = 59
 pivot_offset = Vector2(285.0, 59.0)
-texture = ExtResource("1571")
+texture = ExtResource("1434")
+patch_margin_left = 72
+patch_margin_right = 72
+patch_margin_top = 37
+patch_margin_bottom = 37
 mouse_filter = 2
 
 [node name="_txtRank" type="Label" parent="_imgMilestone"]
@@ -69,7 +73,7 @@ offset_right = 52
 offset_top = -15
 offset_bottom = 15
 pivot_offset = Vector2(52.0, 15.0)
-texture = ExtResource("1572")
+texture = ExtResource("1435")
 expand_mode = 1
 mouse_filter = 2
 
@@ -83,7 +87,7 @@ offset_right = 29.8912
 offset_top = -45.7197
 offset_bottom = 10.2803
 pivot_offset = Vector2(28.5, 28.0)
-texture = ExtResource("738")
+texture = ExtResource("1384")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.7, 0.7)
@@ -116,7 +120,7 @@ offset_right = 48.5
 offset_top = -48.5
 offset_bottom = 48.5
 pivot_offset = Vector2(48.5, 48.5)
-texture = ExtResource("1573")
+texture = ExtResource("1436")
 expand_mode = 1
 mouse_filter = 2
 
@@ -147,7 +151,7 @@ offset_right = 389.498
 offset_top = -106.979
 offset_bottom = -15.3187
 pivot_offset = Vector2(3.5, 45.8303)
-texture = ExtResource("1574")
+texture = ExtResource("1437")
 expand_mode = 1
 mouse_filter = 2
 

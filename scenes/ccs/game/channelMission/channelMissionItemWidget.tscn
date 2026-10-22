@@ -1,9 +1,9 @@
 [gd_scene load_steps=7 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/channel_mission/mission_Blue_Board.png.tres" id="395"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/channel_mission/mission_icon_zl.png.tres" id="396"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/channel_mission/mission_Check_Icon.png.tres" id="397"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/channel_mission/mission_Blue_Board.png.tres" id="400"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/channel_mission/mission_icon_zl.png.tres" id="401"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/channel_mission/mission_Check_Icon.png.tres" id="402"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
 font = ExtResource("9")
@@ -29,7 +29,11 @@ offset_right = 246.5
 offset_top = -69
 offset_bottom = 69
 pivot_offset = Vector2(246.5, 69.0)
-texture = ExtResource("395")
+texture = ExtResource("400")
+patch_margin_left = 182
+patch_margin_right = 182
+patch_margin_top = 45
+patch_margin_bottom = 45
 mouse_filter = 0
 
 [node name="_imgIcon" type="TextureRect" parent="_imgBgr"]
@@ -42,7 +46,7 @@ offset_right = 44
 offset_top = -44
 offset_bottom = 44
 pivot_offset = Vector2(44.0, 44.0)
-texture = ExtResource("396")
+texture = ExtResource("401")
 expand_mode = 1
 mouse_filter = 2
 
@@ -75,7 +79,11 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(246.5, 69.0)
-texture = ExtResource("395")
+texture = ExtResource("400")
+patch_margin_left = 182
+patch_margin_right = 182
+patch_margin_top = 45
+patch_margin_bottom = 45
 modulate = Color(1, 1, 1, 0.34902)
 mouse_filter = 2
 
@@ -89,7 +97,7 @@ offset_right = 22.5
 offset_top = -15.5
 offset_bottom = 15.5
 pivot_offset = Vector2(22.5, 15.5)
-texture = ExtResource("397")
+texture = ExtResource("402")
 expand_mode = 1
 mouse_filter = 2
 

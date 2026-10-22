@@ -30,6 +30,7 @@ default:
     # Chạy lệnh build
     chmod +x ./tools/ci/set_server_env.sh
     ./tools/ci/set_server_env.sh $1 \$BUILD_FOLDER \$BUILD_OS
+    echo "=== CDN pack: \$BUILD_FOLDER/\$BUILD_OS -> \$(grep -o '"remote": *"[^"]*"' .build/\$BUILD_FOLDER/\$BUILD_OS/cdn.json) ==="
     zunner pack-godot -cf \$BUILD_FOLDER/\$BUILD_OS
   when: manual
   allow_failure: true

@@ -218,6 +218,8 @@ cdn-build:
   script: |
     chmod +x ./tools/ci/set_server_env.sh
     ./tools/ci/set_server_env.sh $ENVIRONMENT $BUILD_FOLDER_CLI $BUILD_OS
+    # BUILD_OS defaults to android: an iOS CDN needs BUILD_OS=ios (else the Android pack goes to the Android URL)
+    echo "=== CDN pack: $BUILD_FOLDER_CLI/$BUILD_OS -> $(grep -o '"remote": *"[^"]*"' .build/$BUILD_FOLDER_CLI/$BUILD_OS/cdn.json) ($(grep -o '"preset": *"[^"]*"' .build/$BUILD_FOLDER_CLI/$BUILD_OS/cdn.json)) ==="
     zunner pack-godot -cf $BUILD_FOLDER_CLI/$BUILD_OS
   tags:
     - shared

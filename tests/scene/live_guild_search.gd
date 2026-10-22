@@ -45,7 +45,8 @@ func run() -> int:
 	LoginManager.loginWithID(userId)
 	_check("lobby after login", await _waitFor(func(): return get_tree().current_scene is LobbyLayer, 15.0))
 	var gm := GuildManager.getInstance()
-	_check("guild connected", await _waitFor(func(): return GuildNetworkClient.getInstance().isConnected(), 10.0))
+	# the sandbox's first guild connect can hang to the 10 s timeout, then the 7 s retry connects (as live_guild)
+	_check("guild connected", await _waitFor(func(): return GuildNetworkClient.getInstance().isConnected(), 30.0))
 	_check("common info", await _waitFor(func(): return gm.getGuildCommonInfo() != null, 6.0))
 	await get_tree().create_timer(1.0).timeout
 	# the queue's popups may cover the lobby: close them

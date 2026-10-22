@@ -1,5 +1,6 @@
 """Convert CSDFile → Godot .tscn text format."""
 
+import math
 import re
 
 from nodes import CSDNode, CSDFile, godot_type_for
@@ -139,6 +140,7 @@ class TSCNConverter:
         self._used_ext_ids: set[int] = set()  # track ext_resource IDs used by this file
         self._parent_type = "Control"  # Godot type of the node whose children are being built
         self._parent_shift = (0.0, 0.0)  # origin shift of a Sprite2D / Node2D parent (node2d_child_shift)
+        self._skew_ctx = None  # set while building the descendants of a skewed Control (SkewCtx)
 
     def set_existing_tscn(self, tscn_path: str) -> None:
         """Preserve script from an existing .tscn file."""
@@ -148,6 +150,10 @@ class TSCNConverter:
         """Convert CSDFile to TSCN string."""
         if csd.root is None:
             return ""
+
+        # Phase 0: sibling names must be unique in Godot (a .tscn with two [node] sections of the same parent + name
+        # merges them into one node) -> rename the duplicates before the nodes and the animation tracks are built
+        _dedupe_sibling_names(csd.root)
 
         # Phase 1: Pre-scan to collect all resources
         self._prescan_resources(csd.root)
@@ -227,6 +233,12 @@ class TSCNConverter:
         """Build a [node] section for this CSD node."""
         godot_type = godot_type_for(node)
         node_name = _sanitize_name(node.name)
+        skew_ctx = self._skew_ctx
+        skew_shift = skew_ctx.shift(node) if skew_ctx is not None else (0.0, 0.0)
+        # Flipped Scale9 image with children: a NinePatchRect cannot flip its texture and a negative scale would mirror
+        # the children (Cocos flips only the renderer) -> the node stays an unflipped, textureless NinePatchRect holding
+        # the children; a first child <name>_flip draws the texture over the full rect, flipped around the centre
+        split_flip = godot_type == "NinePatchRect" and (node.flip_x or node.flip_y) and bool(node.children)
 
         lines = []
 
@@ -277,6 +289,8 @@ class TSCNConverter:
         # Type-specific properties
         if godot_type == "TextureRect":
             self._emit_texture_rect(lines, node)
+        elif godot_type == "NinePatchRect" and split_flip:
+            lines.append("self_modulate = Color(1, 1, 1, 0)")
         elif godot_type == "NinePatchRect":
             self._emit_nine_patch(lines, node)
         elif godot_type == "Label":
@@ -314,11 +328,24 @@ class TSCNConverter:
             lines.append("visible = false")
 
         # Common: scale + flip
+        # Cocos FlipX / FlipY flip the texture inside the node's rect (Sprite / ImageView renderer), never the
+        # children. A negative Godot scale mirrors the children too and mirrors the rect around the pivot (= anchor
+        # point). Texture nodes use flip_h / flip_v where that differs: the node has children or its anchor is off
+        # the rect's centre on a flipped axis. Other flips keep the negative scale (same look; scripts read it).
         scale_x, scale_y = node.scale
-        if node.flip_x:
-            scale_x = -scale_x
-        if node.flip_y:
-            scale_y = -scale_y
+        ax_, ay_ = node.anchor
+        tex_flip = godot_type in ("TextureRect", "TextureButton", "Sprite2D") and (node.flip_x or node.flip_y) and (
+            bool(node.children) or (node.flip_x and abs(ax_ - 0.5) > 1e-3) or (node.flip_y and abs(ay_ - 0.5) > 1e-3))
+        if tex_flip:
+            if node.flip_x:
+                lines.append("flip_h = true")
+            if node.flip_y:
+                lines.append("flip_v = true")
+        elif not split_flip:
+            if node.flip_x:
+                scale_x = -scale_x
+            if node.flip_y:
+                scale_y = -scale_y
         if (scale_x, scale_y) != (1.0, 1.0):
             lines.append(f"scale = Vector2({scale_x:.5g}, {scale_y:.5g})")
 
@@ -356,8 +383,22 @@ class TSCNConverter:
         sx, sy = self._parent_shift
         if (sx, sy) != (0.0, 0.0) and not is_root:
             lines = [_shift_layout_line(l, sx, sy) for l in lines]
+        if skew_shift != (0.0, 0.0) and not is_root:
+            lines = [_shift_layout_line(l, skew_shift[0], skew_shift[1]) for l in lines]
 
         self._node_sections.append("\n".join(lines))
+
+        if split_flip:
+            w, h = node.size
+            flip_lines = [
+                f'[node name="{_sanitize_name(node.name + "_flip")}" type="NinePatchRect" parent="{current_path}"]',
+                "anchor_right = 1", "anchor_bottom = 1",
+                f"pivot_offset = Vector2({w / 2:.5g}, {h / 2:.5g})",
+            ]
+            self._emit_nine_patch(flip_lines, node)
+            flip_lines.append("mouse_filter = 2")
+            flip_lines.append(f"scale = Vector2({-1 if node.flip_x else 1}, {-1 if node.flip_y else 1})")
+            self._node_sections.append("\n".join(flip_lines))
 
         # Recurse children
         # Root with size 0 inherits design_height (viewport fallback). An
@@ -398,8 +439,12 @@ class TSCNConverter:
         prev_shift = self._parent_shift
         self._parent_type = godot_type
         self._parent_shift = node2d_child_shift(node) if godot_type in ("Sprite2D", "Node2D") else (0.0, 0.0)
+        skewed = godot_type not in ("Sprite2D", "Node2D") and abs(node.rotation - node.rotation_skew_y) >= 0.01
+        prev_ctx = self._skew_ctx
+        self._skew_ctx = SkewCtx.of(node) if skewed else (skew_ctx.child(node) if skew_ctx is not None else None)
         for child in node.children:
             self._build_node(child, current_path, child_parent_h)
+        self._skew_ctx = prev_ctx
         self._parent_type = prev
         self._parent_shift = prev_shift
 
@@ -451,67 +496,14 @@ class TSCNConverter:
             lines.append(f"offset_top = {tm_val:.5g}")
             lines.append(f"offset_bottom = {tm_val:.5g}")
         elif node.percent_x or node.percent_y:
-            # Percent-based positioning takes priority over margins: CSD's
-            # PositionPercent flag means ccui.Helper.doLayout will reposition the
-            # node proportionally when its parent resizes. Godot's anchor system
-            # mirrors that when anchor_* are set to the PrePosition values.
-            # (Margins alone wouldn't reposition — they'd pin the node to a
-            # fixed offset from an edge.)
-            anchor_props = calc_anchors_from_percent(node)
-            for k, v in anchor_props.items():
-                lines.append(f"{k} = {v:.5g}")
-
-            # X axis
-            if node.percent_x:
-                if node.percent_w:
-                    lines.append("offset_left = 0")
-                    lines.append("offset_right = 0")
-                else:
-                    half_w = ax * w
-                    lines.append(f"offset_left = {-half_w:.5g}")
-                    lines.append(f"offset_right = {w - half_w:.5g}")
-            elif left_margin is not None:
-                lm = float(left_margin)
-                lines.append("anchor_left = 0")
-                lines.append("anchor_right = 0")
-                lines.append(f"offset_left = {lm:.5g}")
-                lines.append(f"offset_right = {lm + w:.5g}")
-            elif right_margin is not None:
-                rm = float(right_margin)
-                lines.append("anchor_left = 1")
-                lines.append("anchor_right = 1")
-                lines.append(f"offset_right = {-rm:.5g}")
-                lines.append(f"offset_left = {-rm - w:.5g}")
-            else:
-                left, _, right, _ = calc_offsets(node, parent_h)
-                lines.append(f"offset_left = {left:.5g}")
-                lines.append(f"offset_right = {right:.5g}")
-
-            # Y axis
-            if node.percent_y:
-                if node.percent_h:
-                    lines.append("offset_top = 0")
-                    lines.append("offset_bottom = 0")
-                else:
-                    half_h = (1.0 - ay) * h
-                    lines.append(f"offset_top = {-half_h:.5g}")
-                    lines.append(f"offset_bottom = {h - half_h:.5g}")
-            elif top_margin is not None:
-                tm = float(top_margin)
-                lines.append("anchor_top = 0")
-                lines.append("anchor_bottom = 0")
-                lines.append(f"offset_top = {tm:.5g}")
-                lines.append(f"offset_bottom = {tm + h:.5g}")
-            elif bottom_margin is not None:
-                bm = float(bottom_margin)
-                lines.append("anchor_top = 1")
-                lines.append("anchor_bottom = 1")
-                lines.append(f"offset_bottom = {-bm:.5g}")
-                lines.append(f"offset_top = {-bm - h:.5g}")
-            else:
-                _, top, _, bottom = calc_offsets(node, parent_h)
-                lines.append(f"offset_top = {top:.5g}")
-                lines.append(f"offset_bottom = {bottom:.5g}")
+            # Percent position / size under a Sprite2D / Node2D: Godot anchors here would be fractions of the
+            # viewport (the parent is no Control), and the Sprite's size never changes -> the designed Position is
+            # exact: absolute offsets (the parent's origin shift is added by _build_node)
+            left, top, right, bottom = calc_offsets(node, parent_h)
+            lines.append(f"offset_left = {left:.5g}")
+            lines.append(f"offset_top = {top:.5g}")
+            lines.append(f"offset_right = {right:.5g}")
+            lines.append(f"offset_bottom = {bottom:.5g}")
         elif left_margin is not None or right_margin is not None or top_margin is not None or bottom_margin is not None:
             # Handle X axis
             if left_margin is not None:
@@ -563,7 +555,14 @@ class TSCNConverter:
         if node.size != (0.0, 0.0):
             px_offset, py_offset = pivot_offset(node)
             if px_offset != 0 or py_offset != 0:
-                lines.append(f"pivot_offset = Vector2({px_offset}, {py_offset})")
+                # a turned / scaled Text grows to its string: a Cocos anchor point is a ratio of the content size,
+                # so it keeps turning about its anchor (pivot_offset_ratio), not about the designer's pixel point
+                turned = (node.scale != (1.0, 1.0) or node.rotation != 0 or node.rotation_skew_y != 0)
+                if node.ctype == "TextObjectData" and turned:
+                    w, h = node.size
+                    lines.append(f"pivot_offset_ratio = Vector2({round(px_offset / w, 4)}, {round(py_offset / h, 4)})")
+                else:
+                    lines.append(f"pivot_offset = Vector2({px_offset}, {py_offset})")
 
     def _emit_sprite_layout(self, lines: list[str], node: CSDNode, parent_h: float):
         """Emit position for Sprite2D (Node2D) nodes.
@@ -677,24 +676,19 @@ class TSCNConverter:
             _font_size_for_wrap = int(props.get("FontSize", 14))
             if node.size[1] >= _font_size_for_wrap * 2:
                 lines.append("autowrap_mode = 3")
-        else:
-            # Auto-size label: emit grow direction so text expands around its
-            # CSD anchor point at runtime (mirrors Cocos ratio-based AnchorPoint).
-            # GROW_DIRECTION_BEGIN=0, END=1, BOTH=2
-            ax, ay = node.anchor
-            grow_h = 2 if 0.0 < ax < 1.0 else (0 if ax >= 1.0 else 1)
-            grow_v = 2 if 0.0 < ay < 1.0 else (1 if ay >= 1.0 else 0)
-            # Note: Cocos ay=1.0 (top-anchor, Y-up) → in Godot Y-down this is the
-            # TOP edge → label should grow DOWNWARD = GROW_DIRECTION_END (1).
-            #       Cocos ay=0.0 (bottom-anchor) → Godot bottom → grow UP = BEGIN (0).
-            if grow_h != 2:
-                lines.append(f"grow_horizontal = {grow_h}")
-            if grow_v != 2:
-                lines.append(f"grow_vertical = {grow_v}")
-            if grow_h == 2:
-                lines.append("grow_horizontal = 2")
-            if grow_v == 2:
-                lines.append("grow_vertical = 2")
+        # Grow direction from the CSD anchor point, so a label whose text needs more room than its rect (an auto-size
+        # label, or a custom-size one whose font line height exceeds the box: Godot grows a Control to its minimum
+        # size) expands around its anchor point like Cocos keeps it (mirrors Cocos ratio-based AnchorPoint).
+        # GROW_DIRECTION_BEGIN=0, END=1, BOTH=2
+        ax, ay = node.anchor
+        grow_h = 2 if 0.0 < ax < 1.0 else (0 if ax >= 1.0 else 1)
+        grow_v = 2 if 0.0 < ay < 1.0 else (1 if ay >= 1.0 else 0)
+        # Note: Cocos ay=1.0 (top-anchor, Y-up) -> in Godot Y-down this is the
+        # TOP edge -> label should grow DOWNWARD = GROW_DIRECTION_END (1).
+        #       Cocos ay=0.0 (bottom-anchor) -> Godot bottom -> grow UP = BEGIN (0).
+        # (emitted in this order since the first version: the non-BOTH directions first)
+        for key, val in sorted((("grow_horizontal", grow_h), ("grow_vertical", grow_v)), key=lambda kv: kv[1] == 2):
+            lines.append(f"{key} = {val}")
 
         # LabelSettings sub-resource
         font_id = None
@@ -788,7 +782,9 @@ class TSCNConverter:
     def _emit_button_scale9(self, lines: list[str], node: CSDNode):
         """Emit Button properties for Scale9 buttons with StyleBoxTexture 9-patch."""
         props = node.properties
-        margins = scale9_margins(node)
+        # clamped to the size like a NinePatchRect: a StyleBoxTexture's margins are the Button's minimum size, larger
+        # margins grew the button past its Cocos size (Cocos squeezes the cap insets instead)
+        margins = clamp_nine_patch_margins(scale9_margins(node), node.size[0], node.size[1])
         ml = margins["patch_margin_left"]
         mr = margins["patch_margin_right"]
         mt = margins["patch_margin_top"]
@@ -872,18 +868,31 @@ class TSCNConverter:
 
         if props.get("SelectedState", "False") == "True" or props.get("IsChecked", "False") == "True":
             lines.append("pressed = true")
+        # the theme's check icon can be larger than the Cocos size: grow around the anchor point like a label
+        ax, ay = node.anchor
+        lines.append(f"grow_horizontal = {2 if 0.0 < ax < 1.0 else (0 if ax >= 1.0 else 1)}")
+        lines.append(f"grow_vertical = {2 if 0.0 < ay < 1.0 else (1 if ay >= 1.0 else 0)}")
 
     def _emit_scroll_container(self, lines: list[str], node: CSDNode):
         if node.properties.get("ClipAble") == "True":
             lines.append("clip_contents = true")
 
+        # The scrolling axis is SHOW_NEVER (3): a Cocos ScrollView draws its scroll bar over the content, a visible
+        # Godot bar takes room -> the container's minimum size (content + bar) exceeded the Cocos size and the
+        # ScrollContainer grew by the bar width (its anchor point moved 4 px). Scripts that keep a bar set it.
+        # The other axis is DISABLED (0), unless the inner container is larger than the view on it: a disabled axis
+        # makes the content's size the container's minimum size (the container grew to the inner width); Cocos
+        # keeps the view size and clips -> SHOW_NEVER there too.
         scroll_dir = node.properties.get("ScrollDirectionType", "Vertical")
+        inner = node.properties.get("InnerNodeSize")
+        inner_w = float(inner.get("Width", 0)) if isinstance(inner, dict) else 0.0
+        inner_h = float(inner.get("Height", 0)) if isinstance(inner, dict) else 0.0
         if scroll_dir == "Horizontal":
-            lines.append("horizontal_scroll_mode = 1")
-            lines.append("vertical_scroll_mode = 0")
+            lines.append("horizontal_scroll_mode = 3")
+            lines.append(f"vertical_scroll_mode = {3 if inner_h > node.size[1] + 0.5 else 0}")
         else:
-            lines.append("horizontal_scroll_mode = 0")
-            lines.append("vertical_scroll_mode = 1")
+            lines.append(f"horizontal_scroll_mode = {3 if inner_w > node.size[0] + 0.5 else 0}")
+            lines.append("vertical_scroll_mode = 3")
 
     def _panel_has_background(self, node: CSDNode) -> bool:
         has_combo = node.properties.get("ComboBoxIndex") is not None
@@ -1015,6 +1024,27 @@ def _sanitize_name(name: str) -> str:
     return name.replace("/", "_").replace(".", "_").replace(" ", "_")
 
 
+def _dedupe_sibling_names(node: CSDNode) -> None:
+    """Cocos Studio allows siblings with the same name (Event22Tutorial _imgStep_3 x2, CCFinishAlbumPopup _btnClaim x2).
+    The generated _ccs JS assigns this.<name> once per node, so the LAST one is what the client code holds: it keeps
+    the name, the earlier ones become <name>_dup<k> (k = 1, 2... in document order). layout_diff.gd applies the same
+    rule when it matches the JSON nodes."""
+    groups: dict[str, list[CSDNode]] = {}
+    for c in node.children:
+        groups.setdefault(_sanitize_name(c.name), []).append(c)
+    taken = set(groups)
+    for name, same in groups.items():
+        k = 0
+        for c in same[:-1]:
+            k += 1
+            while f"{name}_dup{k}" in taken:
+                k += 1
+            c.name = f"{name}_dup{k}"
+            taken.add(c.name)
+    for c in node.children:
+        _dedupe_sibling_names(c)
+
+
 def _escape_string(s: str) -> str:
     """Escape string for TSCN format."""
     return s.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n")
@@ -1026,6 +1056,68 @@ def node2d_child_shift(node) -> tuple[float, float]:
     w, h = node.size
     ax, ay = node.anchor
     return (-ax * w, -(1.0 - ay) * h)
+
+
+class SkewCtx:
+    """Descendants of a skewed Control. A Control cannot skew (converter: metadata/skew_rad, a shader skews only the
+    node's own drawing) and keeps the rotation RotationSkewY; Cocos maps the whole subtree through the skew matrix
+    (cocos2d Node transform, y up: x axis (cos -ry, sin -ry) * scaleX, y axis (-sin -rx, cos -rx) * scaleY, around the
+    anchor point). Each descendant gets the Godot (y down) shift that puts its anchor point where Cocos draws it, so
+    the positions match; the descendants' drawing is still not skewed.
+    L = S^-1 R^-1 M S - I (skewed node frame) gives the extra offset of a point q there: L (q - anchor); each node gets
+    L (q - q_parent) on top of what its moved parent already carries."""
+
+    def __init__(self, L, lin, origin, q_parent):
+        self.L, self.lin, self.origin, self.q_parent = L, lin, origin, q_parent
+
+    @staticmethod
+    def of(node):
+        w, h = node.size
+        ax, ay = node.anchor
+        sx, sy = node.scale
+        rx, ry = math.radians(-node.rotation), math.radians(-node.rotation_skew_y)
+        m = ((math.cos(ry), -math.sin(rx)), (math.sin(ry), math.cos(rx)))  # M (columns x axis, y axis)
+        r_inv = ((math.cos(ry), math.sin(ry)), (-math.sin(ry), math.cos(ry)))  # R(ry)^-1
+        a = _mul(r_inv, m)
+        if sx == 0 or sy == 0:
+            a = ((1.0, 0.0), (0.0, 1.0))
+        else:
+            a = ((a[0][0], a[0][1] * sy / sx), (a[1][0] * sx / sy, a[1][1]))  # S^-1 A S
+        L = ((a[0][0] - 1.0, a[0][1]), (a[1][0], a[1][1] - 1.0))
+        return SkewCtx(L, ((1.0, 0.0), (0.0, 1.0)), (0.0, 0.0), (ax * w, ay * h))
+
+    def _q(self, node):
+        px, py = node.position
+        return (self.origin[0] + self.lin[0][0] * px + self.lin[0][1] * py,
+                self.origin[1] + self.lin[1][0] * px + self.lin[1][1] * py)
+
+    def shift(self, node):
+        q = self._q(node)
+        d = (q[0] - self.q_parent[0], q[1] - self.q_parent[1])
+        ex = (self.L[0][0] * d[0] + self.L[0][1] * d[1], self.L[1][0] * d[0] + self.L[1][1] * d[1])
+        det = self.lin[0][0] * self.lin[1][1] - self.lin[0][1] * self.lin[1][0]
+        if abs(det) < 1e-9:
+            return (0.0, 0.0)
+        lx = (self.lin[1][1] * ex[0] - self.lin[0][1] * ex[1]) / det  # back to the parent's frame
+        ly = (-self.lin[1][0] * ex[0] + self.lin[0][0] * ex[1]) / det
+        return (lx, -ly)
+
+    def child(self, node):
+        """context for the children of node (a descendant of the skewed Control)"""
+        q = self._q(node)
+        sx, sy = node.scale
+        r = math.radians(-node.rotation_skew_y)
+        rs = ((math.cos(r) * sx, -math.sin(r) * sy), (math.sin(r) * sx, math.cos(r) * sy))
+        lin = _mul(self.lin, rs)
+        w, h = node.size
+        ax, ay = node.anchor
+        origin = (q[0] - lin[0][0] * ax * w - lin[0][1] * ay * h, q[1] - lin[1][0] * ax * w - lin[1][1] * ay * h)
+        return SkewCtx(self.L, lin, origin, q)
+
+
+def _mul(a, b):
+    return ((a[0][0] * b[0][0] + a[0][1] * b[1][0], a[0][0] * b[0][1] + a[0][1] * b[1][1]),
+            (a[1][0] * b[0][0] + a[1][1] * b[1][0], a[1][0] * b[0][1] + a[1][1] * b[1][1]))
 
 
 _SHIFT_RE = re.compile(r"^(position|offset_left|offset_right|offset_top|offset_bottom) = (.*)$")

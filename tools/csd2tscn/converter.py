@@ -70,6 +70,16 @@ class SubResourceRegistry:
         self._resources.append((sid, "StyleBoxFlat", props))
         return sid
 
+    def add_stylebox_empty(self) -> str:
+        """one StyleBoxEmpty per scene (shared by the buttons that draw nothing)"""
+        if "empty" in self._atlas_cache:
+            return self._atlas_cache["empty"]
+        sid = f"StyleBoxEmpty_{self._next_id}"
+        self._next_id += 1
+        self._resources.append((sid, "StyleBoxEmpty", {}))
+        self._atlas_cache["empty"] = sid
+        return sid
+
     def add_stylebox_texture(self, texture_ref: str,
                              margin_left: int = 0, margin_right: int = 0,
                              margin_top: int = 0, margin_bottom: int = 0) -> str:
@@ -141,6 +151,10 @@ class TSCNConverter:
         self._parent_type = "Control"  # Godot type of the node whose children are being built
         self._parent_shift = (0.0, 0.0)  # origin shift of a Sprite2D / Node2D parent (node2d_child_shift)
         self._skew_ctx = None  # set while building the descendants of a skewed Control (SkewCtx)
+        # the layout is a ccs-parser input (scenes/ccs: a generated _ccs class applies the UserData flags) rather than a
+        # published layout loaded by ccs.load (scenes/content: only the engine's ck.Text fit flags apply); convert_file
+        # sets it from the output path
+        self.ccs_codegen = True
 
     def set_existing_tscn(self, tscn_path: str) -> None:
         """Preserve script from an existing .tscn file."""
@@ -179,6 +193,14 @@ class TSCNConverter:
                 script_ext_id = self.res.register_script(path, uid)
                 self._used_ext_ids.add(script_ext_id)
                 self._node_sections.append(f'script = ExtResource("{script_ext_id}")')
+            # a Node document's root is a cc.Node / ccui.Widget (touch disabled): it takes no taps in Cocos, a Godot
+            # Control defaults to MOUSE_FILTER_STOP and swallowed every tap that reached it (same rule as the other
+            # nodes: only TouchEnable widgets take input)
+            touch = csd.root.properties.get("TouchEnable") == "True"
+            self._node_sections.append(f"mouse_filter = {0 if touch else 2}")
+            ud = _user_data(csd.root)
+            if ud:
+                self._node_sections.append(f'metadata/user_data = "{_escape_string(ud)}"')
             for child in csd.root.children:
                 self._build_node(child, ".", parent_h)
         else:
@@ -231,6 +253,9 @@ class TSCNConverter:
     def _build_node(self, node: CSDNode, parent_path: str,
                     parent_h: float, is_root: bool = False):
         """Build a [node] section for this CSD node."""
+        user_data = _user_data(node)
+        if self.ccs_codegen and not is_root:
+            self._apply_reset_size(node, user_data)
         godot_type = godot_type_for(node)
         node_name = _sanitize_name(node.name)
         skew_ctx = self._skew_ctx
@@ -326,6 +351,12 @@ class TSCNConverter:
         # Common: visibility
         if not node.visible:
             lines.append("visible = false")
+
+        # UserData: kept for the runtime / game code (JS getComponent("ComExtensionData").getCustomProperty(),
+        # DragonBoard _imgAvatar "AVATAR_TYPE_SQUARE", ...) and the ccs-parser flags the runtime applies
+        if user_data:
+            lines.append(f'metadata/user_data = "{_escape_string(user_data)}"')
+            lines.extend(self._user_data_meta(node, user_data, is_root))
 
         # Common: scale + flip
         # Cocos FlipX / FlipY flip the texture inside the node's rect (Sprite / ImageView renderer), never the
@@ -447,6 +478,33 @@ class TSCNConverter:
         self._skew_ctx = prev_ctx
         self._parent_type = prev
         self._parent_shift = prev_shift
+
+    def _apply_reset_size(self, node: CSDNode, user_data: str) -> None:
+        """ccs-parser CCUIImageViewParser.parseCustomAttribute: UserData "ResetSize" (case-sensitive; "resetSize" is no
+        flag) skips parseSize: no content size, no scale9 -> the ImageView takes its texture's size (ignoreSize off with a
+        zero custom size), around its anchor point"""
+        if node.ctype != "ImageViewObjectData" or "ResetSize" not in user_data or "Empty" in user_data:
+            return
+        ts = self._tex_size(node)
+        if not ts or ts[0] <= 0 or ts[1] <= 0:
+            return
+        node.properties["Scale9Enable"] = "False"
+        node.size = (float(ts[0]), float(ts[1]))
+
+    def _user_data_meta(self, node: CSDNode, user_data: str, is_root: bool) -> list[str]:
+        """metadata the runtime acts on for the ccs-parser UserData flags of a _ccs class node"""
+        out = []
+        if not self.ccs_codegen or is_root:
+            return out
+        # BaseParser.parseSize: "FullScreen" (also FullScreenPopup / FullScreenBackground) -> setContentSize(cc.winSize)
+        # (BaseNode._collect, the window size is a runtime value); the class root is never parsed
+        if "FullScreen" in user_data:
+            out.append("metadata/full_screen = true")
+        # CKImageViewParser.parseLimitSize: ck.ImageView "LimitSize" -> setLimitSize(w, h): loadImage fits the image
+        # inside it (UIUtils.fitMin(img, w, h, false))
+        if str(node.properties.get("FrameEvent") or "") == "ck.ImageView" and "LimitSize" in user_data:
+            out.append(f"metadata/limit_size = Vector2({node.size[0]:.5g}, {node.size[1]:.5g})")
+        return out
 
     def _emit_layout(self, lines: list[str], node: CSDNode, parent_h: float,
                      is_root: bool):
@@ -603,9 +661,13 @@ class TSCNConverter:
         self._used_ext_ids.add(rid)
         return f'ExtResource("{rid}")'
 
+    def _no_texture(self, node: CSDNode) -> bool:
+        """ccs-parser BaseParser.getTexturePath: UserData "Empty" (also "EmptyString") -> the image gets no texture"""
+        return self.ccs_codegen and "Empty" in _user_data(node)
+
     def _emit_texture_rect(self, lines: list[str], node: CSDNode):
         fdata = node.properties.get("FileData")
-        if isinstance(fdata, dict) and fdata.get("Type") != "Default":
+        if isinstance(fdata, dict) and fdata.get("Type") != "Default" and not self._no_texture(node):
             ref = self._texture_ref(fdata.get("Path", ""), node)
             if ref:
                 lines.append(f'texture = {ref}')
@@ -614,7 +676,7 @@ class TSCNConverter:
     def _emit_nine_patch(self, lines: list[str], node: CSDNode):
         fdata = node.properties.get("FileData")
         has_texture = False
-        if isinstance(fdata, dict) and fdata.get("Type") != "Default":
+        if isinstance(fdata, dict) and fdata.get("Type") != "Default" and not self._no_texture(node):
             ref = self._texture_ref(fdata.get("Path", ""), node)
             if ref:
                 lines.append(f'texture = {ref}')
@@ -664,6 +726,17 @@ class TSCNConverter:
                 lines.append("metadata/html_wrap = true")
             if props.get("OutlineEnabled") in ("True", True) and "nooutline" not in user_data.lower():
                 lines.append("metadata/html_outline = true")
+        # ck.Text (src/ui/CKText.js): its fit flags re-run on every setString (BaseNode attaches scripts/common/ck_text.gd)
+        ck_fits = []
+        frame_event = str(props.get("FrameEvent") or "")
+        custom_size = props.get("IsCustomSize") in ("True", True)
+        if (frame_event == "ck.Text") if self.ccs_codegen else ("ck.Text" in frame_event):
+            lines.append("metadata/ck_text = true")
+            ck_fits = _ck_text_fits(user_data, self.ccs_codegen, custom_size)
+            if ck_fits:
+                lines.append(f'metadata/ck_fit = "{_escape_string(",".join(ck_fits))}"')
+                if custom_size:
+                    lines.append("metadata/ck_custom_size = true")
 
         # Alignment
         halign = props.get("HorizontalAlignmentType", "")
@@ -681,7 +754,8 @@ class TSCNConverter:
         if props.get("IsCustomSize") == "True":
             lines.append("clip_text = true")
             _font_size_for_wrap = int(props.get("FontSize", 14))
-            if node.size[1] >= _font_size_for_wrap * 2:
+            # fitMultipleLine: the font shrinks until the wrapped text fits the box (Cocos wraps a custom-size text)
+            if node.size[1] >= _font_size_for_wrap * 2 or "multiple" in ck_fits:
                 lines.append("autowrap_mode = 3")
         # Grow direction from the CSD anchor point, so a label whose text needs more room than its rect (an auto-size
         # label, or a custom-size one whose font line height exceeds the box: Godot grows a Control to its minimum
@@ -722,6 +796,12 @@ class TSCNConverter:
             )
             if outline_size <= 0:
                 outline_size = 1
+        # ccs-parser BaseParser.getOutlineColor: UserData "stroke:#RRGGBB[AA][@percent]" (an outline colour with alpha)
+        # wins over OutlineColor
+        if outline_enabled and self.ccs_codegen:
+            rgba = _parse_color_hex(_user_data_value(user_data, "stroke"))
+            if rgba:
+                outline_color = color_to_godot(*rgba)
 
         shadow_enabled = props.get("ShadowEnabled", "False") == "True"
         # Cocos is Y-up (negative Y = below); Godot is Y-down (positive Y = below).
@@ -804,6 +884,9 @@ class TSCNConverter:
             ("DisabledFileData", "disabled"),
         ]
 
+        # a ccui.Button draws only its state images: a state without one shows the normal image (Cocos keeps the normal
+        # renderer), none at all draws nothing -> StyleBoxEmpty instead of Godot's default theme box; no focus frame
+        styles = {}
         for csd_key, godot_state in state_mapping:
             fdata = props.get(csd_key)
             if isinstance(fdata, dict) and fdata.get("Type") != "Default":
@@ -812,17 +895,20 @@ class TSCNConverter:
                     sid = self.sub_res.add_stylebox_texture(
                         ref, ml, mr, mt, mb
                     )
+                    styles[godot_state] = sid
                     lines.append(f'theme_override_styles/{godot_state} = SubResource("{sid}")')
-
-        # Also set hover style = normal to avoid Godot's default hover
-        normal_fdata = props.get("NormalFileData")
-        if isinstance(normal_fdata, dict) and normal_fdata.get("Type") != "Default":
+        fallback = None
+        if "normal" in styles:
+            # hover style = normal to avoid Godot's default hover
+            normal_fdata = props.get("NormalFileData")
             ref = self._texture_ref(normal_fdata.get("Path", ""))
-            if ref:
-                sid = self.sub_res.add_stylebox_texture(
-                    ref, ml, mr, mt, mb
-                )
-                lines.append(f'theme_override_styles/hover = SubResource("{sid}")')
+            fallback = self.sub_res.add_stylebox_texture(ref, ml, mr, mt, mb)
+        for godot_state in ("normal", "pressed", "disabled"):
+            if godot_state not in styles:
+                sid = fallback or self.sub_res.add_stylebox_empty()
+                lines.append(f'theme_override_styles/{godot_state} = SubResource("{sid}")')
+        lines.append(f'theme_override_styles/hover = SubResource("{fallback or self.sub_res.add_stylebox_empty()}")')
+        lines.append(f'theme_override_styles/focus = SubResource("{self.sub_res.add_stylebox_empty()}")')
 
     def _emit_progress_bar(self, lines: list[str], node: CSDNode):
         props = node.properties
@@ -928,8 +1014,9 @@ class TSCNConverter:
         elif isinstance(node.properties.get("FirstColor"), dict) and bg_alpha > 0:
             color_info = node.properties.get("FirstColor")
 
-        if not has_combo:
+        if not has_combo or (self.ccs_codegen and "IgnoreFill" in _user_data(node)):
             # Panels without ComboBoxIndex in Cocos should not receive a filled background in Godot.
+            # ccs-parser BaseParser.parseLayoutBgr: UserData "IgnoreFill" -> no background colour / image
             bg_color = "Color(1, 1, 1, 0)"
         elif color_info is not None:
             bg_color = color_to_godot(
@@ -949,7 +1036,7 @@ class TSCNConverter:
 
     def _emit_sprite(self, lines: list[str], node: CSDNode):
         fdata = node.properties.get("FileData")
-        if isinstance(fdata, dict) and fdata.get("Type") != "Default":
+        if isinstance(fdata, dict) and fdata.get("Type") != "Default" and not self._no_texture(node):
             ref = self._texture_ref(fdata.get("Path", ""), node)
             if ref:
                 lines.append(f'texture = {ref}')
@@ -1143,6 +1230,69 @@ def _shift_layout_line(line: str, sx: float, sy: float) -> str:
         return f"position = Vector2({float(vm.group(1)) + sx:.5g}, {float(vm.group(2)) + sy:.5g})"
     d = sx if key in ("offset_left", "offset_right") else sy
     return f"{key} = {float(val) + d:.5g}"
+
+
+def _user_data(node) -> str:
+    v = node.properties.get("UserData")
+    return v if isinstance(v, str) else ""
+
+
+def _user_data_value(user_data: str, key: str) -> str:
+    """BaseParser.getUserDataValue: the value of a "key:value" token of the comma-separated UserData ("" when absent)"""
+    for token in user_data.split(","):
+        token = token.strip()
+        if token.lower().startswith(key.lower() + ":"):
+            return token[len(key) + 1:].strip()
+    return ""
+
+
+def _parse_color_hex(value: str):
+    """ParserUtils.parseColorHex: #RRGGBB / #RRGGBBAA / #RRGGBB@<opacity %> -> (r, g, b, a), None when invalid"""
+    s = (value or "").strip()
+    if not s:
+        return None
+    alpha_pct = None
+    if "@" in s:
+        s, pct = s.split("@", 1)
+        m = re.match(r"\s*([-+]?\d*\.?\d+)", pct)
+        if not m:
+            return None
+        alpha_pct = max(0.0, min(100.0, float(m.group(1))))
+        s = s.strip()
+    if s.startswith("#"):
+        s = s[1:]
+    if not re.fullmatch(r"[0-9a-fA-F]+", s) or len(s) not in (6, 8):
+        return None
+    r, g, b = int(s[0:2], 16), int(s[2:4], 16), int(s[4:6], 16)
+    a = int(s[6:8], 16) if len(s) == 8 else 255
+    if alpha_pct is not None:
+        a = int(alpha_pct * 255 / 100 + 0.5)  # Math.round
+    return (r, g, b, a)
+
+
+def _ck_text_fits(user_data: str, ccs_codegen: bool, custom_size: bool) -> list[str]:
+    """ck.Text auto-fits from UserData.
+    ccs-parser CKTextParser.parseFitCustomSize: the first of fitSingleLine / fitMultipleLine / fitTextWidth[:N] /
+    ellipsis[:str]. Published layouts (timelineParser-2.x initText): fitSingleLine and / or fitMultipleLine.
+    The single / multiple / ellipsis fits work on the custom size (ck.Text __customSize: an auto-size text has none, the
+    JS warns and skips), so they are kept for custom-size texts only."""
+    if not user_data:
+        return []
+    if not ccs_codegen:
+        fits = [f for f, flag in (("single", "fitSingleLine"), ("multiple", "fitMultipleLine")) if flag in user_data]
+        return fits if custom_size else []
+    if "fitSingleLine" in user_data:
+        return ["single"] if custom_size else []
+    if "fitMultipleLine" in user_data:
+        return ["multiple"] if custom_size else []
+    if "fitTextWidth" in user_data:
+        m = re.search(r"fitTextWidth:(\d+)", user_data)
+        return [f"width:{m.group(1) if m else -1}"]
+    if "ellipsis" in user_data:
+        m = re.search(r"ellipsis:(.*?)(?:,|$)", user_data)
+        val = m.group(1).strip().strip("\"'") if m else ""
+        return [f"ellipsis:{val}" if val else "ellipsis"] if custom_size else []
+    return []
 
 
 def _is_local_texture(node) -> bool:

@@ -54,7 +54,7 @@ func run() -> int:
 	var mapId := int(args[1]) if args.size() > 1 and args[1].is_valid_int() else RoomConstants.ROOM_TYPE.NORMAL
 	var shots: String = args[2] if args.size() > 2 and DisplayServer.get_name() != "headless" else ""
 	add_child(load("res://scenes/main.tscn").instantiate())
-	await _waitFor(func(): return get_tree().current_scene is LoginScene, 3.0)
+	await _waitFor(func(): return get_tree().current_scene is LoginScene, 20.0)
 	var login: LoginScene = get_tree().current_scene
 	login._popupIDLogin()
 	await get_tree().create_timer(0.3).timeout

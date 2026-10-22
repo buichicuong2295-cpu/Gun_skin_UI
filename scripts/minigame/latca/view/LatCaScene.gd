@@ -136,6 +136,9 @@ func _process(_dt: float) -> void:
 
 
 func _layout() -> void:
+	if btnExit:  # cc.winSize.width * 0.07 (known once in the tree)
+		btnExit.offset_left = GameUtils.getWinSize(self).x * 0.07 - btnExit.pivot_offset.x
+		btnExit.offset_right = btnExit.offset_left + btnExit.size.x
 	var r := _root()
 	guiLatCaTimer.position = _rp(Vector2(r.size.x * 0.5, r.size.y * 0.37))
 	var lp: Control = ui("layoutPlayers")

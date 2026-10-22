@@ -15,7 +15,7 @@ var _listQuestTop := 0.0  # the list's offset_top (the layout's; its bottom stay
 var _scroll: ScrollList = null
 var _countdown: GuildQuestUi.Countdown = null
 var _hint: ItemHintDelegate = null
-var _couponRewardItem = null  # GuildQuestUi.CouponRewardItem
+var _couponRewardItem: OfferCouponRewardItem = null
 var _hasCouponInfo := false
 
 
@@ -40,10 +40,6 @@ static func sendClientLog(popupName: String) -> void:
 
 
 ## the converted layout of this popup (GuildQuestContributePopup has its own)
-func _layoutName() -> String:
-	return "GuildQuestPopup"
-
-
 func _layoutPath() -> String:
 	return Ccs.GuildQuestPopup
 
@@ -51,7 +47,6 @@ func _layoutPath() -> String:
 func _init() -> void:
 	super()
 	syncAllChild(_layoutPath())
-	GuildQuestUi.applyTextures(self, _layoutName())
 	_initUI()
 
 
@@ -84,7 +79,32 @@ func _initUI() -> void:
 	_hint = ItemHintDelegate.new(ui("_layoutPopup"), 10)
 	# the coupon info is built on demand in JS (createLayoutCouponInfo)
 	ui("_layoutCouponInfo").visible = false
-	_couponRewardItem = GuildQuestUi.CouponRewardItem.create(ui("_couponRewardItem"))
+	_couponRewardItem = _replaceWithCouponItem(ui("_couponRewardItem"))
+
+
+## the _ccs ctor's `new OfferCouponRewardItem()` at the layout's _couponRewardItem: the converted layout holds a
+## nested copy of the item's layout there, replaced by the real widget (same name, place and draw order)
+func _replaceWithCouponItem(placeholder: Control) -> OfferCouponRewardItem:
+	var item := OfferCouponRewardItem.create()
+	var parent := placeholder.get_parent()
+	for side in [SIDE_LEFT, SIDE_TOP, SIDE_RIGHT, SIDE_BOTTOM]:
+		item.set_anchor(side, placeholder.get_anchor(side), true)
+	for side in [SIDE_LEFT, SIDE_TOP, SIDE_RIGHT, SIDE_BOTTOM]:
+		item.set_offset(side, placeholder.get_offset(side))
+	item.scale = placeholder.scale
+	item.visible = placeholder.visible
+	item.mouse_filter = placeholder.mouse_filter
+	parent.add_child(item)
+	parent.move_child(item, placeholder.get_index())
+	for k in _nodes.keys():  # the nested copy's nodes go with it
+		var n: Node = _nodes[k]
+		if n == placeholder or placeholder.is_ancestor_of(n):
+			_nodes.erase(k)
+	parent.remove_child(placeholder)
+	placeholder.queue_free()
+	item.name = placeholder.name
+	_nodes[String(item.name)] = item
+	return item
 
 
 func setData(questData: GuildQuestData) -> void:

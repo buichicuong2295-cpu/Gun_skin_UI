@@ -1,12 +1,12 @@
 [gd_scene load_steps=11 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_progress_bar_rectangle.png.tres" id="1594"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_progress_bar_arrow.png.tres" id="1595"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_icon_torch.png.tres" id="1597"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_progress_bar.png.tres" id="1623"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_progress_bar_full.png.tres" id="1624"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_progress_bar_circle.png.tres" id="1625"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_progress_bar_rectangle.png.tres" id="1603"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_progress_bar_arrow.png.tres" id="1604"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_icon_torch.png.tres" id="1606"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_progress_bar.png.tres" id="1632"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_progress_bar_full.png.tres" id="1633"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_progress_bar_circle.png.tres" id="1634"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -29,6 +29,8 @@ outline_color = Color(0.35294, 0.27451, 0.12157, 1)
 offset_right = 0
 
 offset_bottom = 0
+
+mouse_filter = 2
 
 [node name="_pnlBackground" type="Panel" parent="."]
 anchor_left = 0
@@ -53,7 +55,7 @@ offset_right = 385.301
 offset_top = -53.05
 offset_bottom = -6.05
 pivot_offset = Vector2(0.0, 23.5)
-texture = ExtResource("1623")
+texture = ExtResource("1632")
 patch_margin_left = 44
 patch_margin_right = 44
 patch_margin_top = 15
@@ -70,7 +72,7 @@ offset_right = 343.64
 offset_top = -14.5
 offset_bottom = 14.5
 pivot_offset = Vector2(0.0, 14.5)
-texture = ExtResource("1624")
+texture = ExtResource("1633")
 patch_margin_left = 39
 patch_margin_right = 39
 patch_margin_top = 9
@@ -88,7 +90,7 @@ offset_right = 34.5
 offset_top = -34.5
 offset_bottom = 34.5
 pivot_offset = Vector2(34.5, 34.5)
-texture = ExtResource("1625")
+texture = ExtResource("1634")
 expand_mode = 1
 mouse_filter = 2
 
@@ -102,7 +104,7 @@ offset_right = 34
 offset_top = -48.5
 offset_bottom = 48.5
 pivot_offset = Vector2(34.0, 48.5)
-texture = ExtResource("1597")
+texture = ExtResource("1606")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.7, 0.7)
@@ -136,7 +138,7 @@ offset_right = 68
 offset_top = -27
 offset_bottom = 27
 pivot_offset = Vector2(68.0, 27.0)
-texture = ExtResource("1594")
+texture = ExtResource("1603")
 expand_mode = 1
 mouse_filter = 2
 
@@ -150,7 +152,7 @@ offset_right = 12
 offset_top = -14
 offset_bottom = 14
 pivot_offset = Vector2(12.0, 14.0)
-texture = ExtResource("1595")
+texture = ExtResource("1604")
 expand_mode = 1
 mouse_filter = 2
 

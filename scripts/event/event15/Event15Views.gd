@@ -66,7 +66,7 @@ class NodePay extends NodePayBehavior:
 			if pack:
 				var btn := _addBtn(pack.fishyBankPackId, pack.price, i)
 				btn.setLocalPaymentInfo(pack)
-		if _node.get_meta(&"_tw", null) is Tween:
+		if _node.has_meta(&"_tw") and _node.get_meta(&"_tw") is Tween:  # (get_meta with a null default still errors)
 			(_node.get_meta(&"_tw") as Tween).kill()
 		EventUiUtils.setX(_node, _layout.size.x * 0.5)
 		_doLayout(currentPackId)

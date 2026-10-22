@@ -3,9 +3,9 @@
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_green.png.tres" id="1"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-contribute/ribbon.png.tres" id="1982"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-1-vn/ChucMung_9.png.tres" id="1983"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-quest/frame_congrat_1.png.tres" id="1984"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-contribute/ribbon.png.tres" id="1991"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-1-vn/ChucMung_9.png.tres" id="1992"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-quest/frame_congrat_1.png.tres" id="1993"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -55,7 +55,7 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(207.0, 97.99165)
-texture = ExtResource("1982")
+texture = ExtResource("1991")
 patch_margin_left = 21
 patch_margin_right = 21
 patch_margin_top = 21
@@ -72,7 +72,7 @@ offset_right = 151.5
 offset_top = -30
 offset_bottom = 30
 pivot_offset = Vector2(151.5, 30.0)
-texture = ExtResource("1983")
+texture = ExtResource("1992")
 expand_mode = 1
 mouse_filter = 2
 
@@ -99,7 +99,7 @@ offset_right = 257.5
 offset_top = -125.5
 offset_bottom = 125.5
 pivot_offset = Vector2(257.5, 125.5)
-texture = ExtResource("1984")
+texture = ExtResource("1993")
 expand_mode = 1
 mouse_filter = 2
 
@@ -115,12 +115,14 @@ offset_bottom = 17.5
 pivot_offset = Vector2(118.0, 17.5)
 text = "txt_you_received_rewards"
 metadata/localize_key = true
+metadata/ck_text = true
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
+metadata/user_data = "localize2"
 
 [node name="_nodeReward" type="Control" parent="_layoutRoot/_layoutReward"]
 anchor_left = 0.5
@@ -173,6 +175,9 @@ offset_bottom = 32.5
 pivot_offset = Vector2(89.55545, 32.5)
 text = "txt_claim"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -180,3 +185,4 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_5")
 mouse_filter = 2
+metadata/user_data = "localize2,fitSingleLine"

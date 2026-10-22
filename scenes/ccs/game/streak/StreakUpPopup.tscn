@@ -1,7 +1,7 @@
 [gd_scene load_steps=11 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/streak/streak/icon_calendar.png.tres" id="3175"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/streak/streak/icon_calendar.png.tres" id="3186"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -153,6 +153,7 @@ offset_right = 0
 offset_top = -352.823
 offset_bottom = -352.823
 mouse_filter = 2
+metadata/user_data = "{\"atlas\": \"res.spine.streak.character\"}"
 
 [node name="_nodeStreakNumber" type="Control" parent="_layoutPopup"]
 anchor_left = 0.5
@@ -175,7 +176,7 @@ offset_right = 68
 offset_top = -56.5
 offset_bottom = 56.5
 pivot_offset = Vector2(68.0, 56.5)
-texture = ExtResource("3175")
+texture = ExtResource("3186")
 patch_margin_left = 61
 patch_margin_right = 60
 patch_margin_top = 37
@@ -218,12 +219,16 @@ offset_right = 49.79
 offset_top = -43
 offset_bottom = 43
 pivot_offset = Vector2(49.79, 43.0)
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 clip_text = true
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
+metadata/user_data = "Empty,fitSingleLine"
 
 [node name="_txtStreakNumberNext" type="Label" parent="_layoutPopup/_nodeStreakNumber/_pnlStreakNumber/_nodeStreakNumAnim"]
 anchor_left = 0
@@ -235,6 +240,9 @@ offset_right = 39.066
 offset_top = -130.34
 offset_bottom = -44.344
 pivot_offset = Vector2(49.79055, 43.0)
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 clip_text = true
 grow_horizontal = 2
@@ -242,6 +250,7 @@ grow_vertical = 2
 label_settings = SubResource("LabelSettings_4")
 modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
+metadata/user_data = "Empty,fitSingleLine"
 
 [node name="_txtStreakNumberNext1" type="Label" parent="_layoutPopup/_nodeStreakNumber/_pnlStreakNumber/_nodeStreakNumAnim"]
 anchor_left = 0
@@ -253,12 +262,16 @@ offset_right = 39.066
 offset_top = -130.34
 offset_bottom = -44.344
 pivot_offset = Vector2(49.79055, 43.0)
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 clip_text = true
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_5")
 mouse_filter = 2
+metadata/user_data = "Empty,fitSingleLine"
 
 [node name="_txtTapToClose" type="Label" parent="."]
 anchor_left = 0.5
@@ -272,12 +285,14 @@ offset_bottom = 21
 pivot_offset = Vector2(92.5, 21.0)
 text = "txt_touch_to_close"
 metadata/localize_key = true
+metadata/ck_text = true
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_6")
 mouse_filter = 2
+metadata/user_data = "localize2"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {

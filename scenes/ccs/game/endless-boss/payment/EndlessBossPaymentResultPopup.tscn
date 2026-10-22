@@ -139,6 +139,9 @@ offset_right = 64.7491
 offset_top = -22
 offset_bottom = 22
 pivot_offset = Vector2(64.7491, 22.0)
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -146,6 +149,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
+metadata/user_data = "fitSingleLine,EmptyString"
 
 [node name="_layoutTop" type="Panel" parent="_root"]
 anchor_left = 0
@@ -214,10 +218,12 @@ offset_bottom = -10.39
 pivot_offset = Vector2(131.0, 18.0)
 text = "txt_you_received_rewards"
 metadata/localize_key = true
+metadata/ck_text = true
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_5")
 mouse_filter = 2
+metadata/user_data = "localize2"
 
 [node name="_layoutInner" type="Panel" parent="_root"]
 anchor_left = 0
@@ -231,6 +237,7 @@ offset_bottom = 202.5
 pivot_offset = Vector2(250.5, 202.5)
 theme_override_styles/panel = SubResource("StyleBoxFlat_6")
 mouse_filter = 2
+metadata/user_data = "IgnoreFill"
 
 [node name="_gridRewards" type="Panel" parent="_root/_layoutInner"]
 anchor_left = 0
@@ -244,6 +251,7 @@ offset_bottom = -73
 pivot_offset = Vector2(250.5, 150.0)
 theme_override_styles/panel = SubResource("StyleBoxFlat_7")
 mouse_filter = 2
+metadata/user_data = "IgnoreFill"
 
 [node name="_layoutShare" type="Panel" parent="_root"]
 anchor_left = 0
@@ -284,6 +292,9 @@ offset_bottom = 22.7964
 pivot_offset = Vector2(81.07, 22.79635)
 text = "text_share"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -291,3 +302,4 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_9")
 mouse_filter = 2
+metadata/user_data = "fitSingleLine;localize"

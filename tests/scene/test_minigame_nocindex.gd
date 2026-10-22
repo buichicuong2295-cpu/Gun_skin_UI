@@ -154,6 +154,7 @@ func run() -> int:
 		_check("tab " + pair[1], scene.get(pair[1]).visible)
 		await _shot(pair[2])
 	_testFundingPay(scene)
+	await _testRankingCheat(scene)
 	scene._switchTab(T.MARKET)
 	await _wait(0.5)
 	await _testOffer(scene)
@@ -395,6 +396,36 @@ func _testOffer(scene) -> void:
 	nm.onOfferResponse({placement = "nocindex", offers = []})
 	_check("funding offer panel hidden without an offer", not (fund.ui("_panelOffer") as Control).visible)
 	scene._switchTab(T.MARKET)
+	await _wait(0.5)
+
+
+## the ranking tab's dev cheat (btnTool, non-live): NocIndexRankingCheat sends NOCINDEXRANKADD / NOCINDEXRANKFINISH
+func _testRankingCheat(scene) -> void:
+	var T := NocIndexConstants.Tab
+	scene._switchTab(T.RANKING)
+	await _wait(0.5)
+	var rt: NocIndexRankingTab = scene._ranking
+	var sent: Array = CheatModule.getInstance().getHandler().sentCommands
+	_check("ranking cheat: btnTool shown (not live)", (rt.ui("btnTool") as Control).visible
+		and (rt.ui("lbTool") as Label).text == "Cheat")
+	rt._onTools()
+	await _wait(0.6)
+	var pc = PopupManager.getParentForPopup().get_node_or_null("NocIndexRankingCheat")
+	_check("ranking cheat: popup shown", pc is NocIndexRankingCheat and (pc.ui("_txtSendEnd") as Label).text == "Kết thúc")
+	if not pc is NocIndexRankingCheat:
+		return
+	pc._editAdd.text = "abc"
+	pc._onAdd()
+	_check("ranking cheat: junk score -> 100", sent.back() == "NOCINDEXRANKADD;100")
+	pc._editAdd.text = "250"
+	pc._onAdd100()
+	# (sentCommands keeps the last 20) the 110 adds end with the suffix 109
+	_check("ranking cheat: +100 bot = 110 distinct adds", sent.back() == "NOCINDEXRANKADD;250;109"
+		and sent[sent.size() - 2] == "NOCINDEXRANKADD;250;108")
+	await _shot("noc_4b_ranking_cheat")
+	pc._editEnd.text = "30"
+	pc._onEnd()
+	_check("ranking cheat: finish", sent.back() == "NOCINDEXRANKFINISH;30")
 	await _wait(0.5)
 
 

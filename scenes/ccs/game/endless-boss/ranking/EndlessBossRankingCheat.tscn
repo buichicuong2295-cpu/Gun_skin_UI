@@ -1,8 +1,8 @@
-[gd_scene load_steps=21 format=3]
+[gd_scene load_steps=22 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_close.png.tres" id="69"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/box_chat.png.tres" id="700"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/box_chat.png.tres" id="710"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -79,6 +79,8 @@ texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_18"]
+
 [node name="Layer" type="Control"]
 offset_right = 640
 offset_bottom = 1136
@@ -107,7 +109,7 @@ offset_right = 244.581
 offset_top = -172.854
 offset_bottom = 172.854
 pivot_offset = Vector2(244.58125, 172.8538)
-texture = ExtResource("700")
+texture = ExtResource("710")
 patch_margin_left = 50
 patch_margin_right = 50
 patch_margin_top = 30
@@ -124,7 +126,7 @@ offset_right = 244.581
 offset_top = -172.854
 offset_bottom = 172.854
 pivot_offset = Vector2(244.58125, 172.8538)
-texture = ExtResource("700")
+texture = ExtResource("710")
 patch_margin_left = 50
 patch_margin_right = 50
 patch_margin_top = 30
@@ -330,5 +332,6 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_14")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_15")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_16")
 theme_override_styles/hover = SubResource("StyleBoxTexture_17")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_18")
 mouse_filter = 0
 scale = Vector2(0.7, 0.7)

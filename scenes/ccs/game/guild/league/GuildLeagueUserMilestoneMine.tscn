@@ -1,8 +1,8 @@
 [gd_scene load_steps=6 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-3/guild-league/Box_Rank_2.png.tres" id="2113"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-3/guild-league/Slot_Current_User.png.tres" id="2125"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-3/guild-league/Box_Rank_2.png.tres" id="2123"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-3/guild-league/Slot_Current_User.png.tres" id="2135"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
 font = ExtResource("9")
@@ -21,6 +21,8 @@ offset_right = 0
 
 offset_bottom = 0
 
+mouse_filter = 2
+
 [node name="_imgMilestone" type="TextureRect" parent="."]
 anchor_left = 0
 anchor_right = 0
@@ -31,7 +33,7 @@ offset_right = 296.5
 offset_top = -112
 offset_bottom = 18
 pivot_offset = Vector2(296.5, 130.0)
-texture = ExtResource("2125")
+texture = ExtResource("2135")
 expand_mode = 1
 mouse_filter = 2
 
@@ -45,7 +47,7 @@ offset_right = 32.5
 offset_top = -32
 offset_bottom = 32
 pivot_offset = Vector2(32.5, 32.0)
-texture = ExtResource("2113")
+texture = ExtResource("2123")
 expand_mode = 1
 mouse_filter = 2
 

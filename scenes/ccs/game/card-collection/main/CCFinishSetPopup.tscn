@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=3]
+[gd_scene load_steps=23 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_green.png.tres" id="1"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
@@ -39,14 +39,16 @@ texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
-[sub_resource type="LabelSettings" id="LabelSettings_5"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_6"]
 font = ExtResource("9")
 font_size = 36
 font_color = Color(0.99608, 1, 0.61961, 1)
 outline_size = 6
 outline_color = Color(0.078431, 0.078431, 0.59216, 1)
 
-[sub_resource type="LabelSettings" id="LabelSettings_6"]
+[sub_resource type="LabelSettings" id="LabelSettings_7"]
 font = ExtResource("9")
 font_size = 30
 outline_size = 1
@@ -55,17 +57,10 @@ shadow_size = 1
 shadow_color = Color(0, 0.50196, 0, 1)
 shadow_offset = Vector2(0.0, 1.0)
 
-[sub_resource type="LabelSettings" id="LabelSettings_7"]
+[sub_resource type="LabelSettings" id="LabelSettings_8"]
 font = ExtResource("9")
 font_size = 24
 font_color = Color(0.4, 0.3451, 0.7098, 1)
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8"]
-texture = ExtResource("239")
-texture_margin_left = 15.0
-texture_margin_right = 15.0
-texture_margin_top = 11.0
-texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_9"]
 texture = ExtResource("239")
@@ -82,6 +77,13 @@ texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_11"]
+texture = ExtResource("239")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_12"]
 texture = ExtResource("239")
 texture_margin_left = 15.0
 texture_margin_right = 15.0
@@ -124,6 +126,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_1")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_2")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_3")
 theme_override_styles/hover = SubResource("StyleBoxTexture_4")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_5")
 mouse_filter = 0
 visible = false
 
@@ -171,8 +174,9 @@ horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_5")
+label_settings = SubResource("LabelSettings_6")
 mouse_filter = 2
+metadata/user_data = "localize"
 
 [node name="_imgContainer" type="NinePatchRect" parent="_imgPopup"]
 anchor_left = 0.5
@@ -262,8 +266,9 @@ horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_6")
+label_settings = SubResource("LabelSettings_7")
 mouse_filter = 2
+metadata/user_data = "localize"
 
 [node name="_txtNote" type="Label" parent="_imgPopup"]
 anchor_left = 0.5
@@ -281,8 +286,9 @@ horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_7")
+label_settings = SubResource("LabelSettings_8")
 mouse_filter = 2
+metadata/user_data = "localize"
 
 [node name="_btnInventory" type="Button" parent="."]
 anchor_left = 0.9168
@@ -294,8 +300,9 @@ offset_right = 45.5
 offset_top = -45.5
 offset_bottom = 45.5
 pivot_offset = Vector2(45.5, 45.5)
-theme_override_styles/normal = SubResource("StyleBoxTexture_8")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_9")
-theme_override_styles/disabled = SubResource("StyleBoxTexture_10")
-theme_override_styles/hover = SubResource("StyleBoxTexture_11")
+theme_override_styles/normal = SubResource("StyleBoxTexture_9")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_10")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_11")
+theme_override_styles/hover = SubResource("StyleBoxTexture_12")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_5")
 mouse_filter = 0

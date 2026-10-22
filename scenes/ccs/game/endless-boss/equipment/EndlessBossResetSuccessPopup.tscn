@@ -1,8 +1,8 @@
 [gd_scene load_steps=9 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/reset/title.png.tres" id="531"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/reset/frame.png.tres" id="532"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/reset/title.png.tres" id="541"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/reset/frame.png.tres" id="542"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(0, 0, 0, 0.69804)
@@ -65,7 +65,7 @@ offset_right = 621
 offset_top = -58
 offset_bottom = -0
 pivot_offset = Vector2(0.0, 58.0)
-texture = ExtResource("531")
+texture = ExtResource("541")
 expand_mode = 1
 mouse_filter = 2
 
@@ -81,11 +81,14 @@ offset_bottom = 23
 pivot_offset = Vector2(0.0, 23.0)
 text = "txt_reset_gear_success"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "width:360"
 vertical_alignment = 1
 grow_horizontal = 1
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
+metadata/user_data = "localize2,fitTextWidth:360"
 
 [node name="_imgPopup" type="TextureRect" parent="_root"]
 anchor_left = 0.5
@@ -97,7 +100,7 @@ offset_right = 320
 offset_top = -105.5
 offset_bottom = 105.5
 pivot_offset = Vector2(320.0, 105.5)
-texture = ExtResource("532")
+texture = ExtResource("542")
 expand_mode = 1
 mouse_filter = 2
 
@@ -126,9 +129,12 @@ offset_bottom = -203.5
 pivot_offset = Vector2(116.0, 33.0)
 text = "txt_tap_anywhere_to_close"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "width:350"
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_vertical = 0
 grow_horizontal = 2
 label_settings = SubResource("LabelSettings_5")
 mouse_filter = 2
+metadata/user_data = "localize2,fitTextWidth:350"

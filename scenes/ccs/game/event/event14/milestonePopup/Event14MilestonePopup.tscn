@@ -1,13 +1,13 @@
-[gd_scene load_steps=17 format=3]
+[gd_scene load_steps=18 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_close.png.tres" id="20"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event14/e14_progress_bar_bgr_2.png.tres" id="778"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event14/e14_progress_bar _2.png.tres" id="779"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/callout_01.png.tres" id="782"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event14/event14_popup_Board.png.tres" id="783"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event14/event14_line.png.tres" id="784"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/event/event14/milestonePopup/Event14MilestoneFinalWidget.tscn" id="785"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event14/e14_progress_bar_bgr_2.png.tres" id="787"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event14/e14_progress_bar _2.png.tres" id="788"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/callout_01.png.tres" id="791"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event14/event14_popup_Board.png.tres" id="792"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event14/event14_line.png.tres" id="793"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/event/event14/milestonePopup/Event14MilestoneFinalWidget.tscn" id="794"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(0, 0, 0, 0.23137)
@@ -52,6 +52,8 @@ texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_9"]
+
 [node name="Layer" type="Control"]
 offset_right = 640
 offset_bottom = 1136
@@ -80,7 +82,7 @@ offset_right = 265.5
 offset_top = -481.5
 offset_bottom = 481.5
 pivot_offset = Vector2(265.5, 481.5)
-texture = ExtResource("783")
+texture = ExtResource("792")
 expand_mode = 1
 mouse_filter = 0
 
@@ -112,7 +114,7 @@ offset_right = 80
 offset_top = -20
 offset_bottom = 20
 pivot_offset = Vector2(0.0, 20.0)
-texture = ExtResource("782")
+texture = ExtResource("791")
 expand_mode = 1
 mouse_filter = 2
 
@@ -144,7 +146,7 @@ offset_right = 16.5
 offset_top = -777.008
 offset_bottom = -0
 pivot_offset = Vector2(16.5, 777.0078)
-texture = ExtResource("778")
+texture = ExtResource("787")
 patch_margin_left = 11
 patch_margin_right = 11
 patch_margin_top = 48
@@ -161,7 +163,7 @@ offset_right = 9.5
 offset_top = -904
 offset_bottom = -4
 pivot_offset = Vector2(9.5, 900.0)
-texture = ExtResource("779")
+texture = ExtResource("788")
 patch_margin_left = 6
 patch_margin_right = 6
 patch_margin_top = 11
@@ -204,11 +206,11 @@ offset_right = 215
 offset_top = -6
 offset_bottom = 4
 pivot_offset = Vector2(215.0, 10.0)
-texture = ExtResource("784")
+texture = ExtResource("793")
 expand_mode = 1
 mouse_filter = 2
 
-[node name="_finalMilestone" parent="_layout/_imgBgr/_imgBgrTop" instance=ExtResource("785")]
+[node name="_finalMilestone" parent="_layout/_imgBgr/_imgBgrTop" instance=ExtResource("794")]
 anchor_left = 0.5
 anchor_right = 0.5
 anchor_top = 1
@@ -233,5 +235,6 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_5")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_6")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_7")
 theme_override_styles/hover = SubResource("StyleBoxTexture_8")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_9")
 mouse_filter = 0
 scale = Vector2(0.9, 0.9)

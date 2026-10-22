@@ -14,6 +14,8 @@ def convert_file(input_path: Path, output_path: Path, registry: ResourceRegistry
                   design_height: float = 1136.0) -> int:
     csd = parse_layout(str(input_path))
     converter = TSCNConverter(registry, design_height=design_height)
+    # scenes/content/*: published layouts the client loads with ccs.load (no ccs-parser UserData rules)
+    converter.ccs_codegen = "scenes/content" not in Path(output_path).as_posix()
     # Preserve script attachment from existing .tscn if present
     if output_path.exists():
         converter.set_existing_tscn(str(output_path))

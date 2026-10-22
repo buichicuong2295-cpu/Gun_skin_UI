@@ -2,11 +2,11 @@
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_orange.png.tres" id="47"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/freemode/free_item_trial_popup.png.tres" id="1927"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_close_4.png.tres" id="1928"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/freemode/free_item_trial_line.png.tres" id="1929"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/freemode/ui/FreeItemTrialOptionNode.tscn" id="1930"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_orange_disabled.png.tres" id="1931"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/freemode/free_item_trial_popup.png.tres" id="1936"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_close_4.png.tres" id="1937"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/freemode/free_item_trial_line.png.tres" id="1938"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/freemode/ui/FreeItemTrialOptionNode.tscn" id="1939"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_orange_disabled.png.tres" id="1940"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
 font = ExtResource("9")
@@ -47,7 +47,7 @@ offset_right = 295
 offset_top = -358.5
 offset_bottom = 358.5
 pivot_offset = Vector2(295.0, 358.5)
-texture = ExtResource("1927")
+texture = ExtResource("1936")
 expand_mode = 1
 mouse_filter = 2
 
@@ -80,9 +80,9 @@ offset_right = 564
 offset_top = -641
 offset_bottom = -579
 pivot_offset = Vector2(29.0, 31.0)
-texture_normal = ExtResource("1928")
-texture_pressed = ExtResource("1928")
-texture_disabled = ExtResource("1928")
+texture_normal = ExtResource("1937")
+texture_pressed = ExtResource("1937")
+texture_disabled = ExtResource("1937")
 ignore_texture_size = true
 stretch_mode = 0
 mouse_filter = 0
@@ -117,7 +117,7 @@ offset_right = 126
 offset_top = -468
 offset_bottom = -458
 pivot_offset = Vector2(45.5, 5.0)
-texture = ExtResource("1929")
+texture = ExtResource("1938")
 expand_mode = 1
 mouse_filter = 2
 
@@ -131,7 +131,7 @@ offset_right = 555
 offset_top = -468
 offset_bottom = -458
 pivot_offset = Vector2(45.5, 5.0)
-texture = ExtResource("1929")
+texture = ExtResource("1938")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(-1, 1)
@@ -156,7 +156,7 @@ grow_vertical = 2
 label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
 
-[node name="_optionLeft" parent="_panel" instance=ExtResource("1930")]
+[node name="_optionLeft" parent="_panel" instance=ExtResource("1939")]
 anchor_left = 0
 anchor_right = 0
 anchor_top = 1
@@ -167,7 +167,7 @@ offset_top = -247
 offset_bottom = -247
 mouse_filter = 2
 
-[node name="_optionRight" parent="_panel" instance=ExtResource("1930")]
+[node name="_optionRight" parent="_panel" instance=ExtResource("1939")]
 anchor_left = 0
 anchor_right = 0
 anchor_top = 1
@@ -190,7 +190,7 @@ offset_bottom = 18.5
 pivot_offset = Vector2(92.0, 38.5)
 texture_normal = ExtResource("47")
 texture_pressed = ExtResource("47")
-texture_disabled = ExtResource("1931")
+texture_disabled = ExtResource("1940")
 ignore_texture_size = true
 stretch_mode = 0
 mouse_filter = 0

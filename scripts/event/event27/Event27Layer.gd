@@ -479,7 +479,7 @@ func checkCollectRewardsDone() -> void:
 	_collectItems = []
 	for chest in _chests:
 		for item in chest.getListItems():
-			var d = item.get_meta(&"itemAttach", null)
+			var d = (item.get_meta(&"itemAttach") if item.has_meta(&"itemAttach") else null)
 			if d:
 				_rewards.append(ItemGiftData.create(d["itemId"], d["amount"]))
 			_collectItems.append(item)

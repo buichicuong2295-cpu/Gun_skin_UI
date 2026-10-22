@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3]
+[gd_scene load_steps=21 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/icons/icon_tokennen.png.tres" id="2"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="3"]
@@ -58,7 +58,9 @@ texture_margin_right = 14.0
 texture_margin_top = 17.0
 texture_margin_bottom = 19.0
 
-[sub_resource type="LabelSettings" id="LabelSettings_9"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_9"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_10"]
 font = ExtResource("3")
 font_size = 23
 font_color = Color(0.38824, 0.24314, 0.12941, 1)
@@ -68,6 +70,8 @@ font_color = Color(0.38824, 0.24314, 0.12941, 1)
 offset_right = 0
 
 offset_bottom = 0
+
+mouse_filter = 2
 
 [node name="_panelContainer" type="Panel" parent="."]
 anchor_left = 0
@@ -102,6 +106,7 @@ grow_vertical = 2
 label_settings = SubResource("LabelSettings_2")
 mouse_filter = 2
 visible = false
+metadata/user_data = "localize"
 
 [node name="_imgBgCandle" type="TextureRect" parent="_panelContainer"]
 anchor_left = 0.01
@@ -143,6 +148,9 @@ offset_top = -25.5
 offset_bottom = 25.5
 pivot_offset = Vector2(80.1591, 25.5)
 text = "1.6M"
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 2
 vertical_alignment = 1
 clip_text = true
@@ -150,6 +158,7 @@ grow_horizontal = 0
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
+metadata/user_data = "fitSingleLine"
 
 [node name="icon_info_1_0" type="Sprite2D" parent="_panelContainer/_imgBgCandle"]
 position = Vector2(32.605, 30.422)
@@ -210,6 +219,7 @@ grow_horizontal = 0
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_4")
 mouse_filter = 2
+metadata/user_data = "fitSingleLine"
 
 [node name="_btnOpen" type="Button" parent="_panelContainer"]
 anchor_left = 0.9342
@@ -225,6 +235,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_5")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_6")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_7")
 theme_override_styles/hover = SubResource("StyleBoxTexture_8")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_9")
 mouse_filter = 0
 
 [node name="_chooseRewards" parent="_panelContainer" instance=ExtResource("89")]
@@ -300,5 +311,6 @@ clip_text = true
 autowrap_mode = 3
 grow_horizontal = 1
 grow_vertical = 1
-label_settings = SubResource("LabelSettings_9")
+label_settings = SubResource("LabelSettings_10")
 mouse_filter = 2
+metadata/user_data = "localize"

@@ -15,7 +15,7 @@ static func showGui() -> GuiSuperModeTutorial:
 	if old is GuiSuperModeTutorial:
 		return old
 	var g := GuiSuperModeTutorial.new()
-	g.z_index = RoomScene.Z_POPUP
+	g.z_index = RoomScene.layerZ(100)  # getCurrScreen().addChild(this, 100): a RoomLayer child
 	parent.add_child(g)
 	g._show()
 	return g

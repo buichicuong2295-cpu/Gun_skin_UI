@@ -2,7 +2,7 @@
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/common_gold.png.tres" id="43"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/wheel/PinballCircleBg.png.tres" id="3342"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/wheel/PinballCircleBg.png.tres" id="3353"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -18,6 +18,8 @@ outline_color = Color(0.19216, 0.25098, 0.47451, 1)
 offset_right = 0
 
 offset_bottom = 0
+
+mouse_filter = 2
 
 [node name="_layoutContainer" type="Panel" parent="."]
 anchor_left = 0
@@ -42,7 +44,7 @@ offset_right = 45.5
 offset_top = -45.5
 offset_bottom = 45.5
 pivot_offset = Vector2(45.5, 45.5)
-texture = ExtResource("3342")
+texture = ExtResource("3353")
 expand_mode = 1
 mouse_filter = 2
 

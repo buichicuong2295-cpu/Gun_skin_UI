@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/icon_tracker.png.tres" id="1131"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/icon_tracker.png.tres" id="1140"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -18,6 +18,8 @@ outline_color = Color(0.45098, 0.23529, 0.0039216, 1)
 offset_right = 0
 
 offset_bottom = 0
+
+mouse_filter = 2
 
 [node name="_root" type="Panel" parent="."]
 anchor_left = 0
@@ -42,7 +44,7 @@ offset_right = 40
 offset_top = -40
 offset_bottom = 40
 pivot_offset = Vector2(40.0, 40.0)
-texture = ExtResource("1131")
+texture = ExtResource("1140")
 expand_mode = 1
 mouse_filter = 2
 
@@ -56,6 +58,9 @@ offset_right = 53
 offset_top = -46
 offset_bottom = 16
 pivot_offset = Vector2(53.0, 31.0)
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -63,3 +68,4 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_2")
 mouse_filter = 2
+metadata/user_data = "Empty,fitSingleLine"

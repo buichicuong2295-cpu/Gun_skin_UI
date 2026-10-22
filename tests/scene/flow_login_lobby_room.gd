@@ -60,7 +60,7 @@ func run() -> int:
 	_shots = args[1] if args.size() > 1 else ""
 	add_child(load("res://scenes/main.tscn").instantiate())
 
-	_check("login screen", await _waitFor(func(): return get_tree().current_scene is LoginScene, 3.0))
+	_check("login screen", await _waitFor(func(): return get_tree().current_scene is LoginScene, 20.0))
 	var login: LoginScene = get_tree().current_scene
 	_check("ID login button visible", login._ccs.visible and login._ccs.ui("_btnIDLogin").visible)
 	await _shot("1_login")

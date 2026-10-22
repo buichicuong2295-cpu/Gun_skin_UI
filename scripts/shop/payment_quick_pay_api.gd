@@ -37,8 +37,14 @@ static func onPay(parent: Node, packData: PaymentPackageInfo, channel: int = -1,
 			payCC_VN(parent, packData, shopType)
 		CHANNEL.BANK_TRANSFER:
 			ShopModule.getInstance().cmdSendVietQRBuyInfo(shopType, price)
-		CHANNEL.IAP_GOOGLE, CHANNEL.IAP_APPLE:
-			PopupManager.showPopupUnavailable()  # TODO(GĐ4): IAP
+		CHANNEL.IAP_GOOGLE:
+			# payGoogleIAP: non-live cheat pay fakes the purchase ("iappay;<product key>;<shop type>")
+			if CheatModule.getInstance().getCheatPay():
+				CheatModule.getInstance().sendCheatBuy(ShopModuleData.getInstance().packId2ProductKey(packData.idIAP), shopType)
+			else:
+				PopupManager.showPopupUnavailable()  # TODO(GĐ4): IAP
+		CHANNEL.IAP_APPLE:
+			PopupManager.showPopupUnavailable()  # TODO(GĐ4): IAP (the JS has no Apple flow here yet)
 		_:
 			ShopModule.getInstance().showShop(channel, price, shopType)
 

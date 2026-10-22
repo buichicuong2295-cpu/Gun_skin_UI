@@ -57,16 +57,23 @@ func onGameMessage(id: int, data: PackedByteArray) -> bool:
 					EventBus.dispatchCustomEvent(CustomEvent.ON_GUN_CHANGED)
 			return true
 		PacketId.INGAME_JOIN_ZONE:
-			callDelegates(&"onJoinZone", RoomPackets.CmdReceiveIngameJoinZone.new(data))
+			var jz := RoomPackets.CmdReceiveIngameJoinZone.new(data)
+			callDelegates(&"onJoinZone", jz)
+			if jz.result == RETURN_CODE_SUCCESS and jz.newUser.has("userId"):  # update guild info
+				GuildManager.getInstance().getNetwork().sendGetUserFreemodeInfoRequest([jz.newUser["userId"]])
 			return true
 		PacketId.INGAME_LEAVE_ZONE:
 			var lz := RoomPackets.CmdReceiveIngameLeaveZone.new(data)
 			if lz.getError() == 0 and lz.type == lz.LEAVE_MSG_TO_ME:
 				clearFishSkin()
 				hideGuiChat()
+				if guiChat and is_instance_valid(guiChat):  # removeFromParent(true): hideGui took it out of the tree,
+					guiChat.queue_free()  # dropping the reference alone leaked the board (an orphan per room)
 				guiChat = null
 				if ignoreGuiSummary:
 					FreemodeData.getInstance().resetSessionData()
+				if GuildManager.getInstance().hasLeague():
+					GuildManager.getInstance().getNetwork().sendGetMyGuildLeagueInfo()
 				ProphecyManager.getInstance().notifyFreemodeSessionEnded()  # the Xin Xam offer auto popup
 			callDelegates(&"onLeaveZone", lz)
 			return true
@@ -493,6 +500,8 @@ func cmdReceiveIngameZoneInfoNew(cmd: RoomPackets.CmdReceiveIngameZoneInfoNew) -
 	updateCurGunChannel(cmd.gunList)
 	listSuperMode = cmd.modeList
 	callDelegates(&"onZoneInfo", cmd)
+	if cmd.userIds.size() > 0:  # update guild info
+		GuildManager.getInstance().getNetwork().sendGetUserFreemodeInfoRequest(cmd.userIds)
 	var me := {}
 	for u in cmd.userList:
 		if u["userId"] == myUserId:
@@ -583,6 +592,25 @@ func sendRatingRequest(ratingType: int, isAccepted: bool) -> void:
 ## LionBossInfoRequest (LION_BOSS_INFO, no body): asked with every GAME_FUNCTION refresh
 func sendLionBossInfoRequest() -> void:
 	sendPacketId(PacketId.LION_BOSS_INFO)
+
+
+# ──────────────────────── New tutorial ────────────────────────
+
+## sendNewbieBuffRequest(fishType): INGAME_BUFF_NEWBIE, the tutorial's quest fish dies at the next hit
+func sendNewbieBuffRequest(fishType: int) -> void:
+	var c := RoomPackets.NewbieBuffRequest.new()
+	c.fishType = fishType
+	sendPacket(c)
+
+
+## checkFishAlive(fishType): the tutorial waits for a fish that may already swim -> RoomScene.onFishAppear
+func checkFishAlive(fishType: int) -> void:
+	var room := RoomScene.instance
+	if room == null:
+		return
+	var fish := room.fishManager.getAliveFish(fishType)
+	if fish:
+		room.onFishAppear(fish)
 
 
 func sendNumBot(numBot: int) -> void:
@@ -775,8 +803,8 @@ func checkUnlockGun(newLevel: int) -> void:
 		var room := RoomScene.instance
 		if room and room.myGun:
 			guiUnlockGun = UnlockGunPopup.new()
+			guiUnlockGun.z_index = RoomScene.Z_POPUP  # addChild(guiUnlockGun, zOrderPopup): over the boards
 			room.add_child(guiUnlockGun)
-			guiUnlockGun.z_index = 100  # zOrderPopup
 			guiUnlockGun.setGunPowers(guns)
 			guiUnlockGun.show_(room.myGun)
 		updateNextGunPowerUnlock()
@@ -805,8 +833,8 @@ func popupUnlockGuns(gunPowers: Array) -> void:
 		guiUnlockGun.queue_free()
 	guiUnlockGun = UnlockGunPopup.new()
 	guiUnlockGun.name = "guiUnlockGun"
+	guiUnlockGun.z_index = RoomScene.layerZ(1)  # addChild(guiUnlockGun, 1)
 	room.add_child(guiUnlockGun)
-	guiUnlockGun.z_index = 1
 	guiUnlockGun.setGunPowers(gunPowers)
 	guiUnlockGun.show_(room.myGun)
 
@@ -1040,7 +1068,8 @@ func showGuiLevelUp(newLevel: int) -> void:
 	if room.myGun:
 		room.myGun.setLevel(newLevel)
 		pos = RoomUtil.convertPosForMyView(RoomUtil.getPosLevelUp(room.myGun._chair), room.myRotation)
-	guiLevelUp.showGui(room.imageBgr, pos, newLevel)
+	guiLevelUp.z_index = RoomScene.layerZ(0)  # GuiLevelUp.showGui: getCurrScreen().addChild(this, 0)
+	guiLevelUp.showGui(room, pos, newLevel)
 
 
 func hideGuiLevelUp() -> void:
@@ -1435,14 +1464,14 @@ func showGuiChat() -> void:
 	var room := RoomScene.instance
 	if room == null:
 		return
-	if guiChat == null:
+	if guiChat == null or not is_instance_valid(guiChat):  # (freed with a room left without LEAVE_ZONE)
 		guiChat = GuiChat.new()
 	guiChat.showGui(room)
 	room.isShowGuiChat = true
 
 
 func hideGuiChat() -> void:
-	if guiChat == null:
+	if guiChat == null or not is_instance_valid(guiChat):
 		return
 	guiChat.hideGui()
 

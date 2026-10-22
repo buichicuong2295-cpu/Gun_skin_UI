@@ -1,9 +1,9 @@
 [gd_scene load_steps=6 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31-ranking/e31_progress_bar_bgr.png.tres" id="1467"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31-ranking/e31_progress_bar_short.png.tres" id="1468"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/e31_sub_token.png.tres" id="1470"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31-ranking/e31_progress_bar_bgr.png.tres" id="1476"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31-ranking/e31_progress_bar_short.png.tres" id="1477"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/e31_sub_token.png.tres" id="1479"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
 font = ExtResource("9")
@@ -17,6 +17,8 @@ offset_right = 0
 
 offset_bottom = 0
 
+mouse_filter = 2
+
 [node name="_imgProgressBg" type="TextureRect" parent="."]
 anchor_left = 0
 anchor_right = 0
@@ -27,7 +29,7 @@ offset_right = 238.5
 offset_top = -18
 offset_bottom = 18
 pivot_offset = Vector2(238.5, 18.0)
-texture = ExtResource("1467")
+texture = ExtResource("1476")
 expand_mode = 1
 mouse_filter = 2
 
@@ -41,7 +43,7 @@ offset_right = 104.647
 offset_top = -10.5
 offset_bottom = 10.5
 pivot_offset = Vector2(0.0, 10.5)
-texture = ExtResource("1468")
+texture = ExtResource("1477")
 patch_margin_left = 9
 patch_margin_right = 10
 patch_margin_top = 6
@@ -87,7 +89,7 @@ offset_right = 21.5279
 offset_top = -50
 offset_bottom = 50
 pivot_offset = Vector2(50.0, 50.0)
-texture = ExtResource("1470")
+texture = ExtResource("1479")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.6, 0.6)

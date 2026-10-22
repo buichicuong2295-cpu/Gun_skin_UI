@@ -157,6 +157,8 @@ static func _getHtmlDescription(config: ItemConfigData) -> String:
 		return Localization.text("txt_event_token_des").replace("@eventName@", str(eventName) if eventName != null else "null")
 	if id == IID.MEMBER_SHIP_TOKEN:
 		return Localization.text("txt_member_ship_token_des")
+	if config.getCategory() == ItemConstants.CATEGORY.OFFER_COUPON:  # ItemOfferCouponConfigData
+		return OfferCouponUtils.getHtmlDescription(id, "ItemHint")
 	return config.getDescription()
 
 

@@ -1,10 +1,10 @@
 [gd_scene load_steps=11 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event36-0/event36_select_reward_board_1.png.tres" id="1693"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event36-1/event36_reward_diamond.png.tres" id="1694"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event36-1/event36_select_reward_board_3.png.tres" id="1695"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event36-1/event36_select_reward_board_2.png.tres" id="1696"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event36-0/event36_select_reward_board_1.png.tres" id="1702"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event36-1/event36_reward_diamond.png.tres" id="1703"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event36-1/event36_select_reward_board_3.png.tres" id="1704"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event36-1/event36_select_reward_board_2.png.tres" id="1705"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -33,6 +33,8 @@ font_size = 20
 offset_right = 0
 
 offset_bottom = 0
+
+mouse_filter = 2
 
 [node name="_layout" type="Control" parent="."]
 anchor_left = 0
@@ -69,7 +71,7 @@ offset_right = 181.5
 offset_top = -85.5
 offset_bottom = 85.5
 pivot_offset = Vector2(181.5, 85.5)
-texture = ExtResource("1693")
+texture = ExtResource("1702")
 expand_mode = 1
 mouse_filter = 2
 
@@ -103,7 +105,7 @@ offset_right = 76.5
 offset_top = -54.5
 offset_bottom = 54.5
 pivot_offset = Vector2(76.5, 54.5)
-texture = ExtResource("1694")
+texture = ExtResource("1703")
 expand_mode = 1
 mouse_filter = 2
 
@@ -117,7 +119,7 @@ offset_right = 74
 offset_top = -168.525
 offset_bottom = -141.525
 pivot_offset = Vector2(74.0, 13.5)
-texture = ExtResource("1695")
+texture = ExtResource("1704")
 expand_mode = 1
 mouse_filter = 2
 
@@ -139,6 +141,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
+metadata/user_data = "localize"
 
 [node name="_layoutSelect" type="Panel" parent="_layout"]
 anchor_left = 0
@@ -171,6 +174,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_5")
 mouse_filter = 2
+metadata/user_data = "localize"
 
 [node name="_imgBorder" type="TextureRect" parent="_layout/_layoutSelect"]
 anchor_left = 0.5
@@ -182,6 +186,6 @@ offset_right = 61
 offset_top = -105
 offset_bottom = 105
 pivot_offset = Vector2(61.0, 105.0)
-texture = ExtResource("1696")
+texture = ExtResource("1705")
 expand_mode = 1
 mouse_filter = 2

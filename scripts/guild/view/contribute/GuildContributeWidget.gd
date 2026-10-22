@@ -14,7 +14,6 @@ var _itemPressCallback: Callable = Callable()
 static func create() -> GuildContributeWidget:
 	var w := GuildContributeWidget.new()
 	w.syncAllChild(Ccs.GuildContributeWidget)
-	GuildQuestUi.applyTextures(w, "GuildContributeWidget")
 	GuildQuestUi.setContainer(w, w.ui("_layoutRoot"))
 	GuildQuestUi.initPressableInList(w.ui("_layoutContributeAction"), w._onPressContribute)
 	return w

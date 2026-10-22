@@ -1,4 +1,4 @@
-[gd_scene load_steps=25 format=3]
+[gd_scene load_steps=26 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_vn.ttf" id="141"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/channel_mission/e14_progress_bar_bgr.png.tres" id="403"]
@@ -37,18 +37,13 @@ texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
-[sub_resource type="LabelSettings" id="LabelSettings_5"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_6"]
 font = ExtResource("141")
 font_size = 20
 outline_size = 6
 outline_color = Color(0.094118, 0.27059, 0.49804, 1)
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6"]
-texture = ExtResource("405")
-texture_margin_left = 15.0
-texture_margin_right = 15.0
-texture_margin_top = 11.0
-texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7"]
 texture = ExtResource("405")
@@ -71,18 +66,18 @@ texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
-[sub_resource type="LabelSettings" id="LabelSettings_10"]
-font = ExtResource("141")
-font_size = 20
-outline_size = 6
-outline_color = Color(0.094118, 0.27059, 0.49804, 1)
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_11"]
-texture = ExtResource("407")
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_10"]
+texture = ExtResource("405")
 texture_margin_left = 15.0
 texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_11"]
+font = ExtResource("141")
+font_size = 20
+outline_size = 6
+outline_color = Color(0.094118, 0.27059, 0.49804, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_12"]
 texture = ExtResource("407")
@@ -105,13 +100,20 @@ texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
-[sub_resource type="LabelSettings" id="LabelSettings_15"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_15"]
+texture = ExtResource("407")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_16"]
 font = ExtResource("141")
 font_size = 20
 outline_size = 6
 outline_color = Color(0.094118, 0.27059, 0.49804, 1)
 
-[sub_resource type="LabelSettings" id="LabelSettings_16"]
+[sub_resource type="LabelSettings" id="LabelSettings_17"]
 font = ExtResource("141")
 font_size = 18
 outline_size = 1
@@ -125,6 +127,8 @@ shadow_offset = Vector2(1.0, 1.0)
 offset_right = 0
 
 offset_bottom = 0
+
+mouse_filter = 2
 
 [node name="_imgProgressBoard" type="TextureRect" parent="."]
 anchor_left = 0
@@ -171,6 +175,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_1")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_2")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_3")
 theme_override_styles/hover = SubResource("StyleBoxTexture_4")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_5")
 mouse_filter = 0
 
 [node name="_imgBoardPrize1" type="TextureRect" parent="_imgProgressBoard/_btnGift1"]
@@ -202,7 +207,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_5")
+label_settings = SubResource("LabelSettings_6")
 mouse_filter = 2
 
 [node name="_btnGift2" type="Button" parent="_imgProgressBoard"]
@@ -215,10 +220,11 @@ offset_right = 17.5
 offset_top = -17.5
 offset_bottom = 17.5
 pivot_offset = Vector2(17.5, 17.5)
-theme_override_styles/normal = SubResource("StyleBoxTexture_6")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_7")
-theme_override_styles/disabled = SubResource("StyleBoxTexture_8")
-theme_override_styles/hover = SubResource("StyleBoxTexture_9")
+theme_override_styles/normal = SubResource("StyleBoxTexture_7")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_8")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_9")
+theme_override_styles/hover = SubResource("StyleBoxTexture_10")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_5")
 mouse_filter = 0
 
 [node name="_imgBoardPrize2" type="TextureRect" parent="_imgProgressBoard/_btnGift2"]
@@ -250,7 +256,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_10")
+label_settings = SubResource("LabelSettings_11")
 mouse_filter = 2
 
 [node name="_btnGift3" type="Button" parent="_imgProgressBoard"]
@@ -263,10 +269,11 @@ offset_right = 27
 offset_top = -27
 offset_bottom = 27
 pivot_offset = Vector2(27.0, 27.0)
-theme_override_styles/normal = SubResource("StyleBoxTexture_11")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_12")
-theme_override_styles/disabled = SubResource("StyleBoxTexture_13")
-theme_override_styles/hover = SubResource("StyleBoxTexture_14")
+theme_override_styles/normal = SubResource("StyleBoxTexture_12")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_13")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_14")
+theme_override_styles/hover = SubResource("StyleBoxTexture_15")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_5")
 mouse_filter = 0
 
 [node name="_imgBoardPrize3" type="NinePatchRect" parent="_imgProgressBoard/_btnGift3"]
@@ -301,7 +308,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_15")
+label_settings = SubResource("LabelSettings_16")
 mouse_filter = 2
 visible = false
 
@@ -334,7 +341,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_16")
+label_settings = SubResource("LabelSettings_17")
 mouse_filter = 2
 
 [node name="_imgIcon" type="TextureRect" parent="_imgProgressBoard"]

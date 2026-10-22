@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3]
 
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_item_chest_blue.png.tres" id="1615"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_info_gift_chest_board.png.tres" id="1616"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_item_chest_blue.png.tres" id="1624"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_info_gift_chest_board.png.tres" id="1625"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -11,6 +11,8 @@ bg_color = Color(1, 1, 1, 0)
 offset_right = 0
 
 offset_bottom = 0
+
+mouse_filter = 2
 
 [node name="_layout" type="Panel" parent="."]
 anchor_left = 0
@@ -35,7 +37,7 @@ offset_right = 76
 offset_top = -64.5
 offset_bottom = 64.5
 pivot_offset = Vector2(76.0, 64.5)
-texture = ExtResource("1615")
+texture = ExtResource("1624")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.9, 0.9)
@@ -50,7 +52,7 @@ offset_right = 76
 offset_top = -64.5
 offset_bottom = 64.5
 pivot_offset = Vector2(76.0, 64.5)
-texture = ExtResource("1615")
+texture = ExtResource("1624")
 expand_mode = 1
 modulate = Color(0.30196, 0.30196, 0.30196, 0.87843)
 mouse_filter = 2
@@ -76,7 +78,7 @@ offset_right = 41.2701
 offset_top = -0
 offset_bottom = 97
 pivot_offset = Vector2(108.91213144, 0.0)
-texture = ExtResource("1616")
+texture = ExtResource("1625")
 expand_mode = 1
 mouse_filter = 2
 

@@ -5,11 +5,17 @@
 ## Logic runs in Cocos space (640 x 1136, y up) inside imageInGame; nodes are placed with toView.
 ## Also: rewards / exp / coins, boss skills + buff gold, jackpot, item collect, items / buff items, chat / emo / titles,
 ## interact items, megalot / lion / thunder cat / turtle / dragon gacha, tracker, freeze, session summary, feature column.
-## TODO: offers / event icons in the column (their modules), auto shoot item (GĐ3), tutorial, bots (off in the JS).
+## Guild: the seats keep the guild of their user (GuildManager.getUserFreemodeInfo / EVENT_USERS_INFO_UPDATE, shown in
+## the interact profile tab), league tokens fly to my avatar (EVENT_LEAGUE_SCORE_EARNED), the guild quest icon in the
+## column. Tutorial hooks: setDistractionVisible (TutorialRoom), the battery saver frame rate (FPS.applyFreemodeFPS).
+## TODO: offers / event icons in the column (their modules), auto shoot item (GĐ3), bots (off in the JS).
 class_name RoomScene
 extends BaseNode
 
-const WIN := RoomUtil.WIN_SIZE
+## cc.winSize (the visible screen)
+var WIN: Vector2:
+	get:
+		return RoomUtil.WIN_SIZE
 const CHAIR := RoomUtil.CHAIR
 const Z_ORDER_PLAYER := 101
 
@@ -58,6 +64,7 @@ func _ready() -> void:
 	initBackgrounds()
 	syncAllChild(Res.RmScreen)
 	getRootNode().mouse_filter = Control.MOUSE_FILTER_IGNORE  # the layout root (no filter = STOP) ate every click
+	getRootNode().z_index = Z_LAYER  # RoomLayer's band, under the scene's broadcast / popups (see Z_LAYER)
 	updateChild()
 	Utility.scaleBgrToFull(imageFullBgr)
 	Utility.scaleBgrToFull(imageInGame)
@@ -75,7 +82,7 @@ func _ready() -> void:
 	get_tree().create_timer(1.75).timeout.connect(func():
 		if is_instance_valid(self) and is_inside_tree():
 			checkUnlockGuns())
-	var broadcast := BroadcastLayer.new()  # RoomScene._addBroadcastLayer (on top of the room layer)
+	var broadcast := BroadcastLayer.new()  # RoomScene._addBroadcastLayer (on top of the room layer, under popups)
 	broadcast.name = "broadcastLayer"
 	broadcast.z_index = Z_BROADCAST
 	add_child(broadcast)
@@ -90,6 +97,10 @@ func _ready() -> void:
 	# onEnter: the free item trial popup (now, deferred: the screen may still be added, and on every update)
 	EventBus.addListenerToNode(self, RoomModule.FREE_ITEM_TRIAL_UPDATED, func(_r): _showFreeItemTrialPopupIfPending())
 	_showFreeItemTrialPopupIfPending.call_deferred()
+	# GuildNetworkHandler.onGetUserFreemodeInfoResponse / onEarnScoreLeagueResponse (the room parts)
+	EventBus.addListenerToNode(self, GuildConstants.EVENT_USERS_INFO_UPDATE, onGuildUsersInfoUpdate)
+	EventBus.addListenerToNode(self, GuildConstants.EVENT_LEAGUE_SCORE_EARNED, onGuildLeagueScoreEarned)
+	FPS.applyFreemodeFPS()  # onEnterTransitionDidFinish: the battery saver frame rate
 
 
 func _exit_tree() -> void:
@@ -105,6 +116,8 @@ func _exit_tree() -> void:
 	PoolIngame.clearAll()  # the pooled fish / bullets / nets / labels... go with the room (the JS kept them app-long)
 	BotFreemodeManager.getInstance().removeAllBot()  # (the bots' leave packets still reach this room)
 	BotFreemodeManager.getInstance().clear()
+	FPS.restoreFPS()  # onExit: setAnimationInterval(1 / GAME_CONFIG.MAX_FPS)
+	GuildManager.POS_SPAWN_TOKEN_LEAGUE = []
 	_room.removeDelegate(self)
 	OfferNetworkManager.getInstance().removeDelegate(self)
 	if instance == self:
@@ -209,7 +222,7 @@ func _playFreeItemTrialFlyEffect(effectNode: Control, fromWorldPos: Vector2, toW
 	var startScale: float = options.get("startScale", 0.85) if options.get("startScale", 0) else 0.85
 	var popScale: float = options.get("popScale", 1.15) if options.get("popScale", 0) else 1.15
 	var targetRotation: float = options.get("targetRotation", 0.0)
-	CCZOrder.addChild(imageBgr, effectNode, Z_POPUP + 2)  # zOrderPopup (201) + 1
+	CCZOrder.addChild(imageBgr, effectNode, 202)  # zOrderPopup (201) + 1 in imageBgr
 	effectNode.position = fromPos
 	effectNode.scale = Vector2.ONE * startScale
 	effectNode.modulate.a = 0.0 if startDelay > 0 else 1.0
@@ -234,10 +247,17 @@ func _playFreeItemTrialFlyEffect(effectNode: Control, fromWorldPos: Vector2, toW
 
 
 ## the room's background, or the background skin I own and wear (fish skin of type BACKGROUND)
-## Draw order (Cocos localZOrder -> Godot). z_index adds up down the tree and sorts across the whole canvas, so:
-## the game frame (imageInGame: fish, bullets, seats) sits at Z_GAME and orders its insides with small z only (they
-## stay under the HUD of imageBgr at 0); the room level overlays keep their Cocos values (RoomLayer children).
-const Z_BACKGROUND := -200
+## Draw order (Cocos localZOrder -> Godot). z_index adds up down the tree and sorts across the whole canvas.
+## The JS scene (RoomScene: cc.Scene) holds RoomLayer (z 0), then the broadcast layer (z 0, added next), then the
+## popups (PopupManager.getParentForPopup = the running scene, z 0 / POPUP_ZODER...): all of RoomLayer stays under
+## them. Here this node is both RoomLayer and the scene (the popups are its children at z_index >= 0), so RoomLayer
+## lives in a band under 0: its layout root is at Z_LAYER and its own children at layerZ(their Cocos z) — over the
+## whole layout (its HUD children keep z_index < Z_HUD_SPAN) and in the Cocos order among themselves (same z: added
+## later = drawn later, like Cocos). The game frame (imageInGame: fish, bullets, seats) sits at Z_GAME in the layout
+## and orders its insides with small z only (they stay under the HUD of imageBgr at 0).
+const Z_LAYER := -3300  # RoomLayer's z 0: the layout root (max layerZ(2999) + its insides stays under -1)
+const Z_HUD_SPAN := 200  # the layout's children (HUD, imageBgr items at 111...) stay under RoomLayer's children
+const Z_BACKGROUND := Z_LAYER - 200  # firstBackground (-1): under the layout and its game frame
 const Z_GAME := -100
 const Z_STAR_BG := -150  # imageBgr's "n star" board, under the fish (an earlier sibling of imageInGame)
 const Z_GAME_BULLETS := 3  # bullets (50) over the fish on target (49)
@@ -245,15 +265,21 @@ const Z_GAME_SEAT := 5  # seats (101)
 const Z_GAME_MY_SEAT := 6  # my seat (103)
 const Z_GAME_CAUGHT := 7  # caught / flying fish (102 in imageInGame)
 const Z_GAME_TOP := 9  # crosshair, touch bubbles, flights: over the game, under the HUD
-const Z_SKILL_FX := 203  # fox / summon / eat effects: RoomLayer 103 (Z_GAME + 203)
-const Z_TOAST := 101
-const Z_CHAT := 102
-const Z_FISH_BOARD := 198
-const Z_MY_BOARD := 199
-const Z_POPUP := 200
-const Z_HINT := 1000
-const Z_RESULT := 2999
-const Z_BROADCAST := 4000  # BroadcastLayer: a scene child after RoomLayer
+const Z_GAME_MEGALOT := 10  # the megalot boss on gacha (setLocalZOrder(1000) in imageInGame): over the game frame
+const Z_SKILL_FX := Z_HUD_SPAN + 103 - Z_GAME  # fox / summon / eat effects (RoomLayer 103), from imageInGame
+const Z_TOAST := Z_LAYER + Z_HUD_SPAN + 101  # toastNotifyMess (zOrderPlayer)
+const Z_CHAT := Z_LAYER + Z_HUD_SPAN + 102  # GuiChat
+const Z_FISH_BOARD := Z_LAYER + Z_HUD_SPAN + 198  # zOrderFishBoard
+const Z_MY_BOARD := Z_LAYER + Z_HUD_SPAN + 199  # zOrderMyBoard
+const Z_POPUP := Z_LAYER + Z_HUD_SPAN + 201  # zOrderPopup (the unlock gun popup)
+const Z_HINT := Z_LAYER + Z_HUD_SPAN  # the fish hint call-out (_addHint: addChild, z 0)
+const Z_RESULT := Z_LAYER + Z_HUD_SPAN + 2999  # GuiResultEndGame (GameTuning.POPUP_ZODER in RoomLayer)
+const Z_BROADCAST := -1  # BroadcastLayer: a scene child after RoomLayer, under the popups
+
+
+## the z_index of a RoomLayer child added with addChild(node, cocosZ) (cocosZ >= 0)
+static func layerZ(cocosZ: int) -> int:
+	return Z_LAYER + Z_HUD_SPAN + cocosZ
 
 
 func initBackgrounds() -> void:
@@ -479,8 +505,8 @@ func setMySeat(info: Dictionary) -> void:
 		# _checkTutorial: after the 2.4 s flight intro, the tutorial (TutorialRoom) or the next feature icon
 		if TutorialData.getInstance().inTutorial():
 			get_tree().create_timer(2.4).timeout.connect(func():
-				if is_instance_valid(self):
-					TutorialRoom.checkTutorial(self))
+				if is_instance_valid(self) and TutorialRoom.checkTutorial(self):
+					BotFreemodeManager.getInstance().checkAddBotForTut())
 		elif _iconUnlockFeature == null:
 			get_tree().create_timer(2.4).timeout.connect(func():
 				if is_instance_valid(self) and _iconUnlockFeature == null and myGun:
@@ -518,12 +544,48 @@ func checkAndSetBtnCameraVisible(v: bool) -> void:
 
 
 func UpdateChangGun(isOpen: bool) -> void:
-	var visible_: bool = not isOpen  # (no _lockDistraction: the tutorial distraction lock is not ported)
+	var visible_: bool = not isOpen and not _lockDistraction
 	for b in [btnQuit, btnChat]:
 		b.visible = visible_
 	checkAndSetBtnCameraVisible(visible_)
 	if _iconUnlockFeature and is_instance_valid(_iconUnlockFeature):
 		_iconUnlockFeature.visible = visible_
+
+
+var _lockDistraction := false
+
+
+## setDistractionVisible(visible): the tutorial hides the item bar, the chat / quit / camera buttons, the next feature
+## icon, the item collector and the "add player" buttons; the seats can't be tapped (my avatar comes back with
+## TUT_VERSION_2_CAN_CHANGE_GUN)
+func setDistractionVisible(visible_: bool) -> void:
+	_lockDistraction = not visible_
+	if guiSkillItemList:
+		guiSkillItemList.visible = visible_
+	btnChat.visible = visible_
+	checkAndSetBtnCameraVisible(visible_)
+	btnQuit.visible = visible_
+	for p in listPlayers:
+		p.setTouchEnabled(visible_)
+	if _iconUnlockFeature and is_instance_valid(_iconUnlockFeature):
+		_iconUnlockFeature.visible = visible_
+	if _itemCollecter:
+		_itemCollecter.visible = visible_
+	_setBtnAddPlayersVisible(visible_)
+
+
+## _setBtnAddPlayersVisible: the invite-to-board buttons stay hidden in the port (initBtnsAddPlayers); hiding them is
+## all the tutorial needs
+func _setBtnAddPlayersVisible(visible_: bool) -> void:
+	if visible_:
+		return
+	for i in range(1, 5):
+		if hasUi("btnAddPlayer%d" % i):
+			ui("btnAddPlayer%d" % i).visible = false
+
+
+func checkHideDistraction() -> void:
+	setDistractionVisible(not TutorialData.getInstance().inTutorial())
 
 
 ## toastNotifyMess(mess, pos, delaytime): a white label (blue outline) that floats up 30 px and goes away
@@ -1391,7 +1453,7 @@ func _horizontalShake(n: Control, times: int, delay: float, duration: float, dx:
 
 
 ## equipments(userId, items): gun skin / wings / HUD / trail / gems / shield of a seat
-## Done: wings, bullet trails, gun skins, HUD, gems. Shield icon. TODO(GĐ2): guild medal
+## Done: wings, bullet trails, gun skins, HUD, gems. Shield icon. The guild medal does nothing (empty branch in the JS)
 func equipments(userId: int, listItem: Array) -> void:
 	var user := getUserById(userId)
 	if user == null:
@@ -1488,7 +1550,7 @@ func playEffectChangSuperMode(onFinish: Callable = Callable()) -> void:
 	bg.scale = Vector2.ONE * maxf(size.x / ts.x, size.y / ts.y)
 	bg.position = size * 0.5 - ts * 0.5
 	bg.modulate.a = 0
-	bg.z_index = 1
+	bg.z_index = layerZ(1)  # playEffectChangSuperMode: addChild(effect, 1)
 	add_child(bg)
 	var text := TextureRect.new()
 	text.texture = ResMgr.getFrame("BanNangVoCuc.png")
@@ -1827,6 +1889,7 @@ func genBullet(gun: GuiUserInRoom, target: Vector2, is_mine: bool, hordeId: int 
 		b.onSendHit = func(bullet: Bullet): _room.cmdSendIngamePiranhaSkill(bullet.id, bullet.hitIDs)
 	b.updateView(toView)  # a pooled bullet is not drawn one frame where its last life ended
 	bullets.append(b)
+	_bulletsAdded += 1
 	return b
 
 
@@ -1851,6 +1914,7 @@ func _process(dt: float) -> void:
 	_updateBots(dt)
 	if _room.megalotInfoTicking:
 		_room.checkAndRequestBossInfoInterval()
+	_bulletSnapAt = -1  # checkCollision: this frame's bullets
 	var i := fishManager.liveFish.size() - 1
 	while i >= 0:
 		var fish := fishManager.liveFish[i]
@@ -1872,8 +1936,10 @@ func _process(dt: float) -> void:
 	if _selectFishTimer:
 		_updateSelectFish()
 	autoFire(dt)
+	var viewRect := _fishViewRect()
 	for fish in fishManager.liveFish:
 		fish.updateView(fishManager.currentTime, toView)
+		fish.updateCulling(viewRect)
 	for b in bullets:
 		b.updateView(toView)
 
@@ -1906,10 +1972,20 @@ func _lineFor(chair: int) -> TargetLine:
 	return lineTarget[chair]
 
 
+## the bullets one fish is tested against: one copy a frame (a bullet removed by a hit is no longer valid), taken
+## again when a bullet was fired since (the same bullets as a copy per fish)
+var _bulletSnap: Array[Bullet] = []
+var _bulletSnapAt := -1
+var _bulletsAdded := 0
+
+
 func checkCollision(fish: Fish) -> void:
 	if not fish.isAlive():
 		return
-	for b in bullets.duplicate():
+	if _bulletSnapAt != _bulletsAdded:
+		_bulletSnap.assign(bullets)
+		_bulletSnapAt = _bulletsAdded
+	for b in _bulletSnap:
 		if not b.isValid or (b.haveTarget() and b.getFishTarget() == _jackpot):
 			continue
 		var bp := Vector2(b.posX, b.posY)
@@ -2189,6 +2265,7 @@ func onResponseFire(res: Dictionary) -> void:
 		_catchJackpotByUserInRoom(user, res["gold"], res["reward"])
 		if res["userId"] == myUserId:  # collectTokenFunction at the screen centre
 			_collectEvent15Tokens(_getEvent15Accum(RoomConstants.FishType.JACKPOT, res["reward"]), WIN * 0.5)
+			_checkCollectGuildLeagueToken(RoomConstants.FishType.JACKPOT, WIN * 0.5)
 		return
 	var fish := fishManager.getFishByHordeId(res["hordeId"])
 	if fish == null:
@@ -2221,9 +2298,11 @@ func onResponseFire(res: Dictionary) -> void:
 			board.setHideCallback(func():
 				if is_instance_valid(self):
 					_collectEvent15Tokens(e15, tokenPos)
-					_checkCollectTokenFromBoss(board))
+					_checkCollectTokenFromBoss(board)
+					_checkCollectGuildLeagueToken(fishType, tokenPos))
 		elif board == null:
 			_collectEvent15Tokens(e15, tokenPos)
+			_checkCollectGuildLeagueToken(fishType, tokenPos)
 	if fishType in [FT.THUNDER_CAT, FT.LION]:
 		return  # fishNotUpdateGoldRightNow: the skill / board brings the gold
 	if isMe and DragonGachaLayer.isDragonGacha(fishType):
@@ -2236,6 +2315,8 @@ func onResponseFire(res: Dictionary) -> void:
 		_isTurtleBossGoldFromLion = false
 		_turtleBossHordeId = res["hordeId"]
 		return
+	if isMe and fishType == FT.MEGALOT:
+		_megalotGachaGold = reward  # paid when my megalot gacha ends (not shown twice meanwhile)
 	if not isMe:
 		user.setGoldTotal(res["gold"])  # setUserGoldTotal
 	else:
@@ -2245,7 +2326,7 @@ func onResponseFire(res: Dictionary) -> void:
 		var hasBuffNotLion := numSkill > 1 or (numSkill == 1 and not user.haveLionBuff())
 		if hasBuffNotLion:
 			addBuffGold(reward)
-		user.updateGoldBK(res["gold"] - totalBuffGold)  # _getClientDisplayGold(gold)
+		user.updateGoldBK(_getClientDisplayGold(res["gold"]))  # without the gacha gold still to come / lion / pegasus
 
 
 ## EffectUtils.catchFish: skill bosses play their "eat" effect and give the skill, boss fish show their reward board,
@@ -2400,12 +2481,24 @@ func addFishToWave(fish_data: Dictionary) -> void:
 
 
 ## FishManager.addFishByType: fishTypePool.get(type) (FishManager.createNewFishByType when its pool is empty)
+## setPath places and turns the node at once (Fish.js setPos / setRotation): it is drawn there from its first frame,
+## even when it spawns after this frame's update (a fresh node at (0, 0), a pooled one where its last life ended)
 func spawnFish(fish_data: Dictionary) -> void:
 	var fish := PoolIngame.getFish(int(fish_data["fishId"]))
 	_fishLayer.add_child(fish)
 	fish.setup(fish_data, getMapElementScale(), fishManager.currentTime)
 	fishManager.addToLiveFish(fish)
-	fish.appear()  # onFishAppear
+	onFishAppear(fish)
+	fish.updateView(fishManager.currentTime, toView)
+	fish.updateCulling(_fishViewRect())
+
+
+## onFishAppear(fish): it appears; the tutorial's quest fish gets its crosshair / "catch me" (also from
+## RoomModule.checkFishAlive for a fish already swimming)
+func onFishAppear(fish: Fish) -> void:
+	if fish == null:
+		return
+	fish.appear()
 	TutorialRoom.onFishAppear(fish)
 
 
@@ -2537,6 +2630,11 @@ func recycleFish(fish: Fish) -> void:
 
 
 # ──────────────────────── Helpers ────────────────────────
+
+## the visible rect in the fish layer's space (its turn / the screen shake included): Fish.updateCulling
+func _fishViewRect() -> Rect2:
+	return _fishLayer.get_global_transform_with_canvas().affine_inverse() * get_viewport().get_visible_rect()
+
 
 ## Cocos (y up) -> imageInGame local (y down)
 func toView(p: Vector2) -> Vector2:
@@ -2726,6 +2824,7 @@ var _itemCollecter: ItemCollecter = null
 ## _addItemCollecter: on top of the scene at (50 %, 97 %) Cocos, scale 0.75
 func _addItemCollecter() -> void:
 	_itemCollecter = ItemCollecter.new()
+	_itemCollecter.z_index = layerZ(0)  # addChild(this._itemCollecter): over the layout
 	add_child(_itemCollecter)
 	var sz := size if size.x > 0 else WIN
 	_itemCollecter.position = Vector2(sz.x * 0.5, sz.y * (1 - 0.97))
@@ -3134,7 +3233,7 @@ func onLionGone(lion: Lion) -> void:
 ## _getClientDisplayGold: the server gold without the buff gold, my lion's board and the gacha gold to come
 func _getClientDisplayGold(goldFromServer: float) -> float:
 	var lion := getLionActiveByUserId(myUserId)
-	return goldFromServer - getGoldPendingFromGacha() - totalBuffGold - (lion.getGold() if lion else 0.0)
+	return goldFromServer - getGoldPendingFromGacha() - totalBuffGold - (lion.getGold() if lion else 0.0) 		- (myGun.getPegasusGold() if myGun else 0.0)
 
 
 ## FishManager.getFishAffectByLion: every living fish (+ the jackpot)
@@ -3478,7 +3577,7 @@ func _checkTimeWaiting() -> void:
 func reconnect() -> void:
 	_room.stopWaitingReceive()
 	Net.disconnectServer()
-	LoginManager.loginWithID(UserData.currentUserId)
+	LoginManager.getInstance().connectAndLogin()
 
 
 # ──────────────────────── Interact items (rose / heart / ring / brick / shrimp paste / cash / lucky money) ────────────────────────
@@ -3825,7 +3924,7 @@ func _initFeatureLayout() -> void:
 
 
 ## _initComponentsLayoutLeft: my icons in the column (the other modules add theirs with addFeatureNode)
-## TODO: Event14/15/35, guild quest icons (their modules)
+## TODO: Event14 icon (its module)
 func _initComponentsLayoutLeft() -> void:
 	_initOffer()
 	_initEvent15()
@@ -3833,6 +3932,21 @@ func _initComponentsLayoutLeft() -> void:
 	addEvent35Icon()
 	addIconQuest()
 	LuckyStarManager.getInstance().addRoomIcon(self)  # addIconLuckyStar
+	addGuildQuestIcon()
+
+
+var _guildQuestIcon: GuildQuestIcon = null
+
+
+## addGuildQuestIcon: the guild quest button in the column while my guild has a quest
+func addGuildQuestIcon() -> void:
+	if not GuildManager.getInstance().hasQuest():
+		return
+	_guildQuestIcon = GuildQuestIcon.create()
+	_guildQuestIcon.setIsInRoom(true)
+	_guildQuestIcon.name = "_guildQuestIcon"
+	_guildQuestIcon.scale = Vector2.ONE * 0.8
+	addFeatureNode(_guildQuestIcon)
 
 
 var iconQuest: QuestIcon = null
@@ -4349,7 +4463,7 @@ func showHint(fish: Node = null, hint: String = "", time: float = 0, opacity: in
 
 # ──────────────────────── Event tokens / items collected in the room ────────────────────────
 
-const Z_ORDER_ITEM_COLLECT := 120  # zOrderItemCollect
+const Z_ORDER_ITEM_COLLECT := Z_LAYER + Z_HUD_SPAN + 200  # zOrderItemCollect: over the boards, under the popup (201)
 var _iconIsHighlighting: Dictionary = {}
 
 
@@ -4388,7 +4502,7 @@ func highlightEventIcon(icon: CanvasItem) -> void:
 func animEarnEventToken(desNode: CanvasItem, itemId: int, amount: float) -> TextWithIcon:
 	if amount < 1 or not is_instance_valid(desNode):
 		return null
-	return GameUtils.animEarnItem(itemId, amount, self, _cocosWorldOf(desNode))
+	return GameUtils.animEarnItem(itemId, amount, self, _cocosWorldOf(desNode), 0, layerZ(0))  # RoomLayer, z 0
 
 
 ## collectItem(item {id, amount}, fromPos): the item icons fly to where it lives (item bar / quest icon / my avatar)
@@ -4437,6 +4551,32 @@ func _collectEvent16Fruit(drop: RewardItemData) -> void:
 	var to := _cocosWorldOf(_iconEvent16) if is_instance_valid(_iconEvent16) else Vector2(WIN.x * 0.5, -100)
 	ActionUtils.collectItems(self, "AnimCollectFruit", [tex], int(drop.getAmount()), from, to,
 		func(): highlightEventIcon(_iconEvent16), 1, null, null, Callable(), Callable(), 0.0, Z_ORDER_ITEM_COLLECT)
+
+
+## _checkCollectGuildLeagueToken(fishType, fromPos): a fish of my guild league -> where its tokens come from
+func _checkCollectGuildLeagueToken(fishType: int, fromPos: Vector2) -> void:
+	if GuildManager.getInstance().hasFishInLeague(fishType):
+		GuildManager.POS_SPAWN_TOKEN_LEAGUE.append(fromPos)
+
+
+## GuildNetworkHandler.onEarnScoreLeagueResponse (room part): FreemodeData.collectItem(GUILD_LEAGUE_SCORE) + the tokens
+func onGuildLeagueScoreEarned(score) -> void:
+	FreemodeData.getInstance().collectItem(ItemConstants.ITEM_ID.GUILD_LEAGUE_SCORE, float(score))
+	if myGun:
+		collectGuildLeagueTokens(int(score), null)
+
+
+## GuildNetworkHandler.onGetUserFreemodeInfoResponse (room part): {userId: {guildId, guildName, guildMedal,
+## guildAvatar}} -> chair.updateGuildInfo
+func onGuildUsersInfoUpdate(usersInfo) -> void:
+	if not usersInfo is Dictionary:
+		return
+	for userId in usersInfo:
+		var chair := getUserById(int(userId))
+		var info: Dictionary = usersInfo[userId]
+		if chair:
+			chair.updateGuildInfo(int(info.get("guildId", 0)), int(info.get("guildAvatar", 0)),
+				str(info.get("guildName", "")), int(info.get("guildMedal", 0)), int(userId))
 
 
 ## collectGuildLeagueTokens(amount, pos): up to 20 league score icons fly to my avatar, then "+N" (gold-coloured

@@ -20,6 +20,8 @@ offset_right = 0
 
 offset_bottom = 0
 
+mouse_filter = 2
+
 [node name="_root" type="Panel" parent="."]
 anchor_left = 0
 anchor_right = 0
@@ -70,6 +72,9 @@ offset_right = 50
 offset_top = -2
 offset_bottom = 44
 pivot_offset = Vector2(50.0, 23.0)
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -77,6 +82,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
+metadata/user_data = "EmptyString, fitSingleLine"
 
 [node name="_imgSelected" type="TextureRect" parent="_root"]
 anchor_left = 0

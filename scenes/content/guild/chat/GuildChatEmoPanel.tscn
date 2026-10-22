@@ -1,8 +1,8 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_close.png.tres" id="107"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/guild_box_1.png.tres" id="1968"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/guild_box_3.png.tres" id="1969"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/guild_box_1.png.tres" id="1977"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/guild_box_3.png.tres" id="1978"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1"]
 texture = ExtResource("107")
@@ -32,11 +32,15 @@ texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5"]
+
 [node name="Node" type="Control"]
 
 offset_right = 0
 
 offset_bottom = 0
+
+mouse_filter = 2
 
 [node name="_imgPanel" type="NinePatchRect" parent="."]
 anchor_left = 0
@@ -48,7 +52,7 @@ offset_right = 275
 offset_top = -0
 offset_bottom = 130
 pivot_offset = Vector2(275.0, 0.0)
-texture = ExtResource("1968")
+texture = ExtResource("1977")
 patch_margin_left = 128
 patch_margin_right = 128
 patch_margin_top = 30
@@ -65,7 +69,7 @@ offset_right = 0
 offset_top = -55
 offset_bottom = 55
 pivot_offset = Vector2(266.75, 55.0)
-texture = ExtResource("1969")
+texture = ExtResource("1978")
 patch_margin_left = 99
 patch_margin_right = 99
 patch_margin_top = 30
@@ -86,5 +90,6 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_1")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_2")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_3")
 theme_override_styles/hover = SubResource("StyleBoxTexture_4")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_5")
 mouse_filter = 0
 scale = Vector2(0.8, 0.8)

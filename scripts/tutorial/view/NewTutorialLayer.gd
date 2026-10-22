@@ -212,7 +212,7 @@ func _initCatchFishEventListener(fishType: int, caughtFunc: Callable) -> void:
 		rm.checkFishAlive(fishType)
 
 
-## RoomModule.sendNewbieBuffRequest(fishType): TODO(room) not ported in RoomModule yet
+## RoomModule.sendNewbieBuffRequest(fishType): the newbie buff of that fish (INGAME_BUFF_NEWBIE)
 func _sendNewbieBuff(fishType: int) -> void:
 	var rm := RoomModule.getInstance()
 	if rm.has_method(&"sendNewbieBuffRequest"):

@@ -1,21 +1,21 @@
-[gd_scene load_steps=34 format=3]
+[gd_scene load_steps=35 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/inventory/InventoryTabUI.tscn" id="2220"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/inventory/inventory_base_gun.png.tres" id="2226"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/gun-n-bullet/new_bullet_13.png.tres" id="2227"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-0/gem_001.png.tres" id="2228"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/gem_002.png.tres" id="2229"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-0/gem_003.png.tres" id="2230"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/room_icon_shield.png.tres" id="2231"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/hud/room_button_ava.png.tres" id="2232"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/inventory/InventoryItemSlotUI.tscn" id="2233"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/inventory/inventory_frame_buff.png.tres" id="2234"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/inventory/btn_supermode_tab.png.tres" id="2235"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/inventory/btn_supermode_disable.png.tres" id="2236"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/inventory/btn_supermode_1.png.tres" id="2237"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/inventory/btn_supermode_2.png.tres" id="2238"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/inventory/btn_supermode_3.png.tres" id="2239"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/inventory/InventoryTabUI.tscn" id="2231"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/inventory/inventory_base_gun.png.tres" id="2237"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/gun-n-bullet/new_bullet_13.png.tres" id="2238"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-0/gem_001.png.tres" id="2239"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/gem_002.png.tres" id="2240"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-0/gem_003.png.tres" id="2241"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/room_icon_shield.png.tres" id="2242"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/hud/room_button_ava.png.tres" id="2243"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/inventory/InventoryItemSlotUI.tscn" id="2244"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/inventory/inventory_frame_buff.png.tres" id="2245"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/inventory/btn_supermode_tab.png.tres" id="2246"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/inventory/btn_supermode_disable.png.tres" id="2247"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/inventory/btn_supermode_1.png.tres" id="2248"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/inventory/btn_supermode_2.png.tres" id="2249"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/inventory/btn_supermode_3.png.tres" id="2250"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -24,104 +24,106 @@ bg_color = Color(1, 1, 1, 0)
 bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
-texture = ExtResource("2236")
+texture = ExtResource("2247")
 texture_margin_left = 15.0
 texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
-texture = ExtResource("2236")
+texture = ExtResource("2247")
 texture_margin_left = 15.0
 texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5"]
-texture = ExtResource("2237")
+texture = ExtResource("2248")
 texture_margin_left = 15.0
 texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6"]
-texture = ExtResource("2236")
+texture = ExtResource("2247")
 texture_margin_left = 15.0
 texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
-[sub_resource type="LabelSettings" id="LabelSettings_7"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_8"]
 font = ExtResource("9")
 font_size = 19
 font_color = Color(0.49804, 0.49804, 0.49804, 1)
 outline_size = 6
 outline_color = Color(1, 1, 1, 1)
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8"]
-texture = ExtResource("2236")
-texture_margin_left = 15.0
-texture_margin_right = 15.0
-texture_margin_top = 11.0
-texture_margin_bottom = 11.0
-
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_9"]
-texture = ExtResource("2236")
+texture = ExtResource("2247")
 texture_margin_left = 15.0
 texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_10"]
-texture = ExtResource("2238")
+texture = ExtResource("2247")
 texture_margin_left = 15.0
 texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_11"]
-texture = ExtResource("2236")
+texture = ExtResource("2249")
 texture_margin_left = 15.0
 texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
-[sub_resource type="LabelSettings" id="LabelSettings_12"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_12"]
+texture = ExtResource("2247")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_13"]
 font = ExtResource("9")
 font_size = 19
 font_color = Color(0, 0.38431, 0.73725, 1)
 outline_size = 6
 outline_color = Color(1, 1, 1, 1)
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_13"]
-texture = ExtResource("2236")
-texture_margin_left = 15.0
-texture_margin_right = 15.0
-texture_margin_top = 11.0
-texture_margin_bottom = 11.0
-
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_14"]
-texture = ExtResource("2236")
+texture = ExtResource("2247")
 texture_margin_left = 15.0
 texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_15"]
-texture = ExtResource("2239")
+texture = ExtResource("2247")
 texture_margin_left = 15.0
 texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_16"]
-texture = ExtResource("2236")
+texture = ExtResource("2250")
 texture_margin_left = 15.0
 texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
-[sub_resource type="LabelSettings" id="LabelSettings_17"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_17"]
+texture = ExtResource("2247")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_18"]
 font = ExtResource("9")
 font_size = 19
 font_color = Color(0.84706, 0.45882, 0, 1)
@@ -133,6 +135,8 @@ outline_color = Color(1, 1, 1, 1)
 offset_right = 0
 
 offset_bottom = 0
+
+mouse_filter = 2
 
 [node name="_pnl" type="Panel" parent="."]
 anchor_left = 0
@@ -147,7 +151,7 @@ pivot_offset = Vector2(320.0, 1000.0)
 theme_override_styles/panel = SubResource("StyleBoxFlat_1")
 mouse_filter = 0
 
-[node name="_tab" parent="_pnl" instance=ExtResource("2220")]
+[node name="_tab" parent="_pnl" instance=ExtResource("2231")]
 anchor_left = 0.5
 anchor_right = 0.5
 anchor_top = 1
@@ -181,7 +185,7 @@ offset_right = 120.5
 offset_top = -120
 offset_bottom = 120
 pivot_offset = Vector2(120.5, 120.0)
-texture = ExtResource("2226")
+texture = ExtResource("2237")
 expand_mode = 1
 mouse_filter = 2
 
@@ -195,7 +199,7 @@ offset_right = 230
 offset_top = -112.5
 offset_bottom = 12.5
 pivot_offset = Vector2(0.0, 62.5)
-texture = ExtResource("2227")
+texture = ExtResource("2238")
 expand_mode = 1
 mouse_filter = 2
 visible = false
@@ -212,7 +216,7 @@ offset_right = 25
 offset_top = -25
 offset_bottom = 25
 pivot_offset = Vector2(25.0, 25.0)
-texture = ExtResource("2228")
+texture = ExtResource("2239")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.8, 0.8)
@@ -227,7 +231,7 @@ offset_right = 25
 offset_top = -25
 offset_bottom = 25
 pivot_offset = Vector2(25.0, 25.0)
-texture = ExtResource("2229")
+texture = ExtResource("2240")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.8, 0.8)
@@ -242,7 +246,7 @@ offset_right = 25
 offset_top = -25
 offset_bottom = 25
 pivot_offset = Vector2(25.0, 25.0)
-texture = ExtResource("2230")
+texture = ExtResource("2241")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.8, 0.8)
@@ -257,7 +261,7 @@ offset_right = 252.202
 offset_top = -62.8064
 offset_bottom = -12.8064
 pivot_offset = Vector2(24.0, 25.0)
-texture = ExtResource("2231")
+texture = ExtResource("2242")
 expand_mode = 1
 mouse_filter = 2
 
@@ -271,12 +275,12 @@ offset_right = 76
 offset_top = -76
 offset_bottom = -4
 pivot_offset = Vector2(36.0, 36.0)
-texture = ExtResource("2232")
+texture = ExtResource("2243")
 expand_mode = 1
 mouse_filter = 2
 visible = false
 
-[node name="_gunSkinSlot" parent="_pnl/_fittingRoom" instance=ExtResource("2233")]
+[node name="_gunSkinSlot" parent="_pnl/_fittingRoom" instance=ExtResource("2244")]
 anchor_left = 0.13
 anchor_right = 0.13
 anchor_top = 1
@@ -287,7 +291,7 @@ offset_top = -390
 offset_bottom = -390
 mouse_filter = 2
 
-[node name="_wingsSlot" parent="_pnl/_fittingRoom" instance=ExtResource("2233")]
+[node name="_wingsSlot" parent="_pnl/_fittingRoom" instance=ExtResource("2244")]
 anchor_left = 0.13
 anchor_right = 0.13
 anchor_top = 1
@@ -298,7 +302,7 @@ offset_top = -270
 offset_bottom = -270
 mouse_filter = 2
 
-[node name="_trailSlot" parent="_pnl/_fittingRoom" instance=ExtResource("2233")]
+[node name="_trailSlot" parent="_pnl/_fittingRoom" instance=ExtResource("2244")]
 anchor_left = 0.13
 anchor_right = 0.13
 anchor_top = 1
@@ -309,7 +313,7 @@ offset_top = -150
 offset_bottom = -150
 mouse_filter = 2
 
-[node name="_hudSlot" parent="_pnl/_fittingRoom" instance=ExtResource("2233")]
+[node name="_hudSlot" parent="_pnl/_fittingRoom" instance=ExtResource("2244")]
 anchor_left = 0.87
 anchor_right = 0.87
 anchor_top = 1
@@ -320,7 +324,7 @@ offset_top = -390
 offset_bottom = -390
 mouse_filter = 2
 
-[node name="_gem00Slot" parent="_pnl/_fittingRoom" instance=ExtResource("2233")]
+[node name="_gem00Slot" parent="_pnl/_fittingRoom" instance=ExtResource("2244")]
 anchor_left = 0.87
 anchor_right = 0.87
 anchor_top = 1
@@ -332,7 +336,7 @@ offset_bottom = -290
 mouse_filter = 2
 scale = Vector2(0.6, 0.6)
 
-[node name="_gem01Slot" parent="_pnl/_fittingRoom" instance=ExtResource("2233")]
+[node name="_gem01Slot" parent="_pnl/_fittingRoom" instance=ExtResource("2244")]
 anchor_left = 0.87
 anchor_right = 0.87
 anchor_top = 1
@@ -344,7 +348,7 @@ offset_bottom = -215
 mouse_filter = 2
 scale = Vector2(0.6, 0.6)
 
-[node name="_gem02Slot" parent="_pnl/_fittingRoom" instance=ExtResource("2233")]
+[node name="_gem02Slot" parent="_pnl/_fittingRoom" instance=ExtResource("2244")]
 anchor_left = 0.87
 anchor_right = 0.87
 anchor_top = 1
@@ -366,7 +370,7 @@ offset_right = 249.5
 offset_top = -94.4993
 offset_bottom = -5.4993
 pivot_offset = Vector2(249.5, 44.5)
-texture = ExtResource("2234")
+texture = ExtResource("2245")
 expand_mode = 1
 mouse_filter = 2
 
@@ -380,7 +384,7 @@ offset_right = 137.358
 offset_top = -25
 offset_bottom = 25
 pivot_offset = Vector2(137.3583, 25.0)
-texture = ExtResource("2235")
+texture = ExtResource("2246")
 patch_margin_left = 84
 patch_margin_right = 84
 patch_margin_top = 16
@@ -402,6 +406,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_3")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_4")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_5")
 theme_override_styles/hover = SubResource("StyleBoxTexture_6")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_7")
 mouse_filter = 0
 scale = Vector2(1.1, 1.1)
 
@@ -420,7 +425,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_7")
+label_settings = SubResource("LabelSettings_8")
 mouse_filter = 2
 
 [node name="_btnSuperMode2" type="Button" parent="_pnl/_fittingRoom/_superModeTab"]
@@ -433,10 +438,11 @@ offset_right = 35
 offset_top = -17.5
 offset_bottom = 17.5
 pivot_offset = Vector2(35.0, 17.5)
-theme_override_styles/normal = SubResource("StyleBoxTexture_8")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_9")
-theme_override_styles/disabled = SubResource("StyleBoxTexture_10")
-theme_override_styles/hover = SubResource("StyleBoxTexture_11")
+theme_override_styles/normal = SubResource("StyleBoxTexture_9")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_10")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_11")
+theme_override_styles/hover = SubResource("StyleBoxTexture_12")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_7")
 mouse_filter = 0
 scale = Vector2(1.1, 1.1)
 
@@ -455,7 +461,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_12")
+label_settings = SubResource("LabelSettings_13")
 mouse_filter = 2
 
 [node name="_btnSuperMode3" type="Button" parent="_pnl/_fittingRoom/_superModeTab"]
@@ -468,10 +474,11 @@ offset_right = 35
 offset_top = -17.5
 offset_bottom = 17.5
 pivot_offset = Vector2(35.0, 17.5)
-theme_override_styles/normal = SubResource("StyleBoxTexture_13")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_14")
-theme_override_styles/disabled = SubResource("StyleBoxTexture_15")
-theme_override_styles/hover = SubResource("StyleBoxTexture_16")
+theme_override_styles/normal = SubResource("StyleBoxTexture_14")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_15")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_16")
+theme_override_styles/hover = SubResource("StyleBoxTexture_17")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_7")
 mouse_filter = 0
 scale = Vector2(1.1, 1.1)
 
@@ -490,5 +497,5 @@ horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_17")
+label_settings = SubResource("LabelSettings_18")
 mouse_filter = 2

@@ -149,7 +149,8 @@ func run() -> int:
 	await _shot("event28_result_multi")
 	if result:
 		result._onBtnClaimClicked()
-		await _waitFor(func(): return not is_instance_valid(result), 6.0)
+		var ref: WeakRef = weakref(result)  # (a lambda capture of a freed node is an engine error)
+		await _waitFor(func(): return ref.get_ref() == null, 6.0)
 
 	# ── TURN: one station (the grand prize) -> the station bubble ──
 	await get_tree().create_timer(0.5).timeout
@@ -164,15 +165,17 @@ func run() -> int:
 	await _shot("event28_result_single")
 	if result:
 		result._onBtnClaimClicked()
-		await _waitFor(func(): return not is_instance_valid(result), 6.0)
+		var ref: WeakRef = weakref(result)  # (a lambda capture of a freed node is an engine error)
+		await _waitFor(func(): return ref.get_ref() == null, 6.0)
 
 	# ── all claimed -> reset layer ──
 	var all := []
 	for i in 15:
 		all.append(i)
 	_send(ProtoCmd.EVENT_28_RESET, "ResponseEvent28Reset", {"returnCode": 1, "sessionInfo": _session(80, all, true, 108)})
-	var old := layer
-	await _waitFor(func(): return get_tree().current_scene != old and get_tree().current_scene is Event28Layer, 3.0)
+	var oldId := layer.get_instance_id()  # (not the node: a lambda capture of a freed node is an engine error)
+	var isNew := func(): return get_tree().current_scene is Event28Layer and get_tree().current_scene.get_instance_id() != oldId
+	await _waitFor(isNew, 3.0)
 	layer = get_tree().current_scene as Event28Layer
 	await get_tree().create_timer(0.8).timeout
 	_check("reset layer", layer != null and is_instance_valid(layer._layoutReset) and layer._layoutReset.visible

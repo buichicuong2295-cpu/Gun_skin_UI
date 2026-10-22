@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3]
 
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event33/event33_btn_prev.png.tres" id="1538"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event33/event33_btn_prev_gray.png.tres" id="1539"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event33/event33_btn_prev.png.tres" id="1547"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event33/event33_btn_prev_gray.png.tres" id="1548"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -11,6 +11,8 @@ bg_color = Color(1, 1, 1, 0)
 offset_right = 0
 
 offset_bottom = 0
+
+mouse_filter = 2
 
 [node name="_layout" type="Panel" parent="."]
 anchor_left = 0
@@ -47,9 +49,9 @@ offset_right = -133
 offset_top = -30
 offset_bottom = 30
 pivot_offset = Vector2(22.0, 30.0)
-texture_normal = ExtResource("1538")
-texture_pressed = ExtResource("1538")
-texture_disabled = ExtResource("1539")
+texture_normal = ExtResource("1547")
+texture_pressed = ExtResource("1547")
+texture_disabled = ExtResource("1548")
 ignore_texture_size = true
 stretch_mode = 0
 mouse_filter = 0
@@ -65,9 +67,9 @@ offset_right = 177
 offset_top = -30
 offset_bottom = 30
 pivot_offset = Vector2(22.0, 30.0)
-texture_normal = ExtResource("1538")
-texture_pressed = ExtResource("1538")
-texture_disabled = ExtResource("1539")
+texture_normal = ExtResource("1547")
+texture_pressed = ExtResource("1547")
+texture_disabled = ExtResource("1548")
 ignore_texture_size = true
 stretch_mode = 0
 mouse_filter = 0

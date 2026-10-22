@@ -4,8 +4,8 @@
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_orange.png.tres" id="106"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_green_3.png.tres" id="367"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/prophecy/prophecy_result_glow.png.tres" id="3002"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/prophecy/prophecy_result.png.tres" id="3003"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/prophecy/prophecy_result_glow.png.tres" id="3013"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/prophecy/prophecy_result.png.tres" id="3014"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -118,7 +118,7 @@ offset_right = 266.5
 offset_top = -368.604
 offset_bottom = 325
 pivot_offset = Vector2(266.5, 693.6038)
-texture = ExtResource("3002")
+texture = ExtResource("3013")
 patch_margin_left = 178
 patch_margin_right = 178
 patch_margin_top = 170
@@ -135,7 +135,7 @@ offset_right = 248
 offset_top = -824.5
 offset_bottom = -26.5
 pivot_offset = Vector2(248.0, 798.0)
-texture = ExtResource("3003")
+texture = ExtResource("3014")
 patch_margin_left = 178
 patch_margin_right = 178
 patch_margin_top = 257
@@ -179,6 +179,9 @@ offset_right = 64.7491
 offset_top = -22
 offset_bottom = 22
 pivot_offset = Vector2(64.7491, 22.0)
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -186,6 +189,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
+metadata/user_data = "fitSingleLine,EmptyString"
 
 [node name="_layoutInner" type="Panel" parent="_root"]
 anchor_left = 0
@@ -199,6 +203,7 @@ offset_bottom = 236.113
 pivot_offset = Vector2(190.0, 236.11345)
 theme_override_styles/panel = SubResource("StyleBoxFlat_4")
 mouse_filter = 2
+metadata/user_data = "IgnoreFill"
 
 [node name="_layoutTop" type="Panel" parent="_root/_layoutInner"]
 anchor_left = 0
@@ -236,10 +241,12 @@ offset_bottom = 0.5
 pivot_offset = Vector2(64.0, 15.5)
 text = "txt_prophecy_stick_number"
 metadata/localize_key = true
+metadata/ck_text = true
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_6")
 mouse_filter = 2
+metadata/user_data = "localize2:prophecy"
 
 [node name="_txtStickNumber" type="Label" parent="_root/_layoutInner/_layoutTop/_nodeStickNumber"]
 anchor_left = 0
@@ -251,10 +258,12 @@ offset_right = 22.5
 offset_top = -15
 offset_bottom = 47
 pivot_offset = Vector2(22.5, 31.0)
+metadata/ck_text = true
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_7")
 mouse_filter = 2
+metadata/user_data = "EmptyString"
 
 [node name="_txtStickType" type="Label" parent="_root/_layoutInner/_layoutTop"]
 anchor_left = 0.5
@@ -266,10 +275,12 @@ offset_right = 155.5
 offset_top = -103.094
 offset_bottom = -43.094
 pivot_offset = Vector2(155.5, 30.0)
+metadata/ck_text = true
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_8")
 mouse_filter = 2
+metadata/user_data = "EmptyString"
 
 [node name="_txtYouReceived" type="Label" parent="_root/_layoutInner/_layoutTop"]
 anchor_left = 0.5264
@@ -283,10 +294,12 @@ offset_bottom = -14.39
 pivot_offset = Vector2(100.5, 14.0)
 text = "txt_you_received_rewards"
 metadata/localize_key = true
+metadata/ck_text = true
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_9")
 mouse_filter = 2
+metadata/user_data = "localize2"
 
 [node name="_gridRewards" type="Panel" parent="_root/_layoutInner"]
 anchor_left = 0
@@ -300,6 +313,7 @@ offset_bottom = -133
 pivot_offset = Vector2(190.0, 90.0)
 theme_override_styles/panel = SubResource("StyleBoxFlat_10")
 mouse_filter = 2
+metadata/user_data = "IgnoreFill"
 
 [node name="_txtPoem" type="Label" parent="_root/_layoutInner"]
 anchor_left = 0.5
@@ -311,6 +325,9 @@ offset_right = 181.914
 offset_top = -135
 offset_bottom = -25
 pivot_offset = Vector2(181.91395, 55.0)
+metadata/ck_text = true
+metadata/ck_fit = "multiple"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -319,6 +336,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_11")
 mouse_filter = 2
+metadata/user_data = "EmptyString,fitMultipleLine"
 
 [node name="_layoutShare" type="Panel" parent="_root"]
 anchor_left = 0
@@ -359,6 +377,9 @@ offset_bottom = 22.7964
 pivot_offset = Vector2(81.07, 22.79635)
 text = "text_share"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -366,3 +387,4 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_13")
 mouse_filter = 2
+metadata/user_data = "fitSingleLine, localize"

@@ -1,10 +1,10 @@
 [gd_scene load_steps=4 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/common_small_gold.png.tres" id="149"]
-[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="3361"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="3372"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
-font = ExtResource("3361")
+font = ExtResource("3372")
 font_size = 28
 font_color = Color(0.11765, 0.82353, 0.11765, 1)
 shadow_size = 1
@@ -16,6 +16,8 @@ shadow_offset = Vector2(1.0, 1.0)
 offset_right = 0
 
 offset_bottom = 0
+
+mouse_filter = 2
 
 [node name="label_Reward" type="Label" parent="."]
 anchor_left = 0

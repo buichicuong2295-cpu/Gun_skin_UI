@@ -1,20 +1,20 @@
-[gd_scene load_steps=26 format=3]
+[gd_scene load_steps=27 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_clock.png.tres" id="8"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_close.png.tres" id="107"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/popup_02.png" id="2826"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/prophecy/frames/offer/event/prophecy/offer/icon_xinxam.png.tres" id="3008"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/prophecy/frames/offer/event/prophecy/offer/title.png.tres" id="3009"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/prophecy/frames/offer/event/prophecy/offer/txt_xinxam.png.tres" id="3010"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/prophecy/frames/offer/event/prophecy/offer/frame_offer.png.tres" id="3011"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/prophecy/frames/offer/event/prophecy/offer/frame_item_2.png.tres" id="3012"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/prophecy/frames/offer/event/prophecy/offer/frame_item.png.tres" id="3013"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/prophecy/frames/offer/event/prophecy/offer/frame_item_3.png.tres" id="3014"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/prophecy/frames/offer/event/prophecy/offer/icon_plus.png.tres" id="3016"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/prophecy/frames/offer/event/prophecy/offer/frame_item_4.png.tres" id="3017"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/prophecy/common/ProphecyOfferNodePay.tscn" id="3018"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/prophecy/frames/offer/event/prophecy/offer/frame_time.png.tres" id="3019"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/popup_02.png" id="2837"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/prophecy/frames/offer/event/prophecy/offer/icon_xinxam.png.tres" id="3019"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/prophecy/frames/offer/event/prophecy/offer/title.png.tres" id="3020"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/prophecy/frames/offer/event/prophecy/offer/txt_xinxam.png.tres" id="3021"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/prophecy/frames/offer/event/prophecy/offer/frame_offer.png.tres" id="3022"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/prophecy/frames/offer/event/prophecy/offer/frame_item_2.png.tres" id="3023"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/prophecy/frames/offer/event/prophecy/offer/frame_item.png.tres" id="3024"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/prophecy/frames/offer/event/prophecy/offer/frame_item_3.png.tres" id="3025"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/prophecy/frames/offer/event/prophecy/offer/icon_plus.png.tres" id="3027"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/prophecy/frames/offer/event/prophecy/offer/frame_item_4.png.tres" id="3028"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/prophecy/common/ProphecyOfferNodePay.tscn" id="3029"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/prophecy/frames/offer/event/prophecy/offer/frame_time.png.tres" id="3030"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
 font = ExtResource("2")
@@ -67,7 +67,9 @@ texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
-[sub_resource type="LabelSettings" id="LabelSettings_10"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_10"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_11"]
 font = ExtResource("2")
 font_size = 26
 
@@ -86,7 +88,7 @@ offset_right = 315
 offset_top = -415
 offset_bottom = 415
 pivot_offset = Vector2(315.0, 415.0)
-texture = ExtResource("2826")
+texture = ExtResource("2837")
 patch_margin_left = 193
 patch_margin_right = 193
 patch_margin_top = 239
@@ -103,7 +105,7 @@ offset_right = 270.5
 offset_top = -140.5
 offset_bottom = 140.5
 pivot_offset = Vector2(270.5, 140.5)
-texture = ExtResource("3009")
+texture = ExtResource("3020")
 expand_mode = 1
 mouse_filter = 2
 
@@ -117,7 +119,7 @@ offset_right = 60
 offset_top = -64.5
 offset_bottom = 64.5
 pivot_offset = Vector2(60.0, 64.5)
-texture = ExtResource("3008")
+texture = ExtResource("3019")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.9, 0.9)
@@ -132,7 +134,7 @@ offset_right = 126.5
 offset_top = -61.5
 offset_bottom = 61.5
 pivot_offset = Vector2(126.5, 61.5)
-texture = ExtResource("3010")
+texture = ExtResource("3021")
 expand_mode = 1
 mouse_filter = 2
 
@@ -146,7 +148,7 @@ offset_right = 257.5
 offset_top = -209
 offset_bottom = 209
 pivot_offset = Vector2(257.5, 209.0)
-texture = ExtResource("3011")
+texture = ExtResource("3022")
 expand_mode = 1
 mouse_filter = 2
 
@@ -160,7 +162,7 @@ offset_right = 237
 offset_top = -114
 offset_bottom = 114
 pivot_offset = Vector2(237.0, 114.0)
-texture = ExtResource("3012")
+texture = ExtResource("3023")
 expand_mode = 1
 mouse_filter = 2
 
@@ -174,7 +176,7 @@ offset_right = 113.5
 offset_top = -22.5
 offset_bottom = 22.5
 pivot_offset = Vector2(113.5, 22.5)
-texture = ExtResource("3013")
+texture = ExtResource("3024")
 expand_mode = 1
 mouse_filter = 2
 
@@ -189,11 +191,14 @@ offset_top = -20
 offset_bottom = 20
 pivot_offset = Vector2(0.0, 20.0)
 text = "Item rồng thiêng"
+metadata/ck_text = true
+metadata/ck_fit = "width:205"
 vertical_alignment = 1
 grow_horizontal = 1
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_1")
 mouse_filter = 2
+metadata/user_data = "fitTextWidth:205"
 
 [node name="_imgItemDescBgr" type="TextureRect" parent="_imgPopup/_imgMainFrame/_imgItemBg"]
 anchor_left = 0.56
@@ -205,7 +210,7 @@ offset_right = 183.5
 offset_top = -77
 offset_bottom = 77
 pivot_offset = Vector2(183.5, 77.0)
-texture = ExtResource("3014")
+texture = ExtResource("3025")
 expand_mode = 1
 mouse_filter = 2
 
@@ -285,7 +290,7 @@ offset_right = 27
 offset_top = -27
 offset_bottom = 27
 pivot_offset = Vector2(27.0, 27.0)
-texture = ExtResource("3016")
+texture = ExtResource("3027")
 expand_mode = 1
 mouse_filter = 2
 
@@ -312,7 +317,7 @@ offset_right = 150
 offset_top = -50.5
 offset_bottom = 50.5
 pivot_offset = Vector2(150.0, 50.5)
-texture = ExtResource("3017")
+texture = ExtResource("3028")
 patch_margin_left = 40
 patch_margin_right = 40
 patch_margin_top = 40
@@ -333,10 +338,11 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_6")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_7")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_8")
 theme_override_styles/hover = SubResource("StyleBoxTexture_9")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_10")
 mouse_filter = 0
 scale = Vector2(1.2, 1.2)
 
-[node name="_nodePay" parent="_imgPopup" instance=ExtResource("3018")]
+[node name="_nodePay" parent="_imgPopup" instance=ExtResource("3029")]
 anchor_left = 0.5
 anchor_right = 0.5
 anchor_top = 0.85
@@ -357,7 +363,7 @@ offset_right = 79.5
 offset_top = -13.5
 offset_bottom = 13.5
 pivot_offset = Vector2(79.5, 13.5)
-texture = ExtResource("3019")
+texture = ExtResource("3030")
 expand_mode = 1
 mouse_filter = 2
 
@@ -376,7 +382,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_10")
+label_settings = SubResource("LabelSettings_11")
 mouse_filter = 2
 
 [node name="_imgClock" type="TextureRect" parent="_imgPopup/_imgTimerBg"]

@@ -3,7 +3,7 @@
 ## the bottom tabs (payment / forge, shop, home, equipment, ranking) with their layouts created on first use (the
 ## skin tab is a sub-tab sharing the equipment slot), currency animations (the HUD holds back the ascension milestone
 ## currencies not flown yet), collect effects after a play, the server responses forwarded to the tabs.
-## TODO(GĐ6): cheat touches on the tooltips (ENDLESSBOSSADDITEM)
+## Non-live: a tap on the energy / pearl / flame tooltip adds 1000 of it (ENDLESSBOSSADDITEM cheat).
 class_name EndlessBossLayer
 extends BaseNode
 
@@ -122,6 +122,19 @@ func _initEvents() -> void:
 	_initTooltipWithImg(ui("_imgFlameBgr"), ui("_imgFlameTooltip"))
 	_initTooltipWithImg(ui("_imgFlame"), ui("_imgFlameTooltip"))
 	GameUtils.initPressableWidget(ui("_imgInfoIcon"), _onInfoIconPressed)
+	_initCheat()
+
+
+func _initCheat() -> void:
+	if GC.isLive():
+		return
+	# the energy timer is a zero-size node: its touch area is its _imgBgr (JS fillContainer(this, this._imgBgr))
+	var cheats := [[_energyTimer.ui("_imgBgr"), ItemConstants.ITEM_ID.ENDLESS_BOSS_ENERGY],
+		[ui("_imgPearlTooltip"), ItemConstants.ITEM_ID.ENDLESS_BOSS_PEARL],
+		[ui("_imgFlameTooltip"), ItemConstants.ITEM_ID.ENDLESS_BOSS_FLAME]]
+	for c in cheats:
+		var itemId: int = c[1]
+		GameUtils.initPressableWidget(c[0], func(): CheatModule.getInstance().sendCmd("ENDLESSBOSSADDITEM;%d;1000" % itemId))
 
 
 func _initTooltipWithImg(img: Control, tooltip: CanvasItem) -> void:

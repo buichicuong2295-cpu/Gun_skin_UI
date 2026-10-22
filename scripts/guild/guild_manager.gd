@@ -676,7 +676,7 @@ func onQuestClaimResponse(response: Dictionary) -> void:
 	if coupon != null:
 		LobbyModule.getInstance().sendUpdateInventory()
 		_questData.decreaseRemainAvailableOfferCoupon()
-		# TODO(GĐ4): OfferManager.onReceiveOfferCoupon (offer coupons not ported) when the popup hides
+		# OfferManager.onReceiveOfferCoupon when the popup hides
 		var om := OfferManager.getInstance()
 		if popup and om.has_method(&"onReceiveOfferCoupon"):
 			popup.setHideCallback(func(): om.call(&"onReceiveOfferCoupon", int(coupon.get("itemId", 0)), float(coupon.get("amount", 0))))

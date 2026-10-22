@@ -219,7 +219,7 @@ class StickBox extends BaseNode:
 	func initData() -> void:
 		match _theme:
 			THEME.Aladdin:
-				ProphecyWidgets._resizeAroundCentre(_blackBackground, BaseNode.DESIGN_SIZE * 2)
+				ProphecyWidgets._resizeAroundCentre(_blackBackground, GameUtils.getWinSize(self) * 2)
 				_spineLamp.setAnimation(0, "idle", true)
 				_spineLamp.setCompleteListener(func(animName: String):
 					if animName == "" or animName == "gem":
@@ -227,7 +227,7 @@ class StickBox extends BaseNode:
 						_spineLamp.setAnimation(0, "idle", true))
 			THEME.FortuneCookies:
 				EventUiUtils.playTimeline(self, "idle", 0)
-				ProphecyWidgets._resizeAroundCentre(_blackBackground, BaseNode.DESIGN_SIZE * 2)
+				ProphecyWidgets._resizeAroundCentre(_blackBackground, GameUtils.getWinSize(self) * 2)
 			_:
 				_numberSlots = []
 				for i in range(2, 10):
@@ -1073,13 +1073,16 @@ class Icon extends EventItem:
 		else:
 			_timeText.text = TimeUtil.formatCountdownTime(_remainTime)
 
-	## the event ended: the feature menu drops the icon (TODO: EventCycleHintRefreshManager)
+	## the event ended: ProphecyManager.onIconExpired (the next-cycle wait, else the feature menu drops the icon)
 	func setWhenTimeOut() -> void:
 		_remainTime = 0
 		_ticking = false
-		EventManager.getInstance().refreshFeatureMenu()
+		ProphecyManager.getInstance().onIconExpired(self)
 
 	func refreshIcon() -> void:
+		# a menu refresh during the retries keeps the touch locked
+		if not EventCycleHintRefreshManager.getInstance().isPending(EventConstant.EVENT_ID.PROPHECY):
+			unlockNextCycleWait()
 		refreshReddot()
 		var isMax := not ProphecyManager.getInstance().hasRemainRollTimeToday()
 		if isMax:
@@ -1098,6 +1101,17 @@ class Icon extends EventItem:
 
 	func onBtnClicked(_sender = null) -> void:
 		ProphecyManager.getInstance().showView()
+
+	## no tap into the event with the expired data while the next cycle is awaited
+	func lockNextCycleWait() -> void:
+		if is_instance_valid(_btn):
+			_btn.disabled = true
+			_btn.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	func unlockNextCycleWait() -> void:
+		if is_instance_valid(_btn):
+			_btn.disabled = false
+			_btn.mouse_filter = Control.MOUSE_FILTER_STOP
 
 	func getIconScaleY() -> float:
 		return scale.y

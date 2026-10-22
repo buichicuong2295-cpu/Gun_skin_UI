@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/ui_progress_bar_bg_small.png.tres" id="4"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/ui_progress_bar_full_small.png.tres" id="5"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/ui_progress_bar_running_small.png.tres" id="2208"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/ui_progress_bar_running_small.png.tres" id="2219"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
 font = ExtResource("9")
@@ -19,6 +19,8 @@ shadow_offset = Vector2(0.0, 1.0)
 offset_right = 0
 
 offset_bottom = 0
+
+mouse_filter = 2
 
 [node name="_imgProgressBg" type="TextureRect" parent="."]
 anchor_left = 0
@@ -59,7 +61,7 @@ offset_right = 108
 offset_top = -8
 offset_bottom = 8
 pivot_offset = Vector2(0.0, 8.0)
-texture_progress = ExtResource("2208")
+texture_progress = ExtResource("2219")
 min_value = 0
 max_value = 100
 value = 100.0

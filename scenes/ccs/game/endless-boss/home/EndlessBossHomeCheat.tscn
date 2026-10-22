@@ -1,11 +1,11 @@
-[gd_scene load_steps=78 format=3]
+[gd_scene load_steps=79 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_close.png.tres" id="69"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_endless_boss_pearl.png.tres" id="453"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_endless_boss_flame.png.tres" id="458"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_endless_boss_energy.png.tres" id="558"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_endless_boss_pearl.png.tres" id="463"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_endless_boss_flame.png.tres" id="468"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_endless_boss_energy.png.tres" id="568"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -235,25 +235,20 @@ texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_64"]
-bg_color = Color(1, 1, 1, 0)
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_64"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_65"]
-bg_color = Color(0, 0, 0, 0.69804)
+bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_66"]
+bg_color = Color(0, 0, 0, 0.69804)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_67"]
 bg_color = Color(0.43529, 0.43529, 0.43529, 1)
 
-[sub_resource type="LabelSettings" id="LabelSettings_67"]
+[sub_resource type="LabelSettings" id="LabelSettings_68"]
 font = ExtResource("2")
 font_size = 20
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_68"]
-texture = ExtResource("69")
-texture_margin_left = 15.0
-texture_margin_right = 15.0
-texture_margin_top = 11.0
-texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_69"]
 texture = ExtResource("69")
@@ -270,6 +265,13 @@ texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_71"]
+texture = ExtResource("69")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_72"]
 texture = ExtResource("69")
 texture_margin_left = 15.0
 texture_margin_right = 15.0
@@ -388,12 +390,15 @@ offset_top = -15.5
 offset_bottom = 15.5
 pivot_offset = Vector2(0.0, 15.5)
 text = "0"
+metadata/ck_text = true
+metadata/ck_fit = "width:164"
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 1
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_8")
 mouse_filter = 2
+metadata/user_data = "fitTextWidth:164"
 
 [node name="_btnPlayScaleSet" type="Panel" parent="_layoutPopup/_layoutPlayScale"]
 anchor_left = 0.77
@@ -466,7 +471,7 @@ offset_right = 37
 offset_top = -50
 offset_bottom = 50
 pivot_offset = Vector2(47.0, 50.0)
-texture = ExtResource("453")
+texture = ExtResource("463")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.4, 0.4)
@@ -522,12 +527,15 @@ offset_top = -15.5
 offset_bottom = 15.5
 pivot_offset = Vector2(0.0, 15.5)
 text = "0"
+metadata/ck_text = true
+metadata/ck_fit = "width:164"
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 1
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_16")
 mouse_filter = 2
+metadata/user_data = "fitTextWidth:164"
 
 [node name="_btnPearlSet" type="Panel" parent="_layoutPopup/_layoutPearl"]
 anchor_left = 0.77
@@ -631,7 +639,7 @@ offset_right = 41
 offset_top = -50
 offset_bottom = 50
 pivot_offset = Vector2(51.0, 50.0)
-texture = ExtResource("458")
+texture = ExtResource("468")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.4, 0.4)
@@ -687,12 +695,15 @@ offset_top = -15.5
 offset_bottom = 15.5
 pivot_offset = Vector2(0.0, 15.5)
 text = "0"
+metadata/ck_text = true
+metadata/ck_fit = "width:164"
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 1
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_26")
 mouse_filter = 2
+metadata/user_data = "fitTextWidth:164"
 
 [node name="_btnFlameSet" type="Panel" parent="_layoutPopup/_layoutFlame"]
 anchor_left = 0.77
@@ -796,7 +807,7 @@ offset_right = 32
 offset_top = -49.5
 offset_bottom = 49.5
 pivot_offset = Vector2(42.0, 49.5)
-texture = ExtResource("558")
+texture = ExtResource("568")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.4, 0.4)
@@ -852,12 +863,15 @@ offset_top = -15.5
 offset_bottom = 15.5
 pivot_offset = Vector2(0.0, 15.5)
 text = "0"
+metadata/ck_text = true
+metadata/ck_fit = "width:164"
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 1
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_36")
 mouse_filter = 2
+metadata/user_data = "fitTextWidth:164"
 
 [node name="_btnEnergySet" type="Panel" parent="_layoutPopup/_layoutEnergy"]
 anchor_left = 0.77
@@ -1002,12 +1016,15 @@ offset_top = -15.5
 offset_bottom = 15.5
 pivot_offset = Vector2(0.0, 15.5)
 text = "0"
+metadata/ck_text = true
+metadata/ck_fit = "width:164"
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 1
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_46")
 mouse_filter = 2
+metadata/user_data = "fitTextWidth:164"
 
 [node name="_btnScenarioSet" type="Panel" parent="_layoutPopup/_layoutScenario"]
 anchor_left = 0.77
@@ -1170,6 +1187,9 @@ offset_top = -28
 offset_bottom = 28
 pivot_offset = Vector2(48.0, 28.0)
 text = "Debug\ncircles: Off"
+metadata/ck_text = true
+metadata/ck_fit = "multiple"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -1178,6 +1198,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_57")
 mouse_filter = 2
+metadata/user_data = "fitMultipleLine"
 
 [node name="_btnDebugPath" type="Panel" parent="_layoutPopup/_layoutMiscButtons"]
 anchor_left = 0
@@ -1203,6 +1224,9 @@ offset_top = -28
 offset_bottom = 28
 pivot_offset = Vector2(48.0, 28.0)
 text = "Debug\npath: Off"
+metadata/ck_text = true
+metadata/ck_fit = "multiple"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -1211,6 +1235,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_59")
 mouse_filter = 2
+metadata/user_data = "fitMultipleLine"
 
 [node name="_btnClose" type="Button" parent="_layoutPopup"]
 anchor_left = 0.94
@@ -1226,6 +1251,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_60")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_61")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_62")
 theme_override_styles/hover = SubResource("StyleBoxTexture_63")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_64")
 mouse_filter = 0
 scale = Vector2(0.7, 0.7)
 
@@ -1239,7 +1265,7 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(275.0, 250.0)
-theme_override_styles/panel = SubResource("StyleBoxFlat_64")
+theme_override_styles/panel = SubResource("StyleBoxFlat_65")
 mouse_filter = 0
 visible = false
 
@@ -1253,7 +1279,7 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(275.0, 250.0)
-theme_override_styles/panel = SubResource("StyleBoxFlat_65")
+theme_override_styles/panel = SubResource("StyleBoxFlat_66")
 mouse_filter = 0
 
 [node name="_tableViewGears" type="ScrollContainer" parent="_layoutPopup/_popupAddGears"]
@@ -1270,6 +1296,7 @@ clip_contents = true
 horizontal_scroll_mode = 3
 vertical_scroll_mode = 3
 mouse_filter = 0
+metadata/user_data = "noscrollbar"
 
 [node name="_btnAddGear2" type="Panel" parent="_layoutPopup/_popupAddGears"]
 anchor_left = 0.5
@@ -1281,7 +1308,7 @@ offset_right = 50
 offset_top = -50
 offset_bottom = -0
 pivot_offset = Vector2(50.0, 50.0)
-theme_override_styles/panel = SubResource("StyleBoxFlat_66")
+theme_override_styles/panel = SubResource("StyleBoxFlat_67")
 mouse_filter = 0
 scale = Vector2(1.25, 1.25)
 
@@ -1300,7 +1327,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_67")
+label_settings = SubResource("LabelSettings_68")
 mouse_filter = 2
 
 [node name="_btnCloseAddGears" type="Button" parent="_layoutPopup/_popupAddGears"]
@@ -1313,9 +1340,10 @@ offset_right = 38
 offset_top = -39.5
 offset_bottom = 39.5
 pivot_offset = Vector2(38.0, 39.5)
-theme_override_styles/normal = SubResource("StyleBoxTexture_68")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_69")
-theme_override_styles/disabled = SubResource("StyleBoxTexture_70")
-theme_override_styles/hover = SubResource("StyleBoxTexture_71")
+theme_override_styles/normal = SubResource("StyleBoxTexture_69")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_70")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_71")
+theme_override_styles/hover = SubResource("StyleBoxTexture_72")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_64")
 mouse_filter = 0
 scale = Vector2(0.7, 0.7)

@@ -1,9 +1,9 @@
 [gd_scene load_steps=7 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30/event30_sub_token.png.tres" id="1384"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30-ranking/event30_ranking_tar_bar.png.tres" id="1435"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30-ranking/event30_top_3.png.tres" id="1443"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30/event30_sub_token.png.tres" id="1393"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30-ranking/event30_ranking_tar_bar.png.tres" id="1444"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30-ranking/event30_top_3.png.tres" id="1452"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
 font = ExtResource("9")
@@ -18,6 +18,8 @@ font_size = 26
 offset_right = 0
 
 offset_bottom = 0
+
+mouse_filter = 2
 
 [node name="_imgAvatar" type="TextureRect" parent="."]
 anchor_left = 0
@@ -42,7 +44,7 @@ offset_right = 94.5
 offset_top = -154
 offset_bottom = 154
 pivot_offset = Vector2(94.5, 154.0)
-texture = ExtResource("1443")
+texture = ExtResource("1452")
 expand_mode = 1
 mouse_filter = 2
 
@@ -56,7 +58,7 @@ offset_right = 52
 offset_top = -15
 offset_bottom = 15
 pivot_offset = Vector2(52.0, 15.0)
-texture = ExtResource("1435")
+texture = ExtResource("1444")
 expand_mode = 1
 mouse_filter = 2
 
@@ -70,7 +72,7 @@ offset_right = 28.1601
 offset_top = -45.5272
 offset_bottom = 10.4728
 pivot_offset = Vector2(28.5, 28.0)
-texture = ExtResource("1384")
+texture = ExtResource("1393")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.7, 0.7)
@@ -103,6 +105,9 @@ offset_right = 72.5
 offset_top = -18
 offset_bottom = 18
 pivot_offset = Vector2(72.5, 18.0)
+metadata/ck_text = true
+metadata/ck_fit = "ellipsis"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -110,6 +115,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_2")
 mouse_filter = 2
+metadata/user_data = "ellipsis,EmptyString"
 
 [node name="_nodeGift" type="Control" parent="_imgMilestone"]
 anchor_left = 0.5

@@ -6,7 +6,6 @@ extends GuildMessageMilestone
 
 func _initCCS() -> void:
 	syncAllChild(Ccs.GuildNewsDateWidget)
-	GuildMessageMilestone.restoreCcsTexture(ui("_imgMilestone"), "guild-news/frame.png")
 
 
 func getMilestoneSize() -> Vector2:

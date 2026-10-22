@@ -23,7 +23,6 @@ static func create() -> GuildShopPopup:
 func _init() -> void:
 	super()
 	syncAllChild(Ccs.GuildShopPopup)
-	GuildQuestUi.applyTextures(self, "GuildShopPopup")
 	_initPopup()
 	_initState()
 	_localize()

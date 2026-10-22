@@ -2,7 +2,8 @@
 ## One quest row: icon, progress, description, up to 3 rewards (right aligned), status arrow / gift box.
 ## Tap: claim when finished, else go to where the quest is done (QuestUtils.goToByQuestAction) and close the layer.
 ## The node's origin is the row centre (the layout root has no size); QuestLayer puts it at SIZE / 2 of its row.
-## TODO(GĐ3): offer coupon rewards (OfferCouponRewardItem + hint), VIP / reborn reward bonus.
+## Offer coupon rewards: OfferCouponRewardItem (tap: QuestLayer.showCouponHint).
+## TODO(GĐ3): VIP / reborn reward bonus.
 class_name QuestItemWidget
 extends BaseNode
 
@@ -33,9 +34,11 @@ func _init() -> void:
 		Utility._settings(labelDescription).font_size = 16
 	elif GC.DEFAULT_LANGUAGE == LangsConfig.RU or GC.DEFAULT_LANGUAGE == LangsConfig.SA:
 		Utility._settings(labelDescription).font_size = 18
-	# initPressableWidget(pnlRoot, onPressed): pass so the list still drags
+	# initPressableWidget(pnlRoot, onPressed): pass so the list still drags (the tap is the list's item_clicked);
+	# its press feedback is played here
 	var pnl: Control = ui("pnlRoot")
 	pnl.mouse_filter = Control.MOUSE_FILTER_PASS
+	pnl.gui_input.connect(_onRootInput)
 
 
 func localize() -> void:
@@ -87,6 +90,34 @@ func onPressed() -> void:
 	var questLayer = QuestModule.getInstance().getQuestLayer()
 	if questLayer:
 		questLayer.onBtnCloseClicked()
+
+
+var _pressTween: Tween = null
+
+
+## AnimationUtils.addPressAnimation (initPressableWidget): on TOUCH_BEGAN the row scales to 0.9 and back (0.1 s + 0.1 s)
+## with the click sound, before any answer of the server. One finger = one press: the emulated mouse press when the
+## touch is emulated as mouse (ScrollList._isOwnPointer), else the first finger's touch.
+func _onRootInput(e: InputEvent) -> void:
+	var pressed := false
+	if e is InputEventMouseButton:
+		pressed = e.pressed and e.button_index == MOUSE_BUTTON_LEFT
+	elif e is InputEventScreenTouch:
+		pressed = e.pressed and e.index == 0 and not Input.is_emulating_mouse_from_touch()
+	if pressed:
+		playPressAnimation()
+
+
+func playPressAnimation() -> void:
+	var pnl: Control = ui("pnlRoot")
+	if pnl.mouse_filter == Control.MOUSE_FILTER_IGNORE:  # disappearing (claimed)
+		return
+	if _pressTween and _pressTween.is_valid():
+		_pressTween.kill()
+	_pressTween = pnl.create_tween()
+	_pressTween.tween_property(pnl, "scale", Vector2(0.9, 0.9), 0.1)
+	_pressTween.tween_property(pnl, "scale", Vector2.ONE, 0.1)
+	Sound.playSoundEffect(SoundEffects.button_click)
 
 
 func getId() -> int:
@@ -166,10 +197,35 @@ func setListItems(items: Array) -> void:
 func setItemRewardAtIndex(index: int, item: Dictionary) -> void:
 	if index >= listImageReward.size():
 		return
-	listImageReward[index].visible = true
-	listImageRewardBase[index].visible = true
-	setItemImage(index, ItemUtils.getItemImage(item["id"]))
-	setItemAmount(index, item["amount"], item["id"])
+	var itemSlot: Control = listImageReward[index]
+	itemSlot.visible = true
+	var itemId: int = item["id"]
+	var couponReward := itemSlot.get_node_or_null("couponReward") as OfferCouponRewardItem
+	if couponReward:
+		couponReward.visible = false
+	if ItemsManager.getInstance().getItemCategory(itemId) == ItemConstants.CATEGORY.OFFER_COUPON:
+		# the magic wand reward (OfferCouponRewardItem, centred, the reward base's size), its duration as the amount
+		if couponReward == null:
+			couponReward = OfferCouponRewardItem.create()
+			couponReward.name = "couponReward"
+			itemSlot.add_child(couponReward)
+			var base: Control = ui("imageRewardBase00")
+			var w := base.size.x * base.scale.x
+			couponReward.setDesignSize(Vector2(w, w))
+			couponReward.hideTxtAmount()
+			couponReward.setPressedCallback(func(widget):
+				var questLayer = QuestModule.getInstance().getQuestLayer()
+				if is_instance_valid(questLayer) and questLayer.has_method(&"showCouponHint"):
+					questLayer.showCouponHint(widget))
+			couponReward.position = itemSlot.size * 0.5  # alignCenter
+		couponReward.setCoupon(itemId, item["amount"])
+		couponReward.visible = true
+		listImageRewardBase[index].visible = false
+		(listLabelReward[index] as Label).text = OfferManager.getInstance().formatCouponDuration(item["amount"])
+	else:
+		listImageRewardBase[index].visible = true
+		setItemImage(index, ItemUtils.getItemImage(itemId))
+		setItemAmount(index, item["amount"], itemId)
 	TextUtils.fitTextWidth(listLabelReward[index], 70)
 
 

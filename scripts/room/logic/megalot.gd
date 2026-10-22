@@ -103,8 +103,17 @@ func _visualNode() -> Node2D:
 	return spine if spine else spriteFish
 
 
+## setPath (Fish.js:478-480) puts it on the orbit point of its moved time; appear blocks the move right after, so the
+## whole intro plays there (not where the node was before: (0, 0), the corner of the board)
+func setup(fish_data: Dictionary, room_scale: float, current_time: float) -> void:
+	super(fish_data, room_scale, current_time)
+	_viewPos = RoomScene.instance.toView(mover.pos) if RoomScene.instance else mover.pos
+	position = _viewPos
+
+
 ## SpineFish defaults: the jelly boss scale (initScaleFactor) — the meta has them
 func appear() -> void:
+	super()  # Fish.appear: visible, the buff outline
 	blockMove = true
 	RoomModule.getInstance().requestMegalotBossInfo()
 	setReward(0)
@@ -216,7 +225,7 @@ func onUpdateGold(info: Dictionary) -> void:
 func onGacha(info: Dictionary, winnerId: int, callback: Callable) -> void:
 	isDead = true
 	blockMove = true
-	z_index = 1100  # in the game frame (-100): over the room but the result / broadcast
+	z_index = RoomScene.Z_GAME_MEGALOT  # setLocalZOrder(1000) in imageInGame: over the game, under the boards
 	_imgBoard.visible = false
 	_imgUserBubble.visible = false
 	spriteFish.visible = false

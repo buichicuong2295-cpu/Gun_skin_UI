@@ -2,11 +2,11 @@
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_green_5.png.tres" id="2267"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/offer-coupon/offer-coupon/Board_popup.png.tres" id="2484"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/offer-coupon/offer-coupon/Title_popup.png.tres" id="2485"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/offer-coupon/OfferCouponParticle.tscn" id="2715"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/offer-coupon/offer-coupon/Staff_Icon.png.tres" id="2716"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_green_5.png.tres" id="2278"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/offer-coupon/offer-coupon/Board_popup.png.tres" id="2495"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/offer-coupon/offer-coupon/Title_popup.png.tres" id="2496"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/offer-coupon/OfferCouponParticle.tscn" id="2726"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/offer-coupon/offer-coupon/Staff_Icon.png.tres" id="2727"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -82,7 +82,7 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(244.49325, 278.00605)
-texture = ExtResource("2484")
+texture = ExtResource("2495")
 expand_mode = 1
 mouse_filter = 2
 
@@ -99,6 +99,9 @@ pivot_offset = Vector2(214.5, 40.5)
 text = "txt_congrat"
 metadata/localize_key = true
 metadata/upper_case = true
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -106,6 +109,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_2")
 mouse_filter = 2
+metadata/user_data = "localize2,fitSingleLine,UpperCase"
 
 [node name="_txtYouReceive" type="Label" parent="_layoutPopup"]
 anchor_left = 0.5
@@ -119,12 +123,14 @@ offset_bottom = 21
 pivot_offset = Vector2(127.5, 21.0)
 text = "TXT_TITLE_REWARD"
 metadata/localize_key = true
+metadata/ck_text = true
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
+metadata/user_data = "localize"
 
 [node name="_nodeItem" type="Control" parent="_layoutPopup"]
 anchor_left = 0
@@ -137,7 +143,7 @@ offset_top = -0
 offset_bottom = -0
 mouse_filter = 2
 
-[node name="_couponEffect" parent="_layoutPopup/_nodeItem" instance=ExtResource("2715")]
+[node name="_couponEffect" parent="_layoutPopup/_nodeItem" instance=ExtResource("2726")]
 anchor_left = 0
 anchor_right = 0
 anchor_top = 1
@@ -158,7 +164,7 @@ offset_right = 110.5
 offset_top = -119
 offset_bottom = 119
 pivot_offset = Vector2(110.5, 119.0)
-texture = ExtResource("2716")
+texture = ExtResource("2727")
 expand_mode = 1
 mouse_filter = 2
 
@@ -172,7 +178,7 @@ offset_right = 142
 offset_top = 55
 offset_bottom = 125
 pivot_offset = Vector2(142.0, 35.0)
-texture = ExtResource("2485")
+texture = ExtResource("2496")
 patch_margin_left = 93
 patch_margin_right = 93
 patch_margin_top = 5
@@ -191,10 +197,12 @@ offset_bottom = 23
 pivot_offset = Vector2(86.0, 23.0)
 text = "txt_offer_coupon"
 metadata/localize_key = true
+metadata/ck_text = true
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_4")
 mouse_filter = 2
+metadata/user_data = "localize2"
 
 [node name="_txtTime" type="Label" parent="_layoutPopup/_nodeItem/_imgItemNameBg"]
 anchor_left = 0.5
@@ -206,10 +214,12 @@ offset_right = 30
 offset_top = -16
 offset_bottom = 16
 pivot_offset = Vector2(30.0, 16.0)
+metadata/ck_text = true
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_5")
 mouse_filter = 2
+metadata/user_data = "Empty"
 
 [node name="_txtDescription" type="Label" parent="_layoutPopup"]
 anchor_left = 0.5001
@@ -232,6 +242,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_6")
 mouse_filter = 2
+metadata/user_data = "Empty"
 
 [node name="_layoutClaim" type="Panel" parent="_layoutPopup"]
 anchor_left = 0.5
@@ -256,7 +267,7 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(89.498, 35.49985)
-texture = ExtResource("2267")
+texture = ExtResource("2278")
 expand_mode = 1
 mouse_filter = 2
 
@@ -272,6 +283,9 @@ offset_bottom = 26.5
 pivot_offset = Vector2(79.75025, 26.5)
 text = "txt_claim"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -279,3 +293,4 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_8")
 mouse_filter = 2
+metadata/user_data = "fitSingleLine,localize2"

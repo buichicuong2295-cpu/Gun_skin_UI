@@ -1,15 +1,15 @@
 [gd_scene load_steps=14 format=3]
 
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/gachanimal/GachanimalCabinet.png.tres" id="2491"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/gachanimal/GachanimalBallShadow.png.tres" id="2492"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/gachanimal/GachanimalString.png.tres" id="2493"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/gachanimal/GachaBall_3.png.tres" id="2494"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/gachanimal/GachanimalPick.png.tres" id="2495"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/gachanimal/GachaAnimalBase.png.tres" id="2496"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/gachanimal/GachaBall_2.png.tres" id="2497"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/gachanimal/GachaBall_1.png.tres" id="2498"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/gachanimal/GachanimalWindow.png.tres" id="2499"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/gachanimal/GachanimalKnob.png.tres" id="2500"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/gachanimal/GachanimalCabinet.png.tres" id="2502"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/gachanimal/GachanimalBallShadow.png.tres" id="2503"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/gachanimal/GachanimalString.png.tres" id="2504"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/gachanimal/GachaBall_3.png.tres" id="2505"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/gachanimal/GachanimalPick.png.tres" id="2506"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/gachanimal/GachaAnimalBase.png.tres" id="2507"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/gachanimal/GachaBall_2.png.tres" id="2508"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/gachanimal/GachaBall_1.png.tres" id="2509"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/gachanimal/GachanimalWindow.png.tres" id="2510"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/gachanimal/GachanimalKnob.png.tres" id="2511"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -4098,6 +4098,8 @@ offset_right = 0
 
 offset_bottom = 0
 
+mouse_filter = 2
+
 [node name="_imgCabinet" type="TextureRect" parent="."]
 anchor_left = 0
 anchor_right = 0
@@ -4108,7 +4110,7 @@ offset_right = 109.5
 offset_top = -95.5
 offset_bottom = 95.5
 pivot_offset = Vector2(109.5, 95.5)
-texture = ExtResource("2491")
+texture = ExtResource("2502")
 expand_mode = 1
 mouse_filter = 2
 
@@ -4122,7 +4124,7 @@ offset_right = 214.334
 offset_top = -83.3869
 offset_bottom = -1.3869
 pivot_offset = Vector2(107.0, 41.0)
-texture = ExtResource("2492")
+texture = ExtResource("2503")
 expand_mode = 1
 mouse_filter = 2
 
@@ -4150,7 +4152,7 @@ offset_right = 117.202
 offset_top = -306.42
 offset_bottom = -145.42
 pivot_offset = Vector2(7.9312, 144.9)
-texture = ExtResource("2493")
+texture = ExtResource("2504")
 expand_mode = 1
 mouse_filter = 2
 
@@ -4164,7 +4166,7 @@ offset_right = 56.5097
 offset_top = 81
 offset_bottom = 179
 pivot_offset = Vector2(48.5, 49.0)
-texture = ExtResource("2494")
+texture = ExtResource("2505")
 patch_margin_left = 32
 patch_margin_right = 32
 patch_margin_top = 32
@@ -4182,7 +4184,7 @@ offset_right = 57.5
 offset_top = -0
 offset_bottom = 98
 pivot_offset = Vector2(57.5, 0.0)
-texture = ExtResource("2495")
+texture = ExtResource("2506")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.9, 0.9)
@@ -4197,7 +4199,7 @@ offset_right = 34.5
 offset_top = -0
 offset_bottom = 32
 pivot_offset = Vector2(34.5, 0.0)
-texture = ExtResource("2496")
+texture = ExtResource("2507")
 expand_mode = 1
 mouse_filter = 2
 
@@ -4222,7 +4224,7 @@ offset_right = 40.4837
 offset_top = -104.793
 offset_bottom = -6.7926
 pivot_offset = Vector2(48.5, 49.0)
-texture = ExtResource("2494")
+texture = ExtResource("2505")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.45, 0.45)
@@ -4238,7 +4240,7 @@ offset_right = 2.0721
 offset_top = -109.662
 offset_bottom = -11.6625
 pivot_offset = Vector2(48.5, 49.0)
-texture = ExtResource("2497")
+texture = ExtResource("2508")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.45, 0.45)
@@ -4254,7 +4256,7 @@ offset_right = 138.414
 offset_top = -99.923
 offset_bottom = -1.923
 pivot_offset = Vector2(48.5, 49.0)
-texture = ExtResource("2498")
+texture = ExtResource("2509")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.45, 0.45)
@@ -4270,7 +4272,7 @@ offset_right = 92.9667
 offset_top = -101.005
 offset_bottom = -3.0047
 pivot_offset = Vector2(48.5, 49.0)
-texture = ExtResource("2494")
+texture = ExtResource("2505")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.45, 0.45)
@@ -4286,7 +4288,7 @@ offset_right = -39.5866
 offset_top = -107.498
 offset_bottom = -9.4978
 pivot_offset = Vector2(48.5, 49.0)
-texture = ExtResource("2497")
+texture = ExtResource("2508")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.45, 0.45)
@@ -4302,7 +4304,7 @@ offset_right = 58.8792
 offset_top = -93.9707
 offset_bottom = 4.0293
 pivot_offset = Vector2(48.5, 49.0)
-texture = ExtResource("2497")
+texture = ExtResource("2508")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.45, 0.45)
@@ -4318,7 +4320,7 @@ offset_right = 13.9738
 offset_top = -97.2148
 offset_bottom = 0.7852
 pivot_offset = Vector2(48.5, 49.0)
-texture = ExtResource("2498")
+texture = ExtResource("2509")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.45, 0.45)
@@ -4334,7 +4336,7 @@ offset_right = -21.7318
 offset_top = -86.9379
 offset_bottom = 11.0621
 pivot_offset = Vector2(48.5, 49.0)
-texture = ExtResource("2494")
+texture = ExtResource("2505")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.45, 0.45)
@@ -4350,7 +4352,7 @@ offset_right = 118.954
 offset_top = -91.7882
 offset_bottom = 6.2118
 pivot_offset = Vector2(48.5, 49.0)
-texture = ExtResource("2497")
+texture = ExtResource("2508")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.45, 0.45)
@@ -4366,7 +4368,7 @@ offset_right = -40.6157
 offset_top = -73.897
 offset_bottom = 24.103
 pivot_offset = Vector2(48.5, 49.0)
-texture = ExtResource("2498")
+texture = ExtResource("2509")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.45, 0.45)
@@ -4381,7 +4383,7 @@ offset_right = 0.2227
 offset_top = -64.9794
 offset_bottom = 33.0206
 pivot_offset = Vector2(48.5, 49.0)
-texture = ExtResource("2497")
+texture = ExtResource("2508")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.45, 0.45)
@@ -4397,7 +4399,7 @@ offset_right = 136.284
 offset_top = -72.833
 offset_bottom = 25.167
 pivot_offset = Vector2(48.5, 49.0)
-texture = ExtResource("2494")
+texture = ExtResource("2505")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.45, 0.45)
@@ -4413,7 +4415,7 @@ offset_right = 101.921
 offset_top = -72.031
 offset_bottom = 25.969
 pivot_offset = Vector2(48.5, 49.0)
-texture = ExtResource("2498")
+texture = ExtResource("2509")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.45, 0.45)
@@ -4429,7 +4431,7 @@ offset_right = 34.553
 offset_top = -69.6055
 offset_bottom = 28.3945
 pivot_offset = Vector2(48.5, 49.0)
-texture = ExtResource("2494")
+texture = ExtResource("2505")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.45, 0.45)
@@ -4445,7 +4447,7 @@ offset_right = 69.4405
 offset_top = -68.2625
 offset_bottom = 29.7375
 pivot_offset = Vector2(48.5, 49.0)
-texture = ExtResource("2494")
+texture = ExtResource("2505")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.45, 0.45)
@@ -4461,7 +4463,7 @@ offset_right = 124.5
 offset_top = -111
 offset_bottom = 111
 pivot_offset = Vector2(124.5, 111.0)
-texture = ExtResource("2499")
+texture = ExtResource("2510")
 expand_mode = 1
 mouse_filter = 2
 
@@ -4475,7 +4477,7 @@ offset_right = 335.54
 offset_top = -207.381
 offset_bottom = -103.381
 pivot_offset = Vector2(44.5, 52.0)
-texture = ExtResource("2500")
+texture = ExtResource("2511")
 expand_mode = 1
 mouse_filter = 2
 visible = false

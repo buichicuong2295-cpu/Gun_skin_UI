@@ -1,31 +1,31 @@
 [gd_scene load_steps=8 format=3]
 
-[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2277"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/common_reddot.png.tres" id="2473"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2288"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/common_reddot.png.tres" id="2485"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_2"]
-font = ExtResource("2277")
+font = ExtResource("2288")
 font_size = 22
 outline_size = 1
 outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_3"]
-font = ExtResource("2277")
+font = ExtResource("2288")
 font_size = 22
 outline_size = 1
 outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_4"]
-font = ExtResource("2277")
+font = ExtResource("2288")
 font_size = 22
 outline_size = 1
 outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_5"]
-font = ExtResource("2277")
+font = ExtResource("2288")
 font_size = 22
 outline_size = 1
 outline_color = Color(0, 0, 0, 1)
@@ -35,6 +35,8 @@ outline_color = Color(0, 0, 0, 1)
 offset_right = 0
 
 offset_bottom = 0
+
+mouse_filter = 2
 
 [node name="_pnlBgr" type="Panel" parent="."]
 anchor_left = 0
@@ -72,7 +74,7 @@ offset_right = 18
 offset_top = -18
 offset_bottom = 18
 pivot_offset = Vector2(18.0, 18.0)
-texture = ExtResource("2473")
+texture = ExtResource("2485")
 expand_mode = 1
 mouse_filter = 2
 
@@ -117,7 +119,7 @@ offset_right = 18
 offset_top = -18
 offset_bottom = 18
 pivot_offset = Vector2(18.0, 18.0)
-texture = ExtResource("2473")
+texture = ExtResource("2485")
 expand_mode = 1
 mouse_filter = 2
 
@@ -162,7 +164,7 @@ offset_right = 18
 offset_top = -18
 offset_bottom = 18
 pivot_offset = Vector2(18.0, 18.0)
-texture = ExtResource("2473")
+texture = ExtResource("2485")
 expand_mode = 1
 mouse_filter = 2
 
@@ -208,7 +210,7 @@ offset_right = 18
 offset_top = -18
 offset_bottom = 18
 pivot_offset = Vector2(18.0, 18.0)
-texture = ExtResource("2473")
+texture = ExtResource("2485")
 expand_mode = 1
 mouse_filter = 2
 

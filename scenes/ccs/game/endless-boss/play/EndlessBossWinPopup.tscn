@@ -1,15 +1,15 @@
 [gd_scene load_steps=25 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/endless-boss/EndlessBossStreakPanel.tscn" id="568"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-lobby/btn_yellow.png.tres" id="569"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-lobby/btn_green.png.tres" id="571"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-victory/popup.png.tres" id="692"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-victory/frame_title.png.tres" id="693"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-2-vn/txt_endless_boss_chuc_mung.png.tres" id="694"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-victory/frame_reward.png.tres" id="695"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-victory/frame_info.png.tres" id="696"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-victory/frame_info2.png.tres" id="697"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/endless-boss/EndlessBossStreakPanel.tscn" id="578"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-lobby/btn_yellow.png.tres" id="579"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-lobby/btn_green.png.tres" id="581"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-victory/popup.png.tres" id="702"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-victory/frame_title.png.tres" id="703"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-2-vn/txt_endless_boss_chuc_mung.png.tres" id="704"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-victory/frame_reward.png.tres" id="705"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-victory/frame_info.png.tres" id="706"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-victory/frame_info2.png.tres" id="707"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(0, 0, 0, 0.69804)
@@ -108,7 +108,7 @@ offset_right = 257.5
 offset_top = -400.5
 offset_bottom = 400.5
 pivot_offset = Vector2(257.5, 400.5)
-texture = ExtResource("692")
+texture = ExtResource("702")
 expand_mode = 1
 mouse_filter = 2
 
@@ -122,7 +122,7 @@ offset_right = 268.5
 offset_top = -29
 offset_bottom = 29
 pivot_offset = Vector2(268.5, 29.0)
-texture = ExtResource("693")
+texture = ExtResource("703")
 expand_mode = 1
 mouse_filter = 2
 
@@ -136,7 +136,7 @@ offset_right = 194.5
 offset_top = -33
 offset_bottom = 33
 pivot_offset = Vector2(194.5, 33.0)
-texture = ExtResource("694")
+texture = ExtResource("704")
 expand_mode = 1
 mouse_filter = 2
 
@@ -152,12 +152,15 @@ offset_bottom = 26.5
 pivot_offset = Vector2(127.5, 26.5)
 text = "txt_kill_boss_success"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "width:350"
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_2")
 mouse_filter = 2
+metadata/user_data = "localize2,fitTextWidth:350"
 
 [node name="_imgRewardHeader" type="TextureRect" parent="_root/_imgPopup"]
 anchor_left = 0.5
@@ -169,7 +172,7 @@ offset_right = 142
 offset_top = -28.5
 offset_bottom = 28.5
 pivot_offset = Vector2(142.0, 28.5)
-texture = ExtResource("695")
+texture = ExtResource("705")
 expand_mode = 1
 mouse_filter = 2
 
@@ -185,12 +188,15 @@ offset_bottom = 21
 pivot_offset = Vector2(74.0, 21.0)
 text = "txt_win_reward"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "width:200"
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
+metadata/user_data = "localize2,fitTextWidth:200"
 
 [node name="_layoutRewards" type="Panel" parent="_root/_imgPopup"]
 anchor_left = 0.5
@@ -217,12 +223,15 @@ offset_bottom = 25
 pivot_offset = Vector2(118.0, 25.0)
 text = "txt_empty_rewards"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "width:300"
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_5")
 mouse_filter = 2
+metadata/user_data = "localize2,fitTextWidth:300"
 
 [node name="_imgInfoBgr" type="NinePatchRect" parent="_root/_imgPopup"]
 anchor_left = 0.5
@@ -234,7 +243,7 @@ offset_right = 186.5
 offset_top = -93.5
 offset_bottom = 93.5
 pivot_offset = Vector2(186.5, 93.5)
-texture = ExtResource("696")
+texture = ExtResource("706")
 patch_margin_left = 13
 patch_margin_right = 13
 patch_margin_top = 14
@@ -253,12 +262,15 @@ offset_bottom = 16.5
 pivot_offset = Vector2(77.5, 16.5)
 text = "txt_achievement_2"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "width:300"
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_6")
 mouse_filter = 2
+metadata/user_data = "localize2,fitTextWidth:300"
 
 [node name="_imgInfoBgr2" type="NinePatchRect" parent="_root/_imgPopup/_imgInfoBgr"]
 anchor_left = 0.5
@@ -270,7 +282,7 @@ offset_right = 178
 offset_top = -70
 offset_bottom = 70
 pivot_offset = Vector2(178.0, 70.0)
-texture = ExtResource("697")
+texture = ExtResource("707")
 patch_margin_left = 8
 patch_margin_right = 8
 patch_margin_top = 20
@@ -289,11 +301,14 @@ offset_bottom = 15.5
 pivot_offset = Vector2(0.0, 15.5)
 text = "txt_damaged_boss"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "width:170"
 vertical_alignment = 1
 grow_horizontal = 1
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_7")
 mouse_filter = 2
+metadata/user_data = "localize2,fitTextWidth:170"
 
 [node name="_txtTimePref" type="Label" parent="_root/_imgPopup/_imgInfoBgr/_imgInfoBgr2"]
 anchor_left = 0.05
@@ -307,11 +322,14 @@ offset_bottom = 15.5
 pivot_offset = Vector2(0.0, 15.5)
 text = "txt_time"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "width:170"
 vertical_alignment = 1
 grow_horizontal = 1
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_8")
 mouse_filter = 2
+metadata/user_data = "localize2,fitTextWidth:170"
 
 [node name="_txtMonstersPref" type="Label" parent="_root/_imgPopup/_imgInfoBgr/_imgInfoBgr2"]
 anchor_left = 0.05
@@ -325,11 +343,14 @@ offset_bottom = 15.5
 pivot_offset = Vector2(0.0, 15.5)
 text = "txt_monsters_killed"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "width:170"
 vertical_alignment = 1
 grow_horizontal = 1
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_9")
 mouse_filter = 2
+metadata/user_data = "localize2,fitTextWidth:170"
 
 [node name="_txtDamage" type="Label" parent="_root/_imgPopup/_imgInfoBgr/_imgInfoBgr2"]
 anchor_left = 0.95
@@ -342,12 +363,15 @@ offset_top = -15.5
 offset_bottom = 15.5
 pivot_offset = Vector2(55.0, 15.5)
 text = "10000"
+metadata/ck_text = true
+metadata/ck_fit = "width:140"
 horizontal_alignment = 2
 vertical_alignment = 1
 grow_horizontal = 0
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_10")
 mouse_filter = 2
+metadata/user_data = "fitTextWidth:140"
 
 [node name="_txtTime" type="Label" parent="_root/_imgPopup/_imgInfoBgr/_imgInfoBgr2"]
 anchor_left = 0.95
@@ -360,12 +384,15 @@ offset_top = -15.5
 offset_bottom = 15.5
 pivot_offset = Vector2(50.0, 15.5)
 text = "01:30"
+metadata/ck_text = true
+metadata/ck_fit = "width:140"
 horizontal_alignment = 2
 vertical_alignment = 1
 grow_horizontal = 0
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_11")
 mouse_filter = 2
+metadata/user_data = "fitTextWidth:140"
 
 [node name="_txtMonsters" type="Label" parent="_root/_imgPopup/_imgInfoBgr/_imgInfoBgr2"]
 anchor_left = 0.95
@@ -378,14 +405,17 @@ offset_top = -15.5
 offset_bottom = 15.5
 pivot_offset = Vector2(24.0, 15.5)
 text = "27"
+metadata/ck_text = true
+metadata/ck_fit = "width:140"
 horizontal_alignment = 2
 vertical_alignment = 1
 grow_horizontal = 0
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_12")
 mouse_filter = 2
+metadata/user_data = "fitTextWidth:140"
 
-[node name="_streakPanel" parent="_root/_imgPopup" instance=ExtResource("568")]
+[node name="_streakPanel" parent="_root/_imgPopup" instance=ExtResource("578")]
 anchor_left = 0.5139
 anchor_right = 0.5139
 anchor_top = 1
@@ -406,7 +436,7 @@ offset_right = 127.5
 offset_top = -50
 offset_bottom = 50
 pivot_offset = Vector2(127.5, 50.0)
-texture = ExtResource("569")
+texture = ExtResource("579")
 expand_mode = 1
 mouse_filter = 2
 
@@ -422,12 +452,15 @@ offset_bottom = 25.5
 pivot_offset = Vector2(61.5, 25.5)
 text = "txt_go_back"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "width:200"
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_13")
 mouse_filter = 2
+metadata/user_data = "localize2,fitTextWidth:200"
 
 [node name="_imgContinue" type="TextureRect" parent="_root/_imgPopup"]
 anchor_left = 0.78
@@ -439,7 +472,7 @@ offset_right = 127.5
 offset_top = -50
 offset_bottom = 50
 pivot_offset = Vector2(127.5, 50.0)
-texture = ExtResource("571")
+texture = ExtResource("581")
 expand_mode = 1
 mouse_filter = 2
 
@@ -455,9 +488,12 @@ offset_bottom = 25.5
 pivot_offset = Vector2(108.0, 25.5)
 text = "txt_resume_stage"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "width:200"
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_14")
 mouse_filter = 2
+metadata/user_data = "localize2,fitTextWidth:200"

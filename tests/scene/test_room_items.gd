@@ -43,7 +43,7 @@ func run() -> int:
 	lu.userId = 1
 	lu.newLevel = 13
 	RoomModule.getInstance().cmdReceiveIngameLevelUp(lu)
-	_check("level up badge", room.imageBgr.get_node_or_null("GuiLevelUp") != null)
+	_check("level up badge", room.get_node_or_null("GuiLevelUp") != null)  # RoomLayer child (getCurrScreen)
 	_check("my level 13", room.myGun.labelLevel.text.contains("13"))
 	await get_tree().create_timer(0.8).timeout
 	await _shot(shots, "items_bar.png")

@@ -3,14 +3,14 @@
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/common_diamond.png.tres" id="33"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event27-galaxy/event27_number_bar.png.tres" id="1269"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event27-galaxy/event27_sub_token_icon.png.tres" id="1288"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event27-galaxy/event27_popup_bar_on.png.tres" id="1295"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event27-galaxy/event27_popup_bar_1.png.tres" id="1296"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event27-samurai/event27_popup_bar_on_1.png.tres" id="1297"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event27-galaxy/event27_progress_bar_bgr.png.tres" id="1298"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event27-galaxy/event27_milestone_green.png.tres" id="1299"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event27-galaxy/event27_milestone_icon.png.tres" id="1300"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event27-galaxy/event27_number_bar.png.tres" id="1278"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event27-galaxy/event27_sub_token_icon.png.tres" id="1297"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event27-galaxy/event27_popup_bar_on.png.tres" id="1304"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event27-galaxy/event27_popup_bar_1.png.tres" id="1305"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event27-samurai/event27_popup_bar_on_1.png.tres" id="1306"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event27-galaxy/event27_progress_bar_bgr.png.tres" id="1307"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event27-galaxy/event27_milestone_green.png.tres" id="1308"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event27-galaxy/event27_milestone_icon.png.tres" id="1309"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -62,6 +62,8 @@ offset_right = 0
 
 offset_bottom = 0
 
+mouse_filter = 2
+
 [node name="_layout" type="Panel" parent="."]
 anchor_left = 0
 anchor_right = 0
@@ -85,7 +87,7 @@ offset_right = 298.5
 offset_top = -63.5001
 offset_bottom = 21.4999
 pivot_offset = Vector2(298.5, 42.5)
-texture = ExtResource("1295")
+texture = ExtResource("1304")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(1, -1)
@@ -100,7 +102,7 @@ offset_right = 285
 offset_top = -118
 offset_bottom = 118
 pivot_offset = Vector2(285.0, 118.0)
-texture = ExtResource("1296")
+texture = ExtResource("1305")
 expand_mode = 1
 mouse_filter = 2
 
@@ -114,7 +116,7 @@ offset_right = 103.5
 offset_top = -5.9998
 offset_bottom = 42.0002
 pivot_offset = Vector2(103.5, 24.0)
-texture = ExtResource("1297")
+texture = ExtResource("1306")
 expand_mode = 1
 mouse_filter = 2
 
@@ -136,6 +138,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_2")
 mouse_filter = 2
+metadata/user_data = "localize"
 
 [node name="_panelWall" type="Panel" parent="_layout"]
 anchor_left = 0.4981
@@ -224,7 +227,7 @@ offset_right = 15
 offset_top = -135.662
 offset_bottom = 15.9165
 pivot_offset = Vector2(15.0, 151.5785)
-texture = ExtResource("1298")
+texture = ExtResource("1307")
 patch_margin_left = 11
 patch_margin_right = 11
 patch_margin_top = 48
@@ -241,7 +244,7 @@ offset_right = 8.5
 offset_top = -109.821
 offset_bottom = -5
 pivot_offset = Vector2(8.5, 104.8212)
-texture = ExtResource("1299")
+texture = ExtResource("1308")
 patch_margin_left = 6
 patch_margin_right = 6
 patch_margin_top = 11
@@ -258,7 +261,7 @@ offset_right = 8.5
 offset_top = -731
 offset_bottom = -5
 pivot_offset = Vector2(8.5, 726.0)
-texture = ExtResource("1299")
+texture = ExtResource("1308")
 patch_margin_left = 6
 patch_margin_right = 6
 patch_margin_top = 11
@@ -276,7 +279,7 @@ offset_right = 54.5
 offset_top = -55
 offset_bottom = 55
 pivot_offset = Vector2(54.5, 55.0)
-texture = ExtResource("1300")
+texture = ExtResource("1309")
 expand_mode = 1
 mouse_filter = 2
 
@@ -290,7 +293,7 @@ offset_right = 42.5
 offset_top = -60.5
 offset_bottom = 60.5
 pivot_offset = Vector2(42.5, 60.5)
-texture = ExtResource("1288")
+texture = ExtResource("1297")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.6, 0.6)
@@ -333,6 +336,7 @@ grow_vertical = 2
 label_settings = SubResource("LabelSettings_8")
 mouse_filter = 2
 visible = false
+metadata/user_data = "localize2"
 rotation = 0.016053538441500002
 
 [node name="_imgCurrentToken" type="TextureRect" parent="_layout"]
@@ -345,7 +349,7 @@ offset_right = 0
 offset_top = -22
 offset_bottom = 22
 pivot_offset = Vector2(89.0, 22.0)
-texture = ExtResource("1269")
+texture = ExtResource("1278")
 expand_mode = 1
 mouse_filter = 2
 

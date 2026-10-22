@@ -40,6 +40,13 @@ static func adopt(component: BaseNode, placeholder: Control) -> BaseNode:
 	component.add_child(placeholder)
 	component._rootNode = placeholder
 	component._action = placeholder.get_node_or_null("AnimationPlayer") as AnimationPlayer
+	# a nested screen-sized layout (the generated _ccs.* cc.Layer: its size is cc.winSize, at the parent's origin)
+	# fills the screen like a BaseNode.syncAllChild layout of at least 640x1136
+	var ds := BaseNode.DESIGN_SIZE
+	if placeholder.size.x >= ds.x and placeholder.size.y >= ds.y and is_equal_approx(component.anchor_left, component.anchor_right) 			and is_equal_approx(component.anchor_top, component.anchor_bottom):
+		component.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		component.pivot_offset = Vector2.ZERO
+		placeholder.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	component._nodes.clear()
 	component._collect(placeholder)
 	return component

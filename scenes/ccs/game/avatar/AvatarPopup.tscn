@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3]
+[gd_scene load_steps=18 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_green.png.tres" id="1"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
@@ -43,12 +43,7 @@ texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6"]
-texture = ExtResource("1")
-texture_margin_left = 15.0
-texture_margin_right = 15.0
-texture_margin_top = 11.0
-texture_margin_bottom = 11.0
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7"]
 texture = ExtResource("1")
@@ -71,7 +66,14 @@ texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
-[sub_resource type="LabelSettings" id="LabelSettings_10"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_10"]
+texture = ExtResource("1")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_11"]
 font = ExtResource("9")
 font_size = 30
 outline_size = 1
@@ -80,7 +82,7 @@ shadow_size = 1
 shadow_color = Color(0.066667, 0.42353, 0, 1)
 shadow_offset = Vector2(2.0, 2.0)
 
-[sub_resource type="LabelSettings" id="LabelSettings_11"]
+[sub_resource type="LabelSettings" id="LabelSettings_12"]
 font = ExtResource("9")
 font_size = 20
 font_color = Color(0.53333, 0.92549, 1, 1)
@@ -151,6 +153,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_2")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_3")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_4")
 theme_override_styles/hover = SubResource("StyleBoxTexture_5")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_6")
 mouse_filter = 0
 
 [node name="_btnApply" type="Button" parent="_imgPopup"]
@@ -163,10 +166,11 @@ offset_right = 98
 offset_top = -42.5
 offset_bottom = 42.5
 pivot_offset = Vector2(98.0, 42.5)
-theme_override_styles/normal = SubResource("StyleBoxTexture_6")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_7")
-theme_override_styles/disabled = SubResource("StyleBoxTexture_8")
-theme_override_styles/hover = SubResource("StyleBoxTexture_9")
+theme_override_styles/normal = SubResource("StyleBoxTexture_7")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_8")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_9")
+theme_override_styles/hover = SubResource("StyleBoxTexture_10")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_6")
 mouse_filter = 0
 
 [node name="_txtApply" type="Label" parent="_imgPopup/_btnApply"]
@@ -184,7 +188,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_10")
+label_settings = SubResource("LabelSettings_11")
 mouse_filter = 2
 
 [node name="_txtNote" type="Label" parent="_imgPopup"]
@@ -202,7 +206,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_11")
+label_settings = SubResource("LabelSettings_12")
 mouse_filter = 2
 
 [node name="_scrollView" type="ScrollContainer" parent="_imgPopup"]

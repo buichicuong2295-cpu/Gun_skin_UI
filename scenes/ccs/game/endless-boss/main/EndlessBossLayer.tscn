@@ -1,22 +1,22 @@
 [gd_scene load_steps=26 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_endless_boss_pearl.png.tres" id="453"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_endless_boss_flame.png.tres" id="458"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_endless_boss_energy.png.tres" id="558"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-lobby/frame_navigation.png.tres" id="610"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/endless-boss/main/EndlessBossTabButton.tscn" id="611"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/endless-boss/ranking/EndlessBossRankingButton.tscn" id="612"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-lobby/frame_HUD.png.tres" id="613"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-lobby/frame_token.png.tres" id="614"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-lobby/tooltip.png.tres" id="615"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-lobby/tooltip_arrow.png.tres" id="616"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-lobby/time-energy/frame_token_progress.png.tres" id="617"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_clock_big.png.tres" id="618"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/endless-boss/main/EndlessBossEnergyTimer.tscn" id="619"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-shop/icon_plus.png.tres" id="620"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-guide/icon_info.png.tres" id="621"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/endless-boss/main/EndlessBossExitButton.tscn" id="622"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_endless_boss_pearl.png.tres" id="463"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_endless_boss_flame.png.tres" id="468"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_endless_boss_energy.png.tres" id="568"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-lobby/frame_navigation.png.tres" id="620"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/endless-boss/main/EndlessBossTabButton.tscn" id="621"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/endless-boss/ranking/EndlessBossRankingButton.tscn" id="622"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-lobby/frame_HUD.png.tres" id="623"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-lobby/frame_token.png.tres" id="624"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-lobby/tooltip.png.tres" id="625"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-lobby/tooltip_arrow.png.tres" id="626"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-lobby/time-energy/frame_token_progress.png.tres" id="627"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_clock_big.png.tres" id="628"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/endless-boss/main/EndlessBossEnergyTimer.tscn" id="629"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-shop/icon_plus.png.tres" id="630"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-guide/icon_info.png.tres" id="631"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/endless-boss/main/EndlessBossExitButton.tscn" id="632"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -110,14 +110,14 @@ offset_right = 0
 offset_top = -96
 offset_bottom = -0
 pivot_offset = Vector2(640.0, 96.0)
-texture = ExtResource("610")
+texture = ExtResource("620")
 patch_margin_left = 210
 patch_margin_right = 210
 patch_margin_top = 35
 patch_margin_bottom = 35
 mouse_filter = 0
 
-[node name="_btnTabPayment" parent="_layoutHud/_imgNavBgr" instance=ExtResource("611")]
+[node name="_btnTabPayment" parent="_layoutHud/_imgNavBgr" instance=ExtResource("621")]
 anchor_left = 0.1
 anchor_right = 0.1
 anchor_top = 0.51
@@ -128,7 +128,7 @@ offset_top = -0
 offset_bottom = -0
 mouse_filter = 2
 
-[node name="_btnTabShop" parent="_layoutHud/_imgNavBgr" instance=ExtResource("611")]
+[node name="_btnTabShop" parent="_layoutHud/_imgNavBgr" instance=ExtResource("621")]
 anchor_left = 0.3
 anchor_right = 0.3
 anchor_top = 0.51
@@ -139,7 +139,7 @@ offset_top = -0
 offset_bottom = -0
 mouse_filter = 2
 
-[node name="_btnTabEquipment" parent="_layoutHud/_imgNavBgr" instance=ExtResource("611")]
+[node name="_btnTabEquipment" parent="_layoutHud/_imgNavBgr" instance=ExtResource("621")]
 anchor_left = 0.7
 anchor_right = 0.7
 anchor_top = 0.51
@@ -150,7 +150,7 @@ offset_top = -0
 offset_bottom = -0
 mouse_filter = 2
 
-[node name="_btnTabHome" parent="_layoutHud/_imgNavBgr" instance=ExtResource("611")]
+[node name="_btnTabHome" parent="_layoutHud/_imgNavBgr" instance=ExtResource("621")]
 anchor_left = 0.5
 anchor_right = 0.5
 anchor_top = 0.51
@@ -161,7 +161,7 @@ offset_top = -0
 offset_bottom = -0
 mouse_filter = 2
 
-[node name="_btnTabRanking" parent="_layoutHud/_imgNavBgr" instance=ExtResource("612")]
+[node name="_btnTabRanking" parent="_layoutHud/_imgNavBgr" instance=ExtResource("622")]
 anchor_left = 0.9
 anchor_right = 0.9
 anchor_top = 0.51
@@ -182,7 +182,7 @@ offset_right = 0
 offset_top = -0
 offset_bottom = 84
 pivot_offset = Vector2(320.0, 0.0)
-texture = ExtResource("613")
+texture = ExtResource("623")
 patch_margin_left = 214
 patch_margin_right = 214
 patch_margin_top = 24
@@ -199,7 +199,7 @@ offset_right = -12.8
 offset_top = 19
 offset_bottom = 49
 pivot_offset = Vector2(110.0, 15.0)
-texture = ExtResource("614")
+texture = ExtResource("624")
 expand_mode = 1
 mouse_filter = 2
 
@@ -213,7 +213,7 @@ offset_right = 17.5
 offset_top = -18.5
 offset_bottom = 18.5
 pivot_offset = Vector2(17.5, 18.5)
-texture = ExtResource("453")
+texture = ExtResource("463")
 expand_mode = 1
 mouse_filter = 2
 
@@ -227,12 +227,15 @@ offset_right = 0
 offset_top = -17.5
 offset_bottom = 17.5
 pivot_offset = Vector2(85.0, 17.5)
+metadata/ck_text = true
+metadata/ck_fit = "width:120"
 horizontal_alignment = 2
 vertical_alignment = 1
 grow_horizontal = 0
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
+metadata/user_data = "EmptyString,fitTextWidth:120"
 
 [node name="_imgPearlTooltip" type="NinePatchRect" parent="_layoutHud/_imgTopHudBgr/_imgPearlBgr"]
 anchor_left = 0.36
@@ -244,7 +247,7 @@ offset_right = 77.5
 offset_top = 12
 offset_bottom = 92
 pivot_offset = Vector2(77.5, 40.0)
-texture = ExtResource("615")
+texture = ExtResource("625")
 patch_margin_left = 15
 patch_margin_right = 15
 patch_margin_top = 10
@@ -261,7 +264,7 @@ offset_right = 12
 offset_top = -11
 offset_bottom = 1
 pivot_offset = Vector2(12.0, 12.0)
-texture = ExtResource("616")
+texture = ExtResource("626")
 expand_mode = 1
 mouse_filter = 2
 
@@ -277,6 +280,9 @@ offset_bottom = 30
 pivot_offset = Vector2(0.0, 30.0)
 text = "txt_pearl_desc_2"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "multiple"
+metadata/ck_custom_size = true
 vertical_alignment = 1
 clip_text = true
 autowrap_mode = 3
@@ -284,6 +290,7 @@ grow_horizontal = 1
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_4")
 mouse_filter = 2
+metadata/user_data = "localize2,fitMultipleLine"
 
 [node name="_imgFlameBgr" type="TextureRect" parent="_layoutHud/_imgTopHudBgr"]
 anchor_left = 1
@@ -295,7 +302,7 @@ offset_right = -155
 offset_top = 19
 offset_bottom = 49
 pivot_offset = Vector2(110.0, 15.0)
-texture = ExtResource("614")
+texture = ExtResource("624")
 expand_mode = 1
 mouse_filter = 2
 
@@ -309,7 +316,7 @@ offset_right = 20
 offset_top = -20
 offset_bottom = 20
 pivot_offset = Vector2(20.0, 20.0)
-texture = ExtResource("458")
+texture = ExtResource("468")
 expand_mode = 1
 mouse_filter = 2
 
@@ -323,12 +330,15 @@ offset_right = 0
 offset_top = -17.5
 offset_bottom = 17.5
 pivot_offset = Vector2(85.0, 17.5)
+metadata/ck_text = true
+metadata/ck_fit = "width:120"
 horizontal_alignment = 2
 vertical_alignment = 1
 grow_horizontal = 0
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_5")
 mouse_filter = 2
+metadata/user_data = "EmptyString,fitTextWidth:120"
 
 [node name="_imgFlameTooltip" type="NinePatchRect" parent="_layoutHud/_imgTopHudBgr/_imgFlameBgr"]
 anchor_left = 0.5
@@ -340,7 +350,7 @@ offset_right = 77.5
 offset_top = 12
 offset_bottom = 92
 pivot_offset = Vector2(77.5, 40.0)
-texture = ExtResource("615")
+texture = ExtResource("625")
 patch_margin_left = 15
 patch_margin_right = 15
 patch_margin_top = 10
@@ -357,7 +367,7 @@ offset_right = 12
 offset_top = -11
 offset_bottom = 1
 pivot_offset = Vector2(12.0, 12.0)
-texture = ExtResource("616")
+texture = ExtResource("626")
 expand_mode = 1
 mouse_filter = 2
 
@@ -373,6 +383,9 @@ offset_bottom = 30
 pivot_offset = Vector2(0.0, 30.0)
 text = "txt_flame_desc_2"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "multiple"
+metadata/ck_custom_size = true
 vertical_alignment = 1
 clip_text = true
 autowrap_mode = 3
@@ -380,6 +393,7 @@ grow_horizontal = 1
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_6")
 mouse_filter = 2
+metadata/user_data = "localize2,fitMultipleLine"
 
 [node name="_imgEnergyBgr" type="TextureRect" parent="_layoutHud/_imgTopHudBgr"]
 anchor_left = 1
@@ -391,7 +405,7 @@ offset_right = -304
 offset_top = 19
 offset_bottom = 49
 pivot_offset = Vector2(150.0, 15.0)
-texture = ExtResource("614")
+texture = ExtResource("624")
 expand_mode = 1
 mouse_filter = 2
 
@@ -405,7 +419,7 @@ offset_right = 0
 offset_top = -14.5
 offset_bottom = 14.5
 pivot_offset = Vector2(0.0, 14.5)
-texture_progress = ExtResource("617")
+texture_progress = ExtResource("627")
 min_value = 0
 max_value = 100
 value = 100.0
@@ -422,7 +436,7 @@ offset_right = 15.5
 offset_top = -18.5
 offset_bottom = 18.5
 pivot_offset = Vector2(15.5, 18.5)
-texture = ExtResource("558")
+texture = ExtResource("568")
 expand_mode = 1
 mouse_filter = 2
 
@@ -436,7 +450,7 @@ offset_right = 49
 offset_top = -58
 offset_bottom = 58
 pivot_offset = Vector2(49.0, 58.0)
-texture = ExtResource("618")
+texture = ExtResource("628")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.2, 0.2)
@@ -451,14 +465,17 @@ offset_right = 49.5
 offset_top = -16
 offset_bottom = 16
 pivot_offset = Vector2(49.5, 16.0)
+metadata/ck_text = true
+metadata/ck_fit = "width:105"
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_7")
 mouse_filter = 2
+metadata/user_data = "EmptyString,fitTextWidth:105"
 
-[node name="_energyTimer" parent="_layoutHud/_imgTopHudBgr/_imgEnergyBgr" instance=ExtResource("619")]
+[node name="_energyTimer" parent="_layoutHud/_imgTopHudBgr/_imgEnergyBgr" instance=ExtResource("629")]
 anchor_left = 0.5
 anchor_right = 0.5
 anchor_top = 1
@@ -479,7 +496,7 @@ offset_right = 17.5
 offset_top = -17.5
 offset_bottom = 17.5
 pivot_offset = Vector2(17.5, 17.5)
-texture = ExtResource("620")
+texture = ExtResource("630")
 expand_mode = 1
 mouse_filter = 2
 
@@ -493,11 +510,11 @@ offset_right = 164.5
 offset_top = 7.5
 offset_bottom = 60.5
 pivot_offset = Vector2(26.5, 26.5)
-texture = ExtResource("621")
+texture = ExtResource("631")
 expand_mode = 1
 mouse_filter = 2
 
-[node name="_btnExit" parent="_layoutHud/_imgTopHudBgr" instance=ExtResource("622")]
+[node name="_btnExit" parent="_layoutHud/_imgTopHudBgr" instance=ExtResource("632")]
 anchor_left = 0
 anchor_right = 0
 anchor_top = 0

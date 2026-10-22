@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=3]
+[gd_scene load_steps=24 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="15"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/box_chat.png.tres" id="116"]
@@ -85,6 +85,8 @@ texture_margin_left = 15.0
 texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_20"]
 
 [node name="Layer" type="Control"]
 offset_right = 640
@@ -368,5 +370,6 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_16")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_17")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_18")
 theme_override_styles/hover = SubResource("StyleBoxTexture_19")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_20")
 mouse_filter = 0
 scale = Vector2(0.7, 0.7)

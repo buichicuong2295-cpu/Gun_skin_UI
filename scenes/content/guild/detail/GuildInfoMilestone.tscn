@@ -1,13 +1,13 @@
-[gd_scene load_steps=26 format=3]
+[gd_scene load_steps=27 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_square_green.png.tres" id="1998"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_square_red.png.tres" id="1999"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/guild_badge_1.png.tres" id="2001"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild_milestone_2.png.tres" id="2031"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-quest/frame_time_quest.png.tres" id="2032"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/guild_icon_type_1.png.tres" id="2033"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/guild/location/GuildLocationWidget.tscn" id="3426"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_square_green.png.tres" id="2008"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_square_red.png.tres" id="2009"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/guild_badge_1.png.tres" id="2011"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild_milestone_2.png.tres" id="2041"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-quest/frame_time_quest.png.tres" id="2042"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/guild_icon_type_1.png.tres" id="2043"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/guild/location/GuildLocationWidget.tscn" id="3437"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
 font = ExtResource("9")
@@ -42,72 +42,74 @@ outline_size = 6
 outline_color = Color(0.5451, 0.38431, 0.28235, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7"]
-texture = ExtResource("1998")
+texture = ExtResource("2008")
 texture_margin_left = 15.0
 texture_margin_right = 15.0
 texture_margin_top = 5.0
 texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8"]
-texture = ExtResource("1998")
+texture = ExtResource("2008")
 texture_margin_left = 15.0
 texture_margin_right = 15.0
 texture_margin_top = 5.0
 texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_9"]
-texture = ExtResource("1998")
+texture = ExtResource("2008")
 texture_margin_left = 15.0
 texture_margin_right = 15.0
 texture_margin_top = 5.0
 texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_10"]
-texture = ExtResource("1998")
+texture = ExtResource("2008")
 texture_margin_left = 15.0
 texture_margin_right = 15.0
 texture_margin_top = 5.0
 texture_margin_bottom = 11.0
 
-[sub_resource type="LabelSettings" id="LabelSettings_11"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_11"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_12"]
 font = ExtResource("9")
 font_size = 32
 font_color = Color(0.19608, 0.32941, 0.12157, 1)
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_12"]
-texture = ExtResource("1999")
-texture_margin_left = 15.0
-texture_margin_right = 15.0
-texture_margin_top = 5.0
-texture_margin_bottom = 11.0
-
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_13"]
-texture = ExtResource("1999")
+texture = ExtResource("2009")
 texture_margin_left = 15.0
 texture_margin_right = 15.0
 texture_margin_top = 5.0
 texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_14"]
-texture = ExtResource("1999")
+texture = ExtResource("2009")
 texture_margin_left = 15.0
 texture_margin_right = 15.0
 texture_margin_top = 5.0
 texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_15"]
-texture = ExtResource("1999")
+texture = ExtResource("2009")
 texture_margin_left = 15.0
 texture_margin_right = 15.0
 texture_margin_top = 5.0
 texture_margin_bottom = 11.0
 
-[sub_resource type="LabelSettings" id="LabelSettings_16"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_16"]
+texture = ExtResource("2009")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 5.0
+texture_margin_bottom = 11.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_17"]
 font = ExtResource("9")
 font_size = 32
 font_color = Color(0.54902, 0.1098, 0.098039, 1)
 
-[sub_resource type="LabelSettings" id="LabelSettings_17"]
+[sub_resource type="LabelSettings" id="LabelSettings_18"]
 font = ExtResource("9")
 font_size = 21
 font_color = Color(0.83922, 0.68627, 0.58431, 1)
@@ -117,6 +119,8 @@ font_color = Color(0.83922, 0.68627, 0.58431, 1)
 offset_right = 0
 
 offset_bottom = 0
+
+mouse_filter = 2
 
 [node name="_imgMilestone" type="TextureRect" parent="."]
 anchor_left = 0
@@ -128,7 +132,7 @@ offset_right = 277
 offset_top = -65
 offset_bottom = 65
 pivot_offset = Vector2(277.0, 65.0)
-texture = ExtResource("2031")
+texture = ExtResource("2041")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.97, 0.97)
@@ -143,7 +147,7 @@ offset_right = 47
 offset_top = -74
 offset_bottom = -0
 pivot_offset = Vector2(47.0, 74.0)
-texture = ExtResource("2001")
+texture = ExtResource("2011")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.93, 0.93)
@@ -158,7 +162,7 @@ offset_right = 35
 offset_top = -13
 offset_bottom = 13
 pivot_offset = Vector2(35.0, 13.0)
-texture = ExtResource("2032")
+texture = ExtResource("2042")
 patch_margin_left = 28
 patch_margin_right = 28
 patch_margin_top = 8
@@ -175,12 +179,14 @@ offset_right = 16.5
 offset_top = -14
 offset_bottom = 14
 pivot_offset = Vector2(16.5, 14.0)
+metadata/ck_text = true
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_1")
 mouse_filter = 2
+metadata/user_data = "EmptyString"
 
 [node name="_txtGuildName" type="Label" parent="_imgMilestone"]
 anchor_left = 0.1974
@@ -198,6 +204,7 @@ grow_horizontal = 1
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_2")
 mouse_filter = 2
+metadata/user_data = "EmptyString"
 
 [node name="_txtGuildMemberTitle" type="Label" parent="_imgMilestone"]
 anchor_left = 0.66
@@ -209,6 +216,9 @@ offset_right = 55
 offset_top = -14
 offset_bottom = 14
 pivot_offset = Vector2(55.0, 14.0)
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -216,6 +226,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
+metadata/user_data = "EmptyString,fitSingleLine"
 
 [node name="_txtGuildRequireLevelTitle" type="Label" parent="_imgMilestone"]
 anchor_left = 0.865
@@ -227,6 +238,7 @@ offset_right = 48.5
 offset_top = -15.5
 offset_bottom = 15.5
 pivot_offset = Vector2(48.5, 15.5)
+metadata/ck_text = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -234,6 +246,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_4")
 mouse_filter = 2
+metadata/user_data = "EmptyString"
 
 [node name="_txtGuildMember" type="Label" parent="_imgMilestone"]
 anchor_left = 0.66
@@ -251,6 +264,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_5")
 mouse_filter = 2
+metadata/user_data = "EmptyString"
 
 [node name="_txtGuildRequireLevel" type="Label" parent="_imgMilestone"]
 anchor_left = 0.8644
@@ -268,6 +282,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_6")
 mouse_filter = 2
+metadata/user_data = "EmptyString"
 
 [node name="_btnJoin" type="Button" parent="_imgMilestone"]
 anchor_left = 0.7795
@@ -283,6 +298,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_7")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_8")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_9")
 theme_override_styles/hover = SubResource("StyleBoxTexture_10")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_11")
 mouse_filter = 0
 scale = Vector2(0.85, 0.85)
 
@@ -301,7 +317,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_11")
+label_settings = SubResource("LabelSettings_12")
 mouse_filter = 2
 
 [node name="_btnCancel" type="Button" parent="_imgMilestone"]
@@ -314,10 +330,11 @@ offset_right = 85
 offset_top = -30
 offset_bottom = 30
 pivot_offset = Vector2(85.0, 30.0)
-theme_override_styles/normal = SubResource("StyleBoxTexture_12")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_13")
-theme_override_styles/disabled = SubResource("StyleBoxTexture_14")
-theme_override_styles/hover = SubResource("StyleBoxTexture_15")
+theme_override_styles/normal = SubResource("StyleBoxTexture_13")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_14")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_15")
+theme_override_styles/hover = SubResource("StyleBoxTexture_16")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_11")
 mouse_filter = 0
 scale = Vector2(0.85, 0.85)
 
@@ -335,8 +352,9 @@ horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_16")
+label_settings = SubResource("LabelSettings_17")
 mouse_filter = 2
+metadata/user_data = "EmptyString"
 
 [node name="_txtGuildType" type="Label" parent="_imgMilestone"]
 anchor_left = 0.2024
@@ -352,7 +370,7 @@ text = "Riêng tư"
 vertical_alignment = 1
 grow_horizontal = 1
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_17")
+label_settings = SubResource("LabelSettings_18")
 mouse_filter = 2
 
 [node name="_imgGuildTypeIcon" type="TextureRect" parent="_imgMilestone/_txtGuildType"]
@@ -365,13 +383,13 @@ offset_right = 19
 offset_top = -14
 offset_bottom = 14
 pivot_offset = Vector2(0.0, 14.0)
-texture = ExtResource("2033")
+texture = ExtResource("2043")
 expand_mode = 1
 modulate = Color(0.83922, 0.68627, 0.58431, 1)
 mouse_filter = 2
 scale = Vector2(0.8, 0.8)
 
-[node name="_locationWidget" parent="_imgMilestone" instance=ExtResource("3426")]
+[node name="_locationWidget" parent="_imgMilestone" instance=ExtResource("3437")]
 anchor_left = 0
 anchor_right = 0
 anchor_top = 1

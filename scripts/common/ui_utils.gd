@@ -50,6 +50,19 @@ static func setPositionByPercent(node: Control, px: float, py: float) -> void:
 		setCocosPosition(node, Vector2(parent.size.x * px, parent.size.y * py))
 
 
+## ck.ImageView.loadImage(image) (src/ui/CKImageView.js): UIUtils.loadTexture (the frame's size, anchor point kept),
+## then a ck.ImageView with UserData "LimitSize" (csd2tscn metadata/limit_size: setLimitSize(layout size)) shrinks to
+## fit inside it: UIUtils.fitMin(img, w, h, false) (from scale 1)
+static func loadImage(img: Control, frame: String) -> void:
+	if not is_instance_valid(img):
+		return
+	Utility.reloadImageTexture(img, frame)
+	if img.has_meta(&"limit_size"):
+		var lim: Vector2 = img.get_meta(&"limit_size")
+		img.scale = Vector2.ONE
+		EventUiUtils.fitMin(img, lim.x, lim.y, false)
+
+
 ## UIUtils.loadTexture(img, name, PLIST_TEXTURE | LOCAL_TEXTURE)
 static func loadTexture(node: Control, file_name: String, _tex_type: int = 0) -> void:
 	var tex := ResMgr.getTexture(file_name)

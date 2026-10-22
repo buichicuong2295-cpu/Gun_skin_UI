@@ -99,6 +99,7 @@ offset_bottom = 44.9894
 pivot_offset = Vector2(236.16565, 44.9894)
 text = "txt_noc_index_desc_free_candle"
 metadata/localize_key = true
+metadata/ck_text = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -107,6 +108,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
+metadata/user_data = "localize"
 
 [node name="_imgGlow" type="TextureRect" parent="_layoutPopup"]
 anchor_left = 0.5021
@@ -176,6 +178,9 @@ pivot_offset = Vector2(90.90545, 27.5)
 text = "txt_claim"
 metadata/localize_key = true
 metadata/upper_case = true
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -183,6 +188,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_5")
 mouse_filter = 2
+metadata/user_data = "localize2,UpperCase,fitSingleLine"
 
 [node name="_nodeRewards" type="Control" parent="_layoutPopup"]
 anchor_left = 0.5

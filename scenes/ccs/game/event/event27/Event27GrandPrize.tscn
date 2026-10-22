@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event27-galaxy/event27_sub_token_icon.png.tres" id="1234"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event27-galaxy/event27_sub_token_icon.png.tres" id="1243"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
 font = ExtResource("9")
@@ -20,6 +20,8 @@ outline_color = Color(0.37255, 0.058824, 0.058824, 1)
 offset_right = 0
 
 offset_bottom = 0
+
+mouse_filter = 2
 
 [node name="_imgProgressBg" type="TextureRect" parent="."]
 anchor_left = 0
@@ -108,7 +110,7 @@ offset_right = 4.6441
 offset_top = -34
 offset_bottom = 34
 pivot_offset = Vector2(34.0, 34.0)
-texture = ExtResource("1234")
+texture = ExtResource("1243")
 expand_mode = 1
 mouse_filter = 2
 

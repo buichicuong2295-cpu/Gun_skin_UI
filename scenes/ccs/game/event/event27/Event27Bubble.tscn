@@ -1,14 +1,16 @@
 [gd_scene load_steps=4 format=3]
 
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/common_diamond.png.tres" id="887"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event27-galaxy/event27_blind_box.png.tres" id="1225"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event27-galaxy/event27_bubble_normal.png.tres" id="1226"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/common_diamond.png.tres" id="896"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event27-galaxy/event27_blind_box.png.tres" id="1234"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event27-galaxy/event27_bubble_normal.png.tres" id="1235"]
 
 [node name="Node" type="Control"]
 
 offset_right = 0
 
 offset_bottom = 0
+
+mouse_filter = 2
 
 [node name="_imgBox" type="TextureRect" parent="."]
 anchor_left = 0
@@ -20,7 +22,7 @@ offset_right = 37
 offset_top = -25.9999
 offset_bottom = 42.0001
 pivot_offset = Vector2(37.0, 34.0)
-texture = ExtResource("1225")
+texture = ExtResource("1234")
 expand_mode = 1
 mouse_filter = 2
 
@@ -34,10 +36,10 @@ offset_right = 30
 offset_top = -30
 offset_bottom = 30
 pivot_offset = Vector2(30.0, 30.0)
-texture = ExtResource("887")
+texture = ExtResource("896")
 expand_mode = 1
 mouse_filter = 2
 visible = false
 
 [node name="_imgBubble" type="Sprite2D" parent="."]
-texture = ExtResource("1226")
+texture = ExtResource("1235")

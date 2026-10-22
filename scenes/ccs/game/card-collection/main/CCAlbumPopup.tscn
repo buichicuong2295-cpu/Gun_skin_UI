@@ -1,4 +1,4 @@
-[gd_scene load_steps=25 format=3]
+[gd_scene load_steps=26 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_close.png.tres" id="107"]
@@ -37,18 +37,13 @@ texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
-[sub_resource type="LabelSettings" id="LabelSettings_5"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_6"]
 font = ExtResource("9")
 font_size = 22
 outline_size = 6
 outline_color = Color(0, 0, 0, 1)
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6"]
-texture = ExtResource("298")
-texture_margin_left = 15.0
-texture_margin_right = 15.0
-texture_margin_top = 11.0
-texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7"]
 texture = ExtResource("298")
@@ -71,18 +66,18 @@ texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
-[sub_resource type="LabelSettings" id="LabelSettings_10"]
-font = ExtResource("9")
-font_size = 22
-outline_size = 6
-outline_color = Color(0, 0, 0, 1)
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_11"]
-texture = ExtResource("173")
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_10"]
+texture = ExtResource("298")
 texture_margin_left = 15.0
 texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_11"]
+font = ExtResource("9")
+font_size = 22
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_12"]
 texture = ExtResource("173")
@@ -105,13 +100,20 @@ texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
-[sub_resource type="LabelSettings" id="LabelSettings_15"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_15"]
+texture = ExtResource("173")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_16"]
 font = ExtResource("9")
 font_size = 22
 outline_size = 6
 outline_color = Color(0, 0, 0, 1)
 
-[sub_resource type="LabelSettings" id="LabelSettings_16"]
+[sub_resource type="LabelSettings" id="LabelSettings_17"]
 font = ExtResource("9")
 font_size = 26
 outline_size = 6
@@ -134,6 +136,7 @@ offset_bottom = 525.407
 pivot_offset = Vector2(0.0, 525.4065)
 self_modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
+metadata/user_data = "LocalTexture:dynamic-update"
 
 [node name="_imgDecor" type="TextureRect" parent="_imgPopup"]
 anchor_left = 0
@@ -163,6 +166,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_1")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_2")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_3")
 theme_override_styles/hover = SubResource("StyleBoxTexture_4")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_5")
 mouse_filter = 0
 
 [node name="_albumPanel" parent="_imgPopup" instance=ExtResource("297")]
@@ -234,8 +238,9 @@ horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_5")
+label_settings = SubResource("LabelSettings_6")
 mouse_filter = 2
+metadata/user_data = "localize2"
 
 [node name="_btnPayment" type="Button" parent="_imgPopup"]
 anchor_left = 0
@@ -247,10 +252,11 @@ offset_right = 357.805
 offset_top = -48.5001
 offset_bottom = 52.4999
 pivot_offset = Vector2(46.5, 50.5)
-theme_override_styles/normal = SubResource("StyleBoxTexture_6")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_7")
-theme_override_styles/disabled = SubResource("StyleBoxTexture_8")
-theme_override_styles/hover = SubResource("StyleBoxTexture_9")
+theme_override_styles/normal = SubResource("StyleBoxTexture_7")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_8")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_9")
+theme_override_styles/hover = SubResource("StyleBoxTexture_10")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_5")
 mouse_filter = 0
 
 [node name="_txtHistory_0" type="Label" parent="_imgPopup/_btnPayment"]
@@ -269,8 +275,9 @@ horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_10")
+label_settings = SubResource("LabelSettings_11")
 mouse_filter = 2
+metadata/user_data = "localize"
 
 [node name="_btnInfo" type="Button" parent="_imgPopup"]
 anchor_left = 0
@@ -282,10 +289,11 @@ offset_right = 185
 offset_top = -1059.48
 offset_bottom = -980.484
 pivot_offset = Vector2(38.0, 39.5)
-theme_override_styles/normal = SubResource("StyleBoxTexture_11")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_12")
-theme_override_styles/disabled = SubResource("StyleBoxTexture_13")
-theme_override_styles/hover = SubResource("StyleBoxTexture_14")
+theme_override_styles/normal = SubResource("StyleBoxTexture_12")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_13")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_14")
+theme_override_styles/hover = SubResource("StyleBoxTexture_15")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_5")
 mouse_filter = 0
 
 [node name="_layoutMagicCard" type="TextureRect" parent="_imgPopup"]
@@ -331,8 +339,9 @@ horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_15")
+label_settings = SubResource("LabelSettings_16")
 mouse_filter = 2
+metadata/user_data = "localize2"
 
 [node name="_txtMagicCardAmount" type="Label" parent="_imgPopup/_layoutMagicCard"]
 anchor_left = 0.9659
@@ -349,5 +358,5 @@ horizontal_alignment = 2
 vertical_alignment = 1
 grow_horizontal = 0
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_16")
+label_settings = SubResource("LabelSettings_17")
 mouse_filter = 2

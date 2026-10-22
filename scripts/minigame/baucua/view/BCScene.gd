@@ -49,6 +49,7 @@ var btnExit: TextureButton = null
 var imgRating: TextureRect = null
 var _pausedAt := 0
 var _laidOut := false
+var _bgLights: Array = []  # [spine, Cocos y from the top before the scale] (addIdleAnimation)
 
 
 func _init() -> void:
@@ -115,6 +116,7 @@ func _ready() -> void:
 
 
 func _layout() -> void:
+	_layoutWinSize()
 	var bgr := _bgr()
 	var w := bgr.size.x
 	var h := bgr.size.y
@@ -300,14 +302,27 @@ func _addIdleAnimation() -> void:
 		machine.add_child(led)
 	machine.z_index = 1
 	var full: Control = ui("imageFullBgr")
-	var s := BaseNode.DESIGN_SIZE.x / 640.0
 	for pair in [[500, "light"], [350, "light_bulb"]]:
 		var sp := SpineUtils.createFromAtlas(Res.spine_minigames_gachanimal_light)
 		if sp:
-			sp.scale = Vector2.ONE * s
-			sp.position = Vector2(BaseNode.DESIGN_SIZE.x * 0.5, pair[0] * s)  # (w / 2, winH - y * s) Cocos
 			sp.get_animation_state().set_animation(pair[1], true, 0)
 			full.add_child(sp)
+			_bgLights.append([sp, float(pair[0])])
+	_layoutWinSize()
+
+
+## the parts placed from cc.winSize (known once in the tree): the background lights (scale winSize.width / 640 at
+## (imageFullBgr.width / 2, winSize.height - y * scale)) and the exit button (winSize.width * 0.07)
+func _layoutWinSize() -> void:
+	var win := GameUtils.getWinSize(self)
+	var s := win.x / 640.0
+	var full: Control = ui("imageFullBgr")
+	for l in _bgLights:
+		l[0].scale = Vector2.ONE * s
+		l[0].position = Vector2(full.size.x * 0.5, full.size.y - (win.y - l[1] * s))
+	if btnExit:
+		btnExit.offset_left = win.x * 0.07 - btnExit.pivot_offset.x
+		btnExit.offset_right = btnExit.offset_left + btnExit.size.x
 
 
 func resetZOrders() -> void:

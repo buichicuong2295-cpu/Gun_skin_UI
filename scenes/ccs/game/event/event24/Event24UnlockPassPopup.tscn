@@ -1,10 +1,10 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_orange.png.tres" id="1181"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/event24_ticket_vip.png.tres" id="1196"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-1-vn/ChucMung_7.png.tres" id="1199"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event24/e24_pay_success.png.tres" id="1201"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_orange.png.tres" id="1190"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/event24_ticket_vip.png.tres" id="1205"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-1-vn/ChucMung_7.png.tres" id="1208"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event24/e24_pay_success.png.tres" id="1210"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
 font = ExtResource("9")
@@ -13,34 +13,36 @@ outline_size = 6
 outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2"]
-texture = ExtResource("1181")
+texture = ExtResource("1190")
 texture_margin_left = 15.0
 texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
-texture = ExtResource("1181")
+texture = ExtResource("1190")
 texture_margin_left = 15.0
 texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
-texture = ExtResource("1181")
+texture = ExtResource("1190")
 texture_margin_left = 15.0
 texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5"]
-texture = ExtResource("1181")
+texture = ExtResource("1190")
 texture_margin_left = 15.0
 texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
-[sub_resource type="LabelSettings" id="LabelSettings_6"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_7"]
 font = ExtResource("9")
 font_size = 33
 font_color = Color(0.38824, 0.13725, 0.035294, 1)
@@ -60,7 +62,7 @@ offset_right = 295
 offset_top = -311.5
 offset_bottom = 311.5
 pivot_offset = Vector2(295.0, 311.5)
-texture = ExtResource("1201")
+texture = ExtResource("1210")
 expand_mode = 1
 mouse_filter = 0
 
@@ -69,14 +71,15 @@ anchor_left = 0.5
 anchor_right = 0.5
 anchor_top = 0.2278
 anchor_bottom = 0.2278
-offset_left = -238
-offset_right = 238
+offset_left = -162
+offset_right = 162
 offset_top = -55.5
 offset_bottom = 55.5
-pivot_offset = Vector2(238.0, 55.5)
-texture = ExtResource("1199")
+pivot_offset = Vector2(162.0, 55.5)
+texture = ExtResource("1208")
 expand_mode = 1
 mouse_filter = 2
+metadata/user_data = "ResetSize"
 scale = Vector2(0.9, 0.9)
 
 [node name="_txtCongrats" type="Label" parent="_imgPopup"]
@@ -98,6 +101,7 @@ grow_vertical = 1
 grow_horizontal = 2
 label_settings = SubResource("LabelSettings_1")
 mouse_filter = 2
+metadata/user_data = "fitMultipleLine,EmptyString,NoOutline"
 
 [node name="_btnOK" type="Button" parent="_imgPopup"]
 anchor_left = 0.5082
@@ -113,6 +117,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_2")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_3")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_4")
 theme_override_styles/hover = SubResource("StyleBoxTexture_5")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_6")
 mouse_filter = 0
 
 [node name="_txtOK" type="Label" parent="_imgPopup/_btnOK"]
@@ -127,13 +132,17 @@ offset_bottom = 23
 pivot_offset = Vector2(88.68045, 23.0)
 text = "txt_ok"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_6")
+label_settings = SubResource("LabelSettings_7")
 mouse_filter = 2
+metadata/user_data = "localize,fitSingleLine"
 
 [node name="_imgTicket" type="TextureRect" parent="_imgPopup"]
 anchor_left = 0.5
@@ -145,6 +154,6 @@ offset_right = 67.5
 offset_top = -51
 offset_bottom = 51
 pivot_offset = Vector2(67.5, 51.0)
-texture = ExtResource("1196")
+texture = ExtResource("1205")
 expand_mode = 1
 mouse_filter = 2

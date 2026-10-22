@@ -3,7 +3,7 @@
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/glow/wheel_eff_congrate2.png.tres" id="135"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/common_gold.png.tres" id="199"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/ShapeRoundedRectangle_64px.png.tres" id="2195"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/ShapeRoundedRectangle_64px.png.tres" id="2206"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -19,6 +19,8 @@ outline_color = Color(0, 0, 0, 1)
 offset_right = 0
 
 offset_bottom = 0
+
+mouse_filter = 2
 
 [node name="_root" type="Panel" parent="."]
 anchor_left = 0
@@ -58,7 +60,7 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(40.0, 40.0)
-texture = ExtResource("2195")
+texture = ExtResource("2206")
 patch_margin_left = 21
 patch_margin_right = 21
 patch_margin_top = 21
@@ -90,6 +92,9 @@ offset_right = 39.8879
 offset_top = -37
 offset_bottom = 7
 pivot_offset = Vector2(39.88785, 22.0)
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -97,3 +102,4 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_2")
 mouse_filter = 2
+metadata/user_data = "EmptyString,fitSingleLine"

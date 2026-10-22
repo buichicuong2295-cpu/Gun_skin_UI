@@ -5,7 +5,6 @@
 ## pay bundle: that is this popup) (a 5-column grid, gun skins first), its hour left. The pay buttons are only that channel's
 ## (OfferNodePay.setChannel); a purchase on it closes the popup.
 ## JS setData(channelInfo, remainTime) is setChannelData here (OfferLayer.setData takes an Offer).
-## TODO(GĐ3): offer coupons on the items (OfferGiftWidget data).
 class_name OfferLayerPaymentChannel
 extends OfferLayer
 
@@ -21,6 +20,7 @@ static func createLayer() -> OfferLayerPaymentChannel:
 	l._initPopup(200)
 	l._initCCS(["base", BANNER, "", "", Vector2.ZERO, 1.0, Vector2.ZERO])
 	l._hintDelegate = ItemHintDelegate.new(l)
+	l.initOfferCoupons()
 	return l
 
 
@@ -168,12 +168,14 @@ func setItems(items: Array) -> void:
 	_layoutBonusItems()
 
 
-## the pack's gold / gems keep their amount with the channel bonus (original + bonus); the others as OfferLayer
-func _calcNewBonusItemAmount(widget: Control, channelRate: float) -> float:
+## the pack's gold / gems keep their amount with the channel bonus (original + bonus) + the magic wand's percent of
+## the original; the others as OfferLayer. (The JS adds the coupon bonus into the data each time: not repeated here.)
+func _calcNewBonusItemAmount(widget: Control, channelRate: float, couponPercent: float = 0.0) -> float:
 	var data = widget.get_meta(&"bonusData") if widget.has_meta(&"bonusData") else null
 	if not (data is Dictionary) or not float(data.get("originalAmount", 0)):
-		return super(widget, channelRate)
-	return float(data["originalAmount"]) + float(data.get("bonusAmount", 0))
+		return super(widget, channelRate, couponPercent)
+	var originalAmount := float(data["originalAmount"])
+	return originalAmount + floorf(originalAmount * couponPercent / 100.0) + float(data.get("bonusAmount", 0))
 
 
 ## 5 columns, 90 x 85 apart, scale 0.9, centred in the panel

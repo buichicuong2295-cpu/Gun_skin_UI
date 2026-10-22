@@ -895,6 +895,10 @@ func _ready() -> void:
 	EventBus.addListenerToNode(self, CustomEvent.INVENTORY_UPDATED, func(_d = null): _onCurrencyChanged())
 	# the stretched layout is laid out in the tree: the saved positions are read again here
 	_saveShipOriginalPosition()
+	# the percent-sized background grew with the screen: its anchor point (0.5, 0.5) follows the new size (the
+	# scene's pivot is the 640x1136 design's; _godotPos places it by its pivot)
+	if _layoutBgr:
+		_layoutBgr.pivot_offset = _layoutBgr.size * 0.5
 	_syncData()
 	_checkAndShowPopupRanking(_getData())
 

@@ -590,5 +590,10 @@ class ITEM_ID:
 	const NOC_INDEX_CANDLE := 15
 
 
+## ItemConstants.isGuildRequired: the buffs that need a guild (BUFF_GUILD_SCORE)
+static func isGuildRequired(itemId: int) -> bool:
+	return itemId in [ITEM_ID.BUFF_GUILD_SCORE]
+
+
 static func isBuffGold(itemId: int) -> bool:
 	return BUFF_GOLD_IDS.has(itemId)

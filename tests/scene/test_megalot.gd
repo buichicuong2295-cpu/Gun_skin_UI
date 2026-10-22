@@ -33,6 +33,13 @@ func run() -> int:
 	rm.onMegalotCheckJellyResponse({"hasJelly": true})
 	var boss := rm.getCurrentMegalotBoss()
 	_check("megalot spawned", boss != null and boss.spine != null and boss.blockMove)
+	# setPath puts it on the orbit point of its moved time (Fish.js:478-480) and the intro plays there (blockMove)
+	var path := OrbitConfig.getOrbitById(orbitId)
+	var movedTime: float = -fd["appearSecond"]  # currentTime 0
+	var spawnPos := room.toView(path[int(floor((movedTime * path.size()) / (path.size() / 30.0) + 0.5))])
+	_check("megalot drawn on its setPath point at once", boss.position.distance_to(spawnPos) < 0.01)
+	await get_tree().create_timer(1.0).timeout
+	_check("megalot held there during the intro", boss.blockMove and boss.position.distance_to(spawnPos) < 0.01)
 	rm.onMegalotBossStartResponse({})
 	_check("info ticking", rm.megalotInfoTicking)
 	await get_tree().create_timer(4.0).timeout

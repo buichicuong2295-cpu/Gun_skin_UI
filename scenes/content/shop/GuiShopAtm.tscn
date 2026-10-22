@@ -1,7 +1,7 @@
 [gd_scene load_steps=8 format=3]
 
-[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="3465"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/ui_pannel_content.png.tres" id="3528"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="3476"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/ui_pannel_content.png.tres" id="3539"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -10,7 +10,7 @@ bg_color = Color(1, 1, 1, 0)
 bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_3"]
-font = ExtResource("3465")
+font = ExtResource("3476")
 font_size = 30
 outline_size = 6
 outline_color = Color(0, 0, 0, 1)
@@ -22,7 +22,7 @@ shadow_offset = Vector2(0.0, 3.0)
 bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_5"]
-font = ExtResource("3465")
+font = ExtResource("3476")
 font_size = 30
 outline_size = 6
 outline_color = Color(0, 0, 0, 1)
@@ -35,6 +35,8 @@ shadow_offset = Vector2(0.0, 3.0)
 offset_right = 0
 
 offset_bottom = 0
+
+mouse_filter = 2
 
 [node name="panelContainers" type="Panel" parent="."]
 anchor_left = 0
@@ -72,7 +74,7 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(312.512, 0.0)
-texture = ExtResource("3528")
+texture = ExtResource("3539")
 patch_margin_left = 196
 patch_margin_right = 196
 patch_margin_top = 59
@@ -133,7 +135,7 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(312.512, 0.0)
-texture = ExtResource("3528")
+texture = ExtResource("3539")
 patch_margin_left = 196
 patch_margin_right = 196
 patch_margin_top = 59

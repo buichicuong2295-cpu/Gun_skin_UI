@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3]
+[gd_scene load_steps=16 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="3"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/mls_tab_gift_2.png.tres" id="37"]
@@ -57,7 +57,9 @@ texture_margin_right = 17.0
 texture_margin_top = 17.0
 texture_margin_bottom = 20.0
 
-[sub_resource type="LabelSettings" id="LabelSettings_11"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_11"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_12"]
 font = ExtResource("3")
 font_size = 20
 
@@ -158,6 +160,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_4")
 mouse_filter = 2
+metadata/user_data = "localize"
 
 [node name="_panelWelcome" type="Panel" parent="."]
 anchor_left = 0.5
@@ -233,6 +236,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_7")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_8")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_9")
 theme_override_styles/hover = SubResource("StyleBoxTexture_10")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_11")
 modulate = Color(0.78431, 0.78431, 0.78431, 1)
 mouse_filter = 0
 
@@ -253,5 +257,6 @@ vertical_alignment = 1
 clip_text = true
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_11")
+label_settings = SubResource("LabelSettings_12")
 mouse_filter = 2
+metadata/user_data = "localize"

@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/glow/wheel_eff_congrate2.png.tres" id="135"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/common_reddot.png.tres" id="336"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/glow/wheel_eff_congrate.png.tres" id="398"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/FortuneCookie_Icon_1.png.tres" id="3022"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/FortuneCookie_Icon_1.png.tres" id="3033"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -88,6 +88,8 @@ offset_right = 0
 
 offset_bottom = 0
 
+mouse_filter = 2
+
 [node name="_root" type="Panel" parent="."]
 anchor_left = 0
 anchor_right = 0
@@ -141,9 +143,9 @@ offset_right = 53.5
 offset_top = -73.5
 offset_bottom = 73.5
 pivot_offset = Vector2(53.5, 73.5)
-texture_normal = ExtResource("3022")
-texture_pressed = ExtResource("3022")
-texture_disabled = ExtResource("3022")
+texture_normal = ExtResource("3033")
+texture_pressed = ExtResource("3033")
+texture_disabled = ExtResource("3033")
 ignore_texture_size = true
 stretch_mode = 0
 mouse_filter = 0

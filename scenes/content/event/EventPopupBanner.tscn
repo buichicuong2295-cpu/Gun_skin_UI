@@ -1,9 +1,9 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_close.png.tres" id="107"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/login/common_title_bgr.png.tres" id="835"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/popup_00.png" id="1742"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-1-vn/title_cai_dat.png.tres" id="1743"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/login/common_title_bgr.png.tres" id="844"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/popup_00.png" id="1751"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-1-vn/title_cai_dat.png.tres" id="1752"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1"]
 texture = ExtResource("107")
@@ -33,6 +33,8 @@ texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5"]
+
 [node name="Layer" type="Control"]
 offset_right = 640
 offset_bottom = 1136
@@ -48,7 +50,7 @@ offset_right = 298
 offset_top = -250
 offset_bottom = 250
 pivot_offset = Vector2(298.0, 250.0)
-texture = ExtResource("1742")
+texture = ExtResource("1751")
 patch_margin_left = 193
 patch_margin_right = 193
 patch_margin_top = 220
@@ -65,7 +67,7 @@ offset_right = 284.5
 offset_top = -124
 offset_bottom = 124
 pivot_offset = Vector2(284.5, 124.0)
-texture = ExtResource("835")
+texture = ExtResource("844")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.89, 0.89)
@@ -80,7 +82,7 @@ offset_right = 150
 offset_top = -62.5
 offset_bottom = 62.5
 pivot_offset = Vector2(150.0, 62.5)
-texture = ExtResource("1743")
+texture = ExtResource("1752")
 expand_mode = 1
 mouse_filter = 2
 
@@ -110,4 +112,5 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_1")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_2")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_3")
 theme_override_styles/hover = SubResource("StyleBoxTexture_4")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_5")
 mouse_filter = 0

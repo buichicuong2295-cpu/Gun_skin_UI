@@ -1,6 +1,6 @@
 [gd_scene load_steps=4 format=3]
 
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/e31_token.png.tres" id="1471"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/e31_token.png.tres" id="1480"]
 
 [sub_resource type="Animation" id="Anim_0"]
 resource_name = "default"
@@ -98,9 +98,11 @@ offset_right = 0
 
 offset_bottom = 0
 
+mouse_filter = 2
+
 [node name="_spriteHammer" type="Sprite2D" parent="."]
 offset = Vector2(35, -35)
-texture = ExtResource("1471")
+texture = ExtResource("1480")
 rotation = 1.6580627875000002
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]

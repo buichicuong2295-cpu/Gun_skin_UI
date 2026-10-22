@@ -20,6 +20,8 @@ offset_right = 0
 
 offset_bottom = 0
 
+mouse_filter = 2
+
 [node name="_root" type="Panel" parent="."]
 anchor_left = 0
 anchor_right = 0
@@ -55,12 +57,16 @@ offset_top = -21
 offset_bottom = 15
 pivot_offset = Vector2(0.0, 18.0)
 text = "Tỉ lệ chí mạng"
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 vertical_alignment = 1
 clip_text = true
 grow_horizontal = 1
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_2")
 mouse_filter = 2
+metadata/user_data = "fitSingleLine"
 
 [node name="_txtTotal" type="Label" parent="_root/_nodeDetail"]
 anchor_left = 0
@@ -73,6 +79,9 @@ offset_top = -22.5
 offset_bottom = 16.5
 pivot_offset = Vector2(150.0, 19.5)
 text = "+0.08%"
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 2
 vertical_alignment = 1
 clip_text = true
@@ -80,3 +89,4 @@ grow_horizontal = 0
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
+metadata/user_data = "fitSingleLine"

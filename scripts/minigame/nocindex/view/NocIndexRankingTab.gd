@@ -3,7 +3,7 @@
 ## Daily asset ranking: podium top 1/2/3, list rank 4+ (ScrollList), my sticky row (tap = scroll to me + pop),
 ## rewards per rank (hint on tap), "fewer than N players: no reward" note, "waiting for the final result" after the
 ## reset time, the closed table + "Nhận" button while a daily reward waits, top / bottom jump buttons.
-## TODO(GĐ6): dev cheat tool (NocIndexRankingCheat, btnTool)
+## btnTool (dev builds only): the ranking cheat popup (NocIndexRankingCheat) over the whole screen.
 class_name NocIndexRankingTab
 extends BaseNode
 
@@ -51,6 +51,23 @@ static func adoptFrom(placeholder: Control) -> NocIndexRankingTab:
 	t._hintDelegate = ItemHintDelegate.new(t, 50)
 	(t.ui("_btnClaimGift") as Control).visible = false
 	return t
+
+
+## the ranking cheat button (btnTool): non-live builds only
+func _initCheatTool() -> void:
+	var btn: Control = ui("btnTool")
+	var dev := not GC.isLive()
+	btn.visible = dev
+	if not dev:
+		return
+	if hasUi("lbTool"):
+		(ui("lbTool") as Label).text = "Cheat"
+	NocIndexUi.pressable(btn, _onTools)
+
+
+## added over the whole screen (JS: the running scene, z 10001)
+func _onTools() -> void:
+	PopupManager.showLayer(NocIndexRankingCheat.create(), "NocIndexRankingCheat")
 
 
 func showItemHintAtNode(itemId: int, autoHide, node: CanvasItem, offsetY: float = 0) -> void:
@@ -106,7 +123,7 @@ func fit(sz: Vector2) -> void:
 		_onRankingSnapshot()
 		_refreshList()
 		_wireDailyClaim())
-	(ui("btnTool") as Control).visible = false
+	_initCheatTool()
 	_nodeMine.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	NocIndexUi.pressable(_nodeMine.ui("_panelContainer"), _onTapMine)
 	NocIndexUi.pressable(ui("btnTop"), func(): _scrollToEdge(true))

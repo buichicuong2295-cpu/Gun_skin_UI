@@ -2,10 +2,10 @@
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/common_diamond.png.tres" id="66"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/icon_tracker.png.tres" id="1131"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/ui_btn_check.png.tres" id="2607"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/wheel/pinball-milestone/frame_token.png.tres" id="3324"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/wheel/pinball-milestone/frame_gift.png.tres" id="3325"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/icon_tracker.png.tres" id="1140"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/ui_btn_check.png.tres" id="2618"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/wheel/pinball-milestone/frame_token.png.tres" id="3335"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/wheel/pinball-milestone/frame_gift.png.tres" id="3336"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -27,6 +27,8 @@ outline_color = Color(0.36471, 0.21569, 0.16471, 1)
 offset_right = 0
 
 offset_bottom = 0
+
+mouse_filter = 2
 
 [node name="_layout" type="Panel" parent="."]
 anchor_left = 0
@@ -51,7 +53,7 @@ offset_right = 141
 offset_top = -64
 offset_bottom = 64
 pivot_offset = Vector2(141.0, 64.0)
-texture = ExtResource("3325")
+texture = ExtResource("3336")
 expand_mode = 1
 mouse_filter = 2
 
@@ -65,7 +67,7 @@ offset_right = 25
 offset_top = -50
 offset_bottom = -0
 pivot_offset = Vector2(25.0, 50.0)
-texture = ExtResource("1131")
+texture = ExtResource("1140")
 expand_mode = 1
 mouse_filter = 2
 
@@ -109,7 +111,7 @@ offset_right = 141
 offset_top = -64
 offset_bottom = 64
 pivot_offset = Vector2(141.0, 64.0)
-texture = ExtResource("3325")
+texture = ExtResource("3336")
 expand_mode = 1
 modulate = Color(0, 0, 0, 0.52941)
 mouse_filter = 2
@@ -124,7 +126,7 @@ offset_right = 133.898
 offset_top = -6.6233
 offset_bottom = 56.3767
 pivot_offset = Vector2(30.0, 31.5)
-texture = ExtResource("2607")
+texture = ExtResource("2618")
 expand_mode = 1
 mouse_filter = 2
 
@@ -138,7 +140,7 @@ offset_right = 48.5
 offset_top = -48.5
 offset_bottom = 48.5
 pivot_offset = Vector2(48.5, 48.5)
-texture = ExtResource("3324")
+texture = ExtResource("3335")
 expand_mode = 1
 mouse_filter = 2
 
@@ -173,3 +175,4 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
+metadata/user_data = "Empty"

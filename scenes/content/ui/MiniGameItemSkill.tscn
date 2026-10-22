@@ -1,41 +1,43 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=12 format=3]
 
-[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="3361"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/freemode/room_button_skill_countdown_black.png.tres" id="3505"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/freemode/room_button_skill_10008.png.tres" id="3624"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/room_button_buff_2_number.png.tres" id="3625"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/check_in_checkbox.png.tres" id="3626"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="3372"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/freemode/room_button_skill_countdown_black.png.tres" id="3516"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/freemode/room_button_skill_10008.png.tres" id="3635"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/room_button_buff_2_number.png.tres" id="3636"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/check_in_checkbox.png.tres" id="3637"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1"]
-texture = ExtResource("3624")
+texture = ExtResource("3635")
 texture_margin_left = 15.0
 texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2"]
-texture = ExtResource("3624")
+texture = ExtResource("3635")
 texture_margin_left = 15.0
 texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
-texture = ExtResource("3624")
+texture = ExtResource("3635")
 texture_margin_left = 15.0
 texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
-texture = ExtResource("3624")
+texture = ExtResource("3635")
 texture_margin_left = 15.0
 texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
-[sub_resource type="LabelSettings" id="LabelSettings_5"]
-font = ExtResource("3361")
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_6"]
+font = ExtResource("3372")
 font_size = 20
 
 [node name="Node" type="Control"]
@@ -43,6 +45,8 @@ font_size = 20
 offset_right = 0
 
 offset_bottom = 0
+
+mouse_filter = 2
 
 [node name="_nodeItem" type="Control" parent="."]
 anchor_left = 0
@@ -69,6 +73,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_1")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_2")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_3")
 theme_override_styles/hover = SubResource("StyleBoxTexture_4")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_5")
 mouse_filter = 0
 
 [node name="_imgCountDownBgr" type="TextureRect" parent="_nodeItem"]
@@ -81,7 +86,7 @@ offset_right = 32.5
 offset_top = -33
 offset_bottom = 33
 pivot_offset = Vector2(32.5, 33.0)
-texture = ExtResource("3505")
+texture = ExtResource("3516")
 expand_mode = 1
 mouse_filter = 2
 
@@ -95,7 +100,7 @@ offset_right = 24.9999
 offset_top = 19.4998
 offset_bottom = 44.4998
 pivot_offset = Vector2(25.0, 12.5)
-texture = ExtResource("3625")
+texture = ExtResource("3636")
 patch_margin_left = 10
 patch_margin_right = 10
 patch_margin_top = 6
@@ -117,7 +122,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_5")
+label_settings = SubResource("LabelSettings_6")
 mouse_filter = 2
 
 [node name="_imgCheck" type="TextureRect" parent="_nodeItem"]
@@ -130,7 +135,7 @@ offset_right = 23
 offset_top = -19
 offset_bottom = 19
 pivot_offset = Vector2(23.0, 19.0)
-texture = ExtResource("3626")
+texture = ExtResource("3637")
 expand_mode = 1
 mouse_filter = 2
 visible = false

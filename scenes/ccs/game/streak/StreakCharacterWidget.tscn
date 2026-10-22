@@ -2,7 +2,7 @@
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/streak/streak/icon_calendar.png.tres" id="3175"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/streak/streak/icon_calendar.png.tres" id="3186"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -199,6 +199,8 @@ offset_right = 0
 
 offset_bottom = 0
 
+mouse_filter = 2
+
 [node name="_root" type="Panel" parent="."]
 anchor_left = 0
 anchor_right = 0
@@ -211,6 +213,7 @@ offset_bottom = 135.443
 pivot_offset = Vector2(320.0, 135.44275)
 theme_override_styles/panel = SubResource("StyleBoxFlat_1")
 mouse_filter = 2
+metadata/user_data = "IgnoreFill"
 
 [node name="_spineCharacter" type="Control" parent="_root"]
 anchor_left = 0
@@ -222,6 +225,7 @@ offset_right = 460
 offset_top = -40
 offset_bottom = -40
 mouse_filter = 2
+metadata/user_data = "{\"atlas\": \"res.spine.streak.character\"}"
 
 [node name="_nodeStreakNumber" type="Control" parent="_root"]
 anchor_left = 0.2281
@@ -244,7 +248,7 @@ offset_right = 68
 offset_top = -56.5
 offset_bottom = 56.5
 pivot_offset = Vector2(68.0, 56.5)
-texture = ExtResource("3175")
+texture = ExtResource("3186")
 patch_margin_left = 61
 patch_margin_right = 60
 patch_margin_top = 37
@@ -287,12 +291,16 @@ offset_right = 49.181
 offset_top = -47.963
 offset_bottom = 38.037
 pivot_offset = Vector2(49.79, 43.0)
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 clip_text = true
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
+metadata/user_data = "Empty,fitSingleLine"
 
 [node name="_txtStreakNumberNext" type="Label" parent="_root/_nodeStreakNumber/_pnlStreakNumber/_nodeStreakNumAnim"]
 anchor_left = 0
@@ -304,6 +312,9 @@ offset_right = 39.066
 offset_top = -130.34
 offset_bottom = -44.344
 pivot_offset = Vector2(49.79055, 43.0)
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 clip_text = true
 grow_horizontal = 2
@@ -311,6 +322,7 @@ grow_vertical = 2
 label_settings = SubResource("LabelSettings_4")
 modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
+metadata/user_data = "Empty,fitSingleLine"
 
 [node name="_txtStreakNumberNext1" type="Label" parent="_root/_nodeStreakNumber/_pnlStreakNumber/_nodeStreakNumAnim"]
 anchor_left = 0
@@ -322,12 +334,16 @@ offset_right = 39.066
 offset_top = -130.34
 offset_bottom = -44.344
 pivot_offset = Vector2(49.79055, 43.0)
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 clip_text = true
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_5")
 mouse_filter = 2
+metadata/user_data = "Empty,fitSingleLine"
 
 [node name="_txtStreakLabel" type="Label" parent="_root/_nodeStreakNumber"]
 anchor_left = 0
@@ -347,6 +363,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_6")
 mouse_filter = 2
+metadata/user_data = "Empty"
 
 [node name="_nodeCheat" type="Control" parent="_root/_nodeStreakNumber"]
 anchor_left = 0
@@ -358,6 +375,7 @@ offset_right = 172.446
 offset_top = -95.1261
 offset_bottom = -95.1261
 mouse_filter = 2
+metadata/user_data = "Lazy"
 scale = Vector2(1.2, 1.2)
 
 [node name="_checkBoxCheat" type="CheckBox" parent="_root/_nodeStreakNumber/_nodeCheat"]

@@ -2,7 +2,7 @@
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_exit_red.png.tres" id="174"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/callout.png.tres" id="609"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/callout.png.tres" id="619"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -91,6 +91,8 @@ offset_right = 0
 
 offset_bottom = 0
 
+mouse_filter = 2
+
 [node name="_layoutRoot" type="Panel" parent="."]
 anchor_left = 0
 anchor_right = 0
@@ -130,6 +132,8 @@ offset_bottom = 16
 pivot_offset = Vector2(56.0, 16.0)
 text = "txt_shoot_fish"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "width:90"
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
@@ -137,6 +141,7 @@ grow_vertical = 2
 label_settings = SubResource("LabelSettings_2")
 mouse_filter = 2
 visible = false
+metadata/user_data = "localize2,fitTextWidth:90"
 
 [node name="_nodeTips" type="Control" parent="_layoutRoot"]
 anchor_left = 0
@@ -161,7 +166,7 @@ offset_right = -30.2808
 offset_top = -14.9518
 offset_bottom = 176.723
 pivot_offset = Vector2(188.05687488, 16.081473769999995)
-texture = ExtResource("609")
+texture = ExtResource("619")
 patch_margin_left = 78
 patch_margin_right = 77
 patch_margin_top = 36
@@ -181,6 +186,7 @@ offset_top = -175.844
 offset_bottom = -75.8308
 pivot_offset = Vector2(88.89885, 50.0068)
 text = "SHOOT_FISH"
+metadata/ck_text = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true

@@ -2,13 +2,13 @@
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/aladdin/aladdin_star_1.png.tres" id="2972"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/aladdin/aladdin_reward_popup.png.tres" id="2991"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/aladdin/aladdin_star_2.png.tres" id="2992"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/aladdin/aladdin_frame_reward.png.tres" id="2993"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_green.png.tres" id="2994"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_orange.png.tres" id="2995"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/aladdin/aladdin_pillow.png.tres" id="2996"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/aladdin/aladdin_star_1.png.tres" id="2983"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/aladdin/aladdin_reward_popup.png.tres" id="3002"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/aladdin/aladdin_star_2.png.tres" id="3003"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/aladdin/aladdin_frame_reward.png.tres" id="3004"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_green.png.tres" id="3005"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_orange.png.tres" id="3006"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/aladdin/aladdin_pillow.png.tres" id="3007"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -49,7 +49,7 @@ outline_size = 9
 outline_color = Color(0.55294, 0.066667, 0.20392, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_9"]
-bg_color = Color(0.58824, 0.78431, 1, 0.4)
+bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_10"]
 bg_color = Color(1, 1, 1, 0)
@@ -1093,7 +1093,7 @@ offset_right = 264.5
 offset_top = -497.5
 offset_bottom = 377.5
 pivot_offset = Vector2(264.5, 437.5)
-texture = ExtResource("2991")
+texture = ExtResource("3002")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1109,6 +1109,7 @@ offset_bottom = -195.984
 pivot_offset = Vector2(190.0, 118.0155)
 theme_override_styles/panel = SubResource("StyleBoxFlat_2")
 mouse_filter = 2
+metadata/user_data = "IgnoreFill"
 
 [node name="_layoutTop" type="Panel" parent="_root/_layoutInner"]
 anchor_left = -0.1949
@@ -1135,6 +1136,7 @@ offset_bottom = 31.5
 pivot_offset = Vector2(145.22945, 31.5)
 text = "txt_you_received_rewards"
 metadata/localize_key = true
+metadata/ck_text = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -1144,6 +1146,7 @@ grow_vertical = 2
 label_settings = SubResource("LabelSettings_4")
 modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
+metadata/user_data = "localize2"
 
 [node name="_imgLines" type="TextureRect" parent="_root/_layoutInner/_layoutTop"]
 anchor_left = 0.4943
@@ -1182,7 +1185,7 @@ offset_right = 49
 offset_top = -49
 offset_bottom = 49
 pivot_offset = Vector2(49.0, 49.0)
-texture = ExtResource("2972")
+texture = ExtResource("2983")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.85, 0.85)
@@ -1197,7 +1200,7 @@ offset_right = 40
 offset_top = -38.5
 offset_bottom = 38.5
 pivot_offset = Vector2(40.0, 38.5)
-texture = ExtResource("2992")
+texture = ExtResource("3003")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.85, 0.85)
@@ -1212,7 +1215,7 @@ offset_right = 49
 offset_top = -49
 offset_bottom = 49
 pivot_offset = Vector2(49.0, 49.0)
-texture = ExtResource("2972")
+texture = ExtResource("2983")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1226,7 +1229,7 @@ offset_right = 40
 offset_top = -38.5
 offset_bottom = 38.5
 pivot_offset = Vector2(40.0, 38.5)
-texture = ExtResource("2992")
+texture = ExtResource("3003")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1240,11 +1243,13 @@ offset_right = 155.5
 offset_top = -85.09
 offset_bottom = -25.09
 pivot_offset = Vector2(155.5, 30.0)
+metadata/ck_text = true
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_6")
 mouse_filter = 2
 visible = false
+metadata/user_data = "EmptyString"
 
 [node name="_start3Bg" type="TextureRect" parent="_root/_layoutInner/_layoutTop/_panelStar"]
 anchor_left = 0.8
@@ -1256,7 +1261,7 @@ offset_right = 49
 offset_top = -49
 offset_bottom = 49
 pivot_offset = Vector2(49.0, 49.0)
-texture = ExtResource("2972")
+texture = ExtResource("2983")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.85, 0.85)
@@ -1271,7 +1276,7 @@ offset_right = 40
 offset_top = -38.5
 offset_bottom = 38.5
 pivot_offset = Vector2(40.0, 38.5)
-texture = ExtResource("2992")
+texture = ExtResource("3003")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.85, 0.85)
@@ -1300,10 +1305,12 @@ offset_bottom = 0.5
 pivot_offset = Vector2(64.0, 15.5)
 text = "txt_prophecy_stick_number"
 metadata/localize_key = true
+metadata/ck_text = true
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_7")
 mouse_filter = 2
+metadata/user_data = "localize2:prophecy"
 
 [node name="_txtStickNumber" type="Label" parent="_root/_layoutInner/_layoutTop/_nodeStickNumber"]
 anchor_left = 0
@@ -1315,10 +1322,12 @@ offset_right = 22.5
 offset_top = -15
 offset_bottom = 47
 pivot_offset = Vector2(22.5, 31.0)
+metadata/ck_text = true
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_8")
 mouse_filter = 2
+metadata/user_data = "EmptyString"
 
 [node name="_imgFrameReward" type="TextureRect" parent="_root"]
 anchor_left = 0
@@ -1330,7 +1339,7 @@ offset_right = 210.482
 offset_top = -201.5
 offset_bottom = 201.5
 pivot_offset = Vector2(67.1916, 403.0)
-texture = ExtResource("2993")
+texture = ExtResource("3004")
 expand_mode = 1
 modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
@@ -1348,6 +1357,7 @@ offset_bottom = 96.1517
 pivot_offset = Vector2(192.90295, 96.1517)
 theme_override_styles/panel = SubResource("StyleBoxFlat_9")
 mouse_filter = 2
+metadata/user_data = "IgnoreFill"
 
 [node name="_panelText" type="Panel" parent="_root/_imgFrameReward"]
 anchor_left = 0.06605
@@ -1373,6 +1383,9 @@ offset_right = 177.5
 offset_top = -55
 offset_bottom = 55
 pivot_offset = Vector2(177.5, 55.0)
+metadata/ck_text = true
+metadata/ck_fit = "multiple"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -1381,6 +1394,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_11")
 mouse_filter = 2
+metadata/user_data = "EmptyString,fitMultipleLine"
 
 [node name="_spineLantern" type="Control" parent="_root"]
 anchor_left = 0
@@ -1392,6 +1406,7 @@ offset_right = 0
 offset_top = -900
 offset_bottom = -900
 mouse_filter = 2
+metadata/user_data = "{\"atlas\":\"res.spine.prophecy.lantern\",\"animation\":\"idle\"}"
 scale = Vector2(1.7, 1.7)
 
 [node name="_layoutShare" type="Panel" parent="_root"]
@@ -1418,7 +1433,7 @@ offset_right = 98
 offset_top = -42.5
 offset_bottom = 42.5
 pivot_offset = Vector2(98.0, 42.5)
-texture = ExtResource("2994")
+texture = ExtResource("3005")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.98, 0.98)
@@ -1435,6 +1450,9 @@ offset_bottom = 22.7964
 pivot_offset = Vector2(81.07, 22.79635)
 text = "text_share"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -1442,6 +1460,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_13")
 mouse_filter = 2
+metadata/user_data = "fitSingleLine, localize"
 
 [node name="_layoutClaim" type="Panel" parent="_root"]
 anchor_left = 0
@@ -1467,7 +1486,7 @@ offset_right = 92
 offset_top = -38.5
 offset_bottom = 38.5
 pivot_offset = Vector2(92.0, 38.5)
-texture = ExtResource("2995")
+texture = ExtResource("3006")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1481,6 +1500,9 @@ offset_right = 64.7491
 offset_top = -22
 offset_bottom = 22
 pivot_offset = Vector2(64.7491, 22.0)
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -1488,6 +1510,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_15")
 mouse_filter = 2
+metadata/user_data = "fitSingleLine,EmptyString"
 
 [node name="_nodeLamp" type="Control" parent="_root"]
 anchor_left = 0
@@ -1510,7 +1533,7 @@ offset_right = 223.5
 offset_top = -132.463
 offset_bottom = 125.537
 pivot_offset = Vector2(223.5, 129.0)
-texture = ExtResource("2996")
+texture = ExtResource("3007")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.6, 0.6)
@@ -1525,6 +1548,7 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 mouse_filter = 2
+metadata/user_data = "{\"atlas\":\"res.spine.prophecy.lamp\",\"animation\":\"idle\"}"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {

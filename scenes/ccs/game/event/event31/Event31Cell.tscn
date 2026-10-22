@@ -2,9 +2,9 @@
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/common_gold.png.tres" id="199"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31/e31_island_1.png.tres" id="1449"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31/e31_bridge_1.png.tres" id="1450"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31-ranking/event31_smoke_1.png.tres" id="1451"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31/e31_island_1.png.tres" id="1458"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31/e31_bridge_1.png.tres" id="1459"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31-ranking/event31_smoke_1.png.tres" id="1460"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(0.10196, 0.10196, 0.10196, 1)
@@ -66,6 +66,8 @@ offset_right = 0
 
 offset_bottom = 0
 
+mouse_filter = 2
+
 [node name="_panelContainer" type="Panel" parent="."]
 anchor_left = 0
 anchor_right = 0
@@ -89,7 +91,7 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(39.3, 39.3)
-texture = ExtResource("1449")
+texture = ExtResource("1458")
 expand_mode = 1
 mouse_filter = 2
 
@@ -103,7 +105,7 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(40.0, 40.0)
-texture = ExtResource("1450")
+texture = ExtResource("1459")
 expand_mode = 1
 mouse_filter = 2
 
@@ -152,7 +154,7 @@ mouse_filter = 2
 
 [node name="_spriteSmoke" type="Sprite2D" parent="_panelContainer"]
 position = Vector2(39.421, 39.936)
-texture = ExtResource("1451")
+texture = ExtResource("1460")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {

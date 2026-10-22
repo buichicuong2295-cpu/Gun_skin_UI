@@ -19,6 +19,7 @@ var _isKeepOnHide := false
 var _ignoreAction := false
 var _closeEnabled := false  # listeners active (removeEventListeners turns them off)
 var _btnClose: BaseButton = null
+var _btnClosePanel: Control = null  # a _btnClose that is a touchable panel, not a button
 var _layoutClose: Control = null
 
 
@@ -36,6 +37,11 @@ func _initPopup(bgr_alpha: int = BGR_ALPHA) -> void:
 	_initBgr(bgr_alpha)
 	if _btnClose == null and hasUi("_btnClose"):
 		_btnClose = ui("_btnClose") as BaseButton
+		# some layouts make the close "button" a touchable panel (ccui.Layout / ImageView in the CCS): press it too
+		var closeWidget := ui("_btnClose") as Control
+		if _btnClose == null and closeWidget and closeWidget.get_signal_connection_list("gui_input").is_empty():
+			GameUtils.initPressableWidget(closeWidget, _onBtnCloseClicked)
+			_btnClosePanel = closeWidget
 	if _btnClose:
 		_btnClose.pressed.connect(_onBtnCloseClicked)
 	for n in ["_layoutClose", "_layoutBack", "_btnBack"]:
@@ -60,12 +66,19 @@ func _initBgr(bgr_alpha: int = BGR_ALPHA) -> void:
 	move_child(_bgr, 0)
 
 
+## _closeOnTouch: EventUtils.onTouched(this, swallow = true) takes every touch on the screen that no widget of the
+## popup swallowed. The black layer (_bgr) gets the taps on the popup's empty parts; the popup node itself (full rect,
+## STOP) ends the bubbling of the MOUSE_FILTER_PASS widgets (lists, rows): the press never reaches the lobby carousel
+## / room touch (_unhandled_input) behind. The layout root takes no input (csd2tscn), so nothing else stops it.
 func _initEventListeners() -> void:
 	_closeEnabled = true
+	mouse_filter = Control.MOUSE_FILTER_STOP
 
 
+## removeListener(_touchEvent): the popup no longer swallows (embedded views, hide animation)
 func removeEventListeners() -> void:
 	_closeEnabled = false
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 
 ## Back key: topmost popup gets _unhandled_input first (reverse tree order), like Cocos node-priority listeners
@@ -171,6 +184,8 @@ func setKeepOnHide(is_keep: bool) -> void:
 func setBtnCloseVisible(v: bool) -> void:
 	if _btnClose:
 		_btnClose.visible = v
+	elif _btnClosePanel:
+		_btnClosePanel.visible = v
 
 
 func setIgnoreAction(ignore: bool) -> void:

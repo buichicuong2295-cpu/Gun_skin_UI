@@ -1,17 +1,17 @@
 [gd_scene load_steps=21 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/stat/btn_green.png.tres" id="468"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/dynamic-update/background_endless_boss_filter.png" id="547"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss3/endless-boss-lobby/congrat/ribbon.png.tres" id="548"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-1-vn/txt_congrat.png.tres" id="549"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-0-vn/txt_phadao.png.tres" id="550"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss3/endless-boss-lobby/congrat/glow_1.png.tres" id="551"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss3/endless-boss-lobby/congrat/glow_2.png.tres" id="552"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss3/endless-boss-lobby/congrat/frame_title.png.tres" id="553"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss3/endless-boss-lobby/congrat/chest_close.png.tres" id="554"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss3/endless-boss-lobby/congrat/chest_open.png.tres" id="555"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss3/endless-boss-lobby/congrat/badge.png.tres" id="556"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/stat/btn_green.png.tres" id="478"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/dynamic-update/background_endless_boss_filter.png" id="557"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss3/endless-boss-lobby/congrat/ribbon.png.tres" id="558"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-1-vn/txt_congrat.png.tres" id="559"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-0-vn/txt_phadao.png.tres" id="560"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss3/endless-boss-lobby/congrat/glow_1.png.tres" id="561"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss3/endless-boss-lobby/congrat/glow_2.png.tres" id="562"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss3/endless-boss-lobby/congrat/frame_title.png.tres" id="563"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss3/endless-boss-lobby/congrat/chest_close.png.tres" id="564"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss3/endless-boss-lobby/congrat/chest_open.png.tres" id="565"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss3/endless-boss-lobby/congrat/badge.png.tres" id="566"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -268,9 +268,10 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(320.0, 568.0)
-texture = ExtResource("547")
+texture = ExtResource("557")
 expand_mode = 1
 mouse_filter = 0
+metadata/user_data = "LocalTexture:dynamic-update"
 
 [node name="_root" type="Panel" parent="."]
 anchor_left = 0
@@ -306,7 +307,7 @@ offset_right = 298
 offset_top = -160
 offset_bottom = 160
 pivot_offset = Vector2(298.0, 160.0)
-texture = ExtResource("548")
+texture = ExtResource("558")
 expand_mode = 1
 mouse_filter = 2
 
@@ -320,7 +321,7 @@ offset_right = 210
 offset_top = -98
 offset_bottom = 18
 pivot_offset = Vector2(210.0, 58.0)
-texture = ExtResource("549")
+texture = ExtResource("559")
 expand_mode = 1
 mouse_filter = 2
 
@@ -334,7 +335,7 @@ offset_right = 78
 offset_top = -3.5
 offset_bottom = 41.5
 pivot_offset = Vector2(78.0, 22.5)
-texture = ExtResource("550")
+texture = ExtResource("560")
 expand_mode = 1
 mouse_filter = 2
 
@@ -350,12 +351,15 @@ offset_bottom = 138
 pivot_offset = Vector2(127.5, 21.0)
 text = "TXT_TITLE_REWARD"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "width:560"
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_2")
 mouse_filter = 2
+metadata/user_data = "localize,fitTextWidth:560"
 
 [node name="_nodeContent" type="Control" parent="_root"]
 anchor_left = 0.5
@@ -378,7 +382,7 @@ offset_right = 320
 offset_top = -250
 offset_bottom = 366
 pivot_offset = Vector2(320.0, 308.0)
-texture = ExtResource("551")
+texture = ExtResource("561")
 expand_mode = 1
 mouse_filter = 2
 
@@ -392,7 +396,7 @@ offset_right = 278
 offset_top = 205.5
 offset_bottom = 302.5
 pivot_offset = Vector2(278.0, 48.5)
-texture = ExtResource("552")
+texture = ExtResource("562")
 expand_mode = 1
 mouse_filter = 2
 
@@ -406,7 +410,7 @@ offset_right = 106.5
 offset_top = -225
 offset_bottom = -157
 pivot_offset = Vector2(106.5, 34.0)
-texture = ExtResource("553")
+texture = ExtResource("563")
 expand_mode = 1
 mouse_filter = 2
 
@@ -422,12 +426,15 @@ offset_bottom = -18
 pivot_offset = Vector2(44.0, 18.0)
 text = "txt_reward"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "width:180"
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
+metadata/user_data = "localize2,fitTextWidth:180"
 
 [node name="_nodeRewardsGrid" type="Control" parent="_root/_nodeContent"]
 anchor_left = 0
@@ -463,7 +470,7 @@ offset_right = 154.5
 offset_top = -103.5
 offset_bottom = 137.5
 pivot_offset = Vector2(154.5, 120.5)
-texture = ExtResource("554")
+texture = ExtResource("564")
 expand_mode = 1
 mouse_filter = 2
 
@@ -477,7 +484,7 @@ offset_right = 139.5
 offset_top = -137.5
 offset_bottom = 137.5
 pivot_offset = Vector2(139.5, 137.5)
-texture = ExtResource("555")
+texture = ExtResource("565")
 expand_mode = 1
 mouse_filter = 2
 visible = false
@@ -493,7 +500,7 @@ offset_right = 27
 offset_top = -14.5
 offset_bottom = 114.5
 pivot_offset = Vector2(59.0, 64.5)
-texture = ExtResource("556")
+texture = ExtResource("566")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.0001, 0.0001)
@@ -508,12 +515,15 @@ offset_right = 28
 offset_top = -25.5
 offset_bottom = 25.5
 pivot_offset = Vector2(28.0, 25.5)
+metadata/ck_text = true
+metadata/ck_fit = "width:90"
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_4")
 mouse_filter = 2
+metadata/user_data = "EmptyString,fitTextWidth:90"
 
 [node name="_txtBadge" type="Label" parent="_root/_nodeContent/_nodeChest/_imgBadge"]
 anchor_left = 0.5
@@ -525,12 +535,15 @@ offset_right = 34.5
 offset_top = -23
 offset_bottom = 23
 pivot_offset = Vector2(34.5, 23.0)
+metadata/ck_text = true
+metadata/ck_fit = "width:100"
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_5")
 mouse_filter = 2
+metadata/user_data = "EmptyString,fitTextWidth:100"
 
 [node name="_particleStar" type="Control" parent="_root/_nodeContent"]
 anchor_left = 0
@@ -542,6 +555,7 @@ offset_right = 25
 offset_top = 110
 offset_bottom = 110
 mouse_filter = 2
+metadata/user_data = "plist:res.endless_boss_star_plist,positionGrouped"
 
 [node name="_imgBtnClaim" type="NinePatchRect" parent="_root"]
 anchor_left = 0.5
@@ -553,7 +567,7 @@ offset_right = 82.5
 offset_top = -162.5
 offset_bottom = -87.5
 pivot_offset = Vector2(82.5, 37.5)
-texture = ExtResource("468")
+texture = ExtResource("478")
 patch_margin_left = 53
 patch_margin_right = 53
 patch_margin_top = 23
@@ -573,12 +587,15 @@ offset_bottom = 23
 pivot_offset = Vector2(57.0, 23.0)
 text = "txt_take_gift"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "width:140"
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_6")
 mouse_filter = 2
+metadata/user_data = "localize2,fitTextWidth:140"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {

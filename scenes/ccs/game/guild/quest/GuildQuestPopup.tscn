@@ -2,14 +2,14 @@
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-quest/clock.png.tres" id="593"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-quest/btn_info.png.tres" id="2172"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/offer-coupon/offer-coupon/tab_Quest.png.tres" id="2173"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/offer-coupon/OfferCouponRewardItem.tscn" id="2174"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-quest/frame_time.png.tres" id="2175"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-quest/popup_4.png.tres" id="2187"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-2-vn/title_nhiem_vu_2.png.tres" id="2188"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-quest/btn_cancel.png.tres" id="2189"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-quest/clock.png.tres" id="603"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-quest/btn_info.png.tres" id="2183"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/offer-coupon/offer-coupon/tab_Quest.png.tres" id="2184"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/offer-coupon/OfferCouponRewardItem.tscn" id="2185"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-quest/frame_time.png.tres" id="2186"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-quest/popup_4.png.tres" id="2198"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-2-vn/title_nhiem_vu_2.png.tres" id="2199"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-quest/btn_cancel.png.tres" id="2200"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -84,7 +84,7 @@ offset_right = 311.01
 offset_top = -488.41
 offset_bottom = 488.41
 pivot_offset = Vector2(311.01, 488.41)
-texture = ExtResource("2187")
+texture = ExtResource("2198")
 patch_margin_left = 6
 patch_margin_right = 6
 patch_margin_top = 214
@@ -101,9 +101,10 @@ offset_right = 111.186
 offset_top = -31.005
 offset_bottom = 33.995
 pivot_offset = Vector2(101.814, 31.005)
-texture = ExtResource("2188")
+texture = ExtResource("2199")
 expand_mode = 1
 mouse_filter = 2
+metadata/user_data = "ResetSize"
 
 [node name="_layoutClose" type="Panel" parent="_layoutPopup"]
 anchor_left = 0
@@ -128,7 +129,7 @@ offset_right = 28
 offset_top = -30
 offset_bottom = 30
 pivot_offset = Vector2(28.0, 30.0)
-texture = ExtResource("2189")
+texture = ExtResource("2200")
 expand_mode = 1
 mouse_filter = 2
 
@@ -156,7 +157,7 @@ offset_right = 28
 offset_top = -30.5
 offset_bottom = 30.5
 pivot_offset = Vector2(28.0, 30.5)
-texture = ExtResource("2172")
+texture = ExtResource("2183")
 expand_mode = 1
 mouse_filter = 2
 
@@ -186,12 +187,16 @@ offset_bottom = 175.508
 pivot_offset = Vector2(216.22865, 175.5076)
 text = "txt_guild_empty_quest"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "multiple"
+metadata/ck_custom_size = true
 clip_text = true
 autowrap_mode = 3
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_5")
 mouse_filter = 2
+metadata/user_data = "localize2,fitMultipleLine"
 
 [node name="_listViewQuest" type="Control" parent="_layoutPopup"]
 anchor_left = 0.5
@@ -204,6 +209,7 @@ offset_top = -776.5
 offset_bottom = -122.39
 pivot_offset = Vector2(270.0, 0.0)
 mouse_filter = 0
+metadata/user_data = "noscrollbar"
 
 [node name="_nodeCouponInfo" type="Control" parent="_layoutPopup"]
 anchor_left = 0.5
@@ -228,6 +234,7 @@ offset_bottom = 100
 pivot_offset = Vector2(274.135, 0.0)
 theme_override_styles/panel = SubResource("StyleBoxFlat_6")
 mouse_filter = 2
+metadata/user_data = "Lazy"
 
 [node name="_imgCouponInfoBg" type="NinePatchRect" parent="_layoutPopup/_nodeCouponInfo/_layoutCouponInfo"]
 anchor_left = 0
@@ -239,7 +246,7 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(274.135, 0.0)
-texture = ExtResource("2173")
+texture = ExtResource("2184")
 patch_margin_left = 16
 patch_margin_right = 16
 patch_margin_top = 16
@@ -266,8 +273,9 @@ grow_horizontal = 1
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_7")
 mouse_filter = 2
+metadata/user_data = "Empty"
 
-[node name="_couponRewardItem" parent="_layoutPopup/_nodeCouponInfo/_layoutCouponInfo" instance=ExtResource("2174")]
+[node name="_couponRewardItem" parent="_layoutPopup/_nodeCouponInfo/_layoutCouponInfo" instance=ExtResource("2185")]
 anchor_left = 0
 anchor_right = 0
 anchor_top = 0.5
@@ -298,6 +306,7 @@ grow_vertical = 2
 label_settings = SubResource("LabelSettings_8")
 mouse_filter = 2
 visible = false
+metadata/user_data = "Empty"
 
 [node name="_txtLimit" type="Label" parent="_layoutPopup"]
 anchor_left = 0.5
@@ -309,6 +318,9 @@ offset_right = 265.314
 offset_top = -19.5
 offset_bottom = 19.5
 pivot_offset = Vector2(265.3138, 19.5)
+metadata/ck_text = true
+metadata/ck_fit = "width:-1"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -316,6 +328,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_9")
 mouse_filter = 2
+metadata/user_data = "EmptyString,fitTextWidth"
 
 [node name="_layoutRefreshTime" type="Panel" parent="_layoutPopup"]
 anchor_left = 0.5
@@ -340,7 +353,7 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(90.4535, 22.71575)
-texture = ExtResource("2175")
+texture = ExtResource("2186")
 patch_margin_left = 20
 patch_margin_right = 20
 patch_margin_top = 14
@@ -357,7 +370,7 @@ offset_right = 41.8351
 offset_top = -48.796
 offset_bottom = -2.796
 pivot_offset = Vector2(19.5, 23.0)
-texture = ExtResource("593")
+texture = ExtResource("603")
 expand_mode = 1
 mouse_filter = 2
 
@@ -371,7 +384,9 @@ offset_right = 46
 offset_top = -19.5
 offset_bottom = 19.5
 pivot_offset = Vector2(46.0, 19.5)
+metadata/ck_text = true
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_11")
 mouse_filter = 2
+metadata/user_data = "EmptyString"

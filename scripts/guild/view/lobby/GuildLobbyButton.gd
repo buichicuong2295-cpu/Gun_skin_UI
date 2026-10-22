@@ -18,7 +18,6 @@ static func create(type: String) -> GuildLobbyButton:
 	var b := GuildLobbyButton.new()
 	b._type = type
 	b.syncAllChild(Ccs.GuildLobbyButton)
-	GuildLobbyUtils.applyTextures(b, "GuildLobbyButton")
 	b._init_()
 	return b
 

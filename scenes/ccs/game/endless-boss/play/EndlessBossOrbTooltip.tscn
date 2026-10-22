@@ -1,8 +1,8 @@
 [gd_scene load_steps=7 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-play/pause/frame_info.png.tres" id="670"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-play/pause/line2.png.tres" id="671"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-play/pause/frame_info.png.tres" id="680"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-play/pause/line2.png.tres" id="681"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -27,6 +27,8 @@ offset_right = 0
 
 offset_bottom = 0
 
+mouse_filter = 2
+
 [node name="_layoutRoot" type="Panel" parent="."]
 anchor_left = 0
 anchor_right = 0
@@ -50,7 +52,7 @@ offset_right = 195
 offset_top = -73.5
 offset_bottom = 73.5
 pivot_offset = Vector2(195.0, 73.5)
-texture = ExtResource("670")
+texture = ExtResource("680")
 expand_mode = 1
 mouse_filter = 2
 
@@ -64,7 +66,7 @@ offset_right = 257.367
 offset_top = -1.5
 offset_bottom = 1.5
 pivot_offset = Vector2(0.0, 1.5)
-texture = ExtResource("671")
+texture = ExtResource("681")
 expand_mode = 1
 mouse_filter = 2
 
@@ -79,11 +81,14 @@ offset_top = -17.5
 offset_bottom = 17.5
 pivot_offset = Vector2(0.0, 17.5)
 text = "Quả cầu tấn công"
+metadata/ck_text = true
+metadata/ck_fit = "width:240"
 vertical_alignment = 1
 grow_horizontal = 1
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_2")
 mouse_filter = 2
+metadata/user_data = "fitTextWidth:240"
 
 [node name="_txtDesc" type="Label" parent="_layoutRoot/_imgBgr"]
 anchor_left = 0.312

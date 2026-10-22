@@ -1,11 +1,11 @@
 [gd_scene load_steps=13 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_endless_boss_pearl.png.tres" id="453"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-lobby/icon_fire_streak_bg.png.tres" id="456"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-lobby/icon_fire_streak.png.tres" id="457"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_endless_boss_flame.png.tres" id="458"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/board_choose_reward.png.tres" id="459"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_endless_boss_pearl.png.tres" id="463"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-lobby/icon_fire_streak_bg.png.tres" id="466"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-lobby/icon_fire_streak.png.tres" id="467"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_endless_boss_flame.png.tres" id="468"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/board_choose_reward.png.tres" id="469"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
 font = ExtResource("9")
@@ -259,6 +259,8 @@ offset_right = 0
 
 offset_bottom = 0
 
+mouse_filter = 2
+
 [node name="_pnlStreak" type="NinePatchRect" parent="."]
 anchor_left = 0
 anchor_right = 0
@@ -269,7 +271,7 @@ offset_right = 115
 offset_top = -27.5
 offset_bottom = 27.5
 pivot_offset = Vector2(115.0, 27.5)
-texture = ExtResource("456")
+texture = ExtResource("466")
 patch_margin_left = 86
 patch_margin_right = 86
 patch_margin_top = 18
@@ -286,7 +288,7 @@ offset_right = 33
 offset_top = -64.631
 offset_bottom = 4.369
 pivot_offset = Vector2(30.0, 34.5)
-texture = ExtResource("457")
+texture = ExtResource("467")
 expand_mode = 1
 mouse_filter = 2
 
@@ -318,7 +320,7 @@ offset_right = 20.5
 offset_top = -20
 offset_bottom = 20
 pivot_offset = Vector2(20.5, 20.0)
-texture = ExtResource("458")
+texture = ExtResource("468")
 expand_mode = 1
 mouse_filter = 2
 
@@ -350,7 +352,7 @@ offset_right = 17.5
 offset_top = -18.5
 offset_bottom = 18.5
 pivot_offset = Vector2(17.5, 18.5)
-texture = ExtResource("453")
+texture = ExtResource("463")
 expand_mode = 1
 mouse_filter = 2
 
@@ -382,7 +384,7 @@ offset_right = 225.35
 offset_top = -234.266
 offset_bottom = -64.2663
 pivot_offset = Vector2(154.65, 170.0)
-texture = ExtResource("459")
+texture = ExtResource("469")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.0001, 0.0001)

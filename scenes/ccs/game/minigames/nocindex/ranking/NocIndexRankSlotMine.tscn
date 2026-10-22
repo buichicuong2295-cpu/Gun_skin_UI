@@ -30,6 +30,8 @@ offset_right = 0
 
 offset_bottom = 0
 
+mouse_filter = 2
+
 [node name="_panelContainer" type="Panel" parent="."]
 anchor_left = 0
 anchor_right = 0
@@ -77,6 +79,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_2")
 mouse_filter = 2
+metadata/user_data = "EmptyString"
 
 [node name="_imgAvatar" type="TextureRect" parent="_panelContainer"]
 anchor_left = 0
@@ -109,6 +112,7 @@ grow_horizontal = 1
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
+metadata/user_data = "EmptyString"
 
 [node name="_imgScoreBg" type="NinePatchRect" parent="_panelContainer"]
 anchor_left = 0
@@ -158,6 +162,7 @@ grow_horizontal = 1
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_4")
 mouse_filter = 2
+metadata/user_data = "EmptyString"
 
 [node name="_nodeGift" type="Control" parent="_panelContainer"]
 anchor_left = 0.93

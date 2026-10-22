@@ -3,9 +3,10 @@
 ## The popup opens once the shop info arrived (its pay buttons need the packs; after SHOP_INFO_WAIT at most).
 ## Payment tracking: the pending click (offer / first pay offer) is matched with the purchase result.
 ## Offer coupons (magic wands, OfferCouponData from ResponseInventoryList.offerCoupons): the running one's percent is
-## added to the gold / gems of an offer gift (applyCouponToGiftAmount, as the server does).
-## TODO(GĐ3): the coupon badges / trail / receive popup on the offer UIs; LogUtils.sendAutoPopupTracking (not
-## ported: the tracking keeps its pending state, nothing is sent).
+## added to the gold / gems of an offer gift (applyCouponToGiftAmount, as the server does). A coupon received (quest /
+## guild quest reward: onReceiveOfferCoupon) waits for the inventory, then the offer icons get their badge and the
+## receive popup shows once per user (else the wands fly to the icons); a purchase refreshes the badges.
+## TODO(GĐ3): LogUtils.sendAutoPopupTracking (not ported: the tracking keeps its pending state, nothing is sent).
 class_name OfferManager
 extends RefCounted
 
@@ -26,6 +27,7 @@ var _pendingOfferFirstPayTracking = null  # {channelId, isAuto, fromFlow}
 var _waitingCheckCouponType = null  # OfferConstant.OFFER_COUPON.WAITING_TYPE
 var _offerCoupons: Array = []  # OfferCouponData
 var _isCouponTrailAnimated := false
+var _offerIcons: Array = []  # OfferIcon on screen (addOfferIcon / removeOfferIcon)
 
 
 static func getInstance() -> OfferManager:
@@ -187,9 +189,97 @@ func getOfferCoupons() -> Array:
 	return _offerCoupons
 
 
-## the coupon views are not ported: the waiting check just ends
+## the inventory came: a coupon received -> badges + popup / trail; a purchase -> the badges
 func onUpdateOfferCoupons() -> void:
-	pass  # TODO(GĐ3): _processWhenReceiveOfferCoupon (RECEIVE) / refreshOfferIconCoupon (USE)
+	match _waitingCheckCouponType:
+		OfferConstant.OFFER_COUPON.WAITING_TYPE.RECEIVE:
+			_processWhenReceiveOfferCoupon()
+		OfferConstant.OFFER_COUPON.WAITING_TYPE.USE:
+			refreshOfferIconCoupon()
+
+
+## a coupon reward (QuestModule / GuildManager): wait for the inventory when no coupon is known yet
+func onReceiveOfferCoupon(_itemId: int = 0, _amount: float = 0) -> void:
+	if _offerCoupons.is_empty():
+		_waitingCheckCouponType = OfferConstant.OFFER_COUPON.WAITING_TYPE.RECEIVE
+		return
+	_processWhenReceiveOfferCoupon()
+
+
+func _receivePopupKey() -> String:
+	return "offer_coupon_receive_popup_shown" + str(LobbyModule.getInstance().getMyUserInfo().get("userId", 0))
+
+
+## the badges; the receive popup the first time (CacheUtils key per user), the wands to the icons after that
+func _processWhenReceiveOfferCoupon() -> void:
+	_waitingCheckCouponType = null
+	refreshOfferIconCoupon()
+	var key := _receivePopupKey()
+	if UserData.getBoolFromKey(key, false):
+		showAnimOfferCouponTrailToOfferIcons()
+		return
+	var latestCoupon := getMaxExpiringCoupon()
+	if latestCoupon == null:
+		return
+	var amount := 1  # TODO (JS too): the real amount
+	OfferCouponReceivePopup.showPopup(latestCoupon.getCouponId(), amount)
+	UserData.setBoolFromKey(key, true)
+
+
+## wands from the screen centre to every offer icon
+func showAnimOfferCouponTrailToOfferIcons() -> void:
+	var icons := getAllOfferIcons().filter(func(i): return i.has_method(&"refreshCoupon"))
+	if icons.is_empty():
+		return
+	var parent: Node = PopupManager.getParentForPopup()
+	if parent == null:
+		return
+	var center: Vector2 = (icons[0] as CanvasItem).get_viewport_rect().size * 0.5
+	for icon: CanvasItem in icons:
+		OfferCouponTrail.createAnimFromToPos(parent, center, OfferCouponTrail.anchorGlobal(icon))
+
+
+## the icons whose badge changed pop (0.2 s to 1.15, back)
+func refreshOfferIconCoupon() -> void:
+	for icon in getAllOfferIcons():
+		if not icon.has_method(&"refreshCoupon") or not icon.refreshCoupon():
+			continue
+		icon.popCoupon()
+
+
+func formatCouponDuration(amount: float) -> String:
+	return TimeUtil.formatDurationTime(amount * OfferConstant.OFFER_COUPON.SECONDS_PER_ITEM)
+
+
+## the offer coupon among the rewards (DataGift {itemId, amount}) or null
+func getCouponFromRewards(rewards: Array):
+	for r in rewards:
+		if r is Dictionary and ItemsManager.getInstance().getItemCategory(int(r.get("itemId", 0))) == ItemConstants.CATEGORY.OFFER_COUPON:
+			return r
+	return null
+
+
+func getCouponListStr(couponId: int) -> String:
+	for coupon: OfferCouponData in _offerCoupons:
+		if coupon and coupon.getCouponId() == couponId:
+			return coupon.getCouponListStr()
+	return ""
+
+
+# ──────────────────────── Offer icons ────────────────────────
+
+func addOfferIcon(icon: Node) -> void:
+	if not _offerIcons.has(icon):
+		_offerIcons.append(icon)
+
+
+func removeOfferIcon(icon: Node) -> void:
+	_offerIcons.erase(icon)
+
+
+func getAllOfferIcons() -> Array:
+	_offerIcons = _offerIcons.filter(func(i): return is_instance_valid(i) and i.is_inside_tree())
+	return _offerIcons.duplicate()
 
 
 ## the coupon that runs out first, still running
@@ -243,7 +333,7 @@ func setCouponTrailAnimated(v: bool) -> void: _isCouponTrailAnimated = v
 
 # ──────────────────────── Purchase / tracking ────────────────────────
 
-## a purchase went through: the coupons are checked when the inventory comes (coupons not ported)
+## a purchase went through: the badges are refreshed when the inventory comes (the coupon may be used)
 func onShopBuySuccess() -> void:
 	_waitingCheckCouponType = OfferConstant.OFFER_COUPON.WAITING_TYPE.USE
 

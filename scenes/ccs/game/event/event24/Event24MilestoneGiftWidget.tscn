@@ -3,8 +3,8 @@
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_lock_yellow_2.png.tres" id="123"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/common_gold.png.tres" id="199"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event24/e24_gift_bg_1.png.tres" id="1183"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event24/e24_claim_box.png.tres" id="1184"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event24/e24_gift_bg_1.png.tres" id="1192"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event24/e24_claim_box.png.tres" id="1193"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
 font = ExtResource("9")
@@ -288,6 +288,8 @@ offset_right = 0
 
 offset_bottom = 0
 
+mouse_filter = 2
+
 [node name="_imgBox" type="NinePatchRect" parent="."]
 anchor_left = 0
 anchor_right = 0
@@ -298,7 +300,7 @@ offset_right = 38.5
 offset_top = -40
 offset_bottom = 40
 pivot_offset = Vector2(38.5, 40.0)
-texture = ExtResource("1183")
+texture = ExtResource("1192")
 patch_margin_left = 25
 patch_margin_right = 25
 patch_margin_top = 26
@@ -329,7 +331,7 @@ offset_right = 38.5
 offset_top = -40
 offset_bottom = 40
 pivot_offset = Vector2(38.5, 40.0)
-texture = ExtResource("1183")
+texture = ExtResource("1192")
 patch_margin_left = 25
 patch_margin_right = 25
 patch_margin_top = 26
@@ -349,6 +351,9 @@ offset_top = -19.5
 offset_bottom = 19.5
 pivot_offset = Vector2(41.505, 19.5)
 text = "3.000"
+metadata/ck_text = true
+metadata/ck_fit = "width:83"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -356,6 +361,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_1")
 mouse_filter = 2
+metadata/user_data = "fitTextWidth:83"
 
 [node name="_imgIconStatus" type="TextureRect" parent="_imgBox"]
 anchor_left = 0.96
@@ -396,7 +402,7 @@ offset_right = 78
 offset_top = -31.5
 offset_bottom = 31.5
 pivot_offset = Vector2(78.0, 31.5)
-texture = ExtResource("1184")
+texture = ExtResource("1193")
 patch_margin_left = 51
 patch_margin_right = 51
 patch_margin_top = 20
@@ -416,6 +422,9 @@ offset_bottom = 14
 pivot_offset = Vector2(46.1791, 14.0)
 text = "txt_take_gift"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -423,6 +432,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
+metadata/user_data = "fitSingleLine,localize"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {

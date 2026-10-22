@@ -14,6 +14,7 @@ func _check(name: String, got: Variant, want: Variant) -> void:
 
 
 func _initialize() -> void:
+	load("res://tests/tools/error_logger.gd").install("test_localization")  # env ERROR_LOG=<file>
 	var raw: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(GC.marketPath("localizeText/lang_VI.json")))
 	var texts: Dictionary = raw["text"]
 	var some_key: String = texts.keys()[0]

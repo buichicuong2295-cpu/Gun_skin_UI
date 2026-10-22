@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/button/btn_price.png.tres" id="1"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/icons/icon_tokennen.png.tres" id="2"]
@@ -35,23 +35,27 @@ texture_margin_right = 40.0
 texture_margin_top = 30.0
 texture_margin_bottom = 30.0
 
-[sub_resource type="LabelSettings" id="LabelSettings_6"]
-font = ExtResource("3")
-font_size = 22
-outline_size = 6
-outline_color = Color(0.15686, 0.31373, 0.15686, 1)
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_7"]
 font = ExtResource("3")
+font_size = 22
+outline_size = 6
+outline_color = Color(0, 0, 0, 0.50196)
+
+[sub_resource type="LabelSettings" id="LabelSettings_8"]
+font = ExtResource("3")
 font_size = 32
 outline_size = 6
-outline_color = Color(0.15686, 0.31373, 0.15686, 1)
+outline_color = Color(0, 0, 0, 0.50196)
 
 [node name="Node" type="Control"]
 
 offset_right = 0
 
 offset_bottom = 0
+
+mouse_filter = 2
 
 [node name="_panelContainer" type="Panel" parent="."]
 anchor_left = 0
@@ -80,6 +84,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_2")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_3")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_4")
 theme_override_styles/hover = SubResource("StyleBoxTexture_5")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_6")
 mouse_filter = 0
 
 [node name="_imgChannelIcon" type="TextureRect" parent="_panelContainer/_btnPay"]
@@ -113,9 +118,10 @@ vertical_alignment = 1
 clip_text = true
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_6")
+label_settings = SubResource("LabelSettings_7")
 mouse_filter = 2
 visible = false
+metadata/user_data = "localize, stroke:#000000@50"
 
 [node name="_txtPrice" type="Label" parent="_panelContainer/_btnPay"]
 anchor_left = 0.6117
@@ -133,5 +139,6 @@ vertical_alignment = 1
 clip_text = true
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_7")
+label_settings = SubResource("LabelSettings_8")
 mouse_filter = 2
+metadata/user_data = "stroke:#000000@50"

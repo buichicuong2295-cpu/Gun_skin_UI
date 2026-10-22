@@ -1,4 +1,4 @@
-[gd_scene load_steps=36 format=3]
+[gd_scene load_steps=37 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/icons/icon_tokennen.png.tres" id="2"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="3"]
@@ -105,12 +105,7 @@ texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_20"]
-texture = ExtResource("167")
-texture_margin_left = 15.0
-texture_margin_right = 15.0
-texture_margin_top = 11.0
-texture_margin_bottom = 11.0
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_20"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_21"]
 texture = ExtResource("167")
@@ -127,6 +122,13 @@ texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_23"]
+texture = ExtResource("167")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_24"]
 texture = ExtResource("167")
 texture_margin_left = 15.0
 texture_margin_right = 15.0
@@ -197,6 +199,7 @@ grow_horizontal = 1
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_2")
 mouse_filter = 2
+metadata/user_data = "EmptyString"
 scale = Vector2(1, 1.0854)
 
 [node name="_panelPrice" type="Panel" parent="_panelContainer/_imgPanel"]
@@ -228,6 +231,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_4")
 mouse_filter = 2
+metadata/user_data = "EmptyString"
 
 [node name="_imgPriceBg" type="NinePatchRect" parent="_panelContainer/_imgPanel/_panelPrice"]
 anchor_left = 0.5
@@ -263,6 +267,7 @@ grow_horizontal = 0
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_5")
 mouse_filter = 2
+metadata/user_data = "EmptyString"
 
 [node name="_imgPriceIcon" type="TextureRect" parent="_panelContainer/_imgPanel/_panelPrice/_imgPriceBg"]
 anchor_left = 0
@@ -382,6 +387,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_8")
 mouse_filter = 2
+metadata/user_data = "EmptyString"
 
 [node name="_txtOwnedQty" type="Label" parent="_panelContainer/_imgPanel/_panelOwned/_panelNum"]
 anchor_left = 0.5
@@ -399,6 +405,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_9")
 mouse_filter = 2
+metadata/user_data = "EmptyString"
 
 [node name="Image_9" type="TextureRect" parent="_panelContainer/_imgPanel/_panelOwned"]
 anchor_left = 0.3
@@ -443,6 +450,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_11")
 mouse_filter = 2
+metadata/user_data = "EmptyString"
 
 [node name="_txtCostNum" type="Label" parent="_panelContainer/_imgPanel/_panelOwned/_panelCost"]
 anchor_left = 0.5
@@ -460,6 +468,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_12")
 mouse_filter = 2
+metadata/user_data = "EmptyString"
 
 [node name="_panelPnl" type="Panel" parent="_panelContainer/_imgPanel/_panelOwned"]
 anchor_left = 0.82
@@ -490,6 +499,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_14")
 mouse_filter = 2
+metadata/user_data = "EmptyString"
 
 [node name="_txtPnl" type="Label" parent="_panelContainer/_imgPanel/_panelOwned/_panelPnl"]
 anchor_left = 0.5
@@ -507,6 +517,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_15")
 mouse_filter = 2
+metadata/user_data = "EmptyString"
 
 [node name="Image_9_0" type="TextureRect" parent="_panelContainer/_imgPanel/_panelOwned"]
 anchor_left = 0.65
@@ -547,6 +558,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_16")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_17")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_18")
 theme_override_styles/hover = SubResource("StyleBoxTexture_19")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_20")
 mouse_filter = 0
 
 [node name="_btnLeft" type="Button" parent="_panelContainer/_imgPanel"]
@@ -559,10 +571,11 @@ offset_right = 31
 offset_top = -43
 offset_bottom = 43
 pivot_offset = Vector2(31.0, 43.0)
-theme_override_styles/normal = SubResource("StyleBoxTexture_20")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_21")
-theme_override_styles/disabled = SubResource("StyleBoxTexture_22")
-theme_override_styles/hover = SubResource("StyleBoxTexture_23")
+theme_override_styles/normal = SubResource("StyleBoxTexture_21")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_22")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_23")
+theme_override_styles/hover = SubResource("StyleBoxTexture_24")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_20")
 mouse_filter = 0
 
 [node name="_btnClose" type="TextureButton" parent="_panelContainer/_imgPanel"]

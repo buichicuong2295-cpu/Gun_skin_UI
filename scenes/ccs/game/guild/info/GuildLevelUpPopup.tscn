@@ -1,12 +1,12 @@
 [gd_scene load_steps=16 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-3/guild-level-up/congrat-frame-title.png.tres" id="2038"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-2-vn/ChucMung_11.png.tres" id="2039"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-3/guild-level-up/congrat-popup.png.tres" id="2040"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-3/guild-level-up/congrat-popup-light.png.tres" id="2041"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-3/guild-level-up/level_frame.png.tres" id="2042"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-3/guild-level-up/benefit-frame.png.tres" id="2043"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-3/guild-level-up/congrat-frame-title.png.tres" id="2048"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-2-vn/ChucMung_11.png.tres" id="2049"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-3/guild-level-up/congrat-popup.png.tres" id="2050"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-3/guild-level-up/congrat-popup-light.png.tres" id="2051"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-3/guild-level-up/level_frame.png.tres" id="2052"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-3/guild-level-up/benefit-frame.png.tres" id="2053"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -233,7 +233,7 @@ offset_right = 237
 offset_top = -659.36
 offset_bottom = -541.36
 pivot_offset = Vector2(237.0, 59.0)
-texture = ExtResource("2038")
+texture = ExtResource("2048")
 expand_mode = 1
 mouse_filter = 2
 
@@ -247,7 +247,7 @@ offset_right = 139
 offset_top = -34
 offset_bottom = 34
 pivot_offset = Vector2(139.0, 34.0)
-texture = ExtResource("2039")
+texture = ExtResource("2049")
 expand_mode = 1
 mouse_filter = 2
 
@@ -261,7 +261,7 @@ offset_right = 290
 offset_top = -273
 offset_bottom = 273
 pivot_offset = Vector2(290.0, 273.0)
-texture = ExtResource("2040")
+texture = ExtResource("2050")
 patch_margin_left = 58
 patch_margin_right = 58
 patch_margin_top = 75
@@ -289,7 +289,7 @@ offset_right = 179.5
 offset_top = -137.5
 offset_bottom = 193.5
 pivot_offset = Vector2(179.5, 165.5)
-texture = ExtResource("2041")
+texture = ExtResource("2051")
 expand_mode = 1
 modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
@@ -306,7 +306,7 @@ offset_right = 66
 offset_top = -68
 offset_bottom = 68
 pivot_offset = Vector2(66.0, 68.0)
-texture = ExtResource("2042")
+texture = ExtResource("2052")
 expand_mode = 1
 mouse_filter = 2
 
@@ -335,6 +335,7 @@ offset_top = -176
 offset_bottom = -84
 pivot_offset = Vector2(17.5, 46.0)
 mouse_filter = 2
+metadata/user_data = "EmptyString,fnt:res.font.bit_map_font2"
 
 [node name="_txtMessage" type="Label" parent="_layoutRoot/_nodeLevelUp"]
 anchor_left = 0
@@ -348,12 +349,16 @@ offset_bottom = -70
 pivot_offset = Vector2(180.86595, 21.0)
 text = "txt_your_guild_level_up"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 clip_text = true
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_4")
 mouse_filter = 2
+metadata/user_data = "fitSingleLine,localize2"
 
 [node name="_layoutBenefit" type="Panel" parent="_layoutRoot"]
 anchor_left = 0.5079
@@ -378,7 +383,7 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(179.0795, 77.9707)
-texture = ExtResource("2043")
+texture = ExtResource("2053")
 patch_margin_left = 14
 patch_margin_right = 14
 patch_margin_top = 14
@@ -410,11 +415,13 @@ offset_bottom = -7.5
 pivot_offset = Vector2(76.5, 17.5)
 text = "txt_touch_to_close"
 metadata/localize_key = true
+metadata/ck_text = true
 horizontal_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_6")
 mouse_filter = 2
+metadata/user_data = "localize2"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {

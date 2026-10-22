@@ -2,9 +2,9 @@
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_close.png.tres" id="69"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/ShapeRoundedRectangle_20px_5px.png.tres" id="424"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/streak/StreakDailyQuestWidget.tscn" id="3185"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/streak/StreakCharacterWidget.tscn" id="3186"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/ShapeRoundedRectangle_20px_5px.png.tres" id="1995"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/streak/StreakDailyQuestWidget.tscn" id="3196"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/streak/StreakCharacterWidget.tscn" id="3197"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(0.58824, 0.78431, 1, 1)
@@ -106,7 +106,7 @@ grow_vertical = 2
 label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
 
-[node name="_nodeQuest" parent="_pnlRoot" instance=ExtResource("3185")]
+[node name="_nodeQuest" parent="_pnlRoot" instance=ExtResource("3196")]
 anchor_left = 0.5
 anchor_right = 0.5
 anchor_top = 0.1378
@@ -117,7 +117,7 @@ offset_top = -0
 offset_bottom = -0
 mouse_filter = 2
 
-[node name="_nodeMainCharacter" parent="_pnlRoot" instance=ExtResource("3186")]
+[node name="_nodeMainCharacter" parent="_pnlRoot" instance=ExtResource("3197")]
 anchor_left = 0.5
 anchor_right = 0.5
 anchor_top = 0.45
@@ -165,7 +165,7 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(300.0, 90.0)
-texture = ExtResource("424")
+texture = ExtResource("1995")
 patch_margin_left = 6
 patch_margin_right = 6
 patch_margin_top = 6
@@ -187,3 +187,4 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_5")
 mouse_filter = 2
+metadata/user_data = "Empty,NoOutline"

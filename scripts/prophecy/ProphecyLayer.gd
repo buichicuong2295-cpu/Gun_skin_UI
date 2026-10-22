@@ -5,7 +5,8 @@
 ## box shakes, the result popup), the stick rewards fly to the resources / the inventory, then the tokens fly to the
 ## milestones and the milestone rewards pop out (InboxRewardLayer), the tutorial on the first open.
 ## The Xin Xam offer icon (ProphecyOfferIcon, refreshOffer) under the milestones while the manager has an offer.
-## TODO: the exchange currency icon of the gifts hint (addCurrencyIcon: ExchangeItemBehavior is not ported).
+## The gifts hint ends with the roll currency a payment of the pack gives (addCurrencyIcon, ExchangeItemBehavior): an
+## ItemCell + change arrow, the "Chọn quà" board picks the currency (requestChangeCurrency).
 class_name ProphecyLayer
 extends PopupBehavior
 
@@ -22,6 +23,11 @@ var _btnRollEnabled := true
 var _isMax := false
 var _milestoneRewardPositions: Array = []  # Vector2[] (Cocos, _layoutUI)
 var _tokens: Array = []  # ItemCell[]
+## ExchangeItemBehavior: the currency icon of the gifts hint, its options (Event33Data.RewardOption), the board
+var _currencyIcon: ItemCell = null
+var _exchangeOptions: Array = []
+var _exchangeSelectedId := 0
+var _changeRewardPopup: Event33Views.ChangeRewardPopup = null
 var _rollCost := 0
 var _gold := 0.0
 var _diamond := 0.0
@@ -190,6 +196,7 @@ func initUI() -> void:
 	_initProfile()
 	_initEvents()
 	_initNodePayment()
+	_initChangeRewardPopup()
 	_milestoneWidget.setHintDelegate(_hintDelegate)
 	_resultPopup.setItemHintDelegate(_hintDelegate)
 	_resultPopup.visible = false
@@ -794,9 +801,113 @@ func updateBonusToken() -> void:
 			_hintDelegate.showItemHintAtNode(itemId, 0, sender, 20))
 		_tokens.append(item)
 		_layoutGiftsHint.add_child(item)
-	# addCurrencyIcon: TODO the currency exchange icon (ExchangeItemBehavior is not ported)
+	addCurrencyIcon()
 	_relayoutBonusItem([_layoutGachaGift, _layoutProphecyPoint] + _tokens)
 
+
+
+## the roll currency the pack's gold / gems are worth (min pack of the channel for the price), as the selector icon
+func addCurrencyIcon() -> void:
+	var realPrice := _nodePay.getPrice()
+	var shopInfo := _manager.getShopData()
+	var shopChannel := shopInfo.getChannelInfo(_nodePay.getChannel()) if shopInfo else null
+	if shopChannel == null:
+		return
+	var paymentPackInfo := shopChannel.getMinPackForPrice(realPrice)
+	var reward = paymentPackInfo.getValue() if paymentPackInfo else null
+	if reward == null:
+		return
+	var currencyIds := _data.getCurrencyIds()
+	if currencyIds.is_empty():
+		return
+	var selectedCurrencyId := _data.getCurrencyId()
+	var chosenCurrencyId := int(currencyIds[0])
+	for c in currencyIds:
+		if int(c) == selectedCurrencyId:
+			chosenCurrencyId = int(c)
+	var currencies := []
+	for id in currencyIds:
+		currencies.append(Event33Data.RewardOption.create3(int(id), _data.getCurrencyAmountWithAmount(float(reward["amount"]), int(id)), false))
+	_currencyIcon = _createBtnItemExchange(currencies, selectedCurrencyId)
+	_currencyIcon.setID(chosenCurrencyId)
+	_currencyIcon.setAmount(floorf(_data.getCurrencyAmountWithAmount(float(reward["amount"]), chosenCurrencyId)))
+	_currencyIcon.scale = Vector2(0.82, 0.82)
+	_currencyIcon.setAlignVerticalCenter()
+	_tokens.append(_currencyIcon)
+	_layoutGiftsHint.add_child(_currencyIcon)
+
+
+# ──────────────────────── ExchangeItemBehavior ────────────────────────
+
+func getExchangeIcon() -> ItemCell:
+	return _currencyIcon if is_instance_valid(_currencyIcon) else null
+
+
+## the "Chọn quà" board (CCChangeRewardPopup) on the layer, above it (z 100)
+func _initChangeRewardPopup() -> void:
+	var placeholder: Control = load(Ccs.CCChangeRewardPopup).instantiate()
+	placeholder.name = "_changeRewardPopup"
+	add_child(placeholder)
+	_changeRewardPopup = Event33Views.ChangeRewardPopup.adoptFrom(placeholder)
+	_changeRewardPopup.setOnDoneCallback(_onChangeReward)
+	_changeRewardPopup.visible = false
+	_changeRewardPopup.z_index = 100
+
+
+## ItemCellExchange: the item + the change arrow (its options, the selected one)
+func _createBtnItemExchange(options: Array, selectedId: int) -> ItemCell:
+	var icon := ItemCell.create()
+	icon.z_index = 1
+	_exchangeOptions = []
+	for o in options:
+		_exchangeOptions.append(Event33Data.RewardOption.create3(o.getID(), o.getAmount(), o.getID() == selectedId))
+	_exchangeSelectedId = selectedId
+	var btn := TextureButton.new()
+	btn.name = "_exchangeBtn"
+	btn.texture_normal = ResMgr.getTexture("change_arrow.png")
+	if btn.texture_normal:
+		btn.size = btn.texture_normal.get_size()
+	btn.pivot_offset = btn.size * 0.5
+	btn.scale = Vector2(0.625, 0.625)
+	icon._pnlBackground.add_child(btn)
+	EventUiUtils.setPos(btn, icon._pnlBackground.size * 0.7)
+	btn.visible = not _exchangeOptions.is_empty()
+	btn.pressed.connect(func(): showPopupExchangeCurrency(icon))
+	return icon
+
+
+## the board under the icon (kept inside the screen)
+func showPopupExchangeCurrency(icon: ItemCell = null) -> void:
+	if icon == null:
+		icon = getExchangeIcon()
+	if icon == null or _changeRewardPopup == null:
+		return
+	for o in _exchangeOptions:
+		o.setIsSelected(o.getID() == _exchangeSelectedId)
+	var worldPos := GameUtils.getWorldPosition(icon)
+	var popupSize := _changeRewardPopup.getPopupSize()
+	var win := GameUtils.getWinSize(self)
+	if worldPos.x - popupSize.x * 0.5 <= 0:
+		worldPos.x = popupSize.x * 0.5
+	elif worldPos.x + popupSize.x * 0.5 >= win.x:
+		worldPos.x = win.x - popupSize.x * 0.5
+	_changeRewardPopup.setGiftOptions(0, _exchangeOptions)
+	EventUiUtils.setPos(_changeRewardPopup, GameUtils.toNodeSpace(_changeRewardPopup.get_parent(), worldPos))
+	_changeRewardPopup.show_popup()
+
+
+## ExchangeItemBehavior._onChangeReward (+ the layer's override): the icon shows the picked currency, the data keeps
+## it, the server is told (the JS base and its override both send requestChangeCurrency: sent once here)
+func _onChangeReward(_slotId: int, selectedItemId: int, optionWidget) -> void:
+	var icon := getExchangeIcon()
+	if icon:
+		icon.setID(optionWidget.getItemId())
+		icon.setAmount(ceilf(optionWidget.getItemAmount()))
+		icon.setAlignVerticalCenter()
+		_exchangeSelectedId = selectedItemId
+	_changeRewardPopup.hide_popup()
+	_data.setCurrencyId(optionWidget.getItemId())
+	_manager.requestChangeCurrency(optionWidget.getItemId())
 
 # ──────────────────────── Event15Utils (the payment tokens; guarded until ported) ────────────────────────
 

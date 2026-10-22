@@ -26,7 +26,6 @@ static func create() -> GuildQuestIcon:
 func _init() -> void:
 	super()
 	syncAllChild(Ccs.GuildQuestIcon)
-	GuildQuestUi.applyTextures(self, "GuildQuestIcon")
 	GuildQuestUi.setContainer(self, ui("_layoutRoot"))
 	_questIcon = GuildQuestTypeIcon.adoptFrom(ui("_questIcon"))
 	initUI()

@@ -1,15 +1,15 @@
 [gd_scene load_steps=13 format=3]
 
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/btn_inventory.png.tres" id="573"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/member-ship-0/btn_close_toon.png.tres" id="2440"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/streak/streak/BG.png.tres" id="3197"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/streak/StreakCharacterWidget.tscn" id="3198"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/streak/daily-reward/StreakDailyQuestWidget.tscn" id="3199"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/vip/VipDailyGiftBox.tscn" id="3200"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/streak/StreakMilestoneLayout.tscn" id="3201"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-1-vn/streak.png.tres" id="3202"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/streak/StreakRestorePopup.tscn" id="3203"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/streak/StreakLostPopup.tscn" id="3204"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/btn_inventory.png.tres" id="583"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/member-ship-0/btn_close_toon.png.tres" id="2452"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/streak/streak/BG.png.tres" id="3208"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/streak/StreakCharacterWidget.tscn" id="3209"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/streak/daily-reward/StreakDailyQuestWidget.tscn" id="3210"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/vip/VipDailyGiftBox.tscn" id="3211"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/streak/StreakMilestoneLayout.tscn" id="3212"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-1-vn/streak.png.tres" id="3213"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/streak/StreakRestorePopup.tscn" id="3214"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/streak/StreakLostPopup.tscn" id="3215"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -58,7 +58,7 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(154.496, 165.004)
-texture = ExtResource("3197")
+texture = ExtResource("3208")
 patch_margin_left = 6
 patch_margin_right = 6
 patch_margin_top = 6
@@ -67,7 +67,7 @@ modulate = Color(0.36078, 0.72157, 1, 1)
 mouse_filter = 2
 scale = Vector2(2, 2)
 
-[node name="_mainCharacterWidget" parent="_layoutPopup" instance=ExtResource("3198")]
+[node name="_mainCharacterWidget" parent="_layoutPopup" instance=ExtResource("3209")]
 anchor_left = 0.5
 anchor_right = 0.5
 anchor_top = 0.1637
@@ -78,7 +78,7 @@ offset_top = -0
 offset_bottom = -0
 mouse_filter = 2
 
-[node name="_questWidget" parent="_layoutPopup" instance=ExtResource("3199")]
+[node name="_questWidget" parent="_layoutPopup" instance=ExtResource("3210")]
 anchor_left = 0.5
 anchor_right = 0.5
 anchor_top = 0.355
@@ -89,7 +89,7 @@ offset_top = -0
 offset_bottom = -0
 mouse_filter = 2
 
-[node name="_vipDailyGift" parent="_layoutPopup" instance=ExtResource("3200")]
+[node name="_vipDailyGift" parent="_layoutPopup" instance=ExtResource("3211")]
 anchor_left = 0.5
 anchor_right = 0.5
 anchor_top = 1
@@ -100,7 +100,7 @@ offset_top = -222.99
 offset_bottom = -222.99
 mouse_filter = 2
 
-[node name="_milestoneLayout" parent="_layoutPopup" instance=ExtResource("3201")]
+[node name="_milestoneLayout" parent="_layoutPopup" instance=ExtResource("3212")]
 anchor_left = 0.5
 anchor_right = 0.5
 anchor_top = 0.55
@@ -121,9 +121,9 @@ offset_right = 29.5
 offset_top = -29.5
 offset_bottom = 29.5
 pivot_offset = Vector2(29.5, 29.5)
-texture_normal = ExtResource("2440")
-texture_pressed = ExtResource("2440")
-texture_disabled = ExtResource("2440")
+texture_normal = ExtResource("2452")
+texture_pressed = ExtResource("2452")
+texture_disabled = ExtResource("2452")
 ignore_texture_size = true
 stretch_mode = 0
 mouse_filter = 0
@@ -139,11 +139,11 @@ offset_right = 330.973
 offset_top = 35.27
 offset_bottom = 144.27
 pivot_offset = Vector2(0.0, 54.5)
-texture = ExtResource("3202")
+texture = ExtResource("3213")
 expand_mode = 1
 mouse_filter = 2
 
-[node name="_restoreLayout" parent="_layoutPopup" instance=ExtResource("3203")]
+[node name="_restoreLayout" parent="_layoutPopup" instance=ExtResource("3214")]
 anchor_left = 0.4984
 anchor_right = 0.4984
 anchor_top = 1
@@ -153,8 +153,9 @@ offset_right = 0
 offset_top = -727
 offset_bottom = -727
 mouse_filter = 2
+metadata/user_data = "Lazy"
 
-[node name="_lostLayout" parent="_layoutPopup" instance=ExtResource("3204")]
+[node name="_lostLayout" parent="_layoutPopup" instance=ExtResource("3215")]
 anchor_left = 0.5
 anchor_right = 0.5
 anchor_top = 1
@@ -165,6 +166,7 @@ offset_top = -594.54
 offset_bottom = -594.54
 mouse_filter = 2
 visible = false
+metadata/user_data = "Lazy"
 
 [node name="_imgInventory" type="TextureRect" parent="_layoutPopup"]
 anchor_left = 0
@@ -176,7 +178,7 @@ offset_right = 637.838
 offset_top = -877.798
 offset_bottom = -786.798
 pivot_offset = Vector2(45.5, 45.5)
-texture = ExtResource("573")
+texture = ExtResource("583")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.6, 0.6)

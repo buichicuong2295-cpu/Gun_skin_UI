@@ -13,7 +13,7 @@ static func create() -> CheatItemCell:
 
 func _init() -> void:
 	super()
-	syncAllChild("res://scenes/ccs/game/cheat/ui/CheatItemCell.tscn")  # (Ccs.CheatItemCell left ccs.gd with the StudioX cheat layouts)
+	syncAllChild(Ccs.CheatItemCell)
 	_initUI()
 
 

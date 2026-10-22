@@ -1,12 +1,12 @@
 [gd_scene load_steps=25 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/common_gold.png.tres" id="633"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/aladdin/guide_tile.png.tres" id="2971"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/aladdin/prophecy_milestone_01.png.tres" id="2973"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/aladdin/prophecy_milestone_02.png.tres" id="2974"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/FortuneCookie_Icon.png.tres" id="3020"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/fortune-cookies/FortuneCookieStar_01.png.tres" id="3021"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/common_gold.png.tres" id="643"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/aladdin/guide_tile.png.tres" id="2982"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/aladdin/prophecy_milestone_01.png.tres" id="2984"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/aladdin/prophecy_milestone_02.png.tres" id="2985"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/FortuneCookie_Icon.png.tres" id="3031"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/fortune-cookies/FortuneCookieStar_01.png.tres" id="3032"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -117,7 +117,7 @@ offset_right = 197
 offset_top = -29.5
 offset_bottom = 29.5
 pivot_offset = Vector2(197.0, 29.5)
-texture = ExtResource("2971")
+texture = ExtResource("2982")
 expand_mode = 1
 mouse_filter = 2
 
@@ -134,10 +134,12 @@ pivot_offset = Vector2(55.0, 31.0)
 text = "txt_guide"
 metadata/localize_key = true
 metadata/upper_case = true
+metadata/ck_text = true
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
+metadata/user_data = "localize2,UpperCase"
 
 [node name="_layoutNumberStep1" type="Panel" parent="_layoutRoot"]
 anchor_left = 0.5
@@ -162,7 +164,7 @@ offset_right = 48.5
 offset_top = -47
 offset_bottom = 47
 pivot_offset = Vector2(48.5, 47.0)
-texture = ExtResource("3021")
+texture = ExtResource("3032")
 expand_mode = 1
 mouse_filter = 2
 
@@ -196,6 +198,9 @@ offset_bottom = 36.4178
 pivot_offset = Vector2(229.74725, 36.4178)
 text = "txt_fortune_cookies_guide_1"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "multiple"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -204,6 +209,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_6")
 mouse_filter = 2
+metadata/user_data = "localize2,fitMultipleLine"
 
 [node name="_layoutItemsTouch" type="Panel" parent="_layoutRoot"]
 anchor_left = 0.5
@@ -231,6 +237,7 @@ offset_bottom = 110
 pivot_offset = Vector2(228.71445, 110.0)
 theme_override_styles/panel = SubResource("StyleBoxFlat_8")
 mouse_filter = 2
+metadata/user_data = "IgnoreFill"
 
 [node name="_layoutOtherItems" type="Panel" parent="_layoutRoot"]
 anchor_left = 0.5
@@ -268,7 +275,7 @@ offset_right = 48.5
 offset_top = -47
 offset_bottom = 47
 pivot_offset = Vector2(48.5, 47.0)
-texture = ExtResource("3021")
+texture = ExtResource("3032")
 expand_mode = 1
 mouse_filter = 2
 
@@ -302,6 +309,9 @@ offset_bottom = -234
 pivot_offset = Vector2(248.1516, 26.0)
 text = "txt_fortune_cookies_guide_2"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "multiple"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -310,6 +320,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_12")
 mouse_filter = 2
+metadata/user_data = "localize2,fitMultipleLine"
 
 [node name="_txtGuide3" type="Label" parent="_layoutRoot"]
 anchor_left = 0.5
@@ -323,6 +334,9 @@ offset_bottom = -195.16
 pivot_offset = Vector2(260.35755, 19.83995)
 text = "txt_fortune_cookies_guide_3"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -330,6 +344,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_13")
 mouse_filter = 2
+metadata/user_data = "localize2,fitSingleLine"
 
 [node name="_layoutMilestone" type="Panel" parent="_layoutRoot"]
 anchor_left = 0.5
@@ -367,7 +382,7 @@ offset_right = 0
 offset_top = -21
 offset_bottom = 21
 pivot_offset = Vector2(169.5143, 21.0)
-texture = ExtResource("2973")
+texture = ExtResource("2984")
 patch_margin_left = 16
 patch_margin_right = 16
 patch_margin_top = 10
@@ -384,7 +399,7 @@ offset_right = 0
 offset_top = -18
 offset_bottom = 18
 pivot_offset = Vector2(0.0, 18.0)
-texture = ExtResource("2974")
+texture = ExtResource("2985")
 patch_margin_left = 20
 patch_margin_right = 20
 patch_margin_top = 6
@@ -414,7 +429,7 @@ offset_right = 50
 offset_top = -50
 offset_bottom = 50
 pivot_offset = Vector2(50.0, 50.0)
-texture = ExtResource("633")
+texture = ExtResource("643")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.65, 0.65)
@@ -429,7 +444,7 @@ offset_right = 77.2809
 offset_top = -64
 offset_bottom = 64
 pivot_offset = Vector2(64.0, 64.0)
-texture = ExtResource("3020")
+texture = ExtResource("3031")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.6, 0.6)
@@ -457,9 +472,11 @@ offset_bottom = -23.5
 pivot_offset = Vector2(108.5, 17.5)
 text = "TXT_TAP_TO_CLOSE"
 metadata/localize_key = true
+metadata/ck_text = true
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_17")
 mouse_filter = 2
+metadata/user_data = "localize"

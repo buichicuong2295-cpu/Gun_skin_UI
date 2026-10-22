@@ -1,12 +1,12 @@
 [gd_scene load_steps=14 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/icon_info.png.tres" id="834"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/streak/streak/frame_challenge.png.tres" id="3189"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/streak/streak/progress_bar1.png.tres" id="3190"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/streak/streak/progress_bar2.png.tres" id="3191"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/streak/streak/frame_day.png.tres" id="3192"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/streak/streak/frame_day_freeze.png.tres" id="3193"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/icon_info.png.tres" id="843"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/streak/streak/frame_challenge.png.tres" id="3200"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/streak/streak/progress_bar1.png.tres" id="3201"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/streak/streak/progress_bar2.png.tres" id="3202"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/streak/streak/frame_day.png.tres" id="3203"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/streak/streak/frame_day_freeze.png.tres" id="3204"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -40,6 +40,8 @@ offset_right = 0
 
 offset_bottom = 0
 
+mouse_filter = 2
+
 [node name="_root" type="Panel" parent="."]
 anchor_left = 0
 anchor_right = 0
@@ -63,7 +65,7 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(298.87, 101.5)
-texture = ExtResource("3189")
+texture = ExtResource("3200")
 patch_margin_left = 42
 patch_margin_right = 42
 patch_margin_top = 83
@@ -93,7 +95,7 @@ offset_right = 262.845
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(262.845, 13.2)
-texture = ExtResource("3190")
+texture = ExtResource("3201")
 patch_margin_left = 19
 patch_margin_right = 16
 patch_margin_top = 11
@@ -110,7 +112,7 @@ offset_right = 0
 offset_top = -10
 offset_bottom = 10
 pivot_offset = Vector2(0.0, 10.0)
-texture_progress = ExtResource("3191")
+texture_progress = ExtResource("3202")
 min_value = 0
 max_value = 100
 value = 100.0
@@ -206,7 +208,7 @@ offset_right = 32.5
 offset_top = -0
 offset_bottom = 40
 pivot_offset = Vector2(32.5, 0.0)
-texture = ExtResource("3192")
+texture = ExtResource("3203")
 expand_mode = 1
 mouse_filter = 2
 
@@ -220,7 +222,7 @@ offset_right = 38
 offset_top = -0
 offset_bottom = 45
 pivot_offset = Vector2(39.0, 0.0)
-texture = ExtResource("3193")
+texture = ExtResource("3204")
 expand_mode = 1
 mouse_filter = 2
 
@@ -238,6 +240,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_4")
 mouse_filter = 2
+metadata/user_data = "Empty"
 
 [node name="_imgInfo" type="TextureRect" parent="_root"]
 anchor_left = 0
@@ -249,7 +252,7 @@ offset_right = 39.2016
 offset_top = -204.113
 offset_bottom = -163.113
 pivot_offset = Vector2(19.5, 20.5)
-texture = ExtResource("834")
+texture = ExtResource("843")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.75, 0.75)
@@ -271,6 +274,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_5")
 mouse_filter = 2
+metadata/user_data = "Empty"
 
 [node name="_txtMembershipHint" type="Label" parent="_root"]
 anchor_left = 0.5
@@ -290,3 +294,4 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_6")
 mouse_filter = 2
+metadata/user_data = "Empty"

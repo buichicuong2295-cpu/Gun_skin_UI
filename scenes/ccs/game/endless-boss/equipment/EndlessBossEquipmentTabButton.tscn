@@ -2,9 +2,9 @@
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/common_reddot.png.tres" id="336"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/tab_yellow.png.tres" id="483"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/tab_dark.png.tres" id="484"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/icon_sucmanh.png.tres" id="485"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/tab_yellow.png.tres" id="493"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/tab_dark.png.tres" id="494"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/icon_sucmanh.png.tres" id="495"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -23,6 +23,8 @@ shadow_offset = Vector2(0.0, 1.0)
 offset_right = 0
 
 offset_bottom = 0
+
+mouse_filter = 2
 
 [node name="_layoutRoot" type="Panel" parent="."]
 anchor_left = 0
@@ -47,7 +49,7 @@ offset_right = 135
 offset_top = -27
 offset_bottom = 27
 pivot_offset = Vector2(135.0, 27.0)
-texture = ExtResource("483")
+texture = ExtResource("493")
 expand_mode = 1
 mouse_filter = 2
 visible = false
@@ -62,7 +64,7 @@ offset_right = 135
 offset_top = -27
 offset_bottom = 27
 pivot_offset = Vector2(135.0, 27.0)
-texture = ExtResource("484")
+texture = ExtResource("494")
 patch_margin_left = 80
 patch_margin_right = 80
 patch_margin_top = 31
@@ -79,7 +81,7 @@ offset_right = 13.5
 offset_top = -14.5
 offset_bottom = 14.5
 pivot_offset = Vector2(13.5, 14.5)
-texture = ExtResource("485")
+texture = ExtResource("495")
 expand_mode = 1
 mouse_filter = 2
 
@@ -94,12 +96,15 @@ offset_top = -20.5
 offset_bottom = 20.5
 pivot_offset = Vector2(60.5, 20.5)
 text = "Sức mạnh"
+metadata/ck_text = true
+metadata/ck_fit = "width:185"
 horizontal_alignment = 1
 vertical_alignment = 2
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_2")
 mouse_filter = 2
+metadata/user_data = "fitTextWidth:185"
 
 [node name="_imgRedDot" type="TextureRect" parent="_layoutRoot"]
 anchor_left = 0.98

@@ -14,7 +14,6 @@ func _initCCS() -> void:
 	_root = ui("_root")
 	_layoutUsers = ui("_layoutUsers")
 	_layoutTitle = ui("_layoutTitle")
-	GuildMessageMilestone.restoreCcsTexture(ui("_imgTitleBg"), "guild-quest/frame_loose_glow.png")
 	_height = _root.size.y
 
 

@@ -5,7 +5,7 @@
 ## icon on the left (while an offer is active). Back from a play: the rewards fly, then the ascension milestones
 ## granted meanwhile play one by one (the bar slides to the milestone, the chest shakes, the "cleared" popup, its gifts
 ## fly), then the new offer popup (lose / time out), then the stronger popup.
-## TODO(GĐ6): the cheat tool (EndlessBossHomeCheat)
+## _btnTool (non-live only) opens EndlessBossHomeCheat.
 ## TODO(GĐ3): HUD avatar frame (ItemConfig.getEndlessBossAvatarFrame)
 class_name EndlessBossHomeTab
 extends EndlessBossTab
@@ -419,11 +419,18 @@ func getMapChestHint() -> ItemHint: return _mapChestHint
 
 func _initEvents() -> void:
 	GameUtils.initPressableWidget(ui("_imgBtnPlay"), _onBtnPlayPressed)
-	(ui("_btnTool") as Control).visible = false
+	(ui("_btnTool") as Control).visible = not GC.isLive()
+	GameUtils.initPressableWidget(ui("_btnTool"), _onBtnToolPressed)
 	_streakPanel.setCalloutEnabled(true)
 	GameUtils.initPressableWidget(_mapProgress.getMapChest(), _onMapChestPressed)
 	# the boss offer from the server (a new list, paid) -> the icon drawn again; bound to the node
 	EventBus.addListenerToNode(self, EndlessBossManager.OFFER_UPDATED_EVENT, _reloadOfferIcon)
+
+
+func _onBtnToolPressed() -> void:
+	var popup := EndlessBossHomeCheat.create()
+	add_child(popup)
+	popup.show_popup()
 
 
 ## the introduction tutorial keeps the layer untouchable until the boss shows

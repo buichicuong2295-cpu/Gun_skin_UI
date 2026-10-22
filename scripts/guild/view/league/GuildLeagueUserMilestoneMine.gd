@@ -7,8 +7,6 @@ extends GuildLeagueUserMilestone
 static func create() -> GuildLeagueUserMilestone:
 	var m := GuildLeagueUserMilestoneMine.new()
 	m.syncAllChild(Ccs.GuildLeagueUserMilestoneMine)
-	GuildLeagueUi.loadMissingTextures(m, {"_imgMilestone": "guild-league/Slot_Current_User.png",
-		"_imgRankBox": "guild-league/Box_Rank_2.png"})
 	m._initRow()
 	return m
 

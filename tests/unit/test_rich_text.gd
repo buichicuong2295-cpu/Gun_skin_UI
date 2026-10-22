@@ -14,6 +14,7 @@ func _check(name: String, got: Variant, want: Variant) -> void:
 
 
 func _initialize() -> void:
+	load("res://tests/tools/error_logger.gd").install("test_rich_text")  # env ERROR_LOG=<file>
 	var rt := CustomRichText.create("", Vector2(400, 0), null, 20, Color.WHITE)
 	rt.setString("Need <color = #FFC800>500</color> gold")
 	_check("color span", rt.text, "Need [color=#ffc800]500[/color] gold")

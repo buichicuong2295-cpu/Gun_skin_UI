@@ -44,7 +44,6 @@ static func showLayer(info: GuildData) -> GuildLobby:
 func _init() -> void:
 	super()
 	syncAllChild(Ccs.GuildLobby)
-	GuildLobbyUtils.applyTextures(self, "GuildLobby")
 	_initCCS()
 	_initEvents()
 	_initBuildingButtons()

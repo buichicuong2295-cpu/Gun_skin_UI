@@ -1,11 +1,11 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=15 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_green.png.tres" id="1"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/news/event/news/popup_hotnews.png.tres" id="1744"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/news/event/news/title.png.tres" id="1745"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/news/event/news/txt_HOT.png.tres" id="1746"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/news/event/news/frame.png.tres" id="1747"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/news/event/news/popup_hotnews.png.tres" id="1753"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/news/event/news/title.png.tres" id="1754"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/news/event/news/txt_HOT.png.tres" id="1755"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/news/event/news/frame.png.tres" id="1756"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
 font = ExtResource("9")
@@ -42,7 +42,9 @@ texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
-[sub_resource type="LabelSettings" id="LabelSettings_7"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_8"]
 font = ExtResource("9")
 font_size = 20
 outline_size = 6
@@ -54,6 +56,8 @@ offset_right = 0
 
 offset_bottom = 0
 
+mouse_filter = 2
+
 [node name="_imgBanner" type="TextureRect" parent="."]
 anchor_left = 0
 anchor_right = 0
@@ -64,7 +68,7 @@ offset_right = 248
 offset_top = -93.5
 offset_bottom = 93.5
 pivot_offset = Vector2(248.0, 93.5)
-texture = ExtResource("1744")
+texture = ExtResource("1753")
 expand_mode = 1
 mouse_filter = 2
 
@@ -78,7 +82,7 @@ offset_right = 64.5
 offset_top = -35
 offset_bottom = 35
 pivot_offset = Vector2(64.5, 35.0)
-texture = ExtResource("1745")
+texture = ExtResource("1754")
 expand_mode = 1
 mouse_filter = 2
 
@@ -110,7 +114,7 @@ offset_right = 28
 offset_top = -13
 offset_bottom = 13
 pivot_offset = Vector2(28.0, 13.0)
-texture = ExtResource("1746")
+texture = ExtResource("1755")
 expand_mode = 1
 mouse_filter = 2
 
@@ -124,7 +128,7 @@ offset_right = 126
 offset_top = -45
 offset_bottom = 45
 pivot_offset = Vector2(126.0, 45.0)
-texture = ExtResource("1747")
+texture = ExtResource("1756")
 expand_mode = 1
 mouse_filter = 2
 
@@ -155,6 +159,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_3")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_4")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_5")
 theme_override_styles/hover = SubResource("StyleBoxTexture_6")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_7")
 mouse_filter = 0
 scale = Vector2(0.6, 0.6)
 
@@ -173,5 +178,6 @@ metadata/localize_key = true
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_7")
+label_settings = SubResource("LabelSettings_8")
 mouse_filter = 2
+metadata/user_data = "localize2"

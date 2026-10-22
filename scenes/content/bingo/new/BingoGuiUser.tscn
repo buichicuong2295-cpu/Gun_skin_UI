@@ -1,4 +1,4 @@
-[gd_scene load_steps=40 format=3]
+[gd_scene load_steps=41 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
@@ -135,12 +135,7 @@ texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_19"]
-texture = ExtResource("157")
-texture_margin_left = 15.0
-texture_margin_right = 15.0
-texture_margin_top = 11.0
-texture_margin_bottom = 11.0
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_19"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_20"]
 texture = ExtResource("157")
@@ -163,7 +158,14 @@ texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
-[sub_resource type="LabelSettings" id="LabelSettings_23"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_23"]
+texture = ExtResource("157")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_24"]
 font = ExtResource("9")
 font_size = 25
 font_color = Color(0.96078, 0.93725, 0.21569, 1)
@@ -815,6 +817,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_15")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_16")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_17")
 theme_override_styles/hover = SubResource("StyleBoxTexture_18")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_19")
 mouse_filter = 0
 scale = Vector2(0.7, 0.7)
 
@@ -828,10 +831,11 @@ offset_right = 24.5
 offset_top = -25
 offset_bottom = 25
 pivot_offset = Vector2(24.5, 25.0)
-theme_override_styles/normal = SubResource("StyleBoxTexture_19")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_20")
-theme_override_styles/disabled = SubResource("StyleBoxTexture_21")
-theme_override_styles/hover = SubResource("StyleBoxTexture_22")
+theme_override_styles/normal = SubResource("StyleBoxTexture_20")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_21")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_22")
+theme_override_styles/hover = SubResource("StyleBoxTexture_23")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_19")
 mouse_filter = 0
 
 [node name="image_AutoBet" type="TextureRect" parent="user_Box/btn_AutoBet"]
@@ -864,5 +868,5 @@ clip_text = true
 autowrap_mode = 3
 grow_vertical = 1
 grow_horizontal = 2
-label_settings = SubResource("LabelSettings_23")
+label_settings = SubResource("LabelSettings_24")
 mouse_filter = 2

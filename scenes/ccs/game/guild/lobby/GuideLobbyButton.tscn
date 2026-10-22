@@ -2,8 +2,8 @@
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/common_reddot.png.tres" id="336"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-3/guild-lobby/Contribute_Button.png.tres" id="2134"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-3/guild-lobby/Building_Label_Background.png.tres" id="2135"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-3/guild-lobby/Contribute_Button.png.tres" id="2144"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-3/guild-lobby/Building_Label_Background.png.tres" id="2145"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -20,6 +20,8 @@ outline_color = Color(0.23922, 0.46667, 0.51765, 1)
 offset_right = 0
 
 offset_bottom = 0
+
+mouse_filter = 2
 
 [node name="_root" type="Panel" parent="."]
 anchor_left = 0
@@ -55,7 +57,7 @@ offset_right = 141
 offset_top = -140
 offset_bottom = 208
 pivot_offset = Vector2(141.0, 174.0)
-texture = ExtResource("2134")
+texture = ExtResource("2144")
 expand_mode = 1
 mouse_filter = 2
 
@@ -80,7 +82,7 @@ offset_right = 93
 offset_top = -37.5
 offset_bottom = 37.5
 pivot_offset = Vector2(93.0, 37.5)
-texture = ExtResource("2135")
+texture = ExtResource("2145")
 expand_mode = 1
 mouse_filter = 2
 
@@ -94,6 +96,9 @@ offset_right = 80
 offset_top = -30
 offset_bottom = 30
 pivot_offset = Vector2(80.0, 30.0)
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -102,6 +107,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_2")
 mouse_filter = 2
+metadata/user_data = "fitSingleLine,EmptyString"
 
 [node name="_imgReddot" type="TextureRect" parent="_root/_nodeContent/_nodeLabel/_imgLabel"]
 anchor_left = 0.92

@@ -1,9 +1,9 @@
 [gd_scene load_steps=10 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_green_5.png.tres" id="2267"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-2-vn/ChucMung_12.png.tres" id="3166"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/streak/streak/popup.png.tres" id="3205"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_green_5.png.tres" id="2278"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-2-vn/ChucMung_12.png.tres" id="3177"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/streak/streak/popup.png.tres" id="3216"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -53,7 +53,7 @@ offset_right = 301.5
 offset_top = -383.5
 offset_bottom = 383.5
 pivot_offset = Vector2(301.5, 383.5)
-texture = ExtResource("3205")
+texture = ExtResource("3216")
 expand_mode = 1
 mouse_filter = 2
 
@@ -67,7 +67,7 @@ offset_right = 207
 offset_top = -38
 offset_bottom = 38
 pivot_offset = Vector2(207.0, 38.0)
-texture = ExtResource("3166")
+texture = ExtResource("3177")
 expand_mode = 1
 mouse_filter = 2
 
@@ -91,6 +91,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_2")
 mouse_filter = 2
+metadata/user_data = "Empty"
 
 [node name="_txtYouReceived" type="Label" parent="_layoutPopup"]
 anchor_left = 0.5
@@ -110,6 +111,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
+metadata/user_data = "localize2"
 
 [node name="_nodeRewards" type="Control" parent="_layoutPopup"]
 anchor_left = 0.5
@@ -145,7 +147,7 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(95.0, 35.0)
-texture = ExtResource("2267")
+texture = ExtResource("2278")
 patch_margin_left = 59
 patch_margin_right = 59
 patch_margin_top = 23
@@ -164,7 +166,9 @@ offset_bottom = 21
 pivot_offset = Vector2(35.0, 21.0)
 text = "txt_claim"
 metadata/localize_key = true
+metadata/ck_text = true
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_5")
 mouse_filter = 2
+metadata/user_data = "localize2"

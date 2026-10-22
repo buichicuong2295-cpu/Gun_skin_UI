@@ -2,7 +2,7 @@
 ## (layout Ccs.InventoryConsumableTabUI) + InventoryItemInfoBehavior + InventoryItemInfo.js (the `_itemInfo` sub-layout).
 ## Info panel on top (icon, name, HtmlText description, find more / try), grid of consumables below (InventoryTabUI).
 ## The node's origin is the panel's bottom centre.
-## TODO(GĐ3): blind box piece progress (InventoryItemsProgress), offer coupon "try" (OfferManager), buff fish target.
+## TODO(GĐ3): blind box piece progress (InventoryItemsProgress), buff fish target.
 class_name InventoryConsumableTabUI
 extends BaseNode
 
@@ -128,7 +128,8 @@ func tryItem() -> void:
 	if inv:
 		inv.hide_layer()
 	if config.getCategory() == ItemConstants.CATEGORY.OFFER_COUPON:
-		return  # TODO(GĐ3): OfferManager.showFirstOfferByType()
+		OfferManager.getInstance().showFirstOfferByType()
+		return
 	QuestUtils.checkAndJoinRoom()
 
 

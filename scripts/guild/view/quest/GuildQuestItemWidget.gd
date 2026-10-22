@@ -15,7 +15,6 @@ var _selectDisabled := false
 static func create() -> GuildQuestItemWidget:
 	var w := GuildQuestItemWidget.new()
 	w.syncAllChild(Ccs.GuildQuestItemWidget)
-	GuildQuestUi.applyTextures(w, "GuildQuestItemWidget")
 	GuildQuestUi.setContainer(w, w.ui("_root"))
 	w._questIcon = GuildQuestTypeIcon.adoptFrom(w.ui("_questIcon"))
 	w._initEvents()

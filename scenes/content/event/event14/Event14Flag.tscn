@@ -1,13 +1,13 @@
 [gd_scene load_steps=10 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_vn.ttf" id="141"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/glow/green_circle_glow_2.png.tres" id="436"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/glow/green_glow_1.png.tres" id="793"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/glow/green_cirle_glow_1.png.tres" id="794"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/star_light_yellow.png.tres" id="795"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/star_light_green.png.tres" id="796"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event14/e14_flag.png.tres" id="797"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_tick_circle.png.tres" id="798"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/glow/green_circle_glow_2.png.tres" id="446"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/glow/green_glow_1.png.tres" id="802"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/glow/green_cirle_glow_1.png.tres" id="803"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/star_light_yellow.png.tres" id="804"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/star_light_green.png.tres" id="805"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event14/e14_flag.png.tres" id="806"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_tick_circle.png.tres" id="807"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
 font = ExtResource("141")
@@ -20,6 +20,8 @@ outline_color = Color(0.33725, 0.18431, 0.12157, 1)
 offset_right = 0
 
 offset_bottom = 0
+
+mouse_filter = 2
 
 [node name="_nodeGlow" type="Control" parent="."]
 anchor_left = 0
@@ -43,7 +45,7 @@ offset_right = 251.5
 offset_top = -249
 offset_bottom = 249
 pivot_offset = Vector2(251.5, 249.0)
-texture = ExtResource("793")
+texture = ExtResource("802")
 expand_mode = 1
 mouse_filter = 2
 
@@ -57,7 +59,7 @@ offset_right = 251.5
 offset_top = -249
 offset_bottom = 249
 pivot_offset = Vector2(251.5, 249.0)
-texture = ExtResource("793")
+texture = ExtResource("802")
 expand_mode = 1
 mouse_filter = 2
 
@@ -71,7 +73,7 @@ offset_right = 120
 offset_top = -120
 offset_bottom = 120
 pivot_offset = Vector2(120.0, 120.0)
-texture = ExtResource("436")
+texture = ExtResource("446")
 expand_mode = 1
 mouse_filter = 2
 
@@ -85,7 +87,7 @@ offset_right = 187.5
 offset_top = -187.5
 offset_bottom = 187.5
 pivot_offset = Vector2(187.5, 187.5)
-texture = ExtResource("794")
+texture = ExtResource("803")
 expand_mode = 1
 mouse_filter = 2
 
@@ -99,7 +101,7 @@ offset_right = -150.047
 offset_top = -116.392
 offset_bottom = -53.3921
 pivot_offset = Vector2(31.0, 31.5)
-texture = ExtResource("795")
+texture = ExtResource("804")
 expand_mode = 1
 mouse_filter = 2
 
@@ -113,7 +115,7 @@ offset_right = 216.85
 offset_top = 46.9354
 offset_bottom = 109.935
 pivot_offset = Vector2(31.0, 31.5)
-texture = ExtResource("795")
+texture = ExtResource("804")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.5, 0.5)
@@ -129,7 +131,7 @@ offset_right = -169.503
 offset_top = 132.902
 offset_bottom = 180.902
 pivot_offset = Vector2(24.5, 24.0)
-texture = ExtResource("796")
+texture = ExtResource("805")
 expand_mode = 1
 mouse_filter = 2
 rotation = 2.0943933546707503
@@ -144,7 +146,7 @@ offset_right = 109.072
 offset_top = 145.47
 offset_bottom = 193.47
 pivot_offset = Vector2(24.5, 24.0)
-texture = ExtResource("796")
+texture = ExtResource("805")
 expand_mode = 1
 mouse_filter = 2
 
@@ -158,7 +160,7 @@ offset_right = 201.058
 offset_top = -189.399
 offset_bottom = -141.399
 pivot_offset = Vector2(24.5, 24.0)
-texture = ExtResource("796")
+texture = ExtResource("805")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.5, 0.5)
@@ -173,7 +175,7 @@ offset_right = 31.7309
 offset_top = -236.53
 offset_bottom = -173.53
 pivot_offset = Vector2(31.0, 31.5)
-texture = ExtResource("795")
+texture = ExtResource("804")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.8, 0.8)
@@ -188,7 +190,7 @@ offset_right = -37.6609
 offset_top = 91.0117
 offset_bottom = 154.012
 pivot_offset = Vector2(31.0, 31.5)
-texture = ExtResource("795")
+texture = ExtResource("804")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.8, 0.8)
@@ -203,7 +205,7 @@ offset_right = 72.5
 offset_top = -77.5
 offset_bottom = 77.5
 pivot_offset = Vector2(72.5, 77.5)
-texture = ExtResource("797")
+texture = ExtResource("806")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.6, 0.6)
@@ -218,7 +220,7 @@ offset_right = 159.088
 offset_top = -167.248
 offset_bottom = -111.248
 pivot_offset = Vector2(28.0, 28.0)
-texture = ExtResource("798")
+texture = ExtResource("807")
 expand_mode = 1
 mouse_filter = 2
 

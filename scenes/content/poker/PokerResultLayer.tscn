@@ -2,12 +2,12 @@
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/glow/wheel_eff_congrate2.png.tres" id="254"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/poker/poker_Thang_Board.png.tres" id="2785"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-1-vn/Thang_txt.png.tres" id="2786"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/poker/poker_Noc_Win.png.tres" id="2787"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/poker/poker_Thua_Board.png.tres" id="2788"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-2-vn/Thua_txt.png.tres" id="2789"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/poker/poker_Noc_Lose.png.tres" id="2790"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/poker/poker_Thang_Board.png.tres" id="2796"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-1-vn/Thang_txt.png.tres" id="2797"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/poker/poker_Noc_Win.png.tres" id="2798"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/poker/poker_Thua_Board.png.tres" id="2799"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-2-vn/Thua_txt.png.tres" id="2800"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/poker/poker_Noc_Lose.png.tres" id="2801"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -223,6 +223,7 @@ _data = {
 offset_right = 640
 offset_bottom = 1136
 mouse_filter = 2
+metadata/user_data = "FullScreenPopup"
 
 [node name="_layoutContainer" type="Panel" parent="."]
 anchor_left = 0
@@ -249,6 +250,7 @@ offset_bottom = -0
 pivot_offset = Vector2(320.0, 568.0)
 theme_override_styles/panel = SubResource("StyleBoxFlat_2")
 mouse_filter = 2
+metadata/user_data = "FullScreenBackground"
 
 [node name="_layoutWin" type="Panel" parent="_layoutContainer"]
 anchor_left = 0
@@ -305,7 +307,7 @@ offset_right = 0
 offset_top = -123
 offset_bottom = 123
 pivot_offset = Vector2(319.488, 123.0)
-texture = ExtResource("2785")
+texture = ExtResource("2796")
 expand_mode = 1
 mouse_filter = 2
 
@@ -319,7 +321,7 @@ offset_right = 125.5
 offset_top = -106
 offset_bottom = -0
 pivot_offset = Vector2(125.5, 106.0)
-texture = ExtResource("2786")
+texture = ExtResource("2797")
 expand_mode = 1
 mouse_filter = 2
 
@@ -340,6 +342,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_4")
 mouse_filter = 2
+metadata/user_data = "EmptyString"
 
 [node name="_nodeWinEmo" type="Control" parent="_layoutContainer/_layoutWin"]
 anchor_left = 0.5
@@ -375,7 +378,7 @@ offset_right = 106
 offset_top = -165
 offset_bottom = -0
 pivot_offset = Vector2(106.0, 165.0)
-texture = ExtResource("2787")
+texture = ExtResource("2798")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.9, 0.9)
@@ -390,7 +393,7 @@ offset_right = 106
 offset_top = -165
 offset_bottom = -0
 pivot_offset = Vector2(106.0, 165.0)
-texture = ExtResource("2787")
+texture = ExtResource("2798")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(-0.9, 0.9)
@@ -434,7 +437,7 @@ offset_right = 318
 offset_top = -123
 offset_bottom = 123
 pivot_offset = Vector2(318.0, 123.0)
-texture = ExtResource("2788")
+texture = ExtResource("2799")
 expand_mode = 1
 mouse_filter = 2
 
@@ -448,7 +451,7 @@ offset_right = 90.5
 offset_top = -73
 offset_bottom = -0
 pivot_offset = Vector2(90.5, 73.0)
-texture = ExtResource("2789")
+texture = ExtResource("2800")
 expand_mode = 1
 mouse_filter = 2
 
@@ -486,7 +489,7 @@ offset_right = 124
 offset_top = -194
 offset_bottom = -0
 pivot_offset = Vector2(124.0, 194.0)
-texture = ExtResource("2790")
+texture = ExtResource("2801")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(-0.9, 0.9)
@@ -501,7 +504,7 @@ offset_right = 124
 offset_top = -194
 offset_bottom = -0
 pivot_offset = Vector2(124.0, 194.0)
-texture = ExtResource("2790")
+texture = ExtResource("2801")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.9, 0.9)

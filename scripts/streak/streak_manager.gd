@@ -195,6 +195,21 @@ func onRestoreInfoResponse(r: Dictionary) -> void:
 		_view.onRestoreInfoResponse(info)
 
 
+## CheatHandler: CHEAT_SUCCESSFUL of "streak;<streak>;<claimedDay>" (CheatResponse)
+func onCheat(response) -> void:
+	var arr := str(response.fullCommand).split(";")
+	var currentStreak := int(arr[1]) if arr.size() > 1 else 0
+	var claimedDay := int(arr[2]) if arr.size() > 2 else 0
+	_data.setCurrentStreak(currentStreak)
+	_data.setClaimedDay(claimedDay)
+	_data.updateLastShownStreakCache()
+	_data.setLastStreakIsCurrent()
+	dispatchEventCurrentStreakChanged(currentStreak)
+	refreshRedDot()
+	if getView():
+		getView().onCheatStreak(currentStreak)
+
+
 func dispatchEventCurrentStreakChanged(cur: int) -> void:
 	EventBus.dispatchCustomEvent(CustomEvent.STREAK_UPDATE_DAY, cur)
 

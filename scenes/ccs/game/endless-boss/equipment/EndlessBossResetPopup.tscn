@@ -1,12 +1,12 @@
 [gd_scene load_steps=15 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/endless-boss/equipment/EndlessBossGearItem.tscn" id="455"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/stat/btn_green.png.tres" id="468"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/reset/popup_stat_reset.png.tres" id="527"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/reset/btn_cancel.png.tres" id="528"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/reset/icon_lv_reset.png.tres" id="529"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/reset/frame_item_reset.png.tres" id="530"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/endless-boss/equipment/EndlessBossGearItem.tscn" id="465"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/stat/btn_green.png.tres" id="478"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/reset/popup_stat_reset.png.tres" id="537"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/reset/btn_cancel.png.tres" id="538"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/reset/icon_lv_reset.png.tres" id="539"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/reset/frame_item_reset.png.tres" id="540"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(0, 0, 0, 0.69804)
@@ -79,7 +79,7 @@ offset_right = 256
 offset_top = -259.5
 offset_bottom = 259.5
 pivot_offset = Vector2(256.0, 259.5)
-texture = ExtResource("527")
+texture = ExtResource("537")
 expand_mode = 1
 mouse_filter = 2
 
@@ -106,7 +106,7 @@ offset_right = 28.5
 offset_top = -28.5
 offset_bottom = 28.5
 pivot_offset = Vector2(28.5, 28.5)
-texture = ExtResource("528")
+texture = ExtResource("538")
 expand_mode = 1
 mouse_filter = 2
 
@@ -122,14 +122,17 @@ offset_bottom = 21
 pivot_offset = Vector2(81.5, 21.0)
 text = "txt_reset_gear_2"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "width:235"
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_4")
 mouse_filter = 2
+metadata/user_data = "localize2,fitTextWidth:235"
 
-[node name="_gearItem" parent="_root" instance=ExtResource("455")]
+[node name="_gearItem" parent="_root" instance=ExtResource("465")]
 anchor_left = 0.5
 anchor_right = 0.5
 anchor_top = 0.32
@@ -151,7 +154,7 @@ offset_right = 19
 offset_top = -21.5
 offset_bottom = 21.5
 pivot_offset = Vector2(19.0, 21.5)
-texture = ExtResource("529")
+texture = ExtResource("539")
 expand_mode = 1
 mouse_filter = 2
 
@@ -165,7 +168,7 @@ offset_right = 166
 offset_top = -52.5
 offset_bottom = 52.5
 pivot_offset = Vector2(166.0, 52.5)
-texture = ExtResource("530")
+texture = ExtResource("540")
 patch_margin_left = 14
 patch_margin_right = 14
 patch_margin_top = 12
@@ -197,12 +200,15 @@ offset_bottom = 16.5
 pivot_offset = Vector2(80.0, 16.5)
 text = "txt_reset_gear_hint"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "width:400"
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_6")
 mouse_filter = 2
+metadata/user_data = "localize2,fitTextWidth:400"
 
 [node name="_imgBtnReset" type="TextureRect" parent="_root"]
 anchor_left = 0.5
@@ -214,7 +220,7 @@ offset_right = 77
 offset_top = -30
 offset_bottom = 30
 pivot_offset = Vector2(77.0, 30.0)
-texture = ExtResource("468")
+texture = ExtResource("478")
 expand_mode = 1
 mouse_filter = 2
 
@@ -230,9 +236,12 @@ offset_bottom = 22
 pivot_offset = Vector2(71.5, 22.0)
 text = "txt_reset_gear"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "width:125"
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_7")
 mouse_filter = 2
+metadata/user_data = "localize2,fitTextWidth:125"

@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/inventory/inventory_description_box.png.tres" id="2240"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/inventory/inventory_description_box.png.tres" id="2251"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
 font = ExtResource("9")
@@ -20,6 +20,8 @@ offset_right = 0
 
 offset_bottom = 0
 
+mouse_filter = 2
+
 [node name="_imgBaseInfo" type="NinePatchRect" parent="."]
 anchor_left = 0
 anchor_right = 0
@@ -30,7 +32,7 @@ offset_right = 173.5
 offset_top = -107.5
 offset_bottom = 107.5
 pivot_offset = Vector2(173.5, 107.5)
-texture = ExtResource("2240")
+texture = ExtResource("2251")
 patch_margin_left = 114
 patch_margin_right = 114
 patch_margin_top = 64
@@ -47,7 +49,7 @@ offset_right = 173.5
 offset_top = -107.5
 offset_bottom = 107.5
 pivot_offset = Vector2(173.5, 107.5)
-texture = ExtResource("2240")
+texture = ExtResource("2251")
 patch_margin_left = 114
 patch_margin_right = 114
 patch_margin_top = 64
@@ -64,7 +66,7 @@ offset_right = 173.5
 offset_top = -107.5
 offset_bottom = 107.5
 pivot_offset = Vector2(173.5, 107.5)
-texture = ExtResource("2240")
+texture = ExtResource("2251")
 patch_margin_left = 114
 patch_margin_right = 114
 patch_margin_top = 64
@@ -101,6 +103,7 @@ clip_contents = true
 horizontal_scroll_mode = 3
 vertical_scroll_mode = 3
 mouse_filter = 0
+metadata/user_data = "noscrollbar"
 
 [node name="_scrollViewDes_Content" type="Control" parent="_imgBaseInfo/_scrollViewDes"]
 custom_minimum_size = Vector2(335, 143)
@@ -122,3 +125,4 @@ grow_horizontal = 1
 grow_vertical = 1
 label_settings = SubResource("LabelSettings_2")
 mouse_filter = 2
+metadata/user_data = "EmptyString,NoOutline"

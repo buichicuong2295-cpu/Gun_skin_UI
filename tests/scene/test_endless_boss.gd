@@ -45,6 +45,15 @@ func _waitFor(cond: Callable, timeout: float) -> bool:
 	return false
 
 
+## a left click at the centre of a GameUtils.initPressableWidget widget
+static func _click(w: Control, pressed: bool) -> InputEventMouseButton:
+	var e := InputEventMouseButton.new()
+	e.button_index = MOUSE_BUTTON_LEFT
+	e.pressed = pressed
+	e.position = w.size * 0.5
+	return e
+
+
 func _r(type: String, d: Dictionary) -> Dictionary:
 	return Proto.decode("endless_boss." + type, Proto.encode("endless_boss." + type, d))
 
@@ -374,6 +383,55 @@ func run() -> int:
 	await _shot("eb_14_ranking_rewards")
 	rw.hide_popup()
 	await _wait(0.4)
+	# ── dev cheats (non-live): ranking btnTool -> EndlessBossRankingCheat, home _btnTool -> EndlessBossHomeCheat
+	var sent: Array = CheatModule.getInstance().getHandler().sentCommands
+	_check("cheat: ranking btnTool shown (not live)", (rk.ui("btnTool") as Control).visible)
+	rk._onTools()
+	await _wait(0.6)
+	var rc: EndlessBossRankingCheat = rk.ui("_layoutPopup").get_children().filter(func(c): return c is EndlessBossRankingCheat).front()
+	rc._editBoxAddCmd.text = "25"
+	rc._onAdd()
+	_check("cheat: ENDLESSBOSSRANKADD;25;<type>", sent.back() == "ENDLESSBOSSRANKADD;25;%d" % mgr.getCurrentRankingType())
+	await _shot("eb_16_ranking_cheat")
+	rc._onEnd()
+	_check("cheat: ENDLESSBOSSRANKEND;10;<type> (default)", sent.back() == "ENDLESSBOSSRANKEND;10;%d" % mgr.getCurrentRankingType())
+	await _wait(0.5)
+	layer._onBtnTabPressed(layer._btnTabHome)
+	await _wait(0.8)
+	_check("cheat: home _btnTool shown", (home.ui("_btnTool") as Control).visible)
+	home._onBtnToolPressed()
+	await _wait(0.8)
+	var hc: EndlessBossHomeCheat = home.get_children().filter(func(c): return c is EndlessBossHomeCheat).front()
+	_check("cheat: home cheat play scale = PLAY_SCALE", hc._editBoxPlayScale.getText() == str(EndlessBossUtils.PLAY_SCALE))
+	hc._editBoxPearl.setText("1500")
+	hc._sendItemAdd(hc._editBoxPearl, ItemConstants.ITEM_ID.ENDLESS_BOSS_PEARL)
+	_check("cheat: pearl add", sent.back() == "ENDLESSBOSSADDITEM;%d;1500" % ItemConstants.ITEM_ID.ENDLESS_BOSS_PEARL)
+	var pearl := int(mgr.getData().getInventory().getCurrency(ItemConstants.ITEM_ID.ENDLESS_BOSS_PEARL))
+	hc._sendItemSet(hc._editBoxPearl, ItemConstants.ITEM_ID.ENDLESS_BOSS_PEARL)
+	_check("cheat: pearl set = the difference", sent.back() == "ENDLESSBOSSADDITEM;%d;%d" % [ItemConstants.ITEM_ID.ENDLESS_BOSS_PEARL, 1500 - pearl])
+	hc._onDebugCircles()
+	_check("cheat: debug circles toggled", EndlessBossUtils.getUseDebugCircles() and (hc.ui("_txtDebugCircles") as Label).text.ends_with("On"))
+	hc._onDebugCircles()
+	(hc.ui("_popupAddGears") as Control).visible = true
+	await _wait(0.3)
+	_check("cheat: 48 preview gears", hc._gearsData.size() == 48 and hc._grid.getCells().size() == 48)
+	hc._onGearItemPressed(hc._grid.getCells()[7])
+	hc._onAddGear2()
+	_check("cheat: add the selected gear", sent.back() == "ENDLESSBOSSADDITEM;%d;1" % hc._gearsData[7].getItemID()
+		and (hc._grid.getCells()[7].ui("_imgCheck") as Control).visible)
+	await _shot("eb_17_home_cheat_gears")
+	hc._onBtnCloseClicked()
+	_check("cheat: close hides the gear list first", not (hc.ui("_popupAddGears") as Control).visible and hc.visible)
+	hc._onBtnCloseClicked()
+	await _wait(0.5)
+	var nTip := sent.size()
+	var tipBgr: Control = layer._energyTimer.ui("_imgBgr")
+	tipBgr.gui_input.emit(_click(tipBgr, true))
+	tipBgr.gui_input.emit(_click(tipBgr, false))
+	_check("cheat: energy tooltip tap adds 1000", sent.size() == nTip + 1
+		and sent.back() == "ENDLESSBOSSADDITEM;%d;1000" % ItemConstants.ITEM_ID.ENDLESS_BOSS_ENERGY)
+	layer._onBtnTabPressed(layer._btnTabRanking)
+	await _wait(0.8)
 	rk.onTut()
 	await _wait(2.5)
 	await _shot("eb_15_ranking_tut")

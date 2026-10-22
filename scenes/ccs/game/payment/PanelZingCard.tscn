@@ -1,44 +1,46 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=15 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/ui_pannel_capsule_big.png.tres" id="2404"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/ui_pannel_content.png.tres" id="2747"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/button_yellow_square.png.tres" id="2748"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/ui_pannel_capsule_big.png.tres" id="2415"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/ui_pannel_content.png.tres" id="2758"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/button_yellow_square.png.tres" id="2759"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1"]
-texture = ExtResource("2748")
+texture = ExtResource("2759")
 texture_margin_left = 15.0
 texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2"]
-texture = ExtResource("2748")
+texture = ExtResource("2759")
 texture_margin_left = 15.0
 texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
-texture = ExtResource("2748")
+texture = ExtResource("2759")
 texture_margin_left = 15.0
 texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
-texture = ExtResource("2748")
+texture = ExtResource("2759")
 texture_margin_left = 15.0
 texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
-[sub_resource type="LabelSettings" id="LabelSettings_5"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_6"]
 font = ExtResource("9")
 font_size = 30
 font_color = Color(0.33333, 0.070588, 0.011765, 1)
 
-[sub_resource type="LabelSettings" id="LabelSettings_6"]
+[sub_resource type="LabelSettings" id="LabelSettings_7"]
 font = ExtResource("9")
 font_size = 25
 outline_size = 1
@@ -47,13 +49,13 @@ shadow_size = 1
 shadow_color = Color(0, 0, 0, 1)
 shadow_offset = Vector2(0.0, 2.0)
 
-[sub_resource type="LabelSettings" id="LabelSettings_7"]
+[sub_resource type="LabelSettings" id="LabelSettings_8"]
 font = ExtResource("9")
 font_size = 26
 outline_size = 1
 outline_color = Color(0, 0, 0, 1)
 
-[sub_resource type="LabelSettings" id="LabelSettings_8"]
+[sub_resource type="LabelSettings" id="LabelSettings_9"]
 font = ExtResource("9")
 font_size = 25
 outline_size = 1
@@ -62,7 +64,7 @@ shadow_size = 1
 shadow_color = Color(0, 0, 0, 1)
 shadow_offset = Vector2(0.0, 2.0)
 
-[sub_resource type="LabelSettings" id="LabelSettings_9"]
+[sub_resource type="LabelSettings" id="LabelSettings_10"]
 font = ExtResource("9")
 font_size = 26
 outline_size = 1
@@ -74,6 +76,8 @@ offset_right = 0
 
 offset_bottom = 0
 
+mouse_filter = 2
+
 [node name="_imgPanel" type="TextureRect" parent="."]
 anchor_left = 0
 anchor_right = 0
@@ -84,7 +88,7 @@ offset_right = 298
 offset_top = -90.5
 offset_bottom = 90.5
 pivot_offset = Vector2(298.0, 90.5)
-texture = ExtResource("2747")
+texture = ExtResource("2758")
 expand_mode = 1
 modulate = Color(0, 0, 0, 1)
 mouse_filter = 2
@@ -103,6 +107,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_1")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_2")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_3")
 theme_override_styles/hover = SubResource("StyleBoxTexture_4")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_5")
 mouse_filter = 0
 
 [node name="_txtPay" type="Label" parent="_btnPay"]
@@ -120,7 +125,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_5")
+label_settings = SubResource("LabelSettings_6")
 mouse_filter = 2
 
 [node name="_imgCardCode" type="NinePatchRect" parent="."]
@@ -133,7 +138,7 @@ offset_right = 122
 offset_top = 4
 offset_bottom = 78
 pivot_offset = Vector2(0.0, 37.0)
-texture = ExtResource("2404")
+texture = ExtResource("2415")
 patch_margin_left = 118
 patch_margin_right = 118
 patch_margin_top = 24
@@ -154,7 +159,7 @@ text = "TXT_HINT_CARD_CODE"
 vertical_alignment = 1
 grow_horizontal = 1
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_6")
+label_settings = SubResource("LabelSettings_7")
 mouse_filter = 2
 visible = false
 
@@ -173,7 +178,7 @@ horizontal_alignment = 2
 vertical_alignment = 1
 grow_horizontal = 0
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_7")
+label_settings = SubResource("LabelSettings_8")
 mouse_filter = 2
 
 [node name="_txtFieldCardCode" type="Control" parent="_imgCardCode"]
@@ -198,7 +203,7 @@ offset_right = 122
 offset_top = -78
 offset_bottom = -4
 pivot_offset = Vector2(0.0, 37.0)
-texture = ExtResource("2404")
+texture = ExtResource("2415")
 patch_margin_left = 118
 patch_margin_right = 118
 patch_margin_top = 24
@@ -219,7 +224,7 @@ text = "TXT_HINT_CARD_CODE"
 vertical_alignment = 1
 grow_horizontal = 1
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_8")
+label_settings = SubResource("LabelSettings_9")
 mouse_filter = 2
 visible = false
 
@@ -238,7 +243,7 @@ horizontal_alignment = 2
 vertical_alignment = 1
 grow_horizontal = 0
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_9")
+label_settings = SubResource("LabelSettings_10")
 mouse_filter = 2
 
 [node name="_txtFieldCardSeri" type="Control" parent="_imgCardSeri"]

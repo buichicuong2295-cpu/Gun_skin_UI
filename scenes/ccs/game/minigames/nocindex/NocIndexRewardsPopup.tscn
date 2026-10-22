@@ -178,6 +178,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_4")
 mouse_filter = 2
+metadata/user_data = "localize"
 
 [node name="_txtCongrats" type="Label" parent="_layoutPopup/_panelPopup/_imgTitleBg"]
 anchor_left = 0.5
@@ -256,6 +257,7 @@ grow_horizontal = 1
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_6")
 mouse_filter = 2
+metadata/user_data = "EmptyString"
 
 [node name="_txtPnl" type="Label" parent="_layoutPopup/_panelPopup/_imgResult"]
 anchor_left = 0.9012
@@ -274,6 +276,7 @@ grow_horizontal = 0
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_7")
 mouse_filter = 2
+metadata/user_data = "EmptyString"
 
 [node name="_txtCandleTitle" type="Label" parent="_layoutPopup/_panelPopup/_imgResult"]
 anchor_left = 0
@@ -293,6 +296,7 @@ grow_horizontal = 1
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_8")
 mouse_filter = 2
+metadata/user_data = "localize"
 
 [node name="_imgPriceIcon" type="TextureRect" parent="_layoutPopup/_panelPopup/_imgResult"]
 anchor_left = 0.8419
@@ -326,6 +330,7 @@ grow_horizontal = 0
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_9")
 mouse_filter = 2
+metadata/user_data = "EmptyString"
 
 [node name="_panelRewards" type="Panel" parent="_layoutPopup/_panelPopup"]
 anchor_left = 0.5
@@ -370,6 +375,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_11")
 mouse_filter = 2
+metadata/user_data = "localize"
 
 [node name="_layoutClaim" type="Panel" parent="_layoutPopup/_panelPopup"]
 anchor_left = 0.5
@@ -414,6 +420,9 @@ pivot_offset = Vector2(90.90545, 27.5)
 text = "txt_claim"
 metadata/localize_key = true
 metadata/upper_case = true
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -421,3 +430,4 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_13")
 mouse_filter = 2
+metadata/user_data = "localize2,UpperCase,fitSingleLine,stroke:#000000@50"

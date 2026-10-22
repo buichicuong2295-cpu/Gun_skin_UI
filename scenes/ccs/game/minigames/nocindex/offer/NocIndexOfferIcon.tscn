@@ -28,6 +28,8 @@ offset_right = 0
 
 offset_bottom = 0
 
+mouse_filter = 2
+
 [node name="_root" type="Panel" parent="."]
 anchor_left = 0
 anchor_right = 0
@@ -93,6 +95,7 @@ offset_right = 56.1753
 offset_top = -24
 offset_bottom = 24
 pivot_offset = Vector2(56.1753, 24.0)
+metadata/ck_text = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -100,6 +103,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
+metadata/user_data = "EmptyString"
 
 [node name="_imgTimeBg" type="NinePatchRect" parent="_root"]
 anchor_left = 0.5
@@ -126,6 +130,9 @@ offset_right = 52
 offset_top = -15
 offset_bottom = 15
 pivot_offset = Vector2(52.0, 15.0)
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -133,3 +140,4 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_4")
 mouse_filter = 2
+metadata/user_data = "EmptyString,fitSingleLine"

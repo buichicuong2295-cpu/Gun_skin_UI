@@ -413,7 +413,7 @@ func showGui(parent: Node) -> void:
 	if parent == null or get_parent():
 		return
 	parent.add_child(self)
-	z_index = 102
+	z_index = RoomScene.Z_CHAT  # getCurrScreen().addChild(this, 102): a RoomLayer child
 	_fieldChatText.text = ""
 	showChatType(type)
 	showChatHistory(true)

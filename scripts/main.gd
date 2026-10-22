@@ -8,6 +8,8 @@ const ROOM_SCREENS := [ScreenMgr.SCREEN_ID.ROOM_NORMAL, ScreenMgr.SCREEN_ID.ROOM
 
 
 func _ready() -> void:
+	# fr.Localization.init -> setOptionLanguage: the saved language (and its text sheets) before the first screen
+	Localization.setOptionLanguage()
 	for h in [LoginNetworkManager.getInstance(), SystemModule.getInstance(), LobbyModule.getInstance(), RoomModule.getInstance(),
 			MapSagaNetworkHandler.getInstance(), MemberShipModule.getInstance(), JackpotInfo.getInstance(),
 			MailModule.getInstance(), QuestModule.getInstance(), InventoryNetworkHandler.getInstance(),

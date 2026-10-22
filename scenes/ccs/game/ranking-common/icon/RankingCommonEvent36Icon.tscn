@@ -1,48 +1,50 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/common_reddot.png.tres" id="336"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_rank_up_1.png.tres" id="699"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event36-1/event36_ranking_icon.png.tres" id="3071"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_rank_up_1.png.tres" id="709"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event36-1/event36_ranking_icon.png.tres" id="3082"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2"]
-texture = ExtResource("3071")
+texture = ExtResource("3082")
 texture_margin_left = 15.0
 texture_margin_right = 61.0
 texture_margin_top = 11.0
 texture_margin_bottom = 49.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
-texture = ExtResource("3071")
+texture = ExtResource("3082")
 texture_margin_left = 15.0
 texture_margin_right = 61.0
 texture_margin_top = 11.0
 texture_margin_bottom = 49.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
-texture = ExtResource("3071")
+texture = ExtResource("3082")
 texture_margin_left = 15.0
 texture_margin_right = 61.0
 texture_margin_top = 11.0
 texture_margin_bottom = 49.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5"]
-texture = ExtResource("3071")
+texture = ExtResource("3082")
 texture_margin_left = 15.0
 texture_margin_right = 61.0
 texture_margin_top = 11.0
 texture_margin_bottom = 49.0
 
-[sub_resource type="LabelSettings" id="LabelSettings_6"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_7"]
 font = ExtResource("9")
 font_size = 30
 outline_size = 6
 outline_color = Color(0.77255, 0.27451, 0, 1)
 
-[sub_resource type="LabelSettings" id="LabelSettings_7"]
+[sub_resource type="LabelSettings" id="LabelSettings_8"]
 font = ExtResource("9")
 font_size = 27
 font_color = Color(1, 0.98431, 0.56863, 1)
@@ -54,6 +56,8 @@ outline_color = Color(0.37647, 0.26275, 0.07451, 1)
 offset_right = 0
 
 offset_bottom = 0
+
+mouse_filter = 2
 
 [node name="_layoutRoot" type="Panel" parent="."]
 anchor_left = 0
@@ -82,6 +86,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_2")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_3")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_4")
 theme_override_styles/hover = SubResource("StyleBoxTexture_5")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_6")
 mouse_filter = 0
 scale = Vector2(0.85, 0.85)
 
@@ -115,7 +120,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_6")
+label_settings = SubResource("LabelSettings_7")
 mouse_filter = 2
 
 [node name="_imgReddot" type="TextureRect" parent="_layoutRoot/_btnRanking"]
@@ -148,7 +153,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_7")
+label_settings = SubResource("LabelSettings_8")
 mouse_filter = 2
 
 [node name="_imgRankStatus" type="TextureRect" parent="_layoutRoot/_btnRanking"]
@@ -161,7 +166,7 @@ offset_right = 16.73
 offset_top = -91.6346
 offset_bottom = -51.6346
 pivot_offset = Vector2(17.0, 20.0)
-texture = ExtResource("699")
+texture = ExtResource("709")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.75, 0.75)

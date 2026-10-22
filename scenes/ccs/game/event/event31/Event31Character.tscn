@@ -1,6 +1,6 @@
 [gd_scene load_steps=4 format=3]
 
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31-ranking/e31_character_01.png.tres" id="1453"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31-ranking/e31_character_01.png.tres" id="1462"]
 
 [sub_resource type="Animation" id="Anim_0"]
 resource_name = "default"
@@ -141,6 +141,8 @@ offset_right = 0
 
 offset_bottom = 0
 
+mouse_filter = 2
+
 [node name="_root" type="Control" parent="."]
 anchor_left = 0
 anchor_right = 0
@@ -162,7 +164,7 @@ offset_right = 72
 offset_top = -49.3038
 offset_bottom = 58.6962
 pivot_offset = Vector2(72.0, 54.0)
-texture = ExtResource("1453")
+texture = ExtResource("1462")
 expand_mode = 1
 modulate = Color(0, 0, 0, 0.42353)
 mouse_filter = 2
@@ -171,7 +173,7 @@ scale = Vector2(0.91, 0.68)
 [node name="_imgChar" type="Sprite2D" parent="_root"]
 position = Vector2(0, 35.856)
 offset = Vector2(0, -54)
-texture = ExtResource("1453")
+texture = ExtResource("1462")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {

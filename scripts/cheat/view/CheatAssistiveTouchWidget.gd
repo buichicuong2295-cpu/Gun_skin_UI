@@ -27,7 +27,7 @@ static func create() -> CheatAssistiveTouchWidget:
 
 func _init() -> void:
 	super()
-	syncAllChild("res://scenes/ccs/game/cheat/ui/CheatAssistiveTouchWidget.tscn")  # (Ccs.CheatAssistiveTouchWidget left ccs.gd with the StudioX cheat layouts)
+	syncAllChild(Ccs.CheatAssistiveTouchWidget)
 	name = "CheatAssistiveTouchWidget"
 	_initUI()
 	_initTouchEventListener()

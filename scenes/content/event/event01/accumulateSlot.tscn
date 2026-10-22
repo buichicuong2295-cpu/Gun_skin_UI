@@ -1,51 +1,53 @@
-[gd_scene load_steps=18 format=3]
+[gd_scene load_steps=19 format=3]
 
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_gift.png.tres" id="1106"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/common_reddot.png.tres" id="2473"]
-[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="3361"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/daily_receive_logo.png.tres" id="3388"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/BlueBox.png.tres" id="3392"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/build_up_box_contain.png.tres" id="3393"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/chest/Chest_01.png.tres" id="3394"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/build_up_progressbox.png.tres" id="3395"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/triangle.png.tres" id="3396"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/build_up_progressbar.png.tres" id="3397"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/build_up_box_disable.png.tres" id="3398"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_gift.png.tres" id="1115"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/common_reddot.png.tres" id="2485"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="3372"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/daily_receive_logo.png.tres" id="3399"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/BlueBox.png.tres" id="3403"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/build_up_box_contain.png.tres" id="3404"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/chest/Chest_01.png.tres" id="3405"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/build_up_progressbox.png.tres" id="3406"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/triangle.png.tres" id="3407"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/build_up_progressbar.png.tres" id="3408"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/build_up_box_disable.png.tres" id="3409"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1"]
-texture = ExtResource("1106")
+texture = ExtResource("1115")
 texture_margin_left = 15.0
 texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2"]
-texture = ExtResource("1106")
+texture = ExtResource("1115")
 texture_margin_left = 15.0
 texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
-texture = ExtResource("1106")
+texture = ExtResource("1115")
 texture_margin_left = 15.0
 texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
-texture = ExtResource("1106")
+texture = ExtResource("1115")
 texture_margin_left = 15.0
 texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
-[sub_resource type="LabelSettings" id="LabelSettings_5"]
-font = ExtResource("3361")
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_6"]
+font = ExtResource("3372")
 font_size = 20
 font_color = Color(0.50196, 0, 0.50196, 1)
 
-[sub_resource type="LabelSettings" id="LabelSettings_6"]
+[sub_resource type="LabelSettings" id="LabelSettings_7"]
 font_size = 18
 font_color = Color(0.94902, 0.31373, 0.14902, 1)
 
@@ -77,7 +79,7 @@ offset_right = 303.5
 offset_top = -57
 offset_bottom = 57
 pivot_offset = Vector2(303.5, 57.0)
-texture = ExtResource("3392")
+texture = ExtResource("3403")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.79, 0.8)
@@ -92,7 +94,7 @@ offset_right = 388.499
 offset_top = -96.02
 offset_bottom = -0.02
 pivot_offset = Vector2(194.0, 48.0)
-texture = ExtResource("3393")
+texture = ExtResource("3404")
 expand_mode = 1
 mouse_filter = 2
 
@@ -110,6 +112,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_1")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_2")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_3")
 theme_override_styles/hover = SubResource("StyleBoxTexture_4")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_5")
 mouse_filter = 0
 scale = Vector2(0.8, 0.8)
 
@@ -123,7 +126,7 @@ offset_right = 102.134
 offset_top = -82.1309
 offset_bottom = -51.1309
 pivot_offset = Vector2(15.5, 15.5)
-texture = ExtResource("2473")
+texture = ExtResource("2485")
 expand_mode = 1
 mouse_filter = 2
 
@@ -137,17 +140,17 @@ offset_right = 112.36
 offset_top = -87.3233
 offset_bottom = -12.3233
 pivot_offset = Vector2(44.5, 37.5)
-texture = ExtResource("3394")
+texture = ExtResource("3405")
 expand_mode = 1
 mouse_filter = 2
 
 [node name="sprite_progressBg" type="Sprite2D" parent="image_Bgr"]
 position = Vector2(66.48, 86.952)
-texture = ExtResource("3395")
+texture = ExtResource("3406")
 
 [node name="sprite_Triangle" type="Sprite2D" parent="image_Bgr/sprite_progressBg"]
 position = Vector2(1.626, -13.804)
-texture = ExtResource("3396")
+texture = ExtResource("3407")
 
 [node name="progressBar_progress" type="TextureProgressBar" parent="image_Bgr"]
 anchor_left = 0
@@ -159,7 +162,7 @@ offset_right = 132.687
 offset_top = -13.5382
 offset_bottom = -5.5382
 pivot_offset = Vector2(65.5, 4.0)
-texture_progress = ExtResource("3397")
+texture_progress = ExtResource("3408")
 min_value = 0
 max_value = 100
 value = 52.0
@@ -194,7 +197,7 @@ vertical_alignment = 1
 clip_text = true
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_5")
+label_settings = SubResource("LabelSettings_6")
 mouse_filter = 2
 
 [node name="sprite_Received" type="TextureRect" parent="image_Bgr"]
@@ -207,7 +210,7 @@ offset_right = 477.114
 offset_top = -77.2288
 offset_bottom = -28.2288
 pivot_offset = Vector2(41.5, 24.5)
-texture = ExtResource("3388")
+texture = ExtResource("3399")
 expand_mode = 1
 mouse_filter = 2
 
@@ -227,7 +230,7 @@ vertical_alignment = 1
 clip_text = true
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_6")
+label_settings = SubResource("LabelSettings_7")
 mouse_filter = 2
 rotation = -0.3316125575
 
@@ -241,6 +244,6 @@ offset_right = 454.087
 offset_top = -94.1552
 offset_bottom = -4.1552
 pivot_offset = Vector2(227.0, 45.0)
-texture = ExtResource("3398")
+texture = ExtResource("3409")
 expand_mode = 1
 mouse_filter = 2

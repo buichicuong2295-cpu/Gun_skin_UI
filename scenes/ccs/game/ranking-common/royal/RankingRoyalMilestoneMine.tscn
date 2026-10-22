@@ -1,12 +1,12 @@
-[gd_scene load_steps=18 format=3]
+[gd_scene load_steps=19 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/common_small_gold.png.tres" id="154"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/icon_info.png.tres" id="834"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ranking-common/ranking_royal_avatar_4.png.tres" id="3079"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ranking-common/ranking_royal_icon_mine.png.tres" id="3080"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ranking-common/ranking_royal_gold_1.png.tres" id="3081"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ranking-common/ranking_royal_gold_2.png.tres" id="3082"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/icon_info.png.tres" id="843"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ranking-common/ranking_royal_avatar_4.png.tres" id="3090"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ranking-common/ranking_royal_icon_mine.png.tres" id="3091"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ranking-common/ranking_royal_gold_1.png.tres" id="3092"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ranking-common/ranking_royal_gold_2.png.tres" id="3093"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
 font = ExtResource("9")
@@ -41,38 +41,42 @@ outline_size = 1
 outline_color = Color(0.64706, 0.16471, 0.16471, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7"]
-texture = ExtResource("834")
+texture = ExtResource("843")
 texture_margin_left = 15.0
 texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8"]
-texture = ExtResource("834")
+texture = ExtResource("843")
 texture_margin_left = 15.0
 texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_9"]
-texture = ExtResource("834")
+texture = ExtResource("843")
 texture_margin_left = 15.0
 texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_10"]
-texture = ExtResource("834")
+texture = ExtResource("843")
 texture_margin_left = 15.0
 texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_11"]
 
 [node name="Node" type="Control"]
 
 offset_right = 0
 
 offset_bottom = 0
+
+mouse_filter = 2
 
 [node name="_imgMilestone" type="TextureRect" parent="."]
 anchor_left = 0
@@ -84,7 +88,7 @@ offset_right = 270
 offset_top = -50
 offset_bottom = 50
 pivot_offset = Vector2(270.0, 50.0)
-texture = ExtResource("3081")
+texture = ExtResource("3092")
 expand_mode = 1
 mouse_filter = 2
 
@@ -98,7 +102,7 @@ offset_right = 92.5
 offset_top = -14
 offset_bottom = 14
 pivot_offset = Vector2(92.5, 14.0)
-texture = ExtResource("3082")
+texture = ExtResource("3093")
 expand_mode = 1
 mouse_filter = 2
 
@@ -145,7 +149,7 @@ offset_right = 39.5
 offset_top = -39.5
 offset_bottom = 39.5
 pivot_offset = Vector2(39.5, 39.5)
-texture = ExtResource("3079")
+texture = ExtResource("3090")
 expand_mode = 1
 mouse_filter = 2
 
@@ -159,6 +163,9 @@ offset_right = 74.039
 offset_top = -18
 offset_bottom = 18
 pivot_offset = Vector2(74.039, 18.0)
+metadata/ck_text = true
+metadata/ck_fit = "ellipsis"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -166,6 +173,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_2")
 mouse_filter = 2
+metadata/user_data = "ellipsis,EmptyString"
 
 [node name="_txtUserTitle" type="Label" parent="_imgMilestone"]
 anchor_left = 0.46
@@ -177,6 +185,9 @@ offset_right = 69.9351
 offset_top = -18
 offset_bottom = 18
 pivot_offset = Vector2(69.9351, 18.0)
+metadata/ck_text = true
+metadata/ck_fit = "ellipsis"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -184,6 +195,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
+metadata/user_data = "ellipsis,EmptyString"
 
 [node name="_txtRank" type="Label" parent="_imgMilestone"]
 anchor_left = 0
@@ -213,7 +225,7 @@ offset_right = 29.9658
 offset_top = -10
 offset_bottom = 10
 pivot_offset = Vector2(9.0, 10.0)
-texture = ExtResource("3080")
+texture = ExtResource("3091")
 expand_mode = 1
 mouse_filter = 2
 
@@ -263,6 +275,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_6")
 mouse_filter = 2
+metadata/user_data = "localize"
 
 [node name="_btnInfo" type="Button" parent="_imgMilestone/_layoutNone"]
 anchor_left = 0
@@ -278,4 +291,5 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_7")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_8")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_9")
 theme_override_styles/hover = SubResource("StyleBoxTexture_10")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_11")
 mouse_filter = 0

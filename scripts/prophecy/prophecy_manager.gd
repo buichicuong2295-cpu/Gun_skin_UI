@@ -8,7 +8,8 @@
 ## (notifyFreemodeSessionEnded -> hasSessionEndOfferReady / showSessionEndOfferPopup), the SHOP_OFFER payment
 ## (beginOfferPayment -> ShopModule: onOfferPaymentSuccess -> claim). The network also routes the offer packets of
 ## the other placements (EndlessBossManager / NocIndexManager, when they have the offer API).
-## TODO: EventCycleHintRefreshManager (wait for the next cycle: the icon only hides when the event ends).
+## The icon's countdown end with a server next-cycle hint (nextCycleReadyAt): EventCycleHintRefreshManager asks the
+## info again at that time (icon touch locked meanwhile), also on lobby enter (refreshCycleHintIfNeeded).
 class_name ProphecyManager
 extends RootEventManager
 
@@ -56,6 +57,7 @@ func getView() -> Node: return getPopup()
 
 
 func clearLogin() -> void:
+	EventCycleHintRefreshManager.getInstance().reset(EventConstant.EVENT_ID.PROPHECY)
 	getData().clearLogin()
 	_loadedTheme = getData().getTheme()
 	_offer = null
@@ -80,7 +82,14 @@ func onInfoResponse(response: Dictionary) -> void:
 	var icon = getIcon()
 	if not themeChanged and icon:
 		icon.refreshReddot()
-	_refreshFeatureMenuForCurrentTheme()
+	# a response of a next-cycle wait: the hint manager retries or refreshes the UI itself
+	var hintRefreshManager := EventCycleHintRefreshManager.getInstance()
+	if not hintRefreshManager.onInfoUpdated(EventConstant.EVENT_ID.PROPHECY, getData()):
+		_refreshFeatureMenuForCurrentTheme()
+	# (no unlock while the manager still retries a stale response)
+	icon = getIcon()
+	if not hintRefreshManager.isPending(EventConstant.EVENT_ID.PROPHECY) and icon and icon.has_method(&"unlockNextCycleWait"):
+		icon.unlockNextCycleWait()
 
 
 func _refreshFeatureMenuForCurrentTheme() -> void:
@@ -308,6 +317,26 @@ func requestPayGem() -> void:
 
 func requestInfo() -> void:
 	_network.sendInfoRequest()
+
+
+## the lobby is built again after the event ended (no icon yet: the local data expired): start the next-cycle wait
+## from the server hint. true = waiting / retrying for the next cycle
+func refreshCycleHintIfNeeded(icon = null) -> bool:
+	var handled := EventCycleHintRefreshManager.getInstance().handleExpired(EventConstant.EVENT_ID.PROPHECY, getData(),
+		requestInfo, _refreshFeatureMenuForCurrentTheme)
+	if icon == null:
+		icon = getIcon()
+	if handled and is_instance_valid(icon) and icon.has_method(&"lockNextCycleWait"):
+		icon.lockNextCycleWait()
+	return handled
+
+
+## the icon's countdown ended (timerBehavior expired callback): wait for the next cycle, else the feature menu
+## drops the icon
+func onIconExpired(icon) -> void:
+	if refreshCycleHintIfNeeded(icon):
+		return
+	EventManager.getInstance().refreshFeatureMenu()
 
 
 func requestRoll(rollId: int) -> void:

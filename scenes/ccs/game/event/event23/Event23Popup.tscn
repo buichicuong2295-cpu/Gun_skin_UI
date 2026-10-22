@@ -1,19 +1,19 @@
-[gd_scene load_steps=29 format=3]
+[gd_scene load_steps=30 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_close.png.tres" id="107"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/Button_Square_Green.png.tres" id="737"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event23-0/event13_popup.png.tres" id="1165"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event23-0/event13_ribbon.png.tres" id="1166"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-2-vn/title_event13.png.tres" id="1167"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/ui_bar_purple.png.tres" id="1168"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event23-0/event13_bottom_base.png.tres" id="1169"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event23-0/event13_milestone_bg_progress.png.tres" id="1170"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event23-0/event13_milestone_progress.png.tres" id="1171"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event23-0/event13_token.png.tres" id="1172"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/arrow_02.png.tres" id="1173"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/callout_02.png.tres" id="1174"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/Button_Square_Green.png.tres" id="747"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event23-0/event13_popup.png.tres" id="1174"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event23-0/event13_ribbon.png.tres" id="1175"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-2-vn/title_event13.png.tres" id="1176"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/ui_bar_purple.png.tres" id="1177"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event23-0/event13_bottom_base.png.tres" id="1178"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event23-0/event13_milestone_bg_progress.png.tres" id="1179"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event23-0/event13_milestone_progress.png.tres" id="1180"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event23-0/event13_token.png.tres" id="1181"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/arrow_02.png.tres" id="1182"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/callout_02.png.tres" id="1183"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1"]
 texture = ExtResource("107")
@@ -43,14 +43,16 @@ texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
-[sub_resource type="LabelSettings" id="LabelSettings_5"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_6"]
 font = ExtResource("9")
 font_size = 50
 font_color = Color(0.40784, 0.84314, 0.37647, 1)
 outline_size = 12
 outline_color = Color(0, 0, 0, 1)
 
-[sub_resource type="LabelSettings" id="LabelSettings_6"]
+[sub_resource type="LabelSettings" id="LabelSettings_7"]
 font = ExtResource("9")
 font_size = 20
 outline_size = 1
@@ -59,7 +61,7 @@ shadow_size = 1
 shadow_color = Color(0, 0, 0, 1)
 shadow_offset = Vector2(0.0, 1.0)
 
-[sub_resource type="LabelSettings" id="LabelSettings_7"]
+[sub_resource type="LabelSettings" id="LabelSettings_8"]
 font = ExtResource("2")
 font_size = 25
 font_color = Color(0.023529, 0.34902, 0, 1)
@@ -67,7 +69,7 @@ shadow_size = 1
 shadow_color = Color(0.40784, 0.84314, 0.37647, 1)
 shadow_offset = Vector2(0.0, 1.0)
 
-[sub_resource type="LabelSettings" id="LabelSettings_8"]
+[sub_resource type="LabelSettings" id="LabelSettings_9"]
 font = ExtResource("9")
 font_size = 20
 outline_size = 1
@@ -76,40 +78,40 @@ shadow_size = 1
 shadow_color = Color(0, 0, 0, 1)
 shadow_offset = Vector2(0.0, 1.0)
 
-[sub_resource type="LabelSettings" id="LabelSettings_9"]
+[sub_resource type="LabelSettings" id="LabelSettings_10"]
 font = ExtResource("9")
 font_size = 25
 font_color = Color(0.18431, 0.18824, 0.36471, 1)
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_10"]
-texture = ExtResource("737")
-texture_margin_left = 15.0
-texture_margin_right = 15.0
-texture_margin_top = 11.0
-texture_margin_bottom = 11.0
-
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_11"]
-texture = ExtResource("737")
+texture = ExtResource("747")
 texture_margin_left = 15.0
 texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_12"]
-texture = ExtResource("737")
+texture = ExtResource("747")
 texture_margin_left = 15.0
 texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_13"]
-texture = ExtResource("737")
+texture = ExtResource("747")
 texture_margin_left = 15.0
 texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
-[sub_resource type="LabelSettings" id="LabelSettings_14"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_14"]
+texture = ExtResource("747")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_15"]
 font = ExtResource("2")
 font_size = 28
 font_color = Color(0, 0.26275, 0, 1)
@@ -129,7 +131,7 @@ offset_right = 282
 offset_top = -425
 offset_bottom = 425
 pivot_offset = Vector2(282.0, 425.0)
-texture = ExtResource("1165")
+texture = ExtResource("1174")
 patch_margin_left = 169
 patch_margin_right = 150
 patch_margin_top = 95
@@ -146,7 +148,7 @@ offset_right = 306.5
 offset_top = -75
 offset_bottom = 75
 pivot_offset = Vector2(306.5, 75.0)
-texture = ExtResource("1166")
+texture = ExtResource("1175")
 expand_mode = 1
 mouse_filter = 2
 
@@ -160,7 +162,7 @@ offset_right = 188.5
 offset_top = -42.5
 offset_bottom = 42.5
 pivot_offset = Vector2(188.5, 42.5)
-texture = ExtResource("1167")
+texture = ExtResource("1176")
 expand_mode = 1
 mouse_filter = 2
 
@@ -178,6 +180,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_1")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_2")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_3")
 theme_override_styles/hover = SubResource("StyleBoxTexture_4")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_5")
 mouse_filter = 0
 
 [node name="_listViewMilestone" type="Control" parent="_imgPopup"]
@@ -202,7 +205,7 @@ offset_right = 551.36
 offset_top = -232
 offset_bottom = -216
 pivot_offset = Vector2(268.36, 8.0)
-texture = ExtResource("1168")
+texture = ExtResource("1177")
 patch_margin_left = 19
 patch_margin_right = 19
 patch_margin_top = 5
@@ -231,7 +234,7 @@ offset_right = 270
 offset_top = -140.013
 offset_bottom = -23.65
 pivot_offset = Vector2(270.0, 116.3634)
-texture = ExtResource("1169")
+texture = ExtResource("1178")
 expand_mode = 1
 mouse_filter = 2
 
@@ -245,7 +248,7 @@ offset_right = 401.859
 offset_top = -13.5
 offset_bottom = 13.5
 pivot_offset = Vector2(0.0, 13.5)
-texture = ExtResource("1170")
+texture = ExtResource("1179")
 expand_mode = 1
 mouse_filter = 2
 
@@ -259,7 +262,7 @@ offset_right = 384
 offset_top = -9.5
 offset_bottom = 9.5
 pivot_offset = Vector2(0.0, 9.5)
-texture_progress = ExtResource("1171")
+texture_progress = ExtResource("1180")
 min_value = 0
 max_value = 100
 value = 0.0
@@ -276,7 +279,7 @@ offset_right = 26
 offset_top = -33
 offset_bottom = 33
 pivot_offset = Vector2(26.0, 33.0)
-texture = ExtResource("1172")
+texture = ExtResource("1181")
 expand_mode = 1
 mouse_filter = 2
 
@@ -293,7 +296,7 @@ pivot_offset = Vector2(47.5, 39.0)
 text = "MAX"
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_5")
+label_settings = SubResource("LabelSettings_6")
 mouse_filter = 2
 visible = false
 
@@ -323,7 +326,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_6")
+label_settings = SubResource("LabelSettings_7")
 mouse_filter = 2
 
 [node name="_imgArrowClaim" type="TextureRect" parent="_imgPopup/_imgBaseBottom"]
@@ -336,7 +339,7 @@ offset_right = 82
 offset_top = -34.5
 offset_bottom = 34.5
 pivot_offset = Vector2(0.0, 34.5)
-texture = ExtResource("1173")
+texture = ExtResource("1182")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.8, 0.8)
@@ -356,7 +359,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_7")
+label_settings = SubResource("LabelSettings_8")
 mouse_filter = 2
 
 [node name="_nodeHintAp" type="Control" parent="_imgPopup/_imgBaseBottom"]
@@ -380,7 +383,7 @@ offset_right = 90
 offset_top = -0
 offset_bottom = 100
 pivot_offset = Vector2(90.0, 0.0)
-texture = ExtResource("1174")
+texture = ExtResource("1183")
 expand_mode = 1
 mouse_filter = 2
 
@@ -395,11 +398,15 @@ offset_top = 43.0685
 offset_bottom = 73.0685
 pivot_offset = Vector2(90.0, 15.0)
 text = "Cần thêm:"
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 clip_text = true
 grow_horizontal = 0
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_8")
+label_settings = SubResource("LabelSettings_9")
 mouse_filter = 2
+metadata/user_data = "fitSingleLine"
 
 [node name="_txtAP" type="Label" parent="_imgPopup/_imgBaseBottom/_nodeHintAp"]
 anchor_left = 0
@@ -416,7 +423,7 @@ horizontal_alignment = 1
 clip_text = true
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_9")
+label_settings = SubResource("LabelSettings_10")
 mouse_filter = 2
 scale = Vector2(1.0501, 1)
 
@@ -430,7 +437,7 @@ offset_right = 79.6285
 offset_top = 42.3702
 offset_bottom = 75.3702
 pivot_offset = Vector2(13.0, 16.5)
-texture = ExtResource("1172")
+texture = ExtResource("1181")
 expand_mode = 1
 mouse_filter = 2
 
@@ -444,10 +451,11 @@ offset_right = 79.6583
 offset_top = -0.5001
 offset_bottom = 59.4999
 pivot_offset = Vector2(79.65835, 30.0)
-theme_override_styles/normal = SubResource("StyleBoxTexture_10")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_11")
-theme_override_styles/disabled = SubResource("StyleBoxTexture_12")
-theme_override_styles/hover = SubResource("StyleBoxTexture_13")
+theme_override_styles/normal = SubResource("StyleBoxTexture_11")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_12")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_13")
+theme_override_styles/hover = SubResource("StyleBoxTexture_14")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_5")
 mouse_filter = 0
 
 [node name="_txtClaimAll" type="Label" parent="_imgPopup/_btnClaimAll"]
@@ -461,10 +469,15 @@ offset_top = -21.7361
 offset_bottom = 21.7361
 pivot_offset = Vector2(77.98535, 21.73615)
 text = "Nhận hết"
+metadata/ck_text = true
+metadata/ck_fit = "multiple"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
+autowrap_mode = 3
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_14")
+label_settings = SubResource("LabelSettings_15")
 mouse_filter = 2
+metadata/user_data = "fitMultipleLine"

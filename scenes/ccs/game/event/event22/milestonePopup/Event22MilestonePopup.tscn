@@ -1,14 +1,14 @@
-[gd_scene load_steps=18 format=3]
+[gd_scene load_steps=19 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_close.png.tres" id="20"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event22/event22_milestone_2.png.tres" id="1075"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event22/event22_milestone_3.png.tres" id="1079"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event22/event22_bigreward_bar.png.tres" id="1122"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event22/event22_milistone_number.png.tres" id="1125"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event22/event22_popup_BG.png.tres" id="1127"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event22/event22_shadow.png.tres" id="1128"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/event/event22/milestonePopup/Event22MilestoneFinalWidget.tscn" id="1129"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event22/event22_milestone_2.png.tres" id="1084"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event22/event22_milestone_3.png.tres" id="1088"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event22/event22_bigreward_bar.png.tres" id="1131"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event22/event22_milistone_number.png.tres" id="1134"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event22/event22_popup_BG.png.tres" id="1136"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event22/event22_shadow.png.tres" id="1137"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/event/event22/milestonePopup/Event22MilestoneFinalWidget.tscn" id="1138"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(0, 0, 0, 0.23137)
@@ -53,6 +53,8 @@ texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_9"]
+
 [node name="Layer" type="Control"]
 offset_right = 640
 offset_bottom = 1136
@@ -68,7 +70,7 @@ offset_right = 216.99
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(216.99, 0.0)
-texture = ExtResource("1127")
+texture = ExtResource("1136")
 expand_mode = 1
 mouse_filter = 2
 
@@ -126,7 +128,7 @@ offset_right = 97.0809
 offset_top = -21.5
 offset_bottom = 21.5
 pivot_offset = Vector2(0.0, 21.5)
-texture = ExtResource("1125")
+texture = ExtResource("1134")
 expand_mode = 1
 mouse_filter = 2
 
@@ -158,7 +160,7 @@ offset_right = 23
 offset_top = -1000
 offset_bottom = -0
 pivot_offset = Vector2(23.0, 1000.0)
-texture = ExtResource("1075")
+texture = ExtResource("1084")
 patch_margin_left = 11
 patch_margin_right = 11
 patch_margin_top = 48
@@ -175,7 +177,7 @@ offset_right = 19
 offset_top = -124.941
 offset_bottom = -4
 pivot_offset = Vector2(19.0, 120.9414)
-texture = ExtResource("1079")
+texture = ExtResource("1088")
 patch_margin_left = 11
 patch_margin_right = 12
 patch_margin_top = 73
@@ -205,7 +207,7 @@ offset_right = 248
 offset_top = -320
 offset_bottom = -0
 pivot_offset = Vector2(248.0, 320.0)
-texture = ExtResource("1122")
+texture = ExtResource("1131")
 expand_mode = 1
 mouse_filter = 2
 
@@ -219,11 +221,11 @@ offset_right = 252.5
 offset_top = -0
 offset_bottom = 68
 pivot_offset = Vector2(252.5, 0.0)
-texture = ExtResource("1128")
+texture = ExtResource("1137")
 expand_mode = 1
 mouse_filter = 2
 
-[node name="_finalMilestone" parent="_layout/_imgBgrTop" instance=ExtResource("1129")]
+[node name="_finalMilestone" parent="_layout/_imgBgrTop" instance=ExtResource("1138")]
 anchor_left = 0.5
 anchor_right = 0.5
 anchor_top = 1
@@ -248,4 +250,5 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_5")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_6")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_7")
 theme_override_styles/hover = SubResource("StyleBoxTexture_8")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_9")
 mouse_filter = 0

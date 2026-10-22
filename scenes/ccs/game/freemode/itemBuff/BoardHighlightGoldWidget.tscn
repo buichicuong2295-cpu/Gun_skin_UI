@@ -1,7 +1,7 @@
 [gd_scene load_steps=9 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/freemode/frames/board-1/glow_light_yellow.png.tres" id="1915"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/freemode/frames/board-1/glow_light_yellow.png.tres" id="1924"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -68,6 +68,8 @@ offset_right = 0
 
 offset_bottom = 0
 
+mouse_filter = 2
+
 [node name="_layoutRoot" type="Panel" parent="."]
 anchor_left = 0
 anchor_right = 0
@@ -116,13 +118,13 @@ mouse_filter = 2
 
 [node name="glow_1" type="Sprite2D" parent="_layoutRoot/_node/_glow"]
 position = Vector2(0, 5)
-texture = ExtResource("1915")
+texture = ExtResource("1924")
 modulate = Color(1, 0.86275, 0.019608, 0.3098)
 scale = Vector2(0.5501, 0.08)
 
 [node name="glow_2" type="Sprite2D" parent="_layoutRoot/_node/_glow"]
 position = Vector2(0, 3)
-texture = ExtResource("1915")
+texture = ExtResource("1924")
 modulate = Color(1, 0.86275, 0.019608, 0.58824)
 scale = Vector2(0.53, 0.07)
 

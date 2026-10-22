@@ -21,8 +21,15 @@ const ID_LION_BULLET := 9999
 const CHAIR := {"BOTTOM_LEFT": 0, "TOP_LEFT": 1, "TOP_RIGHT": 2, "BOTTOM_RIGHT": 3}
 ## RoomScene.BASE_ATTACK_SPEED
 const BASE_ATTACK_SPEED := 0.222
-## cc.winSize of the room (logic space)
-const WIN_SIZE := Vector2(640, 1136)
+## cc.winSize of the room (logic space): the visible screen, as in the JS (main.js FIXED_WIDTH / FIXED_HEIGHT: 640 wide
+## with a taller height on tall phones, 1136 high with a wider width on tablets; imageInGame fills it). Headless runs
+## (a 64x64 window, no screen) keep the design size.
+static var WIN_SIZE: Vector2:
+	get:
+		var tree := Engine.get_main_loop() as SceneTree
+		if tree == null or tree.root == null or DisplayServer.get_name() == "headless":
+			return BaseNode.DESIGN_SIZE
+		return tree.root.get_visible_rect().size
 
 
 static func getGunImageResById(id: int) -> String:

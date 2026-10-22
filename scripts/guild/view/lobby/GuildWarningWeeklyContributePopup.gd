@@ -19,7 +19,6 @@ static func create() -> GuildWarningWeeklyContributePopup:
 func _init() -> void:
 	super()
 	syncAllChild(Ccs.GuildWarningWeeklyContributePopup)
-	GuildLobbyUtils.applyTextures(self, "GuildWarningWeeklyContributePopup")
 	_behavior = GuildWeeklyContributeBehavior.new(self)
 	_initPopup()
 	(ui("_imgPopup") as Control).mouse_filter = Control.MOUSE_FILTER_STOP

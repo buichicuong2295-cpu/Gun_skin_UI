@@ -22,7 +22,6 @@ var _pnl: Control = null
 static func create() -> GuildLeagueDetailUserTab:
 	var t := GuildLeagueDetailUserTab.new()
 	t.syncAllChild(Ccs.GuildLeagueDetailUserTab)
-	GuildLeagueUi.loadMissingTextures(t, {"_imgBackgroundGuildInfo": "guild-league/Slot_Guild_Info.png"})
 	t._initTab()
 	return t
 

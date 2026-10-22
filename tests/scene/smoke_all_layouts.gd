@@ -180,14 +180,18 @@ func _present(n, holder: Control, probe: Node, after: Callable = Callable()) -> 
 	await get_tree().create_timer(0.4).timeout
 	if probe:
 		probe.scan()
+	var nm := ""
+	if is_instance_valid(n):
+		var sc = n.get_script()
+		nm = sc.get_global_name() if sc and sc.get_global_name() != "" else str(n.name)
 	var shots := OS.get_environment("SMOKE_SHOTS")
 	if shots != "" and is_instance_valid(n):
 		# a picture of the view for the rendered comparison with the JS build (tools: jsref capture), 1.5 s after show
 		await get_tree().create_timer(1.1).timeout
 		await RenderingServer.frame_post_draw
-		var sc = n.get_script()
-		var nm: String = sc.get_global_name() if sc and sc.get_global_name() != "" else str(n.name)
 		get_viewport().get_texture().get_image().save_png(shots.path_join(nm + ".png"))
+	if probe and probe.has_method("offscreen") and is_instance_valid(n):
+		probe.offscreen(n, nm)  # the screen-shape check, once the view has settled
 	if is_instance_valid(n):
 		n.queue_free()
 	await get_tree().process_frame

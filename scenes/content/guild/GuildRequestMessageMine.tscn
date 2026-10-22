@@ -1,13 +1,13 @@
 [gd_scene load_steps=16 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/guild_chat_box.png.tres" id="1964"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_online.png.tres" id="1965"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/gui_icon_leader.png.tres" id="1966"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild_progress_bar_1.png.tres" id="2018"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild_progress_bar_2.png.tres" id="2019"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/guild_icon_gift.png.tres" id="2020"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/daily_receive_logo.png.tres" id="2021"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/guild_chat_box.png.tres" id="1973"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_online.png.tres" id="1974"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/gui_icon_leader.png.tres" id="1975"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild_progress_bar_1.png.tres" id="2028"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild_progress_bar_2.png.tres" id="2029"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/guild_icon_gift.png.tres" id="2030"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/daily_receive_logo.png.tres" id="2031"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -49,6 +49,8 @@ offset_right = 0
 
 offset_bottom = 0
 
+mouse_filter = 2
+
 [node name="_pnl" type="Panel" parent="."]
 anchor_left = 0
 anchor_right = 0
@@ -72,7 +74,7 @@ offset_right = 276
 offset_top = -87
 offset_bottom = 87
 pivot_offset = Vector2(276.0, 87.0)
-texture = ExtResource("1964")
+texture = ExtResource("1973")
 expand_mode = 1
 mouse_filter = 2
 
@@ -137,7 +139,7 @@ offset_right = 137
 offset_top = -10.5
 offset_bottom = 10.5
 pivot_offset = Vector2(137.0, 10.5)
-texture = ExtResource("2018")
+texture = ExtResource("2028")
 expand_mode = 1
 mouse_filter = 2
 
@@ -151,7 +153,7 @@ offset_right = 136
 offset_top = -9.5
 offset_bottom = 9.5
 pivot_offset = Vector2(136.0, 9.5)
-texture_progress = ExtResource("2019")
+texture_progress = ExtResource("2029")
 min_value = 0
 max_value = 100
 value = 0.0
@@ -168,7 +170,7 @@ offset_right = 38.5
 offset_top = -36
 offset_bottom = 36
 pivot_offset = Vector2(38.5, 36.0)
-texture = ExtResource("2020")
+texture = ExtResource("2030")
 expand_mode = 1
 mouse_filter = 2
 
@@ -213,7 +215,7 @@ offset_right = 75.3111
 offset_top = -75.1449
 offset_bottom = -44.1449
 pivot_offset = Vector2(14.5, 15.5)
-texture = ExtResource("1965")
+texture = ExtResource("1974")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.7, 0.7)
@@ -228,7 +230,7 @@ offset_right = 29.3809
 offset_top = -79.5581
 offset_bottom = -47.5581
 pivot_offset = Vector2(17.5, 16.0)
-texture = ExtResource("1966")
+texture = ExtResource("1975")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.85, 0.85)
@@ -272,7 +274,7 @@ offset_right = 276
 offset_top = -87
 offset_bottom = 87
 pivot_offset = Vector2(276.0, 87.0)
-texture = ExtResource("1964")
+texture = ExtResource("1973")
 expand_mode = 1
 modulate = Color(0, 0, 0, 0.2)
 mouse_filter = 2
@@ -287,7 +289,7 @@ offset_right = 495.565
 offset_top = -109.096
 offset_bottom = -60.0964
 pivot_offset = Vector2(41.5, 24.5)
-texture = ExtResource("2021")
+texture = ExtResource("2031")
 expand_mode = 1
 mouse_filter = 2
 visible = false

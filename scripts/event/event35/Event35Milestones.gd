@@ -47,7 +47,7 @@ static func _pulse(label: Control, index: int, generation: int, owner: Object, o
 
 
 static func _killPulse(label: Node) -> void:
-	var t = label.get_meta(&"_pulseTween", null)
+	var t = (label.get_meta(&"_pulseTween") if label.has_meta(&"_pulseTween") else null)
 	if t and t.is_valid():
 		t.kill()
 

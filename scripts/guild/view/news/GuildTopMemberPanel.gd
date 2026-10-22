@@ -21,7 +21,6 @@ func _initCCS() -> void:
 	_layoutUsers = ui("_layoutUsers")
 	_txtTitle = ui("_txtTitle")
 	_txtNote = ui("_txtNote")
-	GuildMessageMilestone.restoreCcsTexture(ui("_imgMilestone"), "guild-news/popup.png")
 
 
 func _initData() -> void:

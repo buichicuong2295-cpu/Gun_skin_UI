@@ -5,12 +5,17 @@ hundreds of places), so the JSON is the input:
 
     res/content/<x>.json, res_<mk>/content/<x>.json  -> scenes/content/<x>.tscn   (resource.js "content/<x>.json")
     tools/ccs/ccs/export/<rel>.json                   -> scenes/ccs/<rel>.tscn      (_ccs.* classes, ccs-parser input)
+    tools/studiox/<folder>/<x>.json                   -> scenes/ccs/game/<folder>/<x>.tscn  (StudioX layouts: the
+                                                         ccs-parser inputConfig.json entries with root tools/studiox;
+                                                         they win over a stale export JSON / .csd of the same name)
     ProjectNode targets that were never published    -> scenes/ccs/<rel>.tscn      from tools/ccs/ccs/cocosstudio/<rel>.csd
 
 Sprite frames resolve through the runtime plists (-> assets/**/frames/*.tres from build_assets.py); loose images and
 fonts resolve by file name to their mirrored copy under assets/ (market first, then common).
 
-Usage: python tools/pipeline/build_ui.py [--client ../client_master] [--market vn]
+Usage: python tools/pipeline/build_ui.py [--client ../client_master] [--market vn] [--only game/cheat/ui]
+  --only <text>: convert only the layouts whose output path contains <text> (scripts/core/ccs.gd is still written
+  from the whole job list), e.g. after a StudioX folder changed
 """
 
 import argparse
@@ -24,6 +29,7 @@ sys.path.insert(0, str(ROOT / "tools/csd2tscn"))
 from csd2tscn import convert_file  # noqa: E402
 from plist_parser import SpriteSheetLookup  # noqa: E402
 from resources import ResourceRegistry  # noqa: E402
+from parser import is_studiox, normalize_studiox  # noqa: E402
 
 LOOSE_EXT = {".png", ".jpg", ".ttf", ".fnt", ".otf"}
 
@@ -63,10 +69,34 @@ def project_node_paths(p: Path) -> set[str]:
             walk(c)
 
     if p.suffix == ".json":
-        walk(json.loads(p.read_text(encoding="utf-8-sig"))["Content"]["Content"]["ObjectData"])
+        data = json.loads(p.read_text(encoding="utf-8-sig"))
+        if is_studiox(data):
+            normalize_studiox(data)  # ProjectNode paths get their "game/" prefix back
+        walk(data["Content"]["Content"]["ObjectData"])
     else:
         import re
         out.update(m.replace("\\", "/") for m in re.findall(r'<FileData Type="Normal" Path="([^"]+\.csd)"', p.read_text(encoding="utf-8")))
+    return out
+
+
+def studiox_layouts(client: Path) -> list[tuple[Path, Path]]:
+    """(StudioX json, scenes/ccs/game/<folder>/<name>.tscn) for the ccs-parser input folders rooted in tools/studiox
+    (Parser.parseClasses reads the folder's own files, not sub-folders)."""
+    cfg = client / "tools/ccs-parser/inputConfig.json"
+    if not cfg.exists():
+        return []
+    out = []
+    for e in json.loads(cfg.read_text(encoding="utf-8")).get("inputSubFolders", []):
+        if not isinstance(e, dict) or e.get("ext") != ".json" or not e.get("root"):
+            continue
+        folder = client / e["root"] / e["folder"]
+        for p in sorted(folder.glob("*.json")) if folder.is_dir() else []:
+            try:
+                data = json.loads(p.read_text(encoding="utf-8-sig"))
+            except Exception:
+                continue
+            if is_studiox(data):
+                out.append((p, ROOT / "scenes/ccs/game" / e["folder"] / (p.stem + ".tscn")))
     return out
 
 
@@ -74,6 +104,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--client", type=Path, default=ROOT.parent / "client_master")
     ap.add_argument("--market", default="vn")
+    ap.add_argument("--only", default="", help="convert only outputs whose path contains this text")
     args = ap.parse_args()
     client = args.client.resolve()
     ccs = client / "tools/ccs/ccs"
@@ -110,6 +141,11 @@ def main() -> int:
         if is_layout_json(p):
             jobs[ROOT / "scenes/ccs" / p.relative_to(export).with_suffix(".tscn")] = p
 
+    # StudioX layouts (ccs-parser inputConfig.json: {"folder": ..., "root": "tools/studiox", "ext": ".json"}): the client's
+    # _ccs classes are generated from them, so they replace the export JSON / .csd those layouts were moved from
+    for p in studiox_layouts(client):
+        jobs[p[1]] = p[0]
+
     # _ccs.* classes whose export JSON is not in the repo (ccs-parser ran on the dev machine): use the .csd source.
     # tools/pipeline notes: ~118 of them differ slightly from the generated src/game/_ccs/*.js -> check per screen.
     cocos = ccs / "cocosstudio"
@@ -142,6 +178,8 @@ def main() -> int:
 
     ok = failed = 0
     for out, src in sorted(jobs.items()):
+        if args.only and args.only not in out.relative_to(ROOT).as_posix():
+            continue
         try:
             convert_file(src, out, registry)
             ok += 1

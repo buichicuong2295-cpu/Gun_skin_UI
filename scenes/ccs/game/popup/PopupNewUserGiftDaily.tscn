@@ -1,11 +1,11 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=15 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_orange.png.tres" id="106"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/login/common_title_bgr.png.tres" id="835"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/popup_02.png" id="1932"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/event07Token.png.tres" id="2825"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/login/common_title_bgr.png.tres" id="844"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/popup_02.png" id="1941"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/event07Token.png.tres" id="2836"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
 font = ExtResource("2")
@@ -40,12 +40,14 @@ texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
-[sub_resource type="LabelSettings" id="LabelSettings_6"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_7"]
 font = ExtResource("2")
 font_size = 30
 font_color = Color(0.41961, 0.16078, 0.031373, 1)
 
-[sub_resource type="LabelSettings" id="LabelSettings_7"]
+[sub_resource type="LabelSettings" id="LabelSettings_8"]
 font = ExtResource("9")
 font_size = 30
 font_color = Color(0.41961, 0.16078, 0.031373, 1)
@@ -65,7 +67,7 @@ offset_right = 292.5
 offset_top = -275
 offset_bottom = 275
 pivot_offset = Vector2(292.5, 275.0)
-texture = ExtResource("1932")
+texture = ExtResource("1941")
 patch_margin_left = 193
 patch_margin_right = 193
 patch_margin_top = 183
@@ -82,7 +84,7 @@ offset_right = 284.5
 offset_top = -124
 offset_bottom = 124
 pivot_offset = Vector2(284.5, 124.0)
-texture = ExtResource("835")
+texture = ExtResource("844")
 expand_mode = 1
 mouse_filter = 2
 
@@ -132,6 +134,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_2")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_3")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_4")
 theme_override_styles/hover = SubResource("StyleBoxTexture_5")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_6")
 mouse_filter = 0
 
 [node name="_txtOk" type="Label" parent="_imgPannel/_btnOk"]
@@ -147,7 +150,7 @@ pivot_offset = Vector2(46.0, 21.0)
 text = "Đồng ý"
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_6")
+label_settings = SubResource("LabelSettings_7")
 mouse_filter = 2
 
 [node name="_imgItem" type="TextureRect" parent="_imgPannel"]
@@ -160,7 +163,7 @@ offset_right = 50
 offset_top = -50
 offset_bottom = 50
 pivot_offset = Vector2(50.0, 50.0)
-texture = ExtResource("2825")
+texture = ExtResource("2836")
 expand_mode = 1
 mouse_filter = 2
 
@@ -179,5 +182,5 @@ horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_7")
+label_settings = SubResource("LabelSettings_8")
 mouse_filter = 2

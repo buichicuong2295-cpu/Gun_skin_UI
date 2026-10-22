@@ -2,8 +2,8 @@
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/common_reddot.png.tres" id="336"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss-ranking/rank_tab_selected.png.tres" id="738"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss-ranking/rank_tab_normal.png.tres" id="739"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss-ranking/rank_tab_selected.png.tres" id="748"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss-ranking/rank_tab_normal.png.tres" id="749"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -28,6 +28,8 @@ offset_right = 0
 
 offset_bottom = 0
 
+mouse_filter = 2
+
 [node name="_layoutRoot" type="Panel" parent="."]
 anchor_left = 0
 anchor_right = 0
@@ -51,7 +53,7 @@ offset_right = 126
 offset_top = -34.5
 offset_bottom = 34.5
 pivot_offset = Vector2(126.0, 34.5)
-texture = ExtResource("738")
+texture = ExtResource("748")
 expand_mode = 1
 mouse_filter = 2
 visible = false
@@ -66,7 +68,7 @@ offset_right = 126
 offset_top = -34.5
 offset_bottom = 34.5
 pivot_offset = Vector2(126.0, 34.5)
-texture = ExtResource("739")
+texture = ExtResource("749")
 expand_mode = 1
 mouse_filter = 2
 
@@ -81,12 +83,16 @@ offset_top = -20.5533
 offset_bottom = 20.4467
 pivot_offset = Vector2(0.0, 20.553300000000004)
 text = "Trang bị"
+metadata/ck_text = true
+metadata/ck_fit = "width:185"
+metadata/ck_custom_size = true
 vertical_alignment = 1
 clip_text = true
 grow_horizontal = 1
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_2")
 mouse_filter = 2
+metadata/user_data = "fitTextWidth:185"
 
 [node name="_imgIcon" type="TextureRect" parent="_layoutRoot"]
 anchor_left = 0.1523
@@ -112,6 +118,9 @@ offset_top = -20.5
 offset_bottom = 20.5
 pivot_offset = Vector2(47.5, 20.5)
 text = "Trang bị"
+metadata/ck_text = true
+metadata/ck_fit = "width:185"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -120,6 +129,7 @@ grow_vertical = 2
 label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
 visible = false
+metadata/user_data = "fitTextWidth:185"
 
 [node name="_imgRedDot" type="TextureRect" parent="_layoutRoot"]
 anchor_left = 0.2257

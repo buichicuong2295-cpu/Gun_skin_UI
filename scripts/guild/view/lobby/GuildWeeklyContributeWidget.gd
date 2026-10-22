@@ -26,7 +26,6 @@ static func adoptFrom(placeholder: Control) -> GuildWeeklyContributeWidget:
 
 
 func _init_() -> void:
-	GuildLobbyUtils.applyTextures(self, "GuildWeeklyContributeWidget")
 	_behavior = GuildWeeklyContributeBehavior.new(self)
 	_localize()
 	if is_inside_tree():

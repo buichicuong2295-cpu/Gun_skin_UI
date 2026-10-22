@@ -4,7 +4,7 @@
 ## "finished" + continue once the table ended; a pending reward is claimed then shown (rewards popup). Embedded in the
 ## ranking-common hub (_rankingCommonEmbedded): no show effect, the active ranking tab auto selected on the table
 ## responses until the user picks one.
-## TODO(GĐ6): btnTool / EndlessBossRankingCheat (dev servers only)
+## btnTool (non-live only) opens EndlessBossRankingCheat over the layout.
 class_name EndlessBossRankingPopup
 extends EndlessBossTab
 
@@ -49,7 +49,8 @@ func _initPopup() -> void:
 	_rankingEmpty = EndlessBossRankingEmpty.adoptFrom(ui("_rankingEmpty"))
 	(ui("_imgBgEmpty") as Control).visible = false
 	(ui("_txtFinished") as Label).text = Localization.text("txt_endless_boss_finished")
-	(ui("btnTool") as Control).visible = false
+	(ui("btnTool") as Control).visible = not GC.isLive()
+	GameUtils.initPressableWidget(ui("btnTool"), _onTools)
 	(ui("_layoutFinished") as Control).visible = false
 	GameUtils.initPressableWidget(ui("_imgContinue"), _onBtnContinue)
 	EventBus.addListenerToNode(self, CustomEvent.ENDLESS_BOSS_RANKING_INFO, func(_d): _onInfoResponse())
@@ -57,6 +58,12 @@ func _initPopup() -> void:
 	EventBus.addListenerToNode(self, CustomEvent.ENDLESS_BOSS_RANKING_TABLE, func(_d): _onResponseTable())
 	_initTabs()
 	visible = false
+
+
+func _onTools() -> void:
+	var popup := EndlessBossRankingCheat.create()
+	ui("_layoutPopup").add_child(popup)
+	popup.show_popup()
 
 
 func _initTabs() -> void:

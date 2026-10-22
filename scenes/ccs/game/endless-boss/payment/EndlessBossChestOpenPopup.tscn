@@ -2,9 +2,9 @@
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/endless-boss/equipment/EndlessBossGearItem.tscn" id="455"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/stat/gear_header_rarity_1.png.tres" id="489"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-payment/btn_purple.png.tres" id="625"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/endless-boss/equipment/EndlessBossGearItem.tscn" id="465"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/stat/gear_header_rarity_1.png.tres" id="499"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-payment/btn_purple.png.tres" id="635"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(0, 0, 0, 0.69804)
@@ -88,12 +88,15 @@ offset_top = -45
 offset_bottom = 45
 pivot_offset = Vector2(149.0, 45.0)
 text = "Tap to Open"
+metadata/ck_text = true
+metadata/ck_fit = "width:350"
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
+metadata/user_data = "fitTextWidth:350"
 
 [node name="_nodeTitle" type="Control" parent="_root"]
 anchor_left = 0.5
@@ -117,6 +120,7 @@ offset_top = -0
 offset_bottom = 116
 pivot_offset = Vector2(109.0, 0.0)
 text = "Vũ khí"
+metadata/ck_text = true
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_vertical = 1
@@ -134,7 +138,7 @@ offset_right = 150
 offset_top = 119
 offset_bottom = 189
 pivot_offset = Vector2(150.0, 0.0)
-texture = ExtResource("489")
+texture = ExtResource("499")
 patch_margin_left = 50
 patch_margin_right = 50
 patch_margin_top = 12
@@ -152,6 +156,7 @@ offset_top = -35
 offset_bottom = 35
 pivot_offset = Vector2(84.5, 35.0)
 text = "Bất Diệt"
+metadata/ck_text = true
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
@@ -180,7 +185,7 @@ offset_right = -30
 offset_top = -115
 offset_bottom = -30
 pivot_offset = Vector2(76.5, 42.5)
-texture = ExtResource("625")
+texture = ExtResource("635")
 expand_mode = 1
 mouse_filter = 0
 
@@ -195,12 +200,15 @@ offset_top = -26
 offset_bottom = 26
 pivot_offset = Vector2(34.5, 26.0)
 text = "Skip"
+metadata/ck_text = true
+metadata/ck_fit = "width:90"
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_6")
 mouse_filter = 2
+metadata/user_data = "fitTextWidth:90"
 
 [node name="_nodeGear" type="Control" parent="_root"]
 anchor_left = 0.5
@@ -214,7 +222,7 @@ offset_bottom = -0
 mouse_filter = 2
 scale = Vector2(2, 2)
 
-[node name="_gearWidget" parent="_root/_nodeGear" instance=ExtResource("455")]
+[node name="_gearWidget" parent="_root/_nodeGear" instance=ExtResource("465")]
 anchor_left = 0
 anchor_right = 0
 anchor_top = 1

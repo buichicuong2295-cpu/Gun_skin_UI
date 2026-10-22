@@ -29,6 +29,8 @@ offset_right = 0
 
 offset_bottom = 0
 
+mouse_filter = 2
+
 [node name="_panelContainer" type="Panel" parent="."]
 anchor_left = 0
 anchor_right = 0
@@ -103,6 +105,7 @@ grow_horizontal = 1
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_2")
 mouse_filter = 2
+metadata/user_data = "EmptyString"
 
 [node name="_imgClock" type="TextureRect" parent="_panelContainer"]
 anchor_left = 0.8409
@@ -134,6 +137,7 @@ grow_vertical = 2
 label_settings = SubResource("LabelSettings_3")
 modulate = Color(1, 1, 1, 0.49804)
 mouse_filter = 2
+metadata/user_data = "EmptyString"
 
 [node name="_txtContent" type="Label" parent="_panelContainer"]
 anchor_left = 0.0277
@@ -150,3 +154,4 @@ grow_horizontal = 1
 grow_vertical = 1
 label_settings = SubResource("LabelSettings_4")
 mouse_filter = 2
+metadata/user_data = "EmptyString"

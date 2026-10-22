@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_endless_boss_pearl.png.tres" id="453"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_endless_boss_pearl.png.tres" id="463"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -17,6 +17,8 @@ outline_color = Color(0, 0, 0, 1)
 offset_right = 0
 
 offset_bottom = 0
+
+mouse_filter = 2
 
 [node name="_layoutRoot" type="Panel" parent="."]
 anchor_left = 0
@@ -41,7 +43,7 @@ offset_right = 23.5
 offset_top = -23.5
 offset_bottom = 23.5
 pivot_offset = Vector2(23.5, 23.5)
-texture = ExtResource("453")
+texture = ExtResource("463")
 expand_mode = 1
 mouse_filter = 2
 
@@ -55,9 +57,11 @@ offset_right = 0
 offset_top = -24.5
 offset_bottom = 24.5
 pivot_offset = Vector2(34.5, 24.5)
+metadata/ck_text = true
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_2")
 mouse_filter = 2
+metadata/user_data = "EmptyString"

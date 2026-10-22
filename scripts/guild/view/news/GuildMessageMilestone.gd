@@ -195,15 +195,6 @@ static func makeText(text: String, fontSize: int) -> Label:
 	return Utility.createText(text, fontSize)
 
 
-## UIUtils.setImageTexture(node, frame) of the _ccs layout code: the converted scene lost this texture (the
-## converter hid the textureless NinePatchRect with self_modulate alpha 0)
-static func restoreCcsTexture(node: Control, frame: String) -> void:
-	if not is_instance_valid(node) or ResMgr.getTexture(frame) == null:
-		return
-	UIUtils.loadTexture(node, frame)
-	node.self_modulate = Color.WHITE
-
-
 ## the centred-at-origin root of a news widget is resized around its centre
 static func resizeCentered(root: Control, h: float) -> void:
 	var w := root.offset_right - root.offset_left

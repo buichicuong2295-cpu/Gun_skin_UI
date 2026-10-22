@@ -5,9 +5,10 @@ class_name EndlessBossUtils
 extends RefCounted
 
 const EXPECTED_DT := 1.0 / 30
-const PLAY_SCALE := 0.6
-const USE_DEBUG_CIRCLES := false
-const USE_DEBUG_PATH := false
+## static vars: the dev tool (EndlessBossHomeCheat) changes them at run time, like the JS
+static var PLAY_SCALE := 0.6
+static var USE_DEBUG_CIRCLES := false
+static var USE_DEBUG_PATH := false
 const ICON_TITLE := ["trophy_bronze.png", "trophy_silver.png", "trophy_gold.png", "trophy_plantium.png",
 	"trophy_diamond.png", "trophy_master.png"]
 const CURRENCIES := [ItemConstants.ITEM_ID.ENDLESS_BOSS_PEARL, ItemConstants.ITEM_ID.ENDLESS_BOSS_ENERGY,

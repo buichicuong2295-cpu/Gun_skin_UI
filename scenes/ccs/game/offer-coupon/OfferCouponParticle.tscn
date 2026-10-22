@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3]
 
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/offer-coupon/offer-coupon/fx/fx_glow.png.tres" id="2713"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/offer-coupon/offer-coupon/fx/fx_sparks.png.tres" id="2714"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/offer-coupon/offer-coupon/fx/fx_glow.png.tres" id="2724"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/offer-coupon/offer-coupon/fx/fx_sparks.png.tres" id="2725"]
 
 [sub_resource type="Animation" id="Anim_0"]
 resource_name = "default"
@@ -243,6 +243,8 @@ offset_right = 0
 
 offset_bottom = 0
 
+mouse_filter = 2
+
 [node name="_root" type="Control" parent="."]
 anchor_left = 0
 anchor_right = 0
@@ -256,35 +258,35 @@ mouse_filter = 2
 
 [node name="fx_glow_2" type="Sprite2D" parent="_root"]
 position = Vector2(-6.5352, -31.72)
-texture = ExtResource("2713")
+texture = ExtResource("2724")
 modulate = Color(1, 1, 1, 0.49412)
 scale = Vector2(4.5, 4.5)
 
 [node name="fx_sparks_1" type="Sprite2D" parent="_root"]
 position = Vector2(-0.9277, -2.243)
-texture = ExtResource("2714")
+texture = ExtResource("2725")
 modulate = Color(1, 1, 1, 0)
 
 [node name="fx_sparks_2" type="Sprite2D" parent="_root"]
 position = Vector2(-0.93, -2.24)
-texture = ExtResource("2714")
+texture = ExtResource("2725")
 modulate = Color(1, 1, 1, 0)
 
 [node name="fx_sparks_3" type="Sprite2D" parent="_root"]
 position = Vector2(9.0723, 7.757)
-texture = ExtResource("2714")
+texture = ExtResource("2725")
 modulate = Color(1, 1, 1, 0)
 rotation = 1.0471975500000001
 
 [node name="fx_sparks_4" type="Sprite2D" parent="_root"]
 position = Vector2(9.0699, 7.76)
-texture = ExtResource("2714")
+texture = ExtResource("2725")
 modulate = Color(1, 1, 1, 0)
 rotation = 1.0471975500000001
 
 [node name="fx_glow_2_0" type="Sprite2D" parent="_root"]
 position = Vector2(3.4646, -21.72)
-texture = ExtResource("2713")
+texture = ExtResource("2724")
 modulate = Color(1, 1, 1, 0)
 scale = Vector2(4.5, 4.5)
 

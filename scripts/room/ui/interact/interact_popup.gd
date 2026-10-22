@@ -341,7 +341,7 @@ func show_(info: Dictionary) -> void:
 	if get_parent():
 		get_parent().remove_child(self)
 	room.add_child(self)
-	z_index = 200
+	z_index = RoomScene.layerZ(200)  # getCurrScreen().addChild(this, 200): a RoomLayer child
 	# the item row is laid out once the panel anchors are resolved (in the tree)
 	_itemRow.position = _pnlInteractItems.size * 0.5
 	_itemRow.layoutInWidth(_pnlInteractItems.size.x)

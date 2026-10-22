@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-equip/total-stat/power/icon_power.png.tres" id="525"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-equip/total-stat/power/icon_power.png.tres" id="535"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
 font = ExtResource("9")
@@ -16,6 +16,8 @@ offset_right = 0
 
 offset_bottom = 0
 
+mouse_filter = 2
+
 [node name="_txtPower" type="Label" parent="."]
 anchor_left = 0
 anchor_right = 0
@@ -27,11 +29,14 @@ offset_top = -27
 offset_bottom = 27
 pivot_offset = Vector2(0.0, 27.0)
 text = "8,888,888"
+metadata/ck_text = true
+metadata/ck_fit = "width:160"
 vertical_alignment = 1
 grow_horizontal = 1
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_1")
 mouse_filter = 2
+metadata/user_data = "fitTextWidth:160"
 
 [node name="_imgPower" type="TextureRect" parent="."]
 anchor_left = 0
@@ -43,7 +48,7 @@ offset_right = -5
 offset_top = -30
 offset_bottom = 36
 pivot_offset = Vector2(75.0, 33.0)
-texture = ExtResource("525")
+texture = ExtResource("535")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.7, 0.7)

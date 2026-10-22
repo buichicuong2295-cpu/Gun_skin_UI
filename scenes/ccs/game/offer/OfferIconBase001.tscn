@@ -3,7 +3,7 @@
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/glow/wheel_eff_congrate2.png.tres" id="135"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/glow/wheel_eff_congrate.png.tres" id="398"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/offer_icon_001.png.tres" id="2700"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/offer_icon_001.png.tres" id="2711"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
 font = ExtResource("2")
@@ -17,6 +17,8 @@ outline_color = Color(0.37647, 0.26275, 0.07451, 1)
 offset_right = 0
 
 offset_bottom = 0
+
+mouse_filter = 2
 
 [node name="_imgLight0" type="TextureRect" parent="."]
 anchor_left = 0
@@ -58,9 +60,9 @@ offset_right = 65
 offset_top = -61.5
 offset_bottom = 61.5
 pivot_offset = Vector2(65.0, 61.5)
-texture_normal = ExtResource("2700")
-texture_pressed = ExtResource("2700")
-texture_disabled = ExtResource("2700")
+texture_normal = ExtResource("2711")
+texture_pressed = ExtResource("2711")
+texture_disabled = ExtResource("2711")
 ignore_texture_size = true
 stretch_mode = 0
 mouse_filter = 0

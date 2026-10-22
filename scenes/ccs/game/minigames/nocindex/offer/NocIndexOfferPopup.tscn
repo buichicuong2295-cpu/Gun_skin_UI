@@ -131,6 +131,7 @@ offset_right = 79.3008
 offset_top = -26.5
 offset_bottom = 26.5
 pivot_offset = Vector2(79.30085, 26.5)
+metadata/ck_text = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -138,6 +139,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_2")
 mouse_filter = 2
+metadata/user_data = "EmptyString"
 
 [node name="_imgMainIcon" type="NinePatchRect" parent="_layoutPopup/_imgPanel/_imgGiftBg"]
 anchor_left = 0.5
@@ -195,6 +197,7 @@ offset_right = 50
 offset_top = -18
 offset_bottom = 18
 pivot_offset = Vector2(50.0, 18.0)
+metadata/ck_text = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -202,6 +205,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
+metadata/user_data = "EmptyString"
 
 [node name="_layoutGiftsHint" type="Panel" parent="_layoutPopup/_imgPanel"]
 anchor_left = 0.5
@@ -298,6 +302,9 @@ offset_right = 70
 offset_top = -22
 offset_bottom = 22
 pivot_offset = Vector2(70.0, 22.0)
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -305,3 +312,4 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_6")
 mouse_filter = 2
+metadata/user_data = "EmptyString,fitSingleLine"

@@ -1,9 +1,9 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=15 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_green.png.tres" id="1"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-lobby/btn_yellow.png.tres" id="569"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/box_chat.png.tres" id="700"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-lobby/btn_yellow.png.tres" id="579"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/box_chat.png.tres" id="710"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -36,7 +36,9 @@ texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
-[sub_resource type="LabelSettings" id="LabelSettings_6"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_7"]
 font = ExtResource("9")
 font_size = 35
 outline_size = 6
@@ -45,14 +47,14 @@ shadow_size = 1
 shadow_color = Color(0.062745, 0.40392, 0, 1)
 shadow_offset = Vector2(1.0, 1.0)
 
-[sub_resource type="LabelSettings" id="LabelSettings_7"]
+[sub_resource type="LabelSettings" id="LabelSettings_8"]
 font = ExtResource("9")
 font_size = 30
 font_color = Color(0.015686, 0.14118, 0.47059, 1)
 outline_size = 9
 outline_color = Color(1, 1, 1, 1)
 
-[sub_resource type="LabelSettings" id="LabelSettings_8"]
+[sub_resource type="LabelSettings" id="LabelSettings_9"]
 font = ExtResource("9")
 font_size = 35
 outline_size = 1
@@ -61,7 +63,7 @@ shadow_size = 1
 shadow_color = Color(0, 0, 0, 1)
 shadow_offset = Vector2(0.0, 2.0)
 
-[sub_resource type="LabelSettings" id="LabelSettings_9"]
+[sub_resource type="LabelSettings" id="LabelSettings_10"]
 font = ExtResource("9")
 font_size = 28
 font_color = Color(0.52549, 0.25882, 0.090196, 1)
@@ -71,6 +73,8 @@ font_color = Color(0.52549, 0.25882, 0.090196, 1)
 offset_right = 0
 
 offset_bottom = 0
+
+mouse_filter = 2
 
 [node name="_layoutPopup" type="Panel" parent="."]
 anchor_left = 0
@@ -95,7 +99,7 @@ offset_right = 244.581
 offset_top = -0
 offset_bottom = 650.053
 pivot_offset = Vector2(244.58125, 0.0)
-texture = ExtResource("700")
+texture = ExtResource("710")
 patch_margin_left = 50
 patch_margin_right = 50
 patch_margin_top = 30
@@ -116,6 +120,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_2")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_3")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_4")
 theme_override_styles/hover = SubResource("StyleBoxTexture_5")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_6")
 mouse_filter = 0
 visible = false
 scale = Vector2(1.3, 1.3)
@@ -136,8 +141,9 @@ horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_6")
+label_settings = SubResource("LabelSettings_7")
 mouse_filter = 2
+metadata/user_data = "localize2"
 
 [node name="_labelTip" type="Label" parent="_layoutPopup"]
 anchor_left = 0.5
@@ -157,8 +163,9 @@ clip_text = true
 autowrap_mode = 3
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_7")
+label_settings = SubResource("LabelSettings_8")
 mouse_filter = 2
+metadata/user_data = "localize"
 
 [node name="_imgBtnPlay" type="TextureRect" parent="_layoutPopup"]
 anchor_left = 0.5
@@ -170,7 +177,7 @@ offset_right = 127.5
 offset_top = -50
 offset_bottom = 50
 pivot_offset = Vector2(127.5, 50.0)
-texture = ExtResource("569")
+texture = ExtResource("579")
 expand_mode = 1
 mouse_filter = 2
 
@@ -186,12 +193,15 @@ offset_bottom = 25.5
 pivot_offset = Vector2(68.0, 25.5)
 text = "txt_play_now"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "width:220"
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_8")
+label_settings = SubResource("LabelSettings_9")
 mouse_filter = 2
+metadata/user_data = "localize2,fitTextWidth:220"
 
 [node name="_txtBtnPlayCost" type="Label" parent="_layoutPopup/_imgBtnPlay"]
 anchor_left = 0.5
@@ -205,9 +215,12 @@ offset_bottom = 19.5
 pivot_offset = Vector2(14.0, 19.5)
 text = "txt_10"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "width:220"
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_9")
+label_settings = SubResource("LabelSettings_10")
 mouse_filter = 2
+metadata/user_data = "localize2,fitTextWidth:220"

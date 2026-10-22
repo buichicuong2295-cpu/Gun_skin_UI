@@ -24,7 +24,7 @@ bg_color = Color(1, 1, 1, 0)
 font = ExtResource("3")
 font_size = 35
 outline_size = 9
-outline_color = Color(0, 0, 0, 1)
+outline_color = Color(0, 0, 0, 0.50196)
 
 [node name="Layer" type="Control"]
 offset_right = 640
@@ -90,6 +90,7 @@ offset_bottom = 18
 pivot_offset = Vector2(217.1143, 18.0)
 text = "notice_text"
 metadata/localize_key = true
+metadata/ck_text = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -97,6 +98,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_2")
 mouse_filter = 2
+metadata/user_data = "localize"
 
 [node name="_txtDesc" type="Label" parent="_layoutPopup/_imgPanel"]
 anchor_left = 0.5
@@ -110,6 +112,7 @@ offset_bottom = 97.1677
 pivot_offset = Vector2(196.55265, 97.16775)
 text = "txt_noc_index_end_session_non_gifts"
 metadata/localize_key = true
+metadata/ck_text = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -118,6 +121,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
+metadata/user_data = "localize"
 
 [node name="_layoutOk" type="Panel" parent="_layoutPopup"]
 anchor_left = 0.5
@@ -161,6 +165,7 @@ offset_bottom = 27.5
 pivot_offset = Vector2(73.1577, 27.5)
 text = "txt_ok"
 metadata/localize_key = true
+metadata/ck_text = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -168,3 +173,4 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_5")
 mouse_filter = 2
+metadata/user_data = "localize,stroke:#000000@50"

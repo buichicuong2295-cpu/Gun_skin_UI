@@ -1,12 +1,12 @@
 [gd_scene load_steps=16 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/stat/btn_green.png.tres" id="468"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/stat/btn_blue.png.tres" id="523"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/stat/btn_yellow.png.tres" id="524"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-stronger/glow.png.tres" id="596"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-stronger/popup.png.tres" id="597"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-0-vn/txt_endless_boss_stronger.png.tres" id="598"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/stat/btn_green.png.tres" id="478"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/stat/btn_blue.png.tres" id="533"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/stat/btn_yellow.png.tres" id="534"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-stronger/glow.png.tres" id="606"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-stronger/popup.png.tres" id="607"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-0-vn/txt_endless_boss_stronger.png.tres" id="608"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(0, 0, 0, 0.69804)
@@ -107,7 +107,7 @@ offset_right = 320
 offset_top = -206
 offset_bottom = 206
 pivot_offset = Vector2(320.0, 206.0)
-texture = ExtResource("596")
+texture = ExtResource("606")
 expand_mode = 1
 mouse_filter = 2
 
@@ -121,7 +121,7 @@ offset_right = 309
 offset_top = -236
 offset_bottom = 236
 pivot_offset = Vector2(309.0, 236.0)
-texture = ExtResource("597")
+texture = ExtResource("607")
 expand_mode = 1
 mouse_filter = 2
 
@@ -148,7 +148,7 @@ offset_right = 131.5
 offset_top = -58
 offset_bottom = 58
 pivot_offset = Vector2(131.5, 58.0)
-texture = ExtResource("598")
+texture = ExtResource("608")
 expand_mode = 1
 mouse_filter = 2
 
@@ -162,7 +162,7 @@ offset_right = 87
 offset_top = -42.5
 offset_bottom = 42.5
 pivot_offset = Vector2(87.0, 42.5)
-texture = ExtResource("523")
+texture = ExtResource("533")
 patch_margin_left = 64
 patch_margin_right = 64
 patch_margin_top = 28
@@ -181,6 +181,9 @@ offset_bottom = 35
 pivot_offset = Vector2(75.0, 35.0)
 text = "txt_craft_gear"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "multiple"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -189,6 +192,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_5")
 mouse_filter = 2
+metadata/user_data = "localize2,fitMultipleLine"
 
 [node name="_imgBtnUpgradeGear" type="NinePatchRect" parent="_root/_layoutUI"]
 anchor_left = 0.5
@@ -200,7 +204,7 @@ offset_right = 87
 offset_top = -42.5
 offset_bottom = 42.5
 pivot_offset = Vector2(87.0, 42.5)
-texture = ExtResource("468")
+texture = ExtResource("478")
 patch_margin_left = 64
 patch_margin_right = 64
 patch_margin_top = 28
@@ -219,6 +223,9 @@ offset_bottom = 35
 pivot_offset = Vector2(75.0, 35.0)
 text = "txt_upgrade_gear"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "multiple"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -227,6 +234,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_6")
 mouse_filter = 2
+metadata/user_data = "localize2,fitMultipleLine"
 
 [node name="_imgBtnOwnSkin" type="NinePatchRect" parent="_root/_layoutUI"]
 anchor_left = 0.88
@@ -238,7 +246,7 @@ offset_right = 87
 offset_top = -42.5
 offset_bottom = 42.5
 pivot_offset = Vector2(87.0, 42.5)
-texture = ExtResource("524")
+texture = ExtResource("534")
 patch_margin_left = 64
 patch_margin_right = 64
 patch_margin_top = 28
@@ -257,6 +265,9 @@ offset_bottom = 35
 pivot_offset = Vector2(75.0, 35.0)
 text = "txt_own_skin"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "multiple"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -265,6 +276,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_7")
 mouse_filter = 2
+metadata/user_data = "localize2,fitMultipleLine"
 
 [node name="_txtTips" type="Label" parent="_root/_layoutUI"]
 anchor_left = 0.38

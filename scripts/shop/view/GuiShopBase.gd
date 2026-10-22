@@ -38,7 +38,8 @@ func _build(type: int, tabsInfo: Array) -> void:
 	var bg := ui("imageBackground") as TextureRect
 	bg.texture = load(Res.background_shop) as Texture2D
 	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	# Utility.scaleBgrToFull: the image is stretched to the screen (the awning stays at the top on tablets)
+	bg.stretch_mode = TextureRect.STRETCH_SCALE
 	shopType = type if type != 0 else ShopModuleData.getInstance().getShopType()
 	_tabsInfo = tabsInfo
 	(ui("btnGold") as BaseButton).pressed.connect(onBtnGoldClicked)

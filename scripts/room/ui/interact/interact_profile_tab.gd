@@ -1,10 +1,11 @@
 ## InteractProfileTab — src/game/room/ui/interact/InteractProfileTab.js (layout _ccs.InteractProfileTab): the
-## profile of the selected player in the interact popup, scrolling: reborn badge + name, the 3 VIP icons (grey when
-## not owned), the guild ("no guild" until the guild module), the permanent gun skins (INGAME_PROFILE_INFO
+## profile of the selected player in the interact popup, in a ScrollList (Cocos ccui.ScrollView: drag, inertia, bounce,
+## a drag from a button cancels its press): reborn badge + name, the 3 VIP icons (grey when
+## not owned), the guild (badge, league medal, name; join / invite buttons), the permanent gun skins (INGAME_PROFILE_INFO
 ## permanentSkins, 4 a row) and the ranking medals (5 a row). Frames without content are hidden and the frames stack
 ## under the top bases (_layoutDynamicFrames). The medal / skin cells are made once and reused (_createCellPool),
 ## the new ones spread over the frames (a few a frame) so weak phones don't stall on a big profile.
-## TODO(GĐ2): guild info / join / invite (GuildManager), VIP data of my own purchases, secret skin order
+## TODO(GĐ2): VIP data of my own purchases, secret skin order
 class_name InteractProfileTab
 extends BaseNode
 
@@ -13,6 +14,7 @@ const MEDAL_FRAME_MARGIN_X := 14.0
 const MEDAL_FRAME_GAP_Y := 10.0
 const GRID_LEFT_PAD := 24.0
 const SCROLL_BOTTOM_PADDING := 24.0
+const TAP_SLOP := 10.0  # a press that moved more is a drag of the list, not a tap on a hint
 const SKIN_CELL_SCALE := 0.72
 const SKIN_CELL_DX := 110.0
 const SKIN_CELL_DY := 150.0
@@ -23,7 +25,8 @@ const MEDAL_CELLS_NEW_PER_FRAME := 10  # 2 rows
 const VIP_ICONS := {1: "icon_vip_gold_small.png", 2: "icon_vip_platinum_small.png", 3: "icon_vip_diamond_small.png"}
 const VIP_BITMAP := {1: 1, 2: 2, 3: 4}  # VipConstants.TYPE -> VIP_BITMAP
 
-var _scrollView: ScrollContainer
+var _scrollView: ScrollContainer  # the layout's (hidden, native scroll off): its rect is the list's
+var _scroll: ScrollList
 var _content: Control
 var _pnl: Control
 var _imgBaseRebornGuild: Control
@@ -38,6 +41,10 @@ var _skinPool: Dictionary
 var _medalPool: Dictionary
 var _skinFrameDesignH := 0.0
 var _medalFrameDesignH := 0.0
+var _id := -1
+var _guildId := 0
+var _guildName := ""
+var _guildMedal := 0
 
 
 func _init() -> void:
@@ -45,8 +52,8 @@ func _init() -> void:
 	name = "_profileTab"
 	syncAllChild(CCS)
 	_scrollView = ui("_scrollView")
-	_scrollView.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_content = ui("_scrollView_Content")
+	_initScroll()
 	_pnl = ui("_pnl")
 	_imgBaseRebornGuild = ui("_imgBaseRebornGuild")
 	_imgFrameSkin = ui("_imgFrameSkin")
@@ -61,8 +68,33 @@ func _init() -> void:
 	for n in ["_btnJoinGuild", "_btnInviteGuild"]:
 		if hasUi(n):
 			(ui(n) as CanvasItem).visible = false
+	if hasUi("_btnJoinGuild"):  # _initEvents
+		(ui("_btnJoinGuild") as BaseButton).pressed.connect(_onBtnJoinGuildClicked)
+	if hasUi("_btnInviteGuild"):
+		(ui("_btnInviteGuild") as BaseButton).pressed.connect(_onBtnInviteGuildClicked)
 	_addTextHint(ui("_imgBaseReborn"), "txt_reborn", func(): return Localization.text("txt_profile_desc_reborn"))
 	_addTextHint(ui("_imgBaseGuild"), "txt_guild", _getGuildDesc)
+
+
+## the layout's ScrollContainer stays (native scroll off, hidden); its content moves into a ScrollList at the same
+## place (the list makes its own content node on ready); the content's size changes lay the list out again
+func _initScroll() -> void:
+	_scrollView.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_scrollView.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_scroll = ScrollList.new()
+	_scroll.name = "_scrollList"
+	_scroll.separation = 0
+	for side in [SIDE_LEFT, SIDE_TOP, SIDE_RIGHT, SIDE_BOTTOM]:
+		_scroll.set_anchor(side, _scrollView.get_anchor(side))
+		_scroll.set_offset(side, _scrollView.get_offset(side))
+	_scroll.pivot_offset = _scrollView.pivot_offset
+	_scrollView.add_sibling(_scroll)
+	_scrollView.visible = false
+	_scrollView.remove_child(_content)
+	_content.owner = null
+	_content.position = Vector2.ZERO
+	_scroll.ready.connect(func(): _scroll.add_item(_content), CONNECT_ONE_SHOT)
+	_content.resized.connect(_scroll._queueRelayout)
 
 
 func setInfo(info: Dictionary) -> void:
@@ -80,7 +112,9 @@ func setInfo(info: Dictionary) -> void:
 	setSkins(profile.get("permanentSkins", []))
 	setVip(int(info.get("vipBitmap", 0)))
 	setReborn(int(info.get("regeneratesCount", 0)))
-	setGuild(int(info.get("guildId", 0)), str(info.get("guildName", "")))
+	_id = uid
+	setGuild(int(info.get("guildId", -1)), int(info.get("guildBadge", 0)), str(info.get("guildName", "")), uid,
+		int(info.get("guildMedal", -1)), int(info.get("guildMedalId", -1111)))
 	_layoutDynamicFrames()
 
 
@@ -123,12 +157,63 @@ func setVip(bitmap: int) -> void:
 		_onTap(hit, func(): _showTextHint(hit, Localization.text(VIP_NAME_KEYS.get(type, "")), Localization.text(descKey)))
 
 
-func setGuild(guildId: int, guildName: String) -> void:
+## setGuild(guildId, guildBadge, guildName, userId, guildMedal, guildMedalId): the badge, the league medal (the worn
+## medal item's icon first), the name (grey pictures without a guild); join for a guild while I have none, invite for
+## a player without one when I can add members
+func setGuild(guildId: int, guildBadge: int, guildName: String, userId: int = -1, guildMedal: int = -1,
+		guildMedalId: int = -1111) -> void:
+	_guildId = guildId
+	_guildName = guildName
+	_guildMedal = guildMedal
+	var gm := GuildManager.getInstance()
+	var medalConfig = ItemsManager.getInstance().getItemConfig(guildMedalId)
+	var playerHasGuild := guildId > 0
+	var meHasGuild := gm.hasGuild()
+	var meInGuild := gm.getMeInMyGuild()
+	var imgGuildMedal: String = medalConfig.getIcon() if medalConfig else GuildUtils.getGuildMedalFile(guildMedal)
+	if hasUi("_imgGuildRank"):
+		Utility.reloadImageTexture(ui("_imgGuildRank"), imgGuildMedal)
+	if hasUi("_imgGuildBadge"):
+		Utility.reloadImageTexture(ui("_imgGuildBadge"), GuildUtils.getGuildBadgeFile(guildBadge))
 	var lb: Label = ui("_txtGuild")
-	lb.text = guildName if guildId > 0 else Localization.text("txt_no_guild")
+	Utility._settings(lb).font_size = 18
+	lb.text = guildName if playerHasGuild else Localization.text("txt_no_guild")
+	TextUtils.fitTextWidth(lb, 160)
 	for n in ["_imgGuildBadge", "_imgGuildRank"]:
 		if hasUi(n):
-			(ui(n) as CanvasItem).modulate = Color.WHITE if guildId > 0 else Color(0.55, 0.55, 0.55)
+			GameUtils.setGrayScaleEnabled(ui(n), not playerHasGuild)
+	var btnJoin: BaseButton = ui("_btnJoinGuild") as BaseButton if hasUi("_btnJoinGuild") else null
+	var btnInvite: BaseButton = ui("_btnInviteGuild") as BaseButton if hasUi("_btnInviteGuild") else null
+	if btnJoin == null or btnInvite == null:
+		return
+	if playerHasGuild:
+		var wasSentRequest := GuildManager.REQUESTED_JOIN_GUILD.has(guildId)
+		btnJoin.visible = not meHasGuild
+		btnJoin.disabled = not (gm.isUnlockFeature() and not wasSentRequest)
+		btnInvite.visible = false
+	else:
+		var wasInvited := GuildManager.INVITED_USER.has(userId)
+		var canInviteUser := meHasGuild and meInGuild != null and meInGuild.canRemoveMember()
+		btnJoin.visible = false
+		btnInvite.visible = canInviteUser
+		btnInvite.disabled = wasInvited
+
+
+func getGuildId() -> int:
+	return _guildId
+
+
+func _onBtnJoinGuildClicked() -> void:
+	(ui("_btnJoinGuild") as BaseButton).disabled = true
+	GuildManager.getInstance().getNetwork().sendGuildJoinRequest(_guildId, GuildConstants.JOIN_ACTION.JOIN)
+
+
+func _onBtnInviteGuildClicked() -> void:
+	(ui("_btnInviteGuild") as BaseButton).disabled = true
+	if _id < 0:  # a bot
+		GuildManager.notifyBot(Localization.text("txt_invite_user_successfully"))
+		return
+	GuildManager.getInstance().getNetwork().sendGuildInviteUserRequest(_id)
 
 
 ## setSkins: the permanent skins as inventory cells (4 a row, centred); no skin = no frame. setInfo comes again
@@ -275,6 +360,7 @@ func _buildCellPoolStep(pool: Dictionary) -> void:
 			cell = pool["create"].call()
 			cells.append(cell)
 			(pool["parent"] as Control).add_child(cell)
+			_passMouse(cell)
 			created += 1
 		pool["apply"].call(cell, items[i])
 		cell.position = Vector2(float(grid["bx"]) + float(grid["dx"]) * (i % nCol),
@@ -316,6 +402,10 @@ func _layoutDynamicFrames() -> void:
 		top += f.size.y
 	_content.custom_minimum_size = Vector2(_scrollView.size.x, maxf(top + SCROLL_BOTTOM_PADDING, _scrollView.size.y))
 	_content.size = _content.custom_minimum_size
+	# the panel's design anchors stretch: pin them top-left first (same rect), a size on stretched anchors warns
+	# ("overridden after _ready") each time the reused popup comes back into the tree
+	if _pnl.anchor_left != _pnl.anchor_right or _pnl.anchor_top != _pnl.anchor_bottom:
+		_pnl.set_anchors_preset(Control.PRESET_TOP_LEFT, false)
 	_pnl.size = _content.size
 
 
@@ -377,12 +467,29 @@ func _hitBox(node: Node, sz: Vector2) -> Control:
 	return hit
 
 
+## a tap on `c` (released without moving past TAP_SLOP from its press, if it saw one); the press goes on to the list
+## (a drag scrolls)
 func _onTap(c: Control, f: Callable) -> void:
-	c.mouse_filter = Control.MOUSE_FILTER_STOP
+	c.mouse_filter = Control.MOUSE_FILTER_PASS
+	var press := [Vector2.INF]
 	c.gui_input.connect(func(e):
-		if InteractPopup._isClick(e):
-			c.accept_event()
-			f.call())
+		if e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT and e.pressed:
+			press[0] = e.global_position
+		elif InteractPopup._isClick(e):
+			var moved: float = 0.0 if press[0] == Vector2.INF else e.global_position.distance_to(press[0])
+			press[0] = Vector2.INF
+			if moved <= TAP_SLOP:
+				c.accept_event()
+				f.call())
+
+
+## a cell made after the content went into the list: its controls that stop the mouse let it on to the list
+## (ScrollList does it for the content it was given); buttons keep theirs
+static func _passMouse(node: Node) -> void:
+	if node is Control and not node is BaseButton and (node as Control).mouse_filter == Control.MOUSE_FILTER_STOP:
+		(node as Control).mouse_filter = Control.MOUSE_FILTER_PASS
+	for c in node.get_children():
+		_passMouse(c)
 
 
 ## _addDynamicTextHint(widget, nameKey, descFn): the description is computed at the tap (it follows the user shown)

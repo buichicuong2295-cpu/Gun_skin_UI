@@ -1,12 +1,12 @@
 [gd_scene load_steps=12 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/gift-voucher/voucher_container.png.tres" id="1958"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/gift-voucher/voucher_frame_time.png.tres" id="1959"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/gift-voucher/voucher_standard.png.tres" id="1960"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/gift-voucher/voucher_frame_bonus.png.tres" id="1961"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/gift-voucher/voucher_icon_check.png.tres" id="1962"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/event15_icon_gojo.png.tres" id="1963"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/gift-voucher/voucher_container.png.tres" id="1967"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/gift-voucher/voucher_frame_time.png.tres" id="1968"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/gift-voucher/voucher_standard.png.tres" id="1969"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/gift-voucher/voucher_frame_bonus.png.tres" id="1970"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/gift-voucher/voucher_icon_check.png.tres" id="1971"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/event15_icon_gojo.png.tres" id="1972"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -36,6 +36,8 @@ offset_right = 0
 
 offset_bottom = 0
 
+mouse_filter = 2
+
 [node name="_pnl" type="Panel" parent="."]
 anchor_left = 0
 anchor_right = 0
@@ -59,7 +61,7 @@ offset_right = 133.5
 offset_top = -66.5
 offset_bottom = 66.5
 pivot_offset = Vector2(133.5, 66.5)
-texture = ExtResource("1958")
+texture = ExtResource("1967")
 expand_mode = 1
 mouse_filter = 2
 visible = false
@@ -74,7 +76,7 @@ offset_right = 230.364
 offset_top = -67.6303
 offset_bottom = -1.6303
 pivot_offset = Vector2(113.5, 33.0)
-texture = ExtResource("1959")
+texture = ExtResource("1968")
 expand_mode = 1
 mouse_filter = 2
 
@@ -106,7 +108,7 @@ offset_right = 123.5
 offset_top = -46.5
 offset_bottom = 46.5
 pivot_offset = Vector2(123.5, 46.5)
-texture = ExtResource("1960")
+texture = ExtResource("1969")
 expand_mode = 1
 mouse_filter = 2
 
@@ -126,6 +128,7 @@ grow_horizontal = 1
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
+metadata/user_data = "Empty"
 
 [node name="_imgBonusContainer" type="TextureRect" parent="_pnl/_imgVoucher"]
 anchor_left = 0
@@ -137,7 +140,7 @@ offset_right = 231.618
 offset_top = -86.4876
 offset_bottom = -35.4876
 pivot_offset = Vector2(53.5, 25.5)
-texture = ExtResource("1961")
+texture = ExtResource("1970")
 expand_mode = 1
 mouse_filter = 2
 
@@ -169,7 +172,7 @@ offset_right = 265.506
 offset_top = -110.261
 offset_bottom = -72.2608
 pivot_offset = Vector2(19.0, 19.0)
-texture = ExtResource("1962")
+texture = ExtResource("1971")
 expand_mode = 1
 mouse_filter = 2
 visible = false
@@ -184,7 +187,7 @@ offset_right = 50
 offset_top = -50
 offset_bottom = 50
 pivot_offset = Vector2(50.0, 50.0)
-texture = ExtResource("1963")
+texture = ExtResource("1972")
 expand_mode = 1
 mouse_filter = 2
 
@@ -198,7 +201,7 @@ offset_right = 135
 offset_top = -63.5
 offset_bottom = 63.5
 pivot_offset = Vector2(135.0, 63.5)
-texture = ExtResource("1958")
+texture = ExtResource("1967")
 expand_mode = 1
 modulate = Color(0, 0, 0, 0.48627)
 mouse_filter = 2

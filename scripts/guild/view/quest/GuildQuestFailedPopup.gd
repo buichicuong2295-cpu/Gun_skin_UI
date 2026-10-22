@@ -17,7 +17,6 @@ static func showLayer() -> GuildQuestFailedPopup:
 func _init() -> void:
 	super()
 	syncAllChild(Ccs.GuildQuestFailedPopup)
-	GuildQuestUi.applyTextures(self, "GuildQuestFailedPopup")
 	_initPopup()
 
 

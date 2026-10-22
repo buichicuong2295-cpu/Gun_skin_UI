@@ -1,18 +1,18 @@
 [gd_scene load_steps=23 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss3/endless-boss-lobby/map/frame_ava_map.png.tres" id="574"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss3/endless-boss-lobby/map/base_2.png.tres" id="575"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss3/endless-boss-lobby/map/frame_base_2.png.tres" id="576"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss3/endless-boss-lobby/map/base_1.png.tres" id="577"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss3/endless-boss-lobby/map/progress_bar_1.png.tres" id="578"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss3/endless-boss-lobby/map/progress_bar_2.png.tres" id="579"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss3/endless-boss-lobby/map/icon_map_1.png.tres" id="580"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss3/endless-boss-lobby/map/icon_map_choose.png.tres" id="581"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss3/endless-boss-lobby/map/icon_map_2.png.tres" id="582"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss3/endless-boss-lobby/map/base_3.png.tres" id="583"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss3/endless-boss-lobby/map/base_4.png.tres" id="584"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss3/endless-boss-lobby/map/icon_chest.png.tres" id="585"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss3/endless-boss-lobby/map/frame_ava_map.png.tres" id="584"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss3/endless-boss-lobby/map/base_2.png.tres" id="585"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss3/endless-boss-lobby/map/frame_base_2.png.tres" id="586"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss3/endless-boss-lobby/map/base_1.png.tres" id="587"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss3/endless-boss-lobby/map/progress_bar_1.png.tres" id="588"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss3/endless-boss-lobby/map/progress_bar_2.png.tres" id="589"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss3/endless-boss-lobby/map/icon_map_1.png.tres" id="590"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss3/endless-boss-lobby/map/icon_map_choose.png.tres" id="591"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss3/endless-boss-lobby/map/icon_map_2.png.tres" id="592"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss3/endless-boss-lobby/map/base_3.png.tres" id="593"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss3/endless-boss-lobby/map/base_4.png.tres" id="594"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss3/endless-boss-lobby/map/icon_chest.png.tres" id="595"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
 font = ExtResource("9")
@@ -71,6 +71,8 @@ offset_right = 0
 
 offset_bottom = 0
 
+mouse_filter = 2
+
 [node name="_imgMapProgressBgr" type="TextureRect" parent="."]
 anchor_left = 0
 anchor_right = 0
@@ -81,7 +83,7 @@ offset_right = 310.5
 offset_top = -0
 offset_bottom = 199
 pivot_offset = Vector2(310.5, 0.0)
-texture = ExtResource("574")
+texture = ExtResource("584")
 expand_mode = 1
 mouse_filter = 2
 
@@ -95,7 +97,7 @@ offset_right = 483
 offset_top = -123.5
 offset_bottom = -88.5
 pivot_offset = Vector2(98.5, 17.5)
-texture = ExtResource("575")
+texture = ExtResource("585")
 expand_mode = 1
 mouse_filter = 2
 
@@ -111,12 +113,15 @@ offset_bottom = 15.5
 pivot_offset = Vector2(35.5, 15.5)
 text = "txt_endless_boss_voyage"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "width:90"
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_1")
 mouse_filter = 2
+metadata/user_data = "localize3:txt_endless_boss,fitTextWidth:90"
 
 [node name="_imgAscensionLoopValueBgr" type="TextureRect" parent="_imgMapProgressBgr/_imgAscensionLoopTab"]
 anchor_left = 0
@@ -128,7 +133,7 @@ offset_right = 180
 offset_top = -10
 offset_bottom = 10
 pivot_offset = Vector2(41.0, 10.0)
-texture = ExtResource("576")
+texture = ExtResource("586")
 expand_mode = 1
 mouse_filter = 2
 
@@ -142,12 +147,15 @@ offset_right = 47
 offset_top = -16.5
 offset_bottom = 16.5
 pivot_offset = Vector2(6.0, 16.5)
+metadata/ck_text = true
+metadata/ck_fit = "width:76"
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_2")
 mouse_filter = 2
+metadata/user_data = "EmptyString,fitTextWidth:76"
 
 [node name="_imgMapProgressRow" type="TextureRect" parent="_imgMapProgressBgr"]
 anchor_left = 0
@@ -159,7 +167,7 @@ offset_right = 610.5
 offset_top = -89.5
 offset_bottom = -14.5
 pivot_offset = Vector2(300.0, 37.5)
-texture = ExtResource("577")
+texture = ExtResource("587")
 expand_mode = 1
 mouse_filter = 2
 
@@ -173,7 +181,7 @@ offset_right = 515
 offset_top = -47
 offset_bottom = -27
 pivot_offset = Vector2(0.0, 10.0)
-texture = ExtResource("578")
+texture = ExtResource("588")
 expand_mode = 1
 mouse_filter = 2
 
@@ -187,7 +195,7 @@ offset_right = 160
 offset_top = -43
 offset_bottom = -31
 pivot_offset = Vector2(0.0, 6.0)
-texture = ExtResource("579")
+texture = ExtResource("589")
 patch_margin_left = 6
 patch_margin_right = 6
 patch_margin_top = 4
@@ -204,7 +212,7 @@ offset_right = 100.5
 offset_top = -64.5
 offset_bottom = -9.5
 pivot_offset = Vector2(25.5, 27.5)
-texture = ExtResource("580")
+texture = ExtResource("590")
 expand_mode = 1
 mouse_filter = 2
 
@@ -218,12 +226,15 @@ offset_right = 13
 offset_top = -16.5
 offset_bottom = 16.5
 pivot_offset = Vector2(13.0, 16.5)
+metadata/ck_text = true
+metadata/ck_fit = "width:44"
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
+metadata/user_data = "EmptyString,fitTextWidth:44"
 
 [node name="_imgMapNodeGlow" type="TextureRect" parent="_imgMapProgressBgr/_imgMapProgressRow"]
 anchor_left = 0
@@ -235,7 +246,7 @@ offset_right = 197.5
 offset_top = -73.5
 offset_bottom = -0.5
 pivot_offset = Vector2(34.5, 36.5)
-texture = ExtResource("581")
+texture = ExtResource("591")
 expand_mode = 1
 mouse_filter = 2
 
@@ -249,7 +260,7 @@ offset_right = 188.5
 offset_top = -64.5
 offset_bottom = -9.5
 pivot_offset = Vector2(25.5, 27.5)
-texture = ExtResource("582")
+texture = ExtResource("592")
 expand_mode = 1
 mouse_filter = 2
 
@@ -263,12 +274,15 @@ offset_right = 7.5
 offset_top = -16.5
 offset_bottom = 16.5
 pivot_offset = Vector2(7.5, 16.5)
+metadata/ck_text = true
+metadata/ck_fit = "width:44"
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_4")
 mouse_filter = 2
+metadata/user_data = "EmptyString,fitTextWidth:44"
 
 [node name="_imgMapNode2" type="TextureRect" parent="_imgMapProgressBgr/_imgMapProgressRow"]
 anchor_left = 0
@@ -280,7 +294,7 @@ offset_right = 276.5
 offset_top = -64.5
 offset_bottom = -9.5
 pivot_offset = Vector2(25.5, 27.5)
-texture = ExtResource("580")
+texture = ExtResource("590")
 expand_mode = 1
 modulate = Color(0.58824, 0.62745, 0.78431, 1)
 mouse_filter = 2
@@ -295,12 +309,15 @@ offset_right = 13
 offset_top = -16.5
 offset_bottom = 16.5
 pivot_offset = Vector2(13.0, 16.5)
+metadata/ck_text = true
+metadata/ck_fit = "width:44"
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_5")
 mouse_filter = 2
+metadata/user_data = "EmptyString,fitTextWidth:44"
 
 [node name="_imgMapNode3" type="TextureRect" parent="_imgMapProgressBgr/_imgMapProgressRow"]
 anchor_left = 0
@@ -312,7 +329,7 @@ offset_right = 364.5
 offset_top = -64.5
 offset_bottom = -9.5
 pivot_offset = Vector2(25.5, 27.5)
-texture = ExtResource("580")
+texture = ExtResource("590")
 expand_mode = 1
 modulate = Color(0.58824, 0.62745, 0.78431, 1)
 mouse_filter = 2
@@ -327,12 +344,15 @@ offset_right = 13
 offset_top = -16.5
 offset_bottom = 16.5
 pivot_offset = Vector2(13.0, 16.5)
+metadata/ck_text = true
+metadata/ck_fit = "width:44"
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_6")
 mouse_filter = 2
+metadata/user_data = "EmptyString,fitTextWidth:44"
 
 [node name="_imgMapNode4" type="TextureRect" parent="_imgMapProgressBgr/_imgMapProgressRow"]
 anchor_left = 0
@@ -344,7 +364,7 @@ offset_right = 452.5
 offset_top = -64.5
 offset_bottom = -9.5
 pivot_offset = Vector2(25.5, 27.5)
-texture = ExtResource("580")
+texture = ExtResource("590")
 expand_mode = 1
 modulate = Color(0.58824, 0.62745, 0.78431, 1)
 mouse_filter = 2
@@ -359,12 +379,15 @@ offset_right = 13
 offset_top = -16.5
 offset_bottom = 16.5
 pivot_offset = Vector2(13.0, 16.5)
+metadata/ck_text = true
+metadata/ck_fit = "width:44"
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_7")
 mouse_filter = 2
+metadata/user_data = "EmptyString,fitTextWidth:44"
 
 [node name="_imgMapStage" type="TextureRect" parent="_imgMapProgressBgr/_imgMapProgressRow"]
 anchor_left = 0
@@ -376,7 +399,7 @@ offset_right = 87
 offset_top = -73
 offset_bottom = -2
 pivot_offset = Vector2(42.5, 35.5)
-texture = ExtResource("583")
+texture = ExtResource("593")
 expand_mode = 1
 mouse_filter = 2
 
@@ -392,6 +415,9 @@ offset_bottom = -5
 pivot_offset = Vector2(30.0, 31.0)
 text = "txt_endless_boss_scenario_2"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "multiple"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -400,6 +426,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_8")
 mouse_filter = 2
+metadata/user_data = "localize3:txt_endless_boss,fitMultipleLine"
 
 [node name="_nodeMapChest" type="Control" parent="_imgMapProgressBgr/_imgMapProgressRow"]
 anchor_left = 0
@@ -422,7 +449,7 @@ offset_right = 72
 offset_top = -35.5
 offset_bottom = 35.5
 pivot_offset = Vector2(72.0, 35.5)
-texture = ExtResource("584")
+texture = ExtResource("594")
 expand_mode = 1
 mouse_filter = 2
 
@@ -436,7 +463,7 @@ offset_right = 64.5
 offset_top = -63.5
 offset_bottom = 28.5
 pivot_offset = Vector2(56.5, 46.0)
-texture = ExtResource("585")
+texture = ExtResource("595")
 expand_mode = 1
 mouse_filter = 2
 
@@ -450,7 +477,7 @@ offset_right = 79
 offset_top = -64.5
 offset_bottom = 8.5
 pivot_offset = Vector2(34.5, 36.5)
-texture = ExtResource("581")
+texture = ExtResource("591")
 expand_mode = 1
 mouse_filter = 2
 visible = false
@@ -465,7 +492,7 @@ offset_right = 70
 offset_top = -55.5
 offset_bottom = -0.5
 pivot_offset = Vector2(25.5, 27.5)
-texture = ExtResource("582")
+texture = ExtResource("592")
 expand_mode = 1
 mouse_filter = 2
 
@@ -479,9 +506,12 @@ offset_right = 18
 offset_top = -16.5
 offset_bottom = 16.5
 pivot_offset = Vector2(18.0, 16.5)
+metadata/ck_text = true
+metadata/ck_fit = "width:44"
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_9")
 mouse_filter = 2
+metadata/user_data = "EmptyString,fitTextWidth:44"

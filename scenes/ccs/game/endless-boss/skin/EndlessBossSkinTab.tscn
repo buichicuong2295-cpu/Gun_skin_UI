@@ -1,20 +1,20 @@
 [gd_scene load_steps=24 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-guide/icon_point.png.tres" id="462"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/endless-boss/skin/EndlessBossPlayerSkin.tscn" id="473"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/endless-boss/equipment/EndlessBossTotalStatContainer.tscn" id="474"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/endless-boss/equipment/EndlessBossEquipmentTabButton.tscn" id="475"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/trangbi_line.png.tres" id="476"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/frame_1.png.tres" id="477"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/frame_2.png.tres" id="478"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-lobby/tooltip.png.tres" id="615"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-lobby/tooltip_arrow.png.tres" id="616"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/dynamic-update/background_endless_boss_skin.png" id="754"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-skin/frame_title_light.png.tres" id="755"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-skin/stage.png.tres" id="756"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-skin/shadow.png.tres" id="757"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/inventory/InventoryItemSlotUI.tscn" id="758"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-guide/icon_point.png.tres" id="472"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/endless-boss/skin/EndlessBossPlayerSkin.tscn" id="483"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/endless-boss/equipment/EndlessBossTotalStatContainer.tscn" id="484"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/endless-boss/equipment/EndlessBossEquipmentTabButton.tscn" id="485"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/trangbi_line.png.tres" id="486"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/frame_1.png.tres" id="487"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/frame_2.png.tres" id="488"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-lobby/tooltip.png.tres" id="625"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-lobby/tooltip_arrow.png.tres" id="626"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/dynamic-update/background_endless_boss_skin.png" id="764"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-skin/frame_title_light.png.tres" id="765"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-skin/stage.png.tres" id="766"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-skin/shadow.png.tres" id="767"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/inventory/InventoryItemSlotUI.tscn" id="768"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -77,9 +77,10 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(440.992, 0.0)
-texture = ExtResource("754")
+texture = ExtResource("764")
 expand_mode = 1
 mouse_filter = 2
+metadata/user_data = "LocalTexture:dynamic-update"
 
 [node name="_root" type="Panel" parent="."]
 anchor_left = 0
@@ -104,7 +105,7 @@ offset_right = 118.5
 offset_top = -145.5
 offset_bottom = 145.5
 pivot_offset = Vector2(118.5, 145.5)
-texture = ExtResource("755")
+texture = ExtResource("765")
 expand_mode = 1
 mouse_filter = 2
 
@@ -119,12 +120,15 @@ offset_top = -23
 offset_bottom = 23
 pivot_offset = Vector2(67.5, 23.0)
 text = "Wukonggg"
+metadata/ck_text = true
+metadata/ck_fit = "width:185"
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_2")
 mouse_filter = 2
+metadata/user_data = "fitTextWidth:185"
 
 [node name="_imgCharStage" type="TextureRect" parent="_root"]
 anchor_left = 0.65
@@ -136,7 +140,7 @@ offset_right = 170.5
 offset_top = -82
 offset_bottom = 82
 pivot_offset = Vector2(170.5, 82.0)
-texture = ExtResource("756")
+texture = ExtResource("766")
 expand_mode = 1
 mouse_filter = 2
 
@@ -150,11 +154,11 @@ offset_right = 74
 offset_top = -21.5
 offset_bottom = 21.5
 pivot_offset = Vector2(74.0, 21.5)
-texture = ExtResource("757")
+texture = ExtResource("767")
 expand_mode = 1
 mouse_filter = 2
 
-[node name="_nodePlayerSkin" parent="_root" instance=ExtResource("473")]
+[node name="_nodePlayerSkin" parent="_root" instance=ExtResource("483")]
 anchor_left = 0.65
 anchor_right = 0.65
 anchor_top = 0.34
@@ -166,7 +170,7 @@ offset_bottom = -0
 mouse_filter = 2
 scale = Vector2(1.1, 1.1)
 
-[node name="_gunSkinSlot" parent="_root" instance=ExtResource("758")]
+[node name="_gunSkinSlot" parent="_root" instance=ExtResource("768")]
 anchor_left = 0.13
 anchor_right = 0.13
 anchor_top = 0.13
@@ -177,7 +181,7 @@ offset_top = -0
 offset_bottom = -0
 mouse_filter = 2
 
-[node name="_wingsSlot" parent="_root" instance=ExtResource("758")]
+[node name="_wingsSlot" parent="_root" instance=ExtResource("768")]
 anchor_left = 0.13
 anchor_right = 0.13
 anchor_top = 0.23
@@ -188,7 +192,7 @@ offset_top = -0
 offset_bottom = -0
 mouse_filter = 2
 
-[node name="_trailSlot" parent="_root" instance=ExtResource("758")]
+[node name="_trailSlot" parent="_root" instance=ExtResource("768")]
 anchor_left = 0.13
 anchor_right = 0.13
 anchor_top = 0.33
@@ -199,7 +203,7 @@ offset_top = -0
 offset_bottom = -0
 mouse_filter = 2
 
-[node name="_totalStatContainer" parent="_root" instance=ExtResource("474")]
+[node name="_totalStatContainer" parent="_root" instance=ExtResource("484")]
 anchor_left = 0.5
 anchor_right = 0.5
 anchor_top = 0.4875
@@ -223,7 +227,7 @@ pivot_offset = Vector2(0.0, 61.0)
 theme_override_styles/panel = SubResource("StyleBoxFlat_3")
 mouse_filter = 0
 
-[node name="_btnTabGears" parent="_root/_layoutBtnTabs" instance=ExtResource("475")]
+[node name="_btnTabGears" parent="_root/_layoutBtnTabs" instance=ExtResource("485")]
 anchor_left = 0.25
 anchor_right = 0.25
 anchor_top = 0.5
@@ -234,7 +238,7 @@ offset_top = -0
 offset_bottom = -0
 mouse_filter = 2
 
-[node name="_btnTabSkins" parent="_root/_layoutBtnTabs" instance=ExtResource("475")]
+[node name="_btnTabSkins" parent="_root/_layoutBtnTabs" instance=ExtResource("485")]
 anchor_left = 0.75
 anchor_right = 0.75
 anchor_top = 0.5
@@ -255,7 +259,7 @@ offset_right = 0
 offset_top = -519.5
 offset_bottom = -500.5
 pivot_offset = Vector2(320.0, 9.5)
-texture = ExtResource("476")
+texture = ExtResource("486")
 patch_margin_left = 211
 patch_margin_right = 211
 patch_margin_top = 6
@@ -272,7 +276,7 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(320.0, 514.608)
-texture = ExtResource("477")
+texture = ExtResource("487")
 patch_margin_left = 12
 patch_margin_right = 12
 patch_margin_top = 18
@@ -302,7 +306,7 @@ offset_right = 0
 offset_top = -450
 offset_bottom = -0
 pivot_offset = Vector2(308.992, 450.0)
-texture = ExtResource("478")
+texture = ExtResource("488")
 patch_margin_left = 40
 patch_margin_right = 40
 patch_margin_top = 127
@@ -323,6 +327,7 @@ clip_contents = true
 horizontal_scroll_mode = 0
 vertical_scroll_mode = 3
 mouse_filter = 0
+metadata/user_data = "noscrollbar"
 
 [node name="_txtSkinsEmpty" type="Label" parent="_root/_imgBgrSkins"]
 anchor_left = 0.5
@@ -336,12 +341,15 @@ offset_bottom = 25
 pivot_offset = Vector2(94.0, 25.0)
 text = "txt_empty_skins"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "width:500"
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_5")
 mouse_filter = 2
+metadata/user_data = "localize2,fitTextWidth:500"
 
 [node name="_imgInfoTooltip" type="NinePatchRect" parent="_root"]
 anchor_left = 0
@@ -352,7 +360,7 @@ offset_left = 10.5
 offset_right = 580.5
 offset_top = 76
 offset_bottom = 336
-texture = ExtResource("615")
+texture = ExtResource("625")
 patch_margin_left = 15
 patch_margin_right = 15
 patch_margin_top = 10
@@ -370,7 +378,7 @@ offset_right = 35
 offset_top = -11
 offset_bottom = 1
 pivot_offset = Vector2(12.0, 12.0)
-texture = ExtResource("616")
+texture = ExtResource("626")
 expand_mode = 1
 mouse_filter = 2
 
@@ -384,7 +392,7 @@ offset_right = 26
 offset_top = 20
 offset_bottom = 32
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("462")
+texture = ExtResource("472")
 expand_mode = 1
 modulate = Color(0, 0, 0, 1)
 mouse_filter = 2
@@ -400,12 +408,16 @@ offset_top = 5
 offset_bottom = 85
 text = "txt_endless_boss_guide_skin_1"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "multiple"
+metadata/ck_custom_size = true
 clip_text = true
 autowrap_mode = 3
 grow_horizontal = 1
 grow_vertical = 1
 label_settings = SubResource("LabelSettings_6")
 mouse_filter = 2
+metadata/user_data = "localize2,fitMultipleLine"
 
 [node name="_imgInfoTooltipBullet2" type="TextureRect" parent="_root/_imgInfoTooltip"]
 anchor_left = 0
@@ -417,7 +429,7 @@ offset_right = 26
 offset_top = 100
 offset_bottom = 112
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("462")
+texture = ExtResource("472")
 expand_mode = 1
 modulate = Color(0, 0, 0, 1)
 mouse_filter = 2
@@ -433,12 +445,16 @@ offset_top = 85
 offset_bottom = 165
 text = "txt_endless_boss_guide_skin_2"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "multiple"
+metadata/ck_custom_size = true
 clip_text = true
 autowrap_mode = 3
 grow_horizontal = 1
 grow_vertical = 1
 label_settings = SubResource("LabelSettings_7")
 mouse_filter = 2
+metadata/user_data = "localize2,fitMultipleLine"
 
 [node name="_imgInfoTooltipBullet3" type="TextureRect" parent="_root/_imgInfoTooltip"]
 anchor_left = 0
@@ -450,7 +466,7 @@ offset_right = 26
 offset_top = 180
 offset_bottom = 192
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("462")
+texture = ExtResource("472")
 expand_mode = 1
 modulate = Color(0, 0, 0, 1)
 mouse_filter = 2
@@ -466,9 +482,13 @@ offset_top = 165
 offset_bottom = 245
 text = "txt_endless_boss_guide_skin_3"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "multiple"
+metadata/ck_custom_size = true
 clip_text = true
 autowrap_mode = 3
 grow_horizontal = 1
 grow_vertical = 1
 label_settings = SubResource("LabelSettings_8")
 mouse_filter = 2
+metadata/user_data = "localize2,fitMultipleLine"

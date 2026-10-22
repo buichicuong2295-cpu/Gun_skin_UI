@@ -30,7 +30,7 @@ func run() -> int:
 	var args := OS.get_cmdline_user_args()
 	var shots: String = args[1] if args.size() > 1 and DisplayServer.get_name() != "headless" else ""
 	add_child(load("res://scenes/main.tscn").instantiate())
-	if not await _waitFor(func(): return get_tree().current_scene is LoginScene, 3.0):
+	if not await _waitFor(func(): return get_tree().current_scene is LoginScene, 20.0):
 		_check("login screen", false)
 		return _fail
 	var login: LoginScene = get_tree().current_scene

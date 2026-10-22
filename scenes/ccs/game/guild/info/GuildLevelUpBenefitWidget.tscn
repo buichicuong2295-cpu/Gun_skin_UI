@@ -1,8 +1,8 @@
 [gd_scene load_steps=7 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-3/guild-level-up/benefit-frame-3.png.tres" id="2036"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-3/guild-level-up/benefit-member-icon.png.tres" id="2037"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-3/guild-level-up/benefit-frame-3.png.tres" id="2046"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-3/guild-level-up/benefit-member-icon.png.tres" id="2047"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -20,6 +20,8 @@ font_color = Color(0.64314, 0.36471, 0.20392, 1)
 offset_right = 0
 
 offset_bottom = 0
+
+mouse_filter = 2
 
 [node name="_root" type="Panel" parent="."]
 anchor_left = 0
@@ -57,7 +59,7 @@ offset_right = 33.5
 offset_top = -33
 offset_bottom = 33
 pivot_offset = Vector2(33.5, 33.0)
-texture = ExtResource("2036")
+texture = ExtResource("2046")
 expand_mode = 1
 mouse_filter = 2
 
@@ -71,7 +73,7 @@ offset_right = 24.5
 offset_top = -26.5
 offset_bottom = 26.5
 pivot_offset = Vector2(24.5, 26.5)
-texture = ExtResource("2037")
+texture = ExtResource("2047")
 expand_mode = 1
 mouse_filter = 2
 
@@ -94,3 +96,4 @@ grow_horizontal = 1
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
+metadata/user_data = "Empty"

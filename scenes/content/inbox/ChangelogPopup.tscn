@@ -1,9 +1,9 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_close.png.tres" id="107"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/popup_changelog.png" id="2342"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/popup_changelog_banner.png" id="2343"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/popup_changelog.png" id="2353"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/popup_changelog_banner.png" id="2354"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
 font = ExtResource("9")
@@ -40,12 +40,14 @@ texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
-[sub_resource type="LabelSettings" id="LabelSettings_6"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_7"]
 font = ExtResource("9")
 font_size = 50
 font_color = Color(0.039216, 0.32549, 0.46667, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8"]
 bg_color = Color(1, 1, 1, 0)
 
 [node name="Layer" type="Control"]
@@ -63,7 +65,7 @@ offset_right = 291
 offset_top = -344.5
 offset_bottom = 344.5
 pivot_offset = Vector2(291.0, 344.5)
-texture = ExtResource("2342")
+texture = ExtResource("2353")
 patch_margin_left = 193
 patch_margin_right = 193
 patch_margin_top = 303
@@ -80,7 +82,7 @@ offset_right = 510.5
 offset_top = -565
 offset_bottom = -403
 pivot_offset = Vector2(240.5, 81.0)
-texture = ExtResource("2343")
+texture = ExtResource("2354")
 expand_mode = 1
 mouse_filter = 2
 
@@ -116,6 +118,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_2")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_3")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_4")
 theme_override_styles/hover = SubResource("StyleBoxTexture_5")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_6")
 mouse_filter = 0
 
 [node name="_labelEmpty" type="Label" parent="_imgPopup"]
@@ -133,7 +136,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_6")
+label_settings = SubResource("LabelSettings_7")
 mouse_filter = 2
 visible = false
 
@@ -165,5 +168,5 @@ offset_right = 0
 offset_top = -0
 offset_bottom = 200
 pivot_offset = Vector2(250.0, 0.0)
-theme_override_styles/panel = SubResource("StyleBoxFlat_7")
+theme_override_styles/panel = SubResource("StyleBoxFlat_8")
 mouse_filter = 2

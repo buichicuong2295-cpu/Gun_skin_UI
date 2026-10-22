@@ -36,6 +36,8 @@ offset_right = 0
 
 offset_bottom = 0
 
+mouse_filter = 2
+
 [node name="_panelContainer" type="Panel" parent="."]
 anchor_left = 0
 anchor_right = 0
@@ -68,6 +70,7 @@ grow_horizontal = 1
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_2")
 mouse_filter = 2
+metadata/user_data = "localize"
 
 [node name="_imgBg" type="NinePatchRect" parent="_panelContainer"]
 anchor_left = 0.8708
@@ -119,6 +122,7 @@ grow_horizontal = 0
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
+metadata/user_data = "fitSingleLine"
 
 [node name="icon_info_1" type="Sprite2D" parent="_panelContainer/_imgBg"]
 position = Vector2(7.6055, 4.1695)
@@ -176,6 +180,7 @@ grow_vertical = 1
 grow_horizontal = 2
 label_settings = SubResource("LabelSettings_4")
 mouse_filter = 2
+metadata/user_data = "localize"
 
 [node name="_txtLabel2" type="Label" parent="_panelContainer/_tipsBg"]
 anchor_left = 0.2969
@@ -194,3 +199,4 @@ grow_horizontal = 1
 grow_vertical = 1
 label_settings = SubResource("LabelSettings_5")
 mouse_filter = 2
+metadata/user_data = "localize"

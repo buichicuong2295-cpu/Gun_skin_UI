@@ -1,13 +1,13 @@
-[gd_scene load_steps=21 format=3]
+[gd_scene load_steps=22 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_close.png.tres" id="107"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-contribute/frame_XP_progress_2.png.tres" id="1979"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-contribute/frame_XP_progress_3.png.tres" id="1980"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-info/icon_XP.png.tres" id="1981"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-3/guild-weekly-contribute/Noc_lose.png.tres" id="2136"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-3/guild-weekly-contribute/banner_muc_tieu.png.tres" id="2137"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-3/guild-lobby/btn_vao_lang.png.tres" id="2138"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-contribute/frame_XP_progress_2.png.tres" id="1988"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-contribute/frame_XP_progress_3.png.tres" id="1989"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-info/icon_XP.png.tres" id="1990"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-3/guild-weekly-contribute/Noc_lose.png.tres" id="2146"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-3/guild-weekly-contribute/banner_muc_tieu.png.tres" id="2147"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-3/guild-lobby/btn_vao_lang.png.tres" id="2148"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -43,34 +43,36 @@ font_size = 28
 font_color = Color(0.62353, 0.37647, 0.17255, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8"]
-texture = ExtResource("2138")
+texture = ExtResource("2148")
 texture_margin_left = 52.0
 texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_9"]
-texture = ExtResource("2138")
+texture = ExtResource("2148")
 texture_margin_left = 52.0
 texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_10"]
-texture = ExtResource("2138")
+texture = ExtResource("2148")
 texture_margin_left = 52.0
 texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_11"]
-texture = ExtResource("2138")
+texture = ExtResource("2148")
 texture_margin_left = 52.0
 texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
-[sub_resource type="LabelSettings" id="LabelSettings_12"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_12"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_13"]
 font = ExtResource("9")
 font_size = 40
 outline_size = 9
@@ -104,7 +106,7 @@ offset_right = 201
 offset_top = -283
 offset_bottom = -0
 pivot_offset = Vector2(201.0, 283.0)
-texture = ExtResource("2136")
+texture = ExtResource("2146")
 expand_mode = 1
 mouse_filter = 2
 
@@ -118,7 +120,7 @@ offset_right = 271
 offset_top = -317
 offset_bottom = 317
 pivot_offset = Vector2(271.0, 317.0)
-texture = ExtResource("2137")
+texture = ExtResource("2147")
 patch_margin_left = 40
 patch_margin_right = 40
 patch_margin_top = 290
@@ -165,6 +167,9 @@ offset_bottom = 31
 pivot_offset = Vector2(129.5, 31.0)
 text = "txt_warning"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -172,6 +177,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
+metadata/user_data = "localize2,fitSingleLine"
 
 [node name="_nodeWeeklyProgress" type="Control" parent="_layoutPopup"]
 anchor_left = 0.5
@@ -207,7 +213,7 @@ offset_right = 0
 offset_top = -21
 offset_bottom = 21
 pivot_offset = Vector2(182.595, 21.0)
-texture = ExtResource("1979")
+texture = ExtResource("1988")
 patch_margin_left = 17
 patch_margin_right = 17
 patch_margin_top = 13
@@ -224,7 +230,7 @@ offset_right = 0
 offset_top = -12.5
 offset_bottom = 12.5
 pivot_offset = Vector2(0.0, 12.5)
-texture = ExtResource("1980")
+texture = ExtResource("1989")
 patch_margin_left = 14
 patch_margin_right = 14
 patch_margin_top = 8
@@ -241,10 +247,12 @@ offset_right = 54.5
 offset_top = -22.5
 offset_bottom = 22.5
 pivot_offset = Vector2(54.5, 22.5)
+metadata/ck_text = true
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_5")
 mouse_filter = 2
+metadata/user_data = "EmptyString"
 
 [node name="_imgXpIcon" type="TextureRect" parent="_layoutPopup/_nodeWeeklyProgress/_layoutProgress"]
 anchor_left = 0
@@ -256,7 +264,7 @@ offset_right = 30
 offset_top = -30
 offset_bottom = 30
 pivot_offset = Vector2(30.0, 30.0)
-texture = ExtResource("1981")
+texture = ExtResource("1990")
 expand_mode = 1
 mouse_filter = 2
 
@@ -272,6 +280,9 @@ offset_bottom = 25.5
 pivot_offset = Vector2(250.0, 25.5)
 text = "txt_guild_weekly_fail"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -279,6 +290,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_6")
 mouse_filter = 2
+metadata/user_data = "localize2,fitSingleLine"
 
 [node name="_txtNote2" type="Label" parent="_layoutPopup"]
 anchor_left = 0.5
@@ -316,6 +328,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_8")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_9")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_10")
 theme_override_styles/hover = SubResource("StyleBoxTexture_11")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_12")
 mouse_filter = 0
 scale = Vector2(0.85, 0.85)
 
@@ -331,10 +344,14 @@ offset_bottom = 31
 pivot_offset = Vector2(110.5, 31.0)
 text = "txt_guild_quick_join"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_12")
+label_settings = SubResource("LabelSettings_13")
 mouse_filter = 2
+metadata/user_data = "localize2,fitSingleLine"

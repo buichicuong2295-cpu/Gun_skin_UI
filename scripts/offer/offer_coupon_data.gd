@@ -1,7 +1,6 @@
 ## OfferCouponData — src/offer/data/OfferCouponData.js: one kind of offer coupon (magic wand) the player holds: its
 ## item id and the expire time (s) of each coupon of that kind (ResponseInventoryList.offerCoupons); the percent is the
 ## inventory item's val1 (LobbyModule.getInventoryItem, ResponseItemsConsts).
-## (getCouponListStr — the coupon tooltip — is not ported: the coupon badge is not.)
 class_name OfferCouponData
 extends RefCounted
 
@@ -41,3 +40,19 @@ func isExpired() -> bool:
 	if _expiredSecondsArr.is_empty():
 		return true
 	return TimeUtil.isExpired(getMaxExpiredSeconds())
+
+
+## the coupons of this kind still running, one line each: "<name> i: <expires in> <countdown>" (the coupon tooltips)
+func getCouponListStr() -> String:
+	if _expiredSecondsArr.is_empty():
+		return ""
+	var now := TimeUtil.now()
+	var couponStrings := []
+	var couponName := Localization.text("txt_offer_coupon")
+	for i in _expiredSecondsArr.size():
+		var remainTime: float = _expiredSecondsArr[i] - now
+		if remainTime < 0:
+			continue
+		couponStrings.append(couponName + " " + str(i + 1) + ": " + Localization.text("txt_time_expire") + " "
+			+ TimeUtil.formatCountdownTime(remainTime))
+	return "\n".join(couponStrings)

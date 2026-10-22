@@ -1,7 +1,7 @@
 [gd_scene load_steps=6 format=3]
 
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/fortune-cookies/FortuneCookie_JarGlow.png.tres" id="3032"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/fortune-cookies/FortuneCookie_Jar5.png.tres" id="3033"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/fortune-cookies/FortuneCookie_JarGlow.png.tres" id="3043"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/fortune-cookies/FortuneCookie_Jar5.png.tres" id="3044"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(0, 0, 0, 0.8)
@@ -847,6 +847,8 @@ offset_right = 0
 
 offset_bottom = 0
 
+mouse_filter = 2
+
 [node name="_root" type="Control" parent="."]
 anchor_left = 0
 anchor_right = 0
@@ -880,7 +882,7 @@ offset_right = 193.88
 offset_top = -287.265
 offset_bottom = -30
 pivot_offset = Vector2(193.88, 257.2654)
-texture = ExtResource("3032")
+texture = ExtResource("3043")
 expand_mode = 1
 modulate = Color(1, 1, 1, 0.69804)
 mouse_filter = 2
@@ -895,7 +897,7 @@ offset_right = 246.061
 offset_top = -689
 offset_bottom = 40
 pivot_offset = Vector2(226.0, 729.0)
-texture = ExtResource("3033")
+texture = ExtResource("3044")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.95, 0.95)
@@ -913,6 +915,8 @@ pivot_offset = Vector2(750.0, 1500.0)
 theme_override_styles/panel = SubResource("StyleBoxFlat_1")
 mouse_filter = 2
 visible = false
+metadata/user_data = "FullScreen"
+metadata/full_screen = true
 
 [node name="_spineResult" type="Control" parent="_root"]
 anchor_left = 0
@@ -925,6 +929,7 @@ offset_top = -250
 offset_bottom = -250
 mouse_filter = 2
 visible = false
+metadata/user_data = "{\"atlas\":\"res.spine.prophecy.fortune_cookie\",\"animation\":\"idle\"}"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {

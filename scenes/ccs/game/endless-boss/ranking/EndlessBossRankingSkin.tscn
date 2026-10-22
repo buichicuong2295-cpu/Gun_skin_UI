@@ -15,6 +15,8 @@ offset_right = 0
 
 offset_bottom = 0
 
+mouse_filter = 2
+
 [node name="_pnlBtns" type="Panel" parent="."]
 anchor_left = 0
 anchor_right = 0
@@ -42,6 +44,7 @@ clip_contents = true
 horizontal_scroll_mode = 0
 vertical_scroll_mode = 3
 mouse_filter = 0
+metadata/user_data = "noscrollbar"
 
 [node name="_txtEmpty" type="Label" parent="_pnlBtns"]
 anchor_left = 0.5
@@ -55,9 +58,12 @@ offset_bottom = 21
 pivot_offset = Vector2(81.5, 21.0)
 text = "txt_non_skin"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "width:220"
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_2")
 mouse_filter = 2
+metadata/user_data = "localize, fitTextWidth:220"

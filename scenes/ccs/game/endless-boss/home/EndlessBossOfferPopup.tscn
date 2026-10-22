@@ -1,18 +1,18 @@
-[gd_scene load_steps=29 format=3]
+[gd_scene load_steps=30 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_close.png.tres" id="69"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-payment/price_btn.png.tres" id="344"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/endless-boss/equipment/EndlessBossGearItem.tscn" id="455"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss3/endless-boss-offer/popup.png.tres" id="587"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss3/endless-boss-offer/frame_item.png.tres" id="588"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss3/endless-boss-offer/frame_reward.png.tres" id="589"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss3/endless-boss-offer/frame_title.png.tres" id="590"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-2-vn/txt_endless_boss_offer.png.tres" id="591"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss3/endless-boss-offer/frame_time.png.tres" id="592"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-quest/clock.png.tres" id="593"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/offer_bonus.png.tres" id="594"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/event/event15/fishy-bank/Event15ChannelPanel.tscn" id="595"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/endless-boss/equipment/EndlessBossGearItem.tscn" id="465"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss3/endless-boss-offer/popup.png.tres" id="597"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss3/endless-boss-offer/frame_item.png.tres" id="598"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss3/endless-boss-offer/frame_reward.png.tres" id="599"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss3/endless-boss-offer/frame_title.png.tres" id="600"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-2-vn/txt_endless_boss_offer.png.tres" id="601"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss3/endless-boss-offer/frame_time.png.tres" id="602"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-quest/clock.png.tres" id="603"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/offer_bonus.png.tres" id="604"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/event/event15/fishy-bank/Event15ChannelPanel.tscn" id="605"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(0, 0, 0, 0.69804)
@@ -75,16 +75,18 @@ texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_13"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_13"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_14"]
 bg_color = Color(1, 1, 1, 0)
 
-[sub_resource type="LabelSettings" id="LabelSettings_14"]
+[sub_resource type="LabelSettings" id="LabelSettings_15"]
 font = ExtResource("9")
 font_size = 32
 outline_size = 6
 outline_color = Color(0.16863, 0.4549, 0.12157, 1)
 
-[sub_resource type="LabelSettings" id="LabelSettings_15"]
+[sub_resource type="LabelSettings" id="LabelSettings_16"]
 font = ExtResource("9")
 font_size = 52
 outline_size = 15
@@ -131,7 +133,7 @@ offset_right = 282.5
 offset_top = -259.5
 offset_bottom = 259.5
 pivot_offset = Vector2(282.5, 259.5)
-texture = ExtResource("587")
+texture = ExtResource("597")
 expand_mode = 1
 mouse_filter = 2
 
@@ -145,11 +147,11 @@ offset_right = 546.5
 offset_top = -794.5
 offset_bottom = -587.5
 pivot_offset = Vector2(226.5, 103.5)
-texture = ExtResource("588")
+texture = ExtResource("598")
 expand_mode = 1
 mouse_filter = 2
 
-[node name="_gearItem" parent="_root/_imgItemFrame" instance=ExtResource("455")]
+[node name="_gearItem" parent="_root/_imgItemFrame" instance=ExtResource("465")]
 anchor_left = 0.21
 anchor_right = 0.21
 anchor_top = 0.5
@@ -172,6 +174,9 @@ offset_top = -188
 offset_bottom = -152
 pivot_offset = Vector2(125.0, 18.0)
 text = "Vũ khí (Đặc Trưng)"
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -179,6 +184,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
+metadata/user_data = "fitSingleLine"
 
 [node name="_txtGearDesc" type="Label" parent="_root/_imgItemFrame"]
 anchor_left = 0
@@ -225,7 +231,7 @@ offset_right = 227
 offset_top = -555.5
 offset_bottom = -454.5
 pivot_offset = Vector2(227.0, 50.5)
-texture = ExtResource("589")
+texture = ExtResource("599")
 expand_mode = 1
 mouse_filter = 2
 
@@ -240,6 +246,7 @@ offset_top = -120
 offset_bottom = -90
 pivot_offset = Vector2(150.0, 15.0)
 text = "Quà tặng kèm"
+metadata/ck_text = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -271,7 +278,7 @@ offset_right = 534
 offset_top = -1074.5
 offset_bottom = -827.5
 pivot_offset = Vector2(214.0, 123.5)
-texture = ExtResource("590")
+texture = ExtResource("600")
 expand_mode = 1
 mouse_filter = 2
 
@@ -285,7 +292,7 @@ offset_right = 158.5
 offset_top = -23.5
 offset_bottom = 23.5
 pivot_offset = Vector2(158.5, 23.5)
-texture = ExtResource("591")
+texture = ExtResource("601")
 expand_mode = 1
 mouse_filter = 2
 
@@ -299,7 +306,7 @@ offset_right = 75
 offset_top = -18.5
 offset_bottom = 18.5
 pivot_offset = Vector2(75.0, 18.5)
-texture = ExtResource("592")
+texture = ExtResource("602")
 expand_mode = 1
 mouse_filter = 2
 
@@ -313,7 +320,7 @@ offset_right = 19.5
 offset_top = -23
 offset_bottom = 23
 pivot_offset = Vector2(19.5, 23.0)
-texture = ExtResource("593")
+texture = ExtResource("603")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.85, 0.85)
@@ -329,6 +336,9 @@ offset_top = -18
 offset_bottom = 18
 pivot_offset = Vector2(52.5, 18.0)
 text = "88:88:88"
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -336,6 +346,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_8")
 mouse_filter = 2
+metadata/user_data = "fitSingleLine"
 
 [node name="_btnClose" type="Button" parent="_root"]
 anchor_left = 0
@@ -351,6 +362,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_9")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_10")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_11")
 theme_override_styles/hover = SubResource("StyleBoxTexture_12")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_13")
 mouse_filter = 0
 scale = Vector2(0.8, 0.8)
 
@@ -364,7 +376,7 @@ offset_right = 126
 offset_top = -372.5
 offset_bottom = -267.5
 pivot_offset = Vector2(126.0, 52.5)
-theme_override_styles/panel = SubResource("StyleBoxFlat_13")
+theme_override_styles/panel = SubResource("StyleBoxFlat_14")
 mouse_filter = 0
 
 [node name="_imgBtnPay" type="NinePatchRect" parent="_root/_layoutPay"]
@@ -395,13 +407,17 @@ offset_top = -18
 offset_bottom = 18
 pivot_offset = Vector2(80.0, 18.0)
 text = "20,000vnd"
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_14")
+label_settings = SubResource("LabelSettings_15")
 mouse_filter = 2
+metadata/user_data = "fitSingleLine"
 
 [node name="_imgBonus" type="TextureRect" parent="_root/_layoutPay"]
 anchor_left = 1
@@ -413,7 +429,7 @@ offset_right = 84.5
 offset_top = -84.5
 offset_bottom = 84.5
 pivot_offset = Vector2(84.5, 84.5)
-texture = ExtResource("594")
+texture = ExtResource("604")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.6, 0.6)
@@ -430,15 +446,19 @@ offset_top = -41.5
 offset_bottom = 41.5
 pivot_offset = Vector2(79.0, 41.5)
 text = "+888%"
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_15")
+label_settings = SubResource("LabelSettings_16")
 mouse_filter = 2
+metadata/user_data = "fitSingleLine"
 
-[node name="_layoutChannel" parent="_root" instance=ExtResource("595")]
+[node name="_layoutChannel" parent="_root" instance=ExtResource("605")]
 anchor_left = 0
 anchor_right = 0
 anchor_top = 1

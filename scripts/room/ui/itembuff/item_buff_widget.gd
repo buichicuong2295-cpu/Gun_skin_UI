@@ -289,8 +289,8 @@ func useItemFail() -> void:
 	room.toastNotifyMess(str_, Vector2(room.size.x * 0.5, room.size.y - p.y), 1.0)  # toastNotifyMess takes y up
 
 
-## useItem(isAutoUse): PROPHECY_USE_BUFF (not enough -> notice and no more auto use)
-## TODO(GĐ3): BUFF_GUILD_SCORE without a guild -> GuildManager.requestQuickJoin first
+## useItem(isAutoUse): PROPHECY_USE_BUFF (not enough -> notice and no more auto use); a buff that needs a guild while I
+## have none asks to quick join first (the buff is used when the join answers within 3 s)
 func useItem(isAuto: bool = false) -> void:
 	if isUsing():
 		return
@@ -301,6 +301,18 @@ func useItem(isAuto: bool = false) -> void:
 		setIsAutoUse(false)
 		return
 	if not canUse():
+		return
+	var guildManager := GuildManager.getInstance()
+	if ItemConstants.isGuildRequired(_itemId) and guildManager.isAvailable() and not guildManager.hasGuild():
+		var itemId := _itemId
+		var onConfirm := func():
+			var callbackData := GuildData.CallbackObj.new().setCallback(func():
+				RoomModule.getInstance().sendUseBuffRequest(itemId, isAuto)).setTimeout(3)
+			guildManager.requestQuickJoin(callbackData)
+		var popup := PopupManager.showPopupInform("txt_guild_quick_join_to_use_buff", "emo_13.png", true, "", onConfirm)
+		if popup:
+			popup.setButtonText(Localization.text("txt_guild_quick_join"))
+			popup.setBtnCloseVisible(true)
 		return
 	RoomModule.getInstance().sendUseBuffRequest(_itemId, isAuto)
 

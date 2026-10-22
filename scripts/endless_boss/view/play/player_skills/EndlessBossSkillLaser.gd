@@ -362,7 +362,7 @@ func _returnNetToPool(net) -> void:
 
 func returnNetsOnMonsterDead(monster) -> void:
 	for net in _netPool:
-		if net.get_meta(&"inUse", false) and net.get_meta(&"target", null) == monster:
+		if net.get_meta(&"inUse", false) and (net.get_meta(&"target") if net.has_meta(&"target") else null) == monster:
 			_returnNetToPool(net)
 
 
@@ -370,12 +370,12 @@ func _updateNetPositions() -> void:
 	for net in _netPool:
 		if not net.get_meta(&"inUse", false):
 			continue
-		var target = net.get_meta(&"target", null)
+		var target = (net.get_meta(&"target") if net.has_meta(&"target") else null)
 		if not is_instance_valid(target):
 			_returnNetToPool(net)
 			continue
 		net.position = EndlessBossEntity.toView(target.getPosition())
-		var bullet = net.get_meta(&"bullet", null)
+		var bullet = (net.get_meta(&"bullet") if net.has_meta(&"bullet") else null)
 		if is_instance_valid(bullet) and bullet._startPos != null and bullet._endPos != null:
 			net.rotation_degrees = -_angleDeg(bullet) - 90
 

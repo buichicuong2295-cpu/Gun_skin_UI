@@ -304,7 +304,7 @@ func addArrow(desNode: Control, dpos: Vector2, rot: float) -> void:
 
 ## removeTips(fromDesNode): only the arrow of that node (any when null)
 func removeTips(fromDesNode: Control = null) -> void:
-	if fromDesNode and _arrow and is_instance_valid(_arrow) and _arrow.get_meta(&"desNode", null) != fromDesNode:
+	if fromDesNode and _arrow and is_instance_valid(_arrow) and (_arrow.get_meta(&"desNode") if _arrow.has_meta(&"desNode") else null) != fromDesNode:
 		return
 	if _tip and is_instance_valid(_tip):
 		_tip.queue_free()
@@ -2091,6 +2091,8 @@ func _onEnterTransitionDidFinishEvents() -> void:
 	fd.resetSessionData()
 	loadEvents()
 	EventActiveListNetworkHandler.getInstance().refreshOnLobbyEnter()
+	# refreshCycleHintEventsOnLobbyEnter (Event15's part waits for its port)
+	ProphecyManager.getInstance().refreshCycleHintIfNeeded()
 	# isNewAccount / in the tutorial: no lobby popups, JS continues the tutorial instead (a room again)
 	if not TutorialManager.getInstance().checkContinueInLobby(self):
 		_processCheckPopups()

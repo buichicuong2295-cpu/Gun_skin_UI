@@ -25,7 +25,6 @@ static func adoptFrom(placeholder: Control) -> GuildLevelProgressWidget:
 
 
 func _init_() -> void:
-	GuildInfoUi.applyTextures(self, "GuildLevelProgressWidget")
 	var bar: Control = ui("_imgProgressBar")
 	if bar:
 		bar.anchor_right = bar.anchor_left

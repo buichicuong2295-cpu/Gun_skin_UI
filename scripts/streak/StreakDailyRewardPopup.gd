@@ -38,7 +38,9 @@ static func loadItemId(img: Control, itemId: int, limit: float) -> void:
 	Utility.reloadImageTexture(img, ItemUtils.getItemImage(itemId))
 	img.pivot_offset = img.size * 0.5
 	img.scale = Vector2.ONE
-	EventUiUtils.fitMin(img, limit, limit, false)
+	# ck.ImageView LimitSize: the layout size (csd2tscn metadata/limit_size), else the given square
+	var lim: Vector2 = img.get_meta(&"limit_size", Vector2(limit, limit))
+	EventUiUtils.fitMin(img, lim.x, lim.y, false)
 
 
 ## UIUtils.setImageTexture (+ setCapInsets(cc.rect) on a NinePatchRect); the node shows (alpha of a missing frame)

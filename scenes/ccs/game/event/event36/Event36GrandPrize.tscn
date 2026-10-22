@@ -1,14 +1,14 @@
 [gd_scene load_steps=12 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/icon_info.png.tres" id="834"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_grandprize_container.png.tres" id="1077"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event36-1/event36_icon_milestone_normal.png.tres" id="1649"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event36-0/event36_milestone_box.png.tres" id="1659"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event36-0/event36_milestone_bar_1.png.tres" id="1660"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event36-0/event36_milestone_bar_2.png.tres" id="1661"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event36-0/event36_frame_gift.png.tres" id="1662"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/event36_token.png.tres" id="1663"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/icon_info.png.tres" id="843"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_grandprize_container.png.tres" id="1086"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event36-1/event36_icon_milestone_normal.png.tres" id="1658"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event36-0/event36_milestone_box.png.tres" id="1668"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event36-0/event36_milestone_bar_1.png.tres" id="1669"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event36-0/event36_milestone_bar_2.png.tres" id="1670"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event36-0/event36_frame_gift.png.tres" id="1671"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/event36_token.png.tres" id="1672"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
 font = ExtResource("9")
@@ -25,6 +25,8 @@ offset_right = 0
 
 offset_bottom = 0
 
+mouse_filter = 2
+
 [node name="_imgContainer" type="NinePatchRect" parent="."]
 anchor_left = 0
 anchor_right = 0
@@ -35,7 +37,7 @@ offset_right = 234.5
 offset_top = -0
 offset_bottom = 87
 pivot_offset = Vector2(234.5, 0.0)
-texture = ExtResource("1659")
+texture = ExtResource("1668")
 patch_margin_left = 38
 patch_margin_right = 40
 patch_margin_top = 28
@@ -52,7 +54,7 @@ offset_right = 206
 offset_top = -13.5
 offset_bottom = 13.5
 pivot_offset = Vector2(206.0, 13.5)
-texture = ExtResource("1660")
+texture = ExtResource("1669")
 patch_margin_left = 8
 patch_margin_right = 8
 patch_margin_top = 10
@@ -69,7 +71,7 @@ offset_right = 404.365
 offset_top = -23
 offset_bottom = -5
 pivot_offset = Vector2(0.0, 9.0)
-texture = ExtResource("1661")
+texture = ExtResource("1670")
 patch_margin_left = 4
 patch_margin_right = 4
 patch_margin_top = 4
@@ -86,7 +88,7 @@ offset_right = 30.5
 offset_top = -31.5
 offset_bottom = 31.5
 pivot_offset = Vector2(30.5, 31.5)
-texture = ExtResource("1662")
+texture = ExtResource("1671")
 expand_mode = 1
 mouse_filter = 2
 
@@ -111,7 +113,7 @@ offset_right = 30.5
 offset_top = -31.5
 offset_bottom = 31.5
 pivot_offset = Vector2(30.5, 31.5)
-texture = ExtResource("1662")
+texture = ExtResource("1671")
 expand_mode = 1
 mouse_filter = 2
 
@@ -136,7 +138,7 @@ offset_right = 57.5
 offset_top = -59.5
 offset_bottom = 59.5
 pivot_offset = Vector2(57.5, 59.5)
-texture = ExtResource("1077")
+texture = ExtResource("1086")
 expand_mode = 1
 mouse_filter = 2
 visible = false
@@ -195,7 +197,7 @@ offset_right = 36
 offset_top = -36.5
 offset_bottom = 36.5
 pivot_offset = Vector2(36.0, 36.5)
-texture = ExtResource("1649")
+texture = ExtResource("1658")
 expand_mode = 1
 mouse_filter = 2
 
@@ -209,7 +211,7 @@ offset_right = 21.5
 offset_top = -23.5
 offset_bottom = 23.5
 pivot_offset = Vector2(21.5, 23.5)
-texture = ExtResource("1663")
+texture = ExtResource("1672")
 expand_mode = 1
 mouse_filter = 2
 
@@ -223,7 +225,7 @@ offset_right = 234.5
 offset_top = -43.5
 offset_bottom = 43.5
 pivot_offset = Vector2(234.5, 43.5)
-texture = ExtResource("1659")
+texture = ExtResource("1668")
 expand_mode = 1
 modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
@@ -251,6 +253,6 @@ offset_right = 19.5
 offset_top = -20.5
 offset_bottom = 20.5
 pivot_offset = Vector2(19.5, 20.5)
-texture = ExtResource("834")
+texture = ExtResource("843")
 expand_mode = 1
 mouse_filter = 2

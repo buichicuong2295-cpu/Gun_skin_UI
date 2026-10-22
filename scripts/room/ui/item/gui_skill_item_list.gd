@@ -2,7 +2,8 @@
 ## of the room. Items sit 4 per row in a 9-slice panel that slides up (hide) / down (show) inside a clipping
 ## container; the arrow tab toggles it. Tracker / speed up / freeze / defrost are always shown (0 = greyed).
 ## The auto-use tip pops at each room entry; after the last tracker / speed up, a one-time buy tip + a hand on "+".
-## TODO(GĐ2): tutorial mode
+## Tutorial (GameUtils.isInTutorial / tutorialData.inTutorial): no empty always-visible items, no panel / show-hide tab /
+## quick buy (startTutorial), no tips; FINISHED_HAND_TIPS / UPDATE_HAND_TIPS move or drop the tutorial's hand.
 class_name GuiSkillItemList
 extends Control
 
@@ -121,10 +122,10 @@ func initItemSkillListInRoom(listSkillsData: Array) -> void:
 	var numRow := ceili((listSkillsData.size() + 1) / float(MAX_ITEM_DISPLAY))
 	if numRow <= 1:
 		_setBgOpacity(0)
-		showAndHide.visible = false
+		_setVisibleBtnShowHide(false)
 	else:
 		_setBgOpacity(1.0)
-		showAndHide.visible = true
+		_setVisibleBtnShowHide(true)
 		show_()
 	showTip.call_deferred()
 	_itemListInitialized = true
@@ -168,19 +169,21 @@ func layoutItems() -> void:
 			var node: Control = nodes[first + i]
 			var p := Vector2(xFirst + ITEM_WIDTH * i, yFirst - r * ITEM_HEIGHT)
 			node.position = Vector2(p.x, imageBg.size.y - p.y) - node.size * 0.5  # anchor (0.5, 0.5)
+	for node in nodes:
+		EventBus.dispatchCustomEvent("UPDATE_HAND_TIPS", node)
 
 
 func isAlwaysVisibleItem(itemId: int) -> bool:
 	return ALWAYS_VISIBLE_ITEM_IDS.has(itemId)
 
 
-## the summon boss only while Event16 is on. TODO(GĐ2): tutorial hides the empty ones
+## the summon boss only while Event16 is on; the empty always-visible ones not in the tutorial
 func _isItemAvailableForDisplay(item: ItemData) -> bool:
 	if item == null:
 		return false
 	if item.getId() == ID.SUMMON_BOSS and not Event16Data.getInstance().isAvailable():
 		return false
-	if isAlwaysVisibleItem(item.getId()):
+	if isAlwaysVisibleItem(item.getId()) and not _inTutorial():
 		return true
 	return item.getAmount() > 0
 
@@ -195,7 +198,7 @@ func prepareItemsForDisplay(items: Array) -> Array:
 		byId[item.getId()] = item
 		result.append(item)
 	for itemId in ALWAYS_VISIBLE_ITEM_IDS:
-		if byId.has(itemId):
+		if byId.has(itemId) or _inTutorial():
 			continue
 		var it: ItemData = ItemsManager.getInstance().getItemInventory(itemId)
 		byId[itemId] = it if it else ItemData.create(itemId, 0, -1)
@@ -242,10 +245,10 @@ func updatePos(reset: bool) -> void:
 			var numRow := ceili((listSkills.size() + 1) / float(MAX_ITEM_DISPLAY))
 			if numRow == 1:
 				_setBgOpacity(0)
-				showAndHide.visible = false
+				_setVisibleBtnShowHide(false)
 			else:
 				_setBgOpacity(1.0)
-				showAndHide.visible = true
+				_setVisibleBtnShowHide(true)
 	layoutItems()
 
 
@@ -304,7 +307,7 @@ func setVisibleItems(v: bool) -> void:
 		if is_instance_valid(s):
 			s.visible = v
 	if btnQuickBuy:
-		btnQuickBuy.visible = v
+		btnQuickBuy.visible = v and not TutorialData.getInstance().inTutorialV2()
 
 
 func blockAllSkillBomb(b: bool) -> void:
@@ -340,7 +343,7 @@ func updateItemSkillAfterUsed(itemId: int) -> void:
 		if (s.itemId == ID.BOMB or s.itemId == ID.BOMB_5) and s.item:
 			s.item.use()
 		if s.getAmount() <= 0 and not s.isFreeTrialItem():
-			if s.itemId == ID.SPEED_UP or s.itemId == ID.TRACKER:
+			if (s.itemId == ID.SPEED_UP or s.itemId == ID.TRACKER) and not TutorialData.getInstance().inTutorialV2():
 				get_tree().create_timer(0.5).timeout.connect(func():
 					if is_instance_valid(self):
 						checkPlayBuyTips(itemId))
@@ -348,10 +351,12 @@ func updateItemSkillAfterUsed(itemId: int) -> void:
 
 
 func _removeSkillWidget(s: ButtonItemSkill, updateLayout: bool = true) -> void:
+	EventBus.dispatchCustomEvent("FINISHED_HAND_TIPS", s)
 	listSkills.erase(s)
 	s.queue_free()
 	if updateLayout:
 		updatePos(true)
+	EventBus.dispatchCustomEvent("FINISHED_HAND_TIPS", self)
 
 
 func _handleDepletedItem(s: ButtonItemSkill) -> void:
@@ -359,7 +364,8 @@ func _handleDepletedItem(s: ButtonItemSkill) -> void:
 		return
 	s.setQuantity(0)
 	s.enableAutoUse(false)
-	if isAlwaysVisibleItem(s.itemId):
+	if isAlwaysVisibleItem(s.itemId) and not _inTutorial():
+		EventBus.dispatchCustomEvent("FINISHED_HAND_TIPS", s)
 		s.setEnableItem(true)
 		return
 	_removeSkillWidget(s)
@@ -378,9 +384,45 @@ func skipGameLoopUsingSkillItem() -> void:
 			s.item.stopCountdown()
 
 
-## opacity 0 hides only the panel (cascade off), the items stay
+## opacity 0 hides only the panel (cascade off), the items stay; always 0 in the tutorial
 func _setBgOpacity(a: float) -> void:
+	if a > 0 and TutorialData.getInstance().inTutorialV2():
+		a = 0
 	imageBg.self_modulate.a = a
+
+
+## the show / hide tab: never in the tutorial
+func _setVisibleBtnShowHide(v: bool) -> void:
+	if v and TutorialData.getInstance().inTutorialV2():
+		v = false
+	showAndHide.visible = v
+
+
+## GameUtils.isInTutorial (version 1 or 2)
+static func _inTutorial() -> bool:
+	return TutorialData.getInstance().inTutorial()
+
+
+## startTutorial (RoomScene._startTutorial): no quick buy, no show / hide tab, no panel
+func startTutorial() -> void:
+	if btnQuickBuy:
+		btnQuickBuy.visible = false
+	_setVisibleBtnShowHide(false)
+	_setBgOpacity(0)
+
+
+## refreshItemsAfterTutorial (the version 1 tutorial is over): the items again, the empty shortcuts too
+func refreshItemsAfterTutorial() -> void:
+	updateItems()
+
+
+## _shouldPreserveMissingSkillWidget: the auto shoot button stays out of the inventory (in the tutorial: while it has some)
+func _shouldPreserveMissingSkillWidget(s: ButtonItemSkill) -> bool:
+	if s == null or s.itemId != ID.AUTO_SHOOT:
+		return false
+	if not _inTutorial():
+		return true
+	return s.getAmount() > 0
 
 
 ## show: the panel slides down to its place (EaseExponentialOut 0.7 s)
@@ -457,7 +499,7 @@ func updateItems() -> void:
 		else:
 			addNewSkillItem(it.getId(), it.getAmount(), true)
 	for s in listSkills.duplicate():
-		if s and s.itemId == ID.AUTO_SHOOT:
+		if s == null or _shouldPreserveMissingSkillWidget(s):
 			continue
 		if not desired.has(s.itemId):
 			_removeSkillWidget(s, false)
@@ -467,7 +509,7 @@ func updateItems() -> void:
 
 ## a new button; it resumes the cooldown that was running when it was removed
 func addNewSkillItem(itemID: int, amount: float, skipLayout: bool = false) -> void:
-	if amount <= 0 and not isAlwaysVisibleItem(itemID):
+	if amount <= 0 and not (isAlwaysVisibleItem(itemID) and not _inTutorial()):
 		return
 	var s := createItem(ItemData.create(itemID, amount))
 	imageBg.add_child(s)
@@ -652,6 +694,8 @@ func addTip() -> void:
 ## showTip: at the show / hide button's anchor point (0.5, 0: its bottom centre), pops (0.75 -> 1.1 -> 1), stays its
 ## life time, fades bigger; the hand goes too
 func showTip() -> void:
+	if TutorialData.getInstance().inTutorialV2():
+		return
 	if tip == null or not is_instance_valid(tip):
 		addTip()
 	var c := get_global_transform_with_canvas().affine_inverse() * (showAndHide.get_global_transform_with_canvas() * (showAndHide.size * Vector2(0.5, 1)))

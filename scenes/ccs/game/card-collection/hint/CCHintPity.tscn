@@ -99,6 +99,8 @@ offset_right = 0
 
 offset_bottom = 0
 
+mouse_filter = 2
+
 [node name="_root" type="Control" parent="."]
 anchor_left = 0
 anchor_right = 0
@@ -224,6 +226,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_4")
 mouse_filter = 2
+metadata/user_data = "toUpperCase"
 
 [node name="_imgCard" type="TextureRect" parent="_root/_layoutContent/_layoutInnerContent"]
 anchor_left = 0
@@ -260,6 +263,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_5")
 mouse_filter = 2
+metadata/user_data = "NoOutline,Empty"
 
 [node name="_txtCardAmoount" type="Label" parent="_root/_layoutContent/_layoutInnerContent"]
 anchor_left = 0.8547
@@ -278,6 +282,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_6")
 mouse_filter = 2
+metadata/user_data = "NoOutline,Empty"
 
 [node name="_imgArrow" type="NinePatchRect" parent="_root"]
 anchor_left = 0

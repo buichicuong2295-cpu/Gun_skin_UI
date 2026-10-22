@@ -1,7 +1,7 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/wheel-boss/WheelBossGoldBar.png.tres" id="2704"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-0-vn/superSpin_textSpin.png.tres" id="3226"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/wheel-boss/WheelBossGoldBar.png.tres" id="2715"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-0-vn/superSpin_textSpin.png.tres" id="3237"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -12,11 +12,15 @@ bg_color = Color(1, 1, 1, 0)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3"]
 bg_color = Color(1, 1, 1, 0)
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4"]
+
 [node name="Node" type="Control"]
 
 offset_right = 0
 
 offset_bottom = 0
+
+mouse_filter = 2
 
 [node name="_root" type="Control" parent="."]
 anchor_left = 0
@@ -50,7 +54,7 @@ offset_right = 232.01
 offset_top = -78.5
 offset_bottom = 78.5
 pivot_offset = Vector2(232.01005, 78.5)
-texture = ExtResource("2704")
+texture = ExtResource("2715")
 patch_margin_left = 73
 patch_margin_right = 89
 patch_margin_top = 31
@@ -324,6 +328,11 @@ offset_right = 256.322
 offset_top = -266.857
 offset_bottom = -112.857
 pivot_offset = Vector2(67.5, 77.0)
+theme_override_styles/normal = SubResource("StyleBoxEmpty_4")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_4")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_4")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_4")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_4")
 mouse_filter = 0
 
 [node name="_imgTextSpin" type="TextureRect" parent="_root/_layoutContainer/_btnSpin"]
@@ -336,6 +345,6 @@ offset_right = 55
 offset_top = -22
 offset_bottom = 22
 pivot_offset = Vector2(55.0, 22.0)
-texture = ExtResource("3226")
+texture = ExtResource("3237")
 expand_mode = 1
 mouse_filter = 2

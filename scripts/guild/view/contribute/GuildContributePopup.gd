@@ -32,7 +32,6 @@ static func showPopup() -> GuildContributePopup:
 func _init() -> void:
 	super()
 	syncAllChild(Ccs.GuildContributePopup)
-	GuildQuestUi.applyTextures(self, "GuildContributePopup")
 	_initPopup()
 	(ui("_imgPopup") as Control).mouse_filter = Control.MOUSE_FILTER_STOP
 	_hint = ItemHintDelegate.new(ui("_layoutPopup"), 10)

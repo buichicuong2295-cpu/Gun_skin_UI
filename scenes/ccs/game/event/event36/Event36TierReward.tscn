@@ -2,9 +2,9 @@
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/common_small_gold.png.tres" id="154"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event36-0/event36_icon_check.png.tres" id="1648"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event36-0/event36_choose_reward_1.png.tres" id="1691"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event36-0/event36_choose_reward_2.png.tres" id="1692"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event36-0/event36_icon_check.png.tres" id="1657"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event36-0/event36_choose_reward_1.png.tres" id="1700"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event36-0/event36_choose_reward_2.png.tres" id="1701"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -21,6 +21,8 @@ outline_color = Color(0.64706, 0.16471, 0.16471, 1)
 offset_right = 0
 
 offset_bottom = 0
+
+mouse_filter = 2
 
 [node name="_layout" type="Panel" parent="."]
 anchor_left = 0
@@ -45,7 +47,7 @@ offset_right = 54
 offset_top = -22.5
 offset_bottom = 22.5
 pivot_offset = Vector2(54.0, 22.5)
-texture = ExtResource("1691")
+texture = ExtResource("1700")
 expand_mode = 1
 mouse_filter = 2
 
@@ -59,7 +61,7 @@ offset_right = 55.5
 offset_top = -23.5
 offset_bottom = 23.5
 pivot_offset = Vector2(55.5, 23.5)
-texture = ExtResource("1692")
+texture = ExtResource("1701")
 expand_mode = 1
 mouse_filter = 2
 
@@ -109,7 +111,7 @@ offset_right = 100.954
 offset_top = -31.5932
 offset_bottom = 1.4068
 pivot_offset = Vector2(18.0, 16.5)
-texture = ExtResource("1648")
+texture = ExtResource("1657")
 expand_mode = 1
 mouse_filter = 2
 visible = false

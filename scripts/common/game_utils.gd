@@ -108,11 +108,11 @@ static func animEarnItem(itemID: int, itemAmount: float, parent: Node, pos: Vect
 
 # ──────────────────────── Coordinates (Cocos <-> Godot) ────────────────────────
 
-## cc.winSize: the visible design area
+## cc.winSize: the visible design area (the screen's, also for a node not in the tree yet)
 static func getWinSize(node: Node) -> Vector2:
 	if node and node.is_inside_tree():
 		return node.get_viewport().get_visible_rect().size
-	return BaseNode.DESIGN_SIZE
+	return RoomUtil.WIN_SIZE
 
 
 ## Utility.getWorldPosition(node): the node's anchor point (pivot) in Cocos world space

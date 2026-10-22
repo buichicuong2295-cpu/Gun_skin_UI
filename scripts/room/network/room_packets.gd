@@ -355,8 +355,10 @@ class CmdReceiveIngameOpenFire extends InPacket:
 			getDouble()
 
 
-## cc.winSize — logical design size (640x1136, FIXED_WIDTH on tall phones handled by stretch aspect=expand)
-const WIN_SIZE := Vector2(640, 1136)
+## cc.winSize: the visible screen (RoomUtil.WIN_SIZE)
+static var WIN_SIZE: Vector2:
+	get:
+		return RoomUtil.WIN_SIZE
 
 
 ## RoomPacket.unpackUserInRoom
@@ -401,6 +403,17 @@ class RatingRequest extends OutPacket:
 
 
 ## NumBotRequest (BOT_NUM): how many client bots sit in my room
+## NewbieBuffRequest (INGAME_BUFF_NEWBIE): the tutorial's buff on a fish type
+class NewbieBuffRequest extends OutPacket:
+	var fishType := 0
+
+	func getId() -> int:
+		return PacketId.INGAME_BUFF_NEWBIE
+
+	func writeData() -> void:
+		putInt(fishType)
+
+
 class NumBotRequest extends OutPacket:
 	var botNum := 0
 

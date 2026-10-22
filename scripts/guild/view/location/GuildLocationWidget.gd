@@ -8,14 +8,12 @@ extends BaseNode
 static func create() -> GuildLocationWidget:
 	var w := GuildLocationWidget.new()
 	w.syncAllChild(Ccs.GuildLocationWidget)
-	GuildInfoUi.applyTextures(w, "GuildLocationWidget")
 	return w
 
 
 static func adoptFrom(placeholder: Control) -> GuildLocationWidget:
 	var w := GuildLocationWidget.new()
 	EventUiUtils.adopt(w, placeholder)
-	GuildInfoUi.applyTextures(w, "GuildLocationWidget")
 	return w
 
 

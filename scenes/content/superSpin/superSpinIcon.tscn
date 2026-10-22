@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/glow/wheel_eff_congrate2.png.tres" id="135"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/common_reddot.png.tres" id="336"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/glow/wheel_eff_congrate.png.tres" id="398"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_superspin.png.tres" id="3209"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_superspin.png.tres" id="3220"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -21,6 +21,8 @@ outline_color = Color(0.37647, 0.26275, 0.07451, 1)
 offset_right = 0
 
 offset_bottom = 0
+
+mouse_filter = 2
 
 [node name="_panelContainers" type="Panel" parent="."]
 anchor_left = 0
@@ -75,9 +77,9 @@ offset_right = 46
 offset_top = -50
 offset_bottom = 50
 pivot_offset = Vector2(46.0, 50.0)
-texture_normal = ExtResource("3209")
-texture_pressed = ExtResource("3209")
-texture_disabled = ExtResource("3209")
+texture_normal = ExtResource("3220")
+texture_pressed = ExtResource("3220")
+texture_disabled = ExtResource("3220")
 ignore_texture_size = true
 stretch_mode = 0
 mouse_filter = 0

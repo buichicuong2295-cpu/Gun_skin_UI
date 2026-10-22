@@ -1,9 +1,9 @@
 [gd_scene load_steps=8 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/e31_token.png.tres" id="1471"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31/e31_btn_map_2.png.tres" id="1474"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31/e31_number_bar.png.tres" id="1475"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/e31_token.png.tres" id="1480"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31/e31_btn_map_2.png.tres" id="1483"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31/e31_number_bar.png.tres" id="1484"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -23,6 +23,8 @@ font_size = 33
 offset_right = 0
 
 offset_bottom = 0
+
+mouse_filter = 2
 
 [node name="_panelContainer" type="Panel" parent="."]
 anchor_left = 0
@@ -47,7 +49,7 @@ offset_right = 0
 offset_top = -57
 offset_bottom = 57
 pivot_offset = Vector2(141.0111, 57.0)
-texture = ExtResource("1474")
+texture = ExtResource("1483")
 patch_margin_left = 32
 patch_margin_right = 32
 patch_margin_top = 12
@@ -82,7 +84,7 @@ offset_right = 0
 offset_top = -23.1237
 offset_bottom = 23.1237
 pivot_offset = Vector2(97.7984, 23.1237)
-texture = ExtResource("1475")
+texture = ExtResource("1484")
 patch_margin_left = 32
 patch_margin_right = 32
 patch_margin_top = 12
@@ -119,7 +121,7 @@ offset_right = 25
 offset_top = -76.1636
 offset_bottom = -24.1636
 pivot_offset = Vector2(25.0, 26.0)
-texture = ExtResource("1471")
+texture = ExtResource("1480")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.7, 0.7)

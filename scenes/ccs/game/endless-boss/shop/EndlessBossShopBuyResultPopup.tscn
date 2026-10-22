@@ -4,9 +4,9 @@
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_orange.png.tres" id="106"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_green_3.png.tres" id="367"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-victory/popup.png.tres" id="692"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-victory/frame_title.png.tres" id="693"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-2-vn/txt_endless_boss_chuc_mung.png.tres" id="694"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-victory/popup.png.tres" id="702"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-victory/frame_title.png.tres" id="703"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-2-vn/txt_endless_boss_chuc_mung.png.tres" id="704"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -83,7 +83,7 @@ offset_right = 257.5
 offset_top = -539.5
 offset_bottom = 261.5
 pivot_offset = Vector2(257.5, 400.5)
-texture = ExtResource("692")
+texture = ExtResource("702")
 expand_mode = 1
 mouse_filter = 2
 
@@ -97,7 +97,7 @@ offset_right = 268.5
 offset_top = -29
 offset_bottom = 29
 pivot_offset = Vector2(268.5, 29.0)
-texture = ExtResource("693")
+texture = ExtResource("703")
 expand_mode = 1
 mouse_filter = 2
 
@@ -111,7 +111,7 @@ offset_right = 194.5
 offset_top = -33
 offset_bottom = 33
 pivot_offset = Vector2(194.5, 33.0)
-texture = ExtResource("694")
+texture = ExtResource("704")
 expand_mode = 1
 mouse_filter = 2
 
@@ -127,12 +127,15 @@ offset_bottom = 26.5
 pivot_offset = Vector2(177.0, 26.5)
 text = "txt_you_received_rewards"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "width:350"
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_2")
 mouse_filter = 2
+metadata/user_data = "localize2,fitTextWidth:350"
 
 [node name="_layoutClaim" type="Panel" parent="_root/_imgPopup"]
 anchor_left = 0.5
@@ -171,6 +174,9 @@ offset_right = 64.7491
 offset_top = -22
 offset_bottom = 22
 pivot_offset = Vector2(64.7491, 22.0)
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -178,6 +184,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_4")
 mouse_filter = 2
+metadata/user_data = "fitSingleLine,EmptyString"
 
 [node name="_layoutInner" type="Panel" parent="_root"]
 anchor_left = 0
@@ -191,6 +198,7 @@ offset_bottom = 202.5
 pivot_offset = Vector2(217.5, 202.5)
 theme_override_styles/panel = SubResource("StyleBoxFlat_5")
 mouse_filter = 2
+metadata/user_data = "IgnoreFill"
 
 [node name="_gridRewards" type="Panel" parent="_root/_layoutInner"]
 anchor_left = 0
@@ -204,6 +212,7 @@ offset_bottom = -73
 pivot_offset = Vector2(217.5, 150.0)
 theme_override_styles/panel = SubResource("StyleBoxFlat_6")
 mouse_filter = 2
+metadata/user_data = "IgnoreFill"
 
 [node name="_layoutShare" type="Panel" parent="_root"]
 anchor_left = 0
@@ -243,6 +252,9 @@ offset_top = -22.7964
 offset_bottom = 22.7964
 pivot_offset = Vector2(81.07, 22.79635)
 text = "Chia sẻ"
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -250,3 +262,4 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_8")
 mouse_filter = 2
+metadata/user_data = "fitSingleLine"

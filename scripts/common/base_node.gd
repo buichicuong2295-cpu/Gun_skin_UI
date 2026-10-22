@@ -18,6 +18,8 @@ var _nodes: Dictionary = {}  # name -> Node (all descendants, raw names + BaseSc
 var _onSound := true
 ## BaseScreen._splitName: also bind "btn_Close" as "btnClose"
 var _splitName := true
+## layout images from a text sheet ([node, texture property]): they follow the language (Localization.replaceTextSheet)
+var _localizedImages: Array = []
 
 
 func _init() -> void:
@@ -51,8 +53,12 @@ func syncAllChild(scene_path: String) -> Control:
 	else:
 		size = root_size
 	_action = _rootNode.get_node_or_null("AnimationPlayer") as AnimationPlayer
+	# ccs-parser ParserResult.appendSetName: root UserData "setName" -> this.setName(<class name>)
+	if String(_rootNode.get_meta(&"user_data", "")).contains("setName"):
+		name = scene_path.get_file().get_basename()
 	_nodes.clear()
 	_collect(_rootNode)
+	_initLocalizedImages()
 	return _rootNode
 
 
@@ -153,6 +159,16 @@ func _collect(n: Node) -> void:
 		# BaseNode/BaseScreen: Text nodes named "text_..." become CustomRichText (markup-capable labels)
 		elif c is Label and (nm.contains("text_") or nm.begins_with("_text")):
 			c = CustomRichText.createFromText(c as Label)
+		# ck.Text UserData fitSingleLine / fitMultipleLine / fitTextWidth / ellipsis (csd2tscn metadata/ck_fit):
+		# re-fitted on every text change like ck.Text.setString
+		elif c is Label and c.has_meta(&"ck_fit"):
+			CKText.attach(c as Label)
+		elif c is Label and c.has_meta(&"ck_text"):
+			TextUtils.defaultFontSize(c as Label)  # ck.Text setDefaultFontSize: TextUtils fits start from it
+		# ccs-parser BaseParser.parseSize: UserData "FullScreen" -> setContentSize(cc.winSize)
+		if c is Control and c.has_meta(&"full_screen"):
+			_sizeToWinSize(c as Control)
+		_collectLocalizedImage(c)
 		_nodes[nm] = c
 		if _splitName:
 			var parts := nm.split("_")
@@ -161,6 +177,49 @@ func _collect(n: Node) -> void:
 		if c is BaseButton:
 			_wireButton(c as BaseButton)
 		_collect(c)
+
+
+## setContentSize(cc.winSize) keeping the anchor point (the visible design area, also before entering the tree)
+static func _sizeToWinSize(c: Control) -> void:
+	var tree := Engine.get_main_loop() as SceneTree
+	var win: Vector2 = tree.root.get_visible_rect().size if tree and tree.root else DESIGN_SIZE
+	UIUtils.setCocosWidth(c, win.x)
+	UIUtils.setCocosHeight(c, win.y)
+
+
+const _TEXTURE_PROPS := {"TextureRect": [&"texture"], "NinePatchRect": [&"texture"], "Sprite2D": [&"texture"],
+	"TextureButton": [&"texture_normal", &"texture_pressed", &"texture_disabled"]}
+
+
+## images with text (text sheet frames) take the current language's frame (LanguageMgr.addTextSheet: the sheets are
+## swapped before the layout loads its frames)
+func _collectLocalizedImage(c: Node) -> void:
+	var props = _TEXTURE_PROPS.get(c.get_class())
+	if props == null:
+		return
+	for prop: StringName in props:
+		if Localization.localizeNodeTexture(c, prop):
+			_localizedImages.append([c, prop])
+
+
+## EVENT_LOCALIZE (a language change while the layout is shown) / entering the tree again: the images follow
+func _initLocalizedImages() -> void:
+	if _localizedImages.is_empty() or tree_entered.is_connected(_onLocalizedImagesEnter):
+		return
+	tree_entered.connect(_onLocalizedImagesEnter)
+	if is_inside_tree():
+		_onLocalizedImagesEnter()
+
+
+func _onLocalizedImagesEnter() -> void:
+	relocalizeImages()
+	EventBus.addListenerToNode(self, CustomEvent.EVENT_LOCALIZE, func(_v): relocalizeImages())
+
+
+func relocalizeImages() -> void:
+	for e: Array in _localizedImages:
+		if is_instance_valid(e[0]):
+			Localization.localizeNodeTexture(e[0], e[1])
 
 
 func _wireButton(b: BaseButton) -> void:
@@ -173,7 +232,12 @@ func _wireButton(b: BaseButton) -> void:
 
 ## Cocos button pressed action: scale to 1 + zoomScale while held, back on release
 func _pressFx(b: Control, down: bool) -> void:
-	b.pivot_offset = b.size * 0.5
+	# zoom around the centre; a scaled button (profile tabs at 0.62) keeps where it is drawn: moving the pivot of a
+	# scaled control moves its picture by (old - new pivot) * (1 - scale)
+	var pivot := b.size * 0.5
+	if b.pivot_offset != pivot:
+		b.position += (b.pivot_offset - pivot) * (Vector2.ONE - b.scale)
+		b.pivot_offset = pivot
 	var base: Vector2 = b.get_meta(&"_base_scale", b.scale)
 	if down:
 		b.set_meta(&"_base_scale", base)

@@ -215,6 +215,7 @@ pivot_offset = Vector2(323.2, 573.68)
 texture = ExtResource("351")
 expand_mode = 1
 mouse_filter = 2
+metadata/user_data = "LocalTexture:dynamic-update"
 
 [node name="_spineNPC" type="Control" parent="_layoutBackground"]
 anchor_left = 0.5
@@ -226,6 +227,7 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 mouse_filter = 2
+metadata/user_data = "{\"atlas\":\"res.spine.card_collection.mermaid\",\"animation\":\"animation\"}"
 scale = Vector2(0.85, 0.85)
 
 [node name="_imgTable" type="TextureRect" parent="_layoutBackground"]
@@ -392,12 +394,14 @@ offset_bottom = 21
 pivot_offset = Vector2(56.0, 21.0)
 text = "txt_skip"
 metadata/localize_key = true
+metadata/ck_text = true
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 0
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_6")
 mouse_filter = 2
+metadata/user_data = "localize2"
 
 [node name="_layoutElements" type="Panel" parent="_layoutUI"]
 anchor_left = 0
@@ -456,6 +460,9 @@ offset_bottom = 21.2549
 pivot_offset = Vector2(89.25, 21.25485)
 text = "txt_endless_boss_payment_roll"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -463,6 +470,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_9")
 mouse_filter = 2
+metadata/user_data = "localize2,fitSingleLine"
 
 [node name="_layoutCost" type="Panel" parent="_layoutUI/_layoutElements/_layoutBtnRoll"]
 anchor_left = 0.06
@@ -503,6 +511,7 @@ offset_top = -23.3963
 offset_bottom = 19.6037
 pivot_offset = Vector2(23.253999999999998, 23.3963)
 text = "100"
+metadata/ck_text = true
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
@@ -548,6 +557,9 @@ offset_top = -16
 offset_bottom = 16
 pivot_offset_ratio = Vector2(0.5, 0.5)
 text = "0"
+metadata/ck_text = true
+metadata/ck_fit = "width:35"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -555,6 +567,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_13")
 mouse_filter = 2
+metadata/user_data = "fitTextWidth:35"
 scale = Vector2(0.9014, 1)
 
 [node name="_layoutGiftsHint" type="Panel" parent="_layoutUI/_layoutElements"]
@@ -791,6 +804,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_17")
 mouse_filter = 2
+metadata/user_data = "EmptyString"
 
 [node name="_imgInventory" type="TextureRect" parent="_layoutUI"]
 anchor_left = 0.08

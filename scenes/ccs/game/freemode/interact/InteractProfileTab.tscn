@@ -1,19 +1,19 @@
 [gd_scene load_steps=23 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_elipse_yellow.png.tres" id="829"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_elipse_yellow_disable.png.tres" id="830"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/freemode/frames/interact/interact_frame_3.png.tres" id="1895"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/freemode/frames/interact/interact_frame_2.png.tres" id="1896"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/freemode/frames/interact/interact_frame_1.png.tres" id="1897"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/freemode/frames/interact/interact_frame_vip.png.tres" id="1898"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/freemode/frames/interact/interact_frame_VIP_glow.png.tres" id="1899"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/guild_badge_6.png.tres" id="1900"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-0/Guild_Medal_6_1.png.tres" id="1901"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/freemode/frames/interact/interact_frame_ngoaitrang2.png.tres" id="1902"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/freemode/frames/interact/interact_line.png.tres" id="1903"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/freemode/frames/interact/interact_frame_ngoaitrang1.png.tres" id="1904"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/freemode/frames/interact/interact_frame_medal.png.tres" id="1905"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_elipse_yellow.png.tres" id="838"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_elipse_yellow_disable.png.tres" id="839"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/freemode/frames/interact/interact_frame_3.png.tres" id="1904"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/freemode/frames/interact/interact_frame_2.png.tres" id="1905"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/freemode/frames/interact/interact_frame_1.png.tres" id="1906"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/freemode/frames/interact/interact_frame_vip.png.tres" id="1907"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/freemode/frames/interact/interact_frame_VIP_glow.png.tres" id="1908"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/guild_badge_6.png.tres" id="1909"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-0/Guild_Medal_6_1.png.tres" id="1910"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/freemode/frames/interact/interact_frame_ngoaitrang2.png.tres" id="1911"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/freemode/frames/interact/interact_line.png.tres" id="1912"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/freemode/frames/interact/interact_frame_ngoaitrang1.png.tres" id="1913"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/freemode/frames/interact/interact_frame_medal.png.tres" id="1914"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -64,6 +64,8 @@ offset_right = 0
 
 offset_bottom = 0
 
+mouse_filter = 2
+
 [node name="_scrollView" type="ScrollContainer" parent="."]
 anchor_left = 0
 anchor_right = 0
@@ -105,7 +107,7 @@ offset_right = 253.035
 offset_top = -0
 offset_bottom = 206
 pivot_offset = Vector2(254.9652, 0.0)
-texture = ExtResource("1895")
+texture = ExtResource("1904")
 patch_margin_left = 47
 patch_margin_right = 47
 patch_margin_top = 20
@@ -122,7 +124,7 @@ offset_right = 67.5
 offset_top = -76
 offset_bottom = 76
 pivot_offset = Vector2(67.5, 76.0)
-texture = ExtResource("1896")
+texture = ExtResource("1905")
 expand_mode = 1
 mouse_filter = 2
 
@@ -138,11 +140,13 @@ offset_bottom = 15
 pivot_offset = Vector2(31.5, 15.0)
 text = "txt_reborn"
 metadata/localize_key = true
+metadata/ck_text = true
 horizontal_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_2")
 mouse_filter = 2
+metadata/user_data = "localize2"
 
 [node name="_imgBaseVIP" type="NinePatchRect" parent="_scrollView/_scrollView_Content/_pnl/_imgBaseRebornGuild"]
 anchor_left = 0.18
@@ -154,7 +158,7 @@ offset_right = 73.5
 offset_top = -76
 offset_bottom = 76
 pivot_offset = Vector2(73.5, 76.0)
-texture = ExtResource("1897")
+texture = ExtResource("1906")
 patch_margin_left = 47
 patch_margin_right = 47
 patch_margin_top = 20
@@ -171,7 +175,7 @@ offset_right = 80.5
 offset_top = -80.5
 offset_bottom = 80.5
 pivot_offset = Vector2(80.5, 80.5)
-texture = ExtResource("1898")
+texture = ExtResource("1907")
 expand_mode = 1
 mouse_filter = 2
 
@@ -185,7 +189,7 @@ offset_right = 81.5
 offset_top = -81.5
 offset_bottom = 81.5
 pivot_offset = Vector2(81.5, 81.5)
-texture = ExtResource("1899")
+texture = ExtResource("1908")
 expand_mode = 1
 mouse_filter = 2
 
@@ -250,7 +254,7 @@ offset_right = 82.5
 offset_top = -76
 offset_bottom = 76
 pivot_offset = Vector2(82.5, 76.0)
-texture = ExtResource("1896")
+texture = ExtResource("1905")
 patch_margin_left = 67
 patch_margin_right = 7
 patch_margin_top = 20
@@ -275,6 +279,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_4")
 mouse_filter = 2
+metadata/user_data = "localize2"
 
 [node name="_imgGuildBadge" type="TextureRect" parent="_scrollView/_scrollView_Content/_pnl/_imgBaseRebornGuild/_imgBaseGuild"]
 anchor_left = 0.2743
@@ -286,7 +291,7 @@ offset_right = 47
 offset_top = -37
 offset_bottom = 37
 pivot_offset = Vector2(47.0, 37.0)
-texture = ExtResource("1900")
+texture = ExtResource("1909")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.8, 0.8)
@@ -301,7 +306,7 @@ offset_right = 62.5
 offset_top = -63.5
 offset_bottom = 63.5
 pivot_offset = Vector2(62.5, 63.5)
-texture = ExtResource("1901")
+texture = ExtResource("1910")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.5, 0.5)
@@ -316,9 +321,9 @@ offset_right = 92.5
 offset_top = -31.5
 offset_bottom = 31.5
 pivot_offset = Vector2(92.5, 31.5)
-texture_normal = ExtResource("829")
-texture_pressed = ExtResource("829")
-texture_disabled = ExtResource("830")
+texture_normal = ExtResource("838")
+texture_pressed = ExtResource("838")
+texture_disabled = ExtResource("839")
 ignore_texture_size = true
 stretch_mode = 0
 mouse_filter = 0
@@ -343,6 +348,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_5")
 mouse_filter = 2
+metadata/user_data = "localize2"
 
 [node name="_btnInviteGuild" type="TextureButton" parent="_scrollView/_scrollView_Content/_pnl/_imgBaseRebornGuild/_imgBaseGuild"]
 anchor_left = 0.5
@@ -354,9 +360,9 @@ offset_right = 92.5
 offset_top = -31.5
 offset_bottom = 31.5
 pivot_offset = Vector2(92.5, 31.5)
-texture_normal = ExtResource("829")
-texture_pressed = ExtResource("829")
-texture_disabled = ExtResource("830")
+texture_normal = ExtResource("838")
+texture_pressed = ExtResource("838")
+texture_disabled = ExtResource("839")
 ignore_texture_size = true
 stretch_mode = 0
 mouse_filter = 0
@@ -381,6 +387,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_6")
 mouse_filter = 2
+metadata/user_data = "localize2"
 
 [node name="_imgFrameSkin" type="NinePatchRect" parent="_scrollView/_scrollView_Content/_pnl"]
 anchor_left = 0.5
@@ -392,7 +399,7 @@ offset_right = 252.5
 offset_top = -0
 offset_bottom = 380
 pivot_offset = Vector2(252.5, 0.0)
-texture = ExtResource("1902")
+texture = ExtResource("1911")
 patch_margin_left = 159
 patch_margin_right = 132
 patch_margin_top = 133
@@ -409,7 +416,7 @@ offset_right = 215
 offset_top = -9.5
 offset_bottom = 9.5
 pivot_offset = Vector2(215.0, 9.5)
-texture = ExtResource("1903")
+texture = ExtResource("1912")
 expand_mode = 1
 mouse_filter = 2
 
@@ -423,7 +430,7 @@ offset_right = 105
 offset_top = -26.5
 offset_bottom = 26.5
 pivot_offset = Vector2(105.0, 26.5)
-texture = ExtResource("1904")
+texture = ExtResource("1913")
 expand_mode = 1
 mouse_filter = 2
 
@@ -445,6 +452,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_7")
 mouse_filter = 2
+metadata/user_data = "localize"
 
 [node name="_imgFrameMedal" type="NinePatchRect" parent="_scrollView/_scrollView_Content/_pnl"]
 anchor_left = 0.5
@@ -456,7 +464,7 @@ offset_right = 236
 offset_top = -0
 offset_bottom = 271
 pivot_offset = Vector2(236.0, 0.0)
-texture = ExtResource("1905")
+texture = ExtResource("1914")
 patch_margin_left = 106
 patch_margin_right = 106
 patch_margin_top = 54
@@ -481,6 +489,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_8")
 mouse_filter = 2
+metadata/user_data = "localize"
 
 [node name="_imgLine2" type="TextureRect" parent="_scrollView/_scrollView_Content/_pnl/_imgFrameMedal"]
 anchor_left = 0.5
@@ -492,6 +501,6 @@ offset_right = 215
 offset_top = -9.5
 offset_bottom = 9.5
 pivot_offset = Vector2(215.0, 9.5)
-texture = ExtResource("1903")
+texture = ExtResource("1912")
 expand_mode = 1
 mouse_filter = 2

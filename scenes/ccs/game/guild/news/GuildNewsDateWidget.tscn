@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-3/guild-news/frame.png.tres" id="2158"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-3/guild-news/frame.png.tres" id="2168"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -17,6 +17,10 @@ offset_right = 0
 
 offset_bottom = 0
 
+mouse_filter = 2
+
+metadata/user_data = "setName"
+
 [node name="_root" type="Panel" parent="."]
 anchor_left = 0
 anchor_right = 0
@@ -29,6 +33,7 @@ offset_bottom = 22.5
 pivot_offset = Vector2(83.0, 22.5)
 theme_override_styles/panel = SubResource("StyleBoxFlat_1")
 mouse_filter = 2
+metadata/user_data = "Container"
 
 [node name="_imgMilestone" type="NinePatchRect" parent="_root"]
 anchor_left = 0.5
@@ -40,7 +45,7 @@ offset_right = 83
 offset_top = -17
 offset_bottom = 17
 pivot_offset = Vector2(83.0, 17.0)
-texture = ExtResource("2158")
+texture = ExtResource("2168")
 patch_margin_left = 54
 patch_margin_right = 54
 patch_margin_top = 11
@@ -57,9 +62,12 @@ offset_right = 67.5
 offset_top = -21
 offset_bottom = 21
 pivot_offset = Vector2(67.5, 21.0)
+metadata/ck_text = true
+metadata/ck_fit = "width:150"
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_2")
 mouse_filter = 2
+metadata/user_data = "Empty,fitTextWidth:150"

@@ -8,7 +8,9 @@
 extends Node2D
 
 # ──────────────────────── Constants ────────────────────────
-const WIN := RoomPackets.WIN_SIZE
+var WIN: Vector2:
+	get:
+		return RoomPackets.WIN_SIZE
 const MAP_ELEMENT_SCALE := 0.8  # RoomScene.getMapElementScale
 const BASE_ATTACK_SPEED := 0.222  # RoomScene.BASE_ATTACK_SPEED
 const GUN_LENGTH := 70.0  # placeholder for imageGun width in getHeadPoint

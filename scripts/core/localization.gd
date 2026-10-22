@@ -2,14 +2,27 @@
 ## JS `fr.Localization.text(key, mapUnit)` -> `Localization.text(key, mapUnit)`.
 ## Text files: res_<market>/localizeText/<langFile> -> assets/markets/<mk>/localizeText/ (tools/pipeline/build_assets.py).
 ## Missing key -> returns the key itself (same as getStringForKey).
-## Text sheets swapped per language (addTextSheet: sheet_text_0_<cc>...) are handled by the resource layer, not here.
+## Text sheets (images with text: titles, stamps) follow the language like addTextSheet / replaceTextSheet: the build's
+## sheet_text_0 / 1 / 2 / e16 frames are remapped to the language's sheet_text_*_<countryCode> (localizeTexturePath,
+## used by ResMgr and BaseNode._collect). setOptionLanguage (boot) applies the cached choice ("cache_language").
+## (The lang files' "img" / "sound" tables are empty in every market: the JS never reads them.)
 class_name Localization
 extends RefCounted
+
+## LanguageMgr.addTextSheet mapKeyAndPrefix: res keys of the text sheets
+const TEXT_SHEET_KEYS := ["sheet_text_0", "sheet_text_1", "sheet_text_2", "sheet_text_e16"]
+## the UserData key of the chosen language (GuiChooseLanguage / LoginNetworkManager)
+const CACHE_LANGUAGE_KEY := "cache_language"
 
 static var _currLanguageType: int = -1
 static var _currLanguage: Dictionary = {}
 ## fileName -> parsed json ({"text": {...}})
 static var _assetLanguage: Dictionary = {}
+## language of the text sheets (-1: not chosen yet -> GC.DEFAULT_LANGUAGE, like LobbyModule._firstLoadDefaultTextSheet)
+static var _textSheetLanguage: int = -1
+## frames folder of a build text sheet -> the current language's ("" when it is the same)
+static var _textSheetFolders: Dictionary = {}
+static var _localizedPathCache: Dictionary = {}
 
 
 ## setLanguage(langType): loads lang file of that language (cached per file)
@@ -37,6 +50,116 @@ static func setLanguage(lang_type: int) -> bool:
 ## changeLanguage: gc.DEFAULT_LANGUAGE = code (then setLanguage)
 static func changeLanguage(language_code: int) -> void:
 	GC.DEFAULT_LANGUAGE = language_code
+
+
+## setOptionLanguage (native branch): the cached language when the market lists it, else config.json defaultLang
+## -> changeLanguage + setLanguage, and the text sheets of that language. Called at boot before the first screen.
+static func setOptionLanguage() -> int:
+	var defaultLang := getDefaultLanguage()
+	var cacheLanguage := int(UserData.getNumberFromKey(CACHE_LANGUAGE_KEY, LangsConfig.NONE))
+	# (portal language: no portal state in this port; JS drops it for VN anyway)
+	if cacheLanguage in getListLang():
+		defaultLang = cacheLanguage
+	changeLanguage(defaultLang)
+	setLanguage(defaultLang)
+	replaceTextSheet(defaultLang)
+	return defaultLang
+
+
+## fr.ClientConfig.getListLang: the market's config.json listLang
+static func getListLang() -> Array:
+	var out := []
+	var l = _clientConfig().get("listLang", [])
+	if l is Array:
+		for v in l:
+			out.append(int(v))
+	return out
+
+
+## fr.ClientConfig.getDefaultLanguage: config.json defaultLang (VN when missing / 0)
+static func getDefaultLanguage() -> int:
+	var v = _clientConfig().get("defaultLang", LangsConfig.VN)
+	return int(v) if (v is float or v is int) else LangsConfig.VN
+
+
+static func _clientConfig() -> Dictionary:
+	var path := GC.marketPath("config.json")
+	if not FileAccess.file_exists(path):
+		return {}
+	var data = JSON.parse_string(FileAccess.get_file_as_string(path))
+	return data if data is Dictionary else {}
+
+
+## replaceTextSheet / addTextSheet(language_code): the text sheets of that language's country (res
+## sheet_text_*_<countryCode>); a sheet the language has none of keeps the build's
+static func replaceTextSheet(language_code: int) -> void:
+	_textSheetLanguage = language_code
+	_textSheetFolders.clear()
+	_localizedPathCache.clear()
+	var cfg: Dictionary = LangsConfig.CONFIG.get(language_code, {})
+	var countryCode: String = cfg.get("countryCode", "")
+	var consts: Dictionary = (load("res://scripts/core/res.gd") as GDScript).get_script_constant_map()
+	for key: String in TEXT_SHEET_KEYS:
+		var oldSheet: String = consts.get(key, "")
+		var newSheet: String = consts.get(key + "_" + countryCode, "")
+		if oldSheet == "" or newSheet == "" or newSheet == oldSheet:
+			continue
+		_textSheetFolders[_sheetFramesFolder(oldSheet)] = _sheetFramesFolder(newSheet)
+
+
+static func getTextSheetLanguage() -> int:
+	if _textSheetLanguage < 0:
+		replaceTextSheet(GC.DEFAULT_LANGUAGE)
+	return _textSheetLanguage
+
+
+## ".../texture/sheet/text-0-vn.png" -> ".../texture/sheet/frames/text-0-vn/" (tools/pipeline/build_ui.py layout)
+static func _sheetFramesFolder(sheet: String) -> String:
+	return sheet.get_base_dir() + "/frames/" + sheet.get_file().get_basename() + "/"
+
+
+## a frame of a build text sheet -> the same frame in the current language's sheet (when that sheet has it); any
+## other path is returned as it is
+static func localizeTexturePath(path: String) -> String:
+	if not path.contains("/frames/text-"):
+		return path
+	getTextSheetLanguage()
+	if _textSheetFolders.is_empty():
+		return path
+	if _localizedPathCache.has(path):
+		return _localizedPathCache[path]
+	var out := path
+	for oldFolder: String in _textSheetFolders:
+		if path.begins_with(oldFolder):
+			var candidate: String = _textSheetFolders[oldFolder] + path.substr(oldFolder.length())
+			if ResourceLoader.exists(candidate):
+				out = candidate
+			break
+	_localizedPathCache[path] = out
+	return out
+
+
+## a layout's text sheet image (BaseNode._collect): `prop` of `node` (texture / texture_normal...) follows the language;
+## the layout's own frame is kept in the node meta so switching back restores it. True when it is a text sheet frame.
+static func localizeNodeTexture(node: Object, prop: StringName) -> bool:
+	var metaKey := StringName("localize_src_" + prop)
+	var src := ""
+	if node.has_meta(metaKey):
+		src = node.get_meta(metaKey)
+	else:
+		var tex = node.get(prop)
+		if not tex is Texture2D or not (tex as Texture2D).resource_path.contains("/frames/text-"):
+			return false
+		src = (tex as Texture2D).resource_path
+		node.set_meta(metaKey, src)
+	var target := localizeTexturePath(src)
+	var cur = node.get(prop)
+	if cur is Texture2D and (cur as Texture2D).resource_path == target:
+		return true
+	var newTex := load(target) as Texture2D
+	if newTex:
+		node.set(prop, newTex)
+	return true
 
 
 static func reloadLocalizeFile() -> void:

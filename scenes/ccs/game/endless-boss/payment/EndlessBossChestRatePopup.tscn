@@ -2,18 +2,18 @@
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_endless_boss_flame.png.tres" id="458"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-shop/btn_fx.png.tres" id="470"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-shop/btn_yellow.png.tres" id="471"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/stat/tooltip.png.tres" id="502"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-shop/popup1.png.tres" id="599"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-shop/frame_info.png.tres" id="600"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-shop/frame_title_2.png.tres" id="601"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-shop/frame_quantity.png.tres" id="603"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-shop/btn_cancel.png.tres" id="604"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/endless-boss/payment/EndlessBossGearChestNew.tscn" id="626"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-shop/btn_plus.png.tres" id="627"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-shop/btn_minus.png.tres" id="628"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_endless_boss_flame.png.tres" id="468"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-shop/btn_fx.png.tres" id="480"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-shop/btn_yellow.png.tres" id="481"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/stat/tooltip.png.tres" id="512"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-shop/popup1.png.tres" id="609"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-shop/frame_info.png.tres" id="610"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-shop/frame_title_2.png.tres" id="611"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-shop/frame_quantity.png.tres" id="613"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-shop/btn_cancel.png.tres" id="614"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/endless-boss/payment/EndlessBossGearChestNew.tscn" id="636"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-shop/btn_plus.png.tres" id="637"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-shop/btn_minus.png.tres" id="638"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(0, 0, 0, 0.69804)
@@ -111,7 +111,7 @@ pivot_offset = Vector2(256.0, 388.0)
 theme_override_styles/panel = SubResource("StyleBoxFlat_2")
 mouse_filter = 0
 
-[node name="_chestItem" parent="_root" instance=ExtResource("626")]
+[node name="_chestItem" parent="_root" instance=ExtResource("636")]
 anchor_left = 0.5
 anchor_right = 0.5
 anchor_top = 0
@@ -133,7 +133,7 @@ offset_right = 290
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(290.0, 388.0)
-texture = ExtResource("599")
+texture = ExtResource("609")
 patch_margin_left = 193
 patch_margin_right = 193
 patch_margin_top = 20
@@ -163,7 +163,7 @@ offset_right = 27
 offset_top = -27
 offset_bottom = 27
 pivot_offset = Vector2(27.0, 27.0)
-texture = ExtResource("604")
+texture = ExtResource("614")
 expand_mode = 1
 mouse_filter = 2
 
@@ -188,7 +188,7 @@ offset_right = 165.5
 offset_top = -29.5
 offset_bottom = 29.5
 pivot_offset = Vector2(165.5, 29.5)
-texture = ExtResource("601")
+texture = ExtResource("611")
 patch_margin_left = 136
 patch_margin_right = 136
 patch_margin_top = 19
@@ -206,12 +206,15 @@ offset_top = -22.5
 offset_bottom = 16.5
 pivot_offset = Vector2(59.5, 19.5)
 text = "Rương Gỗ"
+metadata/ck_text = true
+metadata/ck_fit = "width:235"
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_4")
 mouse_filter = 2
+metadata/user_data = "fitTextWidth:235"
 
 [node name="_nodeWidgets" type="Control" parent="_root"]
 anchor_left = 0.5
@@ -272,7 +275,7 @@ offset_right = 100
 offset_top = -23.5
 offset_bottom = 23.5
 pivot_offset = Vector2(100.0, 23.5)
-texture = ExtResource("603")
+texture = ExtResource("613")
 expand_mode = 1
 mouse_filter = 2
 
@@ -301,12 +304,15 @@ offset_top = -25
 offset_bottom = 25
 pivot_offset = Vector2(28.0, 25.0)
 text = "300"
+metadata/ck_text = true
+metadata/ck_fit = "width:164"
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_8")
 mouse_filter = 2
+metadata/user_data = "fitTextWidth:164"
 
 [node name="_imgBtnIncrease" type="TextureRect" parent="_root/_layoutBuy/_editBox"]
 anchor_left = 1.2
@@ -318,7 +324,7 @@ offset_right = 29
 offset_top = -30
 offset_bottom = 30
 pivot_offset = Vector2(29.0, 30.0)
-texture = ExtResource("627")
+texture = ExtResource("637")
 expand_mode = 1
 mouse_filter = 2
 
@@ -332,7 +338,7 @@ offset_right = 29
 offset_top = -30
 offset_bottom = 30
 pivot_offset = Vector2(29.0, 30.0)
-texture = ExtResource("628")
+texture = ExtResource("638")
 expand_mode = 1
 mouse_filter = 2
 
@@ -347,12 +353,15 @@ offset_top = -16.5
 offset_bottom = 16.5
 pivot_offset = Vector2(109.0, 16.5)
 text = "Còn 2/3 lượt hôm nay"
+metadata/ck_text = true
+metadata/ck_fit = "width:315"
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_9")
 mouse_filter = 2
+metadata/user_data = "fitTextWidth:315"
 
 [node name="_imgBtnBuyBgr" type="TextureRect" parent="_root/_layoutBuy"]
 anchor_left = 0
@@ -364,7 +373,7 @@ offset_right = 125
 offset_top = -34
 offset_bottom = 34
 pivot_offset = Vector2(125.0, 34.0)
-texture = ExtResource("470")
+texture = ExtResource("480")
 expand_mode = 1
 mouse_filter = 2
 visible = false
@@ -379,7 +388,7 @@ offset_right = 97
 offset_top = -35
 offset_bottom = 35
 pivot_offset = Vector2(97.0, 35.0)
-texture = ExtResource("471")
+texture = ExtResource("481")
 expand_mode = 1
 mouse_filter = 2
 visible = false
@@ -395,12 +404,15 @@ offset_top = -26
 offset_bottom = 26
 pivot_offset = Vector2(18.0, 26.0)
 text = "10"
+metadata/ck_text = true
+metadata/ck_fit = "width:90"
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_10")
 mouse_filter = 2
+metadata/user_data = "fitTextWidth:90"
 
 [node name="_imgCostIcon" type="TextureRect" parent="_root/_layoutBuy/_imgBtnBuy"]
 anchor_left = 0.6
@@ -412,7 +424,7 @@ offset_right = 20
 offset_top = -20
 offset_bottom = 20
 pivot_offset = Vector2(20.0, 20.0)
-texture = ExtResource("458")
+texture = ExtResource("468")
 expand_mode = 1
 mouse_filter = 2
 
@@ -426,7 +438,7 @@ offset_right = 140.5
 offset_top = -58
 offset_bottom = -0
 pivot_offset = Vector2(140.5, 58.0)
-texture = ExtResource("502")
+texture = ExtResource("512")
 expand_mode = 1
 mouse_filter = 2
 visible = false
@@ -443,12 +455,15 @@ offset_bottom = 16.5
 pivot_offset = Vector2(91.0, 16.5)
 text = "txt_not_enough_flame"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "width:260"
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_11")
 mouse_filter = 2
+metadata/user_data = "localize2,fitTextWidth:260"
 
 [node name="_layoutChooseGear" type="Panel" parent="_root"]
 anchor_left = 0.5
@@ -473,7 +488,7 @@ offset_right = 273.646
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(273.6463, 140.0)
-texture = ExtResource("600")
+texture = ExtResource("610")
 patch_margin_left = 36
 patch_margin_right = 36
 patch_margin_top = 39
@@ -502,7 +517,7 @@ offset_right = 97
 offset_top = -35
 offset_bottom = 35
 pivot_offset = Vector2(97.0, 35.0)
-texture = ExtResource("471")
+texture = ExtResource("481")
 expand_mode = 1
 mouse_filter = 2
 
@@ -518,12 +533,15 @@ offset_bottom = 26
 pivot_offset = Vector2(90.0, 26.0)
 text = "txt_confirm"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "width:180"
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_13")
 mouse_filter = 2
+metadata/user_data = "fitTextWidth:180;localize"
 
 [node name="_txtChooseGear" type="Label" parent="_root/_layoutChooseGear"]
 anchor_left = 0.5
@@ -543,3 +561,4 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_14")
 mouse_filter = 2
+metadata/user_data = "fitTextWidth:550;localize"

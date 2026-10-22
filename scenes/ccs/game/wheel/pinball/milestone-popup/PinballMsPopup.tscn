@@ -1,15 +1,15 @@
-[gd_scene load_steps=22 format=3]
+[gd_scene load_steps=23 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_close.png.tres" id="20"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/callout_01.png.tres" id="782"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/wheel/pinball-milestone/popup.png.tres" id="3318"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/wheel/pinball-milestone/milestone_01_vertical.png.tres" id="3319"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/wheel/pinball-milestone/milestone_02_vertical.png.tres" id="3320"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/wheel/pinball/milestone-popup/PinballMsPopupFinalWidget.tscn" id="3321"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/wheel/pinball-milestone/line.png.tres" id="3322"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/wheel/pinball-milestone/hint-frame.png.tres" id="3323"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/callout_01.png.tres" id="791"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/wheel/pinball-milestone/popup.png.tres" id="3329"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/wheel/pinball-milestone/milestone_01_vertical.png.tres" id="3330"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/wheel/pinball-milestone/milestone_02_vertical.png.tres" id="3331"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/wheel/pinball/milestone-popup/PinballMsPopupFinalWidget.tscn" id="3332"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/wheel/pinball-milestone/line.png.tres" id="3333"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/wheel/pinball-milestone/hint-frame.png.tres" id="3334"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(0, 0, 0, 0.23137)
@@ -67,6 +67,8 @@ texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_12"]
+
 [node name="Layer" type="Control"]
 offset_right = 640
 offset_bottom = 1136
@@ -108,7 +110,7 @@ offset_right = 250.5
 offset_top = -222.069
 offset_bottom = 621.931
 pivot_offset = Vector2(250.5, 844.0)
-texture = ExtResource("3318")
+texture = ExtResource("3329")
 expand_mode = 1
 mouse_filter = 2
 
@@ -140,7 +142,7 @@ offset_right = 17
 offset_top = -548
 offset_bottom = -0
 pivot_offset = Vector2(17.0, 548.0)
-texture = ExtResource("3319")
+texture = ExtResource("3330")
 patch_margin_left = 11
 patch_margin_right = 11
 patch_margin_top = 48
@@ -157,7 +159,7 @@ offset_right = 12
 offset_top = -40
 offset_bottom = -4
 pivot_offset = Vector2(12.0, 36.0)
-texture = ExtResource("3320")
+texture = ExtResource("3331")
 patch_margin_left = 11
 patch_margin_right = 12
 patch_margin_top = 11
@@ -174,7 +176,7 @@ offset_right = 96
 offset_top = -20
 offset_bottom = 20
 pivot_offset = Vector2(0.0, 20.0)
-texture = ExtResource("782")
+texture = ExtResource("791")
 expand_mode = 1
 mouse_filter = 2
 
@@ -222,7 +224,7 @@ pivot_offset = Vector2(244.96235, 200.0)
 theme_override_styles/panel = SubResource("StyleBoxFlat_5")
 mouse_filter = 2
 
-[node name="_finalMilestone" parent="_layout/_imgBgrTop" instance=ExtResource("3321")]
+[node name="_finalMilestone" parent="_layout/_imgBgrTop" instance=ExtResource("3332")]
 anchor_left = 0
 anchor_right = 0
 anchor_top = 1
@@ -243,7 +245,7 @@ offset_right = 215
 offset_top = -9
 offset_bottom = 1
 pivot_offset = Vector2(215.0, 5.0)
-texture = ExtResource("3322")
+texture = ExtResource("3333")
 expand_mode = 1
 mouse_filter = 2
 
@@ -260,13 +262,18 @@ pivot_offset = Vector2(127.6828, 25.0224)
 text = "txt_accumulate_reward"
 metadata/localize_key = true
 metadata/upper_case = true
+metadata/ck_text = true
+metadata/ck_fit = "multiple"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
+autowrap_mode = 3
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_6")
 mouse_filter = 2
+metadata/user_data = "localize2,fitMultipleLine,UpperCase"
 
 [node name="_nodeHint" type="Control" parent="_layout"]
 anchor_left = 0.5
@@ -289,7 +296,7 @@ offset_right = 197.5
 offset_top = -16.5
 offset_bottom = 16.5
 pivot_offset = Vector2(197.5, 16.5)
-texture = ExtResource("3323")
+texture = ExtResource("3334")
 expand_mode = 1
 mouse_filter = 2
 
@@ -310,6 +317,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_7")
 mouse_filter = 2
+metadata/user_data = "Empty"
 
 [node name="_btnClose" type="Button" parent="_layout"]
 anchor_left = 0.8662
@@ -325,5 +333,6 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_8")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_9")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_10")
 theme_override_styles/hover = SubResource("StyleBoxTexture_11")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_12")
 mouse_filter = 0
 scale = Vector2(0.9, 0.9)

@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3]
 
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/aladdin/aladdin_pillow.png.tres" id="2996"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/aladdin/aladdin_pillow.png.tres" id="3007"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(0, 0, 0, 0.8)
@@ -10,6 +10,8 @@ bg_color = Color(0, 0, 0, 0.8)
 offset_right = 0
 
 offset_bottom = 0
+
+mouse_filter = 2
 
 [node name="_root" type="Control" parent="."]
 anchor_left = 0
@@ -32,7 +34,7 @@ offset_right = 223.5
 offset_top = -129
 offset_bottom = 129
 pivot_offset = Vector2(223.5, 129.0)
-texture = ExtResource("2996")
+texture = ExtResource("3007")
 expand_mode = 1
 mouse_filter = 2
 
@@ -46,6 +48,7 @@ offset_right = 0
 offset_top = -50
 offset_bottom = -50
 mouse_filter = 2
+metadata/user_data = "{\"atlas\":\"res.spine.prophecy.lamp\",\"animation\":\"idle\"}"
 
 [node name="_blackBackground" type="Panel" parent="_root"]
 anchor_left = 0
@@ -60,6 +63,8 @@ pivot_offset = Vector2(750.0, 1500.0)
 theme_override_styles/panel = SubResource("StyleBoxFlat_1")
 mouse_filter = 2
 visible = false
+metadata/user_data = "FullScreen"
+metadata/full_screen = true
 
 [node name="_spineResult" type="Control" parent="_root"]
 anchor_left = 0
@@ -72,3 +77,4 @@ offset_top = -50
 offset_bottom = -50
 mouse_filter = 2
 visible = false
+metadata/user_data = "{\"atlas\":\"res.spine.prophecy.lamp\",\"animation\":\"idle\"}"

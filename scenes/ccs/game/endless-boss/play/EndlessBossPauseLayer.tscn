@@ -1,13 +1,13 @@
 [gd_scene load_steps=15 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-lobby/btn_yellow.png.tres" id="569"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-lobby/btn_green.png.tres" id="571"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-play/pause/banner_pause.png.tres" id="672"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-play/pause/icon_pause_2.png.tres" id="673"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-play/pause/frame_stat.png.tres" id="674"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-play/pause/line.png.tres" id="675"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/endless-boss/play/EndlessBossOrbTooltip.tscn" id="676"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-lobby/btn_yellow.png.tres" id="579"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-lobby/btn_green.png.tres" id="581"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-play/pause/banner_pause.png.tres" id="682"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-play/pause/icon_pause_2.png.tres" id="683"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-play/pause/frame_stat.png.tres" id="684"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-play/pause/line.png.tres" id="685"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/endless-boss/play/EndlessBossOrbTooltip.tscn" id="686"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(0, 0, 0, 0.69804)
@@ -75,7 +75,7 @@ offset_right = 238
 offset_top = -46.5
 offset_bottom = 46.5
 pivot_offset = Vector2(238.0, 46.5)
-texture = ExtResource("672")
+texture = ExtResource("682")
 expand_mode = 1
 mouse_filter = 2
 
@@ -89,7 +89,7 @@ offset_right = 26.5
 offset_top = -29
 offset_bottom = 29
 pivot_offset = Vector2(26.5, 29.0)
-texture = ExtResource("673")
+texture = ExtResource("683")
 expand_mode = 1
 mouse_filter = 2
 
@@ -105,12 +105,15 @@ offset_bottom = 25.5
 pivot_offset = Vector2(101.5, 25.5)
 text = "txt_stage_paused"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "width:300"
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_2")
 mouse_filter = 2
+metadata/user_data = "localize2,fitTextWidth:300"
 
 [node name="_imgBtnExit" type="TextureRect" parent="_root"]
 anchor_left = 0.29
@@ -122,7 +125,7 @@ offset_right = 127.5
 offset_top = -50
 offset_bottom = 50
 pivot_offset = Vector2(127.5, 50.0)
-texture = ExtResource("569")
+texture = ExtResource("579")
 expand_mode = 1
 mouse_filter = 2
 
@@ -138,12 +141,15 @@ offset_bottom = 25.5
 pivot_offset = Vector2(57.5, 25.5)
 text = "txt_give_up"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "width:200"
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
+metadata/user_data = "localize2,fitTextWidth:200"
 
 [node name="_imgBtnResume" type="TextureRect" parent="_root"]
 anchor_left = 0.71
@@ -155,7 +161,7 @@ offset_right = 127.5
 offset_top = -50
 offset_bottom = 50
 pivot_offset = Vector2(127.5, 50.0)
-texture = ExtResource("571")
+texture = ExtResource("581")
 expand_mode = 1
 mouse_filter = 2
 
@@ -171,12 +177,15 @@ offset_bottom = 25.5
 pivot_offset = Vector2(106.5, 25.5)
 text = "txt_resume_stage"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "width:200"
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_4")
 mouse_filter = 2
+metadata/user_data = "localize2,fitTextWidth:200"
 
 [node name="_imgOrbsBgr" type="NinePatchRect" parent="_root"]
 anchor_left = 0.5
@@ -188,7 +197,7 @@ offset_right = 270
 offset_top = -99.5
 offset_bottom = 99.5
 pivot_offset = Vector2(270.0, 99.5)
-texture = ExtResource("674")
+texture = ExtResource("684")
 patch_margin_left = 15
 patch_margin_right = 15
 patch_margin_top = 16
@@ -207,12 +216,15 @@ offset_bottom = 21
 pivot_offset = Vector2(92.0, 21.0)
 text = "txt_orbs_collected"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "width:450"
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_5")
 mouse_filter = 2
+metadata/user_data = "localize2,fitTextWidth:450"
 
 [node name="_imgOrbsLine" type="TextureRect" parent="_root/_imgOrbsBgr"]
 anchor_left = 0.5
@@ -224,7 +236,7 @@ offset_right = 207.5
 offset_top = -1.5
 offset_bottom = 1.5
 pivot_offset = Vector2(207.5, 1.5)
-texture = ExtResource("675")
+texture = ExtResource("685")
 expand_mode = 1
 mouse_filter = 2
 
@@ -241,7 +253,7 @@ pivot_offset = Vector2(270.0, 50.0)
 theme_override_styles/panel = SubResource("StyleBoxFlat_6")
 mouse_filter = 2
 
-[node name="_orbTooltip" parent="_root" instance=ExtResource("676")]
+[node name="_orbTooltip" parent="_root" instance=ExtResource("686")]
 anchor_left = 0.5
 anchor_right = 0.5
 anchor_top = 0.32

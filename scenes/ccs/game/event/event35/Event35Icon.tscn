@@ -1,15 +1,17 @@
 [gd_scene load_steps=5 format=3]
 
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_event_35.png.tres" id="1583"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_progress_bar.png.tres" id="1584"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_progress_bar_full.png.tres" id="1585"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_torch_white_stroke.png.tres" id="1586"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_event_35.png.tres" id="1592"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_progress_bar.png.tres" id="1593"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_progress_bar_full.png.tres" id="1594"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_torch_white_stroke.png.tres" id="1595"]
 
 [node name="Node" type="Control"]
 
 offset_right = 0
 
 offset_bottom = 0
+
+mouse_filter = 2
 
 [node name="_imgIcon" type="TextureRect" parent="."]
 anchor_left = 0
@@ -21,7 +23,7 @@ offset_right = 38.5
 offset_top = -39
 offset_bottom = 39
 pivot_offset = Vector2(38.5, 39.0)
-texture = ExtResource("1583")
+texture = ExtResource("1592")
 expand_mode = 1
 mouse_filter = 2
 
@@ -35,7 +37,7 @@ offset_right = 33.97
 offset_top = -43.0903
 offset_bottom = -22.0903
 pivot_offset = Vector2(38.5, 10.5)
-texture = ExtResource("1584")
+texture = ExtResource("1593")
 expand_mode = 1
 mouse_filter = 2
 
@@ -49,7 +51,7 @@ offset_right = 77
 offset_top = -10.5
 offset_bottom = 10.5
 pivot_offset = Vector2(0.0, 10.5)
-texture_progress = ExtResource("1585")
+texture_progress = ExtResource("1594")
 min_value = 0
 max_value = 100
 value = 35.0
@@ -66,7 +68,7 @@ offset_right = 123.237
 offset_top = -64.3186
 offset_bottom = 40.6814
 pivot_offset = Vector2(39.5, 52.5)
-texture = ExtResource("1586")
+texture = ExtResource("1595")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.4, 0.4)

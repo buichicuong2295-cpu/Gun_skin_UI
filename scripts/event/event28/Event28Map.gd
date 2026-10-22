@@ -91,6 +91,8 @@ func _ready() -> void:
 	_scrollList.size_flags_horizontal = Control.SIZE_EXPAND_FILL  # the ScrollContainer sizes its child
 	_scrollList.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_scrollMap.add_child(_scrollList)
+	# ccui.ScrollView: the inner container is at least as wide as the view (a tablet), _layoutMap at 55 % of it
+	_content.custom_minimum_size.x = maxf(_content.custom_minimum_size.x, _scrollMap.size.x)
 	_scrollList.add_item(_content)
 
 

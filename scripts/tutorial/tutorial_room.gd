@@ -2,9 +2,8 @@
 ## _addNewTutorialLayer, _onTutorialFinished, onTutorialStepFinished, checkNewbieGift, setDistractionVisible,
 ## onFishAppear / onFishCaught / fire tutorial calls) kept in the tutorial module: RoomScene.gd (another session's)
 ## calls these one-liners. The layer is held by TutorialManager (JS RoomScene._tutorialLayer + setLayerTut).
-## TODO(room): the player seats stay touchable (JS player1..4.setTouchEnabled(false)), the "add player" buttons are not
-## hidden, BotFreemodeManager.checkAddBotForTut is not ported, guiSkillItemList.startTutorial (hides the empty items)
-## is not ported.
+## The room parts (RoomScene.setDistractionVisible: seats untouchable, "add player" buttons hidden;
+## BotFreemodeManager.checkAddBotForTut; guiSkillItemList.startTutorial) are in the room scripts.
 class_name TutorialRoom
 extends RefCounted
 
@@ -25,6 +24,10 @@ static func checkTutorial(room: RoomScene) -> bool:
 static func startTutorial(room: RoomScene, runSteps: bool = true) -> void:
 	setDistractionVisible(room, false)
 	_addNewTutorialLayer(room)
+	if room.guiSkillItemList:
+		room.guiSkillItemList.startTutorial()
+	if room._featureLayout:
+		room._featureLayout.visible = false
 	if not runSteps:
 		return
 	var td := TutorialData.getInstance()
@@ -71,6 +74,8 @@ static func _addNewTutorialLayer(room: RoomScene) -> void:
 static func onTutorialFinished(room: RoomScene) -> void:
 	if not is_instance_valid(room):
 		return
+	if room._featureLayout:
+		room._featureLayout.show_(true)
 	setDistractionVisible(room, true)
 	if room.myGun and room.myGun.has_method(&"setReddotGunVisible"):
 		room.myGun.setReddotGunVisible(true)
@@ -78,6 +83,8 @@ static func onTutorialFinished(room: RoomScene) -> void:
 	if td.getVersionTut() == TutorialData.VERSION_1:
 		td.setFinishedV1(true)
 		td.setRunningV1(false)
+		if room.guiSkillItemList:
+			room.guiSkillItemList.refreshItemsAfterTutorial()
 		td.sendTutorialFinish()
 		if room.has_method(&"showHintExitRoom"):
 			room.showHintExitRoom()

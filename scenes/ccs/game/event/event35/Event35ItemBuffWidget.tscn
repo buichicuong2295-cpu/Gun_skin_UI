@@ -2,10 +2,10 @@
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_buff_bar.png.tres" id="1592"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_icon_leaf.png.tres" id="1593"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_progress_bar_rectangle.png.tres" id="1594"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_progress_bar_arrow.png.tres" id="1595"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_buff_bar.png.tres" id="1601"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_icon_leaf.png.tres" id="1602"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_progress_bar_rectangle.png.tres" id="1603"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_progress_bar_arrow.png.tres" id="1604"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
 font = ExtResource("2")
@@ -26,6 +26,8 @@ offset_right = 0
 
 offset_bottom = 0
 
+mouse_filter = 2
+
 [node name="_imgBuffBadge" type="TextureRect" parent="."]
 anchor_left = 0
 anchor_right = 0
@@ -36,7 +38,7 @@ offset_right = 61
 offset_top = -26
 offset_bottom = 26
 pivot_offset = Vector2(61.0, 26.0)
-texture = ExtResource("1592")
+texture = ExtResource("1601")
 expand_mode = 1
 mouse_filter = 2
 
@@ -50,7 +52,7 @@ offset_right = 44.7081
 offset_top = -61.0758
 offset_bottom = -5.0758
 pivot_offset = Vector2(23.0, 28.0)
-texture = ExtResource("1593")
+texture = ExtResource("1602")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.65, 0.65)
@@ -84,7 +86,7 @@ offset_right = 68
 offset_top = -27
 offset_bottom = 27
 pivot_offset = Vector2(68.0, 27.0)
-texture = ExtResource("1594")
+texture = ExtResource("1603")
 expand_mode = 1
 mouse_filter = 2
 visible = false
@@ -99,7 +101,7 @@ offset_right = 12
 offset_top = -14
 offset_bottom = 14
 pivot_offset = Vector2(12.0, 14.0)
-texture = ExtResource("1595")
+texture = ExtResource("1604")
 expand_mode = 1
 mouse_filter = 2
 

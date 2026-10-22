@@ -21,7 +21,6 @@ static func create() -> GuildQuestProgressPopup:
 func _init() -> void:
 	super()
 	syncAllChild(Ccs.GuildQuestProgressPopup)
-	GuildQuestUi.applyTextures(self, "GuildQuestProgressPopup")
 	_questIcon = GuildQuestTypeIcon.adoptFrom(ui("_questIcon"))
 	_initUI()
 

@@ -2,27 +2,27 @@
 
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_close.png.tres" id="20"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_orange.png.tres" id="47"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_orange_disabled.png.tres" id="1931"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-0/common_small_diamond.png.tres" id="2482"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/interact_menu.png.tres" id="2511"]
-[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="3361"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-0/common_small_diamond.png.tres" id="435"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_orange_disabled.png.tres" id="1940"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/interact_menu.png.tres" id="2522"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="3372"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
-font = ExtResource("3361")
+font = ExtResource("3372")
 font_size = 25
 font_color = Color(0.71373, 0.92157, 0.99608, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_2"]
-font = ExtResource("3361")
+font = ExtResource("3372")
 font_size = 25
 font_color = Color(0.71373, 0.92157, 0.99608, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_3"]
-font = ExtResource("3361")
+font = ExtResource("3372")
 font_size = 23
 
 [sub_resource type="LabelSettings" id="LabelSettings_4"]
-font = ExtResource("3361")
+font = ExtResource("3372")
 font_size = 23
 
 [node name="Node" type="Control"]
@@ -30,6 +30,8 @@ font_size = 23
 offset_right = 0
 
 offset_bottom = 0
+
+mouse_filter = 2
 
 [node name="image_Pannel" type="TextureRect" parent="."]
 anchor_left = 0
@@ -41,7 +43,7 @@ offset_right = 166.5
 offset_top = -100
 offset_bottom = 100
 pivot_offset = Vector2(166.5, 100.0)
-texture = ExtResource("2511")
+texture = ExtResource("2522")
 expand_mode = 1
 mouse_filter = 2
 
@@ -108,7 +110,7 @@ offset_bottom = 38.5
 pivot_offset = Vector2(92.0, 38.5)
 texture_normal = ExtResource("47")
 texture_pressed = ExtResource("47")
-texture_disabled = ExtResource("1931")
+texture_disabled = ExtResource("1940")
 ignore_texture_size = true
 stretch_mode = 0
 mouse_filter = 0
@@ -142,7 +144,7 @@ offset_right = 35
 offset_top = -15
 offset_bottom = 15
 pivot_offset = Vector2(0.0, 15.0)
-texture = ExtResource("2482")
+texture = ExtResource("435")
 expand_mode = 1
 mouse_filter = 2
 
@@ -158,7 +160,7 @@ offset_bottom = 38.5
 pivot_offset = Vector2(92.0, 38.5)
 texture_normal = ExtResource("47")
 texture_pressed = ExtResource("47")
-texture_disabled = ExtResource("1931")
+texture_disabled = ExtResource("1940")
 ignore_texture_size = true
 stretch_mode = 0
 mouse_filter = 0

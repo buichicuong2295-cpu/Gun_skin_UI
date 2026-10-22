@@ -1,10 +1,10 @@
 [gd_scene load_steps=9 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-equip/total-stat/icon_dmgcrit.png.tres" id="534"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/ShapeCircle_64px.png.tres" id="539"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/ShapeSquare.png.tres" id="540"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/stat/icon_drop.png.tres" id="541"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-equip/total-stat/icon_dmgcrit.png.tres" id="544"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/ShapeCircle_64px.png.tres" id="549"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/ShapeSquare.png.tres" id="550"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/stat/icon_drop.png.tres" id="551"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -23,6 +23,8 @@ font_color = Color(0.53725, 0.8902, 0.086275, 1)
 offset_right = 0
 
 offset_bottom = 0
+
+mouse_filter = 2
 
 [node name="_root" type="Panel" parent="."]
 anchor_left = 0
@@ -47,7 +49,7 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(259.5, 0.0)
-texture = ExtResource("539")
+texture = ExtResource("549")
 patch_margin_left = 31
 patch_margin_right = 31
 patch_margin_top = 31
@@ -76,7 +78,7 @@ offset_right = -195
 offset_top = -15
 offset_bottom = 15
 pivot_offset = Vector2(0.0, 15.0)
-texture = ExtResource("534")
+texture = ExtResource("544")
 expand_mode = 1
 mouse_filter = 2
 
@@ -91,12 +93,16 @@ offset_top = -21
 offset_bottom = 15
 pivot_offset = Vector2(0.0, 18.0)
 text = "Tỉ lệ chí mạng"
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 vertical_alignment = 1
 clip_text = true
 grow_horizontal = 1
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_2")
 mouse_filter = 2
+metadata/user_data = "fitSingleLine"
 
 [node name="_txtTotal" type="Label" parent="_root/_nodeTotal"]
 anchor_left = 0
@@ -109,6 +115,9 @@ offset_top = -22.5
 offset_bottom = 16.5
 pivot_offset = Vector2(176.0, 19.5)
 text = "+0.08%"
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 2
 vertical_alignment = 1
 clip_text = true
@@ -116,6 +125,7 @@ grow_horizontal = 0
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
+metadata/user_data = "fitSingleLine"
 
 [node name="_imgLine" type="TextureRect" parent="_root/_nodeTotal"]
 anchor_left = 0
@@ -127,7 +137,7 @@ offset_right = 195
 offset_top = -25
 offset_bottom = 25
 pivot_offset = Vector2(1.0, 25.0)
-texture = ExtResource("540")
+texture = ExtResource("550")
 expand_mode = 1
 modulate = Color(0.26275, 0.39216, 0.69412, 1)
 mouse_filter = 2
@@ -142,7 +152,7 @@ offset_right = 229
 offset_top = -8.5
 offset_bottom = 8.5
 pivot_offset = Vector2(10.0, 8.5)
-texture = ExtResource("541")
+texture = ExtResource("551")
 expand_mode = 1
 mouse_filter = 2
 
@@ -156,7 +166,7 @@ offset_right = 246
 offset_top = -8
 offset_bottom = -4
 pivot_offset = Vector2(246.0, 2.0)
-texture = ExtResource("540")
+texture = ExtResource("550")
 expand_mode = 1
 modulate = Color(0.26275, 0.39216, 0.69412, 1)
 mouse_filter = 2

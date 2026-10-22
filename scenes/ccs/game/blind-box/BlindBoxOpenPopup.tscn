@@ -1,4 +1,4 @@
-[gd_scene load_steps=36 format=3]
+[gd_scene load_steps=37 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_orange.png.tres" id="106"]
@@ -91,7 +91,9 @@ texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
-[sub_resource type="LabelSettings" id="LabelSettings_13"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_13"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_14"]
 font = ExtResource("9")
 font_size = 25
 font_color = Color(0.64706, 0.16471, 0.16471, 1)
@@ -463,6 +465,7 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 mouse_filter = 2
+metadata/user_data = "plist:res.particle_star,Lazy"
 
 [node name="_itemEternal" parent="_nodeEternal" instance=ExtResource("227")]
 anchor_left = 0
@@ -528,6 +531,7 @@ offset_right = 181
 offset_top = -77
 offset_bottom = -77
 mouse_filter = 2
+metadata/user_data = "plist:res.particle_btn,Lazy"
 scale = Vector2(0.7, 0.7)
 
 [node name="_txtEternalName" type="Label" parent="_nodeEternal/_frameEternalName"]
@@ -546,6 +550,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
+metadata/user_data = "Empty,zOrder:1"
 
 [node name="_txtEternalNote1" type="Label" parent="_nodeEternal"]
 anchor_left = 0
@@ -565,6 +570,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_4")
 mouse_filter = 2
+metadata/user_data = "localize"
 
 [node name="_nodeSecret" type="Panel" parent="."]
 anchor_left = 0
@@ -620,6 +626,7 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 mouse_filter = 2
+metadata/user_data = "plist:res.particle_star,Lazy"
 
 [node name="_imgCardSecret" type="TextureRect" parent="_nodeSecret"]
 anchor_left = 0.5
@@ -634,6 +641,7 @@ pivot_offset = Vector2(133.5, 179.5)
 texture = ExtResource("215")
 expand_mode = 1
 mouse_filter = 2
+metadata/user_data = "LocalTexture:dynamic-update"
 scale = Vector2(1.5, 1.5)
 
 [node name="_imgSecretIcon" type="TextureRect" parent="_nodeSecret/_imgCardSecret"]
@@ -675,6 +683,7 @@ offset_right = 181
 offset_top = -77
 offset_bottom = -77
 mouse_filter = 2
+metadata/user_data = "plist:res.particle_btn,Lazy"
 scale = Vector2(0.8, 0.8)
 
 [node name="_txtSecretName" type="Label" parent="_nodeSecret/_frameSecretName"]
@@ -693,6 +702,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_6")
 mouse_filter = 2
+metadata/user_data = "Empty,zOrder:1"
 
 [node name="_imgRibbonSecret" type="TextureRect" parent="_nodeSecret"]
 anchor_left = 0.5
@@ -740,6 +750,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_7")
 mouse_filter = 2
+metadata/user_data = "localize,upperCase"
 
 [node name="_txtSecretNote2" type="Label" parent="_nodeSecret"]
 anchor_left = 0.5
@@ -761,6 +772,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_8")
 mouse_filter = 2
+metadata/user_data = "localize"
 
 [node name="_btnClaim" type="Button" parent="."]
 anchor_left = 0.5
@@ -776,6 +788,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_9")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_10")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_11")
 theme_override_styles/hover = SubResource("StyleBoxTexture_12")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_13")
 mouse_filter = 0
 visible = false
 scale = Vector2(1.3, 1.3)
@@ -792,13 +805,17 @@ offset_bottom = 17.5
 pivot_offset = Vector2(80.5, 17.5)
 text = "TXT_GET_NOW"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_13")
+label_settings = SubResource("LabelSettings_14")
 mouse_filter = 2
+metadata/user_data = "localize, fitSingleLine"
 
 [node name="_boxOpenAnim" parent="." instance=ExtResource("238")]
 anchor_left = 0.5

@@ -37,7 +37,7 @@ func setData(m: StreakData.MilestoneInfo) -> void:
 	if rewards.is_empty():
 		return
 	var r: RewardItemData = rewards[0]
-	Utility.reloadImageTexture(ui("_imgIcon"), ItemUtils.getItemImage(r.getID()))
+	UIUtils.loadImage(ui("_imgIcon"), ItemUtils.getItemImage(r.getID()))  # ck.ImageView loadItemId (LimitSize)
 	(ui("_txtAmount") as Label).text = MeowUtils.formatNumber(r.getAmount(), 4, true)
 
 

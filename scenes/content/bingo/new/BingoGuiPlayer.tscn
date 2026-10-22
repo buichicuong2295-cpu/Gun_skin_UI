@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene load_steps=14 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/hotpot/Star.png.tres" id="140"]
@@ -6,10 +6,7 @@
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/hotpot/Wait_Box.png.tres" id="142"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/Indo_Flag.png.tres" id="143"]
 
-[sub_resource type="LabelSettings" id="LabelSettings_1"]
-font = ExtResource("141")
-font_size = 40
-font_color = Color(0, 0, 0, 1)
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_2"]
 font = ExtResource("141")
@@ -32,10 +29,15 @@ font_size = 40
 font_color = Color(0, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_6"]
+font = ExtResource("141")
+font_size = 40
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_7"]
 font = ExtResource("2")
 font_size = 16
 
-[sub_resource type="LabelSettings" id="LabelSettings_7"]
+[sub_resource type="LabelSettings" id="LabelSettings_8"]
 font = ExtResource("2")
 font_size = 23
 font_color = Color(1, 1, 0, 1)
@@ -55,6 +57,11 @@ offset_right = 80
 offset_top = -55.5
 offset_bottom = 55.5
 pivot_offset = Vector2(80.0, 55.5)
+theme_override_styles/normal = SubResource("StyleBoxEmpty_1")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_1")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_1")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_1")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_1")
 mouse_filter = 0
 
 [node name="player_Box" type="TextureRect" parent="btn_PlayerBig"]
@@ -80,6 +87,11 @@ offset_right = 23
 offset_top = -23
 offset_bottom = 23
 pivot_offset = Vector2(23.0, 23.0)
+theme_override_styles/normal = SubResource("StyleBoxEmpty_1")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_1")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_1")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_1")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_1")
 mouse_filter = 0
 
 [node name="bingo_Box" type="TextureRect" parent="btn_PlayerBig/player_Box"]
@@ -140,7 +152,7 @@ vertical_alignment = 1
 clip_text = true
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_1")
+label_settings = SubResource("LabelSettings_2")
 mouse_filter = 2
 
 [node name="bingo_Box02" type="TextureRect" parent="btn_PlayerBig/player_Box/bingo_Box"]
@@ -187,7 +199,7 @@ vertical_alignment = 1
 clip_text = true
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_2")
+label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
 
 [node name="bingo_Box03" type="TextureRect" parent="btn_PlayerBig/player_Box/bingo_Box"]
@@ -233,7 +245,7 @@ vertical_alignment = 1
 clip_text = true
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_3")
+label_settings = SubResource("LabelSettings_4")
 mouse_filter = 2
 
 [node name="bingo_Box04" type="TextureRect" parent="btn_PlayerBig/player_Box/bingo_Box"]
@@ -280,7 +292,7 @@ vertical_alignment = 1
 clip_text = true
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_4")
+label_settings = SubResource("LabelSettings_5")
 mouse_filter = 2
 
 [node name="bingo_Box05" type="TextureRect" parent="btn_PlayerBig/player_Box/bingo_Box"]
@@ -327,7 +339,7 @@ vertical_alignment = 1
 clip_text = true
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_5")
+label_settings = SubResource("LabelSettings_6")
 mouse_filter = 2
 
 [node name="image_Avatar" type="TextureRect" parent="btn_PlayerBig/player_Box"]
@@ -358,7 +370,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 1
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_6")
+label_settings = SubResource("LabelSettings_7")
 mouse_filter = 2
 scale = Vector2(0.9673, 1)
 
@@ -395,7 +407,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_7")
+label_settings = SubResource("LabelSettings_8")
 mouse_filter = 2
 
 [node name="image_Flag" type="TextureRect" parent="btn_PlayerBig/player_Box"]

@@ -97,6 +97,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
+metadata/user_data = "localize"
 
 [node name="_txtTouchToReceive" type="Label" parent="_layout/_layoutCongrat"]
 anchor_left = 0.5
@@ -116,6 +117,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_4")
 mouse_filter = 2
+metadata/user_data = "localize"
 
 [node name="_layoutOpen" type="Panel" parent="_layout"]
 anchor_left = 0
@@ -151,6 +153,7 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 mouse_filter = 2
+metadata/user_data = "{\"atlas\":\"res.spine.card_collection.bag\",\"animation\":\"tap_to_open\"}"
 
 [node name="_txtTouchToOpen" type="Label" parent="_layout/_layoutOpen"]
 anchor_left = 0.5
@@ -171,6 +174,7 @@ grow_vertical = 2
 label_settings = SubResource("LabelSettings_6")
 mouse_filter = 2
 visible = false
+metadata/user_data = "localize"
 
 [node name="_nodeText" type="Control" parent="_layout/_layoutOpen"]
 anchor_left = 0

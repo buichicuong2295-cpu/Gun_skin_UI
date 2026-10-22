@@ -1,13 +1,13 @@
 [gd_scene load_steps=13 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/btn_inventory.png.tres" id="573"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-lobby/tooltip.png.tres" id="615"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-lobby/tooltip_arrow.png.tres" id="616"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/dynamic-update/background_endless_boss_shop.png" id="750"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-shop/frame_title.png.tres" id="751"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-shop/frame_shop.png.tres" id="752"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/endless-boss/shop/EndlessBossShopTabButton.tscn" id="753"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/btn_inventory.png.tres" id="583"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-lobby/tooltip.png.tres" id="625"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-lobby/tooltip_arrow.png.tres" id="626"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/dynamic-update/background_endless_boss_shop.png" id="760"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-shop/frame_title.png.tres" id="761"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-shop/frame_shop.png.tres" id="762"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/endless-boss/shop/EndlessBossShopTabButton.tscn" id="763"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -45,9 +45,10 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(320.0, 568.0)
-texture = ExtResource("750")
+texture = ExtResource("760")
 expand_mode = 1
 mouse_filter = 2
+metadata/user_data = "LocalTexture:dynamic-update"
 
 [node name="_layoutMain" type="Panel" parent="."]
 anchor_left = 0
@@ -72,7 +73,7 @@ offset_right = 45.5
 offset_top = -45.5
 offset_bottom = 45.5
 pivot_offset = Vector2(45.5, 45.5)
-texture = ExtResource("573")
+texture = ExtResource("583")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.8, 0.8)
@@ -87,7 +88,7 @@ offset_right = 263
 offset_top = 46
 offset_bottom = 164
 pivot_offset = Vector2(263.0, 0.0)
-texture = ExtResource("751")
+texture = ExtResource("761")
 expand_mode = 1
 mouse_filter = 2
 
@@ -103,12 +104,15 @@ offset_bottom = -31.54
 pivot_offset = Vector2(98.0, 31.0)
 text = "txt_flame_shop"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "width:260"
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_2")
 mouse_filter = 2
+metadata/user_data = "localize2,fitTextWidth:260"
 
 [node name="_imgPacksBgr" type="NinePatchRect" parent="_layoutMain"]
 anchor_left = 0.0156
@@ -120,7 +124,7 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(310.016, 954.24)
-texture = ExtResource("752")
+texture = ExtResource("762")
 patch_margin_left = 24
 patch_margin_right = 24
 patch_margin_top = 93
@@ -140,7 +144,7 @@ pivot_offset = Vector2(0.0, 61.0)
 theme_override_styles/panel = SubResource("StyleBoxFlat_3")
 mouse_filter = 0
 
-[node name="_btnTabEquipment" parent="_layoutMain/_imgPacksBgr/_layoutBtnTabs" instance=ExtResource("753")]
+[node name="_btnTabEquipment" parent="_layoutMain/_imgPacksBgr/_layoutBtnTabs" instance=ExtResource("763")]
 anchor_left = 0.3
 anchor_right = 0.3
 anchor_top = 0.5
@@ -151,7 +155,7 @@ offset_top = -0
 offset_bottom = -0
 mouse_filter = 2
 
-[node name="_btnTabSkin" parent="_layoutMain/_imgPacksBgr/_layoutBtnTabs" instance=ExtResource("753")]
+[node name="_btnTabSkin" parent="_layoutMain/_imgPacksBgr/_layoutBtnTabs" instance=ExtResource("763")]
 anchor_left = 0.7
 anchor_right = 0.7
 anchor_top = 0.5
@@ -176,6 +180,7 @@ clip_contents = true
 horizontal_scroll_mode = 0
 vertical_scroll_mode = 3
 mouse_filter = 0
+metadata/user_data = "noscrollbar"
 
 [node name="_imgInfoTooltip" type="NinePatchRect" parent="_layoutMain"]
 anchor_left = 0
@@ -186,7 +191,7 @@ offset_left = 10.5
 offset_right = 580.5
 offset_top = 76
 offset_bottom = 176
-texture = ExtResource("615")
+texture = ExtResource("625")
 patch_margin_left = 15
 patch_margin_right = 15
 patch_margin_top = 10
@@ -204,7 +209,7 @@ offset_right = 35
 offset_top = -11
 offset_bottom = 1
 pivot_offset = Vector2(12.0, 12.0)
-texture = ExtResource("616")
+texture = ExtResource("626")
 expand_mode = 1
 mouse_filter = 2
 

@@ -1,7 +1,7 @@
 [gd_scene load_steps=32 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_green.png.tres" id="1"]
-[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_orange.png.tres" id="106"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/btn_inventory.png.tres" id="238"]
@@ -39,12 +39,12 @@ texture = ExtResource("106")
 texture = ExtResource("106")
 
 [sub_resource type="LabelSettings" id="LabelSettings_10"]
-font = ExtResource("2")
+font = ExtResource("9")
 font_size = 32
 font_color = Color(0.55294, 0.043137, 0.043137, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_11"]
-font = ExtResource("2")
+font = ExtResource("9")
 font_size = 30
 outline_size = 9
 outline_color = Color(0, 0, 0, 1)
@@ -461,7 +461,7 @@ pivot_offset = Vector2(320.0, 568.0)
 theme_override_styles/panel = SubResource("StyleBoxFlat_1")
 mouse_filter = 0
 
-[node name="_btnInventory" type="Button" parent="_layout"]
+[node name="_btnInventory_dup1" type="Button" parent="_layout"]
 anchor_left = 0.9168
 anchor_right = 0.9168
 anchor_top = 0.9467
@@ -478,7 +478,7 @@ theme_override_styles/hover = SubResource("StyleBoxTexture_5")
 mouse_filter = 0
 visible = false
 
-[node name="_btnClaim" type="Button" parent="_layout"]
+[node name="_btnClaim_dup1" type="Button" parent="_layout"]
 anchor_left = 0.5
 anchor_right = 0.5
 anchor_top = 0.9259
@@ -495,7 +495,7 @@ theme_override_styles/hover = SubResource("StyleBoxTexture_9")
 mouse_filter = 0
 scale = Vector2(0.001, 0.001)
 
-[node name="_txtClaim" type="Label" parent="_layout/_btnClaim"]
+[node name="_txtClaim" type="Label" parent="_layout/_btnClaim_dup1"]
 anchor_left = 0.5
 anchor_right = 0.5
 anchor_top = 0.3947
@@ -531,6 +531,8 @@ horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
 autowrap_mode = 3
+grow_horizontal = 2
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_11")
 modulate = Color(1, 1, 1, 0)
 mouse_filter = 2

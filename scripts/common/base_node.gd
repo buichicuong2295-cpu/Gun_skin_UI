@@ -31,6 +31,7 @@ func syncAllChild(scene_path: String) -> Control:
 		push_error("BaseNode.syncAllChild: cannot load %s" % scene_path)
 		return null
 	_rootNode = ps.instantiate() as Control
+	_rootNode.set_meta(&"ccs_path", scene_path)  # the layout's source (tests/tools/layout_probe.gd)
 	var root_size := _rootNode.size
 	add_child(_rootNode)
 	if root_size.x >= DESIGN_SIZE.x and root_size.y >= DESIGN_SIZE.y:

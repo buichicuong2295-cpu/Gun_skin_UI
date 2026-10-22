@@ -49,7 +49,7 @@ static func createFromText(text_node: Label, replace_origin: bool = true) -> Htm
 		ls.font if ls and ls.font else null)
 	ht.name = text_node.name
 	for p in ["anchor_left", "anchor_right", "anchor_top", "anchor_bottom", "offset_left", "offset_right", "offset_top",
-			"offset_bottom", "pivot_offset", "scale", "rotation", "visible", "modulate"]:
+			"offset_bottom", "pivot_offset", "pivot_offset_ratio", "scale", "rotation", "visible", "modulate"]:
 		ht.set(p, text_node.get(p))
 	if ls:
 		ht.setDefaultFontColor(ls.font_color)

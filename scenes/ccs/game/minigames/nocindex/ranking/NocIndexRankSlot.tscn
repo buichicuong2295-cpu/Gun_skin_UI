@@ -3,9 +3,9 @@
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/icons/icon_tokennen.png.tres" id="2"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="3"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/ava_4.png.tres" id="55"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/frame_token_other.png.tres" id="125"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/frame_ranking_slot.png.tres" id="130"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/frame_number.png.tres" id="131"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/frame_token_other.png.tres" id="124"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/frame_ranking_slot.png.tres" id="129"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/frame_number.png.tres" id="130"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -53,7 +53,7 @@ offset_right = 282.5
 offset_top = -47.5
 offset_bottom = 47.5
 pivot_offset = Vector2(282.5, 47.5)
-texture = ExtResource("130")
+texture = ExtResource("129")
 expand_mode = 1
 mouse_filter = 2
 
@@ -67,7 +67,7 @@ offset_right = 33
 offset_top = -32
 offset_bottom = 32
 pivot_offset = Vector2(33.0, 32.0)
-texture = ExtResource("131")
+texture = ExtResource("130")
 expand_mode = 1
 mouse_filter = 2
 
@@ -84,6 +84,8 @@ pivot_offset = Vector2(27.0, 20.0)
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
+grow_horizontal = 2
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_2")
 mouse_filter = 2
 
@@ -114,6 +116,8 @@ offset_bottom = 15
 pivot_offset = Vector2(0.0, 15.0)
 vertical_alignment = 1
 clip_text = true
+grow_horizontal = 1
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
 
@@ -127,7 +131,7 @@ offset_right = 143
 offset_top = -15.5
 offset_bottom = 15.5
 pivot_offset = Vector2(0.0, 15.5)
-texture = ExtResource("125")
+texture = ExtResource("124")
 mouse_filter = 2
 
 [node name="_imgScoreIcon" type="TextureRect" parent="_panelContainer/_imgScoreBg"]
@@ -157,6 +161,8 @@ offset_bottom = -3.5747
 pivot_offset = Vector2(0.0, 13.0)
 vertical_alignment = 1
 clip_text = true
+grow_horizontal = 1
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_4")
 mouse_filter = 2
 

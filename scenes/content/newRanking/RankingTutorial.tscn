@@ -212,7 +212,8 @@ pivot_offset = Vector2(51.2, 173.0)
 texture = ExtResource("3044")
 expand_mode = 1
 mouse_filter = 2
-scale = Vector2(-0.7766, 0.6337)
+flip_h = true
+scale = Vector2(0.7766, 0.6337)
 rotation = 3.1424653146250003
 
 [node name="_labelStep1" type="Label" parent="_imgPanel/_nodeStep1"]
@@ -230,6 +231,8 @@ horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
 autowrap_mode = 3
+grow_horizontal = 2
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_7")
 mouse_filter = 2
 
@@ -274,6 +277,8 @@ horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
 autowrap_mode = 3
+grow_horizontal = 2
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_8")
 mouse_filter = 2
 
@@ -319,6 +324,8 @@ horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
 autowrap_mode = 3
+grow_horizontal = 2
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_9")
 mouse_filter = 2
 

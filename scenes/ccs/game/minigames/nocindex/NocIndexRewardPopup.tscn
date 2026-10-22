@@ -1,7 +1,12 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=20 format=3]
 
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-0/board_frame/mls_popup.png.tres" id="1"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/button/btn_cancel_.png.tres" id="2"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/frame_note_2.png.tres" id="3"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/icons/icon_tokennen.png.tres" id="4"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/frame_reward.png.tres" id="5"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/button/btn_yellow.png.tres" id="6"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_tokennen.png.tres" id="2536"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-1-vn/txt_QuaCuoiPhien.png.tres" id="2574"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
@@ -33,7 +38,19 @@ font = ExtResource("9")
 font_size = 22
 font_color = Color(0.50196, 0.12549, 0.11765, 1)
 
-[sub_resource type="LabelSettings" id="LabelSettings_7"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7"]
+texture = ExtResource("6")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8"]
+texture = ExtResource("6")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_9"]
+texture = ExtResource("6")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_10"]
+texture = ExtResource("6")
+
+[sub_resource type="LabelSettings" id="LabelSettings_11"]
 font = ExtResource("9")
 font_size = 30
 outline_size = 6
@@ -68,6 +85,7 @@ offset_right = 226.5
 offset_top = -0
 offset_bottom = 427
 pivot_offset = Vector2(226.5, 0.0)
+texture = ExtResource("1")
 expand_mode = 1
 mouse_filter = 2
 
@@ -95,6 +113,9 @@ offset_right = 568.983
 offset_top = -458.719
 offset_bottom = -396.719
 pivot_offset = Vector2(29.0, 31.0)
+texture_normal = ExtResource("2")
+texture_pressed = ExtResource("2")
+texture_disabled = ExtResource("2")
 ignore_texture_size = true
 stretch_mode = 0
 mouse_filter = 0
@@ -109,6 +130,7 @@ offset_right = 193.676
 offset_top = -42.5
 offset_bottom = 42.5
 pivot_offset = Vector2(193.67625, 42.5)
+texture = ExtResource("3")
 expand_mode = 1
 mouse_filter = 2
 
@@ -127,6 +149,8 @@ metadata/localize_key = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
+grow_horizontal = 2
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_2")
 mouse_filter = 2
 
@@ -140,7 +164,7 @@ offset_right = 18
 offset_top = -18
 offset_bottom = 18
 pivot_offset = Vector2(18.0, 18.0)
-texture = ExtResource("2536")
+texture = ExtResource("4")
 expand_mode = 1
 mouse_filter = 2
 
@@ -176,6 +200,8 @@ metadata/localize_key = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
+grow_horizontal = 2
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_4")
 mouse_filter = 2
 
@@ -205,6 +231,8 @@ metadata/localize_key = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
+grow_horizontal = 2
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_5")
 mouse_filter = 2
 
@@ -235,6 +263,8 @@ metadata/html_wrap = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
+grow_horizontal = 2
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_6")
 mouse_filter = 2
 
@@ -248,6 +278,7 @@ offset_right = 190
 offset_top = -68.5
 offset_bottom = 68.5
 pivot_offset = Vector2(190.0, 68.5)
+texture = ExtResource("5")
 expand_mode = 1
 mouse_filter = 2
 
@@ -272,6 +303,10 @@ offset_right = 83.74
 offset_top = -39.5
 offset_bottom = 39.5
 pivot_offset = Vector2(83.74, 39.5)
+theme_override_styles/normal = SubResource("StyleBoxTexture_7")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_8")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_9")
+theme_override_styles/hover = SubResource("StyleBoxTexture_10")
 mouse_filter = 0
 
 [node name="_txtDone" type="Label" parent="_panelContainer/_btnDone"]
@@ -289,5 +324,7 @@ metadata/localize_key = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
-label_settings = SubResource("LabelSettings_7")
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_11")
 mouse_filter = 2

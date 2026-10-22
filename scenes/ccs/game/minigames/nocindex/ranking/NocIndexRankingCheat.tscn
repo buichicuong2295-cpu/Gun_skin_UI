@@ -1,8 +1,8 @@
 [gd_scene load_steps=23 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="12"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/box_chat.png.tres" id="106"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_close.png.tres" id="107"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/box_chat.png.tres" id="105"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_close.png.tres" id="106"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -59,16 +59,16 @@ font = ExtResource("12")
 font_size = 22
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_16"]
-texture = ExtResource("107")
+texture = ExtResource("106")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_17"]
-texture = ExtResource("107")
+texture = ExtResource("106")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_18"]
-texture = ExtResource("107")
+texture = ExtResource("106")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_19"]
-texture = ExtResource("107")
+texture = ExtResource("106")
 
 [node name="Layer" type="Control"]
 offset_right = 640
@@ -98,7 +98,7 @@ offset_right = 244.581
 offset_top = -172.854
 offset_bottom = 172.854
 pivot_offset = Vector2(244.58125, 172.8538)
-texture = ExtResource("106")
+texture = ExtResource("105")
 mouse_filter = 2
 
 [node name="Image_12_0" type="NinePatchRect" parent="_layoutPopup/Image_12"]
@@ -111,7 +111,7 @@ offset_right = 244.581
 offset_top = -172.854
 offset_bottom = 172.854
 pivot_offset = Vector2(244.58125, 172.8538)
-texture = ExtResource("106")
+texture = ExtResource("105")
 mouse_filter = 2
 
 [node name="_layoutAdd" type="Panel" parent="_layoutPopup"]
@@ -170,6 +170,8 @@ pivot_offset = Vector2(0.0, 15.5)
 text = "100"
 vertical_alignment = 1
 clip_text = true
+grow_horizontal = 1
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_5")
 mouse_filter = 2
 
@@ -292,6 +294,8 @@ pivot_offset = Vector2(0.0, 15.5)
 text = "10"
 vertical_alignment = 1
 clip_text = true
+grow_horizontal = 1
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_13")
 mouse_filter = 2
 

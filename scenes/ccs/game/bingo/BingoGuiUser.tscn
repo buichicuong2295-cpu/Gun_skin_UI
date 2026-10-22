@@ -1,18 +1,18 @@
 [gd_scene load_steps=40 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
-[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/check_in_checkbox.png.tres" id="78"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/hotpot/Star.png.tres" id="140"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_vn.ttf" id="141"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/hotpot/Wait_Box.png.tres" id="142"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/hud/frame_user.png.tres" id="148"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/common_small_gold.png.tres" id="149"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/common_small_gold.png.tres" id="149"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_bet_small.png.tres" id="150"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/Level_Bar.png.tres" id="151"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/Level_Bar_Light.png.tres" id="152"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/box_number_normal.png.tres" id="153"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/common_small_gold.png.tres" id="154"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/LvUP.png.tres" id="155"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_add.png.tres" id="156"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/offer_gift_box.png.tres" id="157"]
@@ -132,7 +132,7 @@ texture = ExtResource("157")
 texture = ExtResource("157")
 
 [sub_resource type="LabelSettings" id="LabelSettings_23"]
-font = ExtResource("9")
+font = ExtResource("2")
 font_size = 25
 font_color = Color(0.96078, 0.93725, 0.21569, 1)
 outline_size = 1
@@ -245,6 +245,8 @@ text = "3"
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
+grow_horizontal = 2
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_2")
 mouse_filter = 2
 
@@ -290,6 +292,8 @@ text = "7"
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
+grow_horizontal = 2
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
 
@@ -335,6 +339,8 @@ text = "1"
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
+grow_horizontal = 2
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_4")
 mouse_filter = 2
 
@@ -379,6 +385,8 @@ text = "1"
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
+grow_horizontal = 2
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_5")
 mouse_filter = 2
 
@@ -423,6 +431,8 @@ text = "1"
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
+grow_horizontal = 2
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_6")
 mouse_filter = 2
 visible = false
@@ -704,7 +714,7 @@ offset_left = 0
 offset_right = 60
 offset_top = -16
 offset_bottom = 16
-pivot_offset = Vector2(0.0, 16.0)
+pivot_offset_ratio = Vector2(0.0, 0.5)
 text = "Lv. 120"
 vertical_alignment = 1
 grow_horizontal = 1
@@ -730,7 +740,7 @@ mouse_filter = 2
 [node name="icon_Gold" type="Sprite2D" parent="user_Box/image_Frame/image_BarGoldBetting"]
 position = Vector2(72.987, 22.503)
 offset = Vector2(7.415, -6.175)
-texture = ExtResource("154")
+texture = ExtResource("149")
 scale = Vector2(0.7, 0.7)
 
 [node name="label_GoldBetting" type="Label" parent="user_Box/image_Frame/image_BarGoldBetting"]
@@ -816,5 +826,7 @@ text = "Auto bet ggfgfgfd fdffsdfsd\n\n"
 horizontal_alignment = 1
 clip_text = true
 autowrap_mode = 3
+grow_vertical = 1
+grow_horizontal = 2
 label_settings = SubResource("LabelSettings_23")
 mouse_filter = 2

@@ -1,8 +1,8 @@
 [gd_scene load_steps=47 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_clock.png.tres" id="8"]
-[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/login/common_title_bgr.png.tres" id="10"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-1-vn/title_khuyen_mai.png.tres" id="11"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/offer_premium/offer_premium_frame_offer_1.png.tres" id="12"]
@@ -20,7 +20,7 @@
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/offer_premium/offer_premium_frame_time_1vs3.png.tres" id="24"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
-font = ExtResource("9")
+font = ExtResource("2")
 font_size = 25
 font_color = Color(0.53725, 0.18431, 0.18824, 1)
 
@@ -199,6 +199,8 @@ text = "00:00:00"
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
+grow_horizontal = 2
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_1")
 mouse_filter = 2
 
@@ -349,6 +351,8 @@ text = "100%"
 horizontal_alignment = 2
 vertical_alignment = 1
 clip_text = true
+grow_horizontal = 0
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_6")
 mouse_filter = 2
 
@@ -510,6 +514,8 @@ text = "100%"
 horizontal_alignment = 2
 vertical_alignment = 1
 clip_text = true
+grow_horizontal = 0
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_15")
 mouse_filter = 2
 
@@ -665,6 +671,8 @@ text = "Label Description\nLabel Description"
 horizontal_alignment = 1
 clip_text = true
 autowrap_mode = 3
+grow_vertical = 1
+grow_horizontal = 2
 label_settings = SubResource("LabelSettings_27")
 mouse_filter = 2
 

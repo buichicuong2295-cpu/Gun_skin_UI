@@ -1,8 +1,8 @@
 [gd_scene load_steps=22 format=3]
 
-[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/streak/streak/icon_calendar.png.tres" id="1"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_calendar.png.tres" id="3123"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -11,21 +11,21 @@ bg_color = Color(1, 1, 1, 0)
 bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_3"]
-font = ExtResource("2")
+font = ExtResource("9")
 font_size = 60
 font_color = Color(1, 0.99216, 0, 1)
 outline_size = 15
 outline_color = Color(0.9451, 0.32549, 0.043137, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_4"]
-font = ExtResource("2")
+font = ExtResource("9")
 font_size = 60
 font_color = Color(1, 0.99608, 0.25882, 1)
 outline_size = 15
 outline_color = Color(0.9451, 0.32549, 0.043137, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_5"]
-font = ExtResource("2")
+font = ExtResource("9")
 font_size = 60
 font_color = Color(0.9451, 0.32549, 0.043137, 1)
 outline_size = 15
@@ -244,7 +244,7 @@ offset_right = 68
 offset_top = -56.5
 offset_bottom = 56.5
 pivot_offset = Vector2(68.0, 56.5)
-texture = ExtResource("3123")
+texture = ExtResource("1")
 mouse_filter = 2
 
 [node name="_pnlStreakNumber" type="Panel" parent="_root/_nodeStreakNumber"]
@@ -267,10 +267,10 @@ anchor_left = 0.5
 anchor_right = 0.5
 anchor_top = 1
 anchor_bottom = 1
-offset_left = 0
-offset_right = 0
-offset_top = -38
-offset_bottom = -38
+offset_left = -0.49938
+offset_right = -0.49938
+offset_top = -37.969
+offset_bottom = -37.969
 mouse_filter = 2
 
 [node name="_txtStreakNumber" type="Label" parent="_root/_nodeStreakNumber/_pnlStreakNumber/_nodeStreakNumAnim"]
@@ -278,13 +278,15 @@ anchor_left = 0
 anchor_right = 0
 anchor_top = 1
 anchor_bottom = 1
-offset_left = -49.7901
-offset_right = 49.7899
-offset_top = -47.9999
-offset_bottom = 38.0001
+offset_left = -50.399
+offset_right = 49.181
+offset_top = -47.963
+offset_bottom = 38.037
 pivot_offset = Vector2(49.79, 43.0)
 horizontal_alignment = 1
 clip_text = true
+grow_horizontal = 2
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
 
@@ -293,13 +295,15 @@ anchor_left = 0
 anchor_right = 0
 anchor_top = 1
 anchor_bottom = 1
-offset_left = -49.7906
-offset_right = 49.7906
-offset_top = -131
-offset_bottom = -45
+offset_left = -60.515
+offset_right = 39.066
+offset_top = -130.34
+offset_bottom = -44.344
 pivot_offset = Vector2(49.79055, 43.0)
 horizontal_alignment = 1
 clip_text = true
+grow_horizontal = 2
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_4")
 modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
@@ -309,13 +313,15 @@ anchor_left = 0
 anchor_right = 0
 anchor_top = 1
 anchor_bottom = 1
-offset_left = -49.7906
-offset_right = 49.7906
-offset_top = -131
-offset_bottom = -45
+offset_left = -60.515
+offset_right = 39.066
+offset_top = -130.34
+offset_bottom = -44.344
 pivot_offset = Vector2(49.79055, 43.0)
 horizontal_alignment = 1
 clip_text = true
+grow_horizontal = 2
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_5")
 mouse_filter = 2
 
@@ -360,6 +366,8 @@ offset_right = 10
 offset_top = -10
 offset_bottom = 10
 pivot_offset = Vector2(10.0, 10.0)
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 0
 
 [node name="_nodeCheatContent" type="Control" parent="_root/_nodeStreakNumber/_nodeCheat"]

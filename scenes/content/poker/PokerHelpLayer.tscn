@@ -99,6 +99,8 @@ pivot_offset = Vector2(152.4264, 31.5)
 text = "GUIDE"
 horizontal_alignment = 1
 clip_text = true
+grow_horizontal = 2
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_2")
 mouse_filter = 2
 
@@ -183,6 +185,8 @@ text = "How to Play"
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
+grow_horizontal = 2
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_6")
 mouse_filter = 2
 
@@ -212,7 +216,7 @@ pivot_offset = Vector2(0.0, 26.5)
 texture = ExtResource("2783")
 expand_mode = 1
 mouse_filter = 2
-scale = Vector2(-1, 1)
+flip_h = true
 
 [node name="_txtTab02" type="Label" parent="_layoutPopup/_layoutTabView/_layoutTabBar/_layoutTab02"]
 anchor_left = 0.5149
@@ -228,6 +232,8 @@ text = "Hand Rankings"
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
+grow_horizontal = 2
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_8")
 mouse_filter = 2
 

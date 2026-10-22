@@ -1,6 +1,6 @@
 [gd_scene load_steps=9 format=3]
 
-[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/emoticon/emo_8.png.tres" id="2862"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/personal-record/button_album.png.tres" id="2863"]
@@ -11,7 +11,7 @@ font_size = 45
 font_color = Color(0.19216, 0.43137, 0.75686, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_2"]
-font = ExtResource("2")
+font = ExtResource("9")
 font_size = 25
 font_color = Color(0.97647, 0.83922, 0.0039216, 1)
 outline_size = 6
@@ -150,5 +150,7 @@ pivot_offset = Vector2(0.0, 16.5)
 text = "Text Label"
 vertical_alignment = 1
 clip_text = true
+grow_horizontal = 1
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_4")
 mouse_filter = 2

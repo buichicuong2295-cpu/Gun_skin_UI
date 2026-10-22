@@ -166,11 +166,13 @@ offset_left = -100
 offset_right = 100
 offset_top = -26.5
 offset_bottom = 26.5
-pivot_offset = Vector2(100.0, 26.5)
+pivot_offset_ratio = Vector2(0.5, 0.5)
 text = "DAO THUONG"
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
+grow_horizontal = 2
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_5")
 mouse_filter = 2
 rotation = 0.017453292500000002
@@ -204,6 +206,8 @@ horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
 autowrap_mode = 3
+grow_vertical = 1
+grow_horizontal = 2
 label_settings = SubResource("LabelSettings_6")
 mouse_filter = 2
 
@@ -219,7 +223,7 @@ offset_bottom = 523
 pivot_offset = Vector2(251.5, 0.0)
 clip_contents = true
 horizontal_scroll_mode = 0
-vertical_scroll_mode = 1
+vertical_scroll_mode = 3
 mouse_filter = 0
 
 [node name="_imgFrameQuest" type="NinePatchRect" parent="_imgPopup"]
@@ -247,7 +251,7 @@ offset_bottom = 80
 pivot_offset = Vector2(218.5, 0.0)
 clip_contents = true
 horizontal_scroll_mode = 0
-vertical_scroll_mode = 1
+vertical_scroll_mode = 3
 mouse_filter = 0
 
 [node name="_imgLock" type="TextureRect" parent="_imgPopup/_imgFrameQuest"]
@@ -296,6 +300,8 @@ text = "Hom nay Kim Long cai quan Long Cung"
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
+grow_horizontal = 2
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_8")
 mouse_filter = 2
 
@@ -345,6 +351,8 @@ horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
 autowrap_mode = 3
+grow_horizontal = 2
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_13")
 mouse_filter = 2
 
@@ -468,6 +476,8 @@ metadata/html_wrap = true
 vertical_alignment = 1
 clip_text = true
 autowrap_mode = 3
+grow_horizontal = 1
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_23")
 mouse_filter = 2
 

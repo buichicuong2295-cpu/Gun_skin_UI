@@ -90,8 +90,8 @@ offset_top = -656
 offset_bottom = -0
 pivot_offset = Vector2(289.5, 656.0)
 clip_contents = true
-horizontal_scroll_mode = 0
-vertical_scroll_mode = 1
+horizontal_scroll_mode = 3
+vertical_scroll_mode = 3
 mouse_filter = 0
 
 [node name="_scrollView_Content" type="Control" parent="_layout/_scrollView"]
@@ -125,6 +125,8 @@ text = "7.400"
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
+grow_horizontal = 2
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_2")
 mouse_filter = 2
 

@@ -68,6 +68,8 @@ horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
 autowrap_mode = 3
+grow_horizontal = 2
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_1")
 mouse_filter = 2
 
@@ -94,18 +96,16 @@ position = Vector2(202.3, 116.12)
 texture = ExtResource("22")
 
 [node name="label_Num" type="Label" parent="image_Bgr/Sprite_Date"]
-anchor_left = 0.5
-anchor_right = 0.5
-anchor_top = 0.45
-anchor_bottom = 0.45
-offset_left = -96
-offset_right = -16
-offset_top = -35
-offset_bottom = -10
+offset_left = -40
+offset_top = -14.75
+offset_right = 40
+offset_bottom = 10.25
 pivot_offset = Vector2(40.0, 12.5)
 text = "+10 Ngày"
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
+grow_horizontal = 2
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2

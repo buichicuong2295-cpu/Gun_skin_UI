@@ -1,6 +1,6 @@
 [gd_scene load_steps=43 format=3]
 
-[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/check_in_checkbox.png.tres" id="78"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/common_small_diamond.png.tres" id="340"]
@@ -91,7 +91,7 @@ shadow_offset = Vector2(1.0, 1.0)
 bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_15"]
-font = ExtResource("2")
+font = ExtResource("9")
 font_size = 20
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_16"]
@@ -243,7 +243,7 @@ offset_left = -51
 offset_right = 51
 offset_top = -164.953
 offset_bottom = -114.953
-pivot_offset = Vector2(51.0, 25.0)
+pivot_offset_ratio = Vector2(0.5, 0.5)
 text = "+800%"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -262,7 +262,7 @@ offset_left = -57.5
 offset_right = 57.5
 offset_top = -186.042
 offset_bottom = -153.042
-pivot_offset = Vector2(57.5, 16.5)
+pivot_offset_ratio = Vector2(0.5, 0.5)
 text = "Tong gia tri"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -510,6 +510,8 @@ text = "+800K/Days"
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
+grow_horizontal = 2
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_15")
 mouse_filter = 2
 
@@ -619,7 +621,7 @@ pivot_offset = Vector2(40.0, 27.5)
 texture = ExtResource("3231")
 expand_mode = 1
 mouse_filter = 2
-scale = Vector2(-1, 1)
+flip_h = true
 
 [node name="_imgBubbleNext" type="TextureRect" parent="_imgPopup/_imgBgrBenefits/_layoutGifts/_btnNext"]
 anchor_left = 0.52
@@ -752,7 +754,7 @@ offset_left = 9.6289
 offset_right = 84.6289
 offset_top = -99.4266
 offset_bottom = -42.4266
-pivot_offset = Vector2(37.5, 28.5)
+pivot_offset_ratio = Vector2(0.5, 0.5)
 text = "60%"
 horizontal_alignment = 1
 vertical_alignment = 1

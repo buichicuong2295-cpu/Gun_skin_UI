@@ -1,9 +1,15 @@
-[gd_scene load_steps=21 format=3]
+[gd_scene load_steps=27 format=3]
 
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event28/e28-train/ground/duong_ray_01.png.tres" id="1"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event28/e28-train/ground/grass_slot.png.tres" id="2"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event28/e28-train/ground/flower_01.png.tres" id="3"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event28/e28-train/ground/flower_02.png.tres" id="4"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event28/e28-train/ground/flower_03.png.tres" id="5"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event28/e28-train/ground/tree.png.tres" id="6"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event28/e28-train/skip_btn.png.tres" id="7"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event28/e28-train/skip_icon.png.tres" id="8"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="PackedScene" path="res://scenes/ccs/game/event/event28/Event28Building.tscn" id="1454"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/skip_btn.png.tres" id="1455"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/skip_icon.png.tres" id="1456"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(0.54118, 0.6549, 0.23137, 1)
@@ -39,28 +45,28 @@ bg_color = Color(1, 1, 1, 0)
 bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_12"]
-texture = ExtResource("1455")
+texture = ExtResource("7")
 texture_margin_left = 15.0
 texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_13"]
-texture = ExtResource("1455")
+texture = ExtResource("7")
 texture_margin_left = 15.0
 texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_14"]
-texture = ExtResource("1455")
+texture = ExtResource("7")
 texture_margin_left = 15.0
 texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_15"]
-texture = ExtResource("1455")
+texture = ExtResource("7")
 texture_margin_left = 15.0
 texture_margin_right = 15.0
 texture_margin_top = 11.0
@@ -99,7 +105,7 @@ offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(320.0, 568.0)
 horizontal_scroll_mode = 0
-vertical_scroll_mode = 1
+vertical_scroll_mode = 3
 mouse_filter = 0
 
 [node name="_scrollMap_Content" type="Control" parent="_layoutRoot/_scrollMap"]
@@ -145,11 +151,13 @@ mouse_filter = 2
 [node name="_spriteRailway" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutRailway/_nodeRailway0"]
 position = Vector2(0, -180)
 offset = Vector2(-111.5, 0)
+texture = ExtResource("1")
 
 [node name="_spriteRailway2" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutRailway/_nodeRailway0"]
 position = Vector2(-2, -504)
 offset = Vector2(111.5, 0)
-scale = Vector2(-1, 1)
+texture = ExtResource("1")
+flip_h = true
 
 [node name="_nodeRailway1" type="Control" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutRailway"]
 anchor_left = 0.5
@@ -165,11 +173,13 @@ mouse_filter = 2
 [node name="_spriteRailway" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutRailway/_nodeRailway1"]
 position = Vector2(0, -180)
 offset = Vector2(-111.5, 0)
+texture = ExtResource("1")
 
 [node name="_spriteRailway2" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutRailway/_nodeRailway1"]
 position = Vector2(-2, -504)
 offset = Vector2(111.5, 0)
-scale = Vector2(-1, 1)
+texture = ExtResource("1")
+flip_h = true
 
 [node name="_nodeRailway2" type="Control" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutRailway"]
 anchor_left = 0.5
@@ -185,11 +195,13 @@ mouse_filter = 2
 [node name="_spriteRailway" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutRailway/_nodeRailway2"]
 position = Vector2(0, -180)
 offset = Vector2(-111.5, 0)
+texture = ExtResource("1")
 
 [node name="_spriteRailway2_0" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutRailway/_nodeRailway2"]
 position = Vector2(-2, -504)
 offset = Vector2(111.5, 0)
-scale = Vector2(-1, 1)
+texture = ExtResource("1")
+flip_h = true
 
 [node name="_nodeRailway3" type="Control" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutRailway"]
 anchor_left = 0.5
@@ -205,11 +217,13 @@ mouse_filter = 2
 [node name="_spriteRailway" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutRailway/_nodeRailway3"]
 position = Vector2(0, -180)
 offset = Vector2(-111.5, 0)
+texture = ExtResource("1")
 
 [node name="_spriteRailway2_0_0" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutRailway/_nodeRailway3"]
 position = Vector2(-2, -504)
 offset = Vector2(111.5, 0)
-scale = Vector2(-1, 1)
+texture = ExtResource("1")
+flip_h = true
 
 [node name="_nodeRailway4" type="Control" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutRailway"]
 anchor_left = 0.5
@@ -225,11 +239,13 @@ mouse_filter = 2
 [node name="_spriteRailway" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutRailway/_nodeRailway4"]
 position = Vector2(0, -180)
 offset = Vector2(-111.5, 0)
+texture = ExtResource("1")
 
 [node name="_spriteRailway2_0_0_0" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutRailway/_nodeRailway4"]
 position = Vector2(-2, -504)
 offset = Vector2(111.5, 0)
-scale = Vector2(-1, 1)
+texture = ExtResource("1")
+flip_h = true
 
 [node name="_nodeRailway5" type="Control" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutRailway"]
 anchor_left = 0.5
@@ -245,11 +261,13 @@ mouse_filter = 2
 [node name="_spriteRailway" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutRailway/_nodeRailway5"]
 position = Vector2(0, -180)
 offset = Vector2(-111.5, 0)
+texture = ExtResource("1")
 
 [node name="_spriteRailway2_0_0_0_0" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutRailway/_nodeRailway5"]
 position = Vector2(-2, -504)
 offset = Vector2(111.5, 0)
-scale = Vector2(-1, 1)
+texture = ExtResource("1")
+flip_h = true
 
 [node name="_nodeRailway6" type="Control" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutRailway"]
 anchor_left = 0.5
@@ -265,11 +283,13 @@ mouse_filter = 2
 [node name="_spriteRailway" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutRailway/_nodeRailway6"]
 position = Vector2(0, -180)
 offset = Vector2(-111.5, 0)
+texture = ExtResource("1")
 
 [node name="_spriteRailway2_0_0_0_0" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutRailway/_nodeRailway6"]
 position = Vector2(-2, -504)
 offset = Vector2(111.5, 0)
-scale = Vector2(-1, 1)
+texture = ExtResource("1")
+flip_h = true
 
 [node name="_layoutElements" type="Panel" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap"]
 anchor_left = 0
@@ -299,27 +319,35 @@ mouse_filter = 0
 
 [node name="_grass1" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutElements/_layoutGrass"]
 position = Vector2(446.56, 3019.9)
+texture = ExtResource("2")
 
 [node name="_grass2" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutElements/_layoutGrass"]
 position = Vector2(12.044, 2995.8)
+texture = ExtResource("2")
 
 [node name="_grass3" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutElements/_layoutGrass"]
 position = Vector2(131.04, 2565.2)
+texture = ExtResource("2")
 
 [node name="_grass4" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutElements/_layoutGrass"]
 position = Vector2(623.5, 2183.2)
+texture = ExtResource("2")
 
 [node name="_grass5" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutElements/_layoutGrass"]
 position = Vector2(360.28, 2065.1)
+texture = ExtResource("2")
 
 [node name="_grass6" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutElements/_layoutGrass"]
 position = Vector2(495.31, 1582.6)
+texture = ExtResource("2")
 
 [node name="_grass7" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutElements/_layoutGrass"]
 position = Vector2(168.8, 911.89)
+texture = ExtResource("2")
 
 [node name="_grass8" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutElements/_layoutGrass"]
 position = Vector2(458.2, 299.8)
+texture = ExtResource("2")
 
 [node name="_layoutFlower" type="Panel" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutElements"]
 anchor_left = 0
@@ -336,63 +364,83 @@ mouse_filter = 0
 
 [node name="_flower1" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutElements/_layoutFlower"]
 position = Vector2(179.35, 2662.6)
+texture = ExtResource("3")
 
 [node name="_flower2" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutElements/_layoutFlower"]
 position = Vector2(536.41, 2571.8)
+texture = ExtResource("4")
 
 [node name="_flower3" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutElements/_layoutFlower"]
 position = Vector2(460.84, 2913.2)
+texture = ExtResource("5")
 
 [node name="_flower4" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutElements/_layoutFlower"]
 position = Vector2(118.12, 2000.6)
+texture = ExtResource("3")
 
 [node name="_flower5" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutElements/_layoutFlower"]
 position = Vector2(275.47, 1985.9)
+texture = ExtResource("4")
 
 [node name="_flower6" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutElements/_layoutFlower"]
 position = Vector2(151.15, 2253.1)
+texture = ExtResource("5")
 
 [node name="_flower7" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutElements/_layoutFlower"]
 position = Vector2(548.29, 1843.6)
+texture = ExtResource("4")
 
 [node name="_flower8" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutElements/_layoutFlower"]
 position = Vector2(539.61, 1928.9)
+texture = ExtResource("4")
 
 [node name="_flower9" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutElements/_layoutFlower"]
 position = Vector2(523.93, 1699.2)
+texture = ExtResource("3")
 
 [node name="_flower10" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutElements/_layoutFlower"]
 position = Vector2(85.794, 1389.4)
+texture = ExtResource("3")
 
 [node name="_flower11" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutElements/_layoutFlower"]
 position = Vector2(21.335, 1254.5)
+texture = ExtResource("3")
 
 [node name="_flower12" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutElements/_layoutFlower"]
 position = Vector2(488.28, 1010.4)
+texture = ExtResource("3")
 
 [node name="_flower13" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutElements/_layoutFlower"]
 position = Vector2(18.379, 1074.7)
+texture = ExtResource("3")
 
 [node name="_flower14" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutElements/_layoutFlower"]
 position = Vector2(105.26, 626.86)
+texture = ExtResource("4")
 
 [node name="_flower15" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutElements/_layoutFlower"]
 position = Vector2(534, 635.36)
+texture = ExtResource("4")
 
 [node name="_flower13_0" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutElements/_layoutFlower"]
 position = Vector2(153.78, 72.064)
+texture = ExtResource("3")
 
 [node name="_flower14_0" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutElements/_layoutFlower"]
 position = Vector2(82.443, -11.233)
+texture = ExtResource("4")
 
 [node name="_flower15_0" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutElements/_layoutFlower"]
 position = Vector2(480.7, -44.927)
+texture = ExtResource("4")
 
 [node name="_flower15_0_0" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutElements/_layoutFlower"]
 position = Vector2(552.82, 3.7502)
+texture = ExtResource("4")
 
 [node name="_flower15_0_1" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutElements/_layoutFlower"]
 position = Vector2(26.596, 136.19)
+texture = ExtResource("4")
 
 [node name="_layoutTreeLower" type="Panel" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap"]
 anchor_left = 0
@@ -418,13 +466,16 @@ offset_top = -272.517
 offset_bottom = -272.517
 mouse_filter = 2
 
-[node name="_tree" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTreeLower/_node3Tree"]
+[node name="_tree_dup1" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTreeLower/_node3Tree"]
 position = Vector2(-58.215, -28.36)
+texture = ExtResource("6")
 
-[node name="_tree" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTreeLower/_node3Tree"]
+[node name="_tree_dup2" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTreeLower/_node3Tree"]
 position = Vector2(34.331, -28.358)
+texture = ExtResource("6")
 
 [node name="_tree" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTreeLower/_node3Tree"]
+texture = ExtResource("6")
 
 [node name="_nodeNTree" type="Control" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTreeLower"]
 anchor_left = 0
@@ -439,24 +490,31 @@ mouse_filter = 2
 
 [node name="_tree" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTreeLower/_nodeNTree"]
 position = Vector2(3.7505, -69.081)
+texture = ExtResource("6")
 
 [node name="_tree_2" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTreeLower/_nodeNTree"]
 position = Vector2(-148.54, -13.122)
+texture = ExtResource("6")
 
 [node name="_tree_4" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTreeLower/_nodeNTree"]
 position = Vector2(-50.674, -13.961)
+texture = ExtResource("6")
 
 [node name="_tree_8" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTreeLower/_nodeNTree"]
 position = Vector2(-178.64, 27.021)
+texture = ExtResource("6")
 
 [node name="_tree_11" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTreeLower/_nodeNTree"]
 position = Vector2(68.925, 67.169)
+texture = ExtResource("6")
 
 [node name="_tree_12_0" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTreeLower/_nodeNTree"]
 position = Vector2(-144.3, 89.456)
+texture = ExtResource("6")
 
 [node name="_tree_12_1" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTreeLower/_nodeNTree"]
 position = Vector2(-66.121, 99.227)
+texture = ExtResource("6")
 
 [node name="_node3Tree_0" type="Control" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTreeLower"]
 anchor_left = 0
@@ -480,10 +538,12 @@ offset_top = -1152.47
 offset_bottom = -1152.47
 mouse_filter = 2
 
-[node name="_tree" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTreeLower/_node3Tree_0_0"]
+[node name="_tree_dup1" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTreeLower/_node3Tree_0_0"]
 position = Vector2(-58.215, -28.36)
+texture = ExtResource("6")
 
 [node name="_tree" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTreeLower/_node3Tree_0_0"]
+texture = ExtResource("6")
 
 [node name="_node3Tree_0_1_0" type="Control" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTreeLower"]
 anchor_left = 0
@@ -498,6 +558,7 @@ mouse_filter = 2
 
 [node name="_tree" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTreeLower/_node3Tree_0_1_0"]
 position = Vector2(-3.8172, -16.827)
+texture = ExtResource("6")
 
 [node name="_node3Tree_0_1_1" type="Control" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTreeLower"]
 anchor_left = 0
@@ -510,14 +571,17 @@ offset_top = -2465.94
 offset_bottom = -2465.94
 mouse_filter = 2
 
-[node name="_tree" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTreeLower/_node3Tree_0_1_1"]
+[node name="_tree_dup1" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTreeLower/_node3Tree_0_1_1"]
 position = Vector2(-58.215, -28.36)
+texture = ExtResource("6")
 
 [node name="_tree_0" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTreeLower/_node3Tree_0_1_1"]
 position = Vector2(54.462, -7.6012)
+texture = ExtResource("6")
 
 [node name="_tree" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTreeLower/_node3Tree_0_1_1"]
 position = Vector2(-4.6322, 29.329)
+texture = ExtResource("6")
 
 [node name="_node3Tree_0_1_1_0_0" type="Control" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTreeLower"]
 anchor_left = 0
@@ -530,17 +594,21 @@ offset_top = -2926.24
 offset_bottom = -2926.24
 mouse_filter = 2
 
-[node name="_tree" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTreeLower/_node3Tree_0_1_1_0_0"]
+[node name="_tree_dup1" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTreeLower/_node3Tree_0_1_1_0_0"]
 position = Vector2(-58.215, -28.36)
+texture = ExtResource("6")
 
-[node name="_tree" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTreeLower/_node3Tree_0_1_1_0_0"]
+[node name="_tree_dup2" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTreeLower/_node3Tree_0_1_1_0_0"]
 position = Vector2(8.7104, -44.117)
+texture = ExtResource("6")
 
 [node name="_tree_0" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTreeLower/_node3Tree_0_1_1_0_0"]
 position = Vector2(54.462, -7.6012)
+texture = ExtResource("6")
 
 [node name="_tree" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTreeLower/_node3Tree_0_1_1_0_0"]
 position = Vector2(-4.6322, 29.329)
+texture = ExtResource("6")
 
 [node name="_layoutBuildingLower" type="Panel" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap"]
 anchor_left = 0
@@ -955,11 +1023,13 @@ offset_top = 42.7459
 offset_bottom = 42.7459
 mouse_filter = 2
 
-[node name="_tree" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_node3Tree"]
+[node name="_tree_dup1" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_node3Tree"]
 position = Vector2(-58.215, -28.36)
+texture = ExtResource("6")
 
 [node name="_tree" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_node3Tree"]
 position = Vector2(34.331, -28.358)
+texture = ExtResource("6")
 
 [node name="_nodeNTree" type="Control" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree"]
 anchor_left = 0
@@ -974,24 +1044,31 @@ mouse_filter = 2
 
 [node name="_tree" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_nodeNTree"]
 position = Vector2(3.7505, -69.081)
+texture = ExtResource("6")
 
 [node name="_tree_1" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_nodeNTree"]
 position = Vector2(155.9, -63.301)
+texture = ExtResource("6")
 
 [node name="_tree_3" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_nodeNTree"]
 position = Vector2(236.19, -65.812)
+texture = ExtResource("6")
 
 [node name="_tree_6" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_nodeNTree"]
 position = Vector2(123.29, 7.785)
+texture = ExtResource("6")
 
 [node name="_tree_10" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_nodeNTree"]
 position = Vector2(-8.0201, 46.259)
+texture = ExtResource("6")
 
 [node name="_tree_11" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_nodeNTree"]
 position = Vector2(68.925, 67.169)
+texture = ExtResource("6")
 
 [node name="_tree_12" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_nodeNTree"]
 position = Vector2(190.85, 60.749)
+texture = ExtResource("6")
 
 [node name="_node3Tree_0_0" type="Control" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree"]
 anchor_left = 0
@@ -1004,10 +1081,12 @@ offset_top = -911.739
 offset_bottom = -911.739
 mouse_filter = 2
 
-[node name="_tree" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_node3Tree_0_0"]
+[node name="_tree_dup1" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_node3Tree_0_0"]
 position = Vector2(-58.215, -28.36)
+texture = ExtResource("6")
 
 [node name="_tree" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_node3Tree_0_0"]
+texture = ExtResource("6")
 
 [node name="_nodeNTree_0" type="Control" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree"]
 anchor_left = 0
@@ -1022,39 +1101,51 @@ mouse_filter = 2
 
 [node name="_tree" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_nodeNTree_0"]
 position = Vector2(3.7506, -94.331)
+texture = ExtResource("6")
 
 [node name="_tree_0" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_nodeNTree_0"]
 position = Vector2(75.928, -102.66)
+texture = ExtResource("6")
 
 [node name="_tree_1" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_nodeNTree_0"]
 position = Vector2(170.04, -78.448)
+texture = ExtResource("6")
 
 [node name="_tree_3" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_nodeNTree_0"]
 position = Vector2(224.24, -62.754)
+texture = ExtResource("6")
 
 [node name="_tree_4" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_nodeNTree_0"]
 position = Vector2(-50.674, -13.961)
+texture = ExtResource("6")
 
 [node name="_tree_5" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_nodeNTree_0"]
 position = Vector2(37.142, -1.4156)
+texture = ExtResource("6")
 
 [node name="_tree_6" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_nodeNTree_0"]
 position = Vector2(174.79, 1.7245)
+texture = ExtResource("6")
 
 [node name="_tree_10" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_nodeNTree_0"]
 position = Vector2(19.247, 63.427)
+texture = ExtResource("6")
 
 [node name="_tree_11" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_nodeNTree_0"]
 position = Vector2(105.28, 58.079)
+texture = ExtResource("6")
 
 [node name="_tree_12" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_nodeNTree_0"]
 position = Vector2(234.16, 68.525)
+texture = ExtResource("6")
 
 [node name="_tree_12_2" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_nodeNTree_0"]
 position = Vector2(50.582, 135.49)
+texture = ExtResource("6")
 
 [node name="_tree_12_4" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_nodeNTree_0"]
 position = Vector2(169.4, 146.33)
+texture = ExtResource("6")
 
 [node name="_node3Tree_0_1" type="Control" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree"]
 anchor_left = 0
@@ -1067,17 +1158,21 @@ offset_top = -1871.47
 offset_bottom = -1871.47
 mouse_filter = 2
 
-[node name="_tree" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_node3Tree_0_1"]
+[node name="_tree_dup1" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_node3Tree_0_1"]
 position = Vector2(-58.215, -28.36)
+texture = ExtResource("6")
 
-[node name="_tree" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_node3Tree_0_1"]
+[node name="_tree_dup2" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_node3Tree_0_1"]
 position = Vector2(55.94, -59.23)
+texture = ExtResource("6")
 
 [node name="_tree" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_node3Tree_0_1"]
 position = Vector2(-4.6322, 29.329)
+texture = ExtResource("6")
 
 [node name="_tree_0" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_node3Tree_0_1"]
 position = Vector2(85.634, 8.4565)
+texture = ExtResource("6")
 
 [node name="_node3Tree_0_1_0" type="Control" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree"]
 anchor_left = 0
@@ -1092,6 +1187,7 @@ mouse_filter = 2
 
 [node name="_tree" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_node3Tree_0_1_0"]
 position = Vector2(-3.8172, -16.827)
+texture = ExtResource("6")
 
 [node name="_node3Tree_0_1_1_0" type="Control" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree"]
 anchor_left = 0
@@ -1104,17 +1200,21 @@ offset_top = -2712.63
 offset_bottom = -2712.63
 mouse_filter = 2
 
-[node name="_tree" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_node3Tree_0_1_1_0"]
+[node name="_tree_dup1" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_node3Tree_0_1_1_0"]
 position = Vector2(-58.215, -28.36)
+texture = ExtResource("6")
 
-[node name="_tree" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_node3Tree_0_1_1_0"]
+[node name="_tree_dup2" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_node3Tree_0_1_1_0"]
 position = Vector2(8.7104, -44.117)
+texture = ExtResource("6")
 
 [node name="_tree_0" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_node3Tree_0_1_1_0"]
 position = Vector2(54.462, -7.6012)
+texture = ExtResource("6")
 
 [node name="_tree" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_node3Tree_0_1_1_0"]
 position = Vector2(-4.6322, 30.33)
+texture = ExtResource("6")
 
 [node name="_node3Tree_1" type="Control" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree"]
 anchor_left = 0
@@ -1127,11 +1227,13 @@ offset_top = 109.001
 offset_bottom = 109.001
 mouse_filter = 2
 
-[node name="_tree" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_node3Tree_1"]
+[node name="_tree_dup1" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_node3Tree_1"]
 position = Vector2(-58.215, -28.36)
+texture = ExtResource("6")
 
 [node name="_tree" type="Sprite2D" parent="_layoutRoot/_scrollMap/_scrollMap_Content/_layoutMap/_layoutTree/_node3Tree_1"]
 position = Vector2(34.331, -28.358)
+texture = ExtResource("6")
 
 [node name="_layoutQuickFinish" type="Panel" parent="_layoutRoot"]
 anchor_left = 0.8609
@@ -1177,6 +1279,8 @@ metadata/localize_key = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
+grow_horizontal = 2
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_16")
 mouse_filter = 2
 
@@ -1190,6 +1294,6 @@ offset_right = 10.5
 offset_top = -9.5
 offset_bottom = 9.5
 pivot_offset = Vector2(10.5, 9.5)
-texture = ExtResource("1456")
+texture = ExtResource("8")
 expand_mode = 1
 mouse_filter = 2

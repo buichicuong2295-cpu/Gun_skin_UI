@@ -1,6 +1,10 @@
-[gd_scene load_steps=21 format=3]
+[gd_scene load_steps=24 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_green.png.tres" id="1"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/streak/streak/frame_Vip1.png.tres" id="2"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/streak/streak/frame_Vip2.png.tres" id="3"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/streak/streak/frame_item.png.tres" id="4"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/streak/streak/txt_VIP.png.tres" id="5"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/common_small_diamond.png.tres" id="340"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_orange_disabled.png.tres" id="392"]
@@ -8,7 +12,6 @@
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/common_small_gold.png.tres" id="1221"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/ShapeRoundedRectangle_64px.png.tres" id="2207"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/vip/btn_next_yellow_vip.png.tres" id="3231"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/frame_item.png.tres" id="3232"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/vip/vip_board_time_1.png.tres" id="3233"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
@@ -78,7 +81,7 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(299.5062, 0.0)
-self_modulate = Color(1, 1, 1, 0)
+texture = ExtResource("2")
 mouse_filter = 2
 
 [node name="_imgGiftBox2" type="NinePatchRect" parent="_layoutRoot"]
@@ -91,7 +94,7 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(304.5, 247.8264)
-self_modulate = Color(1, 1, 1, 0)
+texture = ExtResource("3")
 mouse_filter = 2
 
 [node name="_layoutSelectGift" type="Panel" parent="_layoutRoot"]
@@ -172,7 +175,7 @@ offset_right = 48
 offset_top = -78
 offset_bottom = -0
 pivot_offset = Vector2(48.0, 78.0)
-texture = ExtResource("3232")
+texture = ExtResource("4")
 expand_mode = 1
 mouse_filter = 2
 
@@ -216,7 +219,7 @@ pivot_offset = Vector2(40.0, 27.808000000000003)
 texture = ExtResource("3231")
 expand_mode = 1
 mouse_filter = 2
-scale = Vector2(-1, 1)
+flip_h = true
 
 [node name="Image_2_0" type="TextureRect" parent="_layoutRoot/_layoutSelectGift/_btnNext"]
 anchor_left = 0.5
@@ -228,7 +231,7 @@ offset_right = 48
 offset_top = -78
 offset_bottom = -0
 pivot_offset = Vector2(48.0, 78.0)
-texture = ExtResource("3232")
+texture = ExtResource("4")
 expand_mode = 1
 mouse_filter = 2
 
@@ -406,6 +409,8 @@ horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
 autowrap_mode = 3
+grow_horizontal = 2
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_10")
 mouse_filter = 2
 
@@ -419,6 +424,7 @@ offset_right = 176.358
 offset_top = -324.498
 offset_bottom = -271.498
 pivot_offset = Vector2(48.5, 26.5)
+texture = ExtResource("5")
 expand_mode = 1
 mouse_filter = 2
 

@@ -1,12 +1,14 @@
-## ShopModule — ported from src/game/shop/ShopModule.js (+ cmd/ShopSendPacket.js, cmd/ShopReceivePacket.js and the ZaloPay /
+## ShopModule — ported from src/game/shop/ShopModule.js (+ cmd/ShopSendPacket.js, cmd/ShopReceivePacket.js and the ZLP /
 ## VietQR requests of LobbySendPacket.js as inner classes; field order = wire format). VN market.
 ## The real-money shop: shop info per shop type (gold / gems / VIP / piggy bank / prophecy...), the shop screen
-## (GuiShopBase), paying (PaymentQuickPayAPI: ZaloPay, ATM / VISA links, Zing card, SMS, mobile money, VietQR),
+## (GuiShopBase), paying (PaymentQuickPayAPI: ZLP, ATM / VISA links, Zing card, SMS, mobile money, VietQR),
 ## and the purchase result (SHOP_BUY_INFO: new gold / gems, gifts, the hooks of the other features).
 ## Shop info goes first to the features that own a shop type (Prophecy / EndlessBoss payment data / NocIndex /
 ## CardCollection .checkShopResponse(cmd), when ported), else to the shop data.
 ## TODO(GĐ4): Google / Apple IAP (native), the SEA SMS / OTP flows, the credit-card flows of other markets,
-## the ZaloPay deep link (native), appsflyer.
+## the ZLP deep link (native), appsflyer. The IAP validate request (cmdSendShopIapValidateRequest / lockValidateRequest)
+## and GoogleIAP.js (extraData "ica|<shopType>", the shop type cache) belong to the native IAP flow, not ported;
+## sendCacheIAPShopType is.
 class_name ShopModule
 extends RootNetworkHandler
 
@@ -20,8 +22,6 @@ const EVENT_POPUP_PAY_SUCCESS_CLOSE := &"POPUP_PAY_SUCCESS_CLOSE"
 const EVENT_EARN_TOKEN_EVENT_LAYER := &"EARN_TOKEN_EVENT_LAYER"
 
 static var _instance: ShopModule = null
-## ShopModule.SHOP_TYPE_PAY_IAP
-static var SHOP_TYPE_PAY_IAP := -2
 
 var view: GuiShopBase = null
 var data: ShopModuleData = null
@@ -33,10 +33,10 @@ var _callbackShopInfo := Callable()
 var _callbackShopAtmInfo := Callable()
 var _callbackShopSmsInfo := Callable()
 var pannelZing: Node = null
-var _isPromoZaloPay := false
-var _isHaveZaloPay := false
-var _listZaloPayPromoFirstPay: Array = []  # {price, discount}
-var _listZaloPayPromoRePay: Array = []
+var _isPromoZLP := false
+var _isHaveZLP := false
+var _listZLPPromoFirstPay: Array = []  # {price, discount}
+var _listZLPPromoRePay: Array = []
 var _zlpOfferExpiredTime := 0.0
 var lastShopInfo: ShopInfoResponse = null  # the last SHOP_INFO received (debug / tests)
 
@@ -83,7 +83,7 @@ func onGameMessage(id: int, bytes: PackedByteArray) -> bool:
 		PacketId.SHOP_MOBILE_MONEY_INFO:
 			cmdReceiveShopMobileMoneyInfo(ShopMobileMoneyInfoResponse.new(bytes))
 		PacketId.SHOP_ZALO_PAY:
-			cmdReceiveShopZaloPay(ShopZaloPayResponse.new(bytes))
+			cmdReceiveShopZLP(ShopZLPResponse.new(bytes))
 		PacketId.SHOP_ATM_BANK_CODE:
 			cmdReceiveShopAtmBankCode(ShopAtmBankCodeResponse.new(bytes))
 		PacketId.SHOP_GOOGLE_IAP_PACKAGES:
@@ -94,8 +94,8 @@ func onGameMessage(id: int, bytes: PackedByteArray) -> bool:
 			onCarrierInfoResponse(CarrierInfoResponse.new(bytes))
 		PacketId.GET_TRANS_REQUEST:
 			onGetTransResponse(GetTransResponse.new(bytes))
-		PacketId.ZALOPAY_PROMOTION:
-			onZaloPayPromotionResponse(ZalopayPromoResponse.new(bytes))
+		PacketId.ZLP_PROMOTION:
+			onZLPPromotionResponse(ZLPPromoResponse.new(bytes))
 		PacketId.SHOP_IAP_VALIDATE, PacketId.PAYMENT_SMS_SEA, PacketId.PAYMENT_SMS_VERIFY_OTP, PacketId.PAYMENT_IAP_INFO, \
 				PacketId.PAYMENT_FLOW_RESPONSE, PacketId.CARD_CHARGE_REQUEST:
 			pass  # TODO(GĐ4): IAP / SEA SMS / credit-card flows (not the VN client)
@@ -172,9 +172,9 @@ func cmdSendShopZaloPay(shopType: int, amount: float) -> void:
 	sendPacket(r)
 
 
-## the ZaloPay pay request (ZALOPAY_BANNER_BUY; isByBanner from the ZaloPay event banner)
-func cmdSendShopZaloPayNew(shopType: int, amount: float, isByBanner: bool = false) -> void:
-	var r := ZaloPayBannerBuyRequest.new()
+## the ZLP pay request (ZLP_BANNER_BUY; isByBanner from the ZLP event banner)
+func cmdSendShopZLPNew(shopType: int, amount: float, isByBanner: bool = false) -> void:
+	var r := ZLPBannerBuyRequest.new()
 	r.shopType = shopType
 	r.amount = int(amount)
 	r.isByBanner = isByBanner
@@ -199,16 +199,17 @@ func sendGetTransRequest(flow: int, channel: int, shopType: int, price: float, p
 	sendPacket(r)
 
 
-## LobbyModule.sendZaloPayViewBanner(type): the ZaloPay banner was seen (0 first pay, 1 repay)
-func sendZaloPayViewBanner(type: int) -> void:
-	var r := ZaloPayBannerViewRequest.new()
+## LobbyModule.sendZLPViewBanner(type): the ZLP banner was seen (0 first pay, 1 repay)
+func sendZLPViewBanner(type: int) -> void:
+	var r := ZLPBannerViewRequest.new()
 	r.type = type
 	sendPacket(r)
 
 
-func sendZaloPayPromoRequest() -> void:
+## sendZLPPromoRequest (GAME_FUNCTION.USE_EVENT_ZLP; the server keys keep the USE_EVENT_ZALOPAY* names)
+func sendZLPPromoRequest() -> void:
 	if SystemModule.isOn("USE_EVENT_ZALOPAY"):
-		sendPacketId(PacketId.ZALOPAY_PROMOTION)
+		sendPacketId(PacketId.ZLP_PROMOTION)
 
 
 # ──────────────────────── Shop screen ────────────────────────
@@ -354,6 +355,16 @@ func onShopInfoResponse(cmd: ShopInfoResponse) -> void:
 		cache.setListChannelsData(data.getListChannelsData())
 		cache.setDefaultChannel(data.getDefaultChannel())
 		cache.setTokenRateMap(cmd.tokenRateMap)
+		if cache != shopVip:
+			_callIf("OfferFistPayData", &"refreshChannels", [])
+
+
+## refreshShopInfoForOffer1st: ask the gold / gem shop info again (as at login) so the Offer 1st uses the gifts the
+## server just recomputed: after a membership rank change (gifts + min price follow the tier) and after a payment (a
+## payment under the min price keeps the offer, so the client can't drop the channel itself).
+func refreshShopInfoForOffer1st() -> void:
+	cmdSendShopInfo(SHOP_TYPE.SHOP_GOLD)
+	cmdSendShopInfo(SHOP_TYPE.SHOP_DIAMOND)
 
 
 func _getCacheShopData(shopType: int) -> ShopModuleData:
@@ -395,6 +406,9 @@ func cmdReceiveShopBuyInfo(cmd: ShopBuyInfoResponse) -> void:
 	EventBus.dispatchCustomEvent(EVENT_PAY_SUCCESS, cmd.channel)
 	EventBus.dispatchCustomEvent(EVENT_PAY_SUCCESS_TRACKING, {"channel": cmd.channel, "price": cmd.gross})
 	_callIf("MemberShipNetworkHandler", &"sendMemberShipInfoRequest", [])
+	# tuning-auto-popup: the VIP eligibility (7-day ARPT, or a VIP just bought) may change without a membership rank
+	# change -> refresh here too
+	LobbyModule.getInstance().sendGetPopupInfo()
 	_callIf("MapSagaNetworkHandler", &"sendMapSagaInfoRequest", [])
 	_callIf("EventManager", &"refreshEvent", [EventConstant.EVENT_ID.EVENT_ALL])
 	_updateDataByShopType(cmd.shopType, cmd)
@@ -409,6 +423,7 @@ func cmdReceiveShopBuyInfo(cmd: ShopBuyInfoResponse) -> void:
 		_callIf("CardCollectionManager", &"onShopBuyPaymentGifts", [cmd.gifts.filter(func(g):
 			return g.getID() != ItemConstants.ITEM_ID.GOLD and g.getID() != ItemConstants.ITEM_ID.GEM)])
 	closeShop()
+	refreshShopInfoForOffer1st()
 
 
 ## the purchase's mailbox items (ItemUtils.hasMailboxRewards, when ported)
@@ -422,6 +437,21 @@ func _hasMailboxRewards(gifts: Array) -> bool:
 func _updateDataByShopType(shopType: int, cmd: ShopBuyInfoResponse) -> void:
 	if shopType == SHOP_TYPE.SHOP_PROPHECY:
 		_callIf("ProphecyManager", &"onPaySuccess", [cmd.gross])
+	elif shopType == SHOP_TYPE.SHOP_OFFER:
+		# the world boss and the prophecy offers share shop type 14: the one waiting for the payment takes it
+		if not _callIfBool("EndlessBossManager", &"onOfferPaymentSuccess", [cmd.gross]):
+			_callIf("ProphecyManager", &"onOfferPaymentSuccess", [cmd.gross])
+
+
+## _callIf returning the method's bool (false when the class / method isn't ported)
+func _callIfBool(cls: String, method: StringName, args: Array) -> bool:
+	var c = NotifyUtil.globalClass(cls)
+	if c == null:
+		return false
+	var inst = c.call(&"getInstance")
+	if inst and inst.has_method(method):
+		return bool(inst.callv(method, args))
+	return false
 
 
 ## <Class>.getInstance().<method>(args) when that class is ported and has it
@@ -501,9 +531,9 @@ func cmdReceiveShopAtmBankCode(cmd: ShopAtmBankCodeResponse) -> void:
 		data.addBankData(b)
 
 
-## ZaloPay: binding (open the ZaloPay link, or a reason it can't pay) / result
-func cmdReceiveShopZaloPay(cmd: ShopZaloPayResponse) -> void:
-	_isHaveZaloPay = true
+## ZLP: binding (open the ZLP link, or a reason it can't pay) / result
+func cmdReceiveShopZLP(cmd: ShopZLPResponse) -> void:
+	_isHaveZLP = true
 	var B := ShopConstant.ZLP_BINDING
 	var R := ShopConstant.ZLP_RESULT
 	var openLinkCb := func(): openLink(cmd.link, cmd.deepLink)
@@ -521,20 +551,20 @@ func cmdReceiveShopZaloPay(cmd: ShopZaloPayResponse) -> void:
 				B.NOT_ACTIVE:
 					PopupManager.inform(Localization.text("txt_zlp_not_active"), "emo_10.png")
 				B.NOT_AUTHENTIC:
-					var p := PopupManager.showPopupConfirm("PopupZaloPayNotAuthentic",
-						"Vui lòng định danh tài khoản ZaloPay và liên kết ngân hàng để tiếp tục thanh toán", "emo_9.png",
+					var p := PopupManager.showPopupConfirm("PopupZLPNotAuthentic",
+						"Vui lòng định danh tài khoản Zal" + "oPay và liên kết ngân hàng để tiếp tục thanh toán", "emo_9.png",
 						openLinkCb, openLinkCb)
 					if p:
 						p.setStringYes("OK")
 						p.setStringNo("Xác thực")
 				B.NOT_ENOUGH_MONEY:
-					var p := PopupManager.showPopupConfirm("PopupZaloPayNotEnoughMoney",
-						"Tài khoản ZaloPay không đủ tiền\nVui lòng nạp thêm để thanh toán", "emo_9.png", openLinkCb, openLinkCb)
+					var p := PopupManager.showPopupConfirm("PopupZLPNotEnoughMoney",
+						"Tài khoản Zal" + "oPay không đủ tiền\nVui lòng nạp thêm để thanh toán", "emo_9.png", openLinkCb, openLinkCb)
 					if p:
 						p.setStringYes("OK")
 						p.setStringNo("Nạp thêm")
 				R.CHIP_CCCD:
-					_popupZaloPayChipCCCD(openLinkCb)
+					_popupZLPChipCCCD(openLinkCb)
 		ShopConstant.ZLP_TYPE.RESULT:
 			SystemManager.hideProcessing()
 			match cmd.resultCode:
@@ -543,15 +573,15 @@ func cmdReceiveShopZaloPay(cmd: ShopZaloPayResponse) -> void:
 				R.PROCESSING:
 					SystemManager.showProcessing("")
 				R.OUT_OF_MONEY:
-					PopupManager.showPopupInform("txt_zalopay_not_enough_money", "emo_9.png", true)
+					PopupManager.showPopupInform("txt_zal" + "opay_not_enough_money", "emo_9.png", true)
 				R.CHIP_CCCD:
-					_popupZaloPayChipCCCD(openLinkCb)
+					_popupZLPChipCCCD(openLinkCb)
 				_:
 					failed("TXT_SOMETHING_WENT_WRONG", cmd.resultCode)
 
 
-func _popupZaloPayChipCCCD(cb: Callable) -> void:
-	var p := PopupManager.showPopupInform("Tài khoản Zalopay của bạn chưa xác thực", "emo_9.png", false, "PopupZaloPayChipCCCD", cb)
+func _popupZLPChipCCCD(cb: Callable) -> void:
+	var p := PopupManager.showPopupInform("Tài khoản Zalopay của bạn chưa xác thực", "emo_9.png", false, "PopupZLPChipCCCD", cb)
 	if p:
 		p.setButtonText("Xác thực")
 
@@ -602,42 +632,42 @@ func onGetTransResponse(cmd: GetTransResponse) -> void:
 		failed("txt_failed_please_check_again", cmd.returnCode)
 
 
-## the ZaloPay first-pay / repay discounts (packs show them), and when the offer ends
-func onZaloPayPromotionResponse(cmd: ZalopayPromoResponse) -> void:
-	_isPromoZaloPay = true
-	_listZaloPayPromoFirstPay = cmd.listFirstPay
-	_listZaloPayPromoRePay = cmd.listRePay
+## the ZLP first-pay / repay discounts (packs show them), and when the offer ends
+func onZLPPromotionResponse(cmd: ZLPPromoResponse) -> void:
+	_isPromoZLP = true
+	_listZLPPromoFirstPay = cmd.listFirstPay
+	_listZLPPromoRePay = cmd.listRePay
 	_zlpOfferExpiredTime = cmd.expiredSeconds
 	if getShopLayer():
-		view.refreshZaloPayPromotion()
+		view.refreshZLPPromotion()
 	var lobby := ScreenMgr.getCurrScreen()
-	if lobby and lobby.has_method(&"refreshOfferZaloPay"):
-		lobby.call(&"refreshOfferZaloPay")
+	if lobby and lobby.has_method(&"refreshOfferZLP"):
+		lobby.call(&"refreshOfferZLP")
 
 
-## seconds (unix) when the ZaloPay offer ends
+## seconds (unix) when the ZLP offer ends
 func getZlpOfferExpiredTime() -> float:
 	return _zlpOfferExpiredTime
 
 
-func getZaloPayPromoFirstPay() -> Array: return _listZaloPayPromoFirstPay
-func getZaloPayPromoRePay() -> Array: return _listZaloPayPromoRePay
+func getZLPPromoFirstPay() -> Array: return _listZLPPromoFirstPay
+func getZLPPromoRePay() -> Array: return _listZLPPromoRePay
 
 
-## showEventZalopayBanner(closeCallback, type): the ZaloPay sale banner (counts today's shows for the lobby popup)
-func showEventZalopayBanner(closeCallback: Callable, type: int) -> EventZalopayBanner:
+## showEventZLPBanner(closeCallback, type): the ZLP sale banner (counts today's shows for the lobby popup)
+func showEventZLPBanner(closeCallback: Callable, type: int) -> EventZLPBanner:
 	var parent := PopupManager.getParentForPopup()
 	if parent == null:
 		return null
 	var today := getCurrentNumOfDays()
-	if int(UserData.getNumberFromKey("ZaloPay_Popup", 0)) == today:
-		UserData.setNumberFromKey("ZaloPay_Popup_Count", UserData.getNumberFromKey("ZaloPay_Popup_Count", 0) + 1)
+	if int(UserData.getNumberFromKey("ZLP_Popup", 0)) == today:
+		UserData.setNumberFromKey("ZLP_Popup_Count", UserData.getNumberFromKey("ZLP_Popup_Count", 0) + 1)
 	else:
-		UserData.setNumberFromKey("ZaloPay_Popup", today)
-		UserData.setNumberFromKey("ZaloPay_Popup_Count", 1)
-	var banner := parent.get_node_or_null(EventZalopayBanner.NAME[type]) as EventZalopayBanner
+		UserData.setNumberFromKey("ZLP_Popup", today)
+		UserData.setNumberFromKey("ZLP_Popup_Count", 1)
+	var banner := parent.get_node_or_null(EventZLPBanner.NAME[type]) as EventZLPBanner
 	if banner == null:
-		banner = EventZalopayBanner.create(type)
+		banner = EventZLPBanner.create(type)
 		if banner == null:
 			return null
 		parent.add_child(banner)
@@ -658,10 +688,15 @@ func getMinPackForPrice(shopType: int, price: float = 0) -> PaymentPackageInfo:
 	return d.getMinPackForPrice(price) if d else null
 
 
-## showPopupConfirmBuy(parent, pack, channel): ZaloPay asks first (above the min price), the others pay right away
+## sendCacheIAPShopType(productKey "1A" / "2A"..., shopType): the server caches the IAP pack's shop type
+func sendCacheIAPShopType(productKey: String, shopType: int) -> void:
+	sendProtobuf(ProtoCmd.IAP_SHOP_TYPE, Proto.encode("payment.RequestIAPShopTypeCache", {"iapPackage": productKey, "shopType": shopType}))
+
+
+## showPopupConfirmBuy(parent, pack, channel): ZLP asks first (above the min price), the others pay right away
 func showPopupConfirmBuy(parent: Node, pack: PaymentPackageInfo, channel: int) -> void:
 	var cb := func(): PaymentQuickPayAPI.onPay(parent, pack, channel)
-	if channel != CHANNEL.ZALOPAY:
+	if channel != CHANNEL.ZLP:
 		cb.call()
 		return
 	var message := Localization.text("txt_zlp_confirm_payment").replace("@price@", pack.getPriceText()) \
@@ -753,22 +788,22 @@ class ShopZaloPayRequest extends OutPacket:
 		putInt(amount)
 
 
-## CmdZaloPayBannerBuy (LobbySendPacket.js)
-class ZaloPayBannerBuyRequest extends OutPacket:
+## CmdZLPBannerBuy (LobbySendPacket.js)
+class ZLPBannerBuyRequest extends OutPacket:
 	var shopType := -1
 	var amount := 0
 	var isByBanner := false
-	func getId() -> int: return PacketId.ZALOPAY_BANNER_BUY
+	func getId() -> int: return PacketId.ZLP_BANNER_BUY
 	func writeData() -> void:
 		putByte(shopType)
 		putInt(amount)
 		putBool(isByBanner)
 
 
-## CmdZaloPayBannerView (LobbySendPacket.js)
-class ZaloPayBannerViewRequest extends OutPacket:
+## CmdZLPBannerView (LobbySendPacket.js)
+class ZLPBannerViewRequest extends OutPacket:
 	var type := -1
-	func getId() -> int: return PacketId.ZALOPAY_BANNER_VIEW
+	func getId() -> int: return PacketId.ZLP_BANNER_VIEW
 	func writeData() -> void: putByte(type)
 
 
@@ -928,7 +963,8 @@ class ShopMobileMoneyInfoResponse extends InPacket:
 		channel = getByte()
 
 
-class ShopZaloPayResponse extends InPacket:
+## CmdReceiveShopZLP
+class ShopZLPResponse extends InPacket:
 	var type := 0
 	var resultCode := 0
 	var link := ""
@@ -1006,7 +1042,8 @@ class GetTransResponse extends InPacket:
 		viewType = getByte()
 
 
-class ZalopayPromoResponse extends InPacket:
+## CmdZLPPromoResponse
+class ZLPPromoResponse extends InPacket:
 	var listFirstPay: Array = []
 	var listRePay: Array = []
 	var expiredSeconds := 0

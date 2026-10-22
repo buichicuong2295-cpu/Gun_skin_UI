@@ -1,6 +1,7 @@
 ## MemberShipPaymentMilestone — ported from src/game/member-ship/view/MemberShipPaymentMilestone.js
-## (layout Ccs.MemberShipPaymentMilestone) The main popup's point bar: (current + expiring) / promotion points, the
-## next card (MemberShipCard as review) at the end; max level: the points only, full bar. Tap: the extend popup.
+## (layout Ccs.MemberShipPaymentMilestone) The main popup's point bar: the 4-month points / promotion points, the
+## next rank's card (MemberShipCard as review, by rank) at the end; top rank: the points only, full bar. Tap (bar or
+## card): the extend popup.
 ## Zero-size node, origin = the bar centre.
 class_name MemberShipPaymentMilestone
 extends BaseNode
@@ -19,7 +20,11 @@ func _init() -> void:
 	super()
 	syncAllChild(Ccs.MemberShipPaymentMilestone)
 	name = "MemberShipPaymentMilestone"
-	GameUtils.initPressableWidget(ui("_imgProgressBg"), func(): MemberShipExtendPopup.showPopup(false))
+	GameUtils.initPressableWidget(ui("_imgProgressBg"), _onProgressTouched)
+
+
+func _onProgressTouched() -> void:
+	MemberShipExtendPopup.showPopup(false)
 
 
 func _ready() -> void:
@@ -39,10 +44,10 @@ func getCard() -> MemberShipCard:
 func _syncProgress(data: MemberShipData) -> void:
 	if data == null:
 		return
-	var currentLevel := data.getCurrentLevel()
-	var currentPoint := data.getCurrentPoint() + data.getExpirePoint()
+	var currentMemberId := data.getCurrentMemberId()
+	var point4M := data.getPoint4M()
 	var promotionPoint := data.getPromotionPoint()
-	var strCurrentPoint := MeowUtils.formatNumber(currentPoint, 13, true)
+	var strCurrentPoint := MeowUtils.formatNumber(point4M, 13, true)
 	var strPromotionPoint := MeowUtils.formatNumber(promotionPoint, 13, true)
 	var txtPoint := ui("_txtPoint") as Label
 	var nodeDot := ui("_nodeDot") as Control
@@ -55,13 +60,15 @@ func _syncProgress(data: MemberShipData) -> void:
 		return
 	nodeDot.visible = true
 	txtPoint.text = strCurrentPoint + "/" + strPromotionPoint
-	UIUtils.setCocosWidth(progress, clampf(currentPoint / promotionPoint, 0.0, 1.0) * nodeDot.position.x if promotionPoint > 0 else 0.0)
+	UIUtils.setCocosWidth(progress, clampf(point4M / promotionPoint, 0.0, 1.0) * nodeDot.position.x if promotionPoint > 0 else 0.0)
 	var hasCard := MemberShipData.getInstance().isHavingCard()
+	var isLowestWithoutCard := currentMemberId == MemberShipConstants.MEMBER_ID.CA_HE and not hasCard
+	var nextMemberId := currentMemberId if isLowestWithoutCard else data.getNextMemberId(currentMemberId)
 	if _card and is_instance_valid(_card):
 		_card.queue_free()
 	_card = MemberShipCard.create()
 	_card.scale = Vector2.ONE * 0.75
 	nodeDot.add_child(_card)
-	_card.setCardInfo(1 if currentLevel == 1 and not hasCard else currentLevel + 1)
+	_card.setCardInfo(nextMemberId)
 	_card.deactive()
-	_card.setAsReview()
+	_card.setAsReview(_onProgressTouched)

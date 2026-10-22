@@ -1,5 +1,7 @@
 ## PaymentPackageInfo — ported from src/game/shop/logic/PaymentPackageInfo.js (+ PaymentBonusItemInfo)
 ## One pack of a pay channel: price, amount (gold / gems), gifts, the carrier mask (SMS), its ids (local pay / IAP).
+## PaymentBonusItemInfo (the event tokens of a payment) is a plain {id, amount[, icon, extraId, overlayIcon]} dict in
+## the port (Event15Popup.getListTokenEvent); overlayIcon = getOverlayIcon(): the channel logo over the OFFER_1ST plate.
 class_name PaymentPackageInfo
 extends RefCounted
 

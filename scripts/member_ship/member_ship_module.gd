@@ -1,8 +1,9 @@
 ## MemberShipModule — ported from src/game/member-ship/MemberShipModule.js + network/MemberShipNetworkHandler.js
-## The membership card: state helpers (isActive, card icon / name), the popups (main, not available, coming soon,
-## congrat / rating / trial (MemberShipCongratPopup), reset / take vouchers, leveling, extend), goToPay (the piggy
+## The membership: state helpers (isActive, card icon / name), the popups (main, not available, coming soon,
+## congrat / rating (MemberShipCongratPopup), reset / take vouchers, leveling, extend), goToPay (the piggy
 ## bank pack of the price still missing), canShowExtendPopup (lobby, end of month), and the network handler
-## (registered in main.gd): MEMBER_SHIP_INFO / RESET / VOUCHERS_LIST (protobuf), TRIAL / UPGRADE (binary).
+## (registered in main.gd): MEMBER_SHIP_RANK_INFO / RANK_CHANGE / RANK_RESET / VOUCHERS_LIST (protobuf). Ranks are
+## compared by rank, never by member id (Con Bang 7 is below Than Long 6).
 ## LobbyModule.addLazyFunc is kept here: _runOnLobby runs now in the lobby, else when the lobby screen comes.
 ## TODO: LogUtils (payment / BI tool logs) and SystemModule.sendClientLogRequest are not ported (no-ops).
 class_name MemberShipModule
@@ -38,15 +39,16 @@ func getExpireTime() -> float:
 
 
 func getCurrentCardIcon() -> Dictionary:
-	var currentLevel := data.getCurrentLevel() if data else 1
-	return {"normalIcon": "member_icon_%d.png" % currentLevel, "smallIcon": "member_icon_small_%d.png" % currentLevel}
+	var currentMemberId := data.getCurrentMemberId() if data else 1
+	return {"normalIcon": MemberShipUtils.getCardIconFile(currentMemberId),
+		"smallIcon": MemberShipUtils.getCardIconSmallFile(currentMemberId)}
 
 
 func getCurrentCardName() -> String:
 	if not isActive():
 		return Localization.text("not_yet_available")
-	var currentLevel := data.getCurrentLevel() if data else 1
-	return Localization.text("txt_member_ship_card_%d" % currentLevel)
+	var currentMemberId := data.getCurrentMemberId() if data else 1
+	return Localization.text("txt_member_ship_card_%d" % currentMemberId)
 
 
 func isActive() -> bool:
@@ -114,22 +116,22 @@ func showCongratPopup(cardId: int) -> MemberShipCongratPopup:
 	return popup
 
 
-## the rating result (down / keep) as a congrat popup
-func showRatingPopup(cardId: int, type: int) -> MemberShipCongratPopup:
+## the rating result (down / down insured / keep) as a congrat popup; previousCardId: the rank before (DOWN_INSURED)
+func showRatingPopup(cardId: int, type: int, previousCardId: int = 0) -> MemberShipCongratPopup:
 	var popup := MemberShipCongratPopup.new()
 	if not _addPopup(popup, "MemberShipRatingPopup"):
 		return null
-	popup.setRatingType(cardId, type)
+	popup.setRatingType(cardId, type, previousCardId)
 	popup.show_popup()
 	return popup
 
 
-## vouchers: GiftVoucherManager.Info[]
-func showResetPopup(cardId: int, type: int, vouchers: Array) -> MemberShipResetPopup:
+## vouchers: GiftVoucherManager.Info[]; previousCardId: the rank before (DOWN_INSURED)
+func showResetPopup(cardId: int, type: int, vouchers: Array, previousCardId: int = 0) -> MemberShipResetPopup:
 	var popup := MemberShipResetPopup.new()
 	if not _addPopup(popup, "MemberShipResetPopup"):
 		return null
-	popup.setRatingType(cardId, type)
+	popup.setRatingType(cardId, type, previousCardId)
 	popup.setVouchers(vouchers)
 	popup.show_popup()
 	return popup
@@ -139,7 +141,7 @@ func showTakeVouchersPopup(vouchers: Array) -> MemberShipTakeVoucherPopup:
 	var popup := MemberShipTakeVoucherPopup.new()
 	if not _addPopup(popup, "MemberShipTakeVoucherPopup"):
 		return null
-	popup.setCardID(MemberShipData.getInstance().getRealCurrentLevel())
+	popup.setCardID(MemberShipData.getInstance().getRealCurrentMemberId())
 	popup.setVouchers(vouchers)
 	popup.show_popup()
 	return popup
@@ -153,17 +155,11 @@ func showLevelingPopup() -> MemberShipLevelingPopup:
 	return popup
 
 
-## the trial card (as a congrat popup)
-func showTrialPopup(cardId: int) -> MemberShipCongratPopup:
-	var popup := MemberShipCongratPopup.new()
-	if not _addPopup(popup, "MemberShipTrialPopup"):
-		return null
-	popup.setTrial(cardId)
-	popup.show_popup()
-	return popup
-
-
-func hideAllPopups() -> void:
+## hideInfoPopups: close the popups showing membership data a new packet made stale (rank, points, milestones);
+## called first by every membership packet handler. The notice popups (congrat / rating / reset / take voucher)
+## are NOT closed here on purpose: they are what opens right after to tell the change (and the congrat popup
+## reopens the main popup when it closes).
+func hideInfoPopups() -> void:
 	var parent := PopupManager.getParentForPopup()
 	if parent == null:
 		return
@@ -173,7 +169,7 @@ func hideAllPopups() -> void:
 			p.hide_popup()
 
 
-## the extend popup in the lobby: an active card below level 5, at most 10 days before the month ends,
+## the extend popup in the lobby: an active card below the top rank, at most 10 days before the month ends,
 ## twice a day
 func canShowExtendPopup() -> bool:
 	var now := Time.get_datetime_dict_from_system()
@@ -182,8 +178,7 @@ func canShowExtendPopup() -> bool:
 	var remainDay := lastDayOfMonth - currentDay
 	if not isActive():
 		return false
-	var level := MemberShipData.getInstance().getCurrentLevel()
-	if level == 5:
+	if MemberShipData.getInstance().isMaxRank(MemberShipData.getInstance().getCurrentMemberId()):
 		return false
 	if remainDay > MemberShipConstants.REMAIN_DAY_TO_NOTIFY_EXTEND:
 		return false
@@ -201,13 +196,13 @@ static func _daysInMonth(year: int, month: int) -> int:
 	return 30 if month in [4, 6, 9, 11] else 31
 
 
-## the current level, or -1 without a level and points (0 with points)
+## the current member id, or -1 without a membership and points (0 with points)
 func getUserMembershipLevelTrigger() -> int:
-	var currentLevel := MemberShipData.getInstance().getCurrentLevel()
-	var currentPoint := MemberShipData.getInstance().getCurrentPoint()
-	if not isActive() or currentLevel == 0:
-		return -1 if currentPoint == 0 else 0
-	return currentLevel
+	var currentMemberId := MemberShipData.getInstance().getCurrentMemberId()
+	var point3M := MemberShipData.getInstance().getPoint3M()
+	if not isActive() or currentMemberId == MemberShipConstants.MEMBER_ID.NOT_AVAILABLE:
+		return -1 if point3M == 0 else 0
+	return currentMemberId
 
 
 ## the piggy bank pack of exactly the price still missing (else the piggy bank's choice); the shop without packs
@@ -267,17 +262,14 @@ func getLazyFuncs() -> Array:
 
 func onGameMessage(id: int, packet: PackedByteArray) -> bool:
 	match id:
-		ProtoCmd.MEMBER_SHIP_INFO:
-			onMemberShipInfoResponse(Proto.decode("membership.ResponseMembershipInfo", InPacket.new(packet).getFlatBuffer()))
+		ProtoCmd.MEMBER_SHIP_RANK_INFO:
+			onMemberShipInfoResponse(Proto.decode("membership.ResponseMembershipRankInfo", InPacket.new(packet).getFlatBuffer()))
 			return true
-		PacketId.MEMBER_SHIP_TRIAL:
-			onMemberShipTrialResponse(MemberShipNetworkProtocol.MemberShipCardTrialResponse.new(packet))
+		ProtoCmd.MEMBER_SHIP_RANK_CHANGE:
+			onMemberShipRankChangeResponse(Proto.decode("membership.ResponseMembershipRankChange", InPacket.new(packet).getFlatBuffer()))
 			return true
-		PacketId.MEMBER_SHIP_UPGRADE:
-			onMemberShipUpgradeResponse(MemberShipNetworkProtocol.MemberShipUpgradeResponse.new(packet))
-			return true
-		ProtoCmd.MEMBER_SHIP_RESET:
-			onMemberShipResetResponse(Proto.decode("membership.ResponseMembershipReset", InPacket.new(packet).getFlatBuffer()))
+		ProtoCmd.MEMBER_SHIP_RANK_RESET:
+			onMemberShipResetResponse(Proto.decode("membership.ResponseMembershipRankReset", InPacket.new(packet).getFlatBuffer()))
 			return true
 		ProtoCmd.MEMBER_SHIP_VOUCHERS_LIST:
 			onMemberShipTakeVouchersResponse(Proto.decode("membership.ResponseMembershipVoucherList", InPacket.new(packet).getFlatBuffer()))
@@ -286,7 +278,7 @@ func onGameMessage(id: int, packet: PackedByteArray) -> bool:
 
 
 func sendMemberShipInfoRequest() -> void:
-	sendProtobuf(ProtoCmd.MEMBER_SHIP_INFO)
+	sendProtobuf(ProtoCmd.MEMBER_SHIP_RANK_INFO)
 
 
 func onMemberShipInfoResponse(response: Dictionary) -> void:
@@ -294,38 +286,37 @@ func onMemberShipInfoResponse(response: Dictionary) -> void:
 	data.setIsAvailable(true)
 	data.setExpireTime(float(response.get("expireTime", 0)))
 	data.setCost(float(response.get("cost", 0)))
-	data.setCurrentLevel(int(response.get("currentCardLevel", 0)))
+	data.setCurrentMemberId(int(response.get("currentMemberId", 0)))
+	data.setCurrentRank(int(response.get("currentRank", 0)))
 	data.setRatingTime(float(response.get("ratingTime", 0)))
-	data.setCurrentPoint(float(response.get("currentPoint", 0)))
+	data.setPoint3M(float(response.get("currentPoint", 0)))
 	data.setRelegationPoint(float(response.get("relegationPoint", 0)))
 	data.setPromotionPoint(float(response.get("promotionPointInt", 0)))
 	data.setExpirePoint(float(response.get("expirePoint", 0)))
 	var cardInfos := []
-	for c in response.get("cardInfos", []):
+	for c in response.get("memberships", []):
 		cardInfos.append(MemberShipCardInfo.createFromProtobuf(c))
 	data.setInfos(cardInfos)
-	hideAllPopups()
+	hideInfoPopups()
 	if isntHavingCard and data.isHavingCard():
 		MapSagaModule.getInstance().onActiveMemberShipCard()
 	EventBus.dispatchCustomEvent(CustomEvent.LOBBY_EXTEND_INFO_UPDATE)
 	# TODO: LogUtils.logPaymentAction(MEMBER_SHIP, SHOW)
 
 
-func onMemberShipTrialResponse(response: MemberShipNetworkProtocol.MemberShipCardTrialResponse) -> void:
-	var cardId := response.cardId
-	_runOnLobby(func(): MemberShipModule.getInstance().showTrialPopup(cardId))
-	MapSagaNetworkHandler.getInstance().sendMapSagaInfoRequest()
-
-
-func onMemberShipUpgradeResponse(response: MemberShipNetworkProtocol.MemberShipUpgradeResponse) -> void:
+## ResponseMembershipRankChange: the rank changed (a payment): congrat when it went up (by rank, not by member id:
+## Con Bang 7 -> Than Long 6 is up)
+func onMemberShipRankChangeResponse(response: Dictionary) -> void:
 	QuestModule.getInstance().sendQuestListRequest()  # benefits might have changed
-	hideAllPopups()
-	var cur := response.currentCardId
-	var prev := response.previousCardId
+	hideInfoPopups()
+	ShopModule.getInstance().refreshShopInfoForOffer1st()
+	var curId := int(response.get("currentMemberId", 0))
+	var curRank := int(response.get("currentRank", 0))
+	var prevRank := int(response.get("previousRank", 0))
 	var f := func():
-		if cur > prev:
-			MemberShipModule.getInstance().showCongratPopup(cur)
-			LobbyModule.getInstance().sendGetBankruptPopupInfo()
+		if curRank > prevRank:
+			MemberShipModule.getInstance().showCongratPopup(curId)
+			LobbyModule.getInstance().sendGetPopupInfo()
 	if ScreenMgr.getCurrScreen() is LobbyLayer:  # LobbyScene.instance
 		f.call()
 	else:
@@ -344,21 +335,28 @@ static func _vouchersFrom(list: Array) -> Array:
 
 func onMemberShipResetResponse(response: Dictionary) -> void:
 	QuestModule.getInstance().sendQuestListRequest()  # benefits might have changed
-	hideAllPopups()
+	hideInfoPopups()
+	ShopModule.getInstance().refreshShopInfoForOffer1st()
 	var vouchers := _vouchersFrom(response.get("vouchers", []))
-	var cur := int(response.get("currentCardId", 0))
-	var prev := int(response.get("previousCardId", 0))
+	var cur := int(response.get("currentMemberId", 0))
+	var prev := int(response.get("previousMemberId", 0))
+	var curRank := int(response.get("currentRank", 0))
+	var prevRank := int(response.get("previousRank", 0))
+	var insured := bool(response.get("insuranceApplied", false))
 	var R := MemberShipConstants.RATING
 	_runOnLobby(func():
 		var m := MemberShipModule.getInstance()
-		if cur > prev:
+		# by rank, not by member id (the ids are not the order)
+		if curRank > prevRank:
 			m.showCongratPopup(cur)
-			LobbyModule.getInstance().sendGetBankruptPopupInfo()
-		elif cur < prev:
+			LobbyModule.getInstance().sendGetPopupInfo()
+		elif curRank < prevRank:
+			# the old rank's insurance limited the fall: the copy telling which rank insured, which gets the benefits
+			var downType: int = R.DOWN_INSURED if insured else R.DOWN
 			if vouchers.size() > 0:
-				m.showResetPopup(cur, R.DOWN, vouchers)
+				m.showResetPopup(cur, downType, vouchers, prev)
 			else:
-				m.showRatingPopup(cur, R.DOWN)
+				m.showRatingPopup(cur, downType, prev)
 		else:
 			if vouchers.size() > 0:
 				m.showResetPopup(cur, R.KEEP, vouchers)
@@ -369,7 +367,7 @@ func onMemberShipResetResponse(response: Dictionary) -> void:
 
 
 func onMemberShipTakeVouchersResponse(response: Dictionary) -> void:
-	hideAllPopups()
+	hideInfoPopups()
 	var vouchers := _vouchersFrom(response.get("vouchers", []))
 	_runOnLobby(func(): MemberShipModule.getInstance().showTakeVouchersPopup(vouchers))
 	GiftVoucherManager.getInstance().getNetwork().sendInfoRequest()

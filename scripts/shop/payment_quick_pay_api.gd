@@ -1,6 +1,6 @@
 ## PaymentQuickPayAPI — ported from src/game/shop/logic/PaymentQuickPayAPI.js (VN market)
 ## Pay one pack on its channel from anywhere (shop packs, offers, events): ATM / VISA / VietQR / mobile money open
-## the pay page, ZaloPay asks the ZaloPay link, Zing card asks the card, SMS asks the carrier. Other channels open
+## the pay page, ZLP asks the ZLP link, Zing card asks the card, SMS asks the carrier. Other channels open
 ## the shop on that channel.
 ## TODO(GĐ4): Google / Apple IAP (native) and the other markets' channels.
 class_name PaymentQuickPayAPI
@@ -31,8 +31,8 @@ static func onPay(parent: Node, packData: PaymentPackageInfo, channel: int = -1,
 			paySMS(parent, packData, shopType)
 		CHANNEL.ZING:
 			payZingCard(parent, shopType)
-		CHANNEL.ZALOPAY:
-			payZaloPay(packData, shopType)
+		CHANNEL.ZLP:
+			payZLP(packData, shopType)
 		CHANNEL.CREDIT:
 			payCC_VN(parent, packData, shopType)
 		CHANNEL.BANK_TRANSFER:
@@ -43,9 +43,9 @@ static func onPay(parent: Node, packData: PaymentPackageInfo, channel: int = -1,
 			ShopModule.getInstance().showShop(channel, price, shopType)
 
 
-static func payZaloPay(packData: PaymentPackageInfo, shopType: int) -> void:
+static func payZLP(packData: PaymentPackageInfo, shopType: int) -> void:
 	if packData:
-		ShopModule.getInstance().cmdSendShopZaloPayNew(shopType, packData.price, false)
+		ShopModule.getInstance().cmdSendShopZLPNew(shopType, packData.price, false)
 
 
 static func payZingCard(parent: Node, shopType: int) -> void:

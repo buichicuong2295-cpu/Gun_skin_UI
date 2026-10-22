@@ -1,4 +1,4 @@
-## Membership entry points offline (MEMBER_SHIP_INFO card 2, active): shop token rate + BUFF_EVENT_TOKEN, quest
+## Membership entry points offline (MEMBER_SHIP_RANK_INFO card 2, active): shop token rate + BUFF_EVENT_TOKEN, quest
 ## layer membership box (all done state), streak popup hint / restore count (StreakKeep days) + its tap area,
 ## profile with a card (ProfileLayerWithMemberShip, the 6 card layouts, membership info -> membership popup),
 ## map saga: buy membership -> not available popup, VIP condition -> membership popup / not available popup.
@@ -36,13 +36,13 @@ func _info(level: int, active: bool) -> PackedByteArray:
 	var now := Time.get_unix_time_from_system()
 	var cards := []
 	for lv in range(1, 7):
-		cards.append({"level": lv, "point": lv * 100, "benefits": [{"id": CB.Cost, "value": 1},
+		cards.append({"memberId": lv, "rank": lv, "point": lv * 100, "benefits": [{"id": CB.Cost, "value": 1},
 			{"id": CB.RefreshQuest, "value": lv}, {"id": CB.BuffEventToken, "value": 5 * lv},
 			{"id": CB.BuffGoldLogin, "value": 10 * lv}, {"id": CB.StreakKeep, "value": lv + 1}]})
-	return _proto(ProtoCmd.MEMBER_SHIP_INFO, Proto.encode("membership.ResponseMembershipInfo", {
-		"currentCardLevel": level, "expireTime": now + (30 * 86400 if active else -3600), "cost": 20000,
+	return _proto(ProtoCmd.MEMBER_SHIP_RANK_INFO, Proto.encode("membership.ResponseMembershipRankInfo", {
+		"currentMemberId": level, "currentRank": level, "expireTime": now + (30 * 86400 if active else -3600), "cost": 20000,
 		"ratingTime": now + 10 * 86400, "currentPoint": 300, "relegationPoint": 500, "promotionPoint": 1000,
-		"promotionPointInt": 1000, "expirePoint": 50, "cardInfos": cards}))
+		"promotionPointInt": 1000, "expirePoint": 50, "memberships": cards}))
 
 
 func _clear(scene: Node) -> void:
@@ -75,8 +75,8 @@ func run() -> int:
 	m.onDisconnect()
 	# shop: no card info -> the rate alone
 	_check("token rate without card info", is_equal_approx(ShopModuleData.getInstance().getTokenRate(12345), 1.0))
-	_check("info handled", m.onGameMessage(ProtoCmd.MEMBER_SHIP_INFO, _info(2, true)))
-	_check("card 2 active", m.isActive() and data.getCurrentLevel() == 2)
+	_check("info handled", m.onGameMessage(ProtoCmd.MEMBER_SHIP_RANK_INFO, _info(2, true)))
+	_check("card 2 active", m.isActive() and data.getCurrentMemberId() == 2)
 	_check("token rate + 10 % event token buff", is_equal_approx(ShopModuleData.getInstance().getTokenRate(12345), 1.1))
 
 	# quest layer, all done: the membership box
@@ -127,7 +127,7 @@ func run() -> int:
 
 	# profile with a card: every card layout
 	for lv in range(1, 7):
-		data.setCurrentLevel(lv)
+		data.setCurrentMemberId(lv)
 		var layer := ProfileLayer.showLayer()
 		await get_tree().create_timer(0.6).timeout
 		_check("profile card %d: membership layout" % lv, layer is ProfileLayerWithMemberShip and layer._cardId == lv)
@@ -146,9 +146,9 @@ func run() -> int:
 		ProfileLayer.hideLayer()
 		await _clear(scene)
 		await get_tree().create_timer(0.1).timeout
-	data.setCurrentLevel(2)
+	data.setCurrentMemberId(2)
 	# no card: the plain profile
-	m.onGameMessage(ProtoCmd.MEMBER_SHIP_INFO, _info(2, false))
+	m.onGameMessage(ProtoCmd.MEMBER_SHIP_RANK_INFO, _info(2, false))
 	var plain := ProfileLayer.showLayer()
 	await get_tree().create_timer(0.3).timeout
 	_check("no card: plain profile", plain != null and not (plain is ProfileLayerWithMemberShip))
@@ -169,7 +169,7 @@ func run() -> int:
 	await get_tree().process_frame
 	_check("VIP condition, no card -> not available popup", scene.get_node_or_null("MemberShipNotAvailablePopup") != null)
 	await _clear(scene)
-	m.onGameMessage(ProtoCmd.MEMBER_SHIP_INFO, _info(2, true))
+	m.onGameMessage(ProtoCmd.MEMBER_SHIP_RANK_INFO, _info(2, true))
 	ms.redirectToFeature()
 	await get_tree().process_frame
 	_check("VIP condition, card -> membership popup", scene.get_node_or_null("MemberShipPopup") != null)

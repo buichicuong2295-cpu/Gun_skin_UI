@@ -62,3 +62,28 @@ func getPackWithPrice(price: float) -> PaymentPackageInfo:
 		if p and p.price == price:
 			return p
 	return null
+
+
+## the cheapest pack with gifts, ONLY when a cheaper pack without gifts exists (the membership-tier Offer 1st has a
+## min price). Every pack has gifts (old offer) -> null, the hint stays "any amount".
+func getRestrictedMinGiftPack() -> PaymentPackageInfo:
+	var minGiftPack: PaymentPackageInfo = null
+	for p in listPacks:
+		if p and p.haveGift() and (minGiftPack == null or p.getPrice() < minGiftPack.getPrice()):
+			minGiftPack = p
+	if minGiftPack == null:
+		return null
+	for p in listPacks:
+		if p and not p.haveGift() and p.getPrice() < minGiftPack.getPrice():
+			return minGiftPack
+	return null
+
+
+## the cheapest pack AMONG the ones with 1st-pay gifts (the server only gives gifts to the packs reaching the
+## membership tier's min price, so getMinPricePack may have none)
+func getMinPriceGiftPack() -> PaymentPackageInfo:
+	var minPack: PaymentPackageInfo = null
+	for p in listPacks:
+		if p and p.haveGift() and (minPack == null or p.price < minPack.price):
+			minPack = p
+	return minPack

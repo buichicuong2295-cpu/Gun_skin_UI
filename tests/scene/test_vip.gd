@@ -1,6 +1,8 @@
 ## VIP offline: PROFILE_VIP_INFO_PROTO -> VipData (packs, benefits sorted, gifts, recommend), benefit sums, coupons;
 ## VipPopup (tabs, benefits, gifts of the selected type, prev / next, info text), VIP_CLAIM_DAILY_GIFT, VipUnlockPopup,
-## the streak popup's VipDailyGiftBox.
+## the streak popup's VipDailyGiftBox; the pay buttons (VipNodePay on a seeded gold shop: one per channel, SMS first,
+## the channel kept across tabs), the payment tokens per channel (the first pay gift bundle on ATM only), a tap on a
+## token -> its hint, a pay tap -> PaymentQuickPayAPI.onPay(pack, channel) (VipButtonPay.payHook), ZLP asks first.
 ## Run: godot --path . res://tests/runner.tscn -- res://tests/scene/test_vip.gd [shot_dir]
 extends Node
 
@@ -74,6 +76,7 @@ func run() -> int:
 	_check("daily gifts available (gold pack)", d.getDailyGiftsAvailable().size() == 3 \
 		and d.getPack(1).getCurrentDailyGiftsNumber() == 50000.0)
 	_check("total gifts", d.getPack(1).getCurrentTotalGifts() == 50000.0 * 30 + 1000000.0)
+	_seedShop()
 	# popup
 	var popup := VipManager.getInstance().showPopup(VipConstants.TYPE_PLATINUM) as VipPopup
 	await get_tree().create_timer(0.8).timeout
@@ -87,6 +90,7 @@ func run() -> int:
 	await get_tree().create_timer(0.5).timeout
 	_check("gold tab", popup._currentType == VipConstants.TYPE_GOLD)
 	await _shot("vip_popup_gold")
+	await _testPay(popup)
 	popup.showTip(VipConstants.TYPE_GOLD, VipConstants.BENEFIT_QUEST_BONUS, -1, popup.getBenefitIcons()[1].global_position)
 	await get_tree().create_timer(0.4).timeout
 	_check("tip shown", popup._tip.visible)
@@ -129,6 +133,115 @@ func run() -> int:
 	_check("buy popup: kick countdown", bp.is_processing() and not bp.ui("_imgVip_1").visible 		and msgText.find(VipBuyPopup.getTimeLeftString(125)) >= 0)
 	await _shot("vip_buy_kick")
 	return _fail
+
+
+const CH := ShopConstant.CHANNEL
+
+
+func _channel(ch: int, prices: Array, gift: bool = false) -> PaymentChannelInfo:
+	var c := PaymentChannelInfo.new()
+	c.channel = ch
+	c.setShopType(ShopConstant.SHOP_TYPE.SHOP_GOLD)
+	for price in prices:
+		var p := PaymentPackageInfo.new()
+		p.channel = ch
+		p.price = price
+		p.amount = price * 10
+		p.shopType = ShopConstant.SHOP_TYPE.SHOP_GOLD
+		if gift:
+			var g := ShopModuleData.Gift.new()
+			g.itemId = ItemConstants.ITEM_ID.FREEZE
+			g.type = 1
+			g.amount = 2
+			p.addGift(g)
+		c.addPack(p)
+	c.initChannelGifts()
+	c.sortPackByPrice()
+	return c
+
+
+## the gold shop (ZaloPay default, SMS without the 200k pack) + the first pay offer on ATM
+func _seedShop() -> void:
+	var prices := [50000.0, 100000.0, 200000.0]
+	var channels := [_channel(CH.ZLP, prices), _channel(CH.ATM, prices, true), _channel(CH.SMS, [50000.0, 100000.0])]
+	for d: ShopModuleData in [ShopModule.getInstance().shopDataGold, ShopModuleData.getInstance()]:
+		d.setListChannelsData(channels.duplicate())
+		d.setDefaultChannel(CH.ZLP)
+		d.setShopType(ShopConstant.SHOP_TYPE.SHOP_GOLD)
+	var fp := OfferFistPayData.getInstance()
+	fp._channels = [_channel(CH.ATM, prices, true)]
+	fp._beginTime = TimeUtil.now()
+
+
+static func _hasMarker(popup: VipPopup) -> bool:
+	return popup.getTokens().any(func(t): return is_instance_valid(t) \
+		and int(t.getImgItem().get_meta(&"itemID", 0)) == Event15Utils.GIFT_BUNDLE_MARKER_ID.OFFER_1ST)
+
+
+func _channels(np: VipNodePay) -> Array:
+	return np.getButtons().map(func(b): return b.getChannel())
+
+
+func _goToChannel(np: VipNodePay, ch: int) -> void:
+	for i in 4:
+		if np.getCurrentChannel() == ch:
+			return
+		if _channels(np).find(ch) < np._index:
+			np._onBtnPrevClicked()
+		else:
+			np._onBtnNextClicked()
+		await get_tree().create_timer(0.45).timeout
+
+
+func _testPay(popup: VipPopup) -> void:
+	var np := popup.getNodePay()
+	# gold tab (50000): SMS / ZLP / ATM, SMS first
+	_check("pay node: 3 channels, SMS first", np.getButtons().size() == 3 and _channels(np)[0] == CH.SMS)
+	_check("pay buttons: the gold price, the active note", np.getButtons().all(func(b): return is_equal_approx(b.getPrice(), 50000) \
+		and b._txtNote.text == Localization.text("txt_actived")))
+	_check("SMS: no first pay token (layout hidden)", np.getCurrentChannel() == CH.SMS and not _hasMarker(popup) \
+		and not popup.ui("_layoutItemFromShop").visible)
+	await _goToChannel(np, CH.ATM)
+	_check("ATM shown -> popup pack = the ATM pack", np.getCurrentChannel() == CH.ATM and popup._pack is PaymentPackageInfo \
+		and popup._pack.channel == CH.ATM)
+	_check("ATM: the first pay gift token", _hasMarker(popup) and popup.ui("_layoutItemFromShop").visible)
+	await _shot("vip_popup_pay_atm")
+	# a tap on the token: its hint (the gift bundle)
+	var tok = popup.getTokens()[0]
+	popup._onTokenTouched(tok.getImgItem(), 2)
+	await get_tree().create_timer(0.4).timeout
+	_check("token tap: the hint", popup._hint.visible and popup._hint.getCurrentItemID() == Event15Utils.GIFT_BUNDLE_MARKER_ID.OFFER_1ST)
+	await _shot("vip_popup_token_hint")
+	popup.hideHint()
+	# pay tap (fake PaymentQuickPayAPI)
+	var calls := []
+	VipButtonPay.payHook = func(parent, pack, ch): calls.append([parent, pack, ch])
+	var btn: VipButtonPay = np.getCurrentButton()
+	btn.onTouchEndEvent(btn._btnPay)
+	_check("pay tap: onPay(popup, ATM 50000 pack, ATM)", calls.size() == 1 and calls[0][0] == popup \
+		and calls[0][1] == btn.getPackData() and is_equal_approx(calls[0][1].price, 50000) and calls[0][2] == CH.ATM)
+	# the platinum tab (100000) keeps the ATM channel
+	popup._onBtnVipClicked(VipConstants.TYPE_PLATINUM)
+	await get_tree().create_timer(0.3).timeout
+	_check("platinum tab: channel kept, 100000 packs, tokens", np.getCurrentChannel() == CH.ATM \
+		and is_equal_approx(np.getCurrentPack().price, 100000) and _hasMarker(popup) \
+		and np.getCurrentButton()._txtNote.text.begins_with("30"))
+	# the diamond tab (200000): no SMS pack
+	popup._onBtnVipClicked(VipConstants.TYPE_DIAMOND)
+	await get_tree().create_timer(0.3).timeout
+	_check("diamond tab: ZLP / ATM only", np.getButtons().size() == 2 and not _channels(np).has(CH.SMS))
+	await _goToChannel(np, CH.ZLP)
+	_check("ZLP: no first pay token", np.getCurrentChannel() == CH.ZLP and not _hasMarker(popup))
+	calls.clear()
+	btn = np.getCurrentButton()
+	btn.onTouchEndEvent(btn._btnPay)
+	await get_tree().create_timer(0.3).timeout
+	# USE_ZLP_CONFIRM on: the confirm popup first (the pay on its yes), off: paid at once
+	var confirm := SystemModule.isOn("USE_ZLP_CONFIRM")
+	_check("ZLP tap: " + ("confirm first" if confirm else "paid on ZLP"), calls.is_empty() if confirm 		else (calls.size() == 1 and calls[0][2] == CH.ZLP and is_equal_approx(calls[0][1].price, 200000)))
+	VipButtonPay.payHook = Callable()
+	popup._onBtnVipClicked(VipConstants.TYPE_GOLD)
+	await get_tree().create_timer(0.3).timeout
 
 
 ## a standalone VipDailyGiftBox layout (the streak popup holds the same nested instance)

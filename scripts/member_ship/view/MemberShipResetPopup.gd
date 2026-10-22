@@ -64,37 +64,21 @@ func _onLayoutSaveToInventoryPressed() -> void:
 
 func setCardID(id: int) -> void:
 	var imgCard := ui("_imgCard") as Control
-	Utility.reloadImageTexture(imgCard, "member_card_%d.png" % id)
-	Utility.reloadImageTexture(ui("_imgIcon"), "member_icon_%d.png" % id)
+	Utility.reloadImageTexture(imgCard, MemberShipUtils.getCardFile(id))
+	Utility.reloadImageTexture(ui("_imgIcon"), MemberShipUtils.getCardIconFile(id))
 	GameUtils.setGrayScaleEnabled(imgCard, id <= 0)
+	MemberShipUtils.applyCardEffect(imgCard, id)
+	# the spine AFTER the grayscale (it walks the children of the card)
+	MemberShipUtils.applyIconSpine(ui("_imgIcon"), id)
 
 
-func setRatingType(cardId: int, type: int) -> void:
+## setRatingType(cardId, type, previousCardId): previousCardId = the rank before the rating (DOWN_INSURED only)
+func setRatingType(cardId: int, type: int, previousCardId: int = 0) -> void:
 	setCardID(cardId)
-	var cardName := Localization.text("txt_member_ship_card_" + str(cardId))
-	var str_ := ""
-	var note := ""
-	var title := ui("_txtTitle") as Label
-	match type:
-		MemberShipConstants.RATING.DOWN:
-			str_ = Localization.text("txt_member_notify_rank_down")
-			if cardId <= 0:
-				str_ = Localization.text("txt_none_member_ship")
-			title.text = Localization.text("txt_what_a_pity")
-			note = Localization.text("txt_gift_voucher_reward_1")
-		MemberShipConstants.RATING.KEEP:
-			if cardId <= 0:
-				str_ = Localization.text("txt_member_notify_none")
-				title.text = Localization.text("notice_text")
-				note = Localization.text("txt_gift_voucher_reward_3")
-			else:
-				str_ = Localization.text("txt_member_notify_rank_keep")
-				title.text = Localization.text("txt_congrat")
-				note = Localization.text("txt_gift_voucher_reward_2")
-	str_ = "<font size=23 color=#FFFFFF outline=#562F1F,2>" + str_ + "</font>"
-	str_ = str_.replace("{1}", "<font size=25 color=#FCCE00 outline=#562F1F,2>" + " " + cardName + "</font>")
-	_txtNote.setString(str_)
-	(ui("_txtVoucherNote") as Label).text = note
+	var text := MemberShipUtils.buildRatingText(cardId, type, previousCardId)
+	(ui("_txtTitle") as Label).text = text["title"]
+	_txtNote.setString(text["note"])
+	(ui("_txtVoucherNote") as Label).text = text["voucherNote"]
 
 
 ## vouchers: GiftVoucherManager.Info[]

@@ -12,6 +12,11 @@ func _getCCSFile() -> String:
 	return Ccs.GuildCreatePopup
 
 
+func show_popup() -> void:
+	super()
+	EventBus.dispatchCustomEvent(CustomEvent.HIDE_RANKING_COMMON_POPUP)
+
+
 func _localize() -> void:
 	super()
 	var txtCreate: Label = ui("_txtCreate")

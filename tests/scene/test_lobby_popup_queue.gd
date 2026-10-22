@@ -81,4 +81,32 @@ func run() -> int:
 		await get_tree().create_timer(1.0).timeout
 	_check("then the pinball tip", lobby._tip != null)
 	sm._pendingStreakUp = false
+	await _testLobbyPopups(lobby)
 	return _fail
+
+
+## AUTO_POPUP_INFO -> PopupRuleManager; _checkLobbyPopups walks lobbyIds up to lobbyShowCnt, skipping ids not
+## available (piggy bank without Event15)
+func _testLobbyPopups(lobby: LobbyLayer) -> void:
+	var LID := ProtoEnum.popup.LobbyPopupID
+	var lm := LobbyModule.getInstance()
+	var buf := Proto.encode("popup.ResponseAutoPopupInfo", {"lobbyIds": [LID.LOBBY_PIGGY_BANK, LID.LOBBY_VIP, LID.LOBBY_OFFER],
+		"lobbyShowCnt": 1, "popupLobbyTestType": "B", "offer1stShownChannels": [3, 1]})
+	var cmd := ProtoCmd.AUTO_POPUP_INFO
+	var data := PackedByteArray([1, (cmd >> 8) & 0xFF, cmd & 0xFF, 0])
+	var n := buf.size()
+	data.append_array(PackedByteArray([n & 0xFF, (n >> 8) & 0xFF, (n >> 16) & 0xFF, (n >> 24) & 0xFF]))
+	data.append_array(buf)
+	var handled := lm.onGameMessage(cmd, data)
+	_check("AUTO_POPUP_INFO handled", handled)
+	_check("lobby popup rules stored", PopupRuleManager.getLobbyPopupIds() == [LID.LOBBY_PIGGY_BANK, LID.LOBBY_VIP, LID.LOBBY_OFFER]
+		and PopupRuleManager.getLobbyShowCnt() == 1 and PopupRuleManager.getPopupLobbyTestType() == "B"
+		and PopupRuleManager.getOffer1stShownChannels() == [3, 1])
+	lobby._funcsQueue.clear()
+	lobby._funcQueueCnt = 0
+	lobby._checkLobbyPopups()
+	_check("piggy bank skipped (no Event15), VIP queued, stops at lobbyShowCnt 1", lobby.getFuncsQueue().size() == 1)
+	lobby._funcsQueue.clear()
+	PopupRuleManager.setLobbyPopupIds([])
+	lobby._checkLobbyPopups()
+	_check("no lobbyIds -> no lobby popup", lobby.getFuncsQueue().is_empty())

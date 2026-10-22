@@ -27,6 +27,7 @@ static var selectedPropertyIdx := 0
 var _manager: CheatModule = null
 var _listView: ScrollList = null
 var _editBoxCmd: LineEdit = null
+var _editBoxVoucherCmd: LineEdit = null
 var _editBoxCustomValue: LineEdit = null
 var _editBoxItem: LineEdit = null
 var _editBoxToken: LineEdit = null
@@ -37,7 +38,7 @@ var _editBoxChatId: LineEdit = null
 var _customValue = null  # editBox.__value: the quick value picked (null = none, 0 = typed by hand)
 var _selectedPropertyIdx := 0
 var _listPropertyWidgets: Array = []
-var _propertyNames := ["Gold", "Gem", "Sò", "Level"]
+var _propertyNames := ["Gold", "Gem", "Sò", "Xu", "Level"]
 var _itemSelectedId := 0
 var _tokenSelectedId: int = IID.EVT04_TOKEN
 var _selectedItemTabIdx := -1
@@ -66,6 +67,7 @@ func _ready() -> void:
 	_initCCS()
 	_initDeviceId()
 	_initCmd()
+	_initVoucherCmd()
 	_initProfile()
 	_initServer()
 	_initGlobalCountry()
@@ -113,6 +115,22 @@ func _initCmd() -> void:
 	_initClickedEvents(ui("_layoutSendCmd"), _onSendCmdPressed)
 
 
+## the piggy voucher login day box (_layoutVoucherCmd: needs the regenerated CheatMenu layout)
+func _initVoucherCmd() -> void:
+	if not hasUi("_layoutBoxVoucherCmd") or not hasUi("_txtVoucherCmd"):
+		return
+	_editBoxVoucherCmd = CheatMenuUtils.addEditbox(ui("_layoutBoxVoucherCmd"), ui("_txtVoucherCmd"), "Input day in month (ex: 15)")
+	if hasUi("_layoutSendVoucherCmd"):
+		_initClickedEvents(ui("_layoutSendVoucherCmd"), _onSendVoucherCmdPressed)
+
+
+func _onSendVoucherCmdPressed() -> void:
+	var day := _editBoxVoucherCmd.text if _editBoxVoucherCmd else ""
+	if day != "":
+		_manager.sendCmd("piggyvoucherreset")
+		_manager.sendCmd("piggyvoucherlogin;" + day)
+
+
 func _initProfile() -> void:
 	_editBoxCustomValue = CheatMenuUtils.addEditbox(ui("_layoutBoxCustomValue"), ui("_txtCustomValue"), "Ex. 100 or 1e4")
 	_editBoxCustomValue.text_changed.connect(func(_t): editBoxReturn(_editBoxCustomValue))
@@ -151,9 +169,14 @@ func _initProfile() -> void:
 	_initClickedEvents(ui("_layoutShowFPS"), _onLayoutShowFPSPressed)
 	_initClickedEvents(ui("_layoutShowPerformance"), _onLayoutShowPerformancePressed)
 	_initClickedEvents(ui("_layoutPiggyVoucher"), _onLayoutPiggyVoucherPressed)
+	for pair in [["_layoutVoucher_1", 1], ["_layoutVoucher_11", 2], ["_layoutVoucher_21", 3]]:
+		if hasUi(pair[0]):
+			_initClickedEvents(ui(pair[0]), _onLayoutPiggyVoucherPhasePressed.bind(pair[1]))
 	_initClickedEvents(ui("_layoutMemshipReset"), _onLayoutMemshipResetPressed)
 	_initClickedEvents(ui("_layoutMapAquarium"), _onLayoutMapAquariumPressed)
 	_initClickedEvents(ui("_layoutClearCache"), _onLayoutClearCachePressed)
+	if hasUi("_layoutClearBC"):  # (not in the current layout)
+		_initClickedEvents(ui("_layoutClearBC"), _onLayoutClearBCPressed)
 	_initClickedEvents(ui("_layoutMemshipReset4"), _onLayoutMemshipReset4Pressed)
 	_initClickedEvents(ui("_layoutSetChatId"), _onSetChatIdPressed)
 	_initClickedEvents(ui("_layoutUseDefaultChatId"), _onUseDefaultChatIdPressed)
@@ -162,6 +185,13 @@ func _initProfile() -> void:
 	_updateTextFPS()
 	_updateTextPerformance()
 	_updateABWebPayText()
+	_updateTextClearBC()
+	# the broadcast queue fills from the server while the menu is open
+	var bcTimer := Timer.new()
+	bcTimer.wait_time = 0.5
+	bcTimer.autostart = true
+	bcTimer.timeout.connect(_updateTextClearBC)
+	add_child(bcTimer)
 
 	# Tele ChatID
 	_editBoxChatId = CheatMenuUtils.addEditbox(ui("_layoutBoxChatId"), ui("_txtChatId"), "Ex. 198989898")
@@ -252,6 +282,8 @@ func _initCollapseHelper() -> void:
 	_collapses["_layoutItemHeader"] = CollapseHelper.create(ui("_layoutItemHeader"), ui("_layoutItem"), _listView).expand()
 	_collapses["_layoutTokenHeader"] = CollapseHelper.create(ui("_layoutTokenHeader"), ui("_layoutToken"), _listView).expand()
 	_collapses["_layoutMapSagaHeader"] = CollapseHelper.create(ui("_layoutMapSagaHeader"), ui("_layoutMapSaga"), _listView)
+	if hasUi("_layoutVoucherCmdHeader") and hasUi("_layoutVoucherCmd"):
+		_collapses["_layoutVoucherCmdHeader"] = CollapseHelper.create(ui("_layoutVoucherCmdHeader"), ui("_layoutVoucherCmd"), _listView).expand()
 	_collapses["_layoutGlobalCountryHeader"] = CollapseHelper.create(ui("_layoutGlobalCountryHeader"), ui("_layoutGlobalCountry"), _listView)
 
 
@@ -586,9 +618,23 @@ func _onLayoutMemshipReset4Pressed() -> void:
 
 
 func _onLayoutPiggyVoucherPressed() -> void:
-	var currentDay: int = Time.get_datetime_dict_from_system()["day"]
-	var chitDay := maxi(currentDay - 1, 1)
-	_manager.sendCmd("piggyvoucherday;%d" % chitDay)
+	_manager.sendCmd("piggyvoucherreset")
+
+
+func _onLayoutPiggyVoucherPhasePressed(phase: int) -> void:
+	_manager.sendCmd("piggyvoucherphase;%d" % phase)
+
+
+func _onLayoutClearBCPressed() -> void:
+	if not BroadcastManager.getInstance().forceShowNextBroadcast():
+		print("[CheatMenu] Next Broadcast: empty queue or no BroadcastLayer")
+	_updateTextClearBC()
+
+
+func _updateTextClearBC() -> void:
+	if hasUi("_txtClearBC"):  # (not in the current layout)
+		(ui("_txtClearBC") as Label).text = "Next
+Broadcast (%d)" % BroadcastManager.getInstance().getQueueSize()
 
 
 func _onLayoutClearCachePressed() -> void:
@@ -675,5 +721,8 @@ func _updatePropertyValue(type: String) -> void:
 			if add: _manager.addMedal(value)
 			else: _manager.setMedal(value)
 		3:
+			if add: _manager.addMemPoint(value)
+			else: NotificationLayer.getInstance().notifyBot("Chỉ có add thêm, không có Set")
+		4:
 			if add: _manager.addLevel(value)
 			else: _manager.setLevel(value)

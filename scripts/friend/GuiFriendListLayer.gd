@@ -4,7 +4,7 @@
 ## (GuiFriendGift), the friend card (GuiFriendInfoLayer), gold fly-ups.
 ## Opening asks for the friend list (once) like onEnter.
 ## Call / join buttons per STATE_CALL_JOIN_ROOM (in a room: call, else join); opening asks for the friends' status.
-## TODO(GĐ4): Facebook invite button, Event13 info on exit.
+## TODO(GĐ4): Facebook invite button. (The Event13 info request on exit was removed from the JS.)
 class_name GuiFriendListLayer
 extends PopupBehavior
 

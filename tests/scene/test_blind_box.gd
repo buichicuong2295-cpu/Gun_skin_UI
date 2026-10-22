@@ -62,6 +62,14 @@ func run() -> int:
 	var pop := scene.get_node_or_null("BlindBoxOpenPopup") as BlindBoxOpenPopup
 	_check("open popup, gacha rolling", pop != null and pop.isGachaRolling() and RewardOpeningQueueManager.getInstance().isBusy())
 	await _shot("blind_box_gacha")
+	# the box sprites of the open animation: the gun box keeps the default ones, the wings box has its own
+	var step1 = pop.ui("_boxOpenAnim").find_child("step_1_1", true, false) if pop else null
+	_check("gun box: default open-anim textures", step1 is Sprite2D and step1.texture == ResMgr.getTexture("blind_box_step_1.png"))
+	var wingsPop := BlindBoxOpenPopup.new()
+	wingsPop._boxOpenAnimBehavior.applyBoxId(ItemConstants.ITEM_ID.BLIND_BOX_WINGS)
+	var anim: Node = wingsPop.ui("_boxOpenAnim")
+	_check("wings box: wings open-anim textures", BlindBoxOpenAnimBehavior.getTextures(ItemConstants.ITEM_ID.BLIND_BOX_WINGS) 		== BlindBoxOpenAnimBehavior.WINGS_TEXTURES and (anim.find_child("step_1_1", true, false) as Sprite2D).texture 		== ResMgr.getTexture("blind_box_wings_step_1.png") and (anim.find_child("step_3_4", true, false) as Sprite2D).texture 		== ResMgr.getTexture("blind_box_wings_step_3.png"))
+	wingsPop.free()
 	pop._onSkipGachaPressed()
 	await get_tree().create_timer(2.5).timeout
 	_check("gift shown, claim", pop.getGifts().size() == 1 and pop.ui("_btnClaim").visible)

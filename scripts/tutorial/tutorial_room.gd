@@ -90,6 +90,8 @@ static func onTutorialFinished(room: RoomScene) -> void:
 		var myGun = room.myGun  # null when the room was reset before the rewards popup called back
 		if myGun and not myGun.haveBuff():
 			TutorialManager.getInstance().checkPlayTipsChangeGun()
+	if room.guiSkillItemList:  # ad3af17844: the quick buy "+" comes back after the tutorial
+		room.guiSkillItemList.showQuickBuyButton()
 	room.showFreemodeStreakIcon()
 
 

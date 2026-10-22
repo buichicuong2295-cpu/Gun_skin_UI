@@ -26,6 +26,7 @@ var _onCloseDoneCallback := Callable()
 var _flowFinished := false
 var _itemNormal: InventoryItemUI = null
 var _itemEternal: InventoryItemUI = null
+var _boxOpenAnimBehavior: BlindBoxOpenAnimBehavior = null
 
 
 func _init() -> void:
@@ -42,6 +43,7 @@ func _init() -> void:
 	for n in ["_nodeSecret", "_nodeNormal", "_nodeEternal", "_btnClaim", "_btnInventory", "_blackLayer"]:
 		ui(n).visible = false
 	(ui("_pnlContainer") as Control).clip_contents = false
+	_boxOpenAnimBehavior = BlindBoxOpenAnimBehavior.new(ui("_boxOpenAnim"))
 	_setSkipVisible(false)
 	set_process(false)
 
@@ -58,7 +60,14 @@ func setOnCloseDoneCallback(cb: Callable) -> void:
 func setInfo(boxId: int, rewards: Array) -> void:
 	_boxId = boxId
 	_rewards = rewards.duplicate()
+	_applyBoxOpenAnimTextures()
 	syncRewards()
+
+
+func _applyBoxOpenAnimTextures() -> void:
+	if _boxOpenAnimBehavior == null:
+		return
+	_boxOpenAnimBehavior.applyBoxId(_boxId)
 
 
 func _boxRewards() -> Array:
@@ -403,6 +412,7 @@ func _exit_tree() -> void:
 
 ## the box opens (BlindBoxOpenAnim "open"), then the gacha
 func play() -> void:
+	_applyBoxOpenAnimTextures()
 	ui("_imgPopup").visible = false
 	var anim: Control = ui("_boxOpenAnim")
 	anim.visible = true

@@ -343,6 +343,10 @@ func showPopupLeaveGuildSuccessfully() -> void:
 
 ## "joined": OK opens the guild (in the lobby); the quick join callback runs when it hides
 func onJoinSuccess() -> void:
+	var parent := _runningScene()
+	if parent == null or parent.get_node_or_null("PopupJoinGuildSuccessfully"):
+		return
+	EventBus.dispatchCustomEvent(CustomEvent.HIDE_RANKING_COMMON_POPUP)
 	var popup := _informWithEmo("PopupJoinGuildSuccessfully", "emo_8.png", Localization.text("txt_join_guild_successfully"))
 	if popup == null:
 		return

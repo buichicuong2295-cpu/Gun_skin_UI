@@ -144,6 +144,21 @@ func run() -> int:
 	_check("guilds tab: my guild rank 2 promoted", gt != null and (gt.getMyRank().ui("_txtRank") as Label).text == "2"
 		and (gt.getMyRank().ui("_imgIconRank") as Control).visible)
 	await _shot("league_detail_guilds")
+	_check("guilds tab: the note shown with data", (gt.ui("_txtNote") as Control).visible)
+	# setGuildMilestoneTouchEnabled(false): rows don't open the guild detail
+	gt.setGuildMilestoneTouchEnabled(false)
+	gt.getTable()._onCellClicked(gt.getTable().getTableView().get_items()[3])
+	await _wait(0.2)
+	_check("guilds tab: touch disabled -> no guild detail", _scene.get_node_or_null("GuildDetailPopup") == null)
+	gt.setGuildMilestoneTouchEnabled(true)
+	# a ranking update without guilds: data reset, list emptied, note hidden; then the data back
+	var savedData = gm.getGuildRankingData()
+	EventBus.dispatchCustomEvent(CustomEvent.UPDATE_GUILD_LEAGUE_RANKING_INFO, {"guilds": [], "indexRankUp": -1, "indexRankDown": -1})
+	_check("guilds tab: empty ranking -> no rows, note hidden", gt.getTable().getTableView().get_item_count() == 0
+		and not (gt.ui("_txtNote") as Control).visible)
+	EventBus.dispatchCustomEvent(CustomEvent.UPDATE_GUILD_LEAGUE_RANKING_INFO, savedData)
+	_check("guilds tab: ranking event refills", gt.getTable().getTableView().get_item_count() == 10
+		and (gt.ui("_txtNote") as Control).visible)
 	dp.setActiveTabIndex(GuildLeagueDetailPopup.TAB_INDEX.FISH)
 	await _wait(0.3)
 	var ft = dp.getTabLayout(GuildLeagueDetailPopup.TAB_INDEX.FISH)

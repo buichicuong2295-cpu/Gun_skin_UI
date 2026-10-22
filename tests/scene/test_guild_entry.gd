@@ -1,5 +1,5 @@
 ## Guild entry views offline (fake common info / provinces / guild list / invitations fed as protobuf packets):
-## the lobby guild button (bottom bar, red dot) + the introduction from the first-enter queue, the search popup
+## the lobby guild button (bottom bar, red dot) + the introduction (no longer in the first-enter queue), the search popup
 ## (invitations on top, join / cancel, decline, province dropdown, kicked notice popup), the create / edit popups
 ## (badge chooser, required level, name error, edit lock countdown), the inform / reward / level-up / "get
 ## contribute" popups.
@@ -80,7 +80,7 @@ func run() -> int:
 		{"guilds": [_guild(501, "Ngư Ông", 7, 18, 30, "15", 4)]}))
 	_check("red dot: invitation / gift request", gm.hasRedDot())
 
-	# ── the lobby: guild button in the bottom bar + the introduction from the first-enter queue
+	# ── the lobby: guild button in the bottom bar + the introduction
 	ScreenMgr.registerScreen(ScreenMgr.SCREEN_ID.LOBBY, func(): return LobbyLayer.new())
 	ScreenMgr.viewScreenById(ScreenMgr.SCREEN_ID.LOBBY)
 	await _wait(1.8)
@@ -93,9 +93,13 @@ func run() -> int:
 	_check("guild icon registered", gm.getGuildIcon() == btn)
 	_check("guild button unlocked, red dot", btn != null and not btn.isLock() and btn.ui("_imgReddot").visible)
 	_check("league score flies to the guild button", lobby._getItemDesNode(ItemConstants.ITEM_ID.GUILD_LEAGUE_SCORE) == btn)
+	# the JS took the introduction out of the first-enter queue (MenuLayer.checkPopups): not shown, still pending
 	var intro := get_tree().current_scene.get_node_or_null(GuildIntroductionLayer.NODE_NAME)
-	_check("introduction from the queue", intro != null)
+	_check("introduction not in the first-enter queue", intro == null and gm.hasIntroduction())
+	lobby._popupGuildIntroduction()  # still callable on its own
 	await _wait(0.4)
+	intro = get_tree().current_scene.get_node_or_null(GuildIntroductionLayer.NODE_NAME)
+	_check("introduction shown on demand", intro != null)
 	await _shot("guild_intro")
 	if intro:
 		intro.hide_layer()

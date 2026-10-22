@@ -71,6 +71,9 @@ func onBtnOKClicked() -> void:
 	MailModule.getInstance().refreshRedDotMenu()
 	MailModule.getInstance().sendNewsEnterRequest(data.getId())
 	var externalLink := data.externalLink
+	# a plain banner picture without a link: nothing more opens (the events list opens from EventNewsBanner)
+	if externalLink == "":
+		return
 	if externalLink.begins_with("browser:"):
 		externalLink = externalLink.substr(8)
 	elif externalLink.begins_with("fanpage:"):

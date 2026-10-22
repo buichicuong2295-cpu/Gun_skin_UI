@@ -356,7 +356,7 @@ class MilestoneLayout extends Part:
 	## "{1}" = my card's name, "{2}" = its gold login buff (highlighted), + the hyperlink icon
 	func _initHint() -> void:
 		var data := MemberShipData.getInstance()
-		var levelMembership := data.getCurrentLevel()
+		var levelMembership := data.getCurrentMemberId()
 		var cardNameStr := ""
 		var buffPercent := 0.0
 		var highlight := "<font color=#FCCE00 outline=#562F1F,2> %s </font>"  # HtmlTextBuilder.color().outline()

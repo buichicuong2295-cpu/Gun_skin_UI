@@ -87,7 +87,7 @@ func run() -> int:
 		return _fail
 	var list := cm.getListView()
 	print("  sections: ", list.get_item_count())
-	_check("sections in the scroll list", list.get_item_count() == 17)
+	_check("sections in the scroll list (+ voucher cmd header / section)", list.get_item_count() == 19)
 	_check("map saga collapsed, profile expanded", not (cm.ui("_layoutMapSaga") as Control).visible and (cm.ui("_layoutProfile") as Control).visible)
 	_check("server header has the address", (cm.ui("_txtServerHeader") as Label).text.begins_with("Server("))
 	_check("IAP cheat on (not live)", (cm.ui("_txtPay") as Label).text.ends_with("On"))
@@ -120,6 +120,23 @@ func run() -> int:
 	_check("raw command sent", _sent().back() == "questComp")
 	_tap(cm.ui("_layoutNewDay"))
 	_check("new day", _sent().back() == "newday;1")
+	# Xu (membership point): add only
+	_tap(cm.ui("_layoutPropertyMemPoint"))
+	cm._editBoxCustomValue.text = "5"
+	cm.editBoxReturn(cm._editBoxCustomValue)
+	_tap(cm.ui("_layoutAddPropertyValue"))
+	_check("add xu 5 -> addmempoint;5", _sent().back() == "addmempoint;5")
+	var n := _sent().size()
+	_tap(cm.ui("_layoutSetPropertyValue"))
+	_check("set xu sends nothing", _sent().size() == n)
+	# piggy voucher: reset / phase / login day
+	_tap(cm.ui("_layoutPiggyVoucher"))
+	_check("piggy voucher reset", _sent().back() == "piggyvoucherreset")
+	_tap(cm.ui("_layoutVoucher_11"))
+	_check("piggy voucher phase 2", _sent().back() == "piggyvoucherphase;2")
+	cm._editBoxVoucherCmd.text = "15"
+	_tap(cm.ui("_layoutSendVoucherCmd"))
+	_check("voucher login day 15", _sent().slice(-2) == ["piggyvoucherreset", "piggyvoucherlogin;15"])
 	await _shot("cheat_menu_level")
 
 	# collapse / expand a section

@@ -3,7 +3,7 @@
 ## (5031). Answers go as 5032 (choices) / 5033 (text); the gifts come back with 5034. A finished survey is cleared and
 ## SurveyConfig.COMPLETE_SURVEY hides its lobby icon.
 ## TODO(GĐ4): the offline survey (SurveyOfflinePopup / OfflineSurveyIcon, binary 3022) is not shown by the JS lobby.
-## TODO(GĐ4): StepTracking.logSurveySMS.
+## TODO(GĐ4): StepTracking.logSurveySMMS (renamed from logSurveySMS; tracking is not ported).
 class_name SurveyManager
 extends RefCounted
 

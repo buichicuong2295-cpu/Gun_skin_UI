@@ -67,8 +67,8 @@ func requestAfterLogin() -> void:
 		OfferFistPayData.peekInstance().clearOnLogin()
 	OfferManager.getInstance().clearOnLogin()
 	PopupRuleManager.clearOnLogin()  # LoginManager resetModules
-	LobbyModule.getInstance().sendGetBankruptPopupInfo()
-	ShopModule.getInstance().sendZaloPayPromoRequest()  # MenuLayer.reqFeaturesInfo
+	LobbyModule.getInstance().sendGetPopupInfo()
+	ShopModule.getInstance().sendZLPPromoRequest()  # MenuLayer.reqFeaturesInfo
 	ReplaceItemsManager.getInstance().requestExchangeSkinInfo()  # LoginManager
 	GuildManager.getInstance().clearOnLogin()  # LoginManager resetModules (+ GuildNetworkClient)
 	GuildManager.getInstance().getNetwork().sendGuildRequestServiceInfo()  # LoginManager
@@ -80,6 +80,7 @@ func requestAfterLogin() -> void:
 	FishConfigManager.getInstance().loadConfig()
 	MapSagaNetworkHandler.getInstance().sendMapSagaInfoRequest()
 	NocIndexManager.getInstance().clearLogin()  # LoginManager resetModules
+	Event36Manager.getInstance().clearLogin()  # LoginManager resetModules
 	NocIndexManager.getInstance().preloadInfo()
 
 

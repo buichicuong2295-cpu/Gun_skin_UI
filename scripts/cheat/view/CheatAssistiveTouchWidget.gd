@@ -4,9 +4,9 @@
 ## screen): drag it anywhere (kept inside the window, the position is remembered), tap = a small menu: Cheat (the
 ## cheat menu), Test UI, debug flag, and in a room: add bot / fish percent (the room chat's fish cheat tab).
 ## A clock (mm:ss of the server time) sits above the button (below it at the top of the window).
-## Not ported (Cocos / native tooling): Log layer / fr.Debugger (shows a toast), hot reload (Godot editor reloads
-## scripts itself), send log to Telegram (toast), NodeInspector ("Inspect": Godot's remote scene tree in the editor
-## replaces it; toast).
+## Not ported (Cocos / native tooling): Log layer / Cocos DevTools (shows a toast), hot reload (Godot editor reloads
+## scripts itself), send log to Telegram (toast). The JS dropped the NodeInspector button ("Inspect"): hidden when the
+## layout still has it.
 class_name CheatAssistiveTouchWidget
 extends BaseNode
 
@@ -27,7 +27,7 @@ static func create() -> CheatAssistiveTouchWidget:
 
 func _init() -> void:
 	super()
-	syncAllChild(Ccs.CheatAssistiveTouchWidget)
+	syncAllChild("res://scenes/ccs/game/cheat/ui/CheatAssistiveTouchWidget.tscn")  # (Ccs.CheatAssistiveTouchWidget left ccs.gd with the StudioX cheat layouts)
 	name = "CheatAssistiveTouchWidget"
 	_initUI()
 	_initTouchEventListener()
@@ -55,12 +55,14 @@ func _initTouchEventListener() -> void:
 	root.gui_input.connect(onTouched)
 	for pair in [["_btnCheat", _onBtnCheatPressed], ["_btnLogLayer", _onBtnLogLayerPressed], ["_btnDebug", _onBtnDebugPressed],
 			["_btnTestUI", _onBtnTestUIPressed], ["_btnSendLog", _onBtnSendLog], ["_btnAddBot", _onBtnAddBotPressed],
-			["_btnShowFishPercent", _onBtnShowFishPercentPressed], ["_btnInspectElement", _onBtnInspectElementPressed]]:
+			["_btnShowFishPercent", _onBtnShowFishPercentPressed]]:
 		var btn: Control = ui(pair[0])
 		CheatMenuUtils.onTap(btn, pair[1])
 		btn.mouse_filter = Control.MOUSE_FILTER_STOP  # the tap stays on the button (not the drag handle)
 		_setIgnore(btn)
 	(ui("_imgBgrMenu") as Control).mouse_filter = Control.MOUSE_FILTER_STOP  # taps on the menu background stay there
+	if hasUi("_btnInspectElement"):
+		(ui("_btnInspectElement") as Control).visible = false
 
 
 func _setIgnore(n: Node) -> void:
@@ -212,11 +214,6 @@ func _onBtnShowFishPercentPressed() -> void:
 		RoomModule.getInstance().showGuiChat()
 
 
-## NodeInspector (Cocos node picker / property editor): use the Godot editor's remote scene tree
-func _onBtnInspectElementPressed() -> void:
-	GuiSystemToast.showSystemToast("Inspect: use the Godot editor (Remote scene tree)")
-
-
 ## Logger.ENABLED toggle (CheatModule.debugMode): kept as a flag, Godot prints always reach the console
 func _onBtnDebugPressed() -> void:
 	_debugMode = not _debugMode
@@ -224,7 +221,7 @@ func _onBtnDebugPressed() -> void:
 	updateDebugState()
 
 
-## LogLayer / fr.Debugger are not ported
+## LogLayer / Cocos DevTools are not ported
 func _onBtnLogLayerPressed() -> void:
 	GuiSystemToast.showSystemToast("Log layer: see the Godot output (user://logs)")
 

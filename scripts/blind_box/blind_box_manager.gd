@@ -256,8 +256,15 @@ class Network extends RootNetworkHandler:
 		EventBus.dispatchCustomEvent(CustomEvent.BLIND_BOX_INFO_UPDATE)
 
 	func onOpenBlindBoxResponse(r: Dictionary) -> void:
-		BlindBoxManager.getInstance().showOpenBlindBoxPopup(int(r.get("boxId", 0)),
-			ItemGiftData.createFromDataGifts(r.get("rewards", [])))
+		var boxId := int(r.get("boxId", 0))
+		var rewards := ItemGiftData.createFromDataGifts(r.get("rewards", []))
+		# an Endless Boss ascension milestone box (opened at the play result): its rewards are kept, the boss Home
+		# plays them later. Only while in the boss screen (left: the normal popup, not to swallow a box of the same id)
+		var eb := EndlessBossManager.getInstance()
+		if eb.getLayer() and eb.getData().resolveAscensionBlindBox(boxId, rewards):
+			BlindBoxManager.getInstance().setPendingOpenBlindBox(false)
+			return
+		BlindBoxManager.getInstance().showOpenBlindBoxPopup(boxId, rewards)
 
 	func onQuickOpenBlindBoxResponse(r: Dictionary) -> void:
 		var rewards := RewardItemData.createFromProtoObjectArr(r.get("rewards", []))

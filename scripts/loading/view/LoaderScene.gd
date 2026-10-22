@@ -39,6 +39,8 @@ var dotFx: TextureRect
 var _loadingText: Label
 var _hint: Label
 var _version: Label
+## CdnUpdate: the screen shows the content download (setCdnProgress), no resource loading
+var cdnMode := false
 
 
 ## LoaderScene.load(resources, callback): the loading screen becomes the running scene
@@ -216,6 +218,14 @@ func _setPercent(percent: float) -> void:
 		_updateGlowPosition()
 
 
+## CdnUpdater.progress_changed: the bar, "n/m" files under it (ScreenUpdateAssets.onProcess) while downloading
+func setCdnProgress(percent: float, current: int, total: int) -> void:
+	_percent = percent
+	_setPercent(percent)
+	if is_instance_valid(_hint):
+		_hint.text = "%d/%d" % [current, total] if total > 0 else ""
+
+
 func getPercent() -> float:
 	return _percent
 
@@ -226,7 +236,7 @@ func isFinished() -> bool:
 
 func _process(delta: float) -> void:
 	_animateText(delta)
-	if _finished:
+	if _finished or cdnMode:
 		return
 	if not _started:  # onEnterTransitionDidFinish: the first frame is drawn before the loading starts
 		_started = true

@@ -113,6 +113,9 @@ static func getSettingVersionString() -> String:
 		GC.SERVER_HAPPY: "ha"}
 	var cfg: Dictionary = LangsConfig.CONFIG.get(GC.DEFAULT_LANGUAGE, LangsConfig.CONFIG[LangsConfig.VN])
 	var text := "%d.%s.%s" % [GC.CLIENT_VERSION, cfg["countryCode"], symbols.get(GC.SERVER_ID, "")]
+	var contentVersion := CdnUpdate.getContentVersion()  # GAME_CONFIG.SCRIPT_VERSION
+	if contentVersion != "":
+		text += "." + contentVersion
 	var hash := str(LobbyModule.getInstance().getData().get("serverCommitHash", ""))
 	if hash != "":
 		text += "." + hash

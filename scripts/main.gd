@@ -66,7 +66,8 @@ func _ready() -> void:
 	Net.disconnected.connect(_onDisconnected)
 
 	ResourceManager.enabled = true  # screens load their resources behind the LoaderScene (boot: the first load)
-	ScreenMgr.viewScreenById(ScreenMgr.SCREEN_ID.LOGIN)
+	# ScreenUpdateAssets: the CDN content update first (mobile ZPS builds), the engine restarts after a patch
+	CdnUpdate.run(func(): ScreenMgr.viewScreenById(ScreenMgr.SCREEN_ID.LOGIN))
 
 
 ## lost connection after login: back to the login screen (full reconnect flow comes with NetworkConnector port)

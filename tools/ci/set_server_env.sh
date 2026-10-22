@@ -45,9 +45,3 @@ cat config_env.json
 PYTHON=python3; command -v python3 >/dev/null 2>&1 || PYTHON=python
 "$PYTHON" "$(dirname "$0")/patch_project_godot.py" "$CONFIG_FILE"
 
-# zunner reads the build configs from .build/<folder>/<os> (the docker zunner_test) or build/<folder>/<os> (the macOS
-# iOS runner's zunner): mirror the folder into build/ (gitignored) so both find it
-mkdir -p build
-rm -rf "build/$BUILD_FOLDER_NAME"
-cp -R ".build/$BUILD_FOLDER_NAME" "build/$BUILD_FOLDER_NAME"
-echo "mirrored .build/$BUILD_FOLDER_NAME -> build/$BUILD_FOLDER_NAME"

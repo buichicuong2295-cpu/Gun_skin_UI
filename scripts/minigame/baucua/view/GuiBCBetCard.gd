@@ -41,13 +41,16 @@ static func create(t: int) -> GuiBCBetCard:
 func _init() -> void:
 	super()
 	syncAllChild(Res.GBCBetCard)
-	var btn: Control = ui("btnBet")
-	_btnPos = btn.position
 	_onSound = true
 	setCanBet(false)
 	(ui("imageNumberFrame") as Control).visible = false
 	setMode(DataBCModule.getInstance().getMode())
 	Utility._settings(ui("labelDiamond")).font = Utility.getNumberFont()
+
+
+## JS initGUI btnx / btny: read once in the tree (the anchors need the parent's size, zero before add_child)
+func _ready() -> void:
+	_btnPos = (ui("btnBet") as Control).position
 
 
 ## the bet button zooms -0.05 when pressed (setZoomScale(-0.05))
@@ -149,7 +152,7 @@ func doActionTakeResult(resultType: int, isLastCard: bool) -> void:
 	durations.append(18.0 / 30)
 	var gl: Control = ui("imageGlowLight")
 	if resultType > 1:
-		gl.pivot_offset = gl.size * 0.5
+		gl.pivot_offset = Vector2(gl.size.x * 0.5, gl.size.y * 0.9)  # Cocos anchor (0.5, 0.1)
 		gl.visible = true
 		gl.modulate.a = 0
 		gl.scale = Vector2(1.0, 0.3)
@@ -296,8 +299,8 @@ func doActionUpdateNumDiamonds(prevValue: float, nextValue: float, time: float) 
 	currDiamonds = prevValue
 	nextDiamonds = nextValue
 	var lbl: Control = ui("labelDiamond")
-	lbl.pivot_offset = lbl.size * 0.5
 	setTextDiamond(nextValue)
+	lbl.pivot_offset = Vector2(lbl.size.x, lbl.size.y * 0.5)  # Cocos anchor (1, 0.5)
 	var t := lbl.create_tween()
 	t.tween_property(lbl, "scale", Vector2.ONE * 1.5, 0.4)
 	t.parallel().tween_property(lbl, "modulate:a", 1.0, 0.3)

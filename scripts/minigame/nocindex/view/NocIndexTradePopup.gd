@@ -50,7 +50,7 @@ func _attachChartWidget() -> void:
 	_chartWidget = NocIndexChartWidget.create(sz)
 	(ui("_nodeChart") as Control).add_child(_chartWidget)
 	if hasUi("_imgMask2"):
-		(ui("_imgMask2") as Control).z_index = 1
+		CCZOrder.setLocalZOrder(ui("_imgMask2"), 1)  # over the chart, inside _nodeChart only
 
 
 func setItem(item: NocIndexData.Item) -> void:

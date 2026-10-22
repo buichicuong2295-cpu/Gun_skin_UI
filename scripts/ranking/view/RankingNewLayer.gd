@@ -186,6 +186,29 @@ func updateChannel(channel: int) -> void:
 		img.pivot_offset = img.size * 0.5
 		img.scale = Vector2.ONE * minf(55.0 / img.size.x, 70.0 / img.size.y)
 	RankingNewViews._setText(ui("_labelChannelName"), "(" + m.getGroupName(channel) + ")")
+	# label + icon + "(group)" centred on the popup, anchors x 0.5, 10 px apart (labels auto size to their text)
+	var lc := ui("_labelChannel") as Control
+	var ln := ui("_labelChannelName") as Control
+	var sc := img.scale.x
+	var lcW := lc.get_minimum_size().x
+	var lnW := ln.get_minimum_size().x
+	var px := 10.0
+	var width := lnW + img.size.x * sc + lcW
+	var lcX := (ui("_imgPopup") as Control).size.x * 0.5 - width * 0.5 + lcW * 0.5
+	var imgX := lcX + lcW * 0.5 + img.size.x * 0.5 * sc + px
+	_placeCentreX(lc, lcX, lcW)
+	_placeCentreX(img, imgX, img.size.x)
+	_placeCentreX(ln, imgX + img.size.x * 0.5 * sc + lnW * 0.5 + px, lnW)
+
+
+## setAnchorPoint(0.5, y) + x = cx (Cocos, parent space) with width w; percent-x anchored nodes (anchor_left == right)
+static func _placeCentreX(n: Control, cx: float, w: float) -> void:
+	var pw := (n.get_parent() as Control).size.x
+	n.anchor_left = cx / pw
+	n.anchor_right = n.anchor_left
+	n.offset_left = -w * 0.5
+	n.offset_right = w * 0.5
+	n.pivot_offset.x = w * 0.5
 
 
 func getItemsByRank(rank: int) -> RankingNewViews.Item:

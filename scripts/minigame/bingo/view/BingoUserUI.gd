@@ -32,7 +32,7 @@ var effectLose: BingoEffectUI = null
 var _itemSkill: MiniGameItemSkill = null
 var _levelBar: LevelBarMG = null
 var _btnAutoBet: BaseButton = null
-var _dishBase: Array = []
+var _dishBase: Array = []  # dish anchor points (Godot, parent-local), read in _ready: playEffectStarJump hops from them
 
 
 func _init() -> void:
@@ -51,6 +51,10 @@ func _init() -> void:
 func _ready() -> void:
 	# percent positions need the real sizes
 	UIUtils.setPositionByPercent(_levelBar, 0.15, 0.1)
+	_dishBase.clear()
+	for d in listImgDish:
+		_dishBase.append((d as Control).position + (d as Control).pivot_offset)
+	_fitWaitBox()
 
 
 func _initState() -> void:
@@ -59,8 +63,6 @@ func _initState() -> void:
 		listImageBingoBox.append(ui("_imgBingoBoxStar0%d" % i))
 		listImgDish.append(ui("_imgDish0%d" % i))
 		listNumber.append(ui("_txtNumber0%d" % i))
-	for d in listImgDish:
-		_dishBase.append((d as Control).position)
 	(ui("_imgAutoBet") as Control).visible = _isAutoBet
 	var gold := Utility._settings(ui("_labelGold"))
 	gold.font_size = 25 if GC.DEFAULT_LANGUAGE == LangsConfig.RU else 32
@@ -92,16 +94,25 @@ func _initLevelBar() -> void:
 
 func _localize() -> void:
 	(ui("_labelAutoBet") as Label).text = Localization.text("txt_auto_bet_bingo")
+	(ui("_labelWait") as Label).text = Localization.text("txt_wait").to_upper()
+
+
+## rest of JS _localize, in the tree (the text size and the anchors are not resolved before): fixTextHeight, the box
+## takes the text width + 20, the label (ignoreContentAdaptWithSize) its text size around its anchor point (x = box / 2)
+func _fitWaitBox() -> void:
 	var wait: Label = ui("_labelWait")
 	var box: Control = ui("_imgWaitBox")
-	wait.text = Localization.text("txt_wait").to_upper()
-	wait.size = wait.get_combined_minimum_size()
-	if wait.size.y > box.size.y - 5 and wait.size.y > 0:  # meow.cc.fixTextHeight
+	var ms := wait.get_combined_minimum_size()
+	if ms.y > box.size.y - 5 and ms.y > 0:  # meow.cc.fixTextHeight
 		var s := Utility._settings(wait)
-		s.font_size = maxi(8, floori(s.font_size * (box.size.y - 5) / wait.size.y))
-		wait.size = wait.get_combined_minimum_size()
-	UIUtils.setCocosWidth(box, wait.size.x + 20)
-	wait.position.x = box.size.x * 0.5 - wait.size.x * 0.5
+		s.font_size = maxi(8, floori(s.font_size * (box.size.y - 5) / ms.y))
+		ms = wait.get_combined_minimum_size()
+	UIUtils.setCocosWidth(box, ms.x + 20)
+	wait.offset_left = -ms.x * 0.5
+	wait.offset_right = ms.x * 0.5
+	wait.offset_top = -ms.y * 0.5
+	wait.offset_bottom = ms.y * 0.5
+	wait.pivot_offset = ms * 0.5
 
 
 func _initGUI() -> void:
@@ -257,7 +268,7 @@ func playEffectStarJump(index: int, delayTime: float) -> void:
 	if not is_instance_valid(dish):
 		return
 	dish.scale = Vector2.ONE
-	var base: Vector2 = _dishBase[index]
+	var base: Vector2 = _dishBase[index] - dish.pivot_offset
 	dish.position = base
 	if dish.has_meta(&"tw"):
 		for t in dish.get_meta(&"tw"):

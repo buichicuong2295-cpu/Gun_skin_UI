@@ -14,6 +14,7 @@ var _isFinal := false
 var _minCurrentTokenY := 0.0
 var _minProgressHeight := 0.0
 var progressHeight := 0.0
+var _measuredInTree := false
 
 
 func _bindWidget() -> void:
@@ -31,9 +32,7 @@ func _bindFinal() -> void:
 	_bindWidget()
 	var cur: Control = ui("_imgCurrentToken")
 	var prog: Control = ui("_imgProgress")
-	_minCurrentTokenY = EventUiUtils.getPos(cur).y
-	_minProgressHeight = prog.size.y
-	progressHeight = (ui("_imgProgressMax") as Control).size.y - prog.size.y
+	_measureFinal()
 	cur.visible = false
 	prog.visible = false
 	var wall: Control = _nodes.get("_panelWall")
@@ -128,8 +127,21 @@ func getMilestoneY() -> float:
 	return EventUiUtils.getPos(self).y - (ui("_imgTokenBg") as Control).size.y * 0.5
 
 
+## the current token's lowest y and the progress heights; read again once in the tree (out of it the anchored
+## nodes are not laid out yet: the token badge went above the title)
+func _measureFinal() -> void:
+	var cur: Control = ui("_imgCurrentToken")
+	var prog: Control = ui("_imgProgress")
+	_minCurrentTokenY = EventUiUtils.getPos(cur).y
+	_minProgressHeight = prog.size.y
+	progressHeight = (ui("_imgProgressMax") as Control).size.y - prog.size.y
+
+
 ## final widget: progress inside the widget once the last normal milestone is passed
 func showProgress(currentAccumulate: float, percent: float) -> void:
+	if not _measuredInTree and is_inside_tree():
+		_measuredInTree = true
+		_measureFinal()
 	var cur: Control = ui("_imgCurrentToken")
 	var prog: Control = ui("_imgProgress")
 	cur.visible = true

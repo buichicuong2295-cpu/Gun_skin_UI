@@ -232,6 +232,17 @@ func run() -> int:
 	await _wait(3.0)
 	_check("reward step", tm._step == NocIndexConstants.TutorialStep.REWARD_MECHANIC)
 	await _shot("noc_15_tut_reward")
+	# the gift button: the embedded reward popup with the hand on Gold
+	var bar := _findByClass(scene, "NocIndexRewardBar")
+	if bar:
+		bar._onOpen()
+		await _wait(1.0)
+		await _shot("noc_16_tut_reward_popup")
+		# the embedded popup (csd: panel anchor 0.75) fits the screen, as in the JS
+		var bg := (bar._chooseRewards as Node).find_child("_imgBg", true, false) as Control
+		var r := bg.get_global_rect() if bg else Rect2()
+		var w := get_viewport().get_visible_rect().size.x
+		_check("reward popup inside the screen (%s, screen %d)" % [r, w], bg != null and r.position.x >= -1 and r.end.x <= w + 1)
 
 	tm.finish(false)
 	await _wait(0.3)
@@ -240,3 +251,14 @@ func run() -> int:
 	scene.queue_free()
 	await _wait(0.3)
 	return _fail
+
+
+func _findByClass(n: Node, cls: String) -> Node:
+	if n.get_script() and n.get_script().get_global_name() == cls:
+		return n
+	for c in n.get_children():
+		var r := _findByClass(c, cls)
+		if r:
+			return r
+	return null
+

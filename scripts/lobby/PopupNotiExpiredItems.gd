@@ -103,6 +103,7 @@ func _init() -> void:
 	_rootNode.set_anchors_and_offsets_preset(Control.PRESET_CENTER)  # _ccs.setNormalizedPosition(0.5, 0.5)
 	_initPopup()
 	(ui("_imgPopup") as Control).mouse_filter = Control.MOUSE_FILTER_STOP
+	_pinBtnCloseToBottom()
 	ui("_txtVip").visible = false  # UNUSED?
 	_initScroll()
 	_localize()
@@ -116,6 +117,20 @@ func _ready() -> void:
 	EventBus.addListenerToNode(self, CustomEvent.INVENTORY_UPDATED, func(_v = null): checkChangeAndRefresh())
 	EventBus.addListenerToNode(self, CustomEvent.ON_CLAIM_VIP_GIFTS, func(_v = null): checkChangeAndRefresh())
 	EventBus.addListenerToNode(self, CustomEvent.ON_BUY_VIP, func(v = null): _onBuyVip(v))
+
+
+## _layoutChildrenY sets _imgPopup.height without a doLayout, so in Cocos _btnClose keeps its y above the
+## popup's bottom (88.8); its percent-Y anchor would move it with the new height: anchor it to the bottom instead
+func _pinBtnCloseToBottom() -> void:
+	var popup: Control = ui("_imgPopup")
+	var close: Control = ui("_btnClose")
+	var popupH := popup.offset_bottom - popup.offset_top  # (centre-anchored: the offsets are its size)
+	var h := close.offset_bottom - close.offset_top
+	var cocosY := (1.0 - close.anchor_top) * popupH - (close.offset_top + close.pivot_offset.y)
+	close.anchor_top = 1.0
+	close.anchor_bottom = 1.0
+	close.offset_top = -cocosY - close.pivot_offset.y
+	close.offset_bottom = close.offset_top + h
 
 
 ## the layout's ScrollContainer stays (native scroll off); its sections move into a ScrollList, in the same order

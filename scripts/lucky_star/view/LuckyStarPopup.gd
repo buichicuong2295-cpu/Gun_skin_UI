@@ -198,6 +198,8 @@ func _setImgGunPower(power: int) -> void:
 
 func _setDuration(seconds: int) -> void:
 	_label("_txtTime").text = Localization.text("TXT_LUCKY_STAR_CONTENT_TIME").replace("@time@", str(seconds / 60))
+	_fitLabel(_label("_txtTime"))  # ignoreContentAdaptWithSize: re-centred on its anchor for the new text (a longer
+	# text would otherwise grow the label to the right only)
 
 
 ## the gifts: amount + icon centred, 65 apart, from y 119.34 (Cocos) of _layoutContent

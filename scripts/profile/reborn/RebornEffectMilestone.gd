@@ -67,11 +67,12 @@ func setData(data: Dictionary) -> void:
 		for i in nodes.size():
 			var n: Control = nodes[i]
 			var h: float = n.offset_bottom - n.offset_top
+			var ay: float = n.offset_top + n.pivot_offset.y  # alignCenterNodes keeps y (zero-size parent: offsets)
 			n.set_anchors_preset(Control.PRESET_TOP_LEFT)
 			if n is Label:
 				(n as Label).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 				n.size = Vector2(widths[i] / n.scale.x, h)
-			n.position = Vector2(x, -h * 0.5)
+			n.position = Vector2(x, ay - n.pivot_offset.y)
 			x += widths[i] + MARGIN
 		buff.position.x = 30
 		buff.size = Vector2(_buffW, 0)

@@ -50,7 +50,7 @@ func _initHeader() -> void:
 	NocIndexUi.pressable(ui("_imgBalanceBg"), func():
 		if _onBalanceClicked.is_valid():
 			_onBalanceClicked.call())
-	(ui("button_plus_2_2") as CanvasItem).z_index = 1
+	CCZOrder.setLocalZOrder(ui("button_plus_2_2"), 1)
 
 
 func onTouchEndEvent(sender: Control) -> void:

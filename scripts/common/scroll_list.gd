@@ -76,6 +76,7 @@ var _press_global_pos: Vector2 = Vector2.ZERO
 var _bouncing: bool = false
 var _inertia_active: bool = false
 var _anim_tween: Tween = null
+var _relayout_queued: bool = false
 
 
 func _ready() -> void:
@@ -90,6 +91,7 @@ func _ready() -> void:
 	# panel toggle resizes the list). Without this `_max_scroll` is stale for
 	# the old size and the last item gets clipped.
 	resized.connect(_relayout)
+	set_process(false)  # only while a drag / inertia runs (_startDrag, _endDrag)
 
 
 func _process(delta: float) -> void:
@@ -100,6 +102,8 @@ func _process(delta: float) -> void:
 		_endDrag(_drag_last_pos)
 	if _inertia_active:
 		_processInertia(delta)
+	if not _drag_active and not _inertia_active:
+		set_process(false)
 
 
 func _gui_input(event: InputEvent) -> void:
@@ -127,7 +131,7 @@ func add_item(item: Control) -> void:
 	_items.append(item)
 	_content.add_child(item)
 	_setItemMousePass(item)
-	_relayout.call_deferred()
+	_queueRelayout()
 
 
 func remove_item(item: Control) -> void:
@@ -137,7 +141,7 @@ func remove_item(item: Control) -> void:
 		if is_instance_valid(item):
 			item.queue_free()
 		# Defer relayout to after queue_free processes
-		_relayout.call_deferred()
+		_queueRelayout()
 
 
 func clear_items() -> void:
@@ -300,6 +304,7 @@ func _startDrag(pos: float) -> void:
 	_drag_last_pos = pos
 	_drag_last_time = Time.get_ticks_msec() / 1000.0
 	_velocity = 0.0
+	set_process(true)
 
 
 func _updateDrag(pos: float) -> void:
@@ -402,6 +407,20 @@ func _stopInertia() -> void:
 
 
 # ──────────────────────── Layout ────────────────────────
+
+## one deferred relayout for all the items added / removed this frame (one per add_item made filling a list of n rows
+## cost n relayouts of n rows)
+func _queueRelayout() -> void:
+	if _relayout_queued:
+		return
+	_relayout_queued = true
+	_deferredRelayout.call_deferred()
+
+
+func _deferredRelayout() -> void:
+	_relayout_queued = false
+	_relayout()
+
 
 func _relayout() -> void:
 	var main_axis: int = _mainAxis()

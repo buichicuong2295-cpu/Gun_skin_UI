@@ -26,7 +26,7 @@ func _init() -> void:
 
 ## syncAllChild(res): instantiate the layout under this node and collect its children by name
 func syncAllChild(scene_path: String) -> Control:
-	var ps := load(scene_path) as PackedScene
+	var ps := loadLayout(scene_path)
 	if ps == null:
 		push_error("BaseNode.syncAllChild: cannot load %s" % scene_path)
 		return null
@@ -54,6 +54,32 @@ func syncAllChild(scene_path: String) -> Control:
 	_nodes.clear()
 	_collect(_rootNode)
 	return _rootNode
+
+
+## PackedScenes of the layouts built on this screen (least recently used first). An instance does not keep its
+## PackedScene: without this, load() of a layout whose last instance is gone parses the .tscn again and reloads the
+## frames / fonts no node holds (40-80 ms for a list row, a popup or the lobby, every time). Emptied on a screen
+## change so ResourceManager.unloadUnusedResource can still free the previous screen's textures.
+const LAYOUT_CACHE_MAX := 64
+static var _layoutCache: Dictionary = {}
+static var _layoutCacheHooked := false
+
+
+static func loadLayout(scene_path: String) -> PackedScene:
+	var ps: PackedScene = _layoutCache.get(scene_path)
+	if ps:
+		_layoutCache.erase(scene_path)  # most recent last
+	else:
+		ps = load(scene_path) as PackedScene
+		if ps == null:
+			return null
+		if _layoutCache.size() >= LAYOUT_CACHE_MAX:
+			_layoutCache.erase(_layoutCache.keys()[0])
+		if not _layoutCacheHooked:
+			_layoutCacheHooked = true
+			ScreenMgr.screen_changed.connect(func(_id): _layoutCache.clear())
+	_layoutCache[scene_path] = ps
+	return ps
 
 
 ## JS `this[name]` / `this["_btnClose"]`

@@ -56,6 +56,8 @@ static func loadForScreen(screen_id: int, cb: Callable) -> bool:
 		return false
 	var mgr := ResourceManager.getInstance()
 	var info := mgr.getResourcesForScene(screen_id)
+	if screen_id == ScreenMgr.SCREEN_ID.LOBBY:  # the start map's background + mascot spine (not in resMg.json)
+		LobbyLayer.addStartMapResources(info)
 	if not mgr.needLoading(info):
 		return false
 	loadResources(info, cb, screen_id)
@@ -248,6 +250,9 @@ func _animateText(delta: float) -> void:
 func _load() -> void:
 	time = Time.get_ticks_msec()
 	var mgr := ResourceManager.getInstance()
+	# the previous screen's layouts (BaseNode.loadLayout's PackedScenes keep their textures) go before the new
+	# screen's files come in, not only once it runs (ScreenMgr.screen_changed): lower peak memory while loading
+	BaseNode._layoutCache.clear()
 	mgr.unloadUnusedResource(ScreenMgr.getCurScreenId(), screenId)  # ScreenMgr.unloadResourcePrevScene
 	if totalCount <= 0:
 		_onFinished()
@@ -289,6 +294,8 @@ func _onFinished() -> void:
 	_setPercent(100)
 	var cb := callback
 	callback = Callable()
+	# the entries the previous screen's nodes still held at _load (freed since) leave the static caches too
+	ResourceManager.getInstance().releaseStaticCaches()
 	# LOGIN: the lobby's files load in the background while the player logs in
 	if screenId == ScreenMgr.SCREEN_ID.LOGIN:
 		ResourceManager.getInstance().preloadScreen(ScreenMgr.SCREEN_ID.LOBBY)

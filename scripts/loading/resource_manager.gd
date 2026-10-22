@@ -18,7 +18,9 @@ extends RefCounted
 static var enabled := false
 
 ## threaded loads at a time (see request)
-const MAX_IN_FLIGHT := 4
+## (2: test_perf boot, 3 runs each: frames > 33 ms 4-11 -> 1, p99 25-70 -> 9-12 ms, the loading ~300 ms longer;
+## every texture ends with an upload on the main thread, fewer loads in flight = fewer uploads in the same frame)
+const MAX_IN_FLIGHT := 2
 const PUMP_KEY := "ResourceManager.preload"
 
 static var _instance: ResourceManager = null
@@ -28,6 +30,11 @@ var _cache: Dictionary = {}  # res:// path -> Resource
 var _requested: Dictionary = {}  # res:// path -> true (threaded request sent, not taken yet)
 var _queue: Array = []  # res:// paths waiting for a loading slot
 var _queued: Dictionary = {}  # path -> true (in _queue)
+## spine atlases waiting for their page pngs: atlas path -> true. An atlas is loaded on the main thread once its
+## pages are in: spine-godot's atlas loader run in a worker thread (load_threaded_request) leaves its page textures
+## referenced after the atlas is freed (~19 MB of room / baucua spine pages stayed in VRAM for the app's life);
+## the pages themselves load threaded, the main-thread load(atlas) then only parses the atlas text.
+var _atlasWaiting: Dictionary = {}
 var _failed: Dictionary = {}  # res:// path -> true (could not load: counted as done)
 var _spineKeys: Dictionary = {}  # atlas path -> SpineUtils data cache key (built here)
 var _resMg: Dictionary = {}
@@ -49,8 +56,82 @@ func getResourcesForScene(screen_id: int) -> ResourceInfo:
 	if _infos.has(screen_id):
 		return _infos[screen_id]
 	var info := _createResources(screen_id)
+	_dropForeignLayouts(info, screen_id)
 	_infos[screen_id] = info
 	return info
+
+
+## The layouts (CCS_JSON) of a group that use another screen's sheets are not preloaded: a loaded PackedScene keeps
+## every texture it uses, so the first load's content/room/RoomScreen.tscn + GuiLevelUp.tscn would keep the room boards
+## (board-0/1/2, pegasus: ~67 MB of VRAM) loaded in every screen, the lobby's JackpotCrab the room's tornado sheet
+## (in the JS a json layout holds no texture: the sheets go with their screen). They load when shown.
+## "Another screen's sheet": in some screen group's sheets but neither in this group nor in the first load.
+func _dropForeignLayouts(info: ResourceInfo, screen_id: int) -> void:
+	var layouts := info.getResources(ResourceInfo.CCS_JSON)
+	if layouts.is_empty():
+		return
+	var own := {}
+	for sheet in info.getSheets():
+		own[sheet] = true
+	if screen_id != ScreenMgr.SCREEN_ID.LOGIN:
+		for sheet in _rawSheets(ScreenMgr.SCREEN_ID.LOGIN):
+			own[sheet] = true
+	var groupSheets := _allGroupSheets()
+	var kept: Array = []
+	for layout in layouts:
+		var foreign := false
+		for sheet in layoutSheets(layout):
+			if groupSheets.has(sheet) and not own.has(sheet):
+				foreign = true
+				break
+		if not foreign:
+			kept.append(layout)
+	info.setResource(ResourceInfo.CCS_JSON, kept)
+
+
+var _rawSheetsById: Dictionary = {}  # screen id -> sheets of its group (before the layout filter)
+var _groupSheets: Dictionary = {}  # sheet png -> true: the sheets of every screen group
+var _layoutSheets: Dictionary = {}  # layout path -> Array of sheet pngs
+
+
+func _rawSheets(screen_id: int) -> Array:
+	if not _rawSheetsById.has(screen_id):
+		_rawSheetsById[screen_id] = _createResources(screen_id).getSheets() if screen_id != ScreenMgr.SCREEN_ID.EVENT_27 else []
+	return _rawSheetsById[screen_id]
+
+
+func _allGroupSheets() -> Dictionary:
+	if _groupSheets.is_empty():
+		for id in ScreenMgr.SCREEN_ID.values():
+			for sheet in _rawSheets(id):
+				_groupSheets[sheet] = true
+	return _groupSheets
+
+
+## the sheet pngs a layout's frames come from (<dir>/frames/<sheet>/<frame>.tres -> <dir>/<sheet>.png), sub-scenes
+## included; read from the .tscn's ext_resource lines (nothing loaded)
+func layoutSheets(layout: String, seen: Dictionary = {}) -> Array:
+	if _layoutSheets.has(layout):
+		return _layoutSheets[layout]
+	if seen.has(layout):
+		return []
+	seen[layout] = true
+	var out := {}
+	var text := FileAccess.get_file_as_string(layout)
+	var re := RegEx.create_from_string("\\[ext_resource[^\\]]*path=\"([^\"]+)\"")
+	for m in re.search_all(text):
+		var path := m.get_string(1)
+		if path.ends_with(".tscn"):
+			for sheet in layoutSheets(path, seen):
+				out[sheet] = true
+			continue
+		var i := path.rfind("/frames/")
+		if i < 0:
+			continue
+		var stem := path.substr(i + 8).get_slice("/", 0)
+		out[path.substr(0, i) + "/" + stem + ".png"] = true
+	_layoutSheets[layout] = out.keys()
+	return _layoutSheets[layout]
 
 
 func _createResources(screen_id: int) -> ResourceInfo:
@@ -63,7 +144,9 @@ func _createResources(screen_id: int) -> ResourceInfo:
 	if screen_id == S.BAUCUA:
 		return _withResMg(ResourceInfo.new(ResourceLists.res_baucua(), ResourceLists.sound_baucua()), "4")
 	if screen_id == S.LOBBY:
-		return _withResMg(ResourceInfo.new(ResourceLists.res_menu(), ResourceLists.sound_menu()), "2")
+		var lobby := _withResMg(ResourceInfo.new(ResourceLists.res_menu(), ResourceLists.sound_menu()), "2")
+		lobby.addResource(ResourceInfo.CCS_JSON, [Ccs.MenuLayer])  # LobbyLayer's own layout (not in resMg.json)
+		return lobby
 	if screen_id == S.ROOM_NORMAL:
 		return _withResMg(ResourceInfo.new(ResourceLists.res_freemode(), ResourceLists.sound_freemode()), "22")
 	if screen_id == S.ROOM_VIP:
@@ -136,6 +219,7 @@ func _addResMg(info: ResourceInfo, key: String, seen: Array = []) -> void:
 		spines.append(resolveAsset(item.get("name", "")))
 	for item in entry.get("json", []):
 		layouts.append(layoutOf(item.get("name", "")))
+		layouts.append(ccsLayoutOf(item.get("name", "")))  # the converted layout the views build (Ccs.X)
 	info.addResource(ResourceInfo.SHEET, sheets)
 	info.addResource(ResourceInfo.IMAGE, images)
 	info.addResource(ResourceInfo.SPINE, spines)
@@ -174,6 +258,15 @@ static func layoutOf(rel: String) -> String:
 	if not rel.begins_with("content/") or not rel.ends_with(".json"):
 		return ""
 	var p := "res://scenes/" + rel.trim_suffix(".json") + ".tscn"
+	return p if ResourceLoader.exists(p) else ""
+
+
+## "content/inbox/MailPopup.json" -> res://scenes/ccs/game/inbox/MailPopup.tscn: the Ccs.X twin of layoutOf, the one
+## BaseNode.syncAllChild(Ccs.X) loads ("" when there is none)
+static func ccsLayoutOf(rel: String) -> String:
+	if not rel.begins_with("content/") or not rel.ends_with(".json"):
+		return ""
+	var p := "res://scenes/ccs/game/" + rel.trim_prefix("content/").trim_suffix(".json") + ".tscn"
 	return p if ResourceLoader.exists(p) else ""
 
 
@@ -231,7 +324,7 @@ func getCached(path: String) -> Resource:
 func request(files: PackedStringArray, front := false) -> void:
 	var add: Array = []
 	for p in files:
-		if isCached(p) or _requested.has(p):
+		if isCached(p) or _requested.has(p) or _atlasWaiting.has(p):
 			continue
 		if _queued.has(p):
 			if not front:
@@ -252,7 +345,7 @@ func preloadScreen(screen_id: int) -> void:
 	if not ScreenMgr.hasFunction(PUMP_KEY):
 		ScreenMgr.addFunction(PUMP_KEY, func(_dt: float):
 			_pump()
-			if _queue.is_empty() and _requested.is_empty():
+			if _queue.is_empty() and _requested.is_empty() and _atlasWaiting.is_empty():
 				ScreenMgr.removeFunction(PUMP_KEY))
 
 
@@ -273,10 +366,27 @@ func _pump() -> void:
 				_requested.erase(p)
 				_failed[p] = true
 				push_warning("ResourceManager: cannot load %s" % p)
+	for atlas in _atlasWaiting.keys():
+		if _atlasPages(atlas).all(func(x): return isCached(x)):
+			_atlasWaiting.erase(atlas)
+			_loadAtlas(atlas)
 	while _requested.size() < MAX_IN_FLIGHT and not _queue.is_empty():
 		var p: String = _queue.pop_front()
 		_queued.erase(p)
 		if isCached(p):
+			continue
+		if p.ends_with(".atlas"):  # the pages threaded first, the atlas on the main thread (see _atlasWaiting)
+			var pending: Array = _atlasPages(p).filter(func(x): return not isCached(x))
+			if pending.is_empty():
+				_loadAtlas(p)
+				continue
+			_atlasWaiting[p] = true
+			var add: Array = []
+			for page in pending:
+				if not _requested.has(page) and not _queued.has(page):
+					_queued[page] = true
+					add.append(page)
+			_queue = add + _queue
 			continue
 		var status := ResourceLoader.load_threaded_get_status(p)
 		if status == ResourceLoader.THREAD_LOAD_IN_PROGRESS or status == ResourceLoader.THREAD_LOAD_LOADED:
@@ -285,6 +395,32 @@ func _pump() -> void:
 			_requested[p] = true
 		else:
 			_failed[p] = true
+
+
+## the page pngs a spine atlas uses (its lines ending in .png), next to it
+static var _atlasPagesCache: Dictionary = {}  # atlas path -> its page pngs
+
+
+static func _atlasPages(atlas: String) -> Array:
+	if _atlasPagesCache.has(atlas):
+		return _atlasPagesCache[atlas]
+	var out: Array = []
+	for line in FileAccess.get_file_as_string(atlas).split("\n"):
+		var name := line.strip_edges()
+		if name.ends_with(".png"):
+			var page := atlas.get_base_dir().path_join(name)
+			if ResourceLoader.exists(page):
+				out.append(page)
+	_atlasPagesCache[atlas] = out
+	return out
+
+
+func _loadAtlas(atlas: String) -> void:
+	var r := load(atlas)
+	if r:
+		_cache[atlas] = r
+	else:
+		_failed[atlas] = true
 
 
 ## sum of the files' progress (0..files.size()); ended files are taken into the cache
@@ -297,7 +433,7 @@ func poll(files: PackedStringArray) -> float:
 			done += 1.0
 		elif _requested.has(p) and ResourceLoader.load_threaded_get_status(p, progress) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
 			done += float(progress[0]) if not progress.is_empty() else 0.0
-		elif not _requested.has(p) and not _queued.has(p):
+		elif not _requested.has(p) and not _queued.has(p) and not _atlasWaiting.has(p):
 			request(PackedStringArray([p]), true)
 	return done
 
@@ -338,6 +474,67 @@ func unloadUnusedResource(current_id: int, next_id: int) -> void:
 		if not keep.has(atlas):
 			SpineUtils._dataCache.erase(_spineKeys[atlas])
 			_spineKeys.erase(atlas)
+	releaseStaticCaches()
+
+
+# ──────────────────────── static caches ────────────────────────
+
+## caches registered by their owners (addReleasableCache): key -> RefCounted, emptied of the unused entries on a
+## screen change like the built-in ones (SpineUtils / CCParticleSystem / AsyncSprite / Sound)
+static var _releasable: Array = []
+
+
+## a static cache (Dictionary of key -> Resource / RefCounted) whose entries nothing else uses are dropped on each
+## screen change (the LoaderScene). One call per dictionary, e.g. in the owner's loadConfig.
+static func addReleasableCache(cache: Dictionary) -> void:
+	for c in _releasable:
+		if is_same(c, cache):
+			return
+	_releasable.append(cache)
+
+
+## the static caches' entries that only the cache still holds leave it (their textures / skeletons / streams are
+## freed); the ones in use (a node of the screen, another cache) stay. `keep`: keys never dropped.
+## Returns the number of entries dropped.
+static func releaseUnused(cache: Dictionary, keep: Dictionary = {}) -> int:
+	var refs := {}
+	for k in cache.keys():
+		if keep.has(k):
+			continue
+		var v = cache[k]
+		if v is RefCounted:
+			refs[k] = weakref(v)
+		elif v != null:  # a plain value (no memory behind it): stays
+			continue
+		v = null  # no local reference left behind
+		cache.erase(k)  # a null (missing file) goes too: looked up again on the next use
+	var dropped := 0
+	for k in refs:
+		var o = (refs[k] as WeakRef).get_ref()
+		if o != null:
+			cache[k] = o
+		else:
+			dropped += 1
+	return dropped
+
+
+## SpineUtils' skeleton data (except the screen groups' ones built here), particle textures, URL pictures, sound
+## streams and the registered caches: the entries no node uses any more are dropped (ScreenMgr.unloadResourcePrevScene
+## frees the previous screen's textures the same way in the JS)
+func releaseStaticCaches() -> void:
+	var spineKeep := {}
+	for atlas in _spineKeys:
+		spineKeep[_spineKeys[atlas]] = true
+	var n := releaseUnused(SpineUtils._dataCache, spineKeep)
+	n += releaseUnused(CCParticleSystem._texCache)
+	n += releaseUnused(AsyncSprite._memory)
+	var sound := (Engine.get_main_loop() as SceneTree).root.get_node_or_null("Sound")
+	if sound and "_streams" in sound:
+		n += releaseUnused(sound._streams)
+	for c in _releasable:
+		n += releaseUnused(c)
+	if n > 0:
+		print("[ResourceManager] released %d unused cached resources" % n)
 
 
 ## test helper: forget everything loaded (the next screen change loads again)
@@ -349,4 +546,7 @@ func clearCache() -> void:
 	_failed.clear()
 	_queue.clear()
 	_queued.clear()
+	_atlasWaiting.clear()
 	_infos.clear()
+	_rawSheetsById.clear()
+	_groupSheets.clear()

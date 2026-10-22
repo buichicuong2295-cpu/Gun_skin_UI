@@ -1538,6 +1538,24 @@ static func isSexy() -> bool:
 
 # ──────────────────────── Background (_initBgr / _initMascot) ────────────────────────
 
+## the start map's background images + spines into the LOBBY loading (LoaderScene.loadForScreen): created at _initBgr,
+## they are not in the resMg.json lobby group, so the mascot spine (atlas, skeleton, texture) loaded on the lobby's
+## first frame (100-200 ms)
+static func addStartMapResources(info: ResourceInfo) -> void:
+	var module := MapSagaModule.getInstance()
+	var isNewAccount := bool(LobbyModule.getInstance().getMyUserInfo().get("isRegister", false))
+	var mapId := module.getActiveMapId()
+	if module.hasTrialMapSagaToTry() and RoomModule.getInstance().sessionCount == 0 and not isNewAccount:
+		mapId = module.getTrialMapId()
+	var table := resSexy if isSexy() else resNoSexy
+	var r: Dictionary = table.get(str(mapId) if mapId > 0 else "1", resNoSexy["1"])
+	info.addResource(ResourceInfo.SPINE, [r.get("mascot", ""), r.get("backgroundSpine", "")])
+	info.addResource(ResourceInfo.IMAGE, [r.get("background", ""), r.get("backgroundMark", "")])
+	# scripts found at run time (NotifyUtil.globalClass): not compiled with the lobby, their first load compiles them
+	# and the classes they use (RankingCommonIcon: 170 ms on the lobby's first frame)
+	info.addResource(ResourceInfo.IMAGE, ["res://scripts/ranking_common/view/RankingCommonIcon.gd"])
+
+
 func _getStartMapId() -> int:
 	var module := MapSagaModule.getInstance()
 	var isNewAccount := bool(LobbyModule.getInstance().getMyUserInfo().get("isRegister", false))

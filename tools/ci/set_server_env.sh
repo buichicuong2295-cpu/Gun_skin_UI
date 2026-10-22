@@ -45,3 +45,24 @@ cat config_env.json
 PYTHON=python3; command -v python3 >/dev/null 2>&1 || PYTHON=python
 "$PYTHON" "$(dirname "$0")/patch_project_godot.py" "$CONFIG_FILE"
 
+# Git LFS: the pipeline's images / sounds / fonts (assets/common, assets/markets) are LFS objects. A runner without
+# git-lfs checks out pointer files: Godot imports no texture and the build shows the layouts without any image.
+lfs_is_pointer() {
+  [ -f "$1" ] && head -c 40 "$1" | grep -q "version https://git-lfs"
+}
+LFS_SAMPLE=$(git ls-files 'assets/markets/*.png' 'assets/common/*.png' 2>/dev/null | head -n 1)
+if [ -n "$LFS_SAMPLE" ] && lfs_is_pointer "$LFS_SAMPLE"; then
+  echo "Git LFS objects not checked out ($LFS_SAMPLE is a pointer): git lfs pull"
+  if git lfs version >/dev/null 2>&1; then
+    git lfs install --local
+    git lfs pull || echo "WARN: git lfs pull failed"
+  fi
+  if lfs_is_pointer "$LFS_SAMPLE"; then
+    echo "ERROR: $LFS_SAMPLE is still a Git LFS pointer: install git-lfs on this runner (brew install git-lfs; git lfs install)" >&2
+    exit 1
+  fi
+fi
+if [ -n "$LFS_SAMPLE" ]; then
+  echo "Git LFS OK ($LFS_SAMPLE: $(wc -c < "$LFS_SAMPLE" | tr -d ' ') bytes)"
+fi
+

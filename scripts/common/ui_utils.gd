@@ -6,6 +6,17 @@ class_name UIUtils
 extends RefCounted
 
 
+## loadingBar.setScale9Enabled(true) + setCapInsets(cocos rect x, y, w, h of the frame): the filled part is a 9-slice
+## (UIUtils.setCapInsets(bar, n) = Rect2(n, n, w - 2n, h - 2n))
+static func setLoadingBarCapInsets(bar: TextureProgressBar, caps: Rect2) -> void:
+	var ts := bar.texture_progress.get_size() if bar.texture_progress else Vector2.ZERO
+	bar.nine_patch_stretch = true
+	bar.stretch_margin_left = int(caps.position.x)
+	bar.stretch_margin_top = int(caps.position.y)
+	bar.stretch_margin_right = int(maxf(ts.x - caps.end.x, 0))
+	bar.stretch_margin_bottom = int(maxf(ts.y - caps.end.y, 0))
+
+
 ## node.x = x (Cocos, anchor point)
 static func setCocosX(node: Control, x: float) -> void:
 	var parent := node.get_parent() as Control

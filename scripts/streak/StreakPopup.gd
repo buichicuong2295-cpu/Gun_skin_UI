@@ -416,6 +416,9 @@ class MilestoneLayout extends Part:
 	func _init(r: Control, o: BaseNode = null) -> void:
 		super(r, o)
 		n("_imgThumbFreeze").visible = false
+		var bar: TextureProgressBar = n("_progressBar")  # setScale9Enabled(true) + UIUtils.setCapInsets(bar, 10)
+		var ts := bar.texture_progress.get_size() if bar.texture_progress else Vector2(20, 20)
+		UIUtils.setLoadingBarCapInsets(bar, Rect2(10, 10, ts.x - 20, ts.y - 20))
 		GameUtils.initPressableWidget(n("_root"), func():
 			if _pressedCallback.is_valid():
 				_pressedCallback.call())

@@ -88,6 +88,7 @@ func _init() -> void:
 
 
 func _initUI() -> void:
+	UIUtils.setLoadingBarCapInsets(ui("_progressBarEnergy"), Rect2(33, 9, 36, 11))  # setScale9Enabled + setCapInsets
 	(ui("_progressBarEnergy") as Range).value = 0
 	_energyTimer.setExpiredCallback(_updateEnergy)
 	updateCurrencies()

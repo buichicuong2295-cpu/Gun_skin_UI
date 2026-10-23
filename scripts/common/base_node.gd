@@ -147,6 +147,8 @@ func _collect(n: Node) -> void:
 		var nm := String(c.name)
 		if c is NinePatchRect:
 			fixTrimmedNinePatch(c as NinePatchRect)
+		elif c is TextureProgressBar:
+			fixLoadingBar(c as TextureProgressBar)
 		# Godot clips a clip_text Label's children too; a Cocos Text never clips its children (e.g. a value label
 		# placed under its title label)
 		if c is Label and (c as Label).clip_text and c.get_child_count() > 0:
@@ -259,6 +261,52 @@ static func _onNinePatchTexture(np: NinePatchRect) -> void:
 		np.remove_child(child)
 		child.queue_free()
 	fixTrimmedNinePatch(np)
+
+
+## ccui.LoadingBar fill drawn like Cocos. Not scale9 (every ccs bar): the texture stretched over the whole bar, cut at
+## the percent; scale9 (setScale9Enabled + setCapInsets: UIUtils.setLoadingBarCapInsets): a 9-slice as long as the
+## filled part, both ends kept. A TextureProgressBar with nine_patch_stretch squeezes the whole texture into the filled
+## part without margins (the streak bar came out thin and pointed) and cuts the end with them. Its own fill is hidden
+## (tint alpha 0); a child draws it, synced on every redraw of the bar (value, size, margins, a texture set later).
+static func fixLoadingBar(bar: TextureProgressBar) -> void:
+	var linear := bar.fill_mode in [TextureProgressBar.FILL_LEFT_TO_RIGHT, TextureProgressBar.FILL_RIGHT_TO_LEFT]
+	if not bar.nine_patch_stretch or not linear or bar.has_node(^"_fill"):
+		return
+	var clip := Control.new()
+	clip.name = "_fill"
+	clip.clip_contents = true
+	clip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var img := NinePatchRect.new()
+	img.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	img.self_modulate = bar.tint_progress  # the bar's fill tint goes to the child
+	bar.tint_progress = Color(bar.tint_progress, 0.0)
+	clip.add_child(img)
+	bar.add_child(clip)
+	bar.move_child(clip, 0)
+	bar.draw.connect(_syncLoadingBar.bind(bar, clip, img))
+	_syncLoadingBar(bar, clip, img)
+
+
+static func _syncLoadingBar(bar: TextureProgressBar, clip: Control, img: NinePatchRect) -> void:
+	if bar.tint_progress.a > 0:  # a tint set on the bar later goes to the child
+		img.self_modulate = bar.tint_progress
+		bar.set_deferred(&"tint_progress", Color(bar.tint_progress, 0.0))
+	img.texture = bar.texture_progress
+	img.patch_margin_left = bar.stretch_margin_left
+	img.patch_margin_right = bar.stretch_margin_right
+	img.patch_margin_top = bar.stretch_margin_top
+	img.patch_margin_bottom = bar.stretch_margin_bottom
+	var w := bar.size.x * clampf(bar.ratio, 0.0, 1.0)
+	var rtl := bar.fill_mode == TextureProgressBar.FILL_RIGHT_TO_LEFT
+	clip.position = Vector2(bar.size.x - w if rtl else 0.0, 0.0)
+	clip.size = Vector2(w, bar.size.y)
+	if bar.stretch_margin_left + bar.stretch_margin_right > 0:
+		# scale9: the slice is the filled length (at least its two ends, cut by the clip below that)
+		img.size = Vector2(maxf(w, bar.stretch_margin_left + bar.stretch_margin_right), bar.size.y)
+		img.position = Vector2(w - img.size.x if rtl else 0.0, 0.0)
+	else:
+		img.size = bar.size
+		img.position = Vector2(-clip.position.x, 0.0)
 
 
 func _collectLocalizedImage(c: Node) -> void:

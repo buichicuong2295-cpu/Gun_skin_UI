@@ -159,6 +159,7 @@ func _fillPanel(panel: Control, offer: Offer) -> void:
 		var c := i % 3
 		cells[i].position = center + Vector2((c - (inRow - 1) * 0.5) * 60, (r - (rows - 1) * 0.5) * 65)
 	_setBonusPercentage(box, offer.getBonusPercentage())
+	_setTokenBonus(box, offer)
 	var txtBuy: Label = panel.get_node("_btnBuy/_txtBuy")
 	var symbol := str(GC.MARKET.get("currencySymbol", Offer.getCurrencyCode()))
 	txtBuy.text = MeowUtils.formatNumber(offer.getPrice(), 9, true) + " " + symbol  # pack.getPriceText()
@@ -181,6 +182,53 @@ func _addMainItem(box: Control, item: Offer.Item) -> void:
 	text.set_meta(&"itemId", itemId)
 	text.set_meta(&"originalAmount", item.getAmount())
 	text.set_meta(&"isPercent", item.getType() == OfferConstant.ITEM_TYPE.PERCENT)
+
+
+## setTokenBonus(panelOffer): the gold / gems of the pack a buy pays (as _onBuy) and the event tokens of its price, by
+## its channel's token rate, in the panel's _imgTokenBanner: 4 per row, cells fitting a quarter of its width / half its
+## height, centred at (0.5, 0.45)
+func _setTokenBonus(box: Control, offer: Offer) -> void:
+	var banner := box.get_node_or_null("_imgTokenBanner") as Control
+	if banner == null:
+		return
+	for c in banner.get_children():
+		if c is ItemCell:
+			c.queue_free()
+	var main := offer.getMainItem()
+	var shopType: int = main.getID() if main and main.getID() == ShopConstant.SHOP_TYPE.SHOP_DIAMOND else ShopConstant.SHOP_TYPE.SHOP_GOLD
+	var pack := ShopModule.getInstance().getMinPackForPrice(shopType, offer.getPrice())
+	var tokens: Array = []
+	if pack:
+		var v := pack.getValue()
+		tokens.append({"id": int(v["itemId"]), "amount": float(v["amount"])})
+		tokens.append_array(Event15Utils.getListTokenEvent(pack.price, pack.channel))
+	else:
+		tokens.append_array(Event15Utils.getListTokenEvent(offer.getPrice()))
+	var rate := ShopModuleData.getInstance().getTokenRate(pack.channel) if pack else 1.0
+	var M := Event15Utils.GIFT_BUNDLE_MARKER_ID
+	var ignore := OfferLayer.IGNORE_NERF_TOKEN + [M.OFFER_1ST, M.EVENT25_MILESTONE]
+	const MAX_COL := 4
+	var cellSize := minf(banner.size.x * 0.92 / MAX_COL, banner.size.y * 0.92 / 2)
+	var cells: Array = []
+	for token: Dictionary in tokens:
+		var id := int(token["id"])
+		var amount: float = token["amount"] if ignore.has(id) else token["amount"] * rate
+		var cell := ItemCell.create()
+		if token.has("icon"):
+			cell.setIcon(token["icon"], 0.5, int(token.get("extraId", 0)))
+		else:
+			cell.setID(id)
+		cell.setAmount(ceilf(amount))
+		banner.add_child(cell)
+		cell.setItemSize(Vector2(cellSize, cellSize))
+		Event15Utils.attachBundleOverlayIcon(cell, token)
+		var img := cell.getImgItem()
+		img.mouse_filter = Control.MOUSE_FILTER_STOP
+		img.gui_input.connect(func(e: InputEvent):
+			if e is InputEventMouseButton and e.pressed:
+				_hintDelegate.showItemHintAtNode(id, 5, img, 30))
+		cells.append(cell)
+	EventUiUtils.layoutGrid(cells, Vector2(banner.size.x * 0.5, banner.size.y * 0.45), cellSize + 8, cellSize + 10, MAX_COL)
 
 
 func _setBonusPercentage(box: Control, percent: int) -> void:

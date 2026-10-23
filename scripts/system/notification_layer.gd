@@ -175,6 +175,7 @@ func _showItem(item: NotificationItem) -> void:
 	if not is_instance_valid(item):
 		return
 	item.visible = true
+	item.fixMessageSize()
 	_isShowingItem = true
 	_listItems.push_front(item)
 	_trimListNotify()
@@ -295,6 +296,12 @@ func notifyBot(message: String) -> void:
 	t.parallel().tween_property(_botItem, "scale", Vector2.ONE * 1.1, 0.2)
 
 
+## notifyBotWithHtmlText(message): notifyBot with the message as an HtmlText (<font color=...> tags)
+func notifyBotWithHtmlText(message: String = "") -> void:
+	notifyBot(message)
+	_botItem.enableUseCustomHtmlText()
+
+
 func _addBotItem() -> void:
 	_botItem = NotificationItem.new("system_toast_bg.png")
 	_botItem.name = "_botItem"
@@ -383,6 +390,17 @@ func notifyWithOneImage(message: String, imageName: String, borderName: String =
 	return item
 
 
+## a JS number in a string: 5.0 -> "5" (the packets read amounts as doubles)
+static func _numStr(n) -> String:
+	if n is float and is_equal_approx(n, roundf(n)):
+		return str(int(n))
+	return str(n)
+
+
+static func _inTutorial() -> bool:
+	return TutorialData.getInstance().inTutorial()
+
+
 func notifyJoinRoom(userName: String, avatar: String) -> void:
 	var message := Localization.text("notice_user_join_room").replace("@name@", MeowUtils.sortenString(userName, 12))
 	notifyWithOneAvatar(message, avatar)
@@ -395,14 +413,14 @@ func notifyLeaveRoom(userName: String, avatar: String) -> void:
 
 func notifyFriendSendMeGift(userName: String, avatar: String, giftName: String, numGift) -> void:
 	var message := Localization.text("txt_friend_send_you_gift").replace("@name@", MeowUtils.sortenString(userName, 12)) \
-		.replace("@num@", str(numGift)).replace("@gift@", giftName)
+		.replace("@num@", _numStr(numGift)).replace("@gift@", giftName)
 	notifyWithOneAvatar(message, avatar)
 
 
 func notifyFriendSendFriendGift(fromAvatar: String, fromName: String, toName: String, giftName: String, numGift) -> void:
 	var message := Localization.text("txt_friend_send_friend_gift") \
 		.replace("@fromName@", MeowUtils.sortenString(fromName, 12)).replace("@toName@", MeowUtils.sortenString(toName, 12)) \
-		.replace("@numGift@", str(numGift)).replace("@giftName@", giftName)
+		.replace("@numGift@", _numStr(numGift)).replace("@giftName@", giftName)
 	notifyWithOneAvatar(message, fromAvatar)
 
 
@@ -449,7 +467,7 @@ func notifyItemCollected(itemID: int, itemAmount: float) -> void:
 
 ## notifyAchievementComplete(achievement): its finished description with its sprite
 func notifyAchievementComplete(achievementItem) -> void:
-	if achievementItem == null:
+	if _inTutorial() or achievementItem == null:
 		return
 	var message := Localization.text("txt_room_notify_achievement_complete") \
 		.replace("@achievement@", achievementItem.getFinishedDescription())
@@ -457,13 +475,44 @@ func notifyAchievementComplete(achievementItem) -> void:
 	notifyWithOneSprite(message, sprite)
 
 
-## notifyQuestComplete(quest): "room_notify_quest_complete" with the quest's sprite (font 23, 22 when too long)
+## notifyQuestComplete(quest): "room_notify_quest_complete" with the quest's sprite (Quest.getSprite: the icon on
+## quest_n_icon_base.png); font 23 (MM / BR / SA 20, IN / RU 18), one less when the description is too long
 func notifyQuestComplete(questObject) -> void:
-	if questObject == null:
+	if _inTutorial() or questObject == null:
 		return
 	var message := Localization.text("room_notify_quest_complete").replace("@quest@", questObject.getDescription())
 	var tooLong: bool = questObject.isTooLongDescription() if questObject.has_method("isTooLongDescription") else false
-	notifyWithOneSprite(message, questObject.getSprite(), 22 if tooLong else 23)
+	var fontSize := 23
+	var lang := GC.DEFAULT_LANGUAGE
+	if lang == LangsConfig.MM or lang == LangsConfig.BR or lang == LangsConfig.SA:
+		fontSize = 20
+	elif lang == LangsConfig.IN or lang == LangsConfig.RU:
+		fontSize = 18
+	notifyWithOneSprite(message, questObject.getSprite(), fontSize - 1 if tooLong else fontSize)
+
+
+## notifyEventActionAccumulateComplete(index, num, eventNameKey): "<event>: <action with the amount>" (rich text,
+## font 19) with the action's icon (EventActionUtils.getSpriteNotify); Event23 / Event24 quest progress
+func notifyEventActionAccumulateComplete(index: int, num: float, eventNameKey: String = "") -> void:
+	if _inTutorial():
+		return
+	if eventNameKey == "":
+		eventNameKey = "TXT_EVENT13"
+	notifyWithOneSpriteAndRichText(EventActionUtils.getAccumulateMessage(index, num, eventNameKey),
+		EventActionUtils.getSpriteNotify(index), 19)
+
+
+## notifyStreakComplete(questInfo, currentStreak): a StreakNotifyItemWidget (the streak quest done + the streak
+## count) alone, the item sized to it, no card background
+func notifyStreakComplete(questInfo, currentStreak: int) -> void:
+	if _inTutorial() or questInfo == null:
+		return
+	var widget := StreakNotifyItemWidget.create()
+	widget.setInfo(questInfo, currentStreak)
+	var item := addNotifyWithWidget(widget)
+	item.setContentSize(widget.getContentSize())
+	widget.position = (item.size - widget.size) * 0.5  # UIUtils.alignCenter (anchor 0.5)
+	item.hideImgBg()
 
 
 ## TEXT_CONSTANT.RICH_TEXT.TXT_PERSONAL_RECORD_COMPLETE

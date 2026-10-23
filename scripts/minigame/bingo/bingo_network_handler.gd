@@ -1,6 +1,5 @@
 ## BingoNetworkHandler — ported from src/game/mini-game/menu/bingo/network/BingoNetworkHandler.js
 ## (+ BingoNetworkProtocol.js as inner packet classes). Packets BINGO_* (MINIGAME5).
-## TODO(GĐ4): notification layer (join / leave / gift toasts)
 ## TODO(GĐ2): fr.tracker.logDebugObj in _checkAndLogNoWinner (push_warning here)
 class_name BingoNetworkHandler
 extends RootNetworkHandler
@@ -145,6 +144,8 @@ func onBingoBetResponse(response: BingoBetResponse) -> void:
 func onBingoGiftResponse(response: BingoGiftResponse) -> void:
 	var manager := BingoManager.getInstance()
 	var data := BingoData.getInstance()
+	var giftName := str(BingoConstant.MODE)  # the JS passes BingoConstant.MODE (1) as the gift name
+	var numGift = response.amount
 	match response.resultCode:
 		1:
 			var layer := _scene()
@@ -157,11 +158,20 @@ func onBingoGiftResponse(response: BingoGiftResponse) -> void:
 					layer.doActionUserSendRing(response.toUserId)
 			elif data.isMe(response.toUserId):
 				manager._updateGold(response.toGold)
-				if data.getPlayer(response.fromUserId) and layer:  # TODO(GĐ4): notifyFriendSendMeGift
-					layer.doActionUserTakeRing(response.fromUserId)
+				var player := data.getPlayer(response.fromUserId)
+				if player:
+					NotificationLayer.getInstance().notifyFriendSendMeGift(player.getDisplayName(), player.getAvatar(),
+						giftName, numGift)
+					if layer:
+						layer.doActionUserTakeRing(response.fromUserId)
 			else:
-				if data.getPlayer(response.fromUserId) and data.getPlayer(response.toUserId) and layer:  # TODO(GĐ4): notify
-					layer.doActionPlayerSendRing(response.fromUserId, response.toUserId)
+				var fromPlayer := data.getPlayer(response.fromUserId)
+				var toPlayer := data.getPlayer(response.toUserId)
+				if fromPlayer and toPlayer:
+					NotificationLayer.getInstance().notifyFriendSendFriendGift(fromPlayer.getAvatar(), fromPlayer.getDisplayName(),
+						toPlayer.getDisplayName(), giftName, numGift)
+					if layer:
+						layer.doActionPlayerSendRing(response.fromUserId, response.toUserId)
 			LobbyModule.getInstance().sendUpdateInventory()
 		-1:
 			if data.isMe(response.fromUserId):

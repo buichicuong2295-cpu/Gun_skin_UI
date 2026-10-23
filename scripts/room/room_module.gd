@@ -977,12 +977,17 @@ func cmdReceiveIngameUseItem(cmd: RoomPackets.CmdReceiveIngameUseItem) -> void:
 				var str_ := Localization.text("notice_limit_item")
 				if cmd.itemId == ID.FREEZE or cmd.itemId == ID.DEFROST:
 					var config := ItemsManager.getInstance().getItemConfig(cmd.itemId)
-					str_ = Localization.text("txt_limit_item_membership") 						.replace("{2}", config.getName() if config else "") 						.replace("{1}", str(int(MemberShipData.getInstance().getCurrentBenefitBuff2(ProtoEnum.membership.CardBenefit.Freeze))))
+					var buff := str(int(MemberShipData.getInstance().getCurrentBenefitBuff2(ProtoEnum.membership.CardBenefit.Freeze)))
+					str_ = Localization.text("txt_limit_item_membership") \
+						.replace("{2}", "<font color=#FCCE00> " + (config.getName() if config else "") + "</font>") \
+						.replace("{1}", "<font color=#FCCE00> " + buff + "</font>")
+					NotificationLayer.getInstance().notifyBotWithHtmlText(str_)  # SystemModule.notifyBotWithHtmlText
 				elif cmd.itemId == ID.SUMMON_BOSS:  # per day limit, the Event16 theme's fish
 					str_ = Localization.text("notice_limit_summon_boss").replace("@num@", str(EffectSummonBoss.getLimitPerDay())) 						.replace("@fishName@", Event16Manager.getInstance().getConfig().getFishName()) 						.replace("@item@", Localization.text("item_%d_name" % cmd.itemId))
 				else:
 					str_ = str_.replace("@item@", Localization.text("item_%d_name" % cmd.itemId))
-				NotificationLayer.getInstance().notifyBot(str_)
+				if cmd.itemId != ID.FREEZE and cmd.itemId != ID.DEFROST:
+					NotificationLayer.getInstance().notifyBot(str_)
 		R.FAIL_BLOCKED:
 			if isMe:
 				NotificationLayer.getInstance().notifyBot(Localization.text("txt_not_use_item_ingame"))

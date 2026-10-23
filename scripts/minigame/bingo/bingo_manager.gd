@@ -1,8 +1,7 @@
 ## BingoManager — ported from src/game/mini-game/menu/bingo/BingoManager.js
 ## Game flow of Bingo between BingoNetworkHandler and BingoScene: user info, bets (auto bet), join / leave queues
 ## while a result plays, chat, the resume-in-the-middle-of-a-result timing, x2 exp item.
-## TODO(GĐ4): InviteFriendToBoardModule (called to a freemode room: subscribeOnAnswerAccept / joinRoom),
-## notification layer (join / leave toasts)
+## TODO(GĐ4): InviteFriendToBoardModule (called to a freemode room: subscribeOnAnswerAccept / joinRoom)
 ## TODO(GĐ6): ResourceDownloader group BINGO
 class_name BingoManager
 extends RefCounted
@@ -112,7 +111,7 @@ func _onPlayerJoinRoom(playerData: BingoData.Player) -> void:
 	if _scene():
 		_scene().updateListPlayers(_data.listPlayers)
 	playerSayHi(playerData.userId)
-	# TODO(GĐ4): notifyLayer.notifyJoinRoom(name, avatar)
+	NotificationLayer.getInstance().notifyJoinRoom(playerData.getDisplayName(), playerData.getAvatar())
 
 
 func _onUserBet() -> void:
@@ -199,7 +198,8 @@ func onPlayerLeaveRoom(playerId: int) -> void:
 			_pushQueuePlayerLeave(playerId)
 			return
 	layer.onPlayerLeaveRoom(playerId)
-	# TODO(GĐ4): notifyLayer.notifyLeaveRoom(name, avatar)
+	if playerData:
+		NotificationLayer.getInstance().notifyLeaveRoom(playerData.getDisplayName(), playerData.getAvatar())
 	_data.onPlayerLeaveRoom(playerId)
 	layer.updateListPlayers(_data.listPlayers)
 	var menu := layer.getInteractMenu()

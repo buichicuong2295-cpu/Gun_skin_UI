@@ -67,6 +67,9 @@ var _touchEnabled := false
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	syncAllChild(Ccs.MenuLayer)
+	# iPhone notch / home indicator: the top bar and the bottom menu move out of them (the background stays full screen)
+	SafeArea.applyTop(ui("_layoutTop"))
+	SafeArea.applyBottom(ui("_layoutBot"))
 	name = "LobbyLayer"
 	_localize()
 	LobbyModule.getInstance().addDelegate(self)

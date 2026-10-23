@@ -9,6 +9,12 @@ extends BaseNode
 
 const CCS := "res://scenes/ccs/game/freemode/interact/InteractPopup.tscn"
 const MAX_USERS := 4
+## the player name size of the plain ranks (MemberShipNameEffect makes it bigger for the ranks with a name effect)
+const NAME_FONT_SIZE := 26
+## the ranks with a spine icon (Icon_TL_CB) on the frame; offsetTop: from the frame top to the centre of the static
+## icon on frame_member_ship_N.png
+const MEMBER_SHIP_SPINE := {MemberShipConstants.MEMBER_ID.THAN_LONG: {"anim": "ThanLong", "offsetTop": 84},
+	MemberShipConstants.MEMBER_ID.CON_BANG: {"anim": "ConBang", "offsetTop": 80}}
 
 var _layoutRoot: Control
 var _imgAvatar: Control
@@ -33,6 +39,9 @@ var _currentUserInfo = null  # the room user dict
 var _itemRow: InteractItemRow
 var _profileTab: InteractProfileTab
 var _bgr: ColorRect
+var _layoutName: Control
+var _memberShipSpine: SpineSprite = null  # made lazily (most users have no such rank), hidden for other ranks
+var _memberShipSpineAnim := ""
 
 
 func _init() -> void:
@@ -55,6 +64,7 @@ func _init() -> void:
 	(ui("_imgPopup") as Control).mouse_filter = Control.MOUSE_FILTER_STOP  # the frame overhangs _layoutRoot
 	_imgAvatar = ui("_imgAvatar")
 	_txtUserName = ui("_txtUserName")
+	_layoutName = ui("_layoutName")
 	_txtUserLevel = ui("_txtUserLevel")
 	_txtGold = ui("_txtGold")
 	_imgFlag = ui("_imgFlag")
@@ -232,23 +242,69 @@ func _updateAvatar(info: Dictionary) -> void:
 	_avatar.adaptWithSize(_imgAvatar.size.x, _imgAvatar.size.y)
 	CCZOrder.addChild(_imgAvatar, _avatar, 1)
 	_txtUserName.text = LobbyLayer.getDisplayName(info)
-	_txtUserName.set_meta(&"_defaultFontSize", 26)  # setFontSize(26), the size fitTextWidth starts from
+	# the ranks with a name effect get a step bigger name (8f25c3401b); the size fitTextWidth starts from too
+	# (formatName shrinks it from there to 200 px, a long name doesn't run into the add friend button)
+	MemberShipNameEffect.clearFromText(_txtUserName)
+	var fontSize := MemberShipNameEffect.getFontSize(NAME_FONT_SIZE, info.get("memberShipLevel", 0))
+	_txtUserName.set_meta(&"_defaultFontSize", fontSize)
+	Utility._settings(_txtUserName).font_size = fontSize
 	MeowUtils.formatName(_txtUserName, 200)
 	_txtUserLevel.text = "Lv. " + str(info.get("level", 0))
 
 
-## the membership frame over the popup, higher for the higher cards
+## the membership frame over the popup, higher for the higher cards; Con Bang (7) at y 328 and the name block 6
+## lower (413244d059); the spine icon of Than Long / Con Bang over the frame's static icon (741a0a936d)
 func showMemberShip(level: int) -> void:
 	_imgFrameMemberShip.visible = level > 0
-	if level <= 0:
+	var layoutRootHeight := _layoutRoot.size.y
+	var layoutNameY := layoutRootHeight
+	if level > 0:
+		Utility.reloadImageTexture(_imgFrameMemberShip, "frame_member_ship_%d.png" % level)
+		match level:
+			1: UIUtils.setCocosY(_imgFrameMemberShip, layoutRootHeight * 0.54)
+			2: UIUtils.setCocosY(_imgFrameMemberShip, layoutRootHeight * 0.55)
+			3: UIUtils.setCocosY(_imgFrameMemberShip, layoutRootHeight * 0.56)
+			4, 5, 6: UIUtils.setCocosY(_imgFrameMemberShip, layoutRootHeight * 0.57)
+			7:
+				UIUtils.setCocosY(_imgFrameMemberShip, 328)
+				layoutNameY = layoutRootHeight - 6
+	UIUtils.setCocosY(_layoutName, layoutNameY)
+	_updateMemberShipSpine(level)
+	# the name effect of the rank (as the broadcast bar's), AFTER _updateAvatar: on the name's final text + size
+	MemberShipNameEffect.applyToText(_txtUserName, level)
+
+
+## _updateMemberShipSpine(level): the Than Long / Con Bang spine icon over the static one at the frame top, a
+## child of the frame (it follows the frame's y), made lazily; other ranks only hide it (no new one back and forth)
+func _updateMemberShipSpine(level: int) -> void:
+	var config: Dictionary = MEMBER_SHIP_SPINE.get(level, {})
+	if config.is_empty():
+		if is_instance_valid(_memberShipSpine):
+			_memberShipSpine.visible = false
 		return
-	Utility.reloadImageTexture(_imgFrameMemberShip, "frame_member_ship_%d.png" % level)
-	var p := 0.57
-	match level:
-		1: p = 0.54
-		2: p = 0.55
-		3: p = 0.56
-	UIUtils.setCocosY(_imgFrameMemberShip, _layoutRoot.size.y * p)
+	if not is_instance_valid(_memberShipSpine):
+		var spine := SpineUtils.createFromAtlas(Res.spine_member_ship_icon_atlas)
+		if spine == null:
+			return
+		spine.name = "_memberShipSpine"
+		spine.scale = Vector2.ONE * 0.72
+		MemberShipUtils.setIconSpineBg(spine, true)
+		CCZOrder.addChild(_imgFrameMemberShip, spine, 1)
+		_memberShipSpine = spine
+		_memberShipSpineAnim = ""
+	# the texture load above resized the frame to the rank's picture
+	_memberShipSpine.visible = true
+	_memberShipSpine.position = Vector2(_imgFrameMemberShip.size.x * 0.5, float(config["offsetTop"]))
+	if _memberShipSpineAnim != config["anim"]:
+		_memberShipSpine.get_animation_state().set_animation(config["anim"], true, 0)
+		_memberShipSpine.update_skeleton(0)
+		var sk := _memberShipSpine.get_skeleton()
+		MemberShipUtils.applyIconSpineEffect(_memberShipSpine, config["anim"], sk.get_bounds() if sk else Rect2())
+		_memberShipSpineAnim = config["anim"]
+
+
+func getMemberShipSpine() -> SpineSprite:
+	return _memberShipSpine if is_instance_valid(_memberShipSpine) and _memberShipSpine.visible else null
 
 
 func _onBtnAddFriendClicked() -> void:
@@ -285,7 +341,7 @@ func show_(info: Dictionary) -> void:
 	if get_parent():
 		get_parent().remove_child(self)
 	room.add_child(self)
-	z_index = 200
+	z_index = RoomScene.layerZ(200)  # getCurrScreen().addChild(this, 200): a RoomLayer child
 	# the item row is laid out once the panel anchors are resolved (in the tree)
 	_itemRow.position = _pnlInteractItems.size * 0.5
 	_itemRow.layoutInWidth(_pnlInteractItems.size.x)
@@ -302,7 +358,8 @@ func hide_() -> void:
 			get_parent().remove_child(self)
 		_layoutRoot.modulate.a = 1
 		_layoutRoot.scale = Vector2.ONE
-		_currentUserInfo = null)
+		_currentUserInfo = null
+		MemberShipNameEffect.clearFromText(_txtUserName))  # the popup is kept: the next setInfo applies it again
 
 
 func isShowing() -> bool:
@@ -399,6 +456,7 @@ class InteractItemRow extends Control:
 	const MARGIN_X := 20.0
 	const HIDDEN := [ItemConstants.ITEM_ID.BRICK]
 	var _items: Array = []
+	var _layoutWidth := 0.0
 
 	func _init() -> void:
 		name = "_itemRow"
@@ -409,11 +467,17 @@ class InteractItemRow extends Control:
 				continue
 			var item := InteractItem.new()
 			item.initItem(id, float(it.get("prizeByChannel", 0)))
+			item.setOnAvailabilityChanged(_relayout)
 			add_child(item)
 			_items.append(item)
 
+	## layoutInWidth(width): the available items (an event item without amount is hidden, 2c42d1ea82) in one row
 	func layoutInWidth(width: float) -> void:
-		var n := _items.size()
+		_layoutWidth = width
+		var items := _items.filter(func(item):
+			item.visible = item.isAvailable()
+			return item.visible)
+		var n := items.size()
 		if n <= 0:
 			return
 		width -= MARGIN_X * 2
@@ -422,8 +486,12 @@ class InteractItemRow extends Control:
 		var step := (InteractItem.SIZE.x + SPACING) * s
 		var bx := -step * (n - 1) * 0.5
 		for i in n:
-			_items[i].setBaseScale(s)
-			_items[i].position = Vector2(bx + step * i, 0)
+			items[i].setBaseScale(s)
+			items[i].position = Vector2(bx + step * i, 0)
+
+	func _relayout() -> void:
+		if _layoutWidth > 0:
+			layoutInWidth(_layoutWidth)
 
 	func getItems() -> Array: return _items
 
@@ -498,7 +566,10 @@ class InteractItem extends BaseNode:
 			showItemQuantity(true)
 			updateQuantity(_quantity)
 
+	var _onAvailabilityChanged: Callable
+
 	func updateQuantity(q: int) -> void:
+		var wasAvailable := isAvailable()
 		_quantity = maxi(q, 0)
 		var lb: Label = ui("_txtQuantity")
 		if itemId == ItemConstants.ITEM_ID.ROSE:
@@ -507,6 +578,16 @@ class InteractItem extends BaseNode:
 		else:
 			lb.text = "x%d" % _quantity
 			showItemQuantity(_quantity > 0)
+		if wasAvailable != isAvailable() and _onAvailabilityChanged.is_valid():
+			_onAvailabilityChanged.call()
+
+	## isAvailable: an event item (lucky money...) is sent only from the bag — none: its slot is hidden instead of
+	## showing "not yet available"
+	func isAvailable() -> bool:
+		return not (_isEventItem() and _quantity <= 0)
+
+	func setOnAvailabilityChanged(callback: Callable) -> void:
+		_onAvailabilityChanged = callback
 
 	func getQuantity() -> int: return _quantity
 

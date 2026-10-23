@@ -1,14 +1,15 @@
-[gd_scene load_steps=20 format=3]
+[gd_scene load_steps=21 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/common_small_gold.png.tres" id="154"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_online.png.tres" id="1981"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/gui_icon_leader.png.tres" id="1982"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild_member_milestone.png.tres" id="2007"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/gui_icon_stt.png.tres" id="2008"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_offline.png.tres" id="2009"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-0/guild_contribute_point_small.png.tres" id="2011"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_online.png.tres" id="1974"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/gui_icon_leader.png.tres" id="1975"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild_member_milestone.png.tres" id="2002"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/gui_icon_stt.png.tres" id="2003"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_offline.png.tres" id="2004"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-info/frame_diemconghien_2.png.tres" id="2005"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/guild_contribute_point_small.png.tres" id="2006"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -61,6 +62,8 @@ offset_right = 0
 
 offset_bottom = 0
 
+mouse_filter = 2
+
 [node name="_pnl" type="Panel" parent="."]
 anchor_left = 0
 anchor_right = 0
@@ -84,7 +87,11 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(271.99, 45.235)
-texture = ExtResource("2007")
+texture = ExtResource("2002")
+patch_margin_left = 204
+patch_margin_right = 204
+patch_margin_top = 27
+patch_margin_bottom = 27
 mouse_filter = 2
 
 [node name="_imgNumberBox" type="TextureRect" parent="_pnl"]
@@ -97,7 +104,7 @@ offset_right = 41.7
 offset_top = -15.5
 offset_bottom = 15.5
 pivot_offset = Vector2(13.5, 15.5)
-texture = ExtResource("2008")
+texture = ExtResource("2003")
 expand_mode = 1
 mouse_filter = 2
 
@@ -129,7 +136,7 @@ offset_right = 17.5
 offset_top = -16
 offset_bottom = 16
 pivot_offset = Vector2(17.5, 16.0)
-texture = ExtResource("1982")
+texture = ExtResource("1975")
 expand_mode = 1
 mouse_filter = 2
 visible = false
@@ -159,6 +166,7 @@ offset_bottom = 18
 pivot_offset = Vector2(0.0, 18.0)
 theme_override_styles/panel = SubResource("StyleBoxFlat_3")
 mouse_filter = 2
+metadata/user_data = "flex:row|flex-start|center|gap:10"
 
 [node name="_txtMemberName" type="Label" parent="_pnl/_layoutName"]
 anchor_left = 0
@@ -170,11 +178,13 @@ offset_right = 147
 offset_top = -16.5
 offset_bottom = 16.5
 pivot_offset = Vector2(0.0, 16.5)
+metadata/ck_text = true
 vertical_alignment = 1
 grow_horizontal = 1
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_4")
 mouse_filter = 2
+metadata/user_data = "EmptyString"
 
 [node name="_txtPosition" type="Label" parent="_pnl/_layoutName"]
 anchor_left = 0.7386
@@ -186,11 +196,13 @@ offset_right = 91
 offset_top = -18
 offset_bottom = 18
 pivot_offset = Vector2(0.0, 18.0)
+metadata/ck_text = true
 vertical_alignment = 1
 grow_horizontal = 1
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_5")
 mouse_filter = 2
+metadata/user_data = "EmptyString"
 
 [node name="_nodeOnlineState" type="Control" parent="_pnl"]
 anchor_left = 0.7475
@@ -213,7 +225,7 @@ offset_right = 20
 offset_top = -11
 offset_bottom = 11
 pivot_offset = Vector2(0.0, 11.0)
-texture = ExtResource("1981")
+texture = ExtResource("1974")
 expand_mode = 1
 mouse_filter = 2
 visible = false
@@ -228,6 +240,9 @@ offset_right = 112.56
 offset_top = -24.34
 offset_bottom = 24.34
 pivot_offset = Vector2(0.0, 24.34)
+metadata/ck_text = true
+metadata/ck_fit = "multiple"
+metadata/ck_custom_size = true
 vertical_alignment = 1
 clip_text = true
 autowrap_mode = 3
@@ -235,6 +250,7 @@ grow_horizontal = 1
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_6")
 mouse_filter = 2
+metadata/user_data = "fitMultipleLine, EmptyString"
 
 [node name="_imgOffline" type="TextureRect" parent="_pnl/_nodeOnlineState"]
 anchor_left = 0
@@ -246,7 +262,7 @@ offset_right = 20
 offset_top = -11
 offset_bottom = 11
 pivot_offset = Vector2(0.0, 11.0)
-texture = ExtResource("2009")
+texture = ExtResource("2004")
 expand_mode = 1
 mouse_filter = 2
 
@@ -260,6 +276,9 @@ offset_right = 112.56
 offset_top = -24.34
 offset_bottom = 24.34
 pivot_offset = Vector2(0.0, 24.34)
+metadata/ck_text = true
+metadata/ck_fit = "multiple"
+metadata/ck_custom_size = true
 vertical_alignment = 1
 clip_text = true
 autowrap_mode = 3
@@ -267,6 +286,7 @@ grow_horizontal = 1
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_7")
 mouse_filter = 2
+metadata/user_data = "fitMultipleLine, EmptyString"
 
 [node name="_nodeGold" type="Control" parent="_pnl"]
 anchor_left = 0
@@ -335,7 +355,11 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(68.24605, 15.5)
-self_modulate = Color(1, 1, 1, 0)
+texture = ExtResource("2005")
+patch_margin_left = 13
+patch_margin_right = 13
+patch_margin_top = 10
+patch_margin_bottom = 10
 mouse_filter = 2
 
 [node name="_txtContributePoint" type="Label" parent="_pnl/_layoutContributePoint"]
@@ -348,6 +372,9 @@ offset_right = 0
 offset_top = -15.5
 offset_bottom = 15.5
 pivot_offset = Vector2(95.3464, 15.5)
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 2
 vertical_alignment = 1
 clip_text = true
@@ -355,6 +382,7 @@ grow_horizontal = 0
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_10")
 mouse_filter = 2
+metadata/user_data = "fitSingleLine,EmptyString"
 
 [node name="_imgContributePoint" type="TextureRect" parent="_pnl/_layoutContributePoint"]
 anchor_left = 0.1095
@@ -366,6 +394,6 @@ offset_right = 20
 offset_top = -21
 offset_bottom = 21
 pivot_offset = Vector2(20.0, 21.0)
-texture = ExtResource("2011")
+texture = ExtResource("2006")
 expand_mode = 1
 mouse_filter = 2

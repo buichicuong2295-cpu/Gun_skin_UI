@@ -11,6 +11,8 @@ extends RefCounted
 const DEFAULT_CHAT_ID := "-1001956264999/7359"  # iCa Jenkins Notifier, topic Log
 const IID := ItemConstants.ITEM_ID
 const CAT := ItemConstants.CATEGORY
+## the amount paid for 1 membership point (Xu hội viên)
+const MEM_POINT_RATE := 2000
 
 static var _instance: CheatModule = null
 
@@ -82,6 +84,11 @@ func addGem(value: float) -> void:
 	sendCmd("ticket;" + _numStr(value))
 
 
+## Add member ship point (Xu hội viên)
+func addMemPoint(value: float) -> void:
+	sendCmd("addmempoint;" + _numStr(value))
+
+
 func setMedal(value: float) -> void:
 	var number := maxf(value, 0)
 	sendCmd("ADD_MEDAL;" + _numStr(number - _myInfo("medal")))
@@ -147,7 +154,7 @@ func connectServer(ip: String, port: int) -> void:
 
 func _reconnect() -> void:
 	Net.disconnectServer()
-	LoginManager.loginWithID(UserData.currentUserId)
+	LoginManager.getInstance().connectAndLogin()  # the same session (ID or social)
 
 
 func changeCountry(languageType: int) -> void:
@@ -254,10 +261,7 @@ func convertTokenIdToString(tokenId: int) -> String:
 	match tokenId:
 		IID.EVT03_TOKEN: return "e03Token"
 		IID.EVT04_TOKEN: return "e04Token"
-		IID.EVT06_TOKEN: return "e06Token"
-		IID.EVT07_TOKEN: return "e07Token"
 		IID.EVENT14_TOKEN: return "evt14Token"
-		IID.EVENT20_GIFT_TICKET: return "evt20Token"
 		IID.EVENT_27_TOKEN: return "e27Token"
 		IID.EVENT_28_TOKEN: return "e28Token"
 		IID.EVENT_30_TOKEN: return "e30Token"

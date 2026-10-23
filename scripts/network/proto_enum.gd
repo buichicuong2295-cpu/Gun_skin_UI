@@ -1,4 +1,4 @@
-## ProtoEnum — GENERATED from client_master tools/protocol @ 093e7a9f (.proto enums). Do not edit.
+## ProtoEnum — GENERATED from client_master tools/protocol @ 34c8a2d5 (.proto enums). Do not edit.
 ## Usage mirrors JS: Protobuf.endless_boss.BulletType.X -> ProtoEnum.endless_boss.BulletType.X
 ## Regenerate: node tools/pipeline/gen_proto_schema.js
 class_name ProtoEnum
@@ -329,6 +329,24 @@ class event36:
 	}
 
 
+class event37:
+	enum TurnType {
+		ONCE = 0,
+		ALL = 1,
+	}
+	enum Event37ResultCode {
+		EVENT37_RESULT_UNSPECIFIED = 0,
+		EVENT37_RESULT_SUCCESS = 1,
+		EVENT37_RESULT_FAIL_CLOSE = 2,
+		EVENT37_RESULT_FAIL_OUT_TOKEN = 3,
+		EVENT37_RESULT_FAIL_END_JOURNEY = 4,
+		EVENT37_RESULT_FAIL_NOT_END = 5,
+		EVENT37_RESULT_FAIL_INVALID_OPTION = 6,
+		EVENT37_RESULT_FAIL_GRAND_RECEIVED = 7,
+		EVENT37_RESULT_FAIL_UNKNOWN = 8,
+	}
+
+
 class gift_voucher:
 	enum VoucherType {
 		Luxury = 0,
@@ -511,6 +529,11 @@ class popup:
 		VIP = 9,
 		OFFER_OTHERS = 100,
 	}
+	enum LobbyPopupID {
+		LOBBY_PIGGY_BANK = 0,
+		LOBBY_OFFER = 1,
+		LOBBY_VIP = 2,
+	}
 
 
 class prophecy:
@@ -548,6 +571,7 @@ class ranking:
 		EndlessBossPower = 3,
 		EndlessBossMemberShip = 4,
 		Guild = 5,
+		Royal = 6,
 	}
 
 

@@ -129,15 +129,8 @@ func _setScaleItem(itemId: int) -> void:
 	Utility.reloadImageTexture(_imgBgr, "room_item_slot.png")
 	var s := 1.0
 	match itemId:
-		20402, 20403, 20404, 20405, 20406, 20407, 20408, 20409, \
-		20502, 20503, 20504, 20505, 20506, 20507, 20508, 20509, 205010, 205011, IID.EVT07_TOKEN:
-			s = 0.5
 		IID.CC_MAGIC_CARD:
 			s = 0.7
-		IID.EVENT20_GIFT_TICKET:
-			s = 0.75
-		IID.EVENT12_PASS:
-			s = 0.85
 		IID.EVENT_24_TICKET, IID.BLIND_BOX_GUN_SKIN_FRAGMENT:
 			s = 0.5
 		IID.NARUTO_WINGS:
@@ -226,18 +219,16 @@ func setAlignVerticalCenter() -> void:
 			s = 0.5
 		IID.EVT03_TOKEN:
 			s = 0.7
-		IID.EVT04_TOKEN, IID.EVT06_TOKEN, IID.EVENT08_TOKEN:
+		IID.EVT04_TOKEN:
 			s = 0.6
 		IID.EVENT14_TOKEN:
 			s = 0.5
-		IID.EVT07_TOKEN:
-			s = 0.55
 		IID.EVENT_21_TOKEN:
 			UIUtils.setCocosY(_imgItem, _amountCocosY() - 8)
 			s = 0.8
 		IID.EVENT_22_TOKEN, IID.EVENT16_FRUIT_BASKET:
 			s = 0.5
-		IID.MEMBER_SHIP_TOKEN:
+		IID.MEMBER_SHIP_TOKEN, IID.EVENT_36_TOKEN:
 			s = 1
 		IID.EVENT_27_TOKEN, IID.EVENT_32_TOKEN:
 			s = 0.7

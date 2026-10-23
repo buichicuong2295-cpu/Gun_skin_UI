@@ -1,13 +1,13 @@
-[gd_scene load_steps=20 format=3]
+[gd_scene load_steps=21 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/icons/icon_tokennen.png.tres" id="2"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="3"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/popup_info.png.tres" id="45"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-1-vn/txt_QuaCuoiPhien.png.tres" id="46"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/button/btn_cancel_.png.tres" id="47"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/frame_note_2.png.tres" id="48"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/frame_reward.png.tres" id="49"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/button/btn_yellow.png.tres" id="50"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/popup_info.png.tres" id="48"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-1-vn/txt_QuaCuoiPhien.png.tres" id="49"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/button/btn_cancel_.png.tres" id="50"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-0/board_frame/frame_note_2.png.tres" id="51"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/frame_reward.png.tres" id="52"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/button/btn_yellow.png.tres" id="53"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -39,34 +39,36 @@ font_size = 22
 font_color = Color(0.63137, 0.07451, 0, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7"]
-texture = ExtResource("50")
+texture = ExtResource("53")
 texture_margin_left = 23.0
 texture_margin_right = 17.0
 texture_margin_top = 17.0
 texture_margin_bottom = 20.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8"]
-texture = ExtResource("50")
+texture = ExtResource("53")
 texture_margin_left = 23.0
 texture_margin_right = 17.0
 texture_margin_top = 17.0
 texture_margin_bottom = 20.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_9"]
-texture = ExtResource("50")
+texture = ExtResource("53")
 texture_margin_left = 23.0
 texture_margin_right = 17.0
 texture_margin_top = 17.0
 texture_margin_bottom = 20.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_10"]
-texture = ExtResource("50")
+texture = ExtResource("53")
 texture_margin_left = 23.0
 texture_margin_right = 17.0
 texture_margin_top = 17.0
 texture_margin_bottom = 20.0
 
-[sub_resource type="LabelSettings" id="LabelSettings_11"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_11"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_12"]
 font = ExtResource("3")
 font_size = 30
 outline_size = 6
@@ -77,6 +79,8 @@ outline_color = Color(0.47059, 0.31373, 0.078431, 1)
 offset_right = 0
 
 offset_bottom = 0
+
+mouse_filter = 2
 
 [node name="_panelContainer" type="Panel" parent="."]
 anchor_left = 0
@@ -101,7 +105,7 @@ offset_right = 237.463
 offset_top = -0
 offset_bottom = 429.564
 pivot_offset = Vector2(237.463, 0.0)
-texture = ExtResource("45")
+texture = ExtResource("48")
 patch_margin_left = 53
 patch_margin_right = 101
 patch_margin_top = 56
@@ -118,7 +122,7 @@ offset_right = 95
 offset_top = -20.5
 offset_bottom = 20.5
 pivot_offset = Vector2(95.0, 20.5)
-texture = ExtResource("46")
+texture = ExtResource("49")
 expand_mode = 1
 mouse_filter = 2
 
@@ -132,9 +136,9 @@ offset_right = 564.363
 offset_top = -460.159
 offset_bottom = -398.159
 pivot_offset = Vector2(29.0, 31.0)
-texture_normal = ExtResource("47")
-texture_pressed = ExtResource("47")
-texture_disabled = ExtResource("47")
+texture_normal = ExtResource("50")
+texture_pressed = ExtResource("50")
+texture_disabled = ExtResource("50")
 ignore_texture_size = true
 stretch_mode = 0
 mouse_filter = 0
@@ -149,7 +153,7 @@ offset_right = 193.676
 offset_top = -42.5
 offset_bottom = 42.5
 pivot_offset = Vector2(193.67625, 42.5)
-texture = ExtResource("48")
+texture = ExtResource("51")
 expand_mode = 1
 mouse_filter = 2
 
@@ -165,6 +169,9 @@ offset_bottom = 16.5
 pivot_offset = Vector2(183.3886, 16.5)
 text = "txt_noc_index_reward_popup_mechanic"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -172,6 +179,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_2")
 mouse_filter = 2
+metadata/user_data = "localize, fitSingleLine"
 
 [node name="_imgCandleIcon" type="TextureRect" parent="_panelContainer/_mechenicBG"]
 anchor_left = 0.18
@@ -203,6 +211,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
+metadata/user_data = "fitSingleLine"
 
 [node name="_txtEqualSign" type="Label" parent="_panelContainer/_mechenicBG"]
 anchor_left = 0.3
@@ -223,6 +232,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_4")
 mouse_filter = 2
+metadata/user_data = "localize"
 
 [node name="_gift1" type="Control" parent="_panelContainer/_mechenicBG"]
 anchor_left = 0.4293
@@ -254,6 +264,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_5")
 mouse_filter = 2
+metadata/user_data = "localize"
 
 [node name="_gift2" type="Control" parent="_panelContainer/_mechenicBG"]
 anchor_left = 0.7845
@@ -297,7 +308,7 @@ offset_right = 190
 offset_top = -68.5
 offset_bottom = 68.5
 pivot_offset = Vector2(190.0, 68.5)
-texture = ExtResource("49")
+texture = ExtResource("52")
 expand_mode = 1
 mouse_filter = 2
 
@@ -326,6 +337,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_7")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_8")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_9")
 theme_override_styles/hover = SubResource("StyleBoxTexture_10")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_11")
 mouse_filter = 0
 
 [node name="_txtDone" type="Label" parent="_panelContainer/_btnDone"]
@@ -345,5 +357,6 @@ vertical_alignment = 1
 clip_text = true
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_11")
+label_settings = SubResource("LabelSettings_12")
 mouse_filter = 2
+metadata/user_data = "localize"

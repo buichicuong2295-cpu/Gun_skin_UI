@@ -12,7 +12,6 @@ static func create() -> GuildContributeIcon:
 func _init() -> void:
 	super()
 	syncAllChild(Ccs.GuildContributeIcon)
-	GuildQuestUi.applyTextures(self, "GuildContributeIcon")
 	GuildQuestUi.setContainer(self, ui("_layoutRoot"))
 	initUI()
 	GameUtils.initPressableWidget(ui("_layoutRoot"), _onPress)

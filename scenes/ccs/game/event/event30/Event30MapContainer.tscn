@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3]
 
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30/event30_table.png.tres" id="1537"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30/event30_table.png.tres" id="1398"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -10,6 +10,8 @@ bg_color = Color(1, 1, 1, 0)
 offset_right = 0
 
 offset_bottom = 0
+
+mouse_filter = 2
 
 [node name="_pnl" type="Panel" parent="."]
 anchor_left = 0
@@ -34,7 +36,11 @@ offset_right = 215
 offset_top = -195
 offset_bottom = 195
 pivot_offset = Vector2(215.0, 195.0)
-texture = ExtResource("1537")
+texture = ExtResource("1398")
+patch_margin_left = 84
+patch_margin_right = 98
+patch_margin_top = 128
+patch_margin_bottom = 128
 mouse_filter = 2
 
 [node name="_nodeCell" type="Control" parent="_pnl"]

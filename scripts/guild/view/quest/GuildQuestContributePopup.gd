@@ -24,10 +24,6 @@ static func showLayer(parent: Node = null) -> GuildQuestPopup:
 	return popup
 
 
-func _layoutName() -> String:
-	return "GuildQuestContributePopup"
-
-
 func _layoutPath() -> String:
 	return Ccs.GuildQuestContributePopup
 

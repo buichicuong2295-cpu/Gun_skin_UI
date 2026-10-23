@@ -41,10 +41,6 @@ static func showPopup() -> GuildLeaguePopup:
 func _init() -> void:
 	super()
 	syncAllChild(Ccs.GuildLeaguePopup)
-	GuildLeagueUi.loadMissingTextures(self, {"_btnMoreUser": "guild-league/Button_More.png",
-		"_btnMoreGuild": "guild-league/Button_More.png", "_btnMoreFish": "guild-league/Button_More.png",
-		"_imgRankBoxUser": "guild-league/Box_Rank_2.png", "_imgRankBoxGuild": "guild-league/Box_Rank_3.png",
-		"_imgTimeLeftFish": "guild-info/XP_progress_2.png"})
 	(ui("_imgBgr") as Control).mouse_filter = Control.MOUSE_FILTER_STOP  # setTouchEnabled(true): swallows
 	_initData()
 	_initEvents()

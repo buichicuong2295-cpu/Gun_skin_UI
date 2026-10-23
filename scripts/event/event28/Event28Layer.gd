@@ -269,13 +269,16 @@ func refreshGoToButtons() -> void:
 
 func createLayoutReset() -> void:
 	if not is_instance_valid(_layoutReset):
-		_layoutReset = Event28Popups.ResetLayer.adoptFrom(ui("_nodeReset").get_node("_layoutReset"))  # (inner _layoutReset too)
-		# a full screen cc.Layer added at _nodeReset (0, 0): it takes the whole screen here
-		_layoutReset.reparent(self, false)
+		var nodeReset: Control = ui("_nodeReset")
+		_layoutReset = Event28Popups.ResetLayer.adoptFrom(nodeReset.get_node("_layoutReset"))  # (inner _layoutReset too)
+		# a full screen cc.Layer added at _nodeReset (0, 0): it takes the whole screen here, drawn where _nodeReset is
+		# (above the HUD, under _layoutExit): a sibling right after _nodeReset in the layout root
+		var parent := nodeReset.get_parent()
+		_layoutReset.reparent(parent, false)
 		_layoutReset.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		_layoutReset._rootNode.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		EventUiUtils.setLocalZOrder(_layoutReset, 0)
-		move_child(_layoutReset, ui("_nodeReset").get_index() + 1)
+		parent.move_child(_layoutReset, nodeReset.get_index() + 1)
 	_layoutReset.visible = true
 
 

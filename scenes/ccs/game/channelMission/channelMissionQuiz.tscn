@@ -1,8 +1,8 @@
 [gd_scene load_steps=5 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/channel_mission/mission_Frame.png.tres" id="378"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/channel_mission/mission_step_1.png.tres" id="380"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/channel_mission/mission_Frame.png.tres" id="383"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/channel_mission/mission_step_1.png.tres" id="385"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
 font = ExtResource("2")
@@ -15,6 +15,8 @@ offset_right = 0
 
 offset_bottom = 0
 
+mouse_filter = 2
+
 [node name="_imgBgr" type="NinePatchRect" parent="."]
 anchor_left = 0
 anchor_right = 0
@@ -25,7 +27,11 @@ offset_right = 231.128
 offset_top = -98.9768
 offset_bottom = 98.9768
 pivot_offset = Vector2(231.12845, 98.9768)
-texture = ExtResource("378")
+texture = ExtResource("383")
+patch_margin_left = 164
+patch_margin_right = 164
+patch_margin_top = 98
+patch_margin_bottom = 99
 mouse_filter = 2
 
 [node name="_lbQuizContent" type="Label" parent="_imgBgr"]
@@ -55,7 +61,11 @@ offset_right = 231.128
 offset_top = -98.9768
 offset_bottom = 98.9768
 pivot_offset = Vector2(231.12845, 98.9768)
-texture = ExtResource("378")
+texture = ExtResource("383")
+patch_margin_left = 164
+patch_margin_right = 164
+patch_margin_top = 98
+patch_margin_bottom = 99
 modulate = Color(0.10196, 0.10196, 0.10196, 0.14902)
 mouse_filter = 0
 
@@ -69,7 +79,7 @@ offset_right = 38.5
 offset_top = -40
 offset_bottom = 40
 pivot_offset = Vector2(38.5, 40.0)
-texture = ExtResource("380")
+texture = ExtResource("385")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.8, 0.8)

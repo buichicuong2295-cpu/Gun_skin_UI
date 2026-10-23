@@ -61,6 +61,9 @@ func getMyRank() -> UserRankingData:
 
 
 func getScoreUpdate() -> float:
+	# an expired table keeps _users (and the old score) but _lastScore was reset to 0
+	if not _hasCurrentTable:
+		return 0
 	var myRank := getMyRank()
 	if not myRank:
 		return 0

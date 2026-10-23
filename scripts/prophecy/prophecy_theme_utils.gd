@@ -102,3 +102,33 @@ static func getBgmFile() -> String:
 		THEME.Aladdin:
 			return SoundEffects.soundMusic_aladdin_bgm
 	return SoundEffects.soundMusic_prophecy_bgm
+
+
+## the Xin Xam offer icon of the layer, by theme (sheet_offer_xin_xam: event/prophecy/offer.plist)
+static func getOfferIcon() -> String:
+	match getTheme():
+		THEME.FortuneCookies:
+			return "event/prophecy/offer/icon_bebanh.png"
+		THEME.Aladdin:
+			return "event/prophecy/offer/icon_chaden.png"
+	return "event/prophecy/offer/icon_xinxam.png"
+
+
+## the theme icon's position in the offer icon (percent of its _root)
+static func getOfferIconPositionPercent() -> Vector2:
+	match getTheme():
+		THEME.FortuneCookies:
+			return Vector2(0.48, 0.65)
+		THEME.Aladdin:
+			return Vector2(0.45, 0.65)
+	return Vector2(0.5, 0.65)
+
+
+## the offer popup's title text image, by theme
+static func getOfferTitleText() -> String:
+	match getTheme():
+		THEME.FortuneCookies:
+			return "event/prophecy/offer/txt_bebanh.png"
+		THEME.Aladdin:
+			return "event/prophecy/offer/txt_chaden.png"
+	return "event/prophecy/offer/txt_xinxam.png"

@@ -38,13 +38,12 @@ enum ItemAlign { LEFT, CENTER, RIGHT }
 @export var max_overscroll: float = 120.0
 ## Overscroll resistance (higher = harder to pull)
 @export var overscroll_resistance: float = 3.0
-## Bounce back duration in seconds
-@export var bounce_duration: float = 0.3
-## Minimum velocity to trigger inertia (px/s)
+## Bounce back duration in seconds (ccui.ScrollView BOUNCE_BACK_DURATION, attenuated: most of it is the tail)
+@export var bounce_duration: float = 1.0
+## Minimum release speed (px/s) that starts the inertia
 @export var inertia_min_velocity: float = 50.0
-## Inertia friction (deceleration per second, multiplied by velocity)
-@export var inertia_friction: float = 5.0
-## Max main-axis movement (px) to still count as a tap rather than a drag
+## Max main-axis movement (design px) to still count as a tap rather than a drag; the slop is at least
+## TAP_SLOP_INCH on the screen (see _tapSlop)
 @export var tap_threshold: float = 10.0
 ## Pixels per wheel tick / arrow-button tick (animated via `scroll_by`)
 @export var wheel_step: float = 40.0
@@ -58,6 +57,19 @@ enum ItemAlign { LEFT, CENTER, RIGHT }
 ## `item` is the ScrollList item under the release position (may be null).
 signal item_clicked(item: Control)
 
+## Cocos ccui.ScrollView MOVE_INCH (7 / 160 inch on the main axis): a move past it cancels the child's click
+## (interceptTouchEvent, _childFocusCancelOffsetInInch) — the native build's touch slop
+const TAP_SLOP_INCH := 7.0 / 160.0
+## ccui.ScrollView inertia: the fling moves MOVEMENT_FACTOR * the release speed, in sqrt(sqrt(speed / 5)) s, quintic
+## ease-out; past an edge the auto scroll brakes (OUT_OF_BOUNDARY_BRAKING_FACTOR) and bounces back
+const INERTIA_MOVEMENT_FACTOR := 0.7
+const OUT_OF_BOUNDARY_BRAKING_FACTOR := 0.05
+## release speed = the last NUMBER_OF_GATHERED_MOVES moves over their time (none past TOUCH_TOTAL_TIME_THRESHOLD)
+const NUMBER_OF_GATHERED_MOVES := 5
+const TOUCH_TOTAL_TIME_THRESHOLD := 0.5
+## a finger held still this long before the release: no fling (else the speed of the moves before the pause carries on)
+const STILL_BEFORE_RELEASE := 0.08
+
 # ──────────────────────── Internal ────────────────────────
 var _content: Control = null
 var _items: Array[Control] = []
@@ -70,12 +82,33 @@ var _drag_start_pos: float = 0.0
 var _drag_start_scroll: float = 0.0
 var _drag_last_pos: float = 0.0
 var _drag_last_time: float = 0.0
+var _drag_last_move_time: float = 0.0  # last move that changed the position
+var _move_deltas: Array[float] = []  # last moves (scroll offset units) + their time (s): the release speed
+var _move_dts: Array[float] = []
 var _velocity: float = 0.0
-var _press_global_pos: Vector2 = Vector2.ZERO
+## a press that a child took (a Button in a row): becomes a drag of the list once it moves past the tap slop
+var _pending_press := false
+var _pending_by_touch := false
+var _press_pos: Vector2 = Vector2.ZERO  # local
+## the press / last pointer in viewport space: a move is measured with the CURRENT transform (ccui handleMoveLogic
+## converts both touch locations with convertToNodeSpace), so a list that moves under a still finger (a popup's
+## zoom-in) doesn't take it as a drag / fling
+var _press_vp: Vector2 = Vector2.ZERO
+var _drag_last_vp: Vector2 = Vector2.ZERO
+var _drag_by_touch := false  # drag driven by InputEventScreenTouch / Drag (no emulated mouse)
 
 var _bouncing: bool = false
-var _inertia_active: bool = false
+var _inertia_active: bool = false  # an auto scroll (fling or bounce back) runs
+var _auto_start: float = 0.0
+var _auto_delta: float = 0.0
+var _auto_total: float = 0.0
+var _auto_time: float = 0.0
+var _auto_braking := false
+var _auto_brake_start: float = 0.0
+var _auto_was_out := false
+var _wheel_target: float = 0.0
 var _anim_tween: Tween = null
+var _relayout_queued: bool = false
 
 
 func _ready() -> void:
@@ -90,16 +123,19 @@ func _ready() -> void:
 	# panel toggle resizes the list). Without this `_max_scroll` is stale for
 	# the old size and the last item gets clipped.
 	resized.connect(_relayout)
+	set_process(false)  # only while a drag / inertia runs (_startDrag, _endDrag)
 
 
 func _process(delta: float) -> void:
 	# Safety: if drag is active but mouse button no longer pressed (release
 	# happened outside our rect), end the drag. Without this the list keeps
 	# following the cursor after the user let go.
-	if _drag_active and not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
-		_endDrag(_drag_last_pos)
+	if _drag_active and not _drag_by_touch and not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+		_endDrag(Vector2.INF)
 	if _inertia_active:
 		_processInertia(delta)
+	if not _drag_active and not _inertia_active:
+		set_process(false)
 
 
 func _gui_input(event: InputEvent) -> void:
@@ -111,14 +147,82 @@ func _gui_input(event: InputEvent) -> void:
 
 func _input(event: InputEvent) -> void:
 	# Global listener so release/motion outside our rect still updates the drag.
-	if not _drag_active:
+	if not _isOwnPointer(event):
 		return
+	if not _drag_active:
+		_inputPending(event)
+		return
+	# viewport coordinates here -> local, like _gui_input
+	var local: Vector2 = get_global_transform_with_canvas().affine_inverse() * event.position
 	if event is InputEventMouseButton:
 		var mb := event as InputEventMouseButton
 		if mb.button_index == MOUSE_BUTTON_LEFT and not mb.pressed:
-			_endDrag(_getMain(mb.global_position))
-	elif event is InputEventMouseMotion:
-		_updateDrag(_getMain(event.global_position))
+			_endDrag(local)
+	elif event is InputEventScreenTouch:
+		if not event.pressed:
+			_endDrag(local)
+	elif event is InputEventMouseMotion or event is InputEventScreenDrag:
+		_updateDrag(local)
+
+
+## ccui.ScrollView intercepts its children's touches: a press on a row's Button goes to the Button (its click / press
+## zoom), and once it moves past the tap slop along our axis the list drags and the Button's press is cancelled. _input
+## runs before the GUI: a press our _gui_input gets too (a row's background) clears _pending_press in _handlePress.
+func _inputPending(event: InputEvent) -> void:
+	if not scroll_enabled or not is_visible_in_tree():
+		_pending_press = false
+		return
+	var isPress: bool = (event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT) or event is InputEventScreenTouch
+	var local: Vector2 = get_global_transform_with_canvas().affine_inverse() * event.position
+	if isPress:
+		_pending_press = event.pressed and Rect2(Vector2.ZERO, size).has_point(local)
+		if _pending_press:
+			_press_pos = local
+			_press_vp = event.position
+			_pending_by_touch = event is InputEventScreenTouch
+		return
+	if not _pending_press or not (event is InputEventMouseMotion or event is InputEventScreenDrag):
+		return
+	if _pressMoved(local) <= _tapSlop():
+		return
+	_pending_press = false
+	# the press went to one of our Buttons (held down now): a press on something over the list (a popup) left them up.
+	# Viewport.gui_get_hovered_control() can't tell: it isn't updated by a press, only by a move without a button held
+	var held := _heldButtons()
+	if held.is_empty():
+		return
+	for b in held:
+		_cancelPress(b)
+	_startDrag(_toLocal(_press_vp))
+	_drag_by_touch = _pending_by_touch
+	_updateDrag(local)
+
+
+## our Buttons held down (BaseButton.is_pressed = press_attempt for a non-toggle Button); none when an inner list
+## drags itself
+func _heldButtons() -> Array[BaseButton]:
+	var out: Array[BaseButton] = []
+	var stack: Array[Node] = [_content]
+	while not stack.is_empty():
+		var n: Node = stack.pop_back()
+		if n is ScrollList and n != self and (n as ScrollList)._drag_active:
+			return []
+		if n is BaseButton and not (n as BaseButton).toggle_mode and (n as BaseButton).is_pressed():
+			out.append(n)
+		if n is CanvasItem and not (n as CanvasItem).visible:
+			continue
+		stack.append_array(n.get_children())
+	return out
+
+
+## the Button loses the press: no click on the release, press zoom back (BaseButton.set_disabled clears press_attempt /
+## pressing_inside without a signal)
+func _cancelPress(b: BaseButton) -> void:
+	if b.disabled:
+		return
+	b.disabled = true
+	b.disabled = false
+	b.button_up.emit()
 
 
 # ──────────────────────── Public API ────────────────────────
@@ -127,7 +231,7 @@ func add_item(item: Control) -> void:
 	_items.append(item)
 	_content.add_child(item)
 	_setItemMousePass(item)
-	_relayout.call_deferred()
+	_queueRelayout()
 
 
 func remove_item(item: Control) -> void:
@@ -137,7 +241,7 @@ func remove_item(item: Control) -> void:
 		if is_instance_valid(item):
 			item.queue_free()
 		# Defer relayout to after queue_free processes
-		_relayout.call_deferred()
+		_queueRelayout()
 
 
 func clear_items() -> void:
@@ -194,6 +298,7 @@ func scroll_to(offset: float, duration: float = 0.25) -> void:
 	_stopBounce()
 	_stopAnim()
 	var target := clampf(offset, 0.0, _max_scroll)
+	_wheel_target = target
 	if duration <= 0.0:
 		_scroll_offset = target
 		_applyScroll()
@@ -206,6 +311,11 @@ func scroll_to(offset: float, duration: float = 0.25) -> void:
 ## True when content overflows the viewport along the main axis.
 func has_overflow() -> bool:
 	return _max_scroll > 0.0
+
+
+## a drag, a fling or a bounce back runs
+func is_scrolling() -> bool:
+	return _drag_active or _inertia_active
 
 
 # ──────────────────────── Axis Helpers ────────────────────────
@@ -229,63 +339,95 @@ func _handleMouseButton(event: InputEvent) -> void:
 		return
 	var mb := event as InputEventMouseButton
 	# Wheel scroll — always on cross axis neutral, scrolls main axis.
-	if mb.button_index == MOUSE_BUTTON_WHEEL_DOWN and mb.pressed:
+	if (mb.button_index == MOUSE_BUTTON_WHEEL_DOWN or mb.button_index == MOUSE_BUTTON_WHEEL_UP) and mb.pressed:
 		if not scroll_enabled:
 			return
-		_stopInertia()
-		_scroll_offset = clampf(_scroll_offset + wheel_step, 0.0, _max_scroll)
-		_applyScroll()
-		accept_event()
-	elif mb.button_index == MOUSE_BUTTON_WHEEL_UP and mb.pressed:
-		if not scroll_enabled:
-			return
-		_stopInertia()
-		_scroll_offset = clampf(_scroll_offset - wheel_step, 0.0, _max_scroll)
-		_applyScroll()
+		# smooth: the ticks add up to one eased scroll (a jump per tick looked choppy)
+		var animating := _anim_tween != null and _anim_tween.is_valid()
+		var base: float = _wheel_target if animating else _scroll_offset
+		var step := wheel_step * maxf(1.0, mb.factor) * (1.0 if mb.button_index == MOUSE_BUTTON_WHEEL_DOWN else -1.0)
+		scroll_to(base + step, 0.15)
 		accept_event()
 	# Drag start/end
 	elif mb.button_index == MOUSE_BUTTON_LEFT:
-		if mb.pressed:
-			_press_global_pos = mb.global_position
-			_startDrag(_getMain(mb.global_position))
-		else:
-			var dp: float = absf(_getMain(mb.global_position) - _getMain(_press_global_pos))
-			_endDrag(_getMain(mb.global_position))
-			if dp <= tap_threshold:
-				_emitItemClicked(mb.global_position)
+		_handlePress(mb.pressed, mb.position, false)
 
 
 func _handleMouseMotion(event: InputEvent) -> void:
 	if not (event is InputEventMouseMotion) or not _drag_active:
 		return
-	_updateDrag(_getMain(event.global_position))
+	_updateDrag(event.position)
 
 
 func _handleTouch(event: InputEvent) -> void:
-	if not (event is InputEventScreenTouch):
+	if not (event is InputEventScreenTouch) or not _isOwnPointer(event):
 		return
-	var st := event as InputEventScreenTouch
-	if st.pressed:
-		_press_global_pos = st.position
-		_startDrag(_getMain(st.position))
-	else:
-		var dp: float = absf(_getMain(st.position) - _getMain(_press_global_pos))
-		_endDrag(_getMain(st.position))
-		if dp <= tap_threshold:
-			_emitItemClicked(st.position)
+	_handlePress(event.pressed, event.position, true)
 
 
 func _handleTouchDrag(event: InputEvent) -> void:
-	if not (event is InputEventScreenDrag):
+	if not (event is InputEventScreenDrag) or not _isOwnPointer(event):
 		return
 	if not _drag_active:
 		return
-	_updateDrag(_getMain(event.position))
+	_updateDrag(event.position)
+
+
+## One pointer per tap: with emulate_mouse_from_touch (Godot's default) a finger sends InputEventScreenTouch / Drag AND
+## the emulated mouse events, so the touch ones are skipped (else a tap starts the drag twice, mixes two coordinate
+## spaces and its click is lost); without the emulation only the first finger (index 0) drives the list.
+func _isOwnPointer(event: InputEvent) -> bool:
+	if event is InputEventScreenTouch or event is InputEventScreenDrag:
+		return not Input.is_emulating_mouse_from_touch() and event.index == 0
+	return event is InputEventMouse
+
+
+## press / release at `local` (our coordinates): drag start / end, a tap (slop, see _tapSlop) clicks the item
+func _handlePress(pressed: bool, local: Vector2, byTouch: bool) -> void:
+	if pressed:
+		_pending_press = false  # we got the press ourselves
+		_press_pos = local
+		_press_vp = _toVp(local)
+		_startDrag(local)
+		_drag_by_touch = byTouch
+	else:
+		var dp: float = _pressMoved(local)
+		_endDrag(local)
+		if dp <= _tapSlop():
+			_emitItemClicked(local)
+
+
+## tap slop in our units: tap_threshold design px, at least TAP_SLOP_INCH on the screen (Cocos MOVE_INCH: ~11 design
+## px on a 420 dpi 1080 px wide phone, under 10 on a desktop window)
+func _tapSlop() -> float:
+	var vp := get_viewport()
+	var screenScale: float = absf(vp.get_final_transform().get_scale().x) if vp else 1.0
+	var slop: float = tap_threshold
+	var dpi := DisplayServer.screen_get_dpi()
+	if dpi > 0 and screenScale > 0.0:
+		slop = maxf(slop, TAP_SLOP_INCH * dpi / screenScale)
+	var canvasScale: float = absf(get_global_transform_with_canvas().get_scale()[_mainAxis()])
+	return slop / canvasScale if canvasScale > 0.0 else slop
+
+
+func _toVp(local: Vector2) -> Vector2:
+	return get_global_transform_with_canvas() * local
+
+
+func _toLocal(vp: Vector2) -> Vector2:
+	return get_global_transform_with_canvas().affine_inverse() * vp
+
+
+## main-axis distance from the press, both points in the current transform
+func _pressMoved(local: Vector2) -> float:
+	return absf(_getMain(local) - _getMain(_toLocal(_press_vp)))
 
 
 # ──────────────────────── Drag Logic ────────────────────────
 
-func _startDrag(pos: float) -> void:
+## `local`: the pointer in our coordinates. _drag_start_pos / _drag_last_pos are the pointer's main-axis position
+## summed from the moves (each measured in the transform of its time)
+func _startDrag(local: Vector2) -> void:
 	# When scroll is disabled, skip drag setup so taps still fire item_clicked
 	# (release path in _handleMouseButton/_handleTouch checks dp regardless of
 	# _drag_active) but no panning occurs.
@@ -295,30 +437,74 @@ func _startDrag(pos: float) -> void:
 	_stopBounce()
 	_stopAnim()
 	_drag_active = true
-	_drag_start_pos = pos
+	_drag_start_pos = _getMain(local)
 	_drag_start_scroll = _scroll_offset
-	_drag_last_pos = pos
-	_drag_last_time = Time.get_ticks_msec() / 1000.0
+	_drag_last_pos = _drag_start_pos
+	_drag_last_vp = _toVp(local)
+	_drag_last_time = _now()
+	_drag_last_move_time = _drag_last_time
+	_move_deltas.clear()
+	_move_dts.clear()
 	_velocity = 0.0
+	set_process(true)
 
 
-func _updateDrag(pos: float) -> void:
-	var now := Time.get_ticks_msec() / 1000.0
-	var dt := now - _drag_last_time
-	if dt > 0:
-		_velocity = (_drag_last_pos - pos) / dt
+static func _now() -> float:
+	return Time.get_ticks_usec() / 1000000.0
+
+
+## ccui.ScrollView._gatherTouchMove: the last NUMBER_OF_GATHERED_MOVES moves and the time each took
+func _gatherMove(pos: float) -> void:
+	var now := _now()
+	while _move_deltas.size() >= NUMBER_OF_GATHERED_MOVES:
+		_move_deltas.remove_at(0)
+		_move_dts.remove_at(0)
+	_move_deltas.append(_drag_last_pos - pos)
+	_move_dts.append(now - _drag_last_time)
+	if pos != _drag_last_pos:
+		_drag_last_move_time = now
 	_drag_last_pos = pos
 	_drag_last_time = now
 
+
+## ccui.ScrollView._calculateTouchMoveVelocity (+ no fling after the finger stayed still)
+func _releaseVelocity() -> float:
+	if _now() - _drag_last_move_time > STILL_BEFORE_RELEASE:
+		return 0.0
+	var total := 0.0
+	for t in _move_dts:
+		total += t
+	if total <= 0.0 or total >= TOUCH_TOTAL_TIME_THRESHOLD:
+		return 0.0
+	var moved := 0.0
+	for d in _move_deltas:
+		moved += d
+	return moved / total
+
+
+## the pointer's main-axis move since the last one, both points in the current transform
+func _moveSinceLast(local: Vector2) -> float:
+	return _getMain(local) - _getMain(_toLocal(_drag_last_vp))
+
+
+func _updateDrag(local: Vector2) -> void:
+	var pos := _drag_last_pos + _moveSinceLast(local)
+	_drag_last_vp = _toVp(local)
+	_gatherMove(pos)
 	var raw_offset := _drag_start_scroll + (_drag_start_pos - pos)
 	_scroll_offset = _applyOverscroll(raw_offset)
 	_applyScroll()
 
 
-func _endDrag(_pos: float) -> void:
+## `local` = Vector2.INF: no release position (the mouse button went up outside)
+func _endDrag(local: Vector2) -> void:
 	if not _drag_active:
 		return
+	if local != Vector2.INF and absf(_moveSinceLast(local)) > 0.001:
+		_updateDrag(local)
 	_drag_active = false
+	_wheel_target = _scroll_offset
+	_velocity = _releaseVelocity()
 
 	# Check if overscrolled → bounce back
 	if _scroll_offset < 0.0 or _scroll_offset > _max_scroll:
@@ -327,7 +513,9 @@ func _endDrag(_pos: float) -> void:
 
 	# Inertia
 	if absf(_velocity) > inertia_min_velocity:
+		_startAutoScroll(_velocity * INERTIA_MOVEMENT_FACTOR, sqrt(sqrt(absf(_velocity) / 5.0)))
 		_inertia_active = true
+		set_process(true)
 
 
 # ──────────────────────── Overscroll ────────────────────────
@@ -346,22 +534,16 @@ func _applyOverscroll(raw: float) -> float:
 
 func _startBounce() -> void:
 	_bouncing = true
-	_inertia_active = false
-	var target := clampf(_scroll_offset, 0.0, _max_scroll)
-	var tween := create_tween()
-	tween.tween_method(_setBounceScroll, _scroll_offset, target, bounce_duration)
-	tween.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
-	tween.tween_callback(func(): _bouncing = false)
+	_startAutoScroll(clampf(_scroll_offset, 0.0, _max_scroll) - _scroll_offset, bounce_duration)
+	_inertia_active = true
+	set_process(true)
 
 
-func _setBounceScroll(value: float) -> void:
-	_scroll_offset = value
-	_applyScroll()
-
-
+## a press stops the bounce back (Cocos handlePressLogic stops the auto scroll)
 func _stopBounce() -> void:
 	if _bouncing:
 		_bouncing = false
+		_inertia_active = false
 
 
 # ──────────────────────── Animated scroll (arrow buttons) ────────────────────────
@@ -379,29 +561,81 @@ func _stopAnim() -> void:
 
 # ──────────────────────── Inertia ────────────────────────
 
+func _outOfBoundary(offset: float) -> float:
+	if offset < 0.0:
+		return -offset
+	if offset > _max_scroll:
+		return _max_scroll - offset
+	return 0.0
+
+
+## ccui.ScrollView._startAutoScroll (attenuated): moves `delta` in `total` s
+func _startAutoScroll(delta: float, total: float) -> void:
+	_auto_start = _scroll_offset
+	_auto_delta = delta
+	_auto_total = maxf(total, 0.01)
+	_auto_time = 0.0
+	_auto_braking = false
+	_auto_brake_start = 0.0
+	_auto_was_out = false
+	var outNow := _outOfBoundary(_scroll_offset)
+	if outNow != 0.0:
+		_auto_was_out = true
+		# the destination is out on the same side too: brake from the start
+		if outNow * _outOfBoundary(_scroll_offset + delta) > 0.0:
+			_auto_braking = true
+			_auto_brake_start = _scroll_offset
+
+
+## ccui.ScrollView._processAutoScrolling (bounce enabled)
 func _processInertia(delta: float) -> void:
-	_scroll_offset += _velocity * delta
-	_velocity *= exp(-inertia_friction * delta)
-
-	# Hit bounds → bounce
-	if _scroll_offset < 0.0 or _scroll_offset > _max_scroll:
-		_scroll_offset = clampf(_scroll_offset, -max_overscroll * 0.3, _max_scroll + max_overscroll * 0.3)
-		_stopInertia()
-		_startBounce()
-		return
-
-	if absf(_velocity) < 10.0:
-		_stopInertia()
-
+	if not _auto_braking:
+		if _outOfBoundary(_scroll_offset) != 0.0:
+			if not _auto_was_out:  # it just went out of the boundary
+				_auto_was_out = true
+				_auto_braking = true
+				_auto_brake_start = _scroll_offset
+		else:
+			_auto_was_out = false
+	var factor := OUT_OF_BOUNDARY_BRAKING_FACTOR if _auto_braking else 1.0
+	_auto_time += delta / factor
+	var t := minf(1.0, _auto_time / _auto_total)
+	t -= 1.0
+	t = t * t * t * t * t + 1.0
+	var offset := _auto_start + _auto_delta * t
+	if _auto_braking:
+		offset = _auto_brake_start + (offset - _auto_brake_start) * factor
+	_scroll_offset = offset
 	_applyScroll()
+	if absf(t - 1.0) <= 0.0001:
+		_inertia_active = false
+		if _bouncing:
+			_bouncing = false
+		elif _outOfBoundary(_scroll_offset) != 0.0:
+			_startBounce()  # the fling ended past an edge
 
 
 func _stopInertia() -> void:
 	_inertia_active = false
+	_bouncing = false
 	_velocity = 0.0
 
 
 # ──────────────────────── Layout ────────────────────────
+
+## one deferred relayout for all the items added / removed this frame (one per add_item made filling a list of n rows
+## cost n relayouts of n rows)
+func _queueRelayout() -> void:
+	if _relayout_queued:
+		return
+	_relayout_queued = true
+	_deferredRelayout.call_deferred()
+
+
+func _deferredRelayout() -> void:
+	_relayout_queued = false
+	_relayout()
+
 
 func _relayout() -> void:
 	var main_axis: int = _mainAxis()
@@ -435,7 +669,8 @@ func _relayout() -> void:
 	_content.size = content_size
 
 	_max_scroll = maxf(0.0, content_main - size[main_axis])
-	_scroll_offset = clampf(_scroll_offset, 0.0, _max_scroll)
+	if not is_scrolling():
+		_scroll_offset = clampf(_scroll_offset, 0.0, _max_scroll)
 	_applyScroll()
 
 
@@ -447,13 +682,14 @@ func _applyScroll() -> void:
 	_content.position = pos
 
 
-## Find item whose rect contains `global_pos` and emit `item_clicked`.
-func _emitItemClicked(global_pos: Vector2) -> void:
+## Find item whose rect contains `local_pos` (our coordinates) and emit `item_clicked`.
+func _emitItemClicked(local_pos: Vector2) -> void:
+	var p := local_pos - _content.position
 	for item in _items:
 		if not is_instance_valid(item) or not item.visible:
 			continue
-		var rect := Rect2(item.global_position, item.size)
-		if rect.has_point(global_pos):
+		var rect := Rect2(item.position, item.size)
+		if rect.has_point(p):
 			item_clicked.emit(item)
 			return
 

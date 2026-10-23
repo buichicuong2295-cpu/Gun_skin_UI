@@ -1,27 +1,47 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/login/common_title_bgr.png.tres" id="10"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_close.png.tres" id="20"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/popup_00.png" id="893"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-1-vn/title_bi_kip_luyen_vang.png.tres" id="3336"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/popup_00.png" id="3371"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-0-vn/title_bi_kip_luyen_vang.png.tres" id="3402"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1"]
 texture = ExtResource("20")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2"]
 texture = ExtResource("20")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
 texture = ExtResource("20")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
 texture = ExtResource("20")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5"]
 
 [node name="Node" type="Control"]
 
 offset_right = 640
 
 offset_bottom = 1136
+
+mouse_filter = 2
 
 [node name="image_Bgr" type="NinePatchRect" parent="."]
 anchor_left = 0.5
@@ -33,7 +53,11 @@ offset_right = 298
 offset_top = -400
 offset_bottom = 400
 pivot_offset = Vector2(298.0, 400.0)
-texture = ExtResource("893")
+texture = ExtResource("3371")
+patch_margin_left = 196
+patch_margin_right = 196
+patch_margin_top = 298
+patch_margin_bottom = 298
 mouse_filter = 2
 
 [node name="image_TitleBase" type="TextureRect" parent="image_Bgr"]
@@ -61,7 +85,7 @@ offset_right = 171
 offset_top = -94
 offset_bottom = 94
 pivot_offset = Vector2(171.0, 94.0)
-texture = ExtResource("3336")
+texture = ExtResource("3402")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.85, 0.85)
@@ -80,4 +104,5 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_1")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_2")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_3")
 theme_override_styles/hover = SubResource("StyleBoxTexture_4")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_5")
 mouse_filter = 0

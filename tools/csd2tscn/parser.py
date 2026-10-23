@@ -1,6 +1,7 @@
 """Parse CSD (Cocos Studio Design) XML files into intermediate node tree."""
 
 import json
+import re
 import xml.etree.ElementTree as ET
 from nodes import CSDNode, CSDKeyframe, CSDTimeline, CSDAnimation, CSDFile
 
@@ -289,9 +290,75 @@ def _json_animation(anim: dict) -> ET.Element:
 
 
 def parse_ccs_json(filepath: str) -> CSDFile:
-    """Parse a Cocos Studio published .json layout and return a CSDFile."""
+    """Parse a Cocos Studio published .json layout (or a StudioX 4.x layout) and return a CSDFile."""
     with open(filepath, encoding="utf-8-sig") as f:
         data = json.load(f)
+    if is_studiox(data):
+        normalize_studiox(data)
+    return _csd_from_json(data)
+
+
+# ──────────────────────── StudioX layouts (tools/studiox/**/*.json) ────────────────────────
+# StudioX (client_master tools/studiox, csd2studiox.js) saves the CocosStudio export shape with Version "4.x" and a few
+# differences, normalized here like tools/ccs-parser/src/StudioxReader.js (+ the Parser.js rules its tests pin):
+#  - colour channels / AnchorPoint components are written in full (255 / 0): _json_to_elem fills the same defaults;
+#  - EditorVisible is the editor-only "eye" flag: dropped (codegen only reads VisibleForFrame);
+#  - Fake nodes are pruned (_parse_node does it for both formats);
+#  - ProjectNode paths lose the CocosStudio "game/" prefix (csd2studiox --strip-prefix game/): put back, the scenes
+#    live under scenes/ccs/game/<path>;
+#  - nodes carry a ZOrder (setLocalZOrder in the generated JS; UserData "zOrder: N" wins, 0 / absent = none): Cocos draws
+#    siblings by local z order then arrival, so the children are stably re-ordered by it (Godot draws in tree order);
+#  - SpineObjectData nodes (authored in StudioX) behave like a "Spine" frame-event node: the spine is created by code
+#    from UserData, the converter keeps a plain Control (unknown ctype) with the node's transform.
+
+
+def is_studiox(data) -> bool:
+    """A StudioX layout: the export shape with a "4.x" Version (StudioxReader skips any other version)."""
+    v = data.get("Version") if isinstance(data, dict) else None
+    inner = ((data.get("Content") or {}).get("Content") or {}) if isinstance(data, dict) else {}
+    return isinstance(v, str) and v.startswith("4.") and isinstance(inner.get("ObjectData"), dict)
+
+
+def _studiox_zorder(node: dict) -> int:
+    m = re.search(r"zOrder\s*:\s*(-?\d+)", str(node.get("UserData") or ""))
+    if m:
+        return int(m.group(1))
+    return _int(node.get("ZOrder"))
+
+
+def _normalize_studiox_node(node: dict) -> None:
+    node.pop("EditorVisible", None)
+    if node.get("ctype") == "ProjectNodeObjectData":
+        fd = node.get("FileData")
+        if isinstance(fd, dict) and fd.get("Type") != "Default" and fd.get("Path"):
+            p = str(fd["Path"]).replace("\\", "/")
+            if not p.startswith("game/"):
+                p = "game/" + p
+            fd["Path"] = p
+    kids = node.get("Children")
+    if isinstance(kids, list):
+        kids = [c for c in kids if isinstance(c, dict)]
+        for c in kids:
+            _normalize_studiox_node(c)
+        if any(_studiox_zorder(c) for c in kids):
+            kids = sorted(kids, key=_studiox_zorder)  # stable: equal z keeps the document order
+        node["Children"] = kids
+
+
+def normalize_studiox(data: dict) -> dict:
+    """In place: a StudioX document -> the published-JSON shape parse_ccs_json reads."""
+    inner = data["Content"]["Content"]
+    anim = inner.get("Animation")
+    if not isinstance(anim, dict) or not isinstance(anim.get("Timelines"), list):
+        anim = anim if isinstance(anim, dict) else {}
+        inner["Animation"] = {"Duration": anim.get("Duration") or 0, "Speed": anim.get("Speed") or 1, "Timelines": []}
+    if not isinstance(inner.get("AnimationList"), list):
+        inner["AnimationList"] = []
+    _normalize_studiox_node(inner["ObjectData"])
+    return data
+
+
+def _csd_from_json(data: dict) -> CSDFile:
     csd = CSDFile()
     csd.name = data.get("Name", "")
     csd.file_type = data.get("Type", "Node")

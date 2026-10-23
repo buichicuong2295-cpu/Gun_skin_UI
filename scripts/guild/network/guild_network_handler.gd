@@ -980,7 +980,7 @@ func onGuildCheatResponse(info: Dictionary) -> void:
 		"UNLOCK", "NEWDAY":
 			# LoginManager.connectAndLogin: log in again with the same user
 			Net.disconnectServer()
-			LoginManager.loginWithID(GuildUtils.myUserId())
+			LoginManager.getInstance().connectAndLogin()  # the same session (ID or social)
 		"RESET_COOLDOWN":
 			sendMyGuildInfo2Request()
 		"ADD_POINT":

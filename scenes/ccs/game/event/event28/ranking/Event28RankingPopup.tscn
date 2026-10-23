@@ -1,10 +1,12 @@
-[gd_scene load_steps=16 format=3]
+[gd_scene load_steps=19 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_close.png.tres" id="107"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/event/event28/ranking/Event28RankingMilestoneTop1.tscn" id="1497"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/event/event28/ranking/Event28RankingMilestoneTop2.tscn" id="1498"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/event/event28/ranking/Event28RankingMilestoneTop3.tscn" id="1499"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event28/e28-train/ranking/BG_rank.png.tres" id="1384"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/event/event28/ranking/Event28RankingMilestoneTop1.tscn" id="1385"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/event/event28/ranking/Event28RankingMilestoneTop2.tscn" id="1386"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/event/event28/ranking/Event28RankingMilestoneTop3.tscn" id="1387"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event28/e28-train/ranking/button_rank.png.tres" id="1388"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -43,15 +45,17 @@ texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
-[sub_resource type="LabelSettings" id="LabelSettings_8"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_9"]
 font = ExtResource("9")
 font_size = 20
 font_color = Color(0.47451, 0.19216, 0.070588, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_9"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_10"]
 bg_color = Color(1, 1, 1, 0)
 
-[sub_resource type="LabelSettings" id="LabelSettings_10"]
+[sub_resource type="LabelSettings" id="LabelSettings_11"]
 font = ExtResource("9")
 font_size = 35
 outline_size = 9
@@ -98,11 +102,11 @@ offset_right = 160
 offset_top = -245
 offset_bottom = 245
 pivot_offset = Vector2(160.0, 245.0)
+texture = ExtResource("1384")
 patch_margin_left = 105
 patch_margin_right = 105
 patch_margin_top = 161
 patch_margin_bottom = 161
-self_modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
 scale = Vector2(2, 2)
 
@@ -133,6 +137,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_4")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_5")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_6")
 theme_override_styles/hover = SubResource("StyleBoxTexture_7")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_8")
 mouse_filter = 0
 
 [node name="_nodeTop1" type="Control" parent="_layoutPopup"]
@@ -146,7 +151,7 @@ offset_top = -0
 offset_bottom = -0
 mouse_filter = 2
 
-[node name="_userTop1" parent="_layoutPopup/_nodeTop1" instance=ExtResource("1497")]
+[node name="_userTop1" parent="_layoutPopup/_nodeTop1" instance=ExtResource("1385")]
 anchor_left = 0
 anchor_right = 0
 anchor_top = 1
@@ -168,7 +173,7 @@ offset_top = -0
 offset_bottom = -0
 mouse_filter = 2
 
-[node name="_userTop2" parent="_layoutPopup/_nodeTop2" instance=ExtResource("1498")]
+[node name="_userTop2" parent="_layoutPopup/_nodeTop2" instance=ExtResource("1386")]
 anchor_left = 0
 anchor_right = 0
 anchor_top = 1
@@ -190,7 +195,7 @@ offset_top = -0
 offset_bottom = -0
 mouse_filter = 2
 
-[node name="_userTop3" parent="_layoutPopup/_nodeTop3" instance=ExtResource("1499")]
+[node name="_userTop3" parent="_layoutPopup/_nodeTop3" instance=ExtResource("1387")]
 anchor_left = 0
 anchor_right = 0
 anchor_top = 1
@@ -211,13 +216,17 @@ offset_right = 189.414
 offset_top = -939.02
 offset_bottom = -911.02
 pivot_offset_ratio = Vector2(0.5, 0.5)
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_8")
+label_settings = SubResource("LabelSettings_9")
 mouse_filter = 2
+metadata/user_data = "Empty,fitSingleLine"
 rotation = -0.016603317155250003
 metadata/skew_rad = 0.000276
 
@@ -231,7 +240,7 @@ offset_right = 125
 offset_top = -60
 offset_bottom = 60
 pivot_offset = Vector2(125.0, 60.0)
-theme_override_styles/panel = SubResource("StyleBoxFlat_9")
+theme_override_styles/panel = SubResource("StyleBoxFlat_10")
 mouse_filter = 0
 
 [node name="_imgClaim" type="TextureRect" parent="_layoutPopup/_layoutClaim"]
@@ -244,6 +253,7 @@ offset_right = 182
 offset_top = -98
 offset_bottom = 98
 pivot_offset = Vector2(182.0, 98.0)
+texture = ExtResource("1388")
 expand_mode = 1
 mouse_filter = 2
 
@@ -260,10 +270,14 @@ pivot_offset = Vector2(90.90545, 27.5)
 text = "txt_claim"
 metadata/localize_key = true
 metadata/upper_case = true
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_10")
+label_settings = SubResource("LabelSettings_11")
 mouse_filter = 2
+metadata/user_data = "localize2,UpperCase,fitSingleLine"

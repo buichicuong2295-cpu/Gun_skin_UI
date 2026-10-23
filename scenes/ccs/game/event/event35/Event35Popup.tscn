@@ -1,18 +1,19 @@
-[gd_scene load_steps=28 format=3]
+[gd_scene load_steps=30 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_green.png.tres" id="1"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_exit_red.png.tres" id="174"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_btn_arrow.png.tres" id="1719"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_final_gift_frame.png.tres" id="1735"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_flag_location.png.tres" id="1748"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_stone_bar.png.tres" id="1750"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_background_scale.png.tres" id="1753"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/event/event35/Event35MilestoneFinalWidget.tscn" id="1754"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/event/event35/Event35Progress.tscn" id="1755"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_grass_foreground.png.tres" id="1756"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_info_deepblue.png.tres" id="1757"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_btn_fx_glow.png.tres" id="1758"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/rating.png" id="188"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_btn_arrow.png.tres" id="1591"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_final_gift_frame.png.tres" id="1608"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_flag_location.png.tres" id="1621"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_stone_bar.png.tres" id="1623"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_background_scale.png.tres" id="1626"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/event/event35/Event35MilestoneFinalWidget.tscn" id="1627"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/event/event35/Event35Progress.tscn" id="1628"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_grass_foreground.png.tres" id="1629"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_info_deepblue.png.tres" id="1630"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_btn_fx_glow.png.tres" id="1631"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(0, 0, 0, 0.23137)
@@ -35,17 +36,35 @@ bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6"]
 texture = ExtResource("1")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7"]
 texture = ExtResource("1")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8"]
 texture = ExtResource("1")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_9"]
 texture = ExtResource("1")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
-[sub_resource type="LabelSettings" id="LabelSettings_10"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_10"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_11"]
 font = ExtResource("9")
 font_size = 30
 outline_size = 6
@@ -54,10 +73,10 @@ shadow_size = 1
 shadow_color = Color(0.10196, 0.10196, 0.10196, 1)
 shadow_offset = Vector2(0.0, 2.0)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_11"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_12"]
 bg_color = Color(1, 1, 1, 0)
 
-[sub_resource type="LabelSettings" id="LabelSettings_12"]
+[sub_resource type="LabelSettings" id="LabelSettings_13"]
 font = ExtResource("9")
 font_size = 27
 outline_size = 6
@@ -66,10 +85,10 @@ shadow_size = 1
 shadow_color = Color(0.10196, 0.10196, 0.10196, 1)
 shadow_offset = Vector2(0.0, 2.0)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_13"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_14"]
 bg_color = Color(1, 1, 1, 0)
 
-[sub_resource type="LabelSettings" id="LabelSettings_14"]
+[sub_resource type="LabelSettings" id="LabelSettings_15"]
 font = ExtResource("9")
 font_size = 24
 font_color = Color(0.96863, 0.92941, 0.61569, 1)
@@ -104,7 +123,7 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(320.0, 568.0)
-texture = ExtResource("1753")
+texture = ExtResource("1626")
 expand_mode = 1
 mouse_filter = 2
 
@@ -133,11 +152,11 @@ offset_right = 300
 offset_top = -141
 offset_bottom = 141
 pivot_offset = Vector2(300.0, 141.0)
-texture = ExtResource("1735")
+texture = ExtResource("1608")
 expand_mode = 1
 mouse_filter = 2
 
-[node name="_finalMilestone" parent="_layout/_imgPopup" instance=ExtResource("1754")]
+[node name="_finalMilestone" parent="_layout/_imgPopup" instance=ExtResource("1627")]
 anchor_left = 0.5
 anchor_right = 0.5
 anchor_top = 0.5
@@ -148,7 +167,7 @@ offset_top = -0
 offset_bottom = -0
 mouse_filter = 2
 
-[node name="_progress" parent="_layout/_imgPopup" instance=ExtResource("1755")]
+[node name="_progress" parent="_layout/_imgPopup" instance=ExtResource("1628")]
 anchor_left = 0.5
 anchor_right = 0.5
 anchor_top = 0.8898
@@ -169,7 +188,7 @@ offset_right = 470
 offset_top = -212
 offset_bottom = 64
 pivot_offset = Vector2(470.0, 0.0)
-texture = ExtResource("1756")
+texture = ExtResource("1629")
 expand_mode = 1
 mouse_filter = 2
 
@@ -248,7 +267,7 @@ offset_right = 17.5
 offset_top = -21.5
 offset_bottom = 21.5
 pivot_offset = Vector2(17.5, 21.5)
-texture = ExtResource("1757")
+texture = ExtResource("1630")
 expand_mode = 1
 mouse_filter = 2
 
@@ -292,7 +311,7 @@ offset_right = 111.5
 offset_top = -105.5
 offset_bottom = 1.5
 pivot_offset = Vector2(111.5, 53.5)
-texture = ExtResource("1758")
+texture = ExtResource("1631")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(1.1, 1.1)
@@ -311,6 +330,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_6")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_7")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_8")
 theme_override_styles/hover = SubResource("StyleBoxTexture_9")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_10")
 mouse_filter = 0
 
 [node name="_txtBtnPlay" type="Label" parent="_layout/_panelBtnPlay/_btnPlay"]
@@ -329,8 +349,9 @@ horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_10")
+label_settings = SubResource("LabelSettings_11")
 mouse_filter = 2
+metadata/user_data = "localize"
 
 [node name="_panelSkip" type="Panel" parent="_layout/_panelBtnPlay"]
 anchor_left = 0.5
@@ -342,7 +363,7 @@ offset_right = 141.745
 offset_top = -35.8557
 offset_bottom = 35.8557
 pivot_offset = Vector2(141.7447, 35.8557)
-theme_override_styles/panel = SubResource("StyleBoxFlat_11")
+theme_override_styles/panel = SubResource("StyleBoxFlat_12")
 mouse_filter = 0
 
 [node name="Image_4" type="TextureRect" parent="_layout/_panelBtnPlay/_panelSkip"]
@@ -355,7 +376,7 @@ offset_right = 26
 offset_top = -20
 offset_bottom = 20
 pivot_offset = Vector2(26.0, 20.0)
-texture = ExtResource("1719")
+texture = ExtResource("1591")
 expand_mode = 1
 mouse_filter = 2
 
@@ -375,8 +396,24 @@ horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_12")
+label_settings = SubResource("LabelSettings_13")
 mouse_filter = 2
+metadata/user_data = "localize"
+
+[node name="_imgRating" type="TextureRect" parent="_layout"]
+anchor_left = 1
+anchor_right = 1
+anchor_top = 0.01
+anchor_bottom = 0.01
+offset_left = -231
+offset_right = 0
+offset_top = -0
+offset_bottom = 52
+pivot_offset = Vector2(231.0, 0.0)
+texture = ExtResource("188")
+expand_mode = 1
+mouse_filter = 2
+metadata/user_data = "LocalTexture"
 
 [node name="_panelHere" type="Panel" parent="_layout"]
 anchor_left = 0.0901
@@ -388,7 +425,7 @@ offset_right = 65.0315
 offset_top = -43.5992
 offset_bottom = 43.5992
 pivot_offset = Vector2(65.03145, 43.59925)
-theme_override_styles/panel = SubResource("StyleBoxFlat_13")
+theme_override_styles/panel = SubResource("StyleBoxFlat_14")
 mouse_filter = 0
 
 [node name="_imgFlag" type="TextureRect" parent="_layout/_panelHere"]
@@ -401,7 +438,7 @@ offset_right = 35.5
 offset_top = -36
 offset_bottom = 36
 pivot_offset = Vector2(35.5, 36.0)
-texture = ExtResource("1748")
+texture = ExtResource("1621")
 expand_mode = 1
 mouse_filter = 2
 
@@ -415,7 +452,7 @@ offset_right = 65.5
 offset_top = -30.5
 offset_bottom = 30.5
 pivot_offset = Vector2(65.5, 30.5)
-texture = ExtResource("1750")
+texture = ExtResource("1623")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.78, 0.78)
@@ -436,5 +473,5 @@ vertical_alignment = 1
 clip_text = true
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_14")
+label_settings = SubResource("LabelSettings_15")
 mouse_filter = 2

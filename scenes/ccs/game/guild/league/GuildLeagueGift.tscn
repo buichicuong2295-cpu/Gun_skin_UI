@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/common_gold.png.tres" id="198"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/common_gold.png.tres" id="199"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
 font = ExtResource("9")
@@ -18,6 +18,8 @@ offset_right = 0
 
 offset_bottom = 0
 
+mouse_filter = 2
+
 [node name="_imgItem" type="TextureRect" parent="."]
 anchor_left = 0
 anchor_right = 0
@@ -28,7 +30,7 @@ offset_right = 35
 offset_top = -35
 offset_bottom = 35
 pivot_offset = Vector2(35.0, 35.0)
-texture = ExtResource("198")
+texture = ExtResource("199")
 expand_mode = 1
 mouse_filter = 2
 

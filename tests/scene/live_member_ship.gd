@@ -1,4 +1,4 @@
-## Live (dev/sandbox) check of the membership: after login the server sends MEMBER_SHIP_INFO by itself (the JS
+## Live (dev/sandbox) check of the membership: after login the server sends MEMBER_SHIP_RANK_INFO by itself (the JS
 ## LoginManager asks nothing); the card infos are decoded, the lobby's membership tag opens the main popup and the
 ## leveling popup. Nothing is bought.
 ## Run: godot --path . res://tests/runner.tscn -- res://tests/scene/live_member_ship.gd [shot_dir] [user_id]
@@ -58,9 +58,15 @@ func run() -> int:
 	if not get_tree().current_scene is LobbyLayer:
 		return _fail
 	var data := MemberShipData.getInstance()
-	_check("MEMBER_SHIP_INFO received", await _waitFor(func(): return data.isAvailable(), 10.0))
-	print("membership: level %d active %s points %s/%s relegation %s expire %s cost %s cards %d" % [data.getCurrentLevel(),
-		data.isHavingCard(), data.getCurrentPoint(), data.getPromotionPoint(), data.getRelegationPoint(),
+	var got: bool = await _waitFor(func(): return data.isAvailable(), 10.0)
+	if not got and Net.unhandled.has(ProtoCmd.MEMBER_SHIP_INFO):
+		# the server still runs the old membership (MEMBER_SHIP_INFO 4035): the new JS client (RANK_INFO 4037) sees no
+		# membership there either -> nothing to check on this server
+		print("SKIP: the server sends the old MEMBER_SHIP_INFO (4035), not MEMBER_SHIP_RANK_INFO (4037)")
+		return _fail
+	_check("MEMBER_SHIP_RANK_INFO received", got)
+	print("membership: member id %d active %s points %s/%s relegation %s expire %s cost %s cards %d" % [data.getCurrentMemberId(),
+		data.isHavingCard(), data.getPoint3M(), data.getPromotionPoint(), data.getRelegationPoint(),
 		data.getExpirePoint(), data.getCost(), data.getInfos().size()])
 	for c in data.getInfos():
 		print("  card %d point %d benefits %s" % [c.getLevel(), c.getPoint(),

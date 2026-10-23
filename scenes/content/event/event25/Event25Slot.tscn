@@ -1,14 +1,14 @@
 [gd_scene load_steps=14 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/common_reddot.png.tres" id="331"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event25/e25_frame_blue.png.tres" id="1355"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event25/e25_frame_shadow_checked.png.tres" id="1356"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event25/e25_btn_claim.png.tres" id="1357"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event25/e25_icon_checked.png.tres" id="1358"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event25/e25_frame_choose_nap.png.tres" id="1359"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event25/e25_arrow_choose_nap.png.tres" id="1360"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event25/e25_icon_lock.png.tres" id="1361"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/common_reddot.png.tres" id="336"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event25/e25_frame_blue.png.tres" id="1216"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event25/e25_frame_shadow_checked.png.tres" id="1217"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event25/e25_btn_claim.png.tres" id="1218"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event25/e25_icon_checked.png.tres" id="1219"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event25/e25_frame_choose_nap.png.tres" id="1220"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event25/e25_arrow_choose_nap.png.tres" id="1221"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event25/e25_icon_lock.png.tres" id="1222"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
 font = ExtResource("2")
@@ -40,6 +40,8 @@ offset_right = 0
 
 offset_bottom = 0
 
+mouse_filter = 2
+
 [node name="image_background" type="NinePatchRect" parent="."]
 anchor_left = 0
 anchor_right = 0
@@ -50,7 +52,11 @@ offset_right = 254
 offset_top = -60
 offset_bottom = 60
 pivot_offset = Vector2(254.0, 60.0)
-texture = ExtResource("1355")
+texture = ExtResource("1216")
+patch_margin_left = 250
+patch_margin_right = 250
+patch_margin_top = 25
+patch_margin_bottom = 25
 mouse_filter = 2
 
 [node name="pos_gift1" type="Control" parent="image_background"]
@@ -96,7 +102,11 @@ offset_right = 250
 offset_top = -56
 offset_bottom = 56
 pivot_offset = Vector2(250.0, 56.0)
-texture = ExtResource("1356")
+texture = ExtResource("1217")
+patch_margin_left = 14
+patch_margin_right = 14
+patch_margin_top = 25
+patch_margin_bottom = 25
 modulate = Color(0, 0, 0, 1)
 mouse_filter = 2
 
@@ -148,9 +158,9 @@ offset_right = 73.5
 offset_top = -34
 offset_bottom = 34
 pivot_offset = Vector2(73.5, 34.0)
-texture_normal = ExtResource("1357")
-texture_pressed = ExtResource("1357")
-texture_disabled = ExtResource("1357")
+texture_normal = ExtResource("1218")
+texture_pressed = ExtResource("1218")
+texture_disabled = ExtResource("1218")
 ignore_texture_size = true
 stretch_mode = 0
 mouse_filter = 0
@@ -184,7 +194,7 @@ offset_right = 15.5
 offset_top = -15.5
 offset_bottom = 15.5
 pivot_offset = Vector2(15.5, 15.5)
-texture = ExtResource("331")
+texture = ExtResource("336")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.9, 0.9)
@@ -199,7 +209,7 @@ offset_right = 64
 offset_top = -51.5
 offset_bottom = 51.5
 pivot_offset = Vector2(64.0, 51.5)
-texture = ExtResource("1358")
+texture = ExtResource("1219")
 expand_mode = 1
 mouse_filter = 2
 
@@ -233,7 +243,11 @@ offset_right = 264
 offset_top = -134
 offset_bottom = 8
 pivot_offset = Vector2(264.0, 71.0)
-texture = ExtResource("1359")
+texture = ExtResource("1220")
+patch_margin_left = 14
+patch_margin_right = 14
+patch_margin_top = 25
+patch_margin_bottom = 25
 mouse_filter = 2
 
 [node name="img_arrow" type="NinePatchRect" parent="image_background/img_highLight"]
@@ -246,7 +260,11 @@ offset_right = 17
 offset_top = -97.5
 offset_bottom = -44.5
 pivot_offset = Vector2(17.0, 26.5)
-texture = ExtResource("1360")
+texture = ExtResource("1221")
+patch_margin_left = 14
+patch_margin_right = 14
+patch_margin_top = 25
+patch_margin_bottom = 25
 mouse_filter = 2
 
 [node name="image_lock" type="TextureRect" parent="image_background"]
@@ -259,6 +277,6 @@ offset_right = 25
 offset_top = -29.5
 offset_bottom = 29.5
 pivot_offset = Vector2(25.0, 29.5)
-texture = ExtResource("1361")
+texture = ExtResource("1222")
 expand_mode = 1
 mouse_filter = 2

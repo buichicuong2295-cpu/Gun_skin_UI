@@ -1,12 +1,12 @@
-[gd_scene load_steps=16 format=3]
+[gd_scene load_steps=17 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31/e31_btn_close.png.tres" id="1599"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31-ranking/e31_progress_bar_bgr_2.png.tres" id="1637"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31-ranking/e31_progress_bar_short_2.png.tres" id="1638"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31/e31_bar_milestone.png.tres" id="1640"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31-ranking/e31_popup_bg_1.png.tres" id="1643"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/event/event31/milestonePopup/Event31MilestoneFinalWidget.tscn" id="1644"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31/e31_btn_close.png.tres" id="1471"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31-ranking/e31_progress_bar_bgr_2.png.tres" id="1509"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31-ranking/e31_progress_bar_short_2.png.tres" id="1510"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31/e31_bar_milestone.png.tres" id="1512"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31-ranking/e31_popup_bg_1.png.tres" id="1515"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/event/event31/milestonePopup/Event31MilestoneFinalWidget.tscn" id="1516"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(0, 0, 0, 0.23137)
@@ -22,16 +22,34 @@ bg_color = Color(1, 1, 1, 0)
 bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5"]
-texture = ExtResource("1599")
+texture = ExtResource("1471")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6"]
-texture = ExtResource("1599")
+texture = ExtResource("1471")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7"]
-texture = ExtResource("1599")
+texture = ExtResource("1471")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8"]
-texture = ExtResource("1599")
+texture = ExtResource("1471")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_9"]
 
 [node name="Layer" type="Control"]
 offset_right = 640
@@ -61,7 +79,11 @@ offset_right = 258
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(258.0, 0.0)
-texture = ExtResource("1643")
+texture = ExtResource("1515")
+patch_margin_left = 172
+patch_margin_right = 172
+patch_margin_top = 93
+patch_margin_bottom = 93
 mouse_filter = 2
 
 [node name="_scrollView" type="ScrollContainer" parent="_layout"]
@@ -92,7 +114,7 @@ offset_right = 98
 offset_top = -35.5
 offset_bottom = 35.5
 pivot_offset = Vector2(0.0, 35.5)
-texture = ExtResource("1640")
+texture = ExtResource("1512")
 expand_mode = 1
 mouse_filter = 2
 
@@ -124,7 +146,11 @@ offset_right = 39.5
 offset_top = -676
 offset_bottom = -0
 pivot_offset = Vector2(39.5, 676.0)
-texture = ExtResource("1637")
+texture = ExtResource("1509")
+patch_margin_left = 11
+patch_margin_right = 11
+patch_margin_top = 48
+patch_margin_bottom = 45
 mouse_filter = 2
 
 [node name="_imgProgress" type="NinePatchRect" parent="_layout/_scrollView/_scrollView_Content/_imgProgressBgr"]
@@ -137,7 +163,11 @@ offset_right = 12
 offset_top = -40
 offset_bottom = -4
 pivot_offset = Vector2(12.0, 36.0)
-texture = ExtResource("1638")
+texture = ExtResource("1510")
+patch_margin_left = 11
+patch_margin_right = 12
+patch_margin_top = 11
+patch_margin_bottom = 11
 mouse_filter = 2
 
 [node name="_panelBottom" type="Panel" parent="_layout/_scrollView/_scrollView_Content"]
@@ -166,7 +196,7 @@ pivot_offset = Vector2(249.51005, 271.1954)
 theme_override_styles/panel = SubResource("StyleBoxFlat_4")
 mouse_filter = 2
 
-[node name="_finalMilestone" parent="_layout/_imgBgrTop" instance=ExtResource("1644")]
+[node name="_finalMilestone" parent="_layout/_imgBgrTop" instance=ExtResource("1516")]
 anchor_left = 0.5
 anchor_right = 0.5
 anchor_top = 0.3855
@@ -191,5 +221,6 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_5")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_6")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_7")
 theme_override_styles/hover = SubResource("StyleBoxTexture_8")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_9")
 mouse_filter = 0
 scale = Vector2(0.9, 0.9)

@@ -9,6 +9,8 @@ offset_right = 0
 
 offset_bottom = 0
 
+mouse_filter = 2
+
 [node name="_root" type="Control" parent="."]
 anchor_left = 0
 anchor_right = 0
@@ -30,6 +32,7 @@ offset_right = 7
 offset_top = -0
 offset_bottom = -0
 mouse_filter = 2
+metadata/user_data = "{\"atlas\":\"res.spine.prophecy.stickBox\",\"animation\":\"idle\"}"
 
 [node name="_blackBackground" type="Panel" parent="_root"]
 anchor_left = 0
@@ -44,6 +47,8 @@ pivot_offset = Vector2(320.0, 1136.0)
 theme_override_styles/panel = SubResource("StyleBoxFlat_1")
 modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
+metadata/user_data = "FullScreen"
+metadata/full_screen = true
 
 [node name="_spineResult" type="Control" parent="_root"]
 anchor_left = 0
@@ -55,3 +60,4 @@ offset_right = 7
 offset_top = -0
 offset_bottom = -0
 mouse_filter = 2
+metadata/user_data = "{\"atlas\":\"res.spine.prophecy.stickBox\",\"animation\":\"idle\"}"

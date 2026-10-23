@@ -10,7 +10,6 @@ var _avatar: Avatar = null
 static func create() -> GuildInactiveMemberWidget:
 	var w := GuildInactiveMemberWidget.new()
 	w.syncAllChild(Ccs.GuildInactiveMemberWidget)
-	GuildMessageMilestone.restoreCcsTexture(w.ui("_imgMilestone"), "guild-news/tab_1.png")
 	var holder: Control = w.ui("_avatar")
 	w._avatar = Avatar.create("", Avatar.AVATAR_TYPE_SQUARE)
 	w._avatar.position = holder.size * 0.5

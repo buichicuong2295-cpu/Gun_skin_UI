@@ -66,6 +66,12 @@ func _sources(tscn: String) -> Array:
 		return []
 	var rel2 := tscn.trim_prefix("res://scenes/ccs/").trim_suffix(".tscn")
 	var out := []
+	# StudioX layouts (build_ui.py studiox_layouts: tools/studiox/<folder>/<x>.json -> scenes/ccs/game/<folder>/<x>.tscn)
+	# replace the export JSON / .csd of the same name: when one exists, it is the only source
+	if rel2.begins_with("game/"):
+		var sx := _client.path_join("tools/studiox/" + rel2.trim_prefix("game/") + ".json")
+		if FileAccess.file_exists(sx) and _objectData(sx) is Dictionary:
+			return [sx]
 	for p in [_client.path_join("tools/ccs/ccs/export/" + rel2 + ".json"), _client.path_join("tools/ccs/ccs/cocosstudio/" + rel2 + ".csd")]:
 		if FileAccess.file_exists(p):
 			out.append(p)
@@ -119,8 +125,38 @@ func _objectData(src: String):
 		var data = JSON.parse_string(FileAccess.get_file_as_string(src))
 		if not data is Dictionary:
 			return null
-		return data.get("Content", {}).get("Content", {}).get("ObjectData")
+		var od = data.get("Content", {}).get("Content", {}).get("ObjectData")
+		if src.contains("/tools/studiox/"):
+			if not str(data.get("Version", "")).begins_with("4.") or not od is Dictionary:
+				return null  # StudioxReader skips non-4.x files
+			_studioxOrder(od)
+		return od
 	return _csdObjectData(src)
+
+
+## parser.py normalize_studiox: siblings stably ordered by ZOrder (UserData "zOrder: N" wins), as the converter emits
+## them (Cocos draws by local z order); the same-name dedupe (_godotNames) depends on that order
+func _studioxOrder(o: Dictionary) -> void:
+	var kids = o.get("Children")
+	if not kids is Array:
+		return
+	var keyed := []
+	var anyZ := false
+	for i in kids.size():
+		var c = kids[i]
+		if not c is Dictionary:
+			continue
+		_studioxOrder(c)
+		var z := int(c.get("ZOrder", 0))
+		var m := RegEx.create_from_string("zOrder\\s*:\\s*(-?\\d+)").search(str(c.get("UserData", "")))
+		if m != null:
+			z = int(m.get_string(1))
+		anyZ = anyZ or z != 0
+		keyed.append([z, i, c])
+	if not anyZ:
+		return
+	keyed.sort_custom(func(a, b): return a[0] < b[0] or (a[0] == b[0] and a[1] < b[1]))
+	o["Children"] = keyed.map(func(k): return k[2])
 
 
 ## .csd: <ObjectData>/<AbstractNodeData> attributes are the JSON scalars, their sub-elements (Size, Position, Scale,
@@ -175,7 +211,11 @@ func _walk(o: Dictionary, g: Node, parentT: Transform2D, inv: Transform2D, rootH
 		var c: Dictionary = kids[i]
 		var nm: String = names[i]
 		var gn: Node = byName.get(nm)
-		if gn == null or not gn is CanvasItem:
+		if gn == null:
+			# a Cocos node the converter did not emit (fake nodes are filtered above): the layout lost it
+			diffs.append({"node": path + "/" + nm, "type": str(c.get("ctype", "")), "missing": true, "d": -1})
+			continue
+		if not gn is CanvasItem:
 			continue
 		var pos := Vector2(float(c.get("Position", {}).get("X", 0)), float(c.get("Position", {}).get("Y", 0)))
 		var sz := _size(c)

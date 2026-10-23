@@ -32,8 +32,6 @@ static func getAnimFrames(itemID: int) -> Array:
 			return A["MEDAL"]
 		ItemConstants.ITEM_ID.RANKING_POINT:
 			return A["RANKING_POINT"]
-		ItemConstants.ITEM_ID.EVENT26_POINT:
-			return A["E26_POINT"]
 	return [ItemUtils.getItemImage(itemID)]
 
 
@@ -110,11 +108,11 @@ static func animEarnItem(itemID: int, itemAmount: float, parent: Node, pos: Vect
 
 # ──────────────────────── Coordinates (Cocos <-> Godot) ────────────────────────
 
-## cc.winSize: the visible design area
+## cc.winSize: the visible design area (the screen's, also for a node not in the tree yet)
 static func getWinSize(node: Node) -> Vector2:
 	if node and node.is_inside_tree():
 		return node.get_viewport().get_visible_rect().size
-	return BaseNode.DESIGN_SIZE
+	return RoomUtil.WIN_SIZE
 
 
 ## Utility.getWorldPosition(node): the node's anchor point (pivot) in Cocos world space
@@ -159,6 +157,14 @@ static func setGrayScaleEnabled(node: CanvasItem, enabled: bool) -> void:
 
 
 ## UIUtils.initPressableWidget(widget, onPressed): scale 0.9 while held, click sound, callback on release inside
+## a touch event to handle: not the first finger's touch while Godot emulates the mouse from it (the default,
+## input_devices/pointing/emulate_mouse_from_touch), else every tap reaches a gui_input twice (the emulated
+## InputEventMouseButton first, then this InputEventScreenTouch, in another coordinate space): actions ran twice
+## (toggles flipped back) or the tap was dropped (press / release positions from the two streams)
+static func isRealTouch(e: InputEvent) -> bool:
+	return e is InputEventScreenTouch and not ((e as InputEventScreenTouch).index == 0 and Input.is_emulating_mouse_from_touch())
+
+
 static func initPressableWidget(widget: Control, onPressed: Callable, useSound: bool = true) -> void:
 	if not is_instance_valid(widget):
 		return
@@ -192,7 +198,14 @@ static func collectItem(itemID: int, itemAmount: float, fromPos, desNode: Canvas
 		delay: float = 0.0, callback: Callable = Callable(), maxCharacters: int = 7) -> void:
 	if parent == null:
 		parent = ScreenMgr.getCurrScreen()
-	if not is_instance_valid(parent) or not is_instance_valid(desNode):
+	if not is_instance_valid(parent):
+		return
+	if not is_instance_valid(desNode):
+		# nowhere to fly still reports done: the caller may wait for the callback to run its next step
+		if callback.is_valid():
+			var t := parent.create_tween()
+			t.tween_interval(maxf(delay, 0.0))
+			t.tween_callback(callback)
 		return
 	var win := getWinSize(parent)
 	var from: Vector2 = fromPos if fromPos != null else win * 0.5
@@ -216,3 +229,13 @@ static func collectItem(itemID: int, itemAmount: float, fromPos, desNode: Canvas
 			callback.call()
 	ActionUtils.collectItems(parent, RewardActions.COLLECTING_ANIM_PREFIX + str(itemID), frames, amount, from, toPos,
 		itemCallback, 1.0, RewardActions.ICON_DESIGN_SIZE, null, onFinish, Callable(), delay)
+
+
+## setItemIcon(image, itemId): the item's config icon on image; nothing when the id has no config
+static func setItemIcon(image: Control, itemId: int) -> void:
+	if not is_instance_valid(image) or not itemId:
+		return
+	var item := ItemsManager.getInstance().getItemConfig(itemId)
+	if not item:
+		return
+	UIUtils.loadTexture(image, item.getIcon())

@@ -1,12 +1,15 @@
 ## OfferLayer — src/offer/view/root/OfferLayer.js + OfferLayerBase001.js, OfferLayerSpine.js and the popup themes
-## (OfferLayer001..008: a banner picture; Spine001..004: a banner spine on the spine layout): the offer name, its hint,
+## (OfferLayer001..008: a banner picture; Spine001..004: a banner spine on the spine layout; OfferZLPPopup — was
+## OfferZaloPayPopup — theme 12: the ZLP banner, ZLP pay buttons only, green, the offer's discount): the offer name, its hint,
 ## the countdown, the main item (amount + icon) over the bonus items (tap = item hint), the bonus percent stamp
 ## (>= 300 %), the pay buttons (OfferNodePay: one per channel with a pack for the price). The shown pack
 ## (OfferNodePay.EVENT_UPDATE_PACK) scales the bonus percent and the amounts by its channel's offer rate (setOfferBuff);
 ## a purchase (ShopModule.EVENT_PAY_SUCCESS_TRACKING) closes the popup. OfferPremiumLayer (themes 19..21) is its own
 ## class, OfferLayerPaymentChannel (the first pay offer) extends this one.
+## The running magic wand (OfferCouponIcon on _nodeCoupon) adds its percent to the gold / gems (setOfferBuff); once
+## shown, the wands fly from it to those amounts (first time a session) which count up green (_checkCouponAnim).
 ## TODO(GĐ3): the token row of the pack (setTokenBonus: gold / gem of the pack, Event15 tokens, gold <-> gem
-## exchange), the channel rate nerf arrows, offer coupons, gun skin main items, the item tooltip panel (_imgItemHint).
+## exchange), the channel rate nerf arrows, gun skin main items, the item tooltip panel (_imgItemHint).
 class_name OfferLayer
 extends PopupBehavior
 
@@ -26,6 +29,7 @@ const THEMES := {
 	8: ["base", "offer_popup_001.png", "", "", Vector2.ZERO, 1.0, Vector2.ZERO],
 	10: ["spine", "offer_popup_border.png", Res.spine_onboard_banner_atlas, "idle", Vector2.ZERO, 1.0, Vector2(592, 857)],
 	11: ["spine", "", Res.spine_schedule_banner_atlas, "anim", Vector2(0, 0), 1.0, Vector2.ZERO],
+	12: ["base", "popup_zlp_2.png", "", "", Vector2.ZERO, 1.0, Vector2.ZERO],  # OfferZLPPopup
 }
 
 var _offer: Offer = null
@@ -45,6 +49,9 @@ var _nameFontSize := 35
 var _defaultShopType: int = ShopConstant.SHOP_TYPE.SHOP_GOLD  # OfferLayerBase001.DEFAULT_SHOP_TYPE
 var _pack: PaymentPackageInfo = null
 var _trackingFromFlow = null
+var _couponIcon: OfferCouponIcon = null
+var _popupIsShown := false
+var _updateTextValueAnimated := false
 
 
 ## OfferLayer.create(theme): the premium themes get OfferPremiumLayer, unknown ones the 001 look
@@ -63,6 +70,7 @@ func _build() -> void:
 	_initPopup(200)
 	_initCCS(cfg)
 	_hintDelegate = ItemHintDelegate.new(self)
+	initOfferCoupons()
 
 
 ## the parts placed from the layout's rects (real once in the tree): the spine banner size, the hint, the pay node
@@ -198,12 +206,26 @@ func setData(offer: Offer) -> void:
 	setEXP(offer.getEXP())
 	setItems(offer.getItems())
 	setBonusPercentage(offer.getBonusPercentage())
+	if _theme == OfferConstant.THEME.THEME_REPAY_ZLP:
+		_setZLPData(offer)
 	if _pack == null and _nodePay.getCurrentPack():  # onEnter
 		setPaymentPack(_nodePay.getCurrentPack())
+	elif _pack:  # the pay node showed its pack before the items were made
+		setOfferBuff(_pack)
 
 
 func getID() -> int:
 	return _id
+
+
+## OfferZLPPopup.setData: ZLP only, the offer's discount, green buttons, the hint at 40 % of the banner (Cocos y)
+func _setZLPData(offer: Offer) -> void:
+	_nodePay.setChannel(ShopConstant.CHANNEL.ZLP)
+	_nodePay.setDiscount(offer.getDiscount())
+	_nodePay.loadBtnsPayFile("btn_green_2.png")
+	var parent := _txtHint.get_parent() as Control
+	if parent:
+		_txtHint.position.y = parent.size.y - (ui("_imgBanner") as Control).size.y * 0.40 - _txtHint.size.y * 0.5
 
 
 func setOfferName(n: String) -> void:
@@ -235,20 +257,26 @@ func updatePack(d) -> void:
 		setPaymentPack(d["pack"])
 
 
-func setPaymentPack(pack: PaymentPackageInfo) -> void:
+func setPaymentPack(pack: PaymentPackageInfo, checkCoupon: bool = true) -> void:
 	_pack = pack
 	setOfferBuff(pack)
+	if _popupIsShown and checkCoupon:
+		_checkCouponAnimations()
 
 
-## the channel's offer rate on the bonus percent, the main item and the bonus items (coupons not ported)
+## the channel's offer rate on the bonus percent, the main item and the bonus items; the gold / gems also get the
+## magic wand's percent
 func setOfferBuff(pack: PaymentPackageInfo) -> void:
 	if pack == null:
 		return
 	var channelRate := OfferData.getInstance().getChannelRate(pack.channel)
+	var couponPercent := _getCouponPercent()
 	setBonusPercentage(ceili(_bonusPercentage * channelRate))
 	if _mainItem and _mainItem.has_meta(&"itemId"):
 		var itemId: int = _mainItem.get_meta(&"itemId")
-		var amount := ceilf(float(_mainItem.get_meta(&"originalAmount")) * channelRate)
+		var totalRate := channelRate + couponPercent / 100.0 if _isCouponItem(itemId) else channelRate
+		var amount := ceilf(float(_mainItem.get_meta(&"originalAmount")) * totalRate)
+		_mainItem.set_meta(&"amountValue", amount)
 		var txt := GameUtils.formatTextAmountItem(itemId, amount, 13, true)
 		if _mainItem.get_meta(&"isPercent", false):
 			txt = "+" + GameUtils.formatTextAmountItem(itemId, amount, 13, false) + "%"
@@ -259,7 +287,8 @@ func setOfferBuff(pack: PaymentPackageInfo) -> void:
 		var txt := w.get_node_or_null("txtAmount") as Label
 		if txt == null:
 			continue
-		var amount := _calcNewBonusItemAmount(w, channelRate)
+		var amount := _calcNewBonusItemAmount(w, channelRate, couponPercent)
+		w.set_meta(&"amountValue", amount)
 		txt.text = GameUtils.formatTextAmountItem(w.get_meta(&"itemId"), amount, 4, true)
 		TextUtils.fitTextWidth(txt, w.size.x - 10)
 		var ms := txt.get_minimum_size()
@@ -267,8 +296,74 @@ func setOfferBuff(pack: PaymentPackageInfo) -> void:
 		txt.position = Vector2(w.size.x - 10 - ms.x, w.size.y - 20 - ms.y * 0.5)
 
 
-func _calcNewBonusItemAmount(widget: Control, channelRate: float) -> float:
-	return floorf(float(widget.get_meta(&"originalAmount")) * channelRate)
+func _calcNewBonusItemAmount(widget: Control, channelRate: float, couponPercent: float = 0.0) -> float:
+	var totalRate := channelRate + couponPercent / 100.0 if _isCouponItem(widget.get_meta(&"itemId")) else channelRate
+	return floorf(float(widget.get_meta(&"originalAmount")) * totalRate)
+
+
+static func _isCouponItem(itemId: int) -> bool:
+	return OfferConstant.OFFER_COUPON.AFFECTED_ITEM_IDS.has(itemId)
+
+
+# ──────────────────────── Offer coupon ────────────────────────
+
+## the coupon that runs out first, on _nodeCoupon (the layer without one)
+func initOfferCoupons() -> void:
+	var coupon := OfferManager.getInstance().getNextExpiringCoupon()
+	if coupon == null:
+		return
+	_couponIcon = OfferCouponIcon.create()
+	_couponIcon.setCoupon(coupon)
+	var parent: Node = ui("_nodeCoupon") if hasUi("_nodeCoupon") else getRootNode()
+	parent.add_child(_couponIcon)
+
+
+func getCouponIcon() -> OfferCouponIcon:
+	return _couponIcon if is_instance_valid(_couponIcon) else null
+
+
+func _onShowDone() -> void:
+	super()
+	_popupIsShown = true
+	_checkCouponAnimations()
+
+
+func _checkCouponAnimations() -> void:
+	_checkCouponAnim()
+	OfferManager.getInstance().setCouponTrailAnimated(true)
+
+
+## the gold / gem amounts: a wand flies to each, then it counts up green (later: green at once)
+func _checkCouponAnim() -> void:
+	var percent := _getCouponPercent()
+	if percent <= 0:
+		if is_instance_valid(_couponIcon):
+			_couponIcon.queue_free()
+		_couponIcon = null
+		return
+	if _mainItem and _mainItem.has_meta(&"itemId") and _isCouponItem(_mainItem.get_meta(&"itemId")):
+		_animUpdateTxtAmount(_mainItem, float(_mainItem.get_meta(&"amountValue", _mainItem.get_meta(&"originalAmount"))),
+			percent, 13)
+	for w: Control in _bonusItems:
+		if not is_instance_valid(w) or not w.has_meta(&"itemId") or not _isCouponItem(w.get_meta(&"itemId")):
+			continue
+		var txt := w.get_node_or_null("txtAmount") as Label
+		if txt:
+			_animUpdateTxtAmount(txt, float(w.get_meta(&"amountValue", w.get_meta(&"originalAmount"))), percent, 4)
+	_updateTextValueAnimated = true
+
+
+func _animUpdateTxtAmount(text: Control, current: float, percent: float, maxChar: int = 4) -> void:
+	OfferCouponUtils.animUpdateTxtAmount(self, _couponIcon, text, current, percent, maxChar, _updateTextValueAnimated)
+
+
+func _getCouponPercent() -> float:
+	if not is_instance_valid(_couponIcon):
+		return 0.0
+	var couponData := _couponIcon.getCouponData()
+	if couponData == null or couponData.isExpired():
+		return 0.0
+	return maxf(0.0, couponData.getPercentValue())
 
 
 ## a purchase: the offer is bought
@@ -364,7 +459,7 @@ func _addBonusItem(item: Offer.Item) -> Control:
 		bg.position = Vector2(w, h) * 0.5 - bg.size * 0.5
 		widget.add_child(bg)
 	var img := TextureRect.new()
-	img.texture = ResMgr.getFrame(item.getImageName())
+	img.texture = ResMgr.getFrame(item.getIcon() if item.getIcon() != "" else item.getImageName())
 	if img.texture == null:
 		img.texture = ResMgr.getFrame(item.getMainImageName())
 	if img.texture:

@@ -3,7 +3,6 @@
 ## skins, forge purchases, other players. Responses go into EndlessBossData then to the open layers (untyped: they
 ## are the views of this module) and the CustomEvent.ENDLESS_BOSS_* events.
 ## TODO(GĐ6): ResourceDownloader group ENDLESS_BOSS before the enter request
-## TODO(GĐ3): ShopModule.cmdSendShopInfo(ShopType.EndlessBoss) after the purchase info
 class_name EndlessBossNetworkHandler
 extends RootNetworkHandler
 
@@ -16,6 +15,7 @@ var _inventory: EndlessBossInventoryData = null
 var _shop: EndlessBossShopData = null
 var _payment: EndlessBossPaymentData = null
 var _responseInfoCallback: Callable = Callable()
+var _responseEnterCallback: Callable = Callable()
 var _responseSkinSelectCallback: Callable = Callable()
 var _responseGearUpgradeWithResetPreviewCallback: Callable = Callable()
 var _prefetchShopOnPurchaseInfo := true
@@ -132,7 +132,9 @@ func sendInfoRequest(callback: Callable = Callable()) -> void:
 	sendProtobuf(ProtoCmd.ENDLESS_BOSS_INFO)
 
 
-func sendEnterRequest() -> void:
+## callback: once the boss screen is shown (ScreenMgr entered callback)
+func sendEnterRequest(callback: Callable = Callable()) -> void:
+	_responseEnterCallback = callback
 	sendProtobuf(ProtoCmd.ENDLESS_BOSS_ENTER)
 
 
@@ -299,7 +301,9 @@ func onInfoResponse(response: Dictionary) -> void:
 
 func onEnterResponse(response: Dictionary) -> void:
 	_parseGeneralInfo(response.generalInfo)
-	ScreenMgr.viewScreenById(ScreenMgr.SCREEN_ID.ENDLESS_BOSS)
+	var callback := _responseEnterCallback
+	_responseEnterCallback = Callable()
+	ScreenMgr.viewScreenById(ScreenMgr.SCREEN_ID.ENDLESS_BOSS, callback)
 	sendRankingInfoRequest(RT.RankingTypeEndlessBossMembership)
 	sendRankingInfoRequest(RT.RankingTypeEndlessBossPower)
 	sendPaymentPurchaseInfoRequest()
@@ -373,6 +377,11 @@ func onTimestampsResponse(response: Dictionary) -> void:
 
 
 func onPlayResultResponse(response: Dictionary) -> void:
+	# the map / loop / previous milestone just played, cached BEFORE setScenarioInfo overwrites them (no other
+	# response touches the scenario between 2 play results)
+	var wonMap := _data.getAscensionMap()
+	var wonLoop := _data.getAscensionLoop()
+	var wonPrevMilestone := _data.getPrevMilestoneMap()
 	_data.setPlayInProgress(false)
 	_data.setLastPlayResultType(response.resultType)
 	_data.setScenarioInfo(response.scenarioInfo)
@@ -381,9 +390,25 @@ func onPlayResultResponse(response: Dictionary) -> void:
 	_inventory.setFlame(float(response.flame))
 	_inventory.parseProtoEnergyInfo(response.energyInfo)
 	_inventory.setPlayResultRewards(ItemGiftData.createFromDataGifts(response.rewards))
+	_onAscensionMilestoneGranted(response, wonMap, wonLoop, wonPrevMilestone)
+	var P := ProtoEnum.endless_boss.PlayResultType
+	var resultType := int(response.get("resultType", 0))
+	if resultType == P.PlayResultTypeLose or resultType == P.PlayResultTypeTimeRunOut:
+		_manager.requestOffer()  # the server issues the boss offer on these 2 results
 	var playLayer = _manager.getPlayLayer()
 	if is_instance_valid(playLayer):
 		playLayer.onPlayResultResponse(response)
+
+
+## the milestone queued and its blind boxes sent to open AT ONCE ("Continue" plays several maps; Home replays them
+## only once the play layer exits, too late to open them then)
+func _onAscensionMilestoneGranted(response: Dictionary, map: int, loop: int, prevMilestone: int) -> void:
+	var rewards := ItemGiftData.createFromDataGifts(response.get("ascensionMilestoneRewards", []))
+	if rewards.is_empty():
+		return
+	var milestone := _data.addAscensionMilestone(map, loop, rewards, prevMilestone)
+	for box in milestone.blindBoxes:
+		BlindBoxManager.getInstance().getNetwork().sendOpenBlindBox(box.boxId, 1)
 
 
 func onErrorResponse(response: Dictionary) -> void:
@@ -461,6 +486,8 @@ func onGearQuickEvolveResponse(response: Dictionary) -> void:
 
 func onGearPreviewResponse(response: Dictionary) -> void:
 	_inventory.parseProtoGearPreview(response)
+	if _manager.getOffer():
+		EventBus.dispatchCustomEvent(EndlessBossManager.OFFER_UPDATED_EVENT)
 	var layer = _layer()
 	if layer:
 		layer.onGearPreview(response)
@@ -585,8 +612,12 @@ func onSkinSelectResponse(response: Dictionary) -> void:
 		cb.call()
 
 
+## the forge pay channels / packs (SHOP_ENDLESS_BOSS shop info, EndlessBossPaymentData.checkShopResponse) asked
+## right after, unless asked from the lobby (prefetchShop false: ShopModule keeps one shop info callback slot)
 func onPaymentInfoResponse(response: Dictionary) -> void:
 	_payment.updateFromResponse(response)
+	if _prefetchShopOnPurchaseInfo:
+		ShopModule.getInstance().cmdSendShopInfo(ShopConstant.SHOP_TYPE.SHOP_ENDLESS_BOSS)
 	_fire(CustomEvent.ENDLESS_BOSS_PAYMENT_REFRESH_REDDOT)
 
 
@@ -597,6 +628,9 @@ func onPurchaseUseResponse(response: Dictionary) -> void:
 	var itemRewards := RewardItemData.createFromProtoObjectArr(response.gifts)
 	if itemRewards.any(func(i): return not EndlessBossUtils.isEndlessBossItem(i.getID())):
 		LobbyModule.getInstance().sendUpdateInventory()
+	var layer = _layer()
+	if layer:
+		layer.onPurchaseUse(response)
 	_fire(CustomEvent.ENDLESS_BOSS_PAYMENT_PURCHASE_USE, response)
 	_fire(CustomEvent.ENDLESS_BOSS_PAYMENT_REFRESH_REDDOT)
 

@@ -1,9 +1,9 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=15 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/room_btn_share.png.tres" id="990"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-0-vn/ChucMung.png.tres" id="2326"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/Chucmung_Board.png" id="2334"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/room_btn_share.png.tres" id="845"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-0-vn/ChucMung.png.tres" id="2327"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/Chucmung_Board.png" id="2335"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
 font = ExtResource("9")
@@ -19,29 +19,47 @@ outline_size = 6
 outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
-texture = ExtResource("990")
+texture = ExtResource("845")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
-texture = ExtResource("990")
+texture = ExtResource("845")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5"]
-texture = ExtResource("990")
+texture = ExtResource("845")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6"]
-texture = ExtResource("990")
+texture = ExtResource("845")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
-[sub_resource type="LabelSettings" id="LabelSettings_7"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_8"]
 font = ExtResource("9")
 font_size = 47
 font_color = Color(0.33333, 0.070588, 0, 1)
 
-[sub_resource type="LabelSettings" id="LabelSettings_8"]
+[sub_resource type="LabelSettings" id="LabelSettings_9"]
 font = ExtResource("9")
 font_size = 32
 outline_size = 6
 outline_color = Color(0, 0, 0, 1)
 
-[sub_resource type="LabelSettings" id="LabelSettings_9"]
+[sub_resource type="LabelSettings" id="LabelSettings_10"]
 font = ExtResource("9")
 font_size = 32
 outline_size = 6
@@ -62,7 +80,7 @@ offset_right = 307
 offset_top = -282
 offset_bottom = 282
 pivot_offset = Vector2(307.0, 282.0)
-texture = ExtResource("2334")
+texture = ExtResource("2335")
 expand_mode = 1
 mouse_filter = 2
 
@@ -76,7 +94,7 @@ offset_right = 288
 offset_top = -196
 offset_bottom = 196
 pivot_offset = Vector2(288.0, 196.0)
-texture = ExtResource("2326")
+texture = ExtResource("2327")
 expand_mode = 1
 mouse_filter = 2
 
@@ -128,6 +146,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_3")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_4")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_5")
 theme_override_styles/hover = SubResource("StyleBoxTexture_6")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_7")
 mouse_filter = 0
 scale = Vector2(0.7, 0.7)
 
@@ -147,7 +166,7 @@ vertical_alignment = 1
 clip_text = true
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_7")
+label_settings = SubResource("LabelSettings_8")
 mouse_filter = 2
 
 [node name="_txtContent1" type="Label" parent="_imgPopup"]
@@ -165,7 +184,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_8")
+label_settings = SubResource("LabelSettings_9")
 mouse_filter = 2
 
 [node name="_txtContent2" type="Label" parent="_imgPopup"]
@@ -183,5 +202,5 @@ horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_9")
+label_settings = SubResource("LabelSettings_10")
 mouse_filter = 2

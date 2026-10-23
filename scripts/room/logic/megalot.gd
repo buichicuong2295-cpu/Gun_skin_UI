@@ -103,8 +103,17 @@ func _visualNode() -> Node2D:
 	return spine if spine else spriteFish
 
 
+## setPath (Fish.js:478-480) puts it on the orbit point of its moved time; appear blocks the move right after, so the
+## whole intro plays there (not where the node was before: (0, 0), the corner of the board)
+func setup(fish_data: Dictionary, room_scale: float, current_time: float) -> void:
+	super(fish_data, room_scale, current_time)
+	_viewPos = RoomScene.instance.toView(mover.pos) if RoomScene.instance else mover.pos
+	position = _viewPos
+
+
 ## SpineFish defaults: the jelly boss scale (initScaleFactor) — the meta has them
 func appear() -> void:
+	super()  # Fish.appear: visible, the buff outline
 	blockMove = true
 	RoomModule.getInstance().requestMegalotBossInfo()
 	setReward(0)
@@ -216,7 +225,7 @@ func onUpdateGold(info: Dictionary) -> void:
 func onGacha(info: Dictionary, winnerId: int, callback: Callable) -> void:
 	isDead = true
 	blockMove = true
-	z_index = 1100  # in the game frame (-100): over the room but the result / broadcast
+	z_index = RoomScene.Z_GAME_MEGALOT  # setLocalZOrder(1000) in imageInGame: over the game, under the boards
 	_imgBoard.visible = false
 	_imgUserBubble.visible = false
 	spriteFish.visible = false
@@ -466,22 +475,26 @@ static func _pickRandomIndices(total: int, n: int) -> Array:
 
 # ──────────────────────── MegalotRemainTimeBehavior ────────────────────────
 
-## startRemainTimeCountdown(seconds): once per boss; red blink from <= 5 s, a pulse every second
+## startRemainTimeCountdown(seconds): starts or syncs the countdown from the server info (57ca58ec1f): later calls
+## only update the remain time, no second schedule; red blink from <= 5 s, a pulse every second
 func startRemainTimeCountdown(remainTime: float) -> void:
-	if _remainTimeStarted:
-		return
-	_remainTimeStarted = true
 	_remainTime = maxi(0, floori(remainTime))
 	_refreshRemainTimeText()
 	if _remainTime <= 0:
+		_stopRemainTimeCountdown()
 		return
 	if _remainTime <= REMAIN_TIME_WARNING_THRESHOLD:
-		_enableRemainTimeWarning()
+		if not _remainTimeWarning:
+			_enableRemainTimeWarning()
+	if _remainTimeStarted:
+		return
+	_remainTimeStarted = true
 	_remainTick = 0
 
 
 func _stopRemainTimeCountdown() -> void:
 	_remainTick = -1
+	_remainTimeStarted = false
 	for t in [_blinkTween, _pulseTween]:
 		if t and t.is_valid():
 			t.kill()

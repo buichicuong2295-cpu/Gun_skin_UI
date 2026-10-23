@@ -40,12 +40,12 @@ class ActionWidget extends BaseNode:
 		var currentAccumulate := actionData.getCurrentAmount()
 		var desc: Label = ui("_txtDescription")
 		LabelStyle.setFontSize(desc, 20)
-		desc.text = Event13Utils.getDescriptionByID(actionID).replace("@num@", MeowUtils.formatNumber(nextAccumulate, 13, true))
+		desc.text = EventActionUtils.getDescriptionByID(actionID).replace("@num@", MeowUtils.formatNumber(nextAccumulate, 13, true))
 		(ui("_txtAmountGold") as Label).text = MeowUtils.formatNumber(quest.getGoldReward() if quest else 0.0, 5, true)
 		(ui("_txtAmountToken") as Label).text = MeowUtils.formatNumber(quest.getActionPointReward() if quest else 0.0, 5, true)
 		(ui("_txtProgress") as Label).text = MeowUtils.formatNumber(currentAccumulate, 13, true) + " / " \
 			+ MeowUtils.formatNumber(nextAccumulate, 13, true)
-		Utility.reloadImageTexture(ui("_imgIcon"), Event13Utils.getIconByID(actionID))
+		Utility.reloadImageTexture(ui("_imgIcon"), EventActionUtils.getIconByID(actionID))
 		var bar: Range = ui("_progressBar")
 		bar.value = currentAccumulate * 100 / nextAccumulate if nextAccumulate != 0 else 0.0
 		setStatus(actionData.getState())
@@ -319,10 +319,11 @@ class PayWidget extends BaseNode:
 				t.queue_free()
 		_tokens = []
 		var rate := ShopModuleData.getInstance().getTokenRate(_pack.getChannel()) if _pack else 1.0
-		var tokens := Event15Popup.getListTokenEvent(_pack.getPrice())
+		var tokens := Event15Utils.getListTokenEvent(_pack.getPrice(), _pack.getChannel())
 		var value := _pack.getValue()
 		tokens.append({"id": value["itemId"], "amount": value["amount"]})
-		var ignoreIds := [ItemConstants.ITEM_ID.MEMBER_SHIP_TOKEN]
+		var ignoreIds := [ItemConstants.ITEM_ID.MEMBER_SHIP_TOKEN, Event15Utils.GIFT_BUNDLE_MARKER_ID.OFFER_1ST,
+			Event15Utils.GIFT_BUNDLE_MARKER_ID.EVENT25_MILESTONE]
 		var layoutBonus: Control = ui("_layoutBonusToken")
 		for token in tokens:
 			if int(token["id"]) == ItemConstants.ITEM_ID.EVENT_24_TICKET:
@@ -330,10 +331,13 @@ class PayWidget extends BaseNode:
 			var item := ItemCell.create()
 			item.scale = Vector2(0.8, 0.8)
 			var amount: float = token["amount"] if ignoreIds.has(token["id"]) else token["amount"] * rate
+			# the setIcon scale is the INNER scale (times the cell's 0.8): a real item is 1 inside, a bundle too
+			var iconScale := Event15Utils.GIFT_BUNDLE_ICON_INNER_SCALE if Event15Utils.isGiftBundleMarker(int(token["id"])) else 0.6
 			if token.has("icon"):
-				item.setIcon(token["icon"], 0.6, int(token.get("extraId", 0)))
+				item.setIcon(token["icon"], iconScale, int(token.get("extraId", 0)))
 			else:
 				item.setID(int(token["id"]))
+			Event15Utils.attachBundleOverlayIcon(item, token)
 			item.setAmount(floorf(amount))
 			item.setAlignVerticalCenter()
 			var txt: Control = item.getTxtAmount() if item.has_method("getTxtAmount") else null

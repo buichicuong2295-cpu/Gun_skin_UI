@@ -70,11 +70,11 @@ func _build() -> void:
 	var w := size.x
 	var h := size.y
 	_tabLoaded = {MedalShopData.Tab.ITEMS: false, MedalShopData.Tab.EQUIPMENT: false, MedalShopData.Tab.FISH_SKIN: false}
-	# background (scaled to fill)
+	# background: Utility.scaleBgrToFull stretches it to the screen (the awning stays at the top on tablets)
 	var bg := TextureRect.new()
 	bg.texture = load(Res.background_shop) as Texture2D
 	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	bg.stretch_mode = TextureRect.STRETCH_SCALE
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(bg)

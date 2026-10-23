@@ -1,10 +1,18 @@
-[gd_scene load_steps=19 format=3]
+[gd_scene load_steps=27 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/ShapeRoundedRectangle_40px_15px.png.tres" id="2062"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/guild/quest/GuildQuestTypeIcon.tscn" id="2193"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-0-vn/title_nhiem_vu_2.png.tres" id="2200"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-quest/clock.png.tres" id="603"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-contribute/btn_green.png.tres" id="1997"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/ShapeRoundedRectangle_40px_15px.png.tres" id="2057"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-info/btn_red.png.tres" id="2063"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/guild/quest/GuildQuestTypeIcon.tscn" id="2192"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-2-vn/title_nhiem_vu_2.png.tres" id="2199"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-quest/btn_cancel.png.tres" id="2200"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-quest/popup_5.png.tres" id="2201"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-quest/frame_quest_progress_2.png.tres" id="2202"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-quest/frame_quest_progress_3.png.tres" id="2203"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-quest/frame_quest_progress_1.png.tres" id="2204"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -87,11 +95,11 @@ offset_right = 311
 offset_top = -359.5
 offset_bottom = 359.5
 pivot_offset = Vector2(311.0, 359.5)
+texture = ExtResource("2201")
 patch_margin_left = 6
 patch_margin_right = 6
 patch_margin_top = 190
 patch_margin_bottom = 150
-self_modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
 
 [node name="_imgTitle" type="TextureRect" parent="_layoutPopup"]
@@ -104,9 +112,10 @@ offset_right = 106.5
 offset_top = -32.5
 offset_bottom = 32.5
 pivot_offset = Vector2(106.5, 32.5)
-texture = ExtResource("2200")
+texture = ExtResource("2199")
 expand_mode = 1
 mouse_filter = 2
+metadata/user_data = "ResetSize"
 
 [node name="_txtQuestDesc" type="Label" parent="_layoutPopup"]
 anchor_left = 0.2758
@@ -125,8 +134,9 @@ grow_horizontal = 1
 grow_vertical = 1
 label_settings = SubResource("LabelSettings_2")
 mouse_filter = 2
+metadata/user_data = "EmptyString,fitMultipleLine"
 
-[node name="_questIcon" parent="_layoutPopup" instance=ExtResource("2193")]
+[node name="_questIcon" parent="_layoutPopup" instance=ExtResource("2192")]
 anchor_left = 0
 anchor_right = 0
 anchor_top = 0.3209
@@ -160,11 +170,11 @@ offset_right = 0
 offset_top = -22
 offset_bottom = 22
 pivot_offset = Vector2(230.6706, 22.0)
+texture = ExtResource("2202")
 patch_margin_left = 20
 patch_margin_right = 20
 patch_margin_top = 6
 patch_margin_bottom = 6
-self_modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
 
 [node name="_imgProgress" type="NinePatchRect" parent="_layoutPopup/_layoutProgress"]
@@ -177,11 +187,11 @@ offset_right = 0
 offset_top = -15
 offset_bottom = 15
 pivot_offset = Vector2(0.0, 15.0)
+texture = ExtResource("2203")
 patch_margin_left = 17
 patch_margin_right = 17
 patch_margin_top = 9
 patch_margin_bottom = 9
-self_modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
 
 [node name="_txtProgress" type="Label" parent="_layoutPopup/_layoutProgress"]
@@ -194,10 +204,12 @@ offset_right = 44
 offset_top = -23.5
 offset_bottom = 23.5
 pivot_offset = Vector2(44.0, 23.5)
+metadata/ck_text = true
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_4")
 mouse_filter = 2
+metadata/user_data = "EmptyString"
 
 [node name="_layoutReward" type="Panel" parent="_layoutPopup"]
 anchor_left = 0.5
@@ -222,7 +234,7 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(255.32895, 80.39345)
-texture = ExtResource("2062")
+texture = ExtResource("2057")
 patch_margin_left = 13
 patch_margin_right = 13
 patch_margin_top = 13
@@ -242,12 +254,14 @@ offset_bottom = 21
 pivot_offset = Vector2(50.5, 21.0)
 text = "txt_reward"
 metadata/localize_key = true
+metadata/ck_text = true
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_6")
 mouse_filter = 2
+metadata/user_data = "localize2"
 
 [node name="_nodeReward" type="Control" parent="_layoutPopup/_layoutReward"]
 anchor_left = 0.4979
@@ -283,11 +297,11 @@ offset_right = 0
 offset_top = -20
 offset_bottom = 20
 pivot_offset = Vector2(92.14775, 20.0)
+texture = ExtResource("2204")
 patch_margin_left = 33
 patch_margin_right = 33
 patch_margin_top = 13
 patch_margin_bottom = 13
-self_modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
 
 [node name="_imgClock" type="TextureRect" parent="_layoutPopup/_layoutTimeLeft"]
@@ -300,6 +314,7 @@ offset_right = 61.4239
 offset_top = -48.5172
 offset_bottom = -2.5172
 pivot_offset = Vector2(19.5, 23.0)
+texture = ExtResource("603")
 expand_mode = 1
 mouse_filter = 2
 
@@ -313,12 +328,15 @@ offset_right = 46.5
 offset_top = -40.2877
 offset_bottom = -5.2877
 pivot_offset = Vector2(46.5, 17.5)
+metadata/ck_text = true
+metadata/ck_fit = "width:95"
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_8")
 mouse_filter = 2
+metadata/user_data = "EmptyString,fitTextWidth:95"
 
 [node name="_layoutCancel" type="Panel" parent="_layoutPopup"]
 anchor_left = 0.3
@@ -343,11 +361,11 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(100.0, 38.5)
+texture = ExtResource("2063")
 patch_margin_left = 24
 patch_margin_right = 25
 patch_margin_top = 13
 patch_margin_bottom = 12
-self_modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
 
 [node name="_txtCancel" type="Label" parent="_layoutPopup/_layoutCancel"]
@@ -362,6 +380,9 @@ offset_bottom = 30
 pivot_offset = Vector2(90.0, 30.0)
 text = "txt_guild_quest_cancel"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -370,6 +391,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_10")
 mouse_filter = 2
+metadata/user_data = "localize2,fitSingleLine"
 
 [node name="_layoutGo" type="Panel" parent="_layoutPopup"]
 anchor_left = 0.7
@@ -394,11 +416,11 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(100.0, 38.5)
+texture = ExtResource("1997")
 patch_margin_left = 20
 patch_margin_right = 21
 patch_margin_top = 24
 patch_margin_bottom = 24
-self_modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
 
 [node name="_txtGoTo" type="Label" parent="_layoutPopup/_layoutGo"]
@@ -413,6 +435,9 @@ offset_bottom = 30
 pivot_offset = Vector2(90.0, 30.0)
 text = "txt_guild_quest_go"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -421,6 +446,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_12")
 mouse_filter = 2
+metadata/user_data = "localize2,fitSingleLine"
 
 [node name="_layoutClose" type="Panel" parent="_layoutPopup"]
 anchor_left = 0
@@ -445,5 +471,6 @@ offset_right = 28
 offset_top = -30
 offset_bottom = 30
 pivot_offset = Vector2(28.0, 30.0)
+texture = ExtResource("2200")
 expand_mode = 1
 mouse_filter = 2

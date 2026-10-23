@@ -2,7 +2,7 @@
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/glow/wheel_eff_congrate2.png.tres" id="135"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/InviteFriend_Button.png.tres" id="3219"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/InviteFriend_Button.png.tres" id="3283"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
 font = ExtResource("2")
@@ -14,6 +14,8 @@ font_color = Color(0.039216, 0.32549, 0.46667, 1)
 offset_right = 0
 
 offset_bottom = 0
+
+mouse_filter = 2
 
 [node name="_imgLight" type="TextureRect" parent="."]
 anchor_left = 0
@@ -56,6 +58,6 @@ offset_right = 35.1336
 offset_top = -40.5996
 offset_bottom = 40.4004
 pivot_offset = Vector2(36.0, 40.5)
-texture = ExtResource("3219")
+texture = ExtResource("3283")
 expand_mode = 1
 mouse_filter = 2

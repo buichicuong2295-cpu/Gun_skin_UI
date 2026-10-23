@@ -46,6 +46,23 @@ func run() -> int:
 	info.putShort(1); info.putShort(1); info.putInt(54)
 	_check("info handled", net.onGameMessage(PacketId.RANKING_INFO, info.getData()))
 	_check("table + reward", m.hasTable() and m.hasReward() and m.tableId == 55)
+	_check("valid list request info", m.hasValidListRequestInfo())
+	# a later INFO with only a reward table: the current table ids are kept (only the lists that came are read)
+	var info2 := _pk(PacketId.RANKING_INFO)
+	info2.putShort(0)
+	info2.putShort(1); info2.putShort(1); info2.putInt(56)
+	net.onGameMessage(PacketId.RANKING_INFO, info2.getData())
+	_check("reward only: ids kept", not m.hasTable() and m.tableId == 55 and m.tableRewardId == 56
+		and not m.hasValidListRequestInfo())
+	net.onGameMessage(PacketId.RANKING_INFO, info.getData())
+	_check("table again", m.hasTable() and m.tableId == 55 and m.tableRewardId == 54)
+	# RankingDataBehavior: an expired table keeps its users but has no score update
+	var rdb := RankingDataBehavior.new()
+	var u := UserRankingData.new()
+	u.setUserID(UserData.currentUserId)
+	u.setUserScore(100)
+	rdb.setRankingUsers([u])
+	_check("no current table: no score update", rdb.getScoreUpdate() == 0)
 	var now := int(SystemModule.getInstance().getTimeServer() / 1000.0)
 	var lst := _pk(PacketId.RANKING_LIST_NEW)
 	lst.putInt(55); lst.putShort(1); lst.putShort(3); lst.putInt(now - 86400); lst.putInt(now + 2 * 86400)
@@ -68,8 +85,12 @@ func run() -> int:
 	await get_tree().process_frame
 	_check("icon: rank 13", (icon.ui("_labelRank") as Label).text == "13")
 	m.isRewards = false
-	m.setMyRankOld(13)
+	m.setMyRankOld(16)
 	var layer := m.showPopupMain() as RankingNewLayer
+	await get_tree().process_frame
+	var animMine = m.getListRank()[15] if m.getListRank().size() > 15 else null
+	_check("rank up animation: a copy at the old rank, my info keeps 13", m.getMyRank() == 13 and animMine != null
+		and animMine.userID == 777012 and animMine.rank == 16 and animMine != m.getMyRankInfo())
 	await get_tree().create_timer(1.0).timeout
 	_check("table: 30 rows, my row", layer != null and layer.getRows().size() == 30 and layer.getMyRankItem() != null)
 	await _shot("ranking_table")
@@ -87,5 +108,6 @@ func run() -> int:
 	await get_tree().create_timer(0.8).timeout
 	var cg := scene.get_node_or_null("RankingNewPopupCongratulation")
 	_check("congrat popup with 2 gifts", cg != null and cg.getRewards().size() == 2 and not m.hasReward())
+	_check("congrat above the popups", cg != null and cg.z_index == RankingNewViews.Z_ORDER_TOP)
 	await _shot("ranking_congrat")
 	return _fail

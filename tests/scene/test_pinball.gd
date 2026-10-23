@@ -56,6 +56,8 @@ func run() -> int:
 		"milestoneResetTime": int((TimeUtil.now() + 3600) * 1000)})
 	await get_tree().create_timer(0.8).timeout
 	var layer := WheelManager.getInstance().getWheelLayer() as PinballLayer
+	_check("rating badge: the loose particular/rating.png", layer != null
+		and (layer.ui("_imgRating") as TextureRect).texture == ResMgr.getTexture(Res.rating_png))
 	var d := WheelData.getInstance()
 	_check("enter: data + screen", layer != null and d.getWheelItems().size() == 12 and d.getCost() == 10 \
 		and d.getMilestones().size() == 6)

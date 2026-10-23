@@ -141,6 +141,19 @@ func getTokenFromFreemode() -> float:
 
 
 ## the torches seen on the popup last time (local, per user); -1 before the first visit
+func _getGuideShownKey() -> String:
+	var userId := int(LobbyModule.getInstance().getMyUserInfo().get("userId", 0))  # game.userData.getId()
+	return Event35Data.GUIDE_SHOWN_KEY + str(userId) + "_" + str(int(getData().getEXP()))
+
+
+func hasShownGuide() -> bool:
+	return UserData.getBoolFromKey(_getGuideShownKey(), false)
+
+
+func markGuideShown() -> void:
+	UserData.setBoolFromKey(_getGuideShownKey(), true)
+
+
 func getLastSeenToken() -> float:
 	return UserData.getNumberFromKey(Event35Data.LAST_SEEN_TOKEN_KEY, -1, true)
 

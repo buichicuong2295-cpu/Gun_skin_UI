@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3]
 
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-play/effect/boss_fx_attacked.png.tres" id="213"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-play/effect/boss_fx_attacked.png.tres" id="677"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -10,6 +10,8 @@ bg_color = Color(1, 1, 1, 0)
 offset_right = 0
 
 offset_bottom = 0
+
+mouse_filter = 2
 
 [node name="_root" type="Panel" parent="."]
 anchor_left = 0
@@ -34,6 +36,6 @@ offset_right = 103.5
 offset_top = -105
 offset_bottom = 105
 pivot_offset = Vector2(103.5, 105.0)
-texture = ExtResource("213")
+texture = ExtResource("677")
 expand_mode = 1
 mouse_filter = 2

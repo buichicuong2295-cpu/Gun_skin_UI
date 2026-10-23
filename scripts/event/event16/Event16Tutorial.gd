@@ -6,6 +6,14 @@ extends PopupBehavior
 
 var _stepNodes: Array = []
 var _txtRate: Label = null
+var _txtCallout02: HtmlText = null
+var _tokenNameOnly := ""
+var _txtBasketLimitHint: Label = null
+
+## the basket limit line (basket mode) above the close button
+const BASKET_HINT_FONT_SIZE := 22
+const BASKET_HINT_WIDTH := 560
+const BASKET_HINT_MARGIN_BOTTOM := 8
 
 
 func _init() -> void:
@@ -46,13 +54,53 @@ func _localize() -> void:
 	var c1 := HtmlText.createFromText(ui("_txtCallout01"))
 	c1.setString(HtmlText.richTextStrToHtmlStr(s1))
 	var c2 := HtmlText.createFromText(ui("_txtCallout02"))
-	c2.setString(HtmlText.richTextStrToHtmlStr(Localization.text("txt_event16_tut_2").replace("{item}", tokenNameOnly)))
+	_txtCallout02 = c2
+	_tokenNameOnly = tokenNameOnly
 	var c3 := HtmlText.createFromText(ui("_txtCallout03"))
 	c3.setString(HtmlText.richTextStrToHtmlStr(Localization.text("txt_event16_tut_3").replace("{item}", tokenNameOnly)))
 	# the drop rates line under step 1
 	_txtRate = Utility.createText("50%  38.8%  10%  1%  0.2%", 20)
 	c1.get_parent().add_child(_txtRate)
 	_stepNodes = [c1, c2, c3, _txtRate]
+	_initTextBasketLimitHint()
+
+
+## the basket limit hint (basket mode only), right above _btnOk, fitted on one line
+func _initTextBasketLimitHint() -> void:
+	var btn: Control = ui("_btnOk")
+	_txtBasketLimitHint = Utility.createText(Localization.text("txt_event16_basket_limit_hint"), BASKET_HINT_FONT_SIZE)
+	_txtBasketLimitHint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_txtBasketLimitHint.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	LabelStyle.enableOutline(_txtBasketLimitHint, Color(0, 0, 0), 2)
+	btn.get_parent().add_child(_txtBasketLimitHint)
+	var h := BASKET_HINT_FONT_SIZE + 10
+	_txtBasketLimitHint.size = Vector2(BASKET_HINT_WIDTH, h)
+	TextUtils.fitTextWidth(_txtBasketLimitHint, BASKET_HINT_WIDTH)  # autoFitSingleLine
+	_txtBasketLimitHint.size = Vector2(BASKET_HINT_WIDTH, h)
+	# anchor (0.5, 0) at (btn.x, btn top + margin), Cocos y up: same anchors as the button (not resolved before the
+	# node is in the tree), offsets right above it
+	var cx := (btn.offset_left + btn.offset_right) * 0.5
+	_txtBasketLimitHint.anchor_left = btn.anchor_left
+	_txtBasketLimitHint.anchor_right = btn.anchor_left
+	_txtBasketLimitHint.anchor_top = btn.anchor_top
+	_txtBasketLimitHint.anchor_bottom = btn.anchor_top
+	_txtBasketLimitHint.offset_left = cx - BASKET_HINT_WIDTH * 0.5
+	_txtBasketLimitHint.offset_right = cx + BASKET_HINT_WIDTH * 0.5
+	_txtBasketLimitHint.offset_bottom = btn.offset_top - BASKET_HINT_MARGIN_BOTTOM
+	_txtBasketLimitHint.offset_top = _txtBasketLimitHint.offset_bottom - h
+
+
+## basket mode: step 2 says txt_event16_tut_4 and the basket limit line shows. Again at each show (the mode may change)
+func _updateBasketMode() -> void:
+	var isBasketMode := Event16Data.getInstance().isBasketMode()
+	_txtCallout02.setString(HtmlText.richTextStrToHtmlStr(Localization.text(
+		"txt_event16_tut_4" if isBasketMode else "txt_event16_tut_2").replace("{item}", _tokenNameOnly)))
+	_txtBasketLimitHint.visible = isBasketMode
+
+
+func show_popup() -> void:
+	_updateBasketMode()
+	super()
 
 
 ## under step 1's text (its real height is known once laid out)

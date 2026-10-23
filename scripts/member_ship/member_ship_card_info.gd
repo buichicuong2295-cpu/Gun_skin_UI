@@ -1,5 +1,5 @@
 ## MemberShipCardInfo — ported from src/game/member-ship/data/MemberShipCardInfo.js
-## A card level: the points it needs and its benefits (MemberShipBenefit). getBenefitValue(CardBenefit.X).
+## A membership rank: its member id (name / assets), its rank (order), the points it needs and its benefits (MemberShipBenefit). getBenefitValue(CardBenefit.X).
 class_name MemberShipCardInfo
 extends RefCounted
 
@@ -10,15 +10,17 @@ const PRIORITY_IDS := [CB.MapSaga, CB.Cost, CB.RefreshQuest, CB.BuffEventToken, 
 	CB.GuildContrib, CB.GuildScore, CB.Freeze, CB.GuildImmutable, CB.BuffGoldLogin, CB.StreakKeep,
 	CB.BuffGoldSupport, CB.HowToPay]
 
-var _level := 1
+var _memberId := 1
+var _rank := 0
 var _point := 0
 var _benefits: Array = []  # MemberShipBenefit
 
 
-## createFromProtobuf(ica.proto.membership.CardInfo): + the map saga benefit (value 1) every card has
+## createFromProtobuf(ica.proto.membership.MembershipInfo): + the map saga benefit (value 1) every card has
 static func createFromProtobuf(protobuf: Dictionary) -> MemberShipCardInfo:
 	var info := MemberShipCardInfo.new()
-	info.setLevel(int(protobuf.get("level", 0)))
+	info.setMemberId(int(protobuf.get("memberId", 0)))
+	info.setRank(int(protobuf.get("rank", 0)))
 	info.setPoint(int(protobuf.get("point", 0)))
 	var benefits := []
 	for b in protobuf.get("benefits", []):
@@ -29,11 +31,13 @@ static func createFromProtobuf(protobuf: Dictionary) -> MemberShipCardInfo:
 
 
 func isAvailable() -> bool:
-	return _level > 0
+	return _memberId > 0
 
 
-func setLevel(level: int) -> void: _level = level
-func getLevel() -> int: return _level
+func setMemberId(memberId: int) -> void: _memberId = memberId
+func getMemberId() -> int: return _memberId
+func setRank(rank: int) -> void: _rank = rank
+func getRank() -> int: return _rank
 func setPoint(point: int) -> void: _point = point
 func getPoint() -> int: return _point
 func setBenefits(benefits: Array) -> void: _benefits = benefits

@@ -1,18 +1,18 @@
 [gd_scene load_steps=6 format=3]
 
-[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="21"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-equip/total-stat/icon_dmgcrit.png.tres" id="91"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-equip/total-stat/icon_dmgcrit.png.tres" id="544"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_2"]
-font = ExtResource("21")
+font = ExtResource("9")
 font_size = 26
 font_color = Color(0, 1, 0.98824, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_3"]
-font = ExtResource("21")
+font = ExtResource("9")
 font_size = 26
 font_color = Color(0, 1, 0.98824, 1)
 
@@ -21,6 +21,8 @@ font_color = Color(0, 1, 0.98824, 1)
 offset_right = 0
 
 offset_bottom = 0
+
+mouse_filter = 2
 
 [node name="_root" type="Panel" parent="."]
 anchor_left = 0
@@ -45,7 +47,7 @@ offset_right = 36.5
 offset_top = -15
 offset_bottom = 15
 pivot_offset = Vector2(35.0, 15.0)
-texture = ExtResource("91")
+texture = ExtResource("544")
 expand_mode = 1
 mouse_filter = 2
 
@@ -60,11 +62,14 @@ offset_top = -18
 offset_bottom = 18
 pivot_offset = Vector2(0.0, 18.0)
 text = "Tấn công"
+metadata/ck_text = true
+metadata/ck_fit = "width:84"
 vertical_alignment = 1
 grow_horizontal = 1
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_2")
 mouse_filter = 2
+metadata/user_data = "fitTextWidth:84"
 
 [node name="_txtStat" type="Label" parent="_root"]
 anchor_left = 1
@@ -77,8 +82,11 @@ offset_top = -18
 offset_bottom = 18
 pivot_offset = Vector2(84.0, 18.0)
 text = "+0.08%"
+metadata/ck_text = true
+metadata/ck_fit = "width:84"
 vertical_alignment = 1
 grow_horizontal = 0
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
+metadata/user_data = "fitTextWidth:84"

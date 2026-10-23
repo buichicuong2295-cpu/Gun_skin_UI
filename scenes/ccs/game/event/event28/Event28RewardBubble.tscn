@@ -1,6 +1,8 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event28/e28-train/popup_gif_building.png.tres" id="1358"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event28/e28-train/arrow_popup.png.tres" id="1359"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -244,6 +246,8 @@ offset_right = 0
 
 offset_bottom = 0
 
+mouse_filter = 2
+
 [node name="_root" type="Control" parent="."]
 anchor_left = 0
 anchor_right = 0
@@ -281,11 +285,11 @@ offset_right = 145
 offset_top = -90
 offset_bottom = 90
 pivot_offset = Vector2(145.0, 90.0)
+texture = ExtResource("1358")
 patch_margin_left = 29
 patch_margin_right = 29
 patch_margin_top = 69
 patch_margin_bottom = 24
-self_modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
 
 [node name="_txtPlaceName" type="Label" parent="_root/_panelContent"]
@@ -298,6 +302,9 @@ offset_right = 134.51
 offset_top = -175.16
 offset_bottom = -132.16
 pivot_offset = Vector2(134.5103, 21.5)
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -305,6 +312,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_2")
 mouse_filter = 2
+metadata/user_data = "Empty,fitSingleLine,autoUppercase"
 
 [node name="_nodeReward" type="Control" parent="_root/_panelContent"]
 anchor_left = 0.5
@@ -327,6 +335,7 @@ offset_right = 21.5
 offset_top = -29
 offset_bottom = -0
 pivot_offset = Vector2(21.5, 29.0)
+texture = ExtResource("1359")
 expand_mode = 1
 mouse_filter = 2
 

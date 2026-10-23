@@ -2,27 +2,27 @@
 
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_close.png.tres" id="20"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_orange.png.tres" id="47"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/interact_menu.png.tres" id="2518"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/room_item_ring.png.tres" id="2519"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_orange_disabled.png.tres" id="3055"]
-[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="3306"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_orange_disabled.png.tres" id="1940"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/interact_menu.png.tres" id="2522"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/room_item_ring.png.tres" id="2523"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="3372"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
-font = ExtResource("3306")
+font = ExtResource("3372")
 font_size = 25
 font_color = Color(0.52157, 0.93333, 0.8902, 1)
 outline_size = 6
 outline_color = Color(0.10196, 0.21961, 0.47843, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_2"]
-font = ExtResource("3306")
+font = ExtResource("3372")
 font_size = 25
 font_color = Color(0.52157, 0.93333, 0.8902, 1)
 outline_size = 6
 outline_color = Color(0.10196, 0.21961, 0.47843, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_3"]
-font = ExtResource("3306")
+font = ExtResource("3372")
 font_size = 23
 font_color = Color(0.33333, 0.070588, 0.011765, 1)
 shadow_size = 1
@@ -30,7 +30,7 @@ shadow_color = Color(0.64314, 0.58039, 0.58039, 1)
 shadow_offset = Vector2(0.0, 1.0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_4"]
-font = ExtResource("3306")
+font = ExtResource("3372")
 font_size = 23
 font_color = Color(0.33333, 0.070588, 0.011765, 1)
 shadow_size = 1
@@ -38,7 +38,7 @@ shadow_color = Color(0.64314, 0.58039, 0.58039, 1)
 shadow_offset = Vector2(0.0, 1.0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_5"]
-font = ExtResource("3306")
+font = ExtResource("3372")
 font_size = 22
 font_color = Color(0.83529, 0.95686, 1, 1)
 
@@ -47,6 +47,8 @@ font_color = Color(0.83529, 0.95686, 1, 1)
 offset_right = 0
 
 offset_bottom = 0
+
+mouse_filter = 2
 
 [node name="image_Pannel" type="TextureRect" parent="."]
 anchor_left = 0
@@ -58,7 +60,7 @@ offset_right = 166.5
 offset_top = -110
 offset_bottom = 110
 pivot_offset = Vector2(166.5, 110.0)
-texture = ExtResource("2518")
+texture = ExtResource("2522")
 expand_mode = 1
 mouse_filter = 2
 
@@ -125,7 +127,7 @@ offset_bottom = 38.5
 pivot_offset = Vector2(92.0, 38.5)
 texture_normal = ExtResource("47")
 texture_pressed = ExtResource("47")
-texture_disabled = ExtResource("3055")
+texture_disabled = ExtResource("1940")
 ignore_texture_size = true
 stretch_mode = 0
 mouse_filter = 0
@@ -159,7 +161,7 @@ offset_right = 58
 offset_top = -28
 offset_bottom = 28
 pivot_offset = Vector2(0.0, 28.0)
-texture = ExtResource("2519")
+texture = ExtResource("2523")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.6, 0.6)
@@ -176,7 +178,7 @@ offset_bottom = 38.5
 pivot_offset = Vector2(92.0, 38.5)
 texture_normal = ExtResource("47")
 texture_pressed = ExtResource("47")
-texture_disabled = ExtResource("3055")
+texture_disabled = ExtResource("1940")
 ignore_texture_size = true
 stretch_mode = 0
 mouse_filter = 0

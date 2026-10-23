@@ -1,11 +1,14 @@
-[gd_scene load_steps=17 format=3]
+[gd_scene load_steps=20 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-0/icon_bomb.png.tres" id="706"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-0/guild_contribute_point_small.png.tres" id="2011"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/frame_time.png.tres" id="2187"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_green_2.png.tres" id="2210"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-quest/clock.png.tres" id="603"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-0/icon_bomb.png.tres" id="759"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/guild_contribute_point_small.png.tres" id="2006"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-quest/frame_time.png.tres" id="2186"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-shop/tab_1.png.tres" id="2207"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-shop/icon_hiem.png.tres" id="2208"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-shop/btn_green_2.png.tres" id="2209"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -63,6 +66,8 @@ offset_right = 0
 
 offset_bottom = 0
 
+mouse_filter = 2
+
 [node name="_root" type="Panel" parent="."]
 anchor_left = 0
 anchor_right = 0
@@ -87,11 +92,11 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(95.3, 165.0)
+texture = ExtResource("2207")
 patch_margin_left = 63
 patch_margin_right = 63
 patch_margin_top = 77
 patch_margin_bottom = 110
-self_modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
 
 [node name="_txtName" type="Label" parent="_root"]
@@ -104,6 +109,9 @@ offset_right = 82.5
 offset_top = -23
 offset_bottom = 23
 pivot_offset = Vector2(82.5, 23.0)
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -111,6 +119,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_2")
 mouse_filter = 2
+metadata/user_data = "fitSingleLine,EmptyString"
 
 [node name="_imgItem" type="TextureRect" parent="_root"]
 anchor_left = 0.5
@@ -122,7 +131,7 @@ offset_right = 50
 offset_top = -50
 offset_bottom = 50
 pivot_offset = Vector2(50.0, 50.0)
-texture = ExtResource("706")
+texture = ExtResource("759")
 expand_mode = 1
 mouse_filter = 2
 
@@ -136,6 +145,7 @@ offset_right = 170.5
 offset_top = -264
 offset_bottom = -208
 pivot_offset = Vector2(33.5, 28.0)
+texture = ExtResource("2208")
 expand_mode = 1
 mouse_filter = 2
 
@@ -149,12 +159,14 @@ offset_right = 26.5
 offset_top = -17.5
 offset_bottom = 17.5
 pivot_offset_ratio = Vector2(0.5, 0.5)
+metadata/ck_text = true
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
+metadata/user_data = "EmptyString"
 rotation = 0.0872664625
 
 [node name="_txtAmount" type="Label" parent="_root"]
@@ -167,12 +179,14 @@ offset_right = 22
 offset_top = -21
 offset_bottom = 21
 pivot_offset = Vector2(22.0, 21.0)
+metadata/ck_text = true
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_4")
 mouse_filter = 2
+metadata/user_data = "EmptyString"
 
 [node name="_layoutBuy" type="Panel" parent="_root"]
 anchor_left = 0.5
@@ -197,7 +211,7 @@ offset_right = 79.5
 offset_top = -33.5
 offset_bottom = 33.5
 pivot_offset = Vector2(79.5, 33.5)
-texture = ExtResource("2210")
+texture = ExtResource("2209")
 expand_mode = 1
 mouse_filter = 2
 
@@ -211,12 +225,15 @@ offset_right = 16
 offset_top = -23
 offset_bottom = 23
 pivot_offset = Vector2(16.0, 23.0)
+metadata/ck_text = true
+metadata/ck_fit = "width:90"
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_6")
 mouse_filter = 2
+metadata/user_data = "EmptyString,fitTextWidth:90"
 
 [node name="_imgCostIcon" type="TextureRect" parent="_root/_layoutBuy"]
 anchor_left = 0
@@ -228,7 +245,7 @@ offset_right = 128.98
 offset_top = -21
 offset_bottom = 21
 pivot_offset = Vector2(20.0, 21.0)
-texture = ExtResource("2011")
+texture = ExtResource("2006")
 expand_mode = 1
 mouse_filter = 2
 
@@ -256,7 +273,7 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(100.0, 22.71575)
-texture = ExtResource("2187")
+texture = ExtResource("2186")
 patch_margin_left = 20
 patch_margin_right = 20
 patch_margin_top = 14
@@ -273,6 +290,7 @@ offset_right = 41.8351
 offset_top = -48.796
 offset_bottom = -2.796
 pivot_offset = Vector2(19.5, 23.0)
+texture = ExtResource("603")
 expand_mode = 1
 mouse_filter = 2
 
@@ -286,10 +304,12 @@ offset_right = 64
 offset_top = -28
 offset_bottom = 28
 pivot_offset = Vector2(64.0, 28.0)
+metadata/ck_text = true
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_8")
 mouse_filter = 2
+metadata/user_data = "EmptyString"
 
 [node name="_txtAmountLimit" type="Label" parent="_root"]
 anchor_left = 0.5
@@ -301,12 +321,14 @@ offset_right = 62
 offset_top = -18
 offset_bottom = 18
 pivot_offset = Vector2(62.0, 18.0)
+metadata/ck_text = true
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_9")
 mouse_filter = 2
+metadata/user_data = "EmptyString"
 
 [node name="_nodeLock" type="Control" parent="."]
 anchor_left = 0
@@ -329,6 +351,9 @@ offset_right = 91.3747
 offset_top = 5
 offset_bottom = 157.21
 pivot_offset = Vector2(91.37485, 0.0)
+metadata/ck_text = true
+metadata/ck_fit = "multiple"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 clip_text = true
 autowrap_mode = 3
@@ -336,3 +361,4 @@ grow_vertical = 1
 grow_horizontal = 2
 label_settings = SubResource("LabelSettings_10")
 mouse_filter = 2
+metadata/user_data = "Empty,fitMultipleLine"

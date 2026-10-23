@@ -1,27 +1,45 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_close.png.tres" id="107"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/guild_box_1.png.tres" id="1984"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/guild_box_2.png.tres" id="2020"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild_tab_1.png.tres" id="2024"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/guild_box_1.png.tres" id="1977"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/guild_box_2.png.tres" id="2015"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild_tab_1.png.tres" id="2019"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2"]
 texture = ExtResource("107")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
 texture = ExtResource("107")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
 texture = ExtResource("107")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5"]
 texture = ExtResource("107")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
-[sub_resource type="LabelSettings" id="LabelSettings_6"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_7"]
 font = ExtResource("9")
 font_size = 32
 font_color = Color(0.41569, 0.21176, 0.05098, 1)
@@ -41,7 +59,11 @@ offset_right = 300
 offset_top = -280
 offset_bottom = 280
 pivot_offset = Vector2(300.0, 280.0)
-texture = ExtResource("1984")
+texture = ExtResource("1977")
+patch_margin_left = 155
+patch_margin_right = 163
+patch_margin_top = 159
+patch_margin_bottom = 186
 mouse_filter = 2
 
 [node name="_pnl" type="Panel" parent="_imgPopup"]
@@ -67,7 +89,11 @@ offset_right = 287.5
 offset_top = -0
 offset_bottom = 503.486
 pivot_offset = Vector2(287.5, 0.0)
-texture = ExtResource("2020")
+texture = ExtResource("2015")
+patch_margin_left = 143
+patch_margin_right = 143
+patch_margin_top = 179
+patch_margin_bottom = 179
 mouse_filter = 2
 
 [node name="_listView" type="Control" parent="_imgPopup/_pnl/_imgBox"]
@@ -96,6 +122,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_2")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_3")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_4")
 theme_override_styles/hover = SubResource("StyleBoxTexture_5")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_6")
 mouse_filter = 0
 
 [node name="_imgTab" type="NinePatchRect" parent="_imgPopup"]
@@ -108,7 +135,11 @@ offset_right = 183
 offset_top = -90
 offset_bottom = -0
 pivot_offset = Vector2(0.0, 90.0)
-texture = ExtResource("2024")
+texture = ExtResource("2019")
+patch_margin_left = 60
+patch_margin_right = 60
+patch_margin_top = 42
+patch_margin_bottom = 11
 mouse_filter = 2
 
 [node name="_txtInvite" type="Label" parent="_imgPopup/_imgTab"]
@@ -126,5 +157,5 @@ horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_6")
+label_settings = SubResource("LabelSettings_7")
 mouse_filter = 2

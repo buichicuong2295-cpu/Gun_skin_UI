@@ -287,7 +287,7 @@ func getGift(type: int):
 
 func getGiftNode(type: int) -> Control:
 	for n in _giftNodes:
-		if n and n.get_meta(&"type", null) == type:
+		if n and (n.get_meta(&"type") if n.has_meta(&"type") else null) == type:
 			return n
 	return _giftNodes[0] if _giftNodes.size() > 0 else null
 

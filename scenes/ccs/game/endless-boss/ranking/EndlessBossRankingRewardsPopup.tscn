@@ -1,12 +1,12 @@
 [gd_scene load_steps=16 format=3]
 
-[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="21"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss-ranking/endless_boss_ranking_frame_ava_1.png.tres" id="254"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss-ranking/endless_boss_ranking_popup_rewards.png.tres" id="280"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-2-vn/endless_boss_ChucMung.png.tres" id="281"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/box_ticket_user.png.tres" id="282"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/line_half.png.tres" id="283"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/Button_Square_Green.png.tres" id="284"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss-ranking/endless_boss_ranking_frame_ava_1.png.tres" id="717"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss-ranking/endless_boss_ranking_popup_rewards.png.tres" id="743"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-2-vn/endless_boss_ChucMung.png.tres" id="744"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/box_ticket_user.png.tres" id="745"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/line_half.png.tres" id="746"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/Button_Square_Green.png.tres" id="747"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -15,21 +15,21 @@ bg_color = Color(1, 1, 1, 0)
 bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_3"]
-font = ExtResource("21")
+font = ExtResource("9")
 font_size = 26
 shadow_size = 1
 shadow_color = Color(0.50196, 0.18039, 0, 1)
 shadow_offset = Vector2(0.0, 2.0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_4"]
-font = ExtResource("21")
+font = ExtResource("9")
 font_size = 30
 shadow_size = 1
 shadow_color = Color(1, 0.44706, 0, 1)
 shadow_offset = Vector2(0.0, 2.0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_5"]
-font = ExtResource("21")
+font = ExtResource("9")
 font_size = 45
 font_color = Color(1, 0.98824, 0, 1)
 outline_size = 6
@@ -39,14 +39,14 @@ shadow_color = Color(0.99608, 0.44706, 0.0039216, 1)
 shadow_offset = Vector2(0.0, 2.0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_6"]
-font = ExtResource("21")
+font = ExtResource("9")
 font_size = 30
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7"]
 bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_8"]
-font = ExtResource("21")
+font = ExtResource("9")
 font_size = 35
 outline_size = 9
 outline_color = Color(0.64706, 0.31765, 0.070588, 1)
@@ -92,7 +92,7 @@ offset_right = 276
 offset_top = -289.5
 offset_bottom = 289.5
 pivot_offset = Vector2(276.0, 289.5)
-texture = ExtResource("280")
+texture = ExtResource("743")
 patch_margin_left = 105
 patch_margin_right = 105
 patch_margin_top = 161
@@ -109,7 +109,7 @@ offset_right = 124.5
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(124.5, 32.51085)
-texture = ExtResource("281")
+texture = ExtResource("744")
 patch_margin_left = 120
 patch_margin_right = 120
 patch_margin_top = 22
@@ -150,7 +150,7 @@ offset_right = 49.5
 offset_top = -48.5
 offset_bottom = 54.5
 pivot_offset = Vector2(49.5, 51.5)
-texture = ExtResource("254")
+texture = ExtResource("717")
 expand_mode = 1
 mouse_filter = 2
 
@@ -164,7 +164,7 @@ offset_right = 83.5
 offset_top = -17
 offset_bottom = 17
 pivot_offset = Vector2(83.5, 17.0)
-texture = ExtResource("282")
+texture = ExtResource("745")
 expand_mode = 1
 mouse_filter = 2
 
@@ -178,6 +178,9 @@ offset_right = 77.6061
 offset_top = -18
 offset_bottom = 18
 pivot_offset = Vector2(77.60615, 18.0)
+metadata/ck_text = true
+metadata/ck_fit = "ellipsis"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -185,6 +188,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
+metadata/user_data = "ellipsis,EmptyString"
 
 [node name="_txtTitleTop" type="Label" parent="_layoutPopup/_imgPopup"]
 anchor_left = 0.5
@@ -198,6 +202,7 @@ offset_bottom = 18
 pivot_offset = Vector2(217.1143, 18.0)
 text = "txt_endless_boss_rewards_title"
 metadata/localize_key = true
+metadata/ck_text = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -205,6 +210,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_4")
 mouse_filter = 2
+metadata/user_data = "localize"
 
 [node name="_txtTop" type="Label" parent="_layoutPopup/_imgPopup"]
 anchor_left = 0.5
@@ -216,6 +222,9 @@ offset_right = 201.232
 offset_top = -33.5
 offset_bottom = 33.5
 pivot_offset = Vector2(201.23205, 33.5)
+metadata/ck_text = true
+metadata/ck_fit = "ellipsis"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -223,6 +232,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_5")
 mouse_filter = 2
+metadata/user_data = "ellipsis,EmptyString"
 
 [node name="_txtRewardTitle" type="Label" parent="_layoutPopup/_imgPopup"]
 anchor_left = 0.5
@@ -236,6 +246,9 @@ offset_bottom = 21
 pivot_offset_ratio = Vector2(0.5, 0.5)
 text = "REWARD_TILE"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -243,6 +256,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_6")
 mouse_filter = 2
+metadata/user_data = "localize,fitSingleLine"
 rotation = -0.00027576202150000006
 metadata/skew_rad = 0.000276
 
@@ -256,7 +270,7 @@ offset_right = 0
 offset_top = -7.5
 offset_bottom = 7.5
 pivot_offset = Vector2(215.0, 7.5)
-texture = ExtResource("283")
+texture = ExtResource("746")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(1.51, 1.51)
@@ -271,7 +285,7 @@ offset_right = 0
 offset_top = 10.85
 offset_bottom = 25.85
 pivot_offset = Vector2(215.0, 7.5)
-texture = ExtResource("283")
+texture = ExtResource("746")
 expand_mode = 1
 mouse_filter = 2
 flip_h = true
@@ -311,7 +325,7 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(92.70385, 36.31585)
-texture = ExtResource("284")
+texture = ExtResource("747")
 patch_margin_left = 20
 patch_margin_right = 20
 patch_margin_top = 19
@@ -331,6 +345,9 @@ pivot_offset = Vector2(90.90545, 27.5)
 text = "txt_claim"
 metadata/localize_key = true
 metadata/upper_case = true
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -338,3 +355,4 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_8")
 mouse_filter = 2
+metadata/user_data = "localize2,UpperCase,fitSingleLine"

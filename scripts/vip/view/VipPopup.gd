@@ -3,8 +3,11 @@
 ## benefits (VipBenefitIcon, tap = VipBenefitInfo tip), the instant + daily gifts for the selected gift type
 ## (prev / next = VIP_SELECT_GIFT_TYPE), the total, the coupons (sale off / bonus, expiry, hint), the time left or
 ## the pack's days. VipManager.showPopup(type) opens it; activeTab(type).
-## TODO(GĐ3): VipNodePay (pay channels / buttons, coupon sale off) and the event tokens of the price
-## (setBonusTokens) wait for the shop / payment port; the coupon bonus follows the default channels.
+## The pay buttons (VipNodePay at _nodePayPos: a VipButtonPay per gold shop channel, coupon sale off / bonus); the
+## shown channel's pack (_pack, from _syncNodePay and OfferNodePay.EVENT_UPDATE_PACK) gives the coupon bonus state and
+## the event tokens of the payment (setBonusTokens: Event15Utils.getListTokenEvent(price, channel) in
+## _layoutItemFromShop, x the channel's token rate except gold / gems / membership / the gift bundles; a tap on a token
+## shows its ItemHint, a gift bundle its breakdown).
 class_name VipPopup
 extends PopupBehavior
 
@@ -18,7 +21,9 @@ var _btns: Array = []  # VipButton
 var _benefitIcons: Array = []
 var _idleTime := 0.0
 var _currentType := VipConstants.TYPE_NONE
-var _pack: VipData.Info = null
+var _pack = null  # VipData.Info, then the shown channel's PaymentPackageInfo
+var _nodePay: VipNodePay = null
+var _tokens: Array = []  # ItemCell
 var _vipInfo: VipData.Info = null
 var _couponGold: ItemVipCoupon.Coupon = null
 var _couponType := -1
@@ -53,6 +58,7 @@ func _init() -> void:
 	_initEvents()
 	_initDailyGifts()
 	_initInstantGifts()
+	_initNodePay()
 	_localize()
 
 
@@ -168,10 +174,23 @@ func _initInstantGifts() -> void:
 	_instantGifts.ignoreCallbackSwitchGift()
 
 
+func _initNodePay() -> void:
+	_nodePay = VipNodePay.create()
+	var popup := _ctl("_imgPopup")
+	popup.add_child(_nodePay)
+	# _nodePayPos is anchored (no layout yet): its point from the anchors / offsets
+	var pos := _ctl("_nodePayPos")
+	var ps := popup.size
+	_nodePay.position = Vector2(pos.anchor_left * ps.x + pos.offset_left, pos.anchor_top * ps.y + pos.offset_top)
+	_nodePay.scale = Vector2(0.9, 0.9)
+	# the tip / hint over everything (JS: children of the popup itself)
+	popup.move_child(_tip, -1)
+	popup.move_child(_hint, -1)
+
+
 func _initStates() -> void:
 	for n in ["_imgBonus", "_imgBaseVip"]:
 		_ctl(n).mouse_filter = Control.MOUSE_FILTER_STOP
-	_ctl("_layoutItemFromShop").visible = false  # setBonusTokens: event tokens (shop not ported)
 	ui("_imgHightLightInstantGifts").get_parent().move_child(ui("_imgHightLightInstantGifts"), 0)
 	# the arrows wiggle
 	for pair in [["_imgPrev", -1.0], ["_imgNext", 1.0]]:
@@ -194,6 +213,7 @@ func _initStates() -> void:
 
 func _ready() -> void:
 	super()
+	EventBus.addListenerToNode(self, OfferNodePay.EVENT_UPDATE_PACK, onUpdateVipChannel)
 	_syncData()
 	VipManager.getInstance().setPopup(self)
 	VipManager.getInstance().markFirstJoin()
@@ -360,6 +380,36 @@ func _syncPriceAndTime(data: VipData.Info) -> void:
 	_syncTextInfo(data)
 
 
+## the buttons of this VIP pack; the shown channel's pack -> the tokens, the coupon state
+func _syncNodePay(data: VipData.Info) -> void:
+	_nodePay.setVipInfo(data)
+	var currentPack := _nodePay.getCurrentPack()
+	var currentButton = _nodePay.getCurrentButton()
+	var price := data.getPrice()
+	if currentPack:
+		price = currentButton.getOriginalPrice() if currentButton and currentButton.hasSaleOff() else currentPack.getPrice()
+		_pack = currentPack  # its channel: the first pay gift + the Event25 milestone tokens from the first sync
+	setBonusTokens(price)
+	if currentButton:
+		var hasSaleOff: bool = currentButton.hasSaleOff()
+		var bonusPercent: float = currentButton.getCouponBonusPercentage()
+		setUsingCouponState(hasSaleOff or bonusPercent > 0)
+		var couponId := ItemConstants.ITEM_ID.VIP_COUPON_GOLD if _currentType == VipConstants.TYPE_GOLD and _couponGold \
+			else ItemConstants.ITEM_ID.VIP_COUPON
+		var isChannelUseBonus := VipConstants.getCouponBonusChannel().has(_nodePay.getCurrentChannel())
+		if isChannelUseBonus and bonusPercent <= 0:
+			bonusPercent = ItemVipCoupon.getInstance().getBonusPercent(couponId) * 0.01
+		elif not isChannelUseBonus:
+			bonusPercent = 0
+		var type := ItemVipCoupon.TYPE_BONUS if isChannelUseBonus or bonusPercent > 0 else ItemVipCoupon.TYPE_SALE_OFF
+		setCouponType(type, bonusPercent)
+
+
+func _syncBtnState(pack: VipData.Info) -> void:
+	if pack:
+		_nodePay.syncBtnState(pack)
+
+
 func _syncTextInfo(data: VipData.Info) -> void:
 	_endTime = 0
 	if data.isActive():
@@ -421,23 +471,115 @@ func _onBtnVipClicked(type: int) -> void:
 func _syncUIFromData(pack: VipData.Info, type: int) -> void:
 	_pack = pack
 	_vipInfo = pack
-	_syncIcon(type)
-	_syncBenefits(pack, type)
-	_syncPriceAndTime(pack)
-	_syncSelectGiftTypeNode(pack)
-	_syncGiftPack(pack)
+	# (JS sets _couponGold after _syncNodePay, which then reads the previous tab's: set first here)
 	_couponGold = null
 	if type == VipConstants.TYPE_GOLD:
 		var cg := ItemVipCoupon.getInstance().getCouponById(ItemConstants.ITEM_ID.VIP_COUPON_GOLD)
 		if cg and cg.getMinExpiredSec() > 0:
 			_couponGold = cg
+	_syncIcon(type)
+	_syncBenefits(pack, type)
+	_syncPriceAndTime(pack)
+	_syncNodePay(pack)
+	_syncBtnState(pack)
+	_syncSelectGiftTypeNode(pack)
+	_syncGiftPack(pack)
 	_syncCoupon()
-	# _syncNodePay without the pay node: the coupon bonus of the default channels
-	var couponId := ItemConstants.ITEM_ID.VIP_COUPON_GOLD if type == VipConstants.TYPE_GOLD and _couponGold \
-		else ItemConstants.ITEM_ID.VIP_COUPON
-	var bonus := ItemVipCoupon.getInstance().getBonusPercent(couponId) * 0.01
-	setUsingCouponState(bonus > 0)
-	setCouponType(ItemVipCoupon.TYPE_BONUS if bonus > 0 else ItemVipCoupon.TYPE_SALE_OFF, bonus)
+
+
+## OfferNodePay.EVENT_UPDATE_PACK {pack, hasSaleOff, originalPrice, bonusPercentage}: the shown channel changed
+## (port: only the packs of this popup's pay node, not another open offer's)
+func onUpdateVipChannel(d) -> void:
+	if not (d is Dictionary and d.get("pack") is PaymentPackageInfo):
+		return
+	var pack: PaymentPackageInfo = d["pack"]
+	if _nodePay == null or pack != _nodePay.getCurrentPack():
+		return
+	var hasSaleOff: bool = d.get("hasSaleOff", false) == true
+	var bonusPercentage: float = float(d["bonusPercentage"]) if d.get("bonusPercentage") != null else 0.0
+	var originalPrice: float = float(d["originalPrice"]) if d.get("originalPrice") != null else 0.0
+	_pack = pack
+	setBonusTokens(originalPrice if hasSaleOff else pack.getPrice())
+	setUsingCouponState(hasSaleOff or bonusPercentage > 0)
+	var couponId := ItemConstants.ITEM_ID.VIP_COUPON
+	if _couponGold and _couponGold.getMinExpiredSec() > 0:
+		couponId = ItemConstants.ITEM_ID.VIP_COUPON_GOLD
+	var isChannelUseBonus := VipConstants.getCouponBonusChannel().has(_nodePay.getCurrentChannel())
+	if isChannelUseBonus and bonusPercentage <= 0:
+		bonusPercentage = ItemVipCoupon.getInstance().getBonusPercent(couponId) * 0.01
+	elif not isChannelUseBonus:
+		bonusPercentage = 0
+	setCouponType(ItemVipCoupon.TYPE_BONUS if bonusPercentage > 0 else ItemVipCoupon.TYPE_SALE_OFF, bonusPercentage)
+
+
+## the event tokens a payment of `price` on the shown channel gives
+func setBonusTokens(price: float) -> void:
+	for t in _tokens:
+		if is_instance_valid(t):
+			t.queue_free()
+	_tokens = []
+	var channel: int = _pack.channel if _pack is PaymentPackageInfo else 0
+	var rate := ShopModuleData.getInstance().getTokenRate(channel) if _pack is PaymentPackageInfo else 1.0
+	var tokens := Event15Utils.getListTokenEvent(price, channel)
+	var M := Event15Utils.GIFT_BUNDLE_MARKER_ID
+	var ignoreNerfToken := [ItemConstants.ITEM_ID.GOLD, ItemConstants.ITEM_ID.GEM, ItemConstants.ITEM_ID.MEMBER_SHIP_TOKEN, -1,
+		M.OFFER_1ST, M.EVENT25_MILESTONE]
+	var layout := _ctl("_layoutItemFromShop")
+	if tokens.is_empty():
+		layout.visible = false
+		return
+	layout.visible = true  # (JS never shows it again once a tab without tokens hid it)
+	for token in tokens:
+		var id := int(token["id"])
+		var item := ItemCell.create()
+		item.scale = Vector2(0.8, 0.8)
+		var amount: float = token["amount"] if ignoreNerfToken.has(id) else floorf(token["amount"] * rate)
+		# the setIcon scale is the INNER one of _imgItem, times the cell's 0.8: a real item is 1 inside, a bundle too
+		var iconScale := Event15Utils.GIFT_BUNDLE_ICON_INNER_SCALE if Event15Utils.isGiftBundleMarker(id) else 0.6
+		if token.has("icon"):
+			item.setIcon(token["icon"], iconScale, int(token.get("extraId", id)))
+		else:
+			item.setID(id)
+		Event15Utils.attachBundleOverlayIcon(item, token)
+		item.setAmount(floorf(amount))
+		item.setAlignVerticalCenter()
+		item.getTxtAmount().position.y -= 12  # Cocos y += 12
+		_tokens.append(item)
+		layout.add_child(item)
+		item.setItemTouchCallback(true, _onTokenTouched)
+	var dx := minf(layout.size.x / tokens.size(), 70)
+	EventUiUtils.layoutHorizontal(_tokens, Vector2(layout.size.x * 0.5, layout.size.y * 0.65), dx)
+
+
+## a tap on a token: its hint 30 above the image's anchor (bottom centre); a gift bundle shows its breakdown
+func _onTokenTouched(sender: Control, _type: int) -> void:
+	var itemId := int(sender.get_meta(&"itemID", 0))
+	var g := sender.get_global_transform() * Vector2(sender.size.x * 0.5, sender.size.y)
+	var local := (_hint.get_parent() as Control).get_global_transform().affine_inverse() * g
+	showHint(itemId, 5, local - Vector2(0, 30))
+
+
+func getTokens() -> Array:
+	return _tokens
+
+
+func getNodePay() -> VipNodePay:
+	return _nodePay
+
+
+## the gold shop pack of the shown channel at its price (PaymentPackageInfo) or null
+func getVipPack() -> PaymentPackageInfo:
+	if not (_pack is PaymentPackageInfo):
+		return null
+	var packGold: PaymentPackageInfo = null
+	var shopDataGold := ShopModule.getInstance().shopDataGold
+	if shopDataGold:
+		var channelGold := shopDataGold.getChannelInfo(_pack.channel)
+		if channelGold:
+			packGold = channelGold.getPackWithPrice(_pack.price)
+	if packGold:
+		packGold.shopType = ShopConstant.SHOP_TYPE.SHOP_GOLD
+	return packGold
 
 
 func _onCouponTouched(e: InputEvent, sender: Control) -> void:

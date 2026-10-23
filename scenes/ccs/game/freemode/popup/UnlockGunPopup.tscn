@@ -1,8 +1,8 @@
 [gd_scene load_steps=11 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/dynamic-update/popup_gun_freemode_2.png" id="1964"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/dynamic-update/popup_gun_freemode_1.png" id="1965"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/dynamic-update/popup_gun_freemode_2.png" id="1951"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/dynamic-update/popup_gun_freemode_1.png" id="1952"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -333,13 +333,13 @@ mouse_filter = 2
 [node name="_base1" type="Sprite2D" parent="_base"]
 position = Vector2(320, 417.14)
 offset = Vector2(0, 127)
-texture = ExtResource("1964")
+texture = ExtResource("1951")
 modulate = Color(1, 1, 1, 0)
 scale = Vector2(0.02, 1)
 
 [node name="_base2" type="Sprite2D" parent="_base"]
 position = Vector2(320, 460.08)
-texture = ExtResource("1965")
+texture = ExtResource("1952")
 
 [node name="_sprite1" type="Sprite2D" parent="_base"]
 position = Vector2(192, 403.17)
@@ -363,6 +363,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_2")
 mouse_filter = 2
+metadata/user_data = "localize"
 rotation = -0.052359877500000006
 
 [node name="_sprite2" type="Sprite2D" parent="_base"]
@@ -387,6 +388,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
+metadata/user_data = "localize"
 rotation = -0.052359877500000006
 
 [node name="_layout" type="Panel" parent="_base"]
@@ -421,6 +423,7 @@ grow_vertical = 1
 grow_horizontal = 2
 label_settings = SubResource("LabelSettings_5")
 mouse_filter = 2
+metadata/user_data = "localize"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {

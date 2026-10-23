@@ -1,6 +1,9 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event28/e28-train/banner_event.png.tres" id="1325"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event28/e28-train/building/MuiCaMau.png.tres" id="1326"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event28/e28-train/button_select_gif.png.tres" id="1327"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -66,9 +69,9 @@ offset_right = 227.5
 offset_top = -0
 offset_bottom = 138
 pivot_offset = Vector2(227.5, 0.0)
+texture = ExtResource("1325")
 patch_margin_left = 81
 patch_margin_right = 60
-self_modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
 
 [node name="_txtHeaderTitle" type="Label" parent="_pnlMainScreen/_imgTitleBanner"]
@@ -84,6 +87,9 @@ pivot_offset = Vector2(212.0448, 44.0)
 text = "txt_event28_adventure_gift"
 metadata/localize_key = true
 metadata/upper_case = true
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -91,6 +97,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_2")
 mouse_filter = 2
+metadata/user_data = "localize2:event28,UpperCase,fitSingleLine"
 
 [node name="_txtMainTitle" type="Label" parent="_pnlMainScreen"]
 anchor_left = 0.5
@@ -119,6 +126,7 @@ offset_right = 161.5
 offset_top = -148
 offset_bottom = 148
 pivot_offset = Vector2(161.5, 148.0)
+texture = ExtResource("1326")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.7, 0.7)
@@ -135,6 +143,9 @@ offset_bottom = 18.5
 pivot_offset = Vector2(294.5062, 18.5)
 text = "txt_e04_choose_gift_paris"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -142,6 +153,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_4")
 mouse_filter = 2
+metadata/user_data = "localize2,fitSingleLine"
 
 [node name="_layoutGifts" type="Panel" parent="_pnlMainScreen"]
 anchor_left = 0
@@ -179,9 +191,9 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(125.0, 48.5)
+texture = ExtResource("1327")
 patch_margin_left = 40
 patch_margin_right = 42
-self_modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
 
 [node name="_txtButtonLabel" type="Label" parent="_pnlMainScreen/_btnConfirm"]
@@ -196,6 +208,9 @@ offset_bottom = 31
 pivot_offset = Vector2(96.9536, 31.0)
 text = "txt_ok"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -203,3 +218,4 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_7")
 mouse_filter = 2
+metadata/user_data = "localize2,fitSingleLine"

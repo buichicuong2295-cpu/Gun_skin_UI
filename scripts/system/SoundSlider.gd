@@ -35,7 +35,7 @@ func _initTouchEvent() -> void:
 
 
 func _onInput(event: InputEvent, from: Control) -> void:
-	if (event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT) or event is InputEventScreenTouch:
+	if (event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT) or GameUtils.isRealTouch(event):
 		_dragging = event.pressed
 		if event.pressed:
 			checkTouchBackground(_toBackgroundX(from, event.position))

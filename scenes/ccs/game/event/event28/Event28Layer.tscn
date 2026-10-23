@@ -1,13 +1,16 @@
-[gd_scene load_steps=18 format=3]
+[gd_scene load_steps=22 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_help.png.tres" id="70"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_exit_red.png.tres" id="174"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/e28_token.png.tres" id="1441"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/event/event28/Event28Map.tscn" id="1442"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/event/event28/Event28GoToButton.tscn" id="1445"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/event/event28/ranking/Event28RankingButton.tscn" id="1446"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/event/event28/Event28ResetLayer.tscn" id="1447"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/rating.png" id="188"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/e28_token.png.tres" id="1329"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/event/event28/Event28Map.tscn" id="1330"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event28/e28-train/background_dark_top.png.tres" id="1331"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event28/e28-train/background_dark_under.png.tres" id="1332"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/event/event28/Event28GoToButton.tscn" id="1333"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/event/event28/ranking/Event28RankingButton.tscn" id="1334"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/event/event28/Event28ResetLayer.tscn" id="1335"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -52,7 +55,9 @@ texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_9"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_9"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_10"]
 bg_color = Color(1, 1, 1, 0)
 
 [node name="Node" type="Control"]
@@ -61,7 +66,9 @@ offset_right = 640
 
 offset_bottom = 1136
 
-[node name="_nodeMap" parent="." instance=ExtResource("1442")]
+mouse_filter = 2
+
+[node name="_nodeMap" parent="." instance=ExtResource("1330")]
 anchor_left = 0
 anchor_right = 0
 anchor_top = 1
@@ -83,11 +90,11 @@ offset_right = 0
 offset_top = -57.72
 offset_bottom = 114.28
 pivot_offset = Vector2(320.0, 0.0)
+texture = ExtResource("1331")
 patch_margin_left = 33
 patch_margin_right = 33
 patch_margin_top = 56
 patch_margin_bottom = 56
-self_modulate = Color(1, 1, 1, 0)
 modulate = Color(1, 1, 1, 0.8)
 mouse_filter = 2
 
@@ -101,11 +108,11 @@ offset_right = 0
 offset_top = -266.388
 offset_bottom = -0
 pivot_offset = Vector2(320.0, 266.3881)
+texture = ExtResource("1332")
 patch_margin_left = 33
 patch_margin_right = 33
 patch_margin_top = 56
 patch_margin_bottom = 56
-self_modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
 
 [node name="_layoutHud" type="Panel" parent="."]
@@ -134,7 +141,7 @@ pivot_offset = Vector2(320.0, 60.0)
 theme_override_styles/panel = SubResource("StyleBoxFlat_2")
 mouse_filter = 2
 
-[node name="_btnGoTo1" parent="_layoutHud/_layoutControlButton" instance=ExtResource("1445")]
+[node name="_btnGoTo1" parent="_layoutHud/_layoutControlButton" instance=ExtResource("1333")]
 anchor_left = 0.27
 anchor_right = 0.27
 anchor_top = 0.5
@@ -145,7 +152,7 @@ offset_top = -0
 offset_bottom = -0
 mouse_filter = 2
 
-[node name="_btnGoToN" parent="_layoutHud/_layoutControlButton" instance=ExtResource("1445")]
+[node name="_btnGoToN" parent="_layoutHud/_layoutControlButton" instance=ExtResource("1333")]
 anchor_left = 0.73
 anchor_right = 0.73
 anchor_top = 0.5
@@ -179,7 +186,7 @@ offset_right = 50
 offset_top = -50
 offset_bottom = 50
 pivot_offset = Vector2(50.0, 50.0)
-texture = ExtResource("1441")
+texture = ExtResource("1329")
 patch_margin_left = 15
 patch_margin_right = 15
 patch_margin_top = 15
@@ -205,6 +212,21 @@ grow_vertical = 2
 label_settings = SubResource("LabelSettings_4")
 mouse_filter = 2
 
+[node name="_imgRating" type="TextureRect" parent="_layoutHud"]
+anchor_left = 1
+anchor_right = 1
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -231
+offset_right = 0
+offset_top = -52
+offset_bottom = -0
+pivot_offset = Vector2(231.0, 52.0)
+texture = ExtResource("188")
+expand_mode = 1
+mouse_filter = 2
+metadata/user_data = "LocalTexture"
+
 [node name="_btnHelp" type="Button" parent="_layoutHud"]
 anchor_left = 0
 anchor_right = 0
@@ -219,9 +241,10 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_5")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_6")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_7")
 theme_override_styles/hover = SubResource("StyleBoxTexture_8")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_9")
 mouse_filter = 0
 
-[node name="_btnRanking" parent="_layoutHud" instance=ExtResource("1446")]
+[node name="_btnRanking" parent="_layoutHud" instance=ExtResource("1334")]
 anchor_left = 0
 anchor_right = 0
 anchor_top = 1
@@ -243,7 +266,7 @@ offset_top = -0
 offset_bottom = -0
 mouse_filter = 2
 
-[node name="_layoutReset" parent="_nodeReset" instance=ExtResource("1447")]
+[node name="_layoutReset" parent="_nodeReset" instance=ExtResource("1335")]
 anchor_left = 0
 anchor_right = 0
 anchor_top = 1
@@ -254,6 +277,7 @@ offset_top = -0
 offset_bottom = -0
 mouse_filter = 2
 visible = false
+metadata/user_data = "Lazy"
 
 [node name="_layoutExit" type="Panel" parent="."]
 anchor_left = 0
@@ -265,7 +289,7 @@ offset_right = 101
 offset_top = -97
 offset_bottom = -15
 pivot_offset = Vector2(40.5, 41.0)
-theme_override_styles/panel = SubResource("StyleBoxFlat_9")
+theme_override_styles/panel = SubResource("StyleBoxFlat_10")
 mouse_filter = 0
 
 [node name="_imgExit" type="TextureRect" parent="_layoutExit"]

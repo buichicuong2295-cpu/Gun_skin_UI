@@ -172,6 +172,16 @@ func onQuestUpdate(progress: int, currentStreak: int) -> void:
 		questWidget.updateProgressTo(progress, done)
 
 
+## StreakManager.onCheat (non-live cheat "streak;<streak>;<claimedDay>")
+func onCheatStreak(newStreak: int) -> void:
+	get_tree().create_timer(1.0).timeout.connect(func():
+		if is_instance_valid(self):
+			milestoneLayout.loadMilestones()
+			milestoneLayout.setStreakValue(newStreak))
+	character.completeStreak(newStreak)
+	character.onCheat()
+
+
 func completeStreak(currentStreak: int) -> void:
 	character.completeStreak(currentStreak)
 	get_tree().create_timer(1.0).timeout.connect(func():
@@ -280,7 +290,66 @@ class Character extends Part:
 					_run(NEXT_IDLE[anim], true))
 		var cheat = n("_nodeCheat")
 		if cheat:
-			cheat.visible = false
+			cheat.visible = CheatModule.getInstance().isEnabled()
+			if cheat.visible:
+				_initCheat()
+
+	# StreakCharacterWidget._initCheat (non-live): the checkbox shows the content; tap "streak" / "claimed day" to pick
+	# what +1 / +10 / -1 / -10 change, sent as "streak;<streak>;<claimedDay>"
+	var _cheatType := ""
+	var _labelByType := {}
+
+	func _initCheat() -> void:
+		var content = n("_nodeCheatContent")
+		var box = n("_checkBoxCheat")
+		if content == null:
+			return
+		content.visible = false
+		if box is BaseButton:
+			(box as BaseButton).toggled.connect(func(on: bool): content.visible = on)
+		_labelByType = {"streak": n("_txtCheatStreak"), "claimedDay": n("_txtCheatClaimedDay")}
+		for t in _labelByType:
+			var l = _labelByType[t]
+			if l is Label and (l as Label).label_settings:
+				(l as Label).label_settings = (l as Label).label_settings.duplicate()  # converter sub-resources are shared
+		_setCheatType("streak")
+		for type in _labelByType:
+			if _labelByType[type] is Control:
+				onTap(_labelByType[type], func(): _setCheatType(type))
+		var steps := {"_layoutAdd": 1, "_layoutAdd2": 10, "_layoutMinus": -1, "_layoutMinus2": -10}
+		for nodeName in steps:
+			var w = n(nodeName)
+			if w is Control:
+				var diff: int = steps[nodeName]
+				GameUtils.initPressableWidget(w, func(): _cheatStreak(diff))
+		onCheat()
+
+	func _setCheatType(type: String) -> void:
+		_cheatType = type
+		for t in _labelByType:
+			var l = _labelByType[t]
+			if l is Label:
+				var c := Color.GREEN if t == type else Color.WHITE
+				if (l as Label).label_settings:
+					(l as Label).label_settings.font_color = c
+				else:
+					(l as Label).add_theme_color_override("font_color", c)
+
+	func _cheatStreak(diff: int) -> void:
+		var currentStreak := _streakValue
+		var claimedDay := StreakManager.getInstance().getData().getClaimedDay()
+		if _cheatType == "streak":
+			currentStreak = maxi(currentStreak + diff, 0)
+		else:
+			claimedDay = maxi(claimedDay + diff, 0)
+		CheatModule.getInstance().sendCmd("streak;%d;%d" % [currentStreak, claimedDay])
+
+	func onCheat() -> void:
+		if n("_nodeCheat") == null or _labelByType.is_empty():
+			return
+		var data := StreakManager.getInstance().getData()
+		setText("_txtCheatStreak", str(data.getCurrentStreak()))
+		setText("_txtCheatClaimedDay", str(data.getClaimedDay()))
 
 	func _run(anim: String, loop: bool = false) -> void:
 		if _spine:
@@ -356,7 +425,7 @@ class MilestoneLayout extends Part:
 	## "{1}" = my card's name, "{2}" = its gold login buff (highlighted), + the hyperlink icon
 	func _initHint() -> void:
 		var data := MemberShipData.getInstance()
-		var levelMembership := data.getCurrentLevel()
+		var levelMembership := data.getCurrentMemberId()
 		var cardNameStr := ""
 		var buffPercent := 0.0
 		var highlight := "<font color=#FCCE00 outline=#562F1F,2> %s </font>"  # HtmlTextBuilder.color().outline()
@@ -529,11 +598,11 @@ class QuestWidget extends Part:
 		var desc: Label = n("_txtDesc")
 		desc.text = Localization.text("txt_streak_quest_%d" % q.getQuestAction()).replace("{num}", str(q.getTargetValue()))
 		if q.getQuestAction() == QuestConstants.QUEST_ACTION.FISH_CATCH:
-			Utility.reloadImageTexture(n("_imgQuestIcon"), "event13_icon_shoot_fish.png")
+			UIUtils.loadImage(n("_imgQuestIcon"), "event13_icon_shoot_fish.png")  # ck.ImageView loadImage (LimitSize)
 		setProgressValue(q.getCurrentValue(), q.getTargetValue())
 		var reward := q.getReward()
 		if reward:
-			Utility.reloadImageTexture(n("_imgRewardIconSmall"), ItemUtils.getItemImage(reward.getID()))
+			UIUtils.loadImage(n("_imgRewardIconSmall"), ItemUtils.getItemImage(reward.getID()))
 			setText("_txtRewardValueSmall", MeowUtils.formatNumber(reward.getAmount(), 4, true))
 		refreshState()
 

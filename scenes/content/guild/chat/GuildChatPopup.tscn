@@ -1,12 +1,12 @@
-[gd_scene load_steps=28 format=3]
+[gd_scene load_steps=29 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_exit_red.png.tres" id="174"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/dynamic-update/guild_bgr_2.png" id="1276"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild_type_bar.png.tres" id="1986"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/daily_blank_square.png.tres" id="1987"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/icon_send_chat.png.tres" id="1988"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_arrow_brown.png.tres" id="1989"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/dynamic-update/guild_bgr_2.png" id="1113"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild_type_bar.png.tres" id="1979"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/daily_blank_square.png.tres" id="1980"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/icon_send_chat.png.tres" id="1981"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_arrow_brown.png.tres" id="1982"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
 font = ExtResource("9")
@@ -19,64 +19,130 @@ shadow_offset = Vector2(2.0, 2.0)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2"]
 texture = ExtResource("174")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
 texture = ExtResource("174")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
 texture = ExtResource("174")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5"]
 texture = ExtResource("174")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
-[sub_resource type="LabelSettings" id="LabelSettings_6"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_7"]
 font = ExtResource("9")
 font_size = 30
 font_color = Color(0.18824, 0.7451, 0.90588, 1)
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7"]
-texture = ExtResource("1987")
-
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8"]
-texture = ExtResource("1987")
+texture = ExtResource("1980")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 5.0
+texture_margin_bottom = 5.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_9"]
-texture = ExtResource("1987")
+texture = ExtResource("1980")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 5.0
+texture_margin_bottom = 5.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_10"]
-texture = ExtResource("1987")
+texture = ExtResource("1980")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 5.0
+texture_margin_bottom = 5.0
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_11"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_11"]
+texture = ExtResource("1980")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 5.0
+texture_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_12"]
 bg_color = Color(1, 1, 1, 0)
 
-[sub_resource type="LabelSettings" id="LabelSettings_12"]
+[sub_resource type="LabelSettings" id="LabelSettings_13"]
 font = ExtResource("9")
 font_size = 34
 font_color = Color(0.18824, 0.7451, 0.90588, 1)
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_13"]
-texture = ExtResource("1988")
-
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_14"]
-texture = ExtResource("1988")
+texture = ExtResource("1981")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_15"]
-texture = ExtResource("1988")
+texture = ExtResource("1981")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_16"]
-texture = ExtResource("1988")
+texture = ExtResource("1981")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_17"]
-texture = ExtResource("1989")
+texture = ExtResource("1981")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_18"]
-texture = ExtResource("1989")
+texture = ExtResource("1982")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_19"]
-texture = ExtResource("1989")
+texture = ExtResource("1982")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_20"]
-texture = ExtResource("1989")
+texture = ExtResource("1982")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_21"]
+texture = ExtResource("1982")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [node name="Layer" type="Control"]
 offset_right = 640
@@ -93,7 +159,11 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(320.0, 568.0)
-texture = ExtResource("1276")
+texture = ExtResource("1113")
+patch_margin_left = 211
+patch_margin_right = 211
+patch_margin_top = 303
+patch_margin_bottom = 284
 mouse_filter = 2
 
 [node name="_txtTitle" type="Label" parent="_imgPopup"]
@@ -128,6 +198,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_2")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_3")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_4")
 theme_override_styles/hover = SubResource("StyleBoxTexture_5")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_6")
 mouse_filter = 0
 
 [node name="_listView" type="Control" parent="_imgPopup"]
@@ -152,7 +223,7 @@ offset_right = 195.5
 offset_top = -116.82
 offset_bottom = -38.82
 pivot_offset = Vector2(195.5, 39.0)
-texture = ExtResource("1986")
+texture = ExtResource("1979")
 expand_mode = 1
 mouse_filter = 2
 
@@ -170,7 +241,7 @@ text = "Cham de chat"
 vertical_alignment = 1
 grow_horizontal = 1
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_6")
+label_settings = SubResource("LabelSettings_7")
 mouse_filter = 2
 
 [node name="_btnChatEmo" type="Button" parent="_imgPopup/_imgChatBar"]
@@ -183,10 +254,11 @@ offset_right = 64.0213
 offset_top = -75.5941
 offset_bottom = -4.8197
 pivot_offset = Vector2(31.6421, 35.3872)
-theme_override_styles/normal = SubResource("StyleBoxTexture_7")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_8")
-theme_override_styles/disabled = SubResource("StyleBoxTexture_9")
-theme_override_styles/hover = SubResource("StyleBoxTexture_10")
+theme_override_styles/normal = SubResource("StyleBoxTexture_8")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_9")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_10")
+theme_override_styles/hover = SubResource("StyleBoxTexture_11")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_6")
 modulate = Color(1, 1, 1, 0)
 mouse_filter = 0
 
@@ -200,7 +272,7 @@ offset_right = 116.902
 offset_top = -34.4081
 offset_bottom = 34.4081
 pivot_offset = Vector2(116.90185, 34.40815)
-theme_override_styles/panel = SubResource("StyleBoxFlat_11")
+theme_override_styles/panel = SubResource("StyleBoxFlat_12")
 mouse_filter = 0
 
 [node name="_txtCooldownChat" type="Label" parent="_imgPopup/_imgChatBar"]
@@ -218,7 +290,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_12")
+label_settings = SubResource("LabelSettings_13")
 mouse_filter = 2
 visible = false
 
@@ -232,7 +304,7 @@ offset_right = 195.5
 offset_top = -39
 offset_bottom = 39
 pivot_offset = Vector2(195.5, 39.0)
-texture = ExtResource("1986")
+texture = ExtResource("1979")
 expand_mode = 1
 modulate = Color(0, 0, 0, 0.34902)
 mouse_filter = 0
@@ -248,10 +320,11 @@ offset_right = 22
 offset_top = -26.5
 offset_bottom = 26.5
 pivot_offset = Vector2(22.0, 26.5)
-theme_override_styles/normal = SubResource("StyleBoxTexture_13")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_14")
-theme_override_styles/disabled = SubResource("StyleBoxTexture_15")
-theme_override_styles/hover = SubResource("StyleBoxTexture_16")
+theme_override_styles/normal = SubResource("StyleBoxTexture_14")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_15")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_16")
+theme_override_styles/hover = SubResource("StyleBoxTexture_17")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_6")
 mouse_filter = 0
 
 [node name="_btnScrollToBottom" type="Button" parent="_imgPopup"]
@@ -264,9 +337,10 @@ offset_right = 20
 offset_top = -189.328
 offset_bottom = -146.328
 pivot_offset = Vector2(20.0, 43.0)
-theme_override_styles/normal = SubResource("StyleBoxTexture_17")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_18")
-theme_override_styles/disabled = SubResource("StyleBoxTexture_19")
-theme_override_styles/hover = SubResource("StyleBoxTexture_20")
+theme_override_styles/normal = SubResource("StyleBoxTexture_18")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_19")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_20")
+theme_override_styles/hover = SubResource("StyleBoxTexture_21")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_6")
 mouse_filter = 0
 visible = false

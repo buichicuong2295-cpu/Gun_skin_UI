@@ -32,7 +32,6 @@ static func create() -> GuildLeagueUserMilestone:
 
 func _initRow() -> void:
 	LayoutUtils.freezeAnchors(getRootNode())  # laid out before entering the tree
-	GuildLeagueUi.loadMissingTextures(self, {"_imgRankBox": "guild-league/Box_Rank_1.png"})
 	_imgMilestone = ui("_imgMilestone")
 	_imgAvatar = ui("_imgAvatar")
 	_imgRankBox = ui("_imgRankBox")

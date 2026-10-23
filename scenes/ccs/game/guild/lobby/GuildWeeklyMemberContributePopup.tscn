@@ -1,7 +1,8 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_close.png.tres" id="107"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-3/guild-weekly-contribute/banner_rank.png.tres" id="2156"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -44,11 +45,11 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(308.0, 434.5)
+texture = ExtResource("2156")
 patch_margin_left = 21
 patch_margin_right = 21
 patch_margin_top = 83
 patch_margin_bottom = 46
-self_modulate = Color(1, 1, 1, 0)
 mouse_filter = 0
 
 [node name="_layoutClose" type="Panel" parent="_layoutPopup"]
@@ -91,6 +92,9 @@ offset_bottom = 66.5
 pivot_offset = Vector2(239.5, 28.0)
 text = "txt_guild_weekly_top_contribute"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -98,6 +102,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
+metadata/user_data = "localize2,fitSingleLine"
 
 [node name="_listView" type="Control" parent="_layoutPopup"]
 anchor_left = 0.5
@@ -110,3 +115,4 @@ offset_top = 93.0002
 offset_bottom = 828.347
 pivot_offset = Vector2(287.0, 0.0)
 mouse_filter = 0
+metadata/user_data = "noscrollbar"

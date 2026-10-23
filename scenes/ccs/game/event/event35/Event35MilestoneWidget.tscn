@@ -2,18 +2,18 @@
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_icon_leaf.png.tres" id="1729"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_state_bar.png.tres" id="1740"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_chain.png.tres" id="1741"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_stone_pedestal_fx.png.tres" id="1742"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_stone_pedestal.png.tres" id="1743"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_light_circle.png.tres" id="1744"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_fx_back_light_yellow.png.tres" id="1745"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/event/event35/Event35PedestalWidget.tscn" id="1746"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_lock.png.tres" id="1747"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_flag_location.png.tres" id="1748"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_buff_tag.png.tres" id="1749"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_stone_bar.png.tres" id="1750"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_icon_leaf.png.tres" id="1602"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_state_bar.png.tres" id="1613"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_chain.png.tres" id="1614"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_stone_pedestal_fx.png.tres" id="1615"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_stone_pedestal.png.tres" id="1616"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_light_circle.png.tres" id="1617"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_fx_back_light_yellow.png.tres" id="1618"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/event/event35/Event35PedestalWidget.tscn" id="1619"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_lock.png.tres" id="1620"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_flag_location.png.tres" id="1621"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_buff_tag.png.tres" id="1622"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_stone_bar.png.tres" id="1623"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -47,6 +47,8 @@ offset_right = 0
 
 offset_bottom = 0
 
+mouse_filter = 2
+
 [node name="_layout" type="Panel" parent="."]
 anchor_left = 0
 anchor_right = 0
@@ -70,7 +72,7 @@ offset_right = 12.5
 offset_top = -107.5
 offset_bottom = 107.5
 pivot_offset = Vector2(12.5, 107.5)
-texture = ExtResource("1741")
+texture = ExtResource("1614")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(1, 1.04)
@@ -85,7 +87,7 @@ offset_right = 12.5
 offset_top = -107.5
 offset_bottom = 107.5
 pivot_offset = Vector2(12.5, 107.5)
-texture = ExtResource("1741")
+texture = ExtResource("1614")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(1, 1.04)
@@ -100,7 +102,7 @@ offset_right = 158.5
 offset_top = -49.5
 offset_bottom = 49.5
 pivot_offset = Vector2(158.5, 49.5)
-texture = ExtResource("1742")
+texture = ExtResource("1615")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(2.05, 2.05)
@@ -115,7 +117,7 @@ offset_right = 301.5
 offset_top = -78.5
 offset_bottom = 78.5
 pivot_offset = Vector2(301.5, 78.5)
-texture = ExtResource("1743")
+texture = ExtResource("1616")
 expand_mode = 1
 mouse_filter = 2
 
@@ -129,7 +131,7 @@ offset_right = 301.5
 offset_top = -78.5
 offset_bottom = 78.5
 pivot_offset = Vector2(301.5, 78.5)
-texture = ExtResource("1743")
+texture = ExtResource("1616")
 expand_mode = 1
 modulate = Color(0.30196, 0.30196, 0.30196, 0.60784)
 mouse_filter = 2
@@ -155,7 +157,7 @@ offset_right = 109
 offset_top = -54.5
 offset_bottom = 54.5
 pivot_offset = Vector2(109.0, 54.5)
-texture = ExtResource("1744")
+texture = ExtResource("1617")
 expand_mode = 1
 mouse_filter = 2
 
@@ -169,11 +171,24 @@ offset_right = 63.5
 offset_top = -147.5
 offset_bottom = -20.5
 pivot_offset = Vector2(63.5, 63.5)
-texture = ExtResource("1745")
+texture = ExtResource("1618")
 expand_mode = 1
 mouse_filter = 2
 
-[node name="_pedestal0" parent="_layout/_imgMilestone" instance=ExtResource("1746")]
+[node name="_nodeSpineBuff" type="Control" parent="_layout/_imgMilestone"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -14.05
+offset_bottom = -14.05
+modulate = Color(1, 1, 1, 0.69804)
+mouse_filter = 2
+scale = Vector2(0.99, 0.99)
+
+[node name="_pedestal0" parent="_layout/_imgMilestone" instance=ExtResource("1619")]
 anchor_left = 0.24
 anchor_right = 0.24
 anchor_top = 0
@@ -185,7 +200,7 @@ offset_bottom = -0
 modulate = Color(1, 1, 1, 0.35294)
 mouse_filter = 2
 
-[node name="_pedestal1" parent="_layout/_imgMilestone" instance=ExtResource("1746")]
+[node name="_pedestal1" parent="_layout/_imgMilestone" instance=ExtResource("1619")]
 anchor_left = 0.5
 anchor_right = 0.5
 anchor_top = 0
@@ -196,7 +211,7 @@ offset_top = -0
 offset_bottom = -0
 mouse_filter = 2
 
-[node name="_pedestal2" parent="_layout/_imgMilestone" instance=ExtResource("1746")]
+[node name="_pedestal2" parent="_layout/_imgMilestone" instance=ExtResource("1619")]
 anchor_left = 0.76
 anchor_right = 0.76
 anchor_top = 0
@@ -226,6 +241,7 @@ grow_vertical = 2
 label_settings = SubResource("LabelSettings_2")
 mouse_filter = 2
 visible = false
+metadata/user_data = "localize"
 
 [node name="_imgCheck" type="TextureRect" parent="_layout/_imgMilestone"]
 anchor_left = 0.5
@@ -237,7 +253,7 @@ offset_right = 67
 offset_top = -21.5
 offset_bottom = 21.5
 pivot_offset = Vector2(67.0, 21.5)
-texture = ExtResource("1740")
+texture = ExtResource("1613")
 expand_mode = 1
 mouse_filter = 2
 
@@ -259,6 +275,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
+metadata/user_data = "localize"
 
 [node name="_imgLock" type="TextureRect" parent="_layout/_imgMilestone"]
 anchor_left = 0.9228
@@ -270,7 +287,7 @@ offset_right = 32.5
 offset_top = -37
 offset_bottom = 37
 pivot_offset = Vector2(32.5, 37.0)
-texture = ExtResource("1747")
+texture = ExtResource("1620")
 expand_mode = 1
 modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
@@ -286,22 +303,9 @@ offset_right = 35.5
 offset_top = -36
 offset_bottom = 36
 pivot_offset = Vector2(35.5, 36.0)
-texture = ExtResource("1748")
+texture = ExtResource("1621")
 expand_mode = 1
 mouse_filter = 2
-
-[node name="_nodeSpineBuff" type="Control" parent="_layout/_imgMilestone"]
-anchor_left = 0.5
-anchor_right = 0.5
-anchor_top = 1
-anchor_bottom = 1
-offset_left = 0
-offset_right = 0
-offset_top = -14.05
-offset_bottom = -14.05
-modulate = Color(1, 1, 1, 0.84314)
-mouse_filter = 2
-scale = Vector2(0.99, 0.99)
 
 [node name="_imgBuff" type="TextureRect" parent="_layout/_imgMilestone"]
 anchor_left = 0.1603
@@ -313,7 +317,7 @@ offset_right = 173.587
 offset_top = -35
 offset_bottom = 35
 pivot_offset = Vector2(0.0, 35.0)
-texture = ExtResource("1749")
+texture = ExtResource("1622")
 expand_mode = 1
 mouse_filter = 2
 
@@ -344,7 +348,7 @@ offset_right = 88.6066
 offset_top = -62.0982
 offset_bottom = -6.0982
 pivot_offset = Vector2(23.0, 28.0)
-texture = ExtResource("1729")
+texture = ExtResource("1602")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.54, 0.54)
@@ -359,7 +363,7 @@ offset_right = 65.5
 offset_top = -30.5
 offset_bottom = 30.5
 pivot_offset = Vector2(65.5, 30.5)
-texture = ExtResource("1750")
+texture = ExtResource("1623")
 expand_mode = 1
 mouse_filter = 2
 

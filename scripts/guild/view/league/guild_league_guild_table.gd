@@ -17,6 +17,8 @@ var _resetRows := false
 var _guilds: Array = []  # GuildData
 var _rankUpIndex := -1
 var _rankDownIndex := -1
+## GuildLeagueDetailGuildTab.setGuildMilestoneTouchEnabled(false): the guild rows don't open the guild detail
+var disableMilestoneTouch := false
 
 
 func _init(owner: Control, pnl: Control, resetRows: bool) -> void:
@@ -45,9 +47,23 @@ func initTableView() -> void:
 	_tableView.item_clicked.connect(_onCellClicked)
 
 
-## _updateRank(data): {guilds, indexRankUp, indexRankDown} (GuildManager.getGuildRankingData)
+## _hasRankData: data with at least one guild
+static func hasRankData(data) -> bool:
+	return data != null and data is Dictionary and data.get("guilds") is Array and (data["guilds"] as Array).size() > 0
+
+
+## _resetRankData: no guilds, no separators
+func resetData() -> void:
+	_guilds = []
+	_rankUpIndex = -1
+	_rankDownIndex = -1
+
+
+## _updateRank(data): {guilds, indexRankUp, indexRankDown} (GuildManager.getGuildRankingData); false (and reset) when
+## there is no guild
 func setData(data) -> bool:
-	if data == null or not (data is Dictionary):
+	if not hasRankData(data):
+		resetData()
 		return false
 	_guilds = (data["guilds"] as Array).duplicate()
 	_rankUpIndex = int(data["indexRankUp"])
@@ -97,6 +113,8 @@ func tableCellAtIndex(idx: int) -> Control:
 			infoIdx -= 1
 		if infoIdx >= 0 and infoIdx < _guilds.size():
 			other.setInfo(_guilds[infoIdx], infoIdx + 1, getCellStatus(infoIdx))
+		if disableMilestoneTouch:
+			other.disableClickEvent()
 		slot = other
 	slot.position = cellSize * 0.5
 	cell.add_child(slot)

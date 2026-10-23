@@ -80,7 +80,7 @@ func _onTouch(event: InputEvent) -> void:
 	if not _listening or isLock:
 		return
 	var released: bool = (event is InputEventMouseButton and not event.pressed and event.button_index == MOUSE_BUTTON_LEFT) \
-		or (event is InputEventScreenTouch and not event.pressed)
+		or (GameUtils.isRealTouch(event) and not event.pressed)
 	if released:
 		onBtnCloseClicked()
 

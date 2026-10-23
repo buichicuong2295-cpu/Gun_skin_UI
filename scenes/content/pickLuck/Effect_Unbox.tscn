@@ -1,11 +1,11 @@
 [gd_scene load_steps=10 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/evenPickLuck/eventPickLuck_Bao_02_b.png.tres" id="2763"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/evenPickLuck/eventPickLuck_Bao_04.png.tres" id="2764"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/evenPickLuck/eventPickLuck_Bao_01.png.tres" id="2765"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/evenPickLuck/eventPickLuck_Bao_02.png.tres" id="2766"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/evenPickLuck/eventPickLuck_Bao_03.png.tres" id="2767"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/evenPickLuck/eventPickLuck_Bao_02_b.png.tres" id="2775"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/evenPickLuck/eventPickLuck_Bao_04.png.tres" id="2776"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/evenPickLuck/eventPickLuck_Bao_01.png.tres" id="2777"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/evenPickLuck/eventPickLuck_Bao_02.png.tres" id="2778"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/evenPickLuck/eventPickLuck_Bao_03.png.tres" id="2779"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
 font = ExtResource("2")
@@ -276,14 +276,16 @@ offset_right = 0
 
 offset_bottom = 0
 
+mouse_filter = 2
+
 [node name="Bao_02_b_5" type="Sprite2D" parent="."]
 position = Vector2(0.1997, -537.9)
-texture = ExtResource("2763")
+texture = ExtResource("2775")
 
 [node name="Bao_04_2" type="Sprite2D" parent="."]
 position = Vector2(-1.7395, -109.18)
 offset = Vector2(0, -223.5)
-texture = ExtResource("2764")
+texture = ExtResource("2776")
 
 [node name="_imgContentBG" type="TextureRect" parent="Bao_04_2"]
 offset_left = -236.5
@@ -291,7 +293,7 @@ offset_top = -447
 offset_right = 236.5
 offset_bottom = 0
 pivot_offset = Vector2(236.5, 0.0)
-texture = ExtResource("2764")
+texture = ExtResource("2776")
 expand_mode = 1
 mouse_filter = 2
 
@@ -317,18 +319,18 @@ mouse_filter = 2
 
 [node name="Bao_01_1" type="Sprite2D" parent="Bao_04_2"]
 position = Vector2(4.77, -121.12)
-texture = ExtResource("2765")
+texture = ExtResource("2777")
 
 [node name="Bao_02_3" type="Sprite2D" parent="Bao_04_2"]
 position = Vector2(4.77, -472)
 offset = Vector2(0, 179.5)
-texture = ExtResource("2766")
+texture = ExtResource("2778")
 modulate = Color(1, 1, 1, 0)
 
 [node name="Bao_03_4" type="Sprite2D" parent="Bao_04_2"]
 position = Vector2(11.9, -1286.4)
 offset = Vector2(0, 310)
-texture = ExtResource("2767")
+texture = ExtResource("2779")
 modulate = Color(1, 1, 1, 0)
 rotation = -1.570796325
 

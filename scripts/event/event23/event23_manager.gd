@@ -85,7 +85,7 @@ func onClaimResponse(r: Dictionary) -> void:
 		Event23Data.CLAIM_TYPE.Quest:
 			var quest := _data.claimAction(claimId, dayIndex)
 			if quest and gifts.size() == 1:
-				gifts.append(RewardItemData.createWithData(ItemConstants.ITEM_ID.EVENT13_ACTION_POINT, quest.getActionPointReward()))
+				gifts.append(RewardItemData.createWithData(ItemConstants.ITEM_ID.EVENT_ACTION_POINT, quest.getActionPointReward()))
 		Event23Data.CLAIM_TYPE.Milestone:
 			_data.claimMilestone(claimId - 1)
 		Event23Data.CLAIM_TYPE.All:
@@ -118,7 +118,7 @@ func sendUpdateInfo() -> void:
 
 ## flat event23.ResponseEvent23Update {questId, newValue}: the notification, then a fresh info
 func onUpdateResponse(r: Dictionary) -> void:
-	Event13Utils.notifyAccumulateComplete(int(r.get("questId", 0)), float(r.get("newValue", 0)))
+	EventActionUtils.notifyAccumulateComplete(int(r.get("questId", 0)), float(r.get("newValue", 0)))
 	sendUpdateInfo()
 	var layer = getLayer()
 	if layer:

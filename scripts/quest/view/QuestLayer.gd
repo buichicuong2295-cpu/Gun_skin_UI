@@ -38,6 +38,9 @@ func _init() -> void:
 	alignTitle()
 	alignShowGift()
 	checkAndMemberShipPanel()
+	# the layout root (a cc.Node in the CCS, no mouse_filter in the scene: Godot's STOP) covers the black layer and
+	# ate the "tap outside" closes
+	_rootNode.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	(ui("imagePannel") as Control).mouse_filter = Control.MOUSE_FILTER_STOP
 	ui("labelHint").visible = false
 	updateQuestProgress()
@@ -47,6 +50,16 @@ func _init() -> void:
 
 func ovr_rootNode() -> Control:
 	return ui("imagePannel")
+
+
+var _couponHint: ItemHintDelegate = null
+
+
+## showCouponHint(couponWidget): the magic wand reward's hint (5 s) at it, on imagePannel (_getHintParent)
+func showCouponHint(couponWidget: Control) -> void:
+	if _couponHint == null:
+		_couponHint = ItemHintDelegate.new(ui("imagePannel"))
+	_couponHint.showItemHintAtNode(couponWidget.getItemId(), 5, couponWidget, 20)
 
 
 func _ready() -> void:

@@ -8,7 +8,7 @@ const T := Event16Constants.THEME
 ## the festival fish spine per theme (FestivalFish._getSpineAtlas)
 const FISH_SPINES := {T.SUMMER: "summer", T.XMAS: "xmas", T.TET: "tet", T.WOMAN: "woman", T.LABOUR: "labor",
 	T.MID_AUTUMN: "mid_autumn", T.HALLOWEEN: "halloween", T.FALL: "fall", T.LOVE: "love", T.QIXI_FESTIVAL: "qixi",
-	T.LAC_VIET: "lac_viet"}
+	T.LAC_VIET: "lac_viet", T.BLACK_FRIDAY: "black_friday"}
 
 var _configData: Dictionary = {}
 var _theme := T.FRUIT

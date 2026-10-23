@@ -29,6 +29,8 @@ const STATE := {BLOCKED = 1, READY = 2, REQUESTING = 3, REVEALING = 4, RESOLVED 
 const THEME := {ForestTreasure = 0}
 ## local key (per user): the torches seen on the popup last time
 const LAST_SEEN_TOKEN_KEY := "event35_last_seen_token_"
+## Event35Constants.GuideShownKey: the guide was shown on the first entry (+ userId + endTime: again each round)
+const GUIDE_SHOWN_KEY := "openE35"
 const DAILY_FREE_CAP := 10
 const BULLET_PER_TOKEN := 600
 const VND_PER_TOKEN := 500

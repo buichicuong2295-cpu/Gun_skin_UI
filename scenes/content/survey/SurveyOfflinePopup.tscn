@@ -1,24 +1,42 @@
-[gd_scene load_steps=22 format=3]
+[gd_scene load_steps=23 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/check_in_checkbox.png.tres" id="78"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_close.png.tres" id="107"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_vn.ttf" id="141"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_green_1.png.tres" id="241"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_green_1.png.tres" id="242"]
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1"]
-texture = ExtResource("241")
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2"]
-texture = ExtResource("241")
+texture = ExtResource("242")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
-texture = ExtResource("241")
+texture = ExtResource("242")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
-texture = ExtResource("241")
+texture = ExtResource("242")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
-[sub_resource type="LabelSettings" id="LabelSettings_5"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5"]
+texture = ExtResource("242")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_6"]
 font = ExtResource("9")
 font_size = 40
 outline_size = 6
@@ -27,45 +45,61 @@ shadow_size = 1
 shadow_color = Color(0.10196, 0.45882, 0, 1)
 shadow_offset = Vector2(2.0, 2.0)
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6"]
-texture = ExtResource("107")
-
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7"]
 texture = ExtResource("107")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8"]
 texture = ExtResource("107")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_9"]
 texture = ExtResource("107")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_10"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_10"]
+texture = ExtResource("107")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_11"]
 bg_color = Color(1, 1, 1, 0)
-
-[sub_resource type="LabelSettings" id="LabelSettings_11"]
-font = ExtResource("9")
-font_size = 30
-font_color = Color(0.58431, 0.32157, 0.27059, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_12"]
 font = ExtResource("9")
+font_size = 30
+font_color = Color(0.58431, 0.32157, 0.27059, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_13"]
+font = ExtResource("9")
 font_size = 16
 font_color = Color(1, 0, 0, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_13"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_14"]
 bg_color = Color(1, 1, 1, 0)
 
-[sub_resource type="LabelSettings" id="LabelSettings_14"]
+[sub_resource type="LabelSettings" id="LabelSettings_15"]
 font = ExtResource("9")
 font_size = 30
 font_color = Color(0.58431, 0.32157, 0.27059, 1)
 
-[sub_resource type="LabelSettings" id="LabelSettings_15"]
+[sub_resource type="LabelSettings" id="LabelSettings_16"]
 font = ExtResource("9")
 font_size = 16
 font_color = Color(1, 0, 0, 1)
 
-[sub_resource type="LabelSettings" id="LabelSettings_16"]
+[sub_resource type="LabelSettings" id="LabelSettings_17"]
 font = ExtResource("141")
 font_size = 40
 font_color = Color(0.99216, 0.92157, 0.64706, 1)
@@ -103,6 +137,11 @@ offset_right = 19.7978
 offset_top = -18
 offset_bottom = 18
 pivot_offset = Vector2(19.7978, 18.0)
+theme_override_styles/normal = SubResource("StyleBoxEmpty_1")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_1")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_1")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_1")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_1")
 mouse_filter = 0
 
 [node name="_imgCheck" type="TextureRect" parent="_imgPopup/_btnCheck"]
@@ -129,10 +168,11 @@ offset_right = 101
 offset_top = -45.5
 offset_bottom = 45.5
 pivot_offset = Vector2(101.0, 45.5)
-theme_override_styles/normal = SubResource("StyleBoxTexture_1")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_2")
-theme_override_styles/disabled = SubResource("StyleBoxTexture_3")
-theme_override_styles/hover = SubResource("StyleBoxTexture_4")
+theme_override_styles/normal = SubResource("StyleBoxTexture_2")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_3")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_4")
+theme_override_styles/hover = SubResource("StyleBoxTexture_5")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_1")
 mouse_filter = 0
 
 [node name="_txtSubmit" type="Label" parent="_imgPopup/_btnSubmit"]
@@ -150,7 +190,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_5")
+label_settings = SubResource("LabelSettings_6")
 mouse_filter = 2
 
 [node name="_btnClose" type="Button" parent="_imgPopup"]
@@ -163,10 +203,11 @@ offset_right = 605.486
 offset_top = -927.64
 offset_bottom = -848.64
 pivot_offset = Vector2(38.0, 39.5)
-theme_override_styles/normal = SubResource("StyleBoxTexture_6")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_7")
-theme_override_styles/disabled = SubResource("StyleBoxTexture_8")
-theme_override_styles/hover = SubResource("StyleBoxTexture_9")
+theme_override_styles/normal = SubResource("StyleBoxTexture_7")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_8")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_9")
+theme_override_styles/hover = SubResource("StyleBoxTexture_10")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_1")
 mouse_filter = 0
 
 [node name="_pnlInputName" type="Panel" parent="_imgPopup"]
@@ -179,7 +220,7 @@ offset_right = 602.24
 offset_top = -369
 offset_bottom = -325.908
 pivot_offset = Vector2(0.0, 21.5461)
-theme_override_styles/panel = SubResource("StyleBoxFlat_10")
+theme_override_styles/panel = SubResource("StyleBoxFlat_11")
 mouse_filter = 0
 
 [node name="_txtName" type="Label" parent="_imgPopup/_pnlInputName"]
@@ -196,7 +237,7 @@ text = "Chu be thon"
 vertical_alignment = 1
 grow_horizontal = 1
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_11")
+label_settings = SubResource("LabelSettings_12")
 mouse_filter = 2
 
 [node name="_txtInputNameError" type="Label" parent="_imgPopup/_pnlInputName"]
@@ -213,7 +254,7 @@ text = "*Họ tên không hợp lệ"
 vertical_alignment = 1
 grow_horizontal = 1
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_12")
+label_settings = SubResource("LabelSettings_13")
 mouse_filter = 2
 visible = false
 
@@ -227,7 +268,7 @@ offset_right = 603.334
 offset_top = -307.235
 offset_bottom = -264.143
 pivot_offset = Vector2(0.0, 21.5461)
-theme_override_styles/panel = SubResource("StyleBoxFlat_13")
+theme_override_styles/panel = SubResource("StyleBoxFlat_14")
 mouse_filter = 0
 
 [node name="_txtPhoneNumber" type="Label" parent="_imgPopup/_pnlInputPhoneNumber"]
@@ -244,7 +285,7 @@ text = "0835484878"
 vertical_alignment = 1
 grow_horizontal = 1
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_14")
+label_settings = SubResource("LabelSettings_15")
 mouse_filter = 2
 
 [node name="_txtInputPhoneNumberError" type="Label" parent="_imgPopup/_pnlInputPhoneNumber"]
@@ -261,7 +302,7 @@ text = "*Số điện thoại không hợp lệ"
 vertical_alignment = 1
 grow_horizontal = 1
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_15")
+label_settings = SubResource("LabelSettings_16")
 mouse_filter = 2
 visible = false
 
@@ -280,5 +321,5 @@ horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_16")
+label_settings = SubResource("LabelSettings_17")
 mouse_filter = 2

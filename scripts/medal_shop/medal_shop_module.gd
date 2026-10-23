@@ -74,6 +74,7 @@ func onBuyMedalShopItemResponse(response: BuyMedalShopItemResponse) -> void:
 		if config:
 			data.onBuyItemSuccess(itemId, response.amount)
 			data.setLastestBoughtItemGroup(config.getGroup())
+			InventoryManager.getInstance().addNewItem(itemId)
 			EventBus.dispatchCustomEvent(EVENT_UPDATE_ITEM_UI)
 		var info := LobbyModule.getInstance().getMyUserInfo()
 		info["medal"] = response.userMedal

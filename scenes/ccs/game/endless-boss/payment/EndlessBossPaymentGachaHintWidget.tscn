@@ -1,9 +1,9 @@
 [gd_scene load_steps=11 format=3]
 
-[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="19"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-payment/popup_hint_1.png.tres" id="163"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/item_hint_bubble_speech2.png.tres" id="164"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/Bubble_Speech_Arrow2.png.tres" id="165"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-payment/popup_hint_1.png.tres" id="348"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/item_hint_bubble_speech2.png.tres" id="349"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/Bubble_Speech_Arrow2.png.tres" id="350"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -12,7 +12,7 @@ bg_color = Color(1, 1, 1, 0)
 bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_3"]
-font = ExtResource("19")
+font = ExtResource("2")
 font_size = 28
 font_color = Color(1, 1, 0, 1)
 outline_size = 6
@@ -25,7 +25,7 @@ bg_color = Color(1, 1, 1, 0)
 bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_6"]
-font = ExtResource("19")
+font = ExtResource("2")
 font_size = 24
 outline_size = 1
 outline_color = Color(0, 0, 0, 1)
@@ -35,6 +35,8 @@ outline_color = Color(0, 0, 0, 1)
 offset_right = 0
 
 offset_bottom = 0
+
+mouse_filter = 2
 
 [node name="_root" type="Control" parent="."]
 anchor_left = 0
@@ -70,7 +72,7 @@ offset_right = 225
 offset_top = -380.22
 offset_bottom = -3.13
 pivot_offset = Vector2(225.0, 377.0901)
-texture = ExtResource("163")
+texture = ExtResource("348")
 patch_margin_left = 141
 patch_margin_right = 35
 patch_margin_top = 23
@@ -112,6 +114,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
+metadata/user_data = "localize2"
 
 [node name="_layoutItems" type="Panel" parent="_root/_layoutRandomItems/_layoutItemsBuff"]
 anchor_left = 0.498
@@ -125,6 +128,7 @@ offset_bottom = 267.97
 pivot_offset = Vector2(271.1959, 0.0)
 theme_override_styles/panel = SubResource("StyleBoxFlat_4")
 mouse_filter = 0
+metadata/user_data = "IgnoreFill"
 scale = Vector2(0.76, 0.76)
 
 [node name="_layoutEndlessBossPaymentPoint" type="Panel" parent="_root"]
@@ -151,7 +155,7 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(107.5348, 24.32)
-texture = ExtResource("164")
+texture = ExtResource("349")
 patch_margin_left = 11
 patch_margin_right = 11
 patch_margin_top = 11
@@ -170,6 +174,9 @@ offset_bottom = -7.7017
 pivot_offset = Vector2(101.4185, 17.5)
 text = "txt_endlessbosspayment_point"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -177,6 +184,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_6")
 mouse_filter = 2
+metadata/user_data = "localize2,fitSingleLine"
 
 [node name="_imgArrow" type="NinePatchRect" parent="_root/_layoutEndlessBossPaymentPoint"]
 anchor_left = 0
@@ -188,7 +196,7 @@ offset_right = 74.4195
 offset_top = -2.9699
 offset_bottom = 20.0301
 pivot_offset = Vector2(17.0, 23.0)
-texture = ExtResource("165")
+texture = ExtResource("350")
 patch_margin_left = 11
 patch_margin_right = 11
 patch_margin_top = 7

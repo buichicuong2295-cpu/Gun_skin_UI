@@ -14,9 +14,7 @@ var _data: ItemGiftData = null
 static func create(type: int = 1) -> GuildItemReward:
 	var w := GuildItemReward.new()
 	w._type = type
-	var layout := "GuildItemReward%d" % type
 	w.syncAllChild([Ccs.GuildItemReward1, Ccs.GuildItemReward2, Ccs.GuildItemReward3][clampi(type, 1, 3) - 1])
-	GuildQuestUi.applyTextures(w, layout)
 	GuildQuestUi.setContainer(w, w.ui("_layoutRoot"))
 	w.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return w

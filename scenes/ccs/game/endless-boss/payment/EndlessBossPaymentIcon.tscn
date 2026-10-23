@@ -1,21 +1,21 @@
 [gd_scene load_steps=15 format=3]
 
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/common_reddot.png.tres" id="18"]
-[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="21"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/glow/wheel_eff_congrate.png.tres" id="166"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/glow/wheel_eff_congrate2.png.tres" id="167"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-payment/icon/loren_bgr.png.tres" id="168"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-payment/icon/fire1.png.tres" id="169"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-payment/icon/icon_hammer.png.tres" id="170"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-payment/icon/fire2.png.tres" id="171"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-payment/icon/fire3.png.tres" id="172"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-payment/icon/fire4.png.tres" id="173"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/glow/wheel_eff_congrate2.png.tres" id="135"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/common_reddot.png.tres" id="336"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/glow/wheel_eff_congrate.png.tres" id="398"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-payment/icon/loren_bgr.png.tres" id="644"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-payment/icon/fire1.png.tres" id="645"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-payment/icon/icon_hammer.png.tres" id="646"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-payment/icon/fire2.png.tres" id="647"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-payment/icon/fire3.png.tres" id="648"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-payment/icon/fire4.png.tres" id="649"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_2"]
-font = ExtResource("21")
+font = ExtResource("9")
 font_size = 36
 outline_size = 6
 outline_color = Color(0, 0, 0, 1)
@@ -932,6 +932,8 @@ offset_right = 0
 
 offset_bottom = 0
 
+mouse_filter = 2
+
 [node name="_root" type="Panel" parent="."]
 anchor_left = 0
 anchor_right = 0
@@ -955,7 +957,7 @@ offset_right = 179
 offset_top = -179
 offset_bottom = 179
 pivot_offset = Vector2(179.0, 179.0)
-texture = ExtResource("166")
+texture = ExtResource("398")
 expand_mode = 1
 mouse_filter = 2
 visible = false
@@ -971,7 +973,7 @@ offset_right = 101
 offset_top = -99.5
 offset_bottom = 99.5
 pivot_offset = Vector2(101.0, 99.5)
-texture = ExtResource("167")
+texture = ExtResource("135")
 expand_mode = 1
 mouse_filter = 2
 visible = false
@@ -987,9 +989,9 @@ offset_right = 60
 offset_top = -128
 offset_bottom = -0
 pivot_offset = Vector2(60.0, 64.0)
-texture_normal = ExtResource("168")
-texture_pressed = ExtResource("168")
-texture_disabled = ExtResource("168")
+texture_normal = ExtResource("644")
+texture_pressed = ExtResource("644")
+texture_disabled = ExtResource("644")
 ignore_texture_size = true
 stretch_mode = 0
 mouse_filter = 0
@@ -1008,7 +1010,7 @@ mouse_filter = 2
 [node name="_spriteFire1" type="Sprite2D" parent="_root/_btn/_nodeFire"]
 position = Vector2(0, 38)
 offset = Vector2(0, -41)
-texture = ExtResource("169")
+texture = ExtResource("645")
 modulate = Color(1, 1, 1, 0.6)
 
 [node name="_imgHammer" type="TextureRect" parent="_root/_btn/_nodeFire"]
@@ -1021,7 +1023,7 @@ offset_right = 40
 offset_top = -44
 offset_bottom = 44
 pivot_offset = Vector2(40.0, 44.0)
-texture = ExtResource("170")
+texture = ExtResource("646")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1035,7 +1037,7 @@ offset_right = 51.1746
 offset_top = 8.8231
 offset_bottom = 28.8231
 pivot_offset = Vector2(6.0, 10.0)
-texture = ExtResource("171")
+texture = ExtResource("647")
 expand_mode = 1
 modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
@@ -1050,7 +1052,7 @@ offset_right = -32.5209
 offset_top = -34.0882
 offset_bottom = -26.0882
 pivot_offset = Vector2(3.0, 4.0)
-texture = ExtResource("172")
+texture = ExtResource("648")
 expand_mode = 1
 modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
@@ -1065,7 +1067,7 @@ offset_right = -9.3993
 offset_top = 18.6033
 offset_bottom = 36.6033
 pivot_offset = Vector2(6.0, 9.0)
-texture = ExtResource("173")
+texture = ExtResource("649")
 expand_mode = 1
 modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
@@ -1080,7 +1082,7 @@ offset_right = 41.843
 offset_top = -5.3144
 offset_bottom = 14.6856
 pivot_offset = Vector2(6.0, 10.0)
-texture = ExtResource("171")
+texture = ExtResource("647")
 expand_mode = 1
 modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
@@ -1096,7 +1098,7 @@ offset_right = -19.7617
 offset_top = -7.0932
 offset_bottom = 10.9068
 pivot_offset = Vector2(6.0, 9.0)
-texture = ExtResource("173")
+texture = ExtResource("649")
 expand_mode = 1
 modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
@@ -1112,7 +1114,7 @@ offset_right = -26.6
 offset_top = -27.6327
 offset_bottom = -9.6327
 pivot_offset = Vector2(6.0, 9.0)
-texture = ExtResource("173")
+texture = ExtResource("649")
 expand_mode = 1
 modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
@@ -1128,7 +1130,7 @@ offset_right = 35.5238
 offset_top = -14.2383
 offset_bottom = 5.7617
 pivot_offset = Vector2(6.0, 10.0)
-texture = ExtResource("171")
+texture = ExtResource("647")
 expand_mode = 1
 modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
@@ -1144,7 +1146,7 @@ offset_right = 22.2824
 offset_top = -34.8603
 offset_bottom = -26.8603
 pivot_offset = Vector2(3.0, 4.0)
-texture = ExtResource("172")
+texture = ExtResource("648")
 expand_mode = 1
 modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
@@ -1159,9 +1161,10 @@ offset_right = 15.5
 offset_top = -15.5
 offset_bottom = 15.5
 pivot_offset = Vector2(15.5, 15.5)
-texture = ExtResource("18")
+texture = ExtResource("336")
 expand_mode = 1
 mouse_filter = 2
+visible = false
 
 [node name="_txt" type="Label" parent="_root"]
 anchor_left = 0.5
@@ -1173,6 +1176,9 @@ offset_right = 66
 offset_top = -33
 offset_bottom = 27
 pivot_offset = Vector2(66.0, 30.0)
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -1180,6 +1186,8 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_2")
 mouse_filter = 2
+visible = false
+metadata/user_data = "fitSingleLine,EmptyString"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {

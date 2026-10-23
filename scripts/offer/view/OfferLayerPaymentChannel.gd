@@ -1,10 +1,10 @@
 ## OfferLayerPaymentChannel — src/offer/view/layer/OfferLayerPaymentChannel.js (layout Res.ccs_offer_Offer1stPopup,
 ## banner offer_popup_008.png): the first pay offer of one pay channel (OfferFistPayData). "First pay reward", the
-## channel's name + logo, its cheapest pack's price, the gifts of its packs + the pack's gold / gems + the running
-## events' tokens (a 5-column grid, gun skins first), its hour left. The pay buttons are only that channel's
+## channel's name + logo, the price of its cheapest pack with a gift (else its cheapest pack), the gifts of its packs +
+## the pack's gold / gems + the running events' tokens (+ the next Event25 milestone bundle; not the channel's own first
+## pay bundle: that is this popup) (a 5-column grid, gun skins first), its hour left. The pay buttons are only that channel's
 ## (OfferNodePay.setChannel); a purchase on it closes the popup.
 ## JS setData(channelInfo, remainTime) is setChannelData here (OfferLayer.setData takes an Offer).
-## TODO(GĐ3): offer coupons on the items (OfferGiftWidget data), Event15 token icons (getIcon / getExtraId).
 class_name OfferLayerPaymentChannel
 extends OfferLayer
 
@@ -20,6 +20,7 @@ static func createLayer() -> OfferLayerPaymentChannel:
 	l._initPopup(200)
 	l._initCCS(["base", BANNER, "", "", Vector2.ZERO, 1.0, Vector2.ZERO])
 	l._hintDelegate = ItemHintDelegate.new(l)
+	l.initOfferCoupons()
 	return l
 
 
@@ -92,7 +93,9 @@ func setChannelData(channelInfo: PaymentChannelInfo, remainTime: float) -> void:
 		_layoutInTree()
 	_channelInfo = channelInfo
 	var channel := channelInfo.channel
-	var pack := channelInfo.getMinPricePack()
+	var pack := channelInfo.getMinPriceGiftPack()
+	if pack == null:
+		pack = channelInfo.getMinPricePack()
 	setOfferName(Localization.text("txt_first_pay_reward").to_upper())
 	setHint("")
 	setPrice(pack.price if pack else 0.0)
@@ -117,7 +120,7 @@ func getChannelInfo() -> PaymentChannelInfo:
 
 
 ## the channel's gifts, then the pack's gold / gems and the events' tokens (rated by the channel's token rate,
-## gold / gems / membership token not), gun skins first
+## gold / gems / membership token / the gift bundles not; a bundle shows its own picture), gun skins first
 func getItems(channelInfo: PaymentChannelInfo) -> Array:
 	var items := []
 	for gift in channelInfo.getListGifts():
@@ -128,16 +131,21 @@ func getItems(channelInfo: PaymentChannelInfo) -> Array:
 			items.append(item)
 	var price := _pack.price if _pack else _price
 	var rate := ShopModuleData.getInstance().getTokenRate(_pack.channel) if _pack else 1.0
-	var ignoreNerfToken := [ItemConstants.ITEM_ID.GOLD, ItemConstants.ITEM_ID.GEM, ItemConstants.ITEM_ID.MEMBER_SHIP_TOKEN, -1]
+	var ignoreNerfToken := [ItemConstants.ITEM_ID.GOLD, ItemConstants.ITEM_ID.GEM, ItemConstants.ITEM_ID.MEMBER_SHIP_TOKEN, -1,
+		Event15Utils.GIFT_BUNDLE_MARKER_ID.OFFER_1ST, Event15Utils.GIFT_BUNDLE_MARKER_ID.EVENT25_MILESTONE]
 	var tokens := []
 	if _pack:
 		var v := _pack.getValue()
 		tokens.append({"id": v["itemId"], "amount": v["amount"], "data": v})
-	tokens.append_array(Event15Popup.getListTokenEvent(price))
+	# excludeFirstPayGift: this is the Offer 1st popup -- its first pay gift again in the token row is redundant
+	tokens.append_array(Event15Utils.getListTokenEvent(price, _pack.channel if _pack else 0, {"excludeFirstPayGift": true}))
 	for token: Dictionary in tokens:
 		var item := Offer.Item.new()
 		var id: int = token["id"]
 		item.setID(id)
+		if str(token.get("icon", "")) != "":
+			item.setIcon(token["icon"])
+			item.setID(int(token.get("extraId", id)))
 		item.setAmount(token["amount"] if ignoreNerfToken.has(id) else floorf(token["amount"] * rate))
 		if token.has("data"):
 			item.set_meta(&"bonusData", token["data"])
@@ -160,12 +168,14 @@ func setItems(items: Array) -> void:
 	_layoutBonusItems()
 
 
-## the pack's gold / gems keep their amount with the channel bonus (original + bonus); the others as OfferLayer
-func _calcNewBonusItemAmount(widget: Control, channelRate: float) -> float:
+## the pack's gold / gems keep their amount with the channel bonus (original + bonus) + the magic wand's percent of
+## the original; the others as OfferLayer. (The JS adds the coupon bonus into the data each time: not repeated here.)
+func _calcNewBonusItemAmount(widget: Control, channelRate: float, couponPercent: float = 0.0) -> float:
 	var data = widget.get_meta(&"bonusData") if widget.has_meta(&"bonusData") else null
 	if not (data is Dictionary) or not float(data.get("originalAmount", 0)):
-		return super(widget, channelRate)
-	return float(data["originalAmount"]) + float(data.get("bonusAmount", 0))
+		return super(widget, channelRate, couponPercent)
+	var originalAmount := float(data["originalAmount"])
+	return originalAmount + floorf(originalAmount * couponPercent / 100.0) + float(data.get("bonusAmount", 0))
 
 
 ## 5 columns, 90 x 85 apart, scale 0.9, centred in the panel

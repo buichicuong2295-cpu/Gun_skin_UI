@@ -1,24 +1,42 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_close.png.tres" id="107"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/card_collection_paper_decor_2.png.tres" id="269"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/card-collection/main/AlbumRewardPanel.tscn" id="273"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/card_collection_icon_review_cards.png.tres" id="275"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/card_collection_paper_decor_2.png.tres" id="274"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/card-collection/main/AlbumRewardPanel.tscn" id="278"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/card-collection/card_collection_icon_review_cards.png.tres" id="280"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1"]
 texture = ExtResource("107")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2"]
 texture = ExtResource("107")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
 texture = ExtResource("107")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
 texture = ExtResource("107")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
-[sub_resource type="LabelSettings" id="LabelSettings_5"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_6"]
 font = ExtResource("9")
 font_size = 22
 outline_size = 6
@@ -41,6 +59,7 @@ offset_bottom = 525.407
 pivot_offset = Vector2(0.0, 525.4065)
 self_modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
+metadata/user_data = "LocalTexture:dynamic-update"
 
 [node name="_imgDecor" type="TextureRect" parent="_imgPopup"]
 anchor_left = 0
@@ -52,7 +71,7 @@ offset_right = 627.432
 offset_top = -1063.03
 offset_bottom = -1020.03
 pivot_offset = Vector2(126.0, 21.5)
-texture = ExtResource("269")
+texture = ExtResource("274")
 expand_mode = 1
 mouse_filter = 2
 
@@ -70,9 +89,10 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_1")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_2")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_3")
 theme_override_styles/hover = SubResource("StyleBoxTexture_4")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_5")
 mouse_filter = 0
 
-[node name="_albumPanel" parent="_imgPopup" instance=ExtResource("273")]
+[node name="_albumPanel" parent="_imgPopup" instance=ExtResource("278")]
 anchor_left = 0.57
 anchor_right = 0.57
 anchor_top = 0.1826
@@ -121,7 +141,7 @@ offset_right = 28.5
 offset_top = -35.5
 offset_bottom = 35.5
 pivot_offset = Vector2(28.5, 35.5)
-texture = ExtResource("275")
+texture = ExtResource("280")
 expand_mode = 1
 mouse_filter = 2
 
@@ -141,5 +161,6 @@ horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_5")
+label_settings = SubResource("LabelSettings_6")
 mouse_filter = 2
+metadata/user_data = "localize2"

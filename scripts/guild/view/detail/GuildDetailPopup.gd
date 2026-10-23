@@ -52,7 +52,6 @@ static func showPopup(parent: Node, info: GuildData, fromMainLayer: bool = true)
 func _init() -> void:
 	super()
 	syncAllChild(_getCCSFile())
-	GuildLobbyUtils.applyTextures(self, _getCCSFile().get_file().get_basename())
 	_initBgr(180)
 	_initEventListeners()
 	_btnClose = ui("_btnClose") as BaseButton

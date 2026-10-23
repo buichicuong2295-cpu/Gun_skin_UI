@@ -10,7 +10,6 @@ var _unlockedItemIds: Array = []
 static func create() -> GuildLevelUpBenefitWidget:
 	var w := GuildLevelUpBenefitWidget.new()
 	w.syncAllChild(Ccs.GuildLevelUpBenefitWidget)
-	GuildInfoUi.applyTextures(w, "GuildLevelUpBenefitWidget")
 	return w
 
 

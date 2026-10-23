@@ -164,14 +164,24 @@ def valign_to_godot(csd_align: str) -> int:
     return {"VT_Top": 0, "VT_Center": 1, "VT_Bottom": 2}.get(csd_align, 0)
 
 
-def scale9_margins(node: CSDNode) -> dict[str, int]:
-    """Extract Scale9/NinePatch margins from CSD node properties."""
+def scale9_margins(node: CSDNode, tex_size: tuple[int, int] | None = None) -> dict[str, int]:
+    """Extract Scale9/NinePatch margins from CSD node properties.
+
+    LeftEage/RightEage/TopEage/BottomEage (the .csd); the published JSON may only carry the cap insets rect
+    Scale9OriginX/Y + Scale9Width/Height (ccui capInsets): left / top = origin, right / bottom = the texture's
+    size - origin - width / height (tex_size)."""
     props = node.properties
-    # Prefer LeftEage/RightEage/TopEage/BottomEage (Cocos spelling)
-    left = int(props.get("LeftEage", 0))
-    right = int(props.get("RightEage", 0))
-    top = int(props.get("TopEage", 0))
-    bottom = int(props.get("BottomEage", 0))
+    eages = ("LeftEage", "RightEage", "TopEage", "BottomEage")
+    left = int(float(props.get("LeftEage", 0)))
+    right = int(float(props.get("RightEage", 0)))
+    top = int(float(props.get("TopEage", 0)))
+    bottom = int(float(props.get("BottomEage", 0)))
+    if not any(k in props for k in eages) and "Scale9OriginX" in props and tex_size:
+        ox, oy = float(props.get("Scale9OriginX", 0)), float(props.get("Scale9OriginY", 0))
+        sw, sh = float(props.get("Scale9Width", 0)), float(props.get("Scale9Height", 0))
+        left, top = int(ox), int(oy)
+        right = max(0, int(tex_size[0] - ox - sw))
+        bottom = max(0, int(tex_size[1] - oy - sh))
 
     return {
         "patch_margin_left": left,

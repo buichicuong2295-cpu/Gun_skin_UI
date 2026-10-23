@@ -1,12 +1,13 @@
-[gd_scene load_steps=20 format=3]
+[gd_scene load_steps=21 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/common_gold.png.tres" id="198"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_green_5.png.tres" id="2277"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/profile-ui/glow.png.tres" id="3113"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-1-vn/ChucMung_12.png.tres" id="3114"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/streak/daily-reward/StreakCalendarWidget.tscn" id="3115"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_green_5.png.tres" id="2278"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/streak/streak/daily-rewards/popup.png.tres" id="3174"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/streak/streak/daily-rewards/line.png.tres" id="3175"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/streak/streak/daily-rewards/glow.png.tres" id="3176"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-2-vn/ChucMung_12.png.tres" id="3177"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/streak/daily-reward/StreakCalendarWidget.tscn" id="3178"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -331,7 +332,11 @@ offset_right = 292.5
 offset_top = -547.829
 offset_bottom = -31.8292
 pivot_offset = Vector2(292.5, 516.0)
-self_modulate = Color(1, 1, 1, 0)
+texture = ExtResource("3174")
+patch_margin_left = 198
+patch_margin_right = 198
+patch_margin_top = 76
+patch_margin_bottom = 320
 mouse_filter = 2
 
 [node name="_imgLine" type="TextureRect" parent="_layoutPopup/_imgPopup"]
@@ -344,6 +349,7 @@ offset_right = 270.5
 offset_top = -92
 offset_bottom = -88
 pivot_offset = Vector2(270.5, 2.0)
+texture = ExtResource("3175")
 expand_mode = 1
 mouse_filter = 2
 
@@ -371,7 +377,11 @@ offset_right = 292.5
 offset_top = -452.14
 offset_bottom = -31.83
 pivot_offset = Vector2(292.5, 420.3098)
-self_modulate = Color(1, 1, 1, 0)
+texture = ExtResource("3174")
+patch_margin_left = 198
+patch_margin_right = 198
+patch_margin_top = 76
+patch_margin_bottom = 320
 mouse_filter = 2
 visible = false
 
@@ -385,6 +395,7 @@ offset_right = 270.5
 offset_top = -92
 offset_bottom = -88
 pivot_offset = Vector2(270.5, 2.0)
+texture = ExtResource("3175")
 expand_mode = 1
 mouse_filter = 2
 
@@ -420,6 +431,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_5")
 mouse_filter = 2
+metadata/user_data = "localize2:streak"
 
 [node name="_nodeReward" type="Control" parent="_layoutPopup/_layoutReward"]
 anchor_left = 0
@@ -442,7 +454,7 @@ offset_right = 76
 offset_top = -76
 offset_bottom = 76
 pivot_offset = Vector2(76.0, 76.0)
-texture = ExtResource("3113")
+texture = ExtResource("3176")
 expand_mode = 1
 mouse_filter = 2
 
@@ -456,9 +468,10 @@ offset_right = 42.5
 offset_top = -42.5
 offset_bottom = 42.5
 pivot_offset = Vector2(42.5, 42.5)
-texture = ExtResource("198")
 expand_mode = 1
 mouse_filter = 2
+metadata/user_data = "LimitSize,Empty"
+metadata/limit_size = Vector2(85, 85)
 
 [node name="_txtReward" type="Label" parent="_layoutPopup/_layoutReward/_nodeReward"]
 anchor_left = 0
@@ -476,6 +489,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_6")
 mouse_filter = 2
+metadata/user_data = "Empty"
 
 [node name="_imgCongra" type="TextureRect" parent="_layoutPopup"]
 anchor_left = 0.5
@@ -487,7 +501,7 @@ offset_right = 207
 offset_top = -634.726
 offset_bottom = -558.726
 pivot_offset = Vector2(207.0, 38.0)
-texture = ExtResource("3114")
+texture = ExtResource("3177")
 expand_mode = 1
 mouse_filter = 2
 
@@ -514,7 +528,11 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(95.0, 35.0)
-texture = ExtResource("2277")
+texture = ExtResource("2278")
+patch_margin_left = 59
+patch_margin_right = 59
+patch_margin_top = 23
+patch_margin_bottom = 23
 mouse_filter = 2
 
 [node name="_txtOkay" type="Label" parent="_layoutPopup/_layoutOkay"]
@@ -529,12 +547,16 @@ offset_bottom = 21
 pivot_offset = Vector2(77.0072, 21.0)
 text = "txt_ok"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 clip_text = true
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_8")
 mouse_filter = 2
+metadata/user_data = "localize2;fitSingleLine"
 
 [node name="_txtRemindComback" type="Label" parent="_layoutPopup"]
 anchor_left = 0.5
@@ -548,6 +570,9 @@ offset_bottom = -296.7
 pivot_offset = Vector2(264.0, 17.5)
 text = "txt_streak_comeback_tomorrow"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -555,8 +580,9 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_9")
 mouse_filter = 2
+metadata/user_data = "localize2:streak,fitSingleLine"
 
-[node name="_calendarWidget" parent="_layoutPopup" instance=ExtResource("3115")]
+[node name="_calendarWidget" parent="_layoutPopup" instance=ExtResource("3178")]
 anchor_left = 0.5
 anchor_right = 0.5
 anchor_top = 1
@@ -579,6 +605,9 @@ offset_bottom = -88.2
 pivot_offset = Vector2(263.0, 14.0)
 text = "txt_streak_weekly_reward_hint"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -586,6 +615,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_10")
 mouse_filter = 2
+metadata/user_data = "localize2:streak,fitSingleLine"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {

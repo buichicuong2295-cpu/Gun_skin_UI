@@ -22,6 +22,16 @@ static func adoptFrom(placeholder: Control) -> NocIndexNewsNotify:
 	return n
 
 
+## centred in the parent (the layout put it off-centre to leave room for the old offer icon at the bottom); the
+## scene calls it after adopting
+func centerX() -> void:
+	var w := offset_right - offset_left
+	anchor_left = 0.5
+	anchor_right = 0.5
+	offset_left = -w * 0.5
+	offset_right = offset_left + w
+
+
 func setInfo(news: NocIndexData.News) -> void:
 	if not news:
 		return

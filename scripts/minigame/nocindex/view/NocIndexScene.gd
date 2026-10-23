@@ -2,7 +2,8 @@
 ## The NocIndex overlay on the current screen: header + 4 tabs (market / news / ranking / funding) + tab bar.
 ## Drives the session flow: enter the session, poll prices on the tick, claim the session reward when it settles
 ## (rewards popup -> RP collect -> next session), free candle, daily ranking reward, milestones, ranking polls.
-## Candle / RP / milestone point collect effects fly to the header / tab bar.
+## Candle / RP / milestone point collect effects fly to the header / tab bar. The offer icon (market tab only) stands
+## left of the header timer, the pair centred where the timer was.
 ## TODO(GĐ4): CUSTOM_EVENT.ON_PAY_SUCCESS (pay window), blind box reveal after ranking rewards
 class_name NocIndexScene
 extends BaseNode
@@ -37,6 +38,9 @@ const RANKING_END_GRACE_MS := 5000
 const RANKING_END_POLL_MS := 5000
 const RANKING_END_POLL_MAX_MS := 30000
 const RANKING_END_MAX_REQ := 20
+const OFFER_TIMER_GAP := 8.0  # px between the offer icon and the header timer panel
+const OFFER_ICON_SCALE := 0.7  # the layout's 0.9 is too big; under ~0.7 its countdown is hard to read
+const OFFER_ICON_OFFSET_Y := -14.0  # Cocos px under the timer's centre (its top must not touch the session flag)
 const DEFAULT_BG := "Blue_Box_Container.png"
 const TAB_BG := {0: "bg/BG_main.png", 1: "bg/BG_TinTuc.png", 2: "bg/BG_TinTuc.png", 3: "bg/BG_GoiVon.png"}
 
@@ -47,6 +51,7 @@ var _news = null
 var _ranking = null
 var _funding = null
 var _notify = null
+var _iconOffer: NocIndexOfferIcon = null
 var _marketTab = null
 var _currentTab := 0
 var _enterRequested := false
@@ -85,10 +90,13 @@ func _init() -> void:
 	_ranking = NocIndexRankingTab.adoptFrom(ui("_ranking"))
 	_funding = NocIndexFundingTab.adoptFrom(ui("_funding"))
 	_notify = NocIndexNewsNotify.adoptFrom(ui("_notify"))
+	_iconOffer = NocIndexOfferIcon.adoptFrom(ui("_iconOffer"))
 	_initHeader()
 	_initTabBar()
+	_initOfferIcon()
 	_initEvents()
 	_notify.z_index = 100
+	_notify.centerX()
 
 
 ## the header / tab bar span the width; the body fills what is between them
@@ -116,6 +124,37 @@ func _initHeader() -> void:
 	_header.syncData()
 
 
+## the offer icon beside the header timer: its place comes from _layoutOfferWithTimer, not the layout's percent
+func _initOfferIcon() -> void:
+	if not is_instance_valid(_iconOffer):
+		return
+	var p := _iconOffer.position
+	_iconOffer.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	_iconOffer.position = p
+	_iconOffer.scale = Vector2.ONE * OFFER_ICON_SCALE
+	_iconOffer.setOnVisibleChanged(func(_shown): _layoutOfferWithTimer())
+
+
+## an offer: [offer icon][timer] centred on the timer's layout place, the icon on the timer's centre y (lowered by
+## OFFER_ICON_OFFSET_Y); no offer: the timer back in the middle
+func _layoutOfferWithTimer() -> void:
+	if not is_instance_valid(_header):
+		return
+	var icon := _iconOffer
+	if not is_instance_valid(icon) or not icon.visible:
+		_header.setTimeBarShiftX(0)
+		return
+	var home := _header.getTimeBarHomeGlobalPos()
+	var timeBar: Control = _header.ui("_imgTime")
+	var headerScale := (timeBar.get_parent() as CanvasItem).get_global_transform().get_scale().x
+	var iconScale := icon.get_global_transform().get_scale().x
+	var offerW := icon.getIconSize().x * iconScale
+	var lead := offerW + OFFER_TIMER_GAP * headerScale  # the icon + gap before the timer
+	var totalW := lead + _header.getTimeBarWidth() * headerScale
+	_header.setTimeBarShiftX(lead * 0.5 / headerScale if headerScale > 0 else 0.0)
+	icon.global_position = Vector2(home.x - totalW * 0.5 + offerW * 0.5, home.y - OFFER_ICON_OFFSET_Y * headerScale)
+
+
 func _initTabBar() -> void:
 	_tabBar.setOnTabChanged(_switchTab)
 	_tabBar.setActiveTab(T.MARKET)
@@ -134,7 +173,8 @@ func _initEvents() -> void:
 		_renderTab(_currentTab)
 		_maybeClaimFreeCandle()
 		_maybeEnterSession()
-		_flushPendingSettle())
+		_flushPendingSettle()
+		_tryOpenDailyRankingClaim())
 	_on(EV.UpdateAsset, func(_d):
 		_header.syncData()
 		_tabBar.syncBadges())
@@ -146,7 +186,8 @@ func _initEvents() -> void:
 	_on(EV.SessionEntered, func(_d):
 		_header.syncData()
 		_renderTab(_currentTab)
-		_maybeClaimFreeCandle())
+		_maybeClaimFreeCandle()
+		_tryOpenDailyRankingClaim())
 	_on(EV.FreeCandleGranted, func(d):
 		_header.syncData()
 		if d == null or d.get("failed", false) or not (d.get("granted", 0) > 0):
@@ -650,10 +691,34 @@ func _switchTab(tabId: int) -> void:
 		_notify.hideNews()
 	_header.setTimeBarVisible(not (tabId == T.RANKING or tabId == T.FUNDING), true)
 	_header.setRankingTotalVisible(tabId == T.RANKING)
+	if is_instance_valid(_iconOffer):
+		_iconOffer.setTabAllowed(tabId == T.MARKET)
 	if tabId == T.RANKING:
 		_resetRankingEndPoll()
 		requestRanking("scene:tabRanking")
 	_renderTab(tabId)
+
+
+## NocIndexManager.openAndClaimDailyRanking while the scene is open
+func consumeOpenDailyRankingClaim() -> void:
+	_tryOpenDailyRankingClaim(true)
+
+
+## the embedded ranking claim (NocIndexManager.openAndClaimDailyRanking): the ranking tab, then the claim once the
+## info says the session is entered (or entering is closed); no pending reward = nothing to claim
+func _tryOpenDailyRankingClaim(force: bool = false) -> void:
+	var manager := NocIndexManager.getInstance()
+	if not force and not manager.hasOpenDailyRankingClaimPending():
+		return
+	_switchTab(T.RANKING)
+	var data := NocIndexData.getInstance()
+	if not data.getPendingDailyRankingReward():
+		manager.clearOpenDailyRankingClaimPending()
+		return
+	if not data.isInSession() and not data.isEnterClosed():
+		return
+	manager.clearOpenDailyRankingClaimPending()
+	claimDailyRankingByUser()
 
 
 ## the user taps "Nhận" on the closed ranking (asks first when the session ends in <= 2 min)
@@ -785,6 +850,7 @@ func _ready() -> void:
 		return
 	_layoutScene()
 	_switchTab(T.MARKET)
+	_layoutOfferWithTimer()
 	Sound.playMusic(SoundEffects.soundMusic_noc_index, true)
 	_tickTimer = Timer.new()
 	_tickTimer.wait_time = 1.0

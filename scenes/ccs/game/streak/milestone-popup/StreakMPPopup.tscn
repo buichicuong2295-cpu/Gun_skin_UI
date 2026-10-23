@@ -1,9 +1,14 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=20 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_close.png.tres" id="20"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/streak/milestone-popup/StreakMPFinalWidget.tscn" id="3127"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-2-vn/QuaTichLuy.png.tres" id="3129"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/streak/streak/milestone/progress_bar1.png.tres" id="3183"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/streak/streak/milestone/progress_bar2.png.tres" id="3184"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/streak/streak/milestone/icon_date.png.tres" id="3185"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/streak/streak/milestone/popup.png.tres" id="3189"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/streak/milestone-popup/StreakMPFinalWidget.tscn" id="3190"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/streak/streak/milestone/icon_streak_char.png.tres" id="3191"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-2-vn/QuaTichLuy.png.tres" id="3192"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(0, 0, 0, 0.23137)
@@ -25,15 +30,33 @@ bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6"]
 texture = ExtResource("20")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7"]
 texture = ExtResource("20")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8"]
 texture = ExtResource("20")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_9"]
 texture = ExtResource("20")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_10"]
 
 [node name="Layer" type="Control"]
 offset_right = 640
@@ -76,6 +99,7 @@ offset_right = 306
 offset_top = -498
 offset_bottom = 498
 pivot_offset = Vector2(306.0, 498.0)
+texture = ExtResource("3189")
 expand_mode = 1
 mouse_filter = 2
 
@@ -107,7 +131,11 @@ offset_right = 16
 offset_top = -656.69
 offset_bottom = -0
 pivot_offset = Vector2(16.0, 656.69)
-self_modulate = Color(1, 1, 1, 0)
+texture = ExtResource("3183")
+patch_margin_left = 11
+patch_margin_right = 11
+patch_margin_top = 27
+patch_margin_bottom = 27
 mouse_filter = 2
 
 [node name="_imgProgress" type="NinePatchRect" parent="_layout/_scrollView/_scrollView_Content/_imgProgressBgr"]
@@ -120,7 +148,11 @@ offset_right = 16
 offset_top = -59
 offset_bottom = -1
 pivot_offset = Vector2(16.0, 58.0)
-self_modulate = Color(1, 1, 1, 0)
+texture = ExtResource("3184")
+patch_margin_left = 11
+patch_margin_right = 12
+patch_margin_top = 11
+patch_margin_bottom = 11
 mouse_filter = 2
 
 [node name="_imgCurrentToken" type="TextureRect" parent="_layout/_scrollView/_scrollView_Content"]
@@ -133,6 +165,7 @@ offset_right = 97
 offset_top = -31.5
 offset_bottom = 31.5
 pivot_offset = Vector2(0.0, 31.5)
+texture = ExtResource("3185")
 expand_mode = 1
 mouse_filter = 2
 
@@ -146,6 +179,9 @@ offset_right = 21.4442
 offset_top = -18.5
 offset_bottom = 18.5
 pivot_offset = Vector2(21.4442, 18.5)
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -153,6 +189,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
+metadata/user_data = "Empty,fitSingleLine"
 
 [node name="_panelBottom" type="Panel" parent="_layout/_scrollView/_scrollView_Content"]
 anchor_left = 0
@@ -180,7 +217,7 @@ pivot_offset = Vector2(244.96235, 200.0)
 theme_override_styles/panel = SubResource("StyleBoxFlat_5")
 mouse_filter = 2
 
-[node name="_finalMilestone" parent="_layout/_imgBgrTop" instance=ExtResource("3127")]
+[node name="_finalMilestone" parent="_layout/_imgBgrTop" instance=ExtResource("3190")]
 anchor_left = 0.5
 anchor_right = 0.5
 anchor_top = 1
@@ -205,6 +242,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_6")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_7")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_8")
 theme_override_styles/hover = SubResource("StyleBoxTexture_9")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_10")
 mouse_filter = 0
 scale = Vector2(0.9, 0.9)
 
@@ -218,6 +256,7 @@ offset_right = 164.585
 offset_top = -754.245
 offset_bottom = -620.245
 pivot_offset = Vector2(72.5, 67.0)
+texture = ExtResource("3191")
 expand_mode = 1
 mouse_filter = 2
 
@@ -231,6 +270,7 @@ offset_right = 130
 offset_top = -1081.14
 offset_bottom = -1033.14
 pivot_offset = Vector2(130.0, 24.0)
-texture = ExtResource("3129")
+texture = ExtResource("3192")
 expand_mode = 1
 mouse_filter = 2
+metadata/user_data = "ignoreSize"

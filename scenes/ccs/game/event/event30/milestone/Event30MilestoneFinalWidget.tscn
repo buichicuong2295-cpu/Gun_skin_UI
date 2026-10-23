@@ -3,12 +3,12 @@
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/common_diamond.png.tres" id="33"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30/event30_milestone_box.png.tres" id="733"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30/event30_milestone_progress_bar_bg.png.tres" id="734"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30/event30_milestone_progress_bar.png.tres" id="735"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30/event30_milestone_final.png.tres" id="736"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30/event30_milestone_dot_2.png.tres" id="737"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30/event30_sub_token.png.tres" id="738"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30/event30_sub_token.png.tres" id="1393"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30/event30_milestone_box.png.tres" id="1431"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30/event30_milestone_progress_bar_bg.png.tres" id="1432"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30/event30_milestone_progress_bar.png.tres" id="1433"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30/event30_milestone_final.png.tres" id="1434"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30/event30_milestone_dot_2.png.tres" id="1435"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -53,6 +53,8 @@ offset_right = 0
 
 offset_bottom = 0
 
+mouse_filter = 2
+
 [node name="_layout" type="Panel" parent="."]
 anchor_left = 0
 anchor_right = 0
@@ -75,7 +77,7 @@ offset_right = -14.4833
 offset_top = 88.0614
 offset_bottom = 135.061
 pivot_offset = Vector2(51.5, 23.5)
-texture = ExtResource("733")
+texture = ExtResource("1431")
 expand_mode = 1
 mouse_filter = 2
 
@@ -120,7 +122,11 @@ offset_right = 17.5
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(17.5, 0.0)
-texture = ExtResource("734")
+texture = ExtResource("1432")
+patch_margin_left = 11
+patch_margin_right = 11
+patch_margin_top = 35
+patch_margin_bottom = 32
 mouse_filter = 2
 
 [node name="_imgProgress" type="NinePatchRect" parent="_layout/_panelProgress/_imgProgressBgr"]
@@ -133,7 +139,11 @@ offset_right = 12.5
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(12.5, 67.0)
-texture = ExtResource("735")
+texture = ExtResource("1433")
+patch_margin_left = 11
+patch_margin_right = 12
+patch_margin_top = 41
+patch_margin_bottom = 26
 mouse_filter = 2
 
 [node name="_imgProgressMax" type="NinePatchRect" parent="_layout/_panelProgress/_imgProgressBgr"]
@@ -146,7 +156,11 @@ offset_right = 12.5
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(12.5, 67.0)
-texture = ExtResource("735")
+texture = ExtResource("1433")
+patch_margin_left = 11
+patch_margin_right = 12
+patch_margin_top = 41
+patch_margin_bottom = 26
 modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
 
@@ -160,7 +174,7 @@ offset_right = 453
 offset_top = -110
 offset_bottom = 110
 pivot_offset = Vector2(198.0, 110.0)
-texture = ExtResource("736")
+texture = ExtResource("1434")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.9, 0.9)
@@ -225,6 +239,7 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 mouse_filter = 2
+metadata/user_data = "{\"atlas\":\"res.spine.event30.board_fx\",\"animation\":\"back\"}"
 
 [node name="_spineFxFront" type="Control" parent="_layout/_imgMilestone"]
 anchor_left = 0.5
@@ -236,6 +251,7 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 mouse_filter = 2
+metadata/user_data = "{\"atlas\":\"res.spine.event30.board_fx\",\"animation\":\"front\"}"
 
 [node name="_imgTokenBg" type="TextureRect" parent="_layout"]
 anchor_left = 0
@@ -247,7 +263,7 @@ offset_right = 58.5
 offset_top = -58.5
 offset_bottom = 58.5
 pivot_offset = Vector2(58.5, 58.5)
-texture = ExtResource("737")
+texture = ExtResource("1435")
 expand_mode = 1
 mouse_filter = 2
 
@@ -279,7 +295,7 @@ offset_right = 28.5
 offset_top = -28
 offset_bottom = 28
 pivot_offset = Vector2(28.5, 28.0)
-texture = ExtResource("738")
+texture = ExtResource("1393")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(1.3, 1.3)
@@ -304,4 +320,5 @@ grow_vertical = 2
 label_settings = SubResource("LabelSettings_7")
 mouse_filter = 2
 visible = false
+metadata/user_data = "localize2"
 rotation = 0.016053538441500002

@@ -58,6 +58,8 @@ static func loadConfig() -> void:
 	if not _meta.is_empty():
 		return
 	_meta = JSON.parse_string(FileAccess.get_file_as_string(META_PATH))
+	# the fish frames only the cache holds are freed on a screen change (11 fish sheets stayed loaded in the lobby)
+	ResourceManager.addReleasableCache(_textures)
 	if FileAccess.file_exists(VISUAL_PATH):
 		_visuals = JSON.parse_string(FileAccess.get_file_as_string(VISUAL_PATH))
 	for b in JSON.parse_string(FileAccess.get_file_as_string(BODY_PATH)):
@@ -119,6 +121,8 @@ func setup(fish_data: Dictionary, room_scale: float, current_time: float) -> voi
 	mover.setPath(OrbitConfig.getOrbitById(fish_data["orbitId"]), current_time - fish_data["appearSecond"], current_time)
 	_syncBody()
 	_initSprite()
+	_setHalfRate(halfRateSmallSpines and get_script() == Fish and spineSkin != null and type in HALF_RATE_TYPES)
+	_initCulling()
 
 
 ## Fish.reset (a fish from fishTypePool starts a new life): the per-life state of a new fish
@@ -161,6 +165,8 @@ func onRetain() -> void:
 	_killTweens()
 	removeCatchBubble()
 	setIsBuffedEnabled(false)
+	_setCulled(false)
+	_setHalfRate(false)
 	var keep := [spriteFish, spineSkin, spriteShadow]
 	for c in get_children():
 		if not c in keep:
@@ -171,6 +177,7 @@ func onRetain() -> void:
 	aura = null
 	_foxFires.clear()
 	spriteHongTam = null
+	_imgWantedMark = null
 	effectElectrocuted = null
 	pegasusParticle = null
 	spriteAura = null
@@ -181,6 +188,8 @@ func onRetain() -> void:
 	_fruitPool = []
 	_currentFruitId = -1
 	_currentFruitIndex = 0
+	_fruitTween = null
+	_isReview = false
 	for n in keep:
 		if n:
 			(n as CanvasItem).modulate = Color.WHITE
@@ -287,6 +296,60 @@ func getPos() -> Vector2:
 	return mover.pos
 
 
+# ──────────────────────── Wanted mark / chat ────────────────────────
+
+var _imgWantedMark: Sprite2D = null
+
+
+## initWantedMark (guild league): a bubble over the fish with the VIP coupon (tutorialData.fishHasCoupon) or, for a
+## fish of my guild league, the league score token; none for the other fish
+func initWantedMark() -> void:
+	if _imgWantedMark and is_instance_valid(_imgWantedMark):
+		_dropChild(_imgWantedMark)
+	_imgWantedMark = null
+	var iconWanted := ""
+	var s := 1.0
+	var td: Object = TutorialData.getInstance()
+	if td.has_method(&"fishHasCoupon") and td.call(&"fishHasCoupon", type):
+		iconWanted = "icon_vip_coupon_gold.png"
+		s = 2.0
+	elif GuildManager.getInstance().hasFishInLeague(type):
+		iconWanted = "icon_guild_league_score.png"
+		s = 2.5
+	if iconWanted == "":
+		return
+	_imgWantedMark = Sprite2D.new()
+	_imgWantedMark.name = "_imgWantedMark"
+	_imgWantedMark.texture = ResMgr.getFrame("bubble_item.png")
+	_imgWantedMark.scale = Vector2.ONE * 0.4
+	_imgWantedMark.position = Vector2(0, -(float(meta.get("h", 100)) * 0.5 + 20))  # Cocos (0, height / 2 + 20)
+	var token := Sprite2D.new()
+	token.name = "_imgWantedToken"
+	token.texture = ResMgr.getFrame(iconWanted)
+	token.scale = Vector2.ONE * s
+	_imgWantedMark.add_child(token)  # the bubble's centre (Sprite2D origin)
+	add_child(_imgWantedMark)
+	_adjustWantedMark()
+
+
+## the piranha (upside down) wears it under its belly; the others keep the default place
+func _adjustWantedMark() -> void:
+	if _imgWantedMark and type == RoomConstants.FishType.PIRANHA:
+		_imgWantedMark.scale = Vector2.ONE * 0.5
+		_imgWantedMark.rotation_degrees = 180
+		_imgWantedMark.position = Vector2(0, float(meta.get("h", 100)) * 0.5 + 40)
+
+
+func getWantedMark() -> Sprite2D:
+	return _imgWantedMark
+
+
+## chat(message, time, theme): the room's call-out at this fish ("catch me" of the tutorial)
+func chat(message: String, time: float = 5, _theme: int = GuiCallOut.THEME.NORMAL) -> void:
+	if RoomScene.instance:
+		RoomScene.instance.showHint(self, message, time)
+
+
 # ──────────────────────── Hit ────────────────────────
 
 var _hitTween: Tween = null
@@ -351,6 +414,7 @@ func performEffectCatch(destination: Vector2, reward: float, to_view: Callable, 
 		return
 	isDead = true
 	mover.isDead = true
+	_setCulled(false)
 	loadCatchBubble(reward, canon, fromBomb)
 	if spriteBubble and spriteBubble.texture and spriteFish and spriteFish.texture:
 		var fsize := spriteFish.texture.get_size() * spriteFish.scale.abs()
@@ -407,6 +471,12 @@ func setUpForReview(fishType: int) -> void:
 	meta = getMeta(type)
 	spriteScale = meta.get("spriteScale", 1.0)
 	_initSprite()
+	if _imgWantedMark:
+		_imgWantedMark.visible = false
+	if type == RoomConstants.FishType.FESTIVAL_FISH:  # FestivalFish.setUpForReview: no bubble
+		_isReview = true
+		if _imgBubble:
+			_imgBubble.visible = false
 	if _isPegasus():  # Pegasus.setUpForReview: upright
 		if spineSkin:
 			spineSkin.rotation_degrees = 0
@@ -428,6 +498,7 @@ func _initSprite() -> void:
 		_addDragonEffect()
 	elif type == RoomConstants.FishType.FESTIVAL_FISH:
 		_initFestivalRewards()
+	initWantedMark()  # ctor / reset: "check guild league"
 
 
 ## the frame sprite (+ its animation frames) and the spine of the skin; a pooled fish keeps them and gets the
@@ -535,6 +606,7 @@ func _addFoxAura() -> void:
 func disappear(action: bool, onDone: Callable = Callable()) -> void:
 	isDead = true
 	mover.isDead = true
+	_setCulled(false)
 	hordeId = -1
 	if _isPegasus() and spineSkin:
 		spineSkin.get_animation_state().set_animation("move_out", false, 0)
@@ -554,6 +626,7 @@ func disappear(action: bool, onDone: Callable = Callable()) -> void:
 func dead(onDone: Callable = Callable()) -> void:
 	isDead = true
 	mover.isDead = true
+	_setCulled(false)
 	if aura:
 		aura.visible = false
 	for f in _foxFires:
@@ -625,6 +698,8 @@ func _addSoul(file: String, s: float, turnWithBoard: bool) -> void:
 
 
 func _process(dt: float) -> void:
+	if _halfRate:
+		_updateSpineHalfRate(dt)
 	_updateDragonEffect(dt)
 	_updateFestival(dt)
 	if _animFrames.size() > 1 and _animDelay > 0 and spriteFish.visible:
@@ -657,10 +732,129 @@ func updateView(current_time: float, to_view: Callable) -> void:
 		spriteFish.scale.x = absf(spriteFish.scale.x) * (-valueRot if mover.flipDirection < 0 else valueRot)
 	else:
 		rotation_degrees = pose[1]
-		if has_node("nodeEmo"):
+		if has_node(^"nodeEmo"):
 			updateEmoTroll()
 		if meta.get("flipX", false) and _myRotation() == 0:  # FISH_FLIP_X: only when gc.myRotation === 0
 			spriteFish.scale.x = absf(spriteFish.scale.x) * (-1.0 if pose[1] >= 0 and pose[1] <= 180 else 1.0)
+
+
+# ──────────────────────── Offscreen culling (Godot only) ────────────────────────
+
+## how far a spine reaches from the fish's origin (fish space, unscaled), per atlas / skin / place of the spine on the
+## fish: [reach, samples]. Sampled on the fish on the table (their posed skeleton's bounds, every CULL_SAMPLE_EVERY
+## frames, CULL_MAX_SAMPLES per kind), so it costs nothing up front; a kind is culled once CULL_MIN_SAMPLES are in
+static var _spineReach: Dictionary = {}
+static var cullOffscreen := true  # off: every spine always updates (tests/scene/test_room_perf.gd compares)
+const CULL_SAMPLE_EVERY := 3
+const CULL_MIN_SAMPLES := 40
+const CULL_MAX_SAMPLES := 200
+const CULL_MARGIN := 1.2  # on the sampled reach (+ CULL_PAD px)
+const CULL_PAD := 24.0
+static var _cullCounter := 0
+var _cullKey := ""  # "": never culled
+var _cullPhase := 0  # the frame of the CULL_SAMPLE_EVERY this fish samples on
+var _culled := false
+
+
+## the spine of a fish far off the table is hidden: a hidden SpineSprite still runs its animation clock
+## (AnimationState.update) but skips the pose, the world transforms and the mesh rebuild, so it shows the same pose
+## as without culling when it comes back. The path, the body and every hit test run on data (FishMover / PhysBody),
+## never on the spine. Only the plain Fish is culled (Megalot / Lion / ThunderCat listen to their spine's events,
+## which a hidden spine does not send); a dead fish (caught, fading) always shows. `viewRect`: the visible rect in
+## the fish layer's space (RoomScene, once a frame, before the spines pose).
+func updateCulling(viewRect: Rect2) -> void:
+	if _cullKey == "" or not cullOffscreen:
+		return
+	if not is_instance_valid(spineSkin):  # the spine dropped (a frame fish now)
+		_cullKey = ""
+		_culled = false
+		return
+	var e: Array = _spineReach[_cullKey]
+	if not _culled and e[1] < CULL_MAX_SAMPLES and (Engine.get_process_frames() + _cullPhase) % CULL_SAMPLE_EVERY == 0:
+		var sp := spineSkin as SpineSprite
+		e[0] = maxf(e[0], _rectReach(sp.transform, sp.get_skeleton().get_bounds()))  # the pose it shows now
+		e[1] += 1
+	if e[1] < CULL_MIN_SAMPLES:
+		return
+	var r: float = (e[0] * CULL_MARGIN + CULL_PAD) * absf(_scale)
+	var off := not isDead and (position.x + r < viewRect.position.x or position.x - r > viewRect.end.x
+		or position.y + r < viewRect.position.y or position.y - r > viewRect.end.y)
+	if off != _culled:
+		_setCulled(off)
+
+
+## setup: the kind of spine of this life ("" = not culled)
+func _initCulling() -> void:
+	_setCulled(false)
+	_cullKey = ""
+	var sp := spineSkin as SpineSprite
+	if sp == null or get_script() != Fish:
+		return
+	var sk = visual.get("spine", {}).get("skin")
+	_cullKey = "%s|%s|%s" % [sp.get_meta(&"atlas", ""), str(sk) if sk else "", sp.transform]
+	_cullCounter += 1
+	_cullPhase = _cullCounter % CULL_SAMPLE_EVERY
+	if not _spineReach.has(_cullKey):
+		_spineReach[_cullKey] = [0.0, 0]
+
+
+## only a change touches the spine (the other code never hides it, a subclass may)
+func _setCulled(value: bool) -> void:
+	if value == _culled:
+		return
+	_culled = value
+	if spineSkin:
+		spineSkin.visible = not value
+
+
+func isCulled() -> bool:
+	return _culled
+
+
+static func _rectReach(xf: Transform2D, b: Rect2) -> float:
+	var m := 0.0
+	for c in [b.position, b.end, Vector2(b.position.x, b.end.y), Vector2(b.end.x, b.position.y)]:
+		m = maxf(m, (xf * c).length())
+	return m
+
+
+# ──────────────────────── Small fish spines at half rate (Godot only) ────────────────────────
+
+## the many small fish of a wave: their spine poses every other frame with the time of both frames (the animation
+## clock is the same, the pose shows at 30 Hz); half of them on even frames, half on odd ones
+const HALF_RATE_TYPES := [RoomConstants.FishType.FISH_NEMO, RoomConstants.FishType.FISH_CAXANH,
+	RoomConstants.FishType.FISH_CABACHTUOC, RoomConstants.FishType.FISH_CACHIM, RoomConstants.FishType.FISH_CADENLONG,
+	RoomConstants.FishType.FISH_CAXANHDAI, RoomConstants.FishType.FISH_RUA, RoomConstants.FishType.FISH_STARFISH,
+	RoomConstants.FishType.FISH_CAXANHTENLUA]
+static var halfRateSmallSpines := true  # off: every spine poses each frame (tests/scene/test_room_perf.gd compares)
+static var _halfRatePhase := 0
+var _halfRate := false
+var _phase := 0
+var _spineDt := 0.0
+var _spineFresh := false  # a new life poses on its first frame whatever its phase
+
+
+func _setHalfRate(on: bool) -> void:
+	var sp := spineSkin as SpineSprite
+	_halfRate = on and sp != null
+	_spineDt = 0.0
+	_spineFresh = _halfRate
+	if _halfRate:
+		_halfRatePhase += 1
+		_phase = _halfRatePhase % 2
+	if sp:
+		sp.update_mode = SpineConstant.UpdateMode_Manual if _halfRate else SpineConstant.UpdateMode_Process
+
+
+func _updateSpineHalfRate(dt: float) -> void:
+	if not is_instance_valid(spineSkin):  # the spine dropped (another skin / a frame fish)
+		_halfRate = false
+		return
+	_spineDt += dt
+	if _spineFresh or (Engine.get_process_frames() + _phase) % 2 == 0:
+		_spineFresh = false
+		(spineSkin as SpineSprite).update_skeleton(_spineDt)
+		_spineDt = 0.0
 
 
 # ──────────────────────── Target lock (hồng tâm / auto aim) ────────────────────────
@@ -935,6 +1129,7 @@ func _electrocutedFishHeight() -> float:
 # ──────────────────────── Appear, buffed outline, Pegasus (Fish.appear / Pegasus.js) ────────────────────────
 
 const OUTLINE_SHADER := preload("res://shaders/outline.gdshader")
+static var _outlineMat: ShaderMaterial = null
 var _buffListenId := 0
 var pegasusParticle: CCParticleSystem = null
 
@@ -962,12 +1157,15 @@ func checkBuffedIcon() -> void:
 		setIsBuffedEnabled(FreemodeData.getInstance().isUsingBuffs([buffId]))
 
 
-## ShaderUtils.yellowOutline / clearOutlineShader on the spine (all its attachments) or the frame sprite
+## ShaderUtils.yellowOutline / clearOutlineShader on the spine (all its attachments) or the frame sprite; one material
+## shared by every outlined fish (its uniforms are never changed per fish)
 func setIsBuffedEnabled(isActive: bool) -> void:
 	var mat: ShaderMaterial = null
 	if isActive:
-		mat = ShaderMaterial.new()
-		mat.shader = OUTLINE_SHADER
+		if _outlineMat == null:
+			_outlineMat = ShaderMaterial.new()
+			_outlineMat.shader = OUTLINE_SHADER
+		mat = _outlineMat
 	if spineSkin:
 		spineSkin.set("normal_material", mat)
 	elif spriteFish:
@@ -1090,14 +1288,16 @@ var _fruitPool: Array = []
 var _currentFruitId := -1
 var _currentFruitIndex := 0
 var _fruitTimer := 0.0
+var _isReview := false
+var _fruitTween: Tween = null  # the running fruit spin (stopped by _showBasket)
 
 
-## the theme's spine (captured with the default theme; Lac Viet sits 15 lower: +45 instead of +60)
+## the theme's spine (captured with the default theme; Lac Viet / Black Friday sit 15 lower: +45 instead of +60)
 func _festivalSpine(sp: Dictionary) -> Dictionary:
 	var mgr := Event16Manager.getInstance()
 	var s := sp.duplicate()
 	s["atlas"] = mgr.getFishSpineAtlas()
-	if mgr.getTheme() == Event16Constants.THEME.LAC_VIET:
+	if mgr.getTheme() in [Event16Constants.THEME.LAC_VIET, Event16Constants.THEME.BLACK_FRIDAY]:
 		s["y"] = float(s.get("y", 0)) - 15
 	return s
 
@@ -1124,31 +1324,54 @@ func _initFestivalRewards() -> void:
 
 func _festivalAppear() -> void:
 	setFruitByGunPower(RoomModule.getInstance().getCurrentGunPower())
-	for e in [CustomEvent.ON_GUN_CHANGED, CustomEvent.ON_SUPER_MODE_CHANGED]:
+	for e in [CustomEvent.ON_GUN_CHANGED, CustomEvent.ON_SUPER_MODE_CHANGED, CustomEvent.EVENT16_BASKET_CHANGED]:
 		EventBus.addListenerToNode(self, e, func(_d = null): setFruitByGunPower(RoomModule.getInstance().getCurrentGunPower()))
 
 
-## the fruits of my gun power (Event16 ingame drops); one after the other every second
+## the fruits of my gun power (Event16 ingame drops, getInGameDropPool); one after the other every second.
+## Basket mode: only the basket, shown still. Nothing to show (e.g. today's baskets all received): no bubble
+## (set before the pool compare, as reset() shows the bubble again while the old pool is empty too)
 func setFruitByGunPower(gunPower: int) -> void:
 	if _imgFruit == null:
 		return
-	var pool: Array = Event16Data.getInstance().getFruitsWithGunId(gunPower)
+	var pool: Array = Event16Data.getInstance().getInGameDropPool(gunPower)
+	_imgBubble.visible = not _isReview and not pool.is_empty()
 	if pool == _fruitPool:
 		return
 	_fruitPool = pool
 	if _fruitPool.is_empty():
 		_imgFruit.visible = false
+	elif _isBasketPool():
+		_showBasket()
 	else:
 		_imgFruit.visible = true
 		_currentFruitIndex = 0
 		_changeFruit()
 
 
+## _isBasketPool: the basket mode pool (the basket only) — it stands still, no spinning / hiding as the fruits
+func _isBasketPool() -> bool:
+	return _fruitPool.size() == 1 and int(_fruitPool[0]) == ItemConstants.ITEM_ID.EVENT16_FRUIT_BASKET
+
+
+func _showBasket() -> void:
+	if _fruitTween and _fruitTween.is_valid():  # stopAllActions
+		_fruitTween.kill()
+	_currentFruitId = int(_fruitPool[0])
+	_imgFruit.texture = Event16Manager.getInstance().getFrame(Event16Constants.getFruitImageFromId(_currentFruitId))
+	_imgFruit.rotation_degrees = 0
+	_imgFruit.scale = Vector2.ONE
+	_imgFruit.visible = true
+
+
 func _changeFruit() -> void:
+	if _isBasketPool():
+		return
 	if _currentFruitIndex >= _fruitPool.size():
 		_currentFruitIndex = 0
 		if _fruitPool.size() == 1:
 			var t := _imgFruit.create_tween().set_parallel()  # _hideFruit
+			_fruitTween = t
 			t.tween_property(_imgFruit, "rotation_degrees", _imgFruit.rotation_degrees + 720, 0.1).set_ease(Tween.EASE_IN)
 			t.tween_property(_imgFruit, "scale", Vector2.ZERO, 0.1)
 			return
@@ -1164,6 +1387,7 @@ func setFruit(fruitId: int) -> void:
 	_currentFruitId = fruitId
 	var tex := Event16Manager.getInstance().getFrame(Event16Constants.getFruitImageFromId(fruitId))
 	var t := _imgFruit.create_tween()
+	_fruitTween = t
 	t.set_parallel()
 	t.tween_property(_imgFruit, "rotation_degrees", _imgFruit.rotation_degrees + 720, 0.1).set_ease(Tween.EASE_IN)
 	t.tween_property(_imgFruit, "scale", Vector2.ONE * 0.3, 0.1)

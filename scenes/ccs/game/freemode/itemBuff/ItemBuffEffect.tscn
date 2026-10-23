@@ -292,6 +292,8 @@ offset_right = 0
 
 offset_bottom = 0
 
+mouse_filter = 2
+
 [node name="_root" type="Control" parent="."]
 anchor_left = 0
 anchor_right = 0
@@ -305,6 +307,7 @@ mouse_filter = 2
 scale = Vector2(1.5, 1.5)
 
 [node name="_sprite1" type="Sprite2D" parent="_root"]
+metadata/user_data = "Empty"
 
 [node name="_sprite2" type="Sprite2D" parent="_root"]
 modulate = Color(1, 1, 1, 0)
@@ -331,6 +334,9 @@ offset_right = 103.886
 offset_top = -38.235
 offset_bottom = 161.525
 pivot_offset = Vector2(103.8867, 0.0)
+metadata/ck_text = true
+metadata/ck_fit = "multiple"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 clip_text = true
 autowrap_mode = 3
@@ -338,6 +344,7 @@ grow_vertical = 1
 grow_horizontal = 2
 label_settings = SubResource("LabelSettings_1")
 mouse_filter = 2
+metadata/user_data = "fitMultipleLine,EmptyString"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {

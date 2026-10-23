@@ -135,7 +135,7 @@ func _input(event: InputEvent) -> void:
 	if not isShowing or not is_visible_in_tree():
 		return
 	var pressed: bool = (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT) \
-		or (event is InputEventScreenTouch and event.pressed)
+		or (GameUtils.isRealTouch(event) and event.pressed)
 	if not pressed:
 		return
 	var pos: Vector2 = event.position

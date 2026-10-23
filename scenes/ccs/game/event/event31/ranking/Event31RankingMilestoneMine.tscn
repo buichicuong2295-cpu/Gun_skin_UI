@@ -1,10 +1,10 @@
 [gd_scene load_steps=9 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-0/e31_sub_token.png.tres" id="1607"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31/e31_number_bar.png.tres" id="1612"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31-ranking/event31_user_ml_2.png.tres" id="1650"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31-ranking/e31_frame_user_bar.png.tres" id="1651"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/e31_sub_token.png.tres" id="1479"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31/e31_number_bar.png.tres" id="1484"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31-ranking/event31_user_ml_2.png.tres" id="1522"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event31-ranking/e31_frame_user_bar.png.tres" id="1523"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
 font = ExtResource("9")
@@ -29,6 +29,8 @@ offset_right = 0
 
 offset_bottom = 0
 
+mouse_filter = 2
+
 [node name="_imgMilestone" type="TextureRect" parent="."]
 anchor_left = 0
 anchor_right = 0
@@ -39,7 +41,7 @@ offset_right = 281.5
 offset_top = -54
 offset_bottom = 54
 pivot_offset = Vector2(281.5, 54.0)
-texture = ExtResource("1650")
+texture = ExtResource("1522")
 expand_mode = 1
 mouse_filter = 2
 
@@ -71,7 +73,7 @@ offset_right = 63
 offset_top = -15.5
 offset_bottom = 15.5
 pivot_offset = Vector2(63.0, 15.5)
-texture = ExtResource("1612")
+texture = ExtResource("1484")
 expand_mode = 1
 mouse_filter = 2
 
@@ -85,7 +87,7 @@ offset_right = 55.2914
 offset_top = -66.7198
 offset_bottom = 33.2802
 pivot_offset = Vector2(50.0, 50.0)
-texture = ExtResource("1607")
+texture = ExtResource("1479")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.4, 0.4)
@@ -118,7 +120,7 @@ offset_right = 42.5
 offset_top = -44.5
 offset_bottom = 44.5
 pivot_offset = Vector2(42.5, 44.5)
-texture = ExtResource("1651")
+texture = ExtResource("1523")
 expand_mode = 1
 mouse_filter = 2
 

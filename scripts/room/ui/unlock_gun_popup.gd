@@ -7,6 +7,7 @@ class_name UnlockGunPopup
 extends BaseNode
 
 const CCS := "res://scenes/ccs/game/freemode/popup/UnlockGunPopup.tscn"
+const GUN_CCS := "res://scenes/ccs/game/freemode/popup/UnlockGun.tscn"
 
 var _base: Control
 var _base1: Sprite2D
@@ -57,12 +58,12 @@ func _init() -> void:
 	_popup2.name = "_popup2"
 	_popup2.texture = load(Res.popup_unlock_gun_1)
 	_base2.add_child(_popup2)
-	_layout.size.y = _popup1.size.y
 	# _init: _layout.y = _base1.y = the bottom of _base2 (update() glues the rest once shown)
 	var top := _base2.position.y + _base2Height() * 0.5
 	_base1.position.y = top
 	_layout.anchor_top = 0  # _base has no height before the tree: a 0.3672 top anchor would add it later
 	_layout.anchor_bottom = 0
+	_layout.offset_bottom = _layout.offset_top + _popup1.size.y  # the height (size.y: a warning, x stays stretched)
 	_layout.position.y = top
 
 
@@ -198,7 +199,7 @@ class UnlockGunUI extends BaseNode:
 	func _init(power: int) -> void:
 		super()
 		name = "gun"
-		syncAllChild("res://scenes/ccs/game/freemode/popup/UnlockGun.tscn")
+		syncAllChild(UnlockGunPopup.GUN_CCS)
 		gunPower = power
 		var sp: Sprite2D = ui("_spriteGun")
 		var tex := ResMgr.getFrame(RoomUtil.GUN_NAME + str(RoomModule.getInstance().getGunIdImage(power)) + ".png")

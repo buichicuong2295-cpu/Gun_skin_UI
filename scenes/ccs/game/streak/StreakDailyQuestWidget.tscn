@@ -1,11 +1,11 @@
 [gd_scene load_steps=21 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/common_gold.png.tres" id="198"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/ShapeRoundedRectangle_20px_5px.png.tres" id="428"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_green_5.png.tres" id="2277"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/vip/vip_quest_bonus_icon.png.tres" id="2428"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/map-saga/frame_quest.png.tres" id="3108"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/ShapeRoundedRectangle_20px_5px.png.tres" id="1995"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_green_5.png.tres" id="2278"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/streak/streak/frame_quest.png.tres" id="3171"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/streak/streak/frame_quest2.png.tres" id="3172"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/streak/streak/frame_quest3.png.tres" id="3173"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -431,6 +431,8 @@ offset_right = 0
 
 offset_bottom = 0
 
+mouse_filter = 2
+
 [node name="_layoutRoot" type="Panel" parent="."]
 anchor_left = 0
 anchor_right = 0
@@ -454,7 +456,11 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(297.5, 75.0)
-texture = ExtResource("3108")
+texture = ExtResource("3171")
+patch_margin_left = 33
+patch_margin_right = 33
+patch_margin_top = 49
+patch_margin_bottom = 49
 mouse_filter = 2
 
 [node name="_txtTitle" type="Label" parent="_layoutRoot"]
@@ -476,6 +482,7 @@ grow_vertical = 2
 label_settings = SubResource("LabelSettings_2")
 mouse_filter = 2
 visible = false
+metadata/user_data = "localize2"
 
 [node name="_layoutContent" type="Panel" parent="_layoutRoot"]
 anchor_left = 0.01685
@@ -501,7 +508,11 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(287.47425, 51.695)
-self_modulate = Color(1, 1, 1, 0)
+texture = ExtResource("3172")
+patch_margin_left = 19
+patch_margin_right = 19
+patch_margin_top = 19
+patch_margin_bottom = 19
 mouse_filter = 2
 visible = false
 
@@ -515,7 +526,11 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(290.34895, 53.24585)
-self_modulate = Color(1, 1, 1, 0)
+texture = ExtResource("3173")
+patch_margin_left = 19
+patch_margin_right = 19
+patch_margin_top = 19
+patch_margin_bottom = 19
 mouse_filter = 2
 
 [node name="_layoutQuestIcon" type="Panel" parent="_layoutRoot/_layoutContent"]
@@ -541,7 +556,11 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(40.0, 40.0)
-self_modulate = Color(1, 1, 1, 0)
+texture = ExtResource("3172")
+patch_margin_left = 19
+patch_margin_right = 19
+patch_margin_top = 19
+patch_margin_bottom = 19
 mouse_filter = 2
 
 [node name="_imgQuestIcon" type="NinePatchRect" parent="_layoutRoot/_layoutContent/_layoutQuestIcon"]
@@ -554,8 +573,14 @@ offset_right = 35
 offset_top = -35
 offset_bottom = 35
 pivot_offset = Vector2(35.0, 35.0)
-texture = ExtResource("2428")
+patch_margin_left = 19
+patch_margin_right = 19
+patch_margin_top = 19
+patch_margin_bottom = 19
+self_modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
+metadata/user_data = "Empty,LimitSize"
+metadata/limit_size = Vector2(70, 70)
 
 [node name="_layoutProgressValue" type="Panel" parent="_layoutRoot/_layoutContent"]
 anchor_left = 0.18
@@ -580,7 +605,11 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(0.0, 17.5)
-texture = ExtResource("428")
+texture = ExtResource("1995")
+patch_margin_left = 6
+patch_margin_right = 6
+patch_margin_top = 6
+patch_margin_bottom = 6
 modulate = Color(0.8, 0.79216, 0.70196, 1)
 mouse_filter = 2
 visible = false
@@ -600,6 +629,7 @@ grow_horizontal = 1
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_6")
 mouse_filter = 2
+metadata/user_data = "Empty"
 
 [node name="_txtDesc" type="Label" parent="_layoutRoot/_layoutContent"]
 anchor_left = 0.18
@@ -617,6 +647,7 @@ grow_horizontal = 1
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_7")
 mouse_filter = 2
+metadata/user_data = "Empty"
 
 [node name="_layoutBtnClaim" type="Panel" parent="_layoutRoot/_layoutContent"]
 anchor_left = 0.7182
@@ -641,7 +672,11 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(115.3706, 41.2)
-texture = ExtResource("2277")
+texture = ExtResource("2278")
+patch_margin_left = 59
+patch_margin_right = 59
+patch_margin_top = 32
+patch_margin_bottom = 34
 mouse_filter = 2
 scale = Vector2(0.5, 0.5)
 
@@ -657,6 +692,9 @@ offset_bottom = 14
 pivot_offset = Vector2(51.66935, 14.0)
 text = "txt_claim"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -664,6 +702,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_9")
 mouse_filter = 2
+metadata/user_data = "localize2,fitSingleLine"
 
 [node name="_layoutReward" type="Panel" parent="_layoutRoot/_layoutContent"]
 anchor_left = 0
@@ -688,7 +727,11 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(40.0, 40.0)
-texture = ExtResource("428")
+texture = ExtResource("1995")
+patch_margin_left = 6
+patch_margin_right = 6
+patch_margin_top = 6
+patch_margin_bottom = 6
 modulate = Color(0.8, 0.79216, 0.70196, 1)
 mouse_filter = 2
 
@@ -702,9 +745,10 @@ offset_right = 35
 offset_top = -35
 offset_bottom = 35
 pivot_offset = Vector2(35.0, 35.0)
-texture = ExtResource("198")
 expand_mode = 1
 mouse_filter = 2
+metadata/user_data = "LimitSize,Empty"
+metadata/limit_size = Vector2(70, 70)
 
 [node name="_txtRewardValueSmall" type="Label" parent="_layoutRoot/_layoutContent/_layoutReward"]
 anchor_left = 0.5
@@ -723,6 +767,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_11")
 mouse_filter = 2
+metadata/user_data = "Empty,fitSingleLine"
 
 [node name="_txtComplete" type="Label" parent="_layoutRoot"]
 anchor_left = 0.025
@@ -744,6 +789,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_12")
 mouse_filter = 2
+metadata/user_data = "Empty"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {

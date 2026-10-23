@@ -1,8 +1,8 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=15 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_help.png.tres" id="70"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_exit_red.png.tres" id="174"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/dynamic-update/guild_bgr_4.png" id="2082"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/dynamic-update/guild_bgr_4.png" id="2077"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -38,12 +38,7 @@ texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7"]
-texture = ExtResource("70")
-texture_margin_left = 15.0
-texture_margin_right = 15.0
-texture_margin_top = 11.0
-texture_margin_bottom = 11.0
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8"]
 texture = ExtResource("70")
@@ -66,6 +61,13 @@ texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_11"]
+texture = ExtResource("70")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
+
 [node name="Layer" type="Control"]
 offset_right = 640
 offset_bottom = 1136
@@ -81,12 +83,13 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(320.0, 568.0)
-texture = ExtResource("2082")
+texture = ExtResource("2077")
 patch_margin_left = 211
 patch_margin_right = 211
 patch_margin_top = 150
 patch_margin_bottom = 900
 mouse_filter = 0
+metadata/user_data = "LocalTexture:dynamic-update"
 
 [node name="_layoutTab" type="Panel" parent="_imgBgr"]
 anchor_left = 0.5
@@ -128,6 +131,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_3")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_4")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_5")
 theme_override_styles/hover = SubResource("StyleBoxTexture_6")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_7")
 mouse_filter = 0
 
 [node name="_btnInfo" type="Button" parent="_imgBgr"]
@@ -140,8 +144,9 @@ offset_right = 38
 offset_top = -95.5
 offset_bottom = -16.5
 pivot_offset = Vector2(38.0, 39.5)
-theme_override_styles/normal = SubResource("StyleBoxTexture_7")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_8")
-theme_override_styles/disabled = SubResource("StyleBoxTexture_9")
-theme_override_styles/hover = SubResource("StyleBoxTexture_10")
+theme_override_styles/normal = SubResource("StyleBoxTexture_8")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_9")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_10")
+theme_override_styles/hover = SubResource("StyleBoxTexture_11")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_7")
 mouse_filter = 0

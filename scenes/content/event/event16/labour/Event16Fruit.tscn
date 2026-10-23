@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-fall/fruit_icon_20802.png.tres" id="1093"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-black-friday/fruit_icon_20802.png.tres" id="970"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -17,6 +17,8 @@ outline_color = Color(0, 0, 0, 1)
 offset_right = 0
 
 offset_bottom = 0
+
+mouse_filter = 2
 
 [node name="_container" type="Panel" parent="."]
 anchor_left = 0
@@ -41,7 +43,7 @@ offset_right = 40
 offset_top = -52.5
 offset_bottom = 52.5
 pivot_offset = Vector2(40.0, 52.5)
-texture = ExtResource("1093")
+texture = ExtResource("970")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.35, 0.35)

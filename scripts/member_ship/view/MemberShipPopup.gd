@@ -104,7 +104,7 @@ func _syncData() -> void:
 	var data := MemberShipData.getInstance()
 	var currentCard := data.getCurrentMemberShipCardInfo()
 	setRemainTime(data.getRemainTime(), data.getExpireTime())
-	setCardInfo(data.getCurrentLevel())
+	setCardInfo(data.getCurrentMemberId())
 	setBenefits(currentCard.getTotalBenefits() if currentCard else [])
 	setRatingTime(data.getRatingTime())
 
@@ -115,36 +115,36 @@ func setRatingTime(time: float) -> void:
 	var format := Localization.text("txt_member_ship_note")
 	var d := MemberShipUtils.localDate(time)
 	var dateStr := "%d/%d/%d" % [d["day"], d["month"], d["year"]]
-	var currentPoint := data.getCurrentPoint()
+	var point4M := data.getPoint4M()
 	var promotionPoint := data.getPromotionPoint()
-	var expirePoint := data.getExpirePoint()
-	var pointStr := MeowUtils.formatNumber(promotionPoint - currentPoint - expirePoint, 7, true)
-	var fontSize := 21
-	var string := ""
+	var pointsToNextRank := MeowUtils.formatNumber(promotionPoint - point4M, 7, true)
+	var fontSize := 21  # (VN; JS: 18 es / pt, 20 en, 17 tw / cn)
+	var text := ""
+	var textFontSize := 0
 	if promotionPoint > 0:
-		string = "<font size=21 color=#e89a5c>" + format + "</font>"
-		string = string.replace("{1}", "<font outline=#562F1F,2 size=21 color=#FCCE00 > {1} </font>") \
-			.replace("{2}", "<font outline=#562F1F,2 size=21 color=#FCCE00 > {2} </font>")
-		string = string.replace("{2}", dateStr) \
-			.replace("{1}", pointStr + " " + Localization.text("txt_member_point")) \
-			.replace("21", str(fontSize))
+		text = format \
+			.replace("{1}", MemberShipUtils.highlighted(pointsToNextRank + " " + Localization.text("txt_member_point"), fontSize)) \
+			.replace("{2}", MemberShipUtils.highlighted(dateStr, fontSize))
+		textFontSize = fontSize
 	else:
-		string = "<font size=24 color=#e89a5c>" + Localization.text("txt_member_ship_note_1") + "</font>"
-		string = string.replace("{1}", "<font outline=#562F1F,2 size=26 color=#FCCE00 > {1} </font>")
-		string = string.replace("{1}", dateStr)
-	string = string + "  " + "<img src=#icon_explore.png >"
+		text = Localization.text("txt_member_ship_note_1").replace("{1}", MemberShipUtils.highlighted(dateStr, 26))
+		textFontSize = 24
 	if _txtNote:
-		_txtNote.setString(string)
+		_txtNote.setString(MemberShipUtils.font(text + "  " + MemberShipUtils.img("icon_explore.png"),
+			{"size": textFontSize, "color": "#e89a5c"}))
 
 
-func setCardInfo(cardLevel: int) -> void:
+func setCardInfo(memberId: int) -> void:
 	var cardIcon: String = MemberShipModule.getInstance().getCurrentCardIcon()["normalIcon"]
 	var imgCard := ui("_imgCard") as Control
-	Utility.reloadImageTexture(ui("_imgCardName"), "txt_member_ship_%d.png" % cardLevel)
-	Utility.reloadImageTexture(imgCard, "member_card_%d.png" % cardLevel)
+	Utility.reloadImageTexture(ui("_imgCardName"), MemberShipUtils.getCardNameFile(memberId))
+	Utility.reloadImageTexture(imgCard, MemberShipUtils.getCardFile(memberId))
+	MemberShipUtils.applyCardEffect(imgCard, memberId)
 	Utility.reloadImageTexture(ui("_imgIcon"), cardIcon)
-	UIUtils.loadTexture(ui("_imgPopupHeader"), MemberShipUtils.getPopupFile(cardLevel))
-	UIUtils.setCocosY(ui("_imgIcon"), imgCard.size.y * (0.5 if cardLevel == 4 else 0.5628))
+	UIUtils.loadTexture(ui("_imgPopupHeader"), MemberShipUtils.getPopupFile(memberId))
+	UIUtils.setCocosY(ui("_imgIcon"), imgCard.size.y * (0.5 if memberId == 4 else 0.5628))
+	# the icon follows the current rank (getCurrentCardIcon), the spine too
+	MemberShipUtils.applyIconSpine(ui("_imgIcon"), MemberShipData.getInstance().getCurrentMemberId())
 
 
 func setRemainTime(remainTime: float, _expireTime: float) -> void:

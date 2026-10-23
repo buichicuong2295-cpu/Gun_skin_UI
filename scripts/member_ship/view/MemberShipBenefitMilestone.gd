@@ -56,7 +56,7 @@ func setMilestoneInfo(info: MemberShipBenefit) -> void:
 	_nodes["_txtBenefit"] = _txtBenefit
 	if _txtBenefit:
 		_txtBenefit.setString(string)
-		_adjustFontSizeWithArea(_txtBenefit, TEXT_AREA)
+		pass  # (JS: meow.cc.adjustFontSizeWithArea(this._txtBenefit, cc.size(230, 60)) commented out)
 	_imgBenefit = MemberShipBenefitIcon.create(id, value)
 	ui("_nodeIcon").add_child(_imgBenefit)
 

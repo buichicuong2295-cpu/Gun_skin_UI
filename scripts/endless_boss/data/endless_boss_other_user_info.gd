@@ -12,6 +12,8 @@ var _skins: Array = []
 var _selectedSkinIDs: Array = []
 var _rebornLevel := 1
 var _finishedScenarioID := 1
+var _ascensionLoop := 0
+var _ascensionMap := 0
 var _totalPower := 0.0
 var _timeExpire := 0.0
 
@@ -26,6 +28,8 @@ static func createFromProto(obj) -> EndlessBossOtherUserInfo:
 	for gearType in obj.selectedGears:
 		u._selectedGears[int(gearType)] = int(obj.selectedGears[gearType])
 	u._finishedScenarioID = obj.finishedScenarioID
+	u._ascensionLoop = int(obj.get("ascensionLoop", 0))
+	u._ascensionMap = int(obj.get("ascensionMap", 0))
 	u._totalPower = float(obj.totalPower)
 	var now := Time.get_unix_time_from_system()
 	for key in obj.skins:
@@ -59,4 +63,9 @@ func updateTimeExpire() -> void: _timeExpire = Time.get_unix_time_from_system()
 func isExpired() -> bool: return Time.get_unix_time_from_system() - _timeExpire >= 5 * 60
 func getUserID() -> int: return _userID
 func getFinishedScenarioID() -> int: return _finishedScenarioID
+func getAscensionLoop() -> int: return _ascensionLoop
+func getAscensionMap() -> int: return _ascensionMap
+## "Màn X" of the scenario this player finished
+func getDisplayScenarioText() -> String:
+	return EndlessBossUtils.formatDisplayScenario(_finishedScenarioID, _ascensionLoop, _ascensionMap)
 func getTotalPower() -> float: return _totalPower

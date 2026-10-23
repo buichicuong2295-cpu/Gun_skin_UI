@@ -71,6 +71,11 @@ func isUnlocked() -> bool:
 
 
 func hasTable() -> bool: return isCurrentTable
+## (JS also checks type / tableId are numbers: always ints here)
+func hasValidListRequestInfo() -> bool:
+	return hasTable()
+
+
 func hasRankList() -> bool: return listRank.size() > 0
 func hasReward() -> bool: return isRewards
 func setMyRankInfo(v: Player) -> void: myRankInfo = v
@@ -260,6 +265,8 @@ class Network extends RootNetworkHandler:
 
 	func sendRankingRewardRequest() -> void:
 		var m := RankingNewModule.getInstance()
+		print("[RankingNewNetworkHandler] <sendRankingRewardRequest> hasReward=", m.hasReward(),
+			" typeReward=", m.typeReward, " tableRewardId=", m.tableRewardId)
 		var req := RewardsRequest.new(PacketId.RANKING_REWARDS)
 		req.type = m.typeReward
 		req.tableId = m.tableRewardId
@@ -267,6 +274,9 @@ class Network extends RootNetworkHandler:
 
 	func sendRankingListRequest(openFromIcon: bool) -> void:
 		var m := RankingNewModule.getInstance()
+		if not m.hasValidListRequestInfo():
+			sendRankingInfoRequest()
+			return
 		var req := RewardsRequest.new(PacketId.RANKING_LIST_NEW)
 		req.type = m.type
 		req.tableId = m.tableId
@@ -276,12 +286,18 @@ class Network extends RootNetworkHandler:
 
 	func onRankingInfoResponse(r: InfoResponse) -> void:
 		var m := RankingNewModule.getInstance()
-		m.type = r.type
-		m.tableId = r.tableId
-		m.typeReward = r.typeReward
-		m.tableRewardId = r.tableRewardId
 		m.isRewards = r.rewardSize > 0
 		m.isCurrentTable = r.currentSize > 0
+		# (only the lists that came keep their table: an empty list doesn't wipe the other's ids)
+		if m.isCurrentTable:
+			m.type = r.type
+			m.tableId = r.tableId
+		if m.isRewards:
+			m.typeReward = r.typeReward
+			m.tableRewardId = r.tableRewardId
+		print("[RankingNewNetworkHandler] <onRankingInfoResponse> currentSize=", r.currentSize, " rewardSize=",
+			r.rewardSize, " type=", r.type, " tableId=", r.tableId, " typeReward=", r.typeReward,
+			" tableRewardId=", r.tableRewardId)
 		if m.isRewards:
 			EventBus.dispatchCustomEvent(CustomEvent.UPDATE_RANKING_REDDOT, true)
 		if m.isCurrentTable:

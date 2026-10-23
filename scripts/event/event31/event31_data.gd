@@ -43,6 +43,9 @@ func _reset() -> void:
 	_map = []
 	_mapsConfig = []
 	_users = []
+	_isRanking = false
+	_hasReward = false
+	_minUserRanking = 0
 	_grandPrize = null
 	_rankIndexCache = 0
 	_currentMapId = 0

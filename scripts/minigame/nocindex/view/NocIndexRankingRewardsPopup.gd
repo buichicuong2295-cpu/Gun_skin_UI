@@ -5,6 +5,7 @@ class_name NocIndexRankingRewardsPopup
 extends NocIndexPopup
 
 const SCENE_NAME := "NocIndexRankingRewardsPopup"
+const Z_ORDER := 1020  # JS 10020: above NocIndexOfferPopup (1002), under NocIndexConfirmPopup (1030)
 const REWARD_CELL_SIZE := Vector2(90, 90)
 const REWARD_CELL_GAP := 110.0
 const COLLECT_STAGGER := 0.05
@@ -83,7 +84,7 @@ func _syncRewardAmountFontSize() -> void:
 
 
 func showPopup(parent: Node = null) -> void:
-	_showIn(SCENE_NAME, 102, parent)
+	_showIn(SCENE_NAME, Z_ORDER, parent if parent else NocIndexConfirmPopup.getPopupParent())
 
 
 ## each reward flies from its cell to the header, staggered

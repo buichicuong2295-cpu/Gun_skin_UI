@@ -1,17 +1,17 @@
 [gd_scene load_steps=16 format=3]
 
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/chest/piece_coin_3.png.tres" id="770"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/common_chat_speed.png.tres" id="773"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/login/common_title_bgr.png.tres" id="800"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-1-vn/text_guide.png.tres" id="801"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/penalty_arrow.png.tres" id="846"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/login/title_dang_nhap.png.tres" id="2327"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/room_btn_share.png.tres" id="2328"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/login/common_title_bgr.png.tres" id="844"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/common_chat_speed.png.tres" id="1251"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/penalty_arrow.png.tres" id="1252"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/chest/piece_coin_3.png.tres" id="1253"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-1-vn/text_guide.png.tres" id="1256"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/login/title_dang_nhap.png.tres" id="2328"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/room_btn_share.png.tres" id="2329"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
-font = ExtResource("9")
+font = ExtResource("2")
 font_size = 50
 font_color = Color(0.44706, 0.0039216, 0.039216, 1)
 
@@ -70,7 +70,7 @@ offset_right = 222.62
 offset_top = -46.8475
 offset_bottom = 78.1525
 pivot_offset = Vector2(219.5, 62.5)
-texture = ExtResource("2327")
+texture = ExtResource("2328")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.6, 0.6)
@@ -96,7 +96,7 @@ offset_right = 174.5
 offset_top = -82
 offset_bottom = 82
 pivot_offset = Vector2(174.5, 82.0)
-texture = ExtResource("2328")
+texture = ExtResource("2329")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.8, 0.8)
@@ -138,7 +138,7 @@ offset_right = 113.696
 offset_top = -91.8566
 offset_bottom = 126.378
 pivot_offset = Vector2(114.74742119999999, 82.47070418)
-texture = ExtResource("770")
+texture = ExtResource("1253")
 expand_mode = 1
 mouse_filter = 2
 rotation = 0.00018325957125000004
@@ -154,7 +154,7 @@ offset_right = 284.5
 offset_top = -124
 offset_bottom = 124
 pivot_offset = Vector2(284.5, 124.0)
-texture = ExtResource("800")
+texture = ExtResource("844")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.9, 0.9)
@@ -169,7 +169,7 @@ offset_right = 208
 offset_top = -72.5
 offset_bottom = 72.5
 pivot_offset = Vector2(208.0, 72.5)
-texture = ExtResource("801")
+texture = ExtResource("1256")
 expand_mode = 1
 mouse_filter = 2
 
@@ -201,7 +201,7 @@ offset_right = 22
 offset_top = -23.5
 offset_bottom = 23.5
 pivot_offset = Vector2(22.0, 23.5)
-texture = ExtResource("846")
+texture = ExtResource("1252")
 expand_mode = 1
 mouse_filter = 2
 rotation = -1.01132928858325
@@ -217,7 +217,7 @@ offset_right = 22
 offset_top = -23.5
 offset_bottom = 23.5
 pivot_offset = Vector2(22.0, 23.5)
-texture = ExtResource("846")
+texture = ExtResource("1252")
 expand_mode = 1
 mouse_filter = 2
 rotation = 1.14515415415625
@@ -243,7 +243,7 @@ offset_right = 130.665
 offset_top = -56.513
 offset_bottom = 84.7695
 pivot_offset = Vector2(130.665, 56.513000000000005)
-texture = ExtResource("773")
+texture = ExtResource("1251")
 expand_mode = 1
 mouse_filter = 2
 flip_h = true
@@ -288,7 +288,7 @@ offset_right = 130.665
 offset_top = -56.513
 offset_bottom = 84.7695
 pivot_offset = Vector2(130.665, 56.513000000000005)
-texture = ExtResource("773")
+texture = ExtResource("1251")
 expand_mode = 1
 mouse_filter = 2
 
@@ -331,7 +331,7 @@ offset_right = 130.665
 offset_top = -56.513
 offset_bottom = 84.7695
 pivot_offset = Vector2(130.665, 56.513000000000005)
-texture = ExtResource("773")
+texture = ExtResource("1251")
 expand_mode = 1
 mouse_filter = 2
 flip_v = true

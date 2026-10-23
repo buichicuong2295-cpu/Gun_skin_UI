@@ -1,26 +1,228 @@
-# You can override the included template(s) by including variable overrides
-# SAST customization: https://docs.gitlab.com/ee/user/application_security/sast/#customizing-the-sast-settings
-# Secret Detection customization: https://docs.gitlab.com/ee/user/application_security/secret_detection/pipeline/#customization
-# Dependency Scanning customization: https://docs.gitlab.com/ee/user/application_security/dependency_scanning/#customizing-the-dependency-scanning-settings
-# Container Scanning customization: https://docs.gitlab.com/ee/user/application_security/container_scanning/#customizing-the-container-scanning-settings
-# Note that environment variables can be set in several places
-# See https://docs.gitlab.com/ee/ci/variables/#cicd-variable-precedence
+# GitLab CI/CD for the ICA Godot client (ica_gd), laid out like the JS client (client_master/.gitlab-ci.yml):
+# one build folder per market / app (.build/<folder>/android + .build/<folder>/ios, made from the JS client's
+# build folders by tools/ci/import_js_build.py), run against the live / sandbox / dev server.
+#
+# Workflow cũ (Web UI): Run pipeline -> generate_pipelines builds the child pipelines (one manual job per build folder)
+#   -> start apk_<env> / ipa_<env> / cdn_<env> -> start the job of the folder you want.
+# Workflow mới (CLI API): TRIGGER_SOURCE=cli + BUILD_TYPE (apk | ipa | cdn) + ENVIRONMENT (live | sandbox | dev)
+#   + BUILD_FOLDER_CLI (e.g. release, dev1, br_release) [+ BUILD_OS for cdn: android | ios].
+#
+# The server + market go into res://config_env.json (tools/ci/set_server_env.sh); zunner build-godot / pack-godot
+# read .build/<folder>/<os>/ (config.json, version.json, cdn.json, icons/, keystore/).
+workflow:
+  rules:
+    # Workflow mới: CLI API trigger
+    - if: '$TRIGGER_SOURCE == "cli"'
+      when: always
+    - if: '$CI_PIPELINE_SOURCE == "parent_pipeline"'
+      when: always
+    # Workflow cũ: Web UI trigger
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      when: always
+    - if: '$CI_COMMIT_MESSAGE =~ /^build/'
+      when: always
+    - if: '$CI_PIPELINE_SOURCE == "web"'
+      when: always
+    - when: never
+
+variables:
+  # Default values cho workflow mới
+  BUILD_TYPE: "apk"
+  ENVIRONMENT: "live"
+  BUILD_FOLDER_CLI: ""
+  BUILD_OS: "android"
+  JOB_NAME_CLI: ""
+  GIT_SUBMODULE_STRATEGY: recursive
+
 stages:
-- build
-- test
-- deploy
-- review
-- dast
-- staging
-- canary
-- production
-- incremental rollout 10%
-- incremental rollout 25%
-- incremental rollout 50%
-- incremental rollout 100%
-- performance
-- cleanup
-sast:
-  stage: test
-include:
-- template: Auto-DevOps.gitlab-ci.yml
+  - generate
+  - build
+  - live
+  - sandbox
+  - dev
+
+# ==========================================
+# WORKFLOW CŨ: Dynamic Pipeline Generation
+# ==========================================
+
+generate_pipelines:
+  stage: generate
+  tags:
+    - shared
+  image:
+    name: zcr-pub.zingplay.com/zps-user/packassets:latest
+    pull_policy: always
+  script:
+    - chmod +x ./tools/ci/generate_apk_pipeline.sh ./tools/ci/generate_ipa_pipeline.sh ./tools/ci/generate_cdn_pipeline.sh
+    - |
+      for env in live sandbox dev; do
+        ./tools/ci/generate_apk_pipeline.sh $env
+        ./tools/ci/generate_ipa_pipeline.sh $env
+        ./tools/ci/generate_cdn_pipeline.sh $env
+      done
+  artifacts:
+    paths:
+      - apk-pipeline-live.yml
+      - apk-pipeline-sandbox.yml
+      - apk-pipeline-dev.yml
+      - ipa-pipeline-live.yml
+      - ipa-pipeline-sandbox.yml
+      - ipa-pipeline-dev.yml
+      - cdn-pipeline-live.yml
+      - cdn-pipeline-sandbox.yml
+      - cdn-pipeline-dev.yml
+    expire_in: 1h
+  rules:
+    - if: '$TRIGGER_SOURCE != "cli"'
+      when: always
+
+.trigger-template:
+  variables:
+    PARENT_PIPELINE_ID: $CI_PIPELINE_ID
+  needs:
+    - job: generate_pipelines
+      artifacts: true
+  allow_failure: true
+  when: manual
+  rules:
+    - if: '$TRIGGER_SOURCE != "cli"'
+      when: manual
+
+apk_live:
+  extends: .trigger-template
+  stage: live
+  trigger:
+    include:
+      - artifact: apk-pipeline-live.yml
+        job: generate_pipelines
+
+ipa_live:
+  extends: .trigger-template
+  stage: live
+  trigger:
+    include:
+      - artifact: ipa-pipeline-live.yml
+        job: generate_pipelines
+
+cdn_live:
+  extends: .trigger-template
+  stage: live
+  trigger:
+    include:
+      - artifact: cdn-pipeline-live.yml
+        job: generate_pipelines
+
+apk_sandbox:
+  extends: .trigger-template
+  stage: sandbox
+  trigger:
+    include:
+      - artifact: apk-pipeline-sandbox.yml
+        job: generate_pipelines
+
+ipa_sandbox:
+  extends: .trigger-template
+  stage: sandbox
+  trigger:
+    include:
+      - artifact: ipa-pipeline-sandbox.yml
+        job: generate_pipelines
+
+cdn_sandbox:
+  extends: .trigger-template
+  stage: sandbox
+  trigger:
+    include:
+      - artifact: cdn-pipeline-sandbox.yml
+        job: generate_pipelines
+
+apk_dev:
+  extends: .trigger-template
+  stage: dev
+  trigger:
+    include:
+      - artifact: apk-pipeline-dev.yml
+        job: generate_pipelines
+
+ipa_dev:
+  extends: .trigger-template
+  stage: dev
+  trigger:
+    include:
+      - artifact: ipa-pipeline-dev.yml
+        job: generate_pipelines
+
+cdn_dev:
+  extends: .trigger-template
+  stage: dev
+  trigger:
+    include:
+      - artifact: cdn-pipeline-dev.yml
+        job: generate_pipelines
+
+# ==========================================
+# WORKFLOW MỚI: CLI API Trigger
+# ==========================================
+
+.build-template:
+  stage: build
+  before_script:
+    - |
+      # Thông báo khi job bắt đầu
+      . ./tools/ci/notification_template.sh start $BUILD_FOLDER_CLI $ENVIRONMENT
+  after_script:
+    - |
+      # Thông báo khi job kết thúc
+      . ./tools/ci/notification_template.sh after $BUILD_FOLDER_CLI $ENVIRONMENT
+  when: manual
+  allow_failure: true
+  rules:
+    - if: '$TRIGGER_SOURCE == "cli" && $BUILD_FOLDER_CLI != ""'
+      when: always
+
+apk-build:
+  extends: .build-template
+  image:
+    name: zcr-pub.zingplay.com/zps-user/zunner:zunner_test
+    pull_policy: always
+  script: |
+    chmod +x ./tools/ci/set_server_env.sh
+    ./tools/ci/set_server_env.sh $ENVIRONMENT $BUILD_FOLDER_CLI android
+    zunner build-godot -cf $BUILD_FOLDER_CLI/android
+  tags:
+    - shared
+  rules:
+    - if: '$TRIGGER_SOURCE == "cli" && $BUILD_TYPE == "apk" && $BUILD_FOLDER_CLI != ""'
+      when: always
+
+ipa-build:
+  extends: .build-template
+  image:
+    name: zcr-pub.zingplay.com/zps-user/zunner:zunner_test
+    pull_policy: always
+  script: |
+    chmod +x ./tools/ci/set_server_env.sh
+    ./tools/ci/set_server_env.sh $ENVIRONMENT $BUILD_FOLDER_CLI ios
+    zunner build-godot -p ios -cf $BUILD_FOLDER_CLI/ios
+  tags:
+    - cocos_lib # macOS runner whose zunner has build-godot (like the m3 Godot client; zunner_ios only builds Cocos)
+  rules:
+    - if: '$TRIGGER_SOURCE == "cli" && $BUILD_TYPE == "ipa" && $BUILD_FOLDER_CLI != ""'
+      when: always
+
+cdn-build:
+  extends: .build-template
+  image:
+    name: zcr-pub.zingplay.com/zps-user/zunner:zunner_test
+    pull_policy: always
+  script: |
+    chmod +x ./tools/ci/set_server_env.sh
+    ./tools/ci/set_server_env.sh $ENVIRONMENT $BUILD_FOLDER_CLI $BUILD_OS
+    # BUILD_OS defaults to android: an iOS CDN needs BUILD_OS=ios (else the Android pack goes to the Android URL)
+    echo "=== CDN pack: $BUILD_FOLDER_CLI/$BUILD_OS -> $(grep -o '"remote": *"[^"]*"' .build/$BUILD_FOLDER_CLI/$BUILD_OS/cdn.json) ($(grep -o '"preset": *"[^"]*"' .build/$BUILD_FOLDER_CLI/$BUILD_OS/cdn.json)) ==="
+    zunner pack-godot -cf $BUILD_FOLDER_CLI/$BUILD_OS
+  tags:
+    - shared
+  rules:
+    - if: '$TRIGGER_SOURCE == "cli" && $BUILD_TYPE == "cdn" && $BUILD_FOLDER_CLI != ""'
+      when: always

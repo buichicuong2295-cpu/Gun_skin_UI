@@ -1,7 +1,7 @@
 ## GuiShopPack — ported from src/game/shop/ui/GuiShopPack.js (VN market; built in code like the JS)
 ## One pack of a shop tab: the pack picture, the amount (gold / gems with the bonus), the price button, the event
-## tokens the payment gives (ribbon), the channel-of-the-day tag, the ZaloPay discount, the offer icon. Tap = pay
-## on the tab's channel (ATM / VISA / VietQR pages, SMS carrier, Zing card form, ZaloPay confirm, mobile money).
+## tokens the payment gives (ribbon), the channel-of-the-day tag, the ZLP discount, the offer icon. Tap = pay
+## on the tab's channel (ATM / VISA / VietQR pages, SMS carrier, Zing card form, ZLP confirm, mobile money).
 ## The Control is the button (size = btn_payment_01.png); `node` sits at its centre and holds the content
 ## (JS positions are y-up from that centre).
 ## TODO(GĐ4): the VIP pack look (SHOP_VIP) and the piggy bank pack look (SHOP_FISHY_BANK: hammer / bonus icons).
@@ -11,6 +11,13 @@ extends Control
 const BTN_FILE := {NORMAL = "btn_payment_01.png", OFFER = "btn_payment_03.png", PASS = "btn_payment_02.png"}
 const ZOOM_SCALE := -0.05
 const CHANNEL := ShopConstant.CHANNEL
+
+## OFFER_CONSTANT.OFFER_COUPON.TEXT_COLOR / TEXT_OUTLINE_COLOR (the amount with the coupon bonus)
+const COUPON_TEXT_COLOR := Color("#12ff00")
+const COUPON_TEXT_OUTLINE_COLOR := Color("#11340e")
+## Event15Utils.GIFT_BUNDLE_MARKER_ID / GIFT_BUNDLE_ICON_INNER_SCALE
+const GIFT_BUNDLE_MARKER_ID := {OFFER_1ST = -9001, EVENT25_MILESTONE = -9002}
+const GIFT_BUNDLE_ICON_INNER_SCALE := 1.0
 
 var _tab = null  # GuiShopTab
 var _packInfo: PaymentPackageInfo = null
@@ -28,6 +35,7 @@ var _tokens: Array = []
 var _offer: Offer = null
 var _offerIcon: Node = null
 var _discountPrice: float = 0
+var _isCouponBoosted := false
 
 var btn: TextureButton
 var node: Control
@@ -190,7 +198,7 @@ func _initUIWithPackInfo(info: PaymentPackageInfo) -> void:
 
 func syncState() -> void:
 	_checkChannelDay()
-	_checkZalopayPromotion()
+	_checkZLPPromotion()
 
 
 ## the best event-token channel of the day: "x<rate>" tag on the ribbon
@@ -215,24 +223,24 @@ func _checkChannelDay() -> void:
 		channelDayIcon = null
 
 
-## the ZaloPay first-pay / repay discount of this price (level 50+ or reborn)
-func _checkZalopayPromotion() -> void:
+## the ZLP first-pay / repay discount of this price (level 50+ or reborn)
+func _checkZLPPromotion() -> void:
 	var me := LobbyModule.getInstance().getMyUserInfo()
 	if int(me.get("level", 0)) < 50 and int(me.get("levelReborn", 0)) < 1:
 		return
-	if channel != CHANNEL.ZALOPAY or not SystemModule.isOn("USE_EVENT_ZALOPAY"):
+	if channel != CHANNEL.ZLP or not SystemModule.isOn("USE_EVENT_ZALOPAY"):
 		return
 	var sm := ShopModule.getInstance()
-	var first: Array = sm.getZaloPayPromoFirstPay()
-	var repay: Array = sm.getZaloPayPromoRePay()
+	var first: Array = sm.getZLPPromoFirstPay()
+	var repay: Array = sm.getZLPPromoRePay()
 	if first.size() > 0:
 		for d in first:
 			if packInfo.price == float(d["price"]):
-				_addDiscount("zalopay_sale_90.png", d["price"], d["discount"])
+				_addDiscount("zlp_sale_90.png", d["price"], d["discount"])
 	elif repay.size() > 0:
 		for d in repay:
 			if packInfo.price == float(d["price"]):
-				_addDiscount("zalopay_sale_50.png", d["price"], d["discount"])
+				_addDiscount("zlp_sale_50.png", d["price"], d["discount"])
 
 
 func _addDiscount(filename: String, _oldPrice: float, discountPrice: float) -> void:
@@ -277,15 +285,24 @@ func _addEventsToken() -> void:
 		if is_instance_valid(t):
 			t.queue_free()
 	_tokens = []
-	var tokens: Array = Event15Popup.getListTokenEvent(price)
+	var tokens: Array = _getListTokenEvent(price, _packInfo.channel if _packInfo else -1)
 	var rate := ShopModuleData.getInstance().getTokenRate(_packInfo.channel)
+	var ignoreIds := [ItemConstants.ITEM_ID.MEMBER_SHIP_TOKEN, GIFT_BUNDLE_MARKER_ID.OFFER_1ST, GIFT_BUNDLE_MARKER_ID.EVENT25_MILESTONE]
 	for tk in tokens:
 		var id := int(tk.get("id", 0))
-		if id <= 0:
+		var icon = tk.get("icon")
+		if id <= 0 and icon == null:
 			continue
 		var item := ItemCell.create()
-		item.setID(id)
-		item.setAmount(float(tk.get("amount", 0)) if id == ItemConstants.ITEM_ID.MEMBER_SHIP_TOKEN else floorf(float(tk.get("amount", 0)) * rate))
+		# the setIcon scale is the INNER scale of the item image, times the item's own 0.75 below: a real item has an
+		# inner scale of 1, so a bundle marker uses 1 too (Event15Utils.GIFT_BUNDLE_ICON_INNER_SCALE)
+		var iconScale := GIFT_BUNDLE_ICON_INNER_SCALE if isGiftBundleMarker(id) else 0.85
+		if icon != null:
+			item.setIcon(str(icon), iconScale, int(tk.get("extraId", 0)))
+		else:
+			item.setID(id)
+		attachBundleOverlayIcon(item, tk)
+		item.setAmount(float(tk.get("amount", 0)) if ignoreIds.has(id) else floorf(float(tk.get("amount", 0)) * rate))
 		item.scale = Vector2.ONE * 0.75
 		item.setItemTouched(false)
 		_tokens.append(item)
@@ -310,27 +327,33 @@ func onTouchEndEvent() -> void:
 			var zing = sm.getPannelZing()
 			if zing:
 				zing.focus()
-		CHANNEL.ZALOPAY:
-			showPopupConfirmZaloPay()
+		CHANNEL.ZLP:
+			showPopupConfirmZLP()
 		CHANNEL.CREDIT:
 			sm.showGuiCC(price, CHANNEL.CREDIT)
 		CHANNEL.BANK_TRANSFER:
 			sm.cmdSendVietQRBuyInfo(type, price)
 		CHANNEL.MOBILE_MONEY:
 			ShopMobileMoneyLayer.show_(price)
+		CHANNEL.IAP_GOOGLE, CHANNEL.IAP_APPLE:
+			# non-live cheat pay: the server fakes the IAP purchase ("iappay;<product key>;<shop type>")
+			if CheatModule.getInstance().getCheatPay():
+				CheatModule.getInstance().sendCheatBuy(d.packId2ProductKey(_packInfo.idIAP), type)
+			elif channel == CHANNEL.IAP_GOOGLE:
+				PopupManager.showPopupUnavailable()  # TODO(GĐ4): IAP
 		_:
 			PopupManager.showPopupUnavailable()  # TODO(GĐ4): IAP / other markets
 
 
-## "pay <price> for <gold / gems> with ZaloPay?" (above the min price), then the ZaloPay link
-func showPopupConfirmZaloPay() -> void:
+## "pay <price> for <gold / gems> with ZLP?" (above the min price), then the ZLP link
+func showPopupConfirmZLP() -> void:
 	var p := price - _discountPrice if _discountPrice > 0 else price
 	var message := Localization.text("txt_zlp_confirm_payment").replace("@price@", MeowUtils.formatNumber(p, 9, true)) \
 		.replace("@currency@", Localization.text("PAYMENT_CURRENCY_CODE_VN")) \
 		.replace("@shopType@", Localization.text(ShopConstant.getShopTypeResource(type)))
 	ShopModule.getInstance().showPopupConfirmZLP(message, ShopConstant.getPackIconByType(type, index), func():
-		ShopModule.getInstance()._isHaveZaloPay = false
-		PaymentQuickPayAPI.payZaloPay(_packInfo, type), price)
+		ShopModule.getInstance()._isHaveZLP = false
+		PaymentQuickPayAPI.payZLP(_packInfo, type), price)
 
 
 ## setBonus(bonus %): the struck old amount + the amount with the bonus (+ the VIP payment bonus)
@@ -356,6 +379,82 @@ func setBonusState(b: float) -> void:
 	_place(labelBonusAmount, Vector2(0, h * 0.295))
 	if redLine.size.x > 0:
 		redLine.scale.x = labelBonusAmount.size.x / redLine.size.x
+	_syncCouponAmount()
+
+
+## a pack with an offer -> paying uses the offer coupon, the server adds round(amount * percent / 100)
+## (PaymentWrapper.checkOfferCoupon): add it to the amount shown, green like the offer popup
+func _syncCouponAmount() -> void:
+	var couponPercent := _getActiveCouponPercent() if hasOffer() else 0.0
+	var couponAmount := roundf(amount * couponPercent / 100.0)
+	if couponAmount <= 0 and not _isCouponBoosted:
+		return
+	_isCouponBoosted = couponAmount > 0
+	var value := floorf(amount + amount * bonus * 0.01) + couponAmount
+	labelAmount.setString(MeowUtils.formatNumber(value, 4, true))
+	if _isCouponBoosted:
+		labelAmount.setColor(COUPON_TEXT_COLOR)
+		labelAmount.enableOutline(COUPON_TEXT_OUTLINE_COLOR, 4)
+	else:
+		labelAmount.setColor(Color("#FFFA6E"))
+		labelAmount.enableOutline(Color("#781d1d"), 6)
+	var maxW := btn.size.x - 20
+	labelAmount.scale = Vector2.ONE
+	var w := labelAmount.getWidth()
+	if w > maxW:
+		labelAmount.scale = Vector2.ONE * (maxW / w)
+
+
+## OfferManager.getActiveCouponPercent (when ported)
+static func _getActiveCouponPercent() -> float:
+	var om = OfferManager.getInstance()
+	if om and om.has_method(&"getActiveCouponPercent"):
+		return float(om.call(&"getActiveCouponPercent"))
+	return 0.0
+
+
+## Event15Utils.getListTokenEvent(price, channel) (the channel argument once the event15 port takes it)
+static func _getListTokenEvent(p: float, ch: int) -> Array:
+	var f: Callable = Event15Popup.getListTokenEvent
+	if f.get_argument_count() >= 2:
+		return f.call(p, ch)
+	return f.call(p)
+
+
+## Event15Utils.isGiftBundleMarker
+static func isGiftBundleMarker(id: int) -> bool:
+	return id == GIFT_BUNDLE_MARKER_ID.OFFER_1ST or id == GIFT_BUNDLE_MARKER_ID.EVENT25_MILESTONE
+
+
+## Event15Utils.attachBundleOverlayIcon(cell, token): the channel logo (token overlayIcon, only the OFFER_1ST token)
+## over the cell's plate: 46% of its width, centre at 34% of its height from the top
+static func attachBundleOverlayIcon(cell: ItemCell, token) -> void:
+	if cell == null or token == null:
+		return
+	var overlayFile := ""
+	if token is String:
+		overlayFile = token
+	elif token is Dictionary:
+		overlayFile = str(token.get("overlayIcon", ""))
+	if overlayFile == "":
+		return
+	var imgItem := cell.getImgItem()
+	var tex := ResMgr.getFrame(overlayFile)
+	if imgItem == null or tex == null:
+		return
+	var overlay := imgItem.get_node_or_null("_bundleOverlayIcon") as TextureRect
+	if overlay == null:
+		overlay = TextureRect.new()
+		overlay.name = "_bundleOverlayIcon"
+		overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		overlay.z_index = 10
+		imgItem.add_child(overlay)
+	overlay.texture = tex
+	overlay.size = tex.get_size()
+	overlay.pivot_offset = overlay.size * 0.5
+	var plate := imgItem.size
+	overlay.scale = Vector2.ONE * (plate.x * 0.46 / overlay.size.x) if overlay.size.x > 0 else Vector2.ONE
+	overlay.position = Vector2(plate.x * 0.5, plate.y * 0.34) - overlay.size * 0.5
 
 
 func resetBonus() -> void:
@@ -391,7 +490,7 @@ func setOfferIcon(offerID: int) -> void:
 			_offerIcon.setOfferLayerParent(ShopModule.getInstance().getShopLayer())
 
 
-## setOffer(offer): the offer's icon, the offer look; a ZaloPay repay offer's discount on the price
+## setOffer(offer): the offer's icon, the offer look; a ZLP repay offer's discount on the price
 func setOffer(offer: Offer) -> void:
 	if ShopConstant.checkNoOfferShopType(type):
 		return
@@ -403,12 +502,14 @@ func setOffer(offer: Offer) -> void:
 	setBtnFile(BTN_FILE.OFFER)
 	if offer.getGroup() == OfferConstant.GROUP.ZALO_PAY and offer.getDiscount() > 0:
 		_addDiscount("", _packInfo.price, floorf(_packInfo.price * offer.getDiscount() * 0.01))
+	_syncCouponAmount()
 
 
 func removeOffer() -> void:
 	_offer = null
 	removeOfferIcon()
 	setBonus(0)
+	_syncCouponAmount()
 	if not ShopConstant.checkNoOfferShopType(type):
 		setBtnFile(BTN_FILE.NORMAL)
 

@@ -1,30 +1,48 @@
-[gd_scene load_steps=20 format=3]
+[gd_scene load_steps=21 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event13-0/event13_milestone_inprogress.png.tres" id="918"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/quest/event13_icon_catch_boss.png.tres" id="919"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event13-0/event13_bg_progress.png.tres" id="920"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event13-0/event13_progress_inprogress.png.tres" id="921"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event13-0/event13_progress_full.png.tres" id="922"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event13-0/event13_gift_gold.png.tres" id="923"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event13-0/event13_gift_token.png.tres" id="924"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event13-0/event13_cover_tab.png.tres" id="925"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/received.png.tres" id="926"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event23-0/event13_milestone_inprogress.png.tres" id="1161"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/quest/event13_icon_catch_boss.png.tres" id="1162"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event23-0/event13_bg_progress.png.tres" id="1163"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event23-0/event13_progress_inprogress.png.tres" id="1164"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event23-0/event13_progress_full.png.tres" id="1165"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event23-0/event13_gift_gold.png.tres" id="1166"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event23-0/event13_gift_token.png.tres" id="1167"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event23-0/event13_cover_tab.png.tres" id="1168"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/received.png.tres" id="1169"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1"]
-texture = ExtResource("918")
+texture = ExtResource("1161")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2"]
-texture = ExtResource("918")
+texture = ExtResource("1161")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
-texture = ExtResource("918")
+texture = ExtResource("1161")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
-texture = ExtResource("918")
+texture = ExtResource("1161")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
-[sub_resource type="LabelSettings" id="LabelSettings_5"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_6"]
 font = ExtResource("2")
 font_size = 20
 outline_size = 1
@@ -33,12 +51,12 @@ shadow_size = 1
 shadow_color = Color(0, 0, 0, 1)
 shadow_offset = Vector2(0.0, 1.0)
 
-[sub_resource type="LabelSettings" id="LabelSettings_6"]
+[sub_resource type="LabelSettings" id="LabelSettings_7"]
 font = ExtResource("9")
 font_size = 20
 font_color = Color(0.18431, 0.18824, 0.36471, 1)
 
-[sub_resource type="LabelSettings" id="LabelSettings_7"]
+[sub_resource type="LabelSettings" id="LabelSettings_8"]
 font = ExtResource("9")
 font_size = 22
 outline_size = 1
@@ -47,7 +65,7 @@ shadow_size = 1
 shadow_color = Color(0, 0, 0, 1)
 shadow_offset = Vector2(0.0, 1.0)
 
-[sub_resource type="LabelSettings" id="LabelSettings_8"]
+[sub_resource type="LabelSettings" id="LabelSettings_9"]
 font = ExtResource("9")
 font_size = 22
 outline_size = 1
@@ -61,6 +79,8 @@ shadow_offset = Vector2(0.0, 1.0)
 offset_right = 0
 
 offset_bottom = 0
+
+mouse_filter = 2
 
 [node name="_btnMilestone" type="Button" parent="."]
 anchor_left = 0
@@ -76,6 +96,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_1")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_2")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_3")
 theme_override_styles/hover = SubResource("StyleBoxTexture_4")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_5")
 mouse_filter = 0
 
 [node name="_imgIcon" type="TextureRect" parent="_btnMilestone"]
@@ -88,7 +109,7 @@ offset_right = 94.012
 offset_top = -96.2824
 offset_bottom = -18.2824
 pivot_offset = Vector2(39.0, 39.0)
-texture = ExtResource("919")
+texture = ExtResource("1162")
 expand_mode = 1
 mouse_filter = 2
 
@@ -102,7 +123,11 @@ offset_right = 327.226
 offset_top = -37.03
 offset_bottom = -7.03
 pivot_offset = Vector2(109.5, 15.0)
-texture = ExtResource("920")
+texture = ExtResource("1163")
+patch_margin_left = 50
+patch_margin_right = 24
+patch_margin_top = 4
+patch_margin_bottom = 6
 mouse_filter = 2
 
 [node name="_progressBar" type="TextureProgressBar" parent="_btnMilestone/_imgProgress"]
@@ -115,7 +140,7 @@ offset_right = 109.5
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(109.5, 15.0)
-texture_progress = ExtResource("921")
+texture_progress = ExtResource("1164")
 min_value = 0
 max_value = 100
 value = 0.0
@@ -132,7 +157,11 @@ offset_right = 109.5
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(109.5, 15.0)
-texture = ExtResource("922")
+texture = ExtResource("1165")
+patch_margin_left = 26
+patch_margin_right = 44
+patch_margin_top = 6
+patch_margin_bottom = 6
 mouse_filter = 2
 
 [node name="_txtProgress" type="Label" parent="_btnMilestone/_imgProgress"]
@@ -150,7 +179,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_5")
+label_settings = SubResource("LabelSettings_6")
 mouse_filter = 2
 
 [node name="_txtDescription" type="Label" parent="_btnMilestone"]
@@ -167,7 +196,7 @@ clip_text = true
 autowrap_mode = 3
 grow_horizontal = 1
 grow_vertical = 1
-label_settings = SubResource("LabelSettings_6")
+label_settings = SubResource("LabelSettings_7")
 mouse_filter = 2
 
 [node name="_imgGiftGold" type="TextureRect" parent="_btnMilestone"]
@@ -180,7 +209,7 @@ offset_right = 38.5
 offset_top = -38.5
 offset_bottom = 38.5
 pivot_offset = Vector2(38.5, 38.5)
-texture = ExtResource("923")
+texture = ExtResource("1166")
 expand_mode = 1
 mouse_filter = 2
 
@@ -197,7 +226,7 @@ pivot_offset = Vector2(53.0, 33.0)
 text = "8.000"
 grow_horizontal = 0
 grow_vertical = 0
-label_settings = SubResource("LabelSettings_7")
+label_settings = SubResource("LabelSettings_8")
 mouse_filter = 2
 
 [node name="_imgGiftToken" type="TextureRect" parent="_btnMilestone"]
@@ -210,7 +239,7 @@ offset_right = 38.5
 offset_top = -38.5
 offset_bottom = 38.5
 pivot_offset = Vector2(38.5, 38.5)
-texture = ExtResource("924")
+texture = ExtResource("1167")
 expand_mode = 1
 mouse_filter = 2
 
@@ -227,7 +256,7 @@ pivot_offset = Vector2(23.0, 33.0)
 text = "10"
 grow_horizontal = 0
 grow_vertical = 0
-label_settings = SubResource("LabelSettings_8")
+label_settings = SubResource("LabelSettings_9")
 mouse_filter = 2
 
 [node name="_imgCover" type="NinePatchRect" parent="_btnMilestone"]
@@ -240,7 +269,11 @@ offset_right = 261.5
 offset_top = -57
 offset_bottom = 57
 pivot_offset = Vector2(261.5, 57.0)
-texture = ExtResource("925")
+texture = ExtResource("1168")
+patch_margin_left = 13
+patch_margin_right = 13
+patch_margin_top = 12
+patch_margin_bottom = 12
 mouse_filter = 2
 
 [node name="_imgReceived" type="TextureRect" parent="_btnMilestone"]
@@ -253,7 +286,7 @@ offset_right = 479.5
 offset_top = -87.5001
 offset_bottom = -28.5001
 pivot_offset = Vector2(49.5, 29.5)
-texture = ExtResource("926")
+texture = ExtResource("1169")
 expand_mode = 1
 modulate = Color(0.67451, 0.062745, 0.062745, 1)
 mouse_filter = 2

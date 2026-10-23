@@ -13,6 +13,17 @@ var _expiredTime := 0.0
 var _txtNote: CustomRichText = null
 var _tick := 0.0
 var _hintDelegate: ItemHintDelegate = null
+## basket mode: the basket limit line (HtmlText in _nodeBasketLimit), the original x of the 2 buttons kept when
+## the guide button hides
+var _nodeBasketLimit: Control = null
+var _txtBasketLimit: HtmlText = null
+var _btnPayOriginX = null
+var _btnPlayNowOriginX = null
+
+## the basket limit line (basket mode); its position is set per theme in the layout (_nodeBasketLimit)
+const BASKET_TEXT_FONT_SIZE := 20  # the preview text _txtBasketLimit in the csd
+const BASKET_COUNT_COLOR := "#FFFF00"
+const BASKET_ICON_SCALE := 0.3
 
 
 static func showLayer() -> Event16Layer:
@@ -42,11 +53,17 @@ func _init() -> void:
 	_list = MapSagaInfoPopup._createScrollList(ui("_listViewMilestone"))
 	_list.separation = 0
 	_initActionButtons()
+	_initTextBasketLimit()
+	_initCheatBasket()
 	var note: Label = ui("_txtRemainToReceiveBestToken")
 	LabelStyle.setFontSize(note, 22)
 	_txtNote = CustomRichText.createFromText(note)
 	if hasUi("_btnHelp"):
-		(ui("_btnHelp") as BaseButton).pressed.connect(_onBtnHelpClicked)
+		var help: Control = ui("_btnHelp")
+		if help is BaseButton:
+			(help as BaseButton).pressed.connect(_onBtnHelpClicked)
+		else:  # a touchable panel in some themes (black friday)
+			GameUtils.initPressableWidget(help, _onBtnHelpClicked)
 	_hintDelegate = ItemHintDelegate.new(self)
 	_list.item_clicked.connect(_onListItemClicked)
 
@@ -68,6 +85,7 @@ func _ready() -> void:
 	for e in [Event16NetworkHandler.EVENT16_FRUIT_DROP, Event16NetworkHandler.EVENT16_CHANGE_FRUIT]:
 		EventBus.addListenerToNode(self, e, func(_d = null): _syncFruitAmount())
 	EventBus.addListenerToNode(self, Event16Manager.EVENT16_SHOW_ITEM_TIP, _showItemTip)
+	EventBus.addListenerToNode(self, CustomEvent.EVENT16_BASKET_CHANGED, func(_d = null): _updateBasketMode())
 
 
 func _showItemTip(info: Dictionary) -> void:
@@ -120,6 +138,78 @@ func _initActionButtons() -> void:
 		TextUtils.fitTextWidth(r, (ui("_btnRate") as Control).size.x * 0.9)
 
 
+## cheat (non-live): a tap on the clock adds 1 basket today, back to 0 at the max. The server answers EVENT_16_INFO
+## -> onEvent16Info updates the data + dispatches EVENT16_BASKET_CHANGED
+func _initCheatBasket() -> void:
+	if GC.isLive() or not hasUi("_imgTimeBg"):
+		return
+	GameUtils.initPressableWidget(ui("_imgTimeBg"), func():
+		var data := Event16Data.getInstance()
+		if not data.isBasketMode():
+			return
+		var next := 0 if data.isBasketLimitReached() else data.getBasketToday() + 1
+		CheatModule.getInstance().sendCmd("E16BASKET;" + str(next)))
+
+
+## the basket limit line: _txtBasketLimit in the csd is a preview text (FrameEvent Fake, not there at run time),
+## an HtmlText takes its place in _nodeBasketLimit
+func _initTextBasketLimit() -> void:
+	if not hasUi("_nodeBasketLimit"):
+		return
+	_nodeBasketLimit = ui("_nodeBasketLimit")
+	if hasUi("_txtBasketLimit"):
+		(ui("_txtBasketLimit") as CanvasItem).visible = false
+	_txtBasketLimit = HtmlText.create(BASKET_TEXT_FONT_SIZE, HtmlText.Align.CENTER, HtmlText.Align.CENTER)
+	_txtBasketLimit.setDefaultOutline(Color("#000000"), 2)
+	_nodeBasketLimit.add_child(_txtBasketLimit)
+	_txtBasketLimit.resized.connect(func(): _txtBasketLimit.position = -_txtBasketLimit.size * 0.5)  # at (0, 0), centered
+	_nodeBasketLimit.visible = false
+
+
+static func _centerX(n: Control) -> float:
+	return n.position.x + n.size.x * n.scale.x * 0.5
+
+
+static func _setCenterX(n: Control, x: float) -> void:
+	n.position.x = x - n.size.x * n.scale.x * 0.5
+
+
+## basket mode: the guide (drop rates per gun) button hides, the baskets received today show
+func _updateBasketMode() -> void:
+	var data := Event16Data.getInstance()
+	var isBasketMode := data.isBasketMode()
+	var btnRate: Control = ui("_btnRate") if hasUi("_btnRate") else null
+	if btnRate:
+		btnRate.visible = not isBasketMode
+	# the original places (kept once the anchors are resolved in the tree), to move the 2 other buttons to the middle
+	# when the guide button hides
+	if btnRate and _btnPayOriginX == null and is_inside_tree() and hasUi("_btnPay") and hasUi("_btnPlayNow") 			and (btnRate.get_parent() as Control).size.x > 0:
+		_btnPayOriginX = _centerX(ui("_btnPay"))
+		_btnPlayNowOriginX = _centerX(ui("_btnPlayNow"))
+	if btnRate and _btnPayOriginX != null:
+		var btnPay: Control = ui("_btnPay")
+		var btnPlayNow: Control = ui("_btnPlayNow")
+		if isBasketMode:
+			var center: float = (_btnPayOriginX + _centerX(btnRate)) / 2.0
+			var halfGap: float = (_btnPlayNowOriginX - _btnPayOriginX) / 2.0
+			_setCenterX(btnPay, center - halfGap)
+			_setCenterX(btnPlayNow, center + halfGap)
+		else:
+			_setCenterX(btnPay, _btnPayOriginX)
+			_setCenterX(btnPlayNow, _btnPlayNowOriginX)
+	if _nodeBasketLimit == null:
+		return
+	var showLimit := isBasketMode and data.getBasketLimit() > 0
+	_nodeBasketLimit.visible = showLimit
+	if not showLimit:
+		return
+	var progress := "<font color=%s>%d/%d</font>" % [BASKET_COUNT_COLOR, data.getBasketToday(), data.getBasketLimit()]
+	var icon := "<img src=\"#%s\" scale=%s/>" % [ItemUtils.getItemImage(ItemConstants.ITEM_ID.EVENT16_FRUIT_BASKET),
+		str(BASKET_ICON_SCALE)]
+	_txtBasketLimit.setString(Localization.text("txt_event16_basket_limit").replace("{limitProgress}", progress)
+		.replace("{icon}", icon))
+
+
 ## txt_event16_note: "{num} more baskets to the rarest fruit"
 func updateTextGacha() -> void:
 	if _txtNote == null:
@@ -155,6 +245,7 @@ func _syncData() -> void:
 		_list.add_item(_wrap(mw))
 		_milestoneWidgets.append(mw)
 	updateTextGacha()
+	_updateBasketMode()
 	_updateTime()
 
 
@@ -175,6 +266,7 @@ func show_popup() -> void:
 	super()
 	EventBus.dispatchCustomEvent(Event16Manager.EVENT16_OPEN_LAYER)
 	updateTextGacha()
+	_updateBasketMode()
 	var data := Event16Data.getInstance()
 	if data.getJustReceivedFruit() or data.getFirstTimeOpenLayer():
 		data.setJustReceivedFruit(false)

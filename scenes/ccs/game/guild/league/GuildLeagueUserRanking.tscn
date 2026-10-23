@@ -1,13 +1,13 @@
-[gd_scene load_steps=20 format=3]
+[gd_scene load_steps=21 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_exit_red.png.tres" id="174"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/dynamic-update/guild_bgr_2.png" id="1276"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/guild_board_5.png.tres" id="1277"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_rank_up_1.png.tres" id="2027"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/guild_frame_info_1.png.tres" id="2080"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/guild_medal_2.png.tres" id="2081"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/guild_badge_5.png.tres" id="2086"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/dynamic-update/guild_bgr_2.png" id="1113"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/guild_board_5.png.tres" id="1114"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_rank_up_1.png.tres" id="2022"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/guild_frame_info_1.png.tres" id="2075"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/guild_medal_2.png.tres" id="2076"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/guild_badge_5.png.tres" id="2081"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
 font = ExtResource("9")
@@ -79,6 +79,8 @@ texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_12"]
+
 [node name="Layer" type="Control"]
 offset_right = 640
 offset_bottom = 1136
@@ -94,7 +96,7 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(320.0, 568.0)
-texture = ExtResource("1276")
+texture = ExtResource("1113")
 patch_margin_left = 275
 patch_margin_right = 314
 patch_margin_top = 303
@@ -111,7 +113,7 @@ offset_right = 0
 offset_top = -0
 offset_bottom = 227.88
 pivot_offset = Vector2(320.0, 0.0)
-texture = ExtResource("1277")
+texture = ExtResource("1114")
 expand_mode = 1
 mouse_filter = 2
 
@@ -125,7 +127,7 @@ offset_right = 47
 offset_top = -37
 offset_bottom = 37
 pivot_offset = Vector2(47.0, 37.0)
-texture = ExtResource("2086")
+texture = ExtResource("2081")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(1.35, 1.35)
@@ -194,7 +196,7 @@ offset_right = 190.5
 offset_top = -25
 offset_bottom = 25
 pivot_offset = Vector2(190.5, 25.0)
-texture = ExtResource("2080")
+texture = ExtResource("2075")
 expand_mode = 1
 mouse_filter = 2
 
@@ -208,7 +210,7 @@ offset_right = 81.0273
 offset_top = -86.4173
 offset_bottom = 36.5827
 pivot_offset = Vector2(62.5, 61.5)
-texture = ExtResource("2081")
+texture = ExtResource("2076")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.5, 0.5)
@@ -259,7 +261,7 @@ offset_right = 338.124
 offset_top = -44.9815
 offset_bottom = -4.9815
 pivot_offset = Vector2(17.0, 20.0)
-texture = ExtResource("2027")
+texture = ExtResource("2022")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(1.2, 1.2)
@@ -311,4 +313,5 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_8")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_9")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_10")
 theme_override_styles/hover = SubResource("StyleBoxTexture_11")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_12")
 mouse_filter = 0

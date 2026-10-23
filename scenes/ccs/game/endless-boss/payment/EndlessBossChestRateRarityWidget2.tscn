@@ -1,13 +1,13 @@
 [gd_scene load_steps=5 format=3]
 
-[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="21"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-payment/chest-rate/slot_name_2_1.png.tres" id="157"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-payment/chest-rate/slot_name_2_1.png.tres" id="640"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_2"]
-font = ExtResource("21")
+font = ExtResource("9")
 font_size = 30
 font_color = Color(0.93725, 0.93725, 0.93725, 1)
 outline_size = 9
@@ -18,6 +18,8 @@ outline_color = Color(0.28627, 0.28627, 0.28627, 1)
 offset_right = 0
 
 offset_bottom = 0
+
+mouse_filter = 2
 
 [node name="_root" type="Panel" parent="."]
 anchor_left = 0
@@ -42,7 +44,7 @@ offset_right = 275.5
 offset_top = -38.5
 offset_bottom = 38.5
 pivot_offset = Vector2(275.5, 38.5)
-texture = ExtResource("157")
+texture = ExtResource("640")
 expand_mode = 1
 mouse_filter = 2
 

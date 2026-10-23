@@ -16,7 +16,6 @@ var _dropdown: GuildLocationDropdown = null
 static func create() -> GuildLocationSelectWidget:
 	var w := GuildLocationSelectWidget.new()
 	w.syncAllChild(Ccs.GuildLocationSelectWidget)
-	GuildInfoUi.applyTextures(w, "GuildLocationSelectWidget")
 	w._dropdown = GuildLocationDropdown.adoptFrom(w.ui("_dropdown"))
 	GameUtils.initPressableWidget(w.ui("_layoutRoot"), w.onPressed)
 	w._initDropdown()

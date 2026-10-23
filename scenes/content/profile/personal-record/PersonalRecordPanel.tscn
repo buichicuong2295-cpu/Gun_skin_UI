@@ -1,9 +1,9 @@
 [gd_scene load_steps=9 format=3]
 
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/emoticon/emo_8.png.tres" id="2862"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/personal-record/button_album.png.tres" id="2863"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/emoticon/emo_8.png.tres" id="2876"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/personal-record/button_album.png.tres" id="2877"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
 font = ExtResource("9")
@@ -11,7 +11,7 @@ font_size = 45
 font_color = Color(0.19216, 0.43137, 0.75686, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_2"]
-font = ExtResource("9")
+font = ExtResource("2")
 font_size = 25
 font_color = Color(0.97647, 0.83922, 0.0039216, 1)
 outline_size = 6
@@ -31,6 +31,8 @@ font_size = 32
 offset_right = 0
 
 offset_bottom = 0
+
+mouse_filter = 2
 
 [node name="_nodeNoFeature" type="Control" parent="."]
 anchor_left = 0
@@ -54,7 +56,7 @@ offset_right = 75
 offset_top = -175
 offset_bottom = -25
 pivot_offset = Vector2(75.0, 75.0)
-texture = ExtResource("2862")
+texture = ExtResource("2876")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(1.5, 1.5)
@@ -133,7 +135,7 @@ offset_right = -86.269
 offset_top = 326.446
 offset_bottom = 405.738
 pivot_offset = Vector2(38.73125, 39.64615)
-texture = ExtResource("2863")
+texture = ExtResource("2877")
 expand_mode = 1
 mouse_filter = 2
 

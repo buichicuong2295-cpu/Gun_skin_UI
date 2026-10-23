@@ -20,7 +20,6 @@ var _nameWidth := 147.0  # the layout width of _txtMemberName
 static func create() -> GuildMemberMilestone:
 	var m := GuildMemberMilestone.new()
 	m.syncAllChild(LAYOUT)
-	GuildLobbyUtils.applyTextures(m, "GuildMemberMilestone")
 	m._init_()
 	GuildLobbyUtils.setContainer(m, m.ui("_pnl"))
 	return m

@@ -87,6 +87,18 @@ func _finishPhaseTransition() -> void:
 	_animIdle()
 
 
+## dying during a phase transition: the transition tween would call _finishPhaseTransition -> idle over the defeat
+func _runCaughtAction() -> void:
+	if _phaseTween:
+		_phaseTween.kill()
+		_phaseTween = null
+	_isTransitioningPhase = false
+	_applyPendingSkin()
+	if _spineSkill03Road:
+		_spineSkill03Road.visible = false
+	super()
+
+
 func canFire(curTimestamp: float) -> bool:
 	if _isTransitioningPhase or _isSkillActive():
 		return false

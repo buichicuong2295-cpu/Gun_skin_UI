@@ -1,8 +1,10 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=14 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_clock.png.tres" id="8"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/guild/quest/GuildQuestTypeIcon.tscn" id="2193"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/guild/quest/GuildQuestTypeIcon.tscn" id="2192"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-quest/quest_item_box_2.png.tres" id="2196"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-quest/quest_item_box.png.tres" id="2197"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -28,7 +30,7 @@ outline_size = 9
 outline_color = Color(0.18824, 0.41961, 0.18431, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7"]
-bg_color = Color(0.58824, 0.78431, 1, 0.4)
+bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_8"]
 font = ExtResource("9")
@@ -41,6 +43,8 @@ outline_color = Color(0, 0, 0, 1)
 offset_right = 0
 
 offset_bottom = 0
+
+mouse_filter = 2
 
 [node name="_root" type="Panel" parent="."]
 anchor_left = 0
@@ -65,11 +69,11 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(265.5, 72.5)
+texture = ExtResource("2196")
 patch_margin_left = 25
 patch_margin_right = 25
 patch_margin_top = 25
 patch_margin_bottom = 25
-self_modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
 
 [node name="_txtDescription" type="Label" parent="_root"]
@@ -89,6 +93,7 @@ grow_horizontal = 1
 grow_vertical = 1
 label_settings = SubResource("LabelSettings_2")
 mouse_filter = 2
+metadata/user_data = "EmptyString,fitMultipleLine"
 
 [node name="_layoutReward" type="Panel" parent="_root"]
 anchor_left = 0
@@ -102,6 +107,7 @@ offset_bottom = -7.8201
 pivot_offset = Vector2(410.3721, 30.0)
 theme_override_styles/panel = SubResource("StyleBoxFlat_3")
 mouse_filter = 2
+metadata/user_data = "flex:row|flex-end|center|gap:0"
 scale = Vector2(0.85, 0.85)
 
 [node name="_layoutAccept" type="Panel" parent="_root"]
@@ -127,11 +133,11 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(72.5, 70.0)
+texture = ExtResource("2197")
 patch_margin_left = 6
 patch_margin_right = 6
 patch_margin_top = 6
 patch_margin_bottom = 6
-self_modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
 
 [node name="_btnAccep" type="Panel" parent="_root/_layoutAccept"]
@@ -159,14 +165,16 @@ offset_bottom = 20.5
 pivot_offset = Vector2(42.0, 20.5)
 text = "txt_choose"
 metadata/localize_key = true
+metadata/ck_text = true
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_6")
 mouse_filter = 2
+metadata/user_data = "localize2"
 
-[node name="_questIcon" parent="_root" instance=ExtResource("2193")]
+[node name="_questIcon" parent="_root" instance=ExtResource("2192")]
 anchor_left = 0
 anchor_right = 0
 anchor_top = 0.483
@@ -190,6 +198,7 @@ pivot_offset = Vector2(47.6289, 17.345)
 theme_override_styles/panel = SubResource("StyleBoxFlat_7")
 mouse_filter = 0
 visible = false
+metadata/user_data = "IgnoreFill,flex:row|center|center|gap:5"
 
 [node name="_imgClock" type="TextureRect" parent="_root/_layoutTime"]
 anchor_left = 0
@@ -215,8 +224,11 @@ offset_right = 93.2491
 offset_top = -15
 offset_bottom = 15
 pivot_offset = Vector2(34.0, 15.0)
+metadata/ck_text = true
+metadata/ck_fit = "width:70"
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_8")
 mouse_filter = 2
+metadata/user_data = "EmptyString,fitTextWidth:70"

@@ -1,16 +1,16 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/ui_line_horizontal_blue.png.tres" id="2826"]
-[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="3455"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/ui_pannel_content.png.tres" id="3518"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/ui_line_horizontal_blue.png.tres" id="2839"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="3476"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/ui_pannel_content.png.tres" id="3539"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
-font = ExtResource("3455")
+font = ExtResource("3476")
 font_size = 30
 font_color = Color(0.17647, 0.28235, 0.4549, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_2"]
-font = ExtResource("3455")
+font = ExtResource("3476")
 font_size = 35
 outline_size = 6
 outline_color = Color(0, 0, 0, 1)
@@ -18,11 +18,15 @@ shadow_size = 1
 shadow_color = Color(0, 0, 0, 1)
 shadow_offset = Vector2(0.0, 3.0)
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3"]
+
 [node name="Node" type="Control"]
 
 offset_right = 0
 
 offset_bottom = 0
+
+mouse_filter = 2
 
 [node name="imagePanel" type="NinePatchRect" parent="."]
 anchor_left = 0
@@ -34,7 +38,11 @@ offset_right = 254.538
 offset_top = -238.915
 offset_bottom = 242.53
 pivot_offset = Vector2(253.45265, 240.7227)
-texture = ExtResource("3518")
+texture = ExtResource("3539")
+patch_margin_left = 196
+patch_margin_right = 196
+patch_margin_top = 59
+patch_margin_bottom = 59
 mouse_filter = 2
 
 [node name="imagePaymentChannel" type="NinePatchRect" parent="imagePanel"]
@@ -76,7 +84,7 @@ offset_right = 0
 offset_top = -2.5
 offset_bottom = 2.5
 pivot_offset = Vector2(228.1074, 2.5)
-texture = ExtResource("2826")
+texture = ExtResource("2839")
 expand_mode = 1
 mouse_filter = 2
 
@@ -108,6 +116,11 @@ offset_right = 93.5
 offset_top = -66.5
 offset_bottom = 66.5
 pivot_offset = Vector2(93.5, 66.5)
+theme_override_styles/normal = SubResource("StyleBoxEmpty_3")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_3")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_3")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_3")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_3")
 mouse_filter = 0
 
 [node name="btnMastercard" type="Button" parent="imagePanel"]
@@ -120,6 +133,11 @@ offset_right = 93.5
 offset_top = -66.5
 offset_bottom = 66.5
 pivot_offset = Vector2(93.5, 66.5)
+theme_override_styles/normal = SubResource("StyleBoxEmpty_3")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_3")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_3")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_3")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_3")
 mouse_filter = 0
 
 [node name="btnAmericaExpress" type="Button" parent="imagePanel"]
@@ -132,6 +150,11 @@ offset_right = 93.5
 offset_top = -66.5
 offset_bottom = 66.5
 pivot_offset = Vector2(93.5, 66.5)
+theme_override_styles/normal = SubResource("StyleBoxEmpty_3")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_3")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_3")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_3")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_3")
 mouse_filter = 0
 
 [node name="btnCarnet" type="Button" parent="imagePanel"]
@@ -144,4 +167,9 @@ offset_right = 90.9959
 offset_top = -63.996
 offset_bottom = 63.996
 pivot_offset = Vector2(90.99595, 63.99595)
+theme_override_styles/normal = SubResource("StyleBoxEmpty_3")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_3")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_3")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_3")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_3")
 mouse_filter = 0

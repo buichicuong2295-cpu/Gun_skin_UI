@@ -34,6 +34,7 @@ static func getInstance() -> RoomModule:
 ## FreemodeData.clearOnLogin
 func onDisconnect() -> void:
 	sessionCount = 0
+	clearFreeItemTrialRuntime()  # reset: _freeItemTrialSelectionEffect / freeItemTrial
 	FreemodeData.getInstance().clearOnLogin()
 
 
@@ -48,21 +49,32 @@ func onGameMessage(id: int, data: PackedByteArray) -> bool:
 		PacketId.INGAME_GUN_CHANGE:
 			var gc := RoomPackets.CmdReceiveIngameChangeGun.new(data)
 			if gc.getError() == 0:
+				if RoomScene.instance and RoomScene.instance.myGun:
+					clearAutoUseForGunTransition(gc.userId, getGunPowerByClientID(getGunClientID(gc.gunPower))
+						* getSuperModeValue(RoomScene.instance.myGun._superModeId))
 				callDelegates(&"onUserChangeGun", gc)
 				if gc.userId == myUserId:
 					EventBus.dispatchCustomEvent(CustomEvent.ON_GUN_CHANGED)
 			return true
 		PacketId.INGAME_JOIN_ZONE:
-			callDelegates(&"onJoinZone", RoomPackets.CmdReceiveIngameJoinZone.new(data))
+			var jz := RoomPackets.CmdReceiveIngameJoinZone.new(data)
+			callDelegates(&"onJoinZone", jz)
+			if jz.result == RETURN_CODE_SUCCESS and jz.newUser.has("userId"):  # update guild info
+				GuildManager.getInstance().getNetwork().sendGetUserFreemodeInfoRequest([jz.newUser["userId"]])
 			return true
 		PacketId.INGAME_LEAVE_ZONE:
 			var lz := RoomPackets.CmdReceiveIngameLeaveZone.new(data)
 			if lz.getError() == 0 and lz.type == lz.LEAVE_MSG_TO_ME:
 				clearFishSkin()
 				hideGuiChat()
+				if guiChat and is_instance_valid(guiChat):  # removeFromParent(true): hideGui took it out of the tree,
+					guiChat.queue_free()  # dropping the reference alone leaked the board (an orphan per room)
 				guiChat = null
 				if ignoreGuiSummary:
 					FreemodeData.getInstance().resetSessionData()
+				if GuildManager.getInstance().hasLeague():
+					GuildManager.getInstance().getNetwork().sendGetMyGuildLeagueInfo()
+				ProphecyManager.getInstance().notifyFreemodeSessionEnded()  # the Xin Xam offer auto popup
 			callDelegates(&"onLeaveZone", lz)
 			return true
 		PacketId.INGAME_GET_HORDES:
@@ -91,9 +103,10 @@ func onGameMessage(id: int, data: PackedByteArray) -> bool:
 				BotFreemodeManager.getInstance().onReceiveBotSendItemResponse(bs.botId, bs.itemId, bs.amount, bs.userMoney)
 			return true
 		ProtoCmd.INGAME_CHANGE_GUN:  # onIngameChangeGunPower: the server sets the gun + mode (power x mode value)
-			var cg := Proto.decode("ingame.ResponseChangeGun", InPacket.new(data).getFlatBuffer())
-			if RoomScene.instance:
-				RoomScene.instance.onUserChangeGunPower(int(cg.get("userId", 0)), int(cg.get("gunPower", 0)))
+			onIngameChangeGunPower(Proto.decode("ingame.ResponseChangeGun", InPacket.new(data).getFlatBuffer()))
+			return true
+		ProtoCmd.INGAME_FREE_ITEM_TRIAL:
+			onFreeItemTrialResponse(Proto.decode("ingame.ResponseFreeItemTrial", InPacket.new(data).getFlatBuffer()))
 			return true
 		PacketId.INGAME_KICK_ROOM_VIP:
 			var p := InPacket.new(data)
@@ -487,6 +500,8 @@ func cmdReceiveIngameZoneInfoNew(cmd: RoomPackets.CmdReceiveIngameZoneInfoNew) -
 	updateCurGunChannel(cmd.gunList)
 	listSuperMode = cmd.modeList
 	callDelegates(&"onZoneInfo", cmd)
+	if cmd.userIds.size() > 0:  # update guild info
+		GuildManager.getInstance().getNetwork().sendGetUserFreemodeInfoRequest(cmd.userIds)
 	var me := {}
 	for u in cmd.userList:
 		if u["userId"] == myUserId:
@@ -579,6 +594,25 @@ func sendLionBossInfoRequest() -> void:
 	sendPacketId(PacketId.LION_BOSS_INFO)
 
 
+# ──────────────────────── New tutorial ────────────────────────
+
+## sendNewbieBuffRequest(fishType): INGAME_BUFF_NEWBIE, the tutorial's quest fish dies at the next hit
+func sendNewbieBuffRequest(fishType: int) -> void:
+	var c := RoomPackets.NewbieBuffRequest.new()
+	c.fishType = fishType
+	sendPacket(c)
+
+
+## checkFishAlive(fishType): the tutorial waits for a fish that may already swim -> RoomScene.onFishAppear
+func checkFishAlive(fishType: int) -> void:
+	var room := RoomScene.instance
+	if room == null:
+		return
+	var fish := room.fishManager.getAliveFish(fishType)
+	if fish:
+		room.onFishAppear(fish)
+
+
 func sendNumBot(numBot: int) -> void:
 	var c := RoomPackets.NumBotRequest.new()
 	c.botNum = numBot
@@ -642,6 +676,8 @@ func doChangeGun(gun_id: int) -> bool:
 		showSuperModeChangeConfirmPopup(func(): gunIdWating = gun_id)
 		return false
 	_myCurrGunId = gun_id
+	if g:
+		clearAutoUseForGunTransition(myUserId, getGunPowerByClientID(gun_id) * getSuperModeValue(g._superModeId))
 	room.changeGun(gun_id)
 	if g == null:
 		return true
@@ -669,6 +705,15 @@ func cmdSendIngameChangeGun(gunId: int) -> void:
 	var cmd := RoomPackets.CmdSendIngameChangeGun.new()
 	cmd.gunId = gunId
 	sendPacket(cmd)
+
+
+## requestChangeToGunPower(gunPower): one INGAME_CHANGE_GUN request with the gun power x mode value (the reply is
+## onIngameChangeGunPower); leaving the free trial gun turns its auto use off first
+func requestChangeToGunPower(gunPower: int) -> void:
+	var room := RoomScene.instance
+	if room and room.myGun:
+		clearAutoUseForGunTransition(myUserId, gunPower)
+	sendProtobuf(ProtoCmd.INGAME_CHANGE_GUN, Proto.encode("ingame.RequestChangeGun", {"gunPower": gunPower}))
 
 
 func hideSelectGun() -> void:
@@ -758,8 +803,8 @@ func checkUnlockGun(newLevel: int) -> void:
 		var room := RoomScene.instance
 		if room and room.myGun:
 			guiUnlockGun = UnlockGunPopup.new()
+			guiUnlockGun.z_index = RoomScene.Z_POPUP  # addChild(guiUnlockGun, zOrderPopup): over the boards
 			room.add_child(guiUnlockGun)
-			guiUnlockGun.z_index = 100  # zOrderPopup
 			guiUnlockGun.setGunPowers(guns)
 			guiUnlockGun.show_(room.myGun)
 		updateNextGunPowerUnlock()
@@ -788,8 +833,8 @@ func popupUnlockGuns(gunPowers: Array) -> void:
 		guiUnlockGun.queue_free()
 	guiUnlockGun = UnlockGunPopup.new()
 	guiUnlockGun.name = "guiUnlockGun"
+	guiUnlockGun.z_index = RoomScene.layerZ(1)  # addChild(guiUnlockGun, 1)
 	room.add_child(guiUnlockGun)
-	guiUnlockGun.z_index = 1
 	guiUnlockGun.setGunPowers(gunPowers)
 	guiUnlockGun.show_(room.myGun)
 
@@ -1023,7 +1068,8 @@ func showGuiLevelUp(newLevel: int) -> void:
 	if room.myGun:
 		room.myGun.setLevel(newLevel)
 		pos = RoomUtil.convertPosForMyView(RoomUtil.getPosLevelUp(room.myGun._chair), room.myRotation)
-	guiLevelUp.showGui(room.imageBgr, pos, newLevel)
+	guiLevelUp.z_index = RoomScene.layerZ(0)  # GuiLevelUp.showGui: getCurrScreen().addChild(this, 0)
+	guiLevelUp.showGui(room, pos, newLevel)
 
 
 func hideGuiLevelUp() -> void:
@@ -1335,8 +1381,7 @@ func spawnMegalotFish() -> void:
 
 
 func checkAndRequestBossInfoInterval() -> void:
-	if JackpotInfo.now() - _lastTimeBossInfoRequested >= MEGALOT_BOSS_INFO_REQUEST_INTERVAL:
-		requestMegalotBossInfo()
+	requestMegalotBossInfo()
 
 
 func onMegalotBossStartResponse(_r: Dictionary) -> void:
@@ -1344,8 +1389,12 @@ func onMegalotBossStartResponse(_r: Dictionary) -> void:
 	requestMegalotBossInfo()
 
 
-## requestMegalotBossInfo: after 5 unanswered requests a boss without gold is gone on the server
+## requestMegalotBossInfo: at most one request per interval (every caller, 57ca58ec1f); after 5 unanswered
+## requests a boss without gold is gone on the server
 func requestMegalotBossInfo() -> void:
+	var now := JackpotInfo.now()
+	if now - _lastTimeBossInfoRequested < MEGALOT_BOSS_INFO_REQUEST_INTERVAL:
+		return
 	if _currentRequestInfoCount > MEGALOT_BOSS_MAX_REQUEST_CHECK_NULL:
 		var boss := getCurrentMegalotBoss()
 		if boss and boss.getTotalGold() <= 0:
@@ -1353,7 +1402,7 @@ func requestMegalotBossInfo() -> void:
 			return
 	_currentRequestInfoCount += 1
 	sendProtobuf(ProtoCmd.MEGALOTT_BOSS_INFO)
-	_lastTimeBossInfoRequested = JackpotInfo.now()
+	_lastTimeBossInfoRequested = now
 
 
 ## d[k] as a Dictionary ({} when missing or null)
@@ -1415,14 +1464,14 @@ func showGuiChat() -> void:
 	var room := RoomScene.instance
 	if room == null:
 		return
-	if guiChat == null:
+	if guiChat == null or not is_instance_valid(guiChat):  # (freed with a room left without LEAVE_ZONE)
 		guiChat = GuiChat.new()
 	guiChat.showGui(room)
 	room.isShowGuiChat = true
 
 
 func hideGuiChat() -> void:
-	if guiChat == null:
+	if guiChat == null or not is_instance_valid(guiChat):
 		return
 	guiChat.hideGui()
 
@@ -1794,3 +1843,179 @@ func cmdReceiveRoomVipKick(time: int) -> void:
 		popup.setExpireState(time)
 	if time > 0:
 		room.setLeaveTime(SystemModule.getInstance().serverTime2ClientTime(time))
+
+
+# ──────────────────────── Free item trial ────────────────────────
+# (feat/fix(free-item-trial), a4acbf3d70 .. 02334e38e1) The server offers a gun + free items after entering the room
+# (PENDING: FreeItemTrialChoicePopup), SELECT makes it ACTIVE until expireAt; the items of freeItemIds are free while
+# I hold the selected gun. The selected gun flies from the popup to my gun HUD and its item to the item bar; the
+# server gun change (INGAME_CHANGE_GUN) is held back until the gun icon lands (_freeItemTrialSelectionEffect).
+
+const FREE_ITEM_TRIAL_UPDATED := "FREE_ITEM_TRIAL_UPDATED"
+
+## the last ResponseFreeItemTrial (Dictionary, expireAt in client ms) or null; NONE / EXPIRED are cleared after the
+## FREE_ITEM_TRIAL_UPDATED dispatch
+var freeItemTrial = null
+## {optionIndex, gunPower, itemId, gunWorldPos, isAnimating, gunArrived, itemStarted, pendingGunResponse,
+## itemStartDelay} or null
+var _freeItemTrialSelectionEffect = null
+
+
+## Date.now()
+static func nowMs() -> float:
+	return Time.get_unix_time_from_system() * 1000.0
+
+
+## game.isMe(userId)
+func _isMe(userId: int) -> bool:
+	return userId == myUserId
+
+
+## onIngameChangeGunPower(response): held back while the selected trial gun still flies to the HUD
+func onIngameChangeGunPower(response: Dictionary) -> void:
+	if _shouldDeferFreeItemTrialGunChange(response):
+		_freeItemTrialSelectionEffect["pendingGunResponse"] = response
+		return
+	_applyIngameChangeGunPower(response, func(): _tryStartFreeItemTrialItemEffect(response))
+
+
+## the server sets the gun + mode (power x mode value)
+func _applyIngameChangeGunPower(response: Dictionary, onSuperModeEffectFinished: Callable = Callable()) -> void:
+	var userId := int(response.get("userId", 0))
+	var gunPower := int(response.get("gunPower", 0))
+	clearAutoUseForGunTransition(userId, gunPower)
+	if RoomScene.instance:
+		RoomScene.instance.onUserChangeGunPower(userId, gunPower, onSuperModeEffectFinished)
+
+
+## prepareFreeItemTrialSelectionEffect(data): {optionIndex, gunPower, itemId, gunWorldPos (Cocos world)}
+func prepareFreeItemTrialSelectionEffect(data: Dictionary) -> void:
+	_freeItemTrialSelectionEffect = {
+		"optionIndex": data.get("optionIndex", 0),
+		"gunPower": int(data.get("gunPower", 0)),
+		"itemId": int(data.get("itemId", 0)),
+		"gunWorldPos": data.get("gunWorldPos", Vector2.ZERO),
+		"isAnimating": false,
+		"gunArrived": false,
+		"itemStarted": false,
+		"pendingGunResponse": null,
+		"itemStartDelay": 0.0,
+	}
+
+
+func cancelFreeItemTrialSelectionEffect() -> void:
+	_freeItemTrialSelectionEffect = null
+
+
+## the trial lives in the current room only: a new RoomScene never resumes it
+func clearFreeItemTrialRuntime() -> void:
+	cancelFreeItemTrialSelectionEffect()
+	freeItemTrial = null
+
+
+## the held gun change is always applied when the effect is dropped, so the normal gun sync is not lost
+func _releaseFreeItemTrialSelectionEffect() -> void:
+	var effect = _freeItemTrialSelectionEffect
+	_freeItemTrialSelectionEffect = null
+	if effect and effect["pendingGunResponse"] != null and RoomScene.instance:
+		_applyIngameChangeGunPower(effect["pendingGunResponse"])
+
+
+## only my reply with the selected gun is held (until the gun icon lands); other gun changes apply at once
+func _shouldDeferFreeItemTrialGunChange(response: Dictionary) -> bool:
+	var effect = _freeItemTrialSelectionEffect
+	return effect != null and not effect["gunArrived"] and _isMe(int(response.get("userId", 0))) \
+		and int(response.get("gunPower", 0)) == effect["gunPower"]
+
+
+func _startFreeItemTrialSelectionEffect() -> void:
+	var effect = _freeItemTrialSelectionEffect
+	var room := RoomScene.instance
+	if effect == null or effect["isAnimating"]:
+		return
+	if room == null:
+		_freeItemTrialSelectionEffect = null
+		return
+	if room.guiSkillItemList:
+		room.guiSkillItemList.beginFreeItemTrialReveal(freeItemTrial.get("freeItemIds", []) if freeItemTrial else [])
+	effect["isAnimating"] = room.playFreeItemTrialGunEffect(effect, _onFreeItemTrialGunEffectFinished)
+	if not effect["isAnimating"]:
+		if room.guiSkillItemList:
+			room.guiSkillItemList.completeFreeItemTrialReveal(effect["itemId"], false)
+		_releaseFreeItemTrialSelectionEffect()
+
+
+## the gun icon landed: the real gun now; after its super mode effect (if any) the item flies
+func _onFreeItemTrialGunEffectFinished() -> void:
+	var effect = _freeItemTrialSelectionEffect
+	if effect == null:
+		return
+	effect["gunArrived"] = true
+	if effect["pendingGunResponse"] != null:
+		var response: Dictionary = effect["pendingGunResponse"]
+		effect["pendingGunResponse"] = null
+		_applyIngameChangeGunPower(response, func(): _tryStartFreeItemTrialItemEffect(response))
+
+
+## response: the gun change that finished (null = none)
+func _tryStartFreeItemTrialItemEffect(response = null) -> void:
+	var effect = _freeItemTrialSelectionEffect
+	if effect == null or not effect["gunArrived"] or effect["itemStarted"]:
+		return
+	if response != null and (not _isMe(int(response.get("userId", 0)))
+			or int(response.get("gunPower", 0)) != effect["gunPower"]):
+		return
+	# a short beat for the gun / super mode HUD before the item bar
+	effect["itemStartDelay"] = 0.25
+	effect["itemStarted"] = true
+	var room := RoomScene.instance
+	var onFinish := func():
+		if is_same(_freeItemTrialSelectionEffect, effect):
+			_freeItemTrialSelectionEffect = null
+	if room == null or not room.playFreeItemTrialItemEffect(effect, onFinish):
+		if room and room.guiSkillItemList:
+			room.guiSkillItemList.completeFreeItemTrialReveal(effect["itemId"], false)
+		_freeItemTrialSelectionEffect = null
+
+
+## leaving the active trial gun turns off the auto use of its free items (a normal -> normal change afterwards keeps
+## the normal items' cooldown and auto use)
+func clearAutoUseForGunTransition(userId: int, nextGunPower: int) -> void:
+	var room := RoomScene.instance
+	var trial = freeItemTrial
+	if room == null or room.myGun == null or room.guiSkillItemList == null or not _isMe(userId):
+		return
+	var selectedGunPower: int = int(trial.get("selectedGunPower", 0)) if trial else 0
+	var currentPower := room.myGun.getPower()
+	var isChangingAwayFromActiveTrial: bool = trial != null \
+		and int(trial.get("state", 0)) == ProtoEnum.ingame.FreeItemTrialState.FREE_ITEM_TRIAL_STATE_ACTIVE \
+		and currentPower == selectedGunPower and nextGunPower != selectedGunPower
+	if isChangingAwayFromActiveTrial:
+		room.guiSkillItemList.turnOffConfiguredTrialItemAutoUse()
+
+
+## requestFreeItemTrial(action, optionIndex): ProtoEnum.ingame.FreeItemTrialAction
+func requestFreeItemTrial(action: int, optionIndex: int = 0) -> void:
+	sendProtobuf(ProtoCmd.INGAME_FREE_ITEM_TRIAL, Proto.encode("ingame.RequestFreeItemTrial",
+		{"action": action, "optionIndex": optionIndex}))
+
+
+## the server response is the only source of the state (the client never extends ACTIVE / PENDING itself);
+## expireAt (server epoch ms) becomes client ms once here, so every Date.now() comparison holds with a skewed clock
+func onFreeItemTrialResponse(response: Dictionary) -> void:
+	var expireAt := float(response.get("expireAt", 0))
+	if expireAt > 0:
+		response["expireAt"] = expireAt - SystemModule.getInstance().getTimeServer() + nowMs()
+	freeItemTrial = response
+	var state := int(response.get("state", 0))
+	if state == ProtoEnum.ingame.FreeItemTrialState.FREE_ITEM_TRIAL_STATE_ACTIVE and _freeItemTrialSelectionEffect \
+			and int(response.get("selectedGunPower", 0)) == _freeItemTrialSelectionEffect["gunPower"]:
+		_startFreeItemTrialSelectionEffect()
+	elif _freeItemTrialSelectionEffect:
+		# SELECT did not become ACTIVE or the server picked another gun: the held gun change goes on normally
+		_releaseFreeItemTrialSelectionEffect()
+	EventBus.dispatchCustomEvent(FREE_ITEM_TRIAL_UPDATED, response)
+	# kept during the dispatch so the popups / HUD clean up with the right state, then NONE / EXPIRED are dropped
+	if state == ProtoEnum.ingame.FreeItemTrialState.FREE_ITEM_TRIAL_STATE_EXPIRED \
+			or state == ProtoEnum.ingame.FreeItemTrialState.FREE_ITEM_TRIAL_STATE_NONE:
+		freeItemTrial = null

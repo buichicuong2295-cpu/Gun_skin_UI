@@ -17,7 +17,7 @@ func _onBtnActionClicked() -> void:
 
 func _updateTextNote() -> void:
 	var data := MemberShipData.getInstance()
-	var point := data.getPromotionPoint() - data.getCurrentPoint()
-	var string := "<font outline=#000000,1 shadow=#000000,1,-1 size=24 color=#ffffff>" + Localization.text("txt_member_ship_cost") + "</font>"
-	string = string.replace("{1}", "<font color=#FCCE00> " + MemberShipBenefitIcon._num(point) + " " + Localization.text("txt_member_point") + "</font>")
-	_txtNote.setString(string)
+	var point := data.getPromotionPoint() - data.getPoint4M()
+	var pointText := MemberShipUtils.font(MemberShipBenefitIcon._num(point) + " " + Localization.text("txt_member_point"), {"color": "#FCCE00"})
+	var text := Localization.text("txt_member_ship_cost").replace("{1}", pointText)
+	_txtNote.setString(MemberShipUtils.font(text, {"outline": "#000000,1", "shadow": "#000000,1,-1", "size": 24, "color": "#ffffff"}))

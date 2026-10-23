@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/ShapeSquare.png.tres" id="530"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/ShapeSquare.png.tres" id="550"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -16,6 +16,8 @@ font_color = Color(0.52157, 0.47059, 0.34118, 1)
 offset_right = 0
 
 offset_bottom = 0
+
+mouse_filter = 2
 
 [node name="_root" type="Panel" parent="."]
 anchor_left = 0
@@ -59,7 +61,7 @@ offset_right = 0
 offset_top = -248
 offset_bottom = -242
 pivot_offset = Vector2(250.0, 3.0)
-texture = ExtResource("530")
+texture = ExtResource("550")
 expand_mode = 1
 modulate = Color(0.81961, 0.8, 0.74902, 1)
 mouse_filter = 2
@@ -74,7 +76,7 @@ offset_right = 0
 offset_top = -6
 offset_bottom = -0
 pivot_offset = Vector2(250.0, 3.0)
-texture = ExtResource("530")
+texture = ExtResource("550")
 expand_mode = 1
 modulate = Color(0.81961, 0.8, 0.74902, 1)
 mouse_filter = 2

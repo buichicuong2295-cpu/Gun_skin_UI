@@ -4,8 +4,9 @@
 ## ball (the longer, the stronger: 4 forces) that follows a precomputed path into the hole the server chose; the
 ## hole's gift jumps to its currency; multiples x1 / x? / x? of the gems per shot; auto shoot; the gems spent fill
 ## the milestone bar (gifts at 3 next milestones, the popup lists all, reset at a time).
-## TODO(GĐ3): the debug / cheat tools of the table, the summary popup (GAME_FUNCTION.USE_PINBALL_SUMMARY is false),
-## ON_PAY_SUCCESS (shop not ported).
+## Not ported: the table's cheat button ("pinballgift;<hole>") and orbit debug (PinballTable._initCheat / _initDebug):
+## the JS no longer calls them (removed from PinballTable.ctor in 1cd4ac6bf0), _layoutCheat stays hidden.
+## TODO(GĐ3): the summary popup (GAME_FUNCTION.USE_PINBALL_SUMMARY is false), ON_PAY_SUCCESS (shop not ported).
 class_name PinballLayer
 extends BaseNode
 
@@ -37,6 +38,9 @@ func _init() -> void:
 	super()
 	name = "PinballLayer"
 	syncAllChild(Ccs.PinballLayer)
+	# setImageTexture("rating.png", forceLocal): the loose file in particular/, not the login.plist frame
+	if hasUi("_imgRating"):
+		(ui("_imgRating") as TextureRect).texture = ResMgr.getTexture(Res.rating_png)
 	_wheelData = WheelData.getInstance()
 	_costPerTurn = _wheelData.getCost()
 	table = Table.new(ui("_nodeTable"), self)

@@ -1,14 +1,14 @@
 [gd_scene load_steps=15 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/freemode/glow_highlight2.png.tres" id="1951"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/freemode/room_button_auto_use2.png.tres" id="1952"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/freemode/room_button_skill_countdown_black2.png.tres" id="1953"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/freemode/BuffItemCountdown.png.tres" id="1954"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/room_button_buff_1_number.png.tres" id="1955"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/freemode/glow_highlight2.png.tres" id="1928"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/freemode/room_button_auto_use2.png.tres" id="1929"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/freemode/room_button_skill_countdown_black2.png.tres" id="1930"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/freemode/BuffItemCountdown.png.tres" id="1931"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/room_button_buff_1_number.png.tres" id="1932"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
-bg_color = Color(0.58824, 0.78431, 1, 0.4)
+bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2"]
 bg_color = Color(1, 1, 1, 0)
@@ -523,6 +523,8 @@ offset_right = 0
 
 offset_bottom = 0
 
+mouse_filter = 2
+
 [node name="_root" type="Panel" parent="."]
 anchor_left = 0
 anchor_right = 0
@@ -535,6 +537,7 @@ offset_bottom = 32.5
 pivot_offset = Vector2(32.5, 32.5)
 theme_override_styles/panel = SubResource("StyleBoxFlat_1")
 mouse_filter = 0
+metadata/user_data = "IgnoreFill"
 
 [node name="_layoutItem" type="Panel" parent="_root"]
 anchor_left = 0
@@ -560,7 +563,7 @@ offset_right = 47.5
 offset_top = -48.5
 offset_bottom = 48.5
 pivot_offset = Vector2(47.5, 48.5)
-texture = ExtResource("1951")
+texture = ExtResource("1928")
 patch_margin_left = 29
 patch_margin_right = 29
 patch_margin_top = 29
@@ -605,7 +608,7 @@ offset_right = 33.5
 offset_top = -33.5
 offset_bottom = 33.5
 pivot_offset = Vector2(33.5, 33.5)
-texture = ExtResource("1952")
+texture = ExtResource("1929")
 expand_mode = 1
 mouse_filter = 2
 
@@ -619,7 +622,7 @@ offset_right = 36.5
 offset_top = -36.5
 offset_bottom = 36.5
 pivot_offset = Vector2(36.5, 36.5)
-texture = ExtResource("1953")
+texture = ExtResource("1930")
 patch_margin_left = 21
 patch_margin_right = 21
 patch_margin_top = 21
@@ -636,10 +639,11 @@ offset_right = 36.5
 offset_top = -36.5
 offset_bottom = 36.5
 pivot_offset = Vector2(36.5, 36.5)
-texture = ExtResource("1954")
+texture = ExtResource("1931")
 expand_mode = 1
 mouse_filter = 2
 visible = false
+metadata/user_data = "Radial"
 
 [node name="_nodeProgressCooldown" type="Control" parent="_root/_layoutItem"]
 anchor_left = 0.5
@@ -676,7 +680,7 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(19.0, 11.0)
-texture = ExtResource("1955")
+texture = ExtResource("1932")
 patch_margin_left = 11
 patch_margin_right = 11
 patch_margin_top = 5
@@ -694,10 +698,13 @@ offset_top = -12.5
 offset_bottom = 12.5
 pivot_offset = Vector2(9.5, 12.5)
 text = "10"
+metadata/ck_text = true
+metadata/ck_fit = "width:64"
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_5")
 mouse_filter = 2
+metadata/user_data = "fitTextWidth:64"
 
 [node name="_txtSpend" type="Label" parent="_root"]
 anchor_left = 0.5
@@ -714,6 +721,7 @@ grow_vertical = 2
 label_settings = SubResource("LabelSettings_6")
 mouse_filter = 2
 visible = false
+metadata/user_data = "EmptyString"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {

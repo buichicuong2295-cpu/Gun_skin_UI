@@ -60,7 +60,7 @@ func initWithTabInfo(tabInfo: PaymentChannelInfo) -> void:
 		guiShopPannelZingCard.position = Vector2(size.x * 0.5, guiShopPannelZingCard.getPannelHeight() * 0.5 - 15)
 		top = guiShopPannelZingCard.getPannelHeight()
 	elif tabInfo.haveGift():
-		guiShopPannelGift = PannelGifts.create(tabInfo.getListGifts())
+		guiShopPannelGift = PannelGifts.create(tabInfo.getListGifts(), tabInfo.getRestrictedMinGiftPack())
 		add_child(guiShopPannelGift)
 		guiShopPannelGift.position = Vector2(size.x * 0.5, guiShopPannelGift.getPannelHeight() * 0.5 - 15)
 		top = guiShopPannelGift.getPannelHeight()
@@ -146,7 +146,7 @@ func setBonus(b: float) -> void:
 func _findPackForOffer(offer) -> GuiShopPack:
 	if offer == null or offer.getPrice() < 1:
 		return null
-	if offer.getGroup() == OfferConstant.GROUP.ZALO_PAY and channel != CHANNEL.ZALOPAY:
+	if offer.getGroup() == OfferConstant.GROUP.ZALO_PAY and channel != CHANNEL.ZLP:
 		return null
 	for p in listPacks:
 		if p and p.price >= offer.getPrice():
@@ -214,28 +214,33 @@ func getListPacks() -> Array:
 	return listPacks
 
 
-## refresh the ZaloPay discounts (ShopModule.onZaloPayPromotionResponse)
-func refreshZaloPayPromotion() -> void:
-	if channel != CHANNEL.ZALOPAY:
+## refresh the ZLP discounts (ShopModule.onZLPPromotionResponse)
+func refreshZLPPromotion() -> void:
+	if channel != CHANNEL.ZLP:
 		return
 	for p in listPacks:
 		if p and is_instance_valid(p):
-			p._checkZalopayPromotion()
+			p._checkZLPPromotion()
 
 
-## GuiShopPannelGifts (layout Res.GShopPannelGifts): "gifts with every pack" and the gifts (GuiShopGift) side by side.
+## GuiShopPannelGifts (layout Res.GShopPannelGifts): "gifts with every pack" (or "with a pack of <price> or more" when
+## the channel has a min gift pack: the membership-tier Offer 1st) and the gifts (GuiShopGift) side by side.
 ## Zero-size node, origin = the panel centre.
 class PannelGifts extends BaseNode:
-	static func create(gifts: Array) -> PannelGifts:
+	var _minGiftPack: PaymentPackageInfo = null
+	var _hintMaxWidth := 0.0
+
+	## create(listGiftsData, minGiftPack): minGiftPack = the cheapest pack with gifts when there is a min price
+	static func create(gifts: Array, minGiftPack: PaymentPackageInfo = null) -> PannelGifts:
 		var p := PannelGifts.new()
+		p._minGiftPack = minGiftPack
 		p._build(gifts)
 		return p
 
 	func _build(gifts: Array) -> void:
 		syncAllChild(Res.GShopPannelGifts)
 		(ui("imagePannel") as Control).mouse_filter = Control.MOUSE_FILTER_STOP
-		var hint := ui("labelHint") as Label
-		hint.text = Localization.text("shop_gift_hint").to_upper()
+		localize()
 		# (the panel is tinted black: the gifts go on the root, over it, not inside it)
 		var panel: Control = ui("imagePannel")
 		var holder: Control = _rootNode
@@ -255,23 +260,61 @@ class PannelGifts extends BaseNode:
 			items[i].position = panel.position + Vector2(x, panel.size.y * 0.7)
 			x += widths[i] * 0.5 + 50
 
+	func localize() -> void:
+		var hint := ui("labelHint") as Label
+		var txt := Localization.text("shop_gift_hint")
+		if _minGiftPack:
+			txt = Localization.text("shop_gift_hint_min_price").replace("@price@", _minGiftPack.getPriceText())
+		hint.text = txt.to_upper()
+		# the text with a price is longer than the "any amount" one: shrink the font to the label width
+		if _hintMaxWidth <= 0:
+			_hintMaxWidth = hint.size.x
+		if _hintMaxWidth > 0:
+			TextUtils.fitTextWidth(hint, _hintMaxWidth)
+
 	func getPannelHeight() -> float:
 		var p: Control = ui("imagePannel")
 		return (p.offset_bottom - p.offset_top) * p.scale.y
 
 
-## GuiShopGift (layout Res.GShopGift): a gift icon (0.7) and its amount. Zero-size node.
+## GuiShopGift (layout Res.GShopGift): a gift icon (0.7, fit in 100 x 70) and its amount (+ the offer coupon's
+## bonus on gold / gems, green like the offer popup). Zero-size node.
 class ShopGift extends BaseNode:
+	const ICON_SCALE := 0.7
+	const ICON_MAX_WIDTH := 100.0
+	const ICON_MAX_HEIGHT := 70.0
+	## OFFER_CONSTANT.OFFER_COUPON.TEXT_COLOR / TEXT_OUTLINE_COLOR
+	const COUPON_TEXT_COLOR := Color("#12ff00")
+	const COUPON_TEXT_OUTLINE_COLOR := Color("#11340e")
+
 	static func create(g) -> ShopGift:
 		var s := ShopGift.new()
 		s.syncAllChild(Res.GShopGift)
 		var img: Control = s.ui("imageIconGift")
 		Utility.reloadImageTexture(img, ItemUtils.getItemImage(g.getItemID()))
-		img.scale = Vector2.ONE * 0.7
-		(s.ui("labelNumGift") as Label).text = g.getValueDisplay()
+		var iconSize: Vector2 = img.size
+		var sc := ICON_SCALE
+		if iconSize.x > 0 and iconSize.y > 0:
+			sc = minf(ICON_SCALE, minf(ICON_MAX_WIDTH / iconSize.x, ICON_MAX_HEIGHT / iconSize.y))
+		img.scale = Vector2.ONE * sc
+		var label := s.ui("labelNumGift") as Label
+		var amount := applyCouponToGiftAmount(g.getItemID(), g.amount)
+		if amount > g.amount:  # the coupon bonus was added -> green text like the offer popup
+			label.text = MeowUtils.formatNumber(g.multi * amount, 4, true)
+			Utility.setTextColor(label, COUPON_TEXT_COLOR)
+			Utility.setOutline(label, COUPON_TEXT_OUTLINE_COLOR, 1)
+		else:
+			label.text = g.getValueDisplay()
 		return s
+
+	## OfferManager.applyCouponToGiftAmount (when ported): gold / gems + floor(amount * coupon % / 100)
+	static func applyCouponToGiftAmount(itemId: int, amount: float) -> float:
+		var om = OfferManager.getInstance()
+		if om and om.has_method(&"applyCouponToGiftAmount"):
+			return float(om.call(&"applyCouponToGiftAmount", itemId, amount))
+		return amount
 
 	func getWidth() -> float:
 		var l := ui("labelNumGift") as Label
 		var img: Control = ui("imageIconGift")
-		return maxf(l.get_minimum_size().x, img.size.x)
+		return maxf(l.get_minimum_size().x, img.size.x * img.scale.x)

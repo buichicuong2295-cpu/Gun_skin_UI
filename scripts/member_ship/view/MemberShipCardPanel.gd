@@ -9,8 +9,6 @@ const CARD_DX := 150.0
 
 var _cards: Array = []  # MemberShipCard
 var _currentCardId := -1
-var _minId := -1
-var _maxId := -1
 var _changeCardCallback := Callable()
 var _synced := false
 
@@ -32,19 +30,21 @@ func _ready() -> void:
 
 
 func _syncData() -> void:
+	# the cards are by rank: the line follows that order, not the member ids
 	var cards := MemberShipData.getInstance().getInfos()
-	var currentId := MemberShipData.getInstance().getCurrentLevel()
+	var currentId := MemberShipData.getInstance().getCurrentMemberId()
 	var nodeCard := ui("_nodeCard") as Control
-	for info in cards:
+	for i in cards.size():
+		var info: MemberShipCardInfo = cards[i]
 		if info == null or not info.isAvailable():
 			continue
-		var cardId: int = info.getLevel()
+		var cardId: int = info.getMemberId()
 		var card := MemberShipCard.create()
 		nodeCard.add_child(card)
 		card.deactive()
-		card.setCardInfo(cardId)
+		card.setCardInfo(cardId, i + 1)
 		card.setTouchedCallback(chooseCard)
-		if cardId == MemberShipConstants.LEVEL.NOT_AVAILABLE:
+		if cardId == MemberShipConstants.MEMBER_ID.NOT_AVAILABLE:
 			card.disable()
 		elif cardId == currentId:
 			card.active()
@@ -52,8 +52,6 @@ func _syncData() -> void:
 		_cards.append(card)
 	if cards.is_empty():
 		return
-	_minId = cards[0].getLevel()
-	_maxId = cards[cards.size() - 1].getLevel()
 	var width := CARD_DX * 2
 	UIUtils.setCocosWidth(ui("_imgProgressBg"), width + 80)
 	# meow.utils.layoutGrid(cards, (0, 5), CARD_DX, 0, n, 1) in _nodeCard (zero size)
@@ -125,15 +123,18 @@ func _activateCard(cardId: int) -> void:
 			card.actionActive()
 
 
+## the rank right above / below by rank (not member id + 1)
 func moveNext() -> void:
-	if _currentCardId < _maxId:
-		chooseCard(_currentCardId + 1)
+	var nextId := MemberShipData.getInstance().getNextMemberId(_currentCardId)
+	if nextId != MemberShipConstants.MEMBER_ID.NOT_AVAILABLE:
+		chooseCard(nextId)
 		_activateCard(_currentCardId)
 
 
 func moveBack() -> void:
-	if _currentCardId > _minId:
-		chooseCard(_currentCardId - 1)
+	var previousId := MemberShipData.getInstance().getPreviousMemberId(_currentCardId)
+	if previousId != MemberShipConstants.MEMBER_ID.NOT_AVAILABLE:
+		chooseCard(previousId)
 		_activateCard(_currentCardId)
 
 

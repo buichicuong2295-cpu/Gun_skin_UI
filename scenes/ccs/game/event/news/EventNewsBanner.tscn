@@ -1,0 +1,183 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_green.png.tres" id="1"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/news/event/news/popup_hotnews.png.tres" id="1753"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/news/event/news/title.png.tres" id="1754"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/news/event/news/txt_HOT.png.tres" id="1755"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/news/event/news/frame.png.tres" id="1756"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1"]
+font = ExtResource("9")
+font_size = 32
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
+texture = ExtResource("1")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
+texture = ExtResource("1")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5"]
+texture = ExtResource("1")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6"]
+texture = ExtResource("1")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_8"]
+font = ExtResource("9")
+font_size = 20
+outline_size = 6
+outline_color = Color(0.090196, 0.61176, 0.011765, 1)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+mouse_filter = 2
+
+[node name="_imgBanner" type="TextureRect" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -248
+offset_right = 248
+offset_top = -93.5
+offset_bottom = 93.5
+pivot_offset = Vector2(248.0, 93.5)
+texture = ExtResource("1753")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgHeader" type="TextureRect" parent="_imgBanner"]
+anchor_left = 0.14
+anchor_right = 0.14
+anchor_top = 0.215
+anchor_bottom = 0.215
+offset_left = -64.5
+offset_right = 64.5
+offset_top = -35
+offset_bottom = 35
+pivot_offset = Vector2(64.5, 35.0)
+texture = ExtResource("1754")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtHeader" type="Label" parent="_imgBanner/_imgHeader"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.23
+anchor_bottom = 0.23
+offset_left = -50.5
+offset_right = 50.5
+offset_top = -22.5
+offset_bottom = 22.5
+pivot_offset = Vector2(50.5, 22.5)
+text = "Sự kiện"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_1")
+mouse_filter = 2
+
+[node name="_imgTxtHot" type="TextureRect" parent="_imgBanner/_imgHeader"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.76
+anchor_bottom = 0.76
+offset_left = -28
+offset_right = 28
+offset_top = -13
+offset_bottom = 13
+pivot_offset = Vector2(28.0, 13.0)
+texture = ExtResource("1755")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgFrame" type="TextureRect" parent="_imgBanner"]
+anchor_left = 0.72
+anchor_right = 0.72
+anchor_top = 0.46
+anchor_bottom = 0.46
+offset_left = -126
+offset_right = 126
+offset_top = -45
+offset_bottom = 45
+pivot_offset = Vector2(126.0, 45.0)
+texture = ExtResource("1756")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_gridIcons" type="Panel" parent="_imgBanner/_imgFrame"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = -0.23
+anchor_bottom = 0.97
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(126.0, 54.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_2")
+mouse_filter = 0
+
+[node name="_btnExplore" type="Button" parent="_imgBanner"]
+anchor_left = 0.72
+anchor_right = 0.72
+anchor_top = 0.84
+anchor_bottom = 0.84
+offset_left = -98
+offset_right = 98
+offset_top = -42.5
+offset_bottom = 42.5
+pivot_offset = Vector2(98.0, 42.5)
+theme_override_styles/normal = SubResource("StyleBoxTexture_3")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_4")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_5")
+theme_override_styles/hover = SubResource("StyleBoxTexture_6")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_7")
+mouse_filter = 0
+scale = Vector2(0.6, 0.6)
+
+[node name="_txtExplore" type="Label" parent="_imgBanner"]
+anchor_left = 0.72
+anchor_right = 0.72
+anchor_top = 0.8
+anchor_bottom = 0.8
+offset_left = -33
+offset_right = 33
+offset_top = -16
+offset_bottom = 16
+pivot_offset = Vector2(33.0, 16.0)
+text = "txt_explore"
+metadata/localize_key = true
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_8")
+mouse_filter = 2
+metadata/user_data = "localize2"

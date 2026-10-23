@@ -1,28 +1,46 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=12 format=3]
 
-[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="3455"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/ui_pannel_capsule_big.png.tres" id="3524"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/button_yellow_square.png.tres" id="3526"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/window_blue.png.tres" id="3549"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="3476"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/ui_pannel_capsule_big.png.tres" id="3545"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/button_yellow_square.png.tres" id="3547"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/window_blue.png.tres" id="3571"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
-font = ExtResource("3455")
+font = ExtResource("3476")
 font_size = 30
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2"]
-texture = ExtResource("3526")
+texture = ExtResource("3547")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
-texture = ExtResource("3526")
+texture = ExtResource("3547")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
-texture = ExtResource("3526")
+texture = ExtResource("3547")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5"]
-texture = ExtResource("3526")
+texture = ExtResource("3547")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
-[sub_resource type="LabelSettings" id="LabelSettings_6"]
-font = ExtResource("3455")
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_7"]
+font = ExtResource("3476")
 font_size = 30
 
 [node name="Layer" type="Control"]
@@ -40,7 +58,7 @@ offset_right = 298
 offset_top = -90.5
 offset_bottom = 90.5
 pivot_offset = Vector2(298.0, 90.5)
-texture = ExtResource("3549")
+texture = ExtResource("3571")
 expand_mode = 1
 mouse_filter = 2
 
@@ -54,7 +72,7 @@ offset_right = 400
 offset_top = -37
 offset_bottom = 37
 pivot_offset = Vector2(0.0, 37.0)
-texture = ExtResource("3524")
+texture = ExtResource("3545")
 expand_mode = 1
 mouse_filter = 2
 
@@ -102,6 +120,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_2")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_3")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_4")
 theme_override_styles/hover = SubResource("StyleBoxTexture_5")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_6")
 mouse_filter = 0
 scale = Vector2(0.725, 0.725)
 
@@ -119,5 +138,5 @@ text = "Pin Number:"
 vertical_alignment = 1
 grow_horizontal = 1
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_6")
+label_settings = SubResource("LabelSettings_7")
 mouse_filter = 2

@@ -2,9 +2,9 @@
 
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/icons/icon_tokennen.png.tres" id="2"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="3"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/stage_2.png.tres" id="122"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/ava_frame_2.png.tres" id="123"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/frame_token_other.png.tres" id="124"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/stage_2.png.tres" id="133"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/ava_frame_2.png.tres" id="134"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/frame_token_other.png.tres" id="135"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -24,6 +24,8 @@ offset_right = 0
 
 offset_bottom = 0
 
+mouse_filter = 2
+
 [node name="_panelContainer" type="Panel" parent="."]
 anchor_left = 0
 anchor_right = 0
@@ -42,12 +44,12 @@ anchor_left = 0.5
 anchor_right = 0.5
 anchor_top = 1
 anchor_bottom = 1
-offset_left = -84.5
-offset_right = 84.5
-offset_top = -188
+offset_left = -97.5
+offset_right = 97.5
+offset_top = -198
 offset_bottom = -0
-pivot_offset = Vector2(84.5, 188.0)
-texture = ExtResource("122")
+pivot_offset = Vector2(97.5, 198.0)
+texture = ExtResource("133")
 expand_mode = 1
 mouse_filter = 2
 
@@ -74,20 +76,20 @@ offset_right = 45.5
 offset_top = -50
 offset_bottom = 50
 pivot_offset = Vector2(45.5, 50.0)
-texture = ExtResource("123")
+texture = ExtResource("134")
 expand_mode = 1
 mouse_filter = 2
 
 [node name="_txtUserName" type="Label" parent="_panelContainer"]
 anchor_left = 0.5
 anchor_right = 0.5
-anchor_top = 0.6183
-anchor_bottom = 0.6183
-offset_left = -96.3294
-offset_right = 96.3294
+anchor_top = 0.6083
+anchor_bottom = 0.6083
+offset_left = -88.3294
+offset_right = 88.3294
 offset_top = -16
 offset_bottom = 16
-pivot_offset = Vector2(96.32945, 16.0)
+pivot_offset = Vector2(88.32945, 16.0)
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -95,18 +97,23 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_2")
 mouse_filter = 2
+metadata/user_data = "EmptyString"
 
 [node name="_imgScoreBg" type="NinePatchRect" parent="_panelContainer"]
 anchor_left = 0.5
 anchor_right = 0.5
-anchor_top = 0.735
-anchor_bottom = 0.735
+anchor_top = 0.725
+anchor_bottom = 0.725
 offset_left = -60.5
 offset_right = 60.5
 offset_top = -15.5
 offset_bottom = 15.5
 pivot_offset = Vector2(60.5, 15.5)
-texture = ExtResource("124")
+texture = ExtResource("135")
+patch_margin_left = 15
+patch_margin_right = 15
+patch_margin_top = 10
+patch_margin_bottom = 10
 mouse_filter = 2
 
 [node name="_imgScoreIcon" type="TextureRect" parent="_panelContainer/_imgScoreBg"]
@@ -140,12 +147,13 @@ grow_horizontal = 1
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
+metadata/user_data = "EmptyString"
 
 [node name="_nodeGift1" type="Control" parent="_panelContainer"]
 anchor_left = 0.27
 anchor_right = 0.27
-anchor_top = 0.91
-anchor_bottom = 0.91
+anchor_top = 0.905
+anchor_bottom = 0.905
 offset_left = 0
 offset_right = 0
 offset_top = -0
@@ -155,8 +163,8 @@ mouse_filter = 2
 [node name="_nodeGift2" type="Control" parent="_panelContainer"]
 anchor_left = 0.5
 anchor_right = 0.5
-anchor_top = 0.91
-anchor_bottom = 0.91
+anchor_top = 0.905
+anchor_bottom = 0.905
 offset_left = 0
 offset_right = 0
 offset_top = -0
@@ -166,8 +174,8 @@ mouse_filter = 2
 [node name="_nodeGift3" type="Control" parent="_panelContainer"]
 anchor_left = 0.73
 anchor_right = 0.73
-anchor_top = 0.91
-anchor_bottom = 0.91
+anchor_top = 0.905
+anchor_bottom = 0.905
 offset_left = 0
 offset_right = 0
 offset_top = -0

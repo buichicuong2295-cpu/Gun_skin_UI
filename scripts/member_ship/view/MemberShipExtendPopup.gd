@@ -1,16 +1,19 @@
 ## MemberShipExtendPopup — ported from src/game/member-ship/view/MemberShipExtendPopup.js
-## (layout Ccs.MemberShipExtendPopup) "Keep your card": the card below (the level the points fall to), the current
-## card (points to pay to keep it this month / already relegated) and the next one (points to reach it), the points
-## expiring and when; pay = MemberShipModule.goToPay (+ closes the main popup). Shown from the main popup's note /
+## (layout Ccs.MemberShipExtendPopup) "Keep your card": the rank below (the one the 3-month points fall to, else the
+## rank right under by rank), the current rank (points to pay to keep it this month / already relegated) and the next
+## one by rank (4-month points to reach it), the points expiring and when; pay = MemberShipModule.goToPay (+ closes the main popup). Shown from the main popup's note /
 ## point bar and by the lobby at the end of the month (MemberShipModule.canShowExtendPopup).
 class_name MemberShipExtendPopup
 extends PopupBehavior
 
 const POPUP_NAME := "MemberShipExtendPopup"
 
-var _point1 := 0.0
+var _point1 := 0.0  # the points to keep the rank (3 months)
 var _point2 := 0.0
-var _point3 := 0.0
+var _point3 := 0.0  # the points to reach the next rank (4 months)
+var _previousCardScale := 1.0
+var _currentCardScale := 1.0
+var _nextCardScale := 1.0
 
 
 ## MemberShipExtendPopup.showPopup(hideBtnPayment)
@@ -32,6 +35,9 @@ func _init() -> void:
 	_initPopup()
 	(ui("_imgPopup") as Control).mouse_filter = Control.MOUSE_FILTER_STOP
 	(ui("_btnPay") as BaseButton).pressed.connect(_onBtnPayClicked)
+	_previousCardScale = (ui("_imgCardPrevious") as Control).scale.x
+	_currentCardScale = (ui("_imgCardCurrent") as Control).scale.x
+	_nextCardScale = (ui("_imgCardNext") as Control).scale.x
 
 
 func ovr_rootNode() -> Control:
@@ -74,88 +80,110 @@ func _updateData() -> void:
 	var day: int = date["day"]
 	var month: int = date["month"]
 	var dateStr := "%d/%d" % [day, month]
-	var currentPoint := data.getCurrentPoint()
+	var point3M := data.getPoint3M()
+	var point4M := data.getPoint4M()
 	var promotionPoint := data.getPromotionPoint()
 	var relegationPoint := data.getRelegationPoint()
 	var expirePoint := data.getExpirePoint()
-	var cardId := data.getCurrentLevel()
+	var NA := MemberShipConstants.MEMBER_ID.NOT_AVAILABLE
+	var cardId := data.getCurrentMemberId()
 	if not data.isHavingCard():
-		cardId = 0
-	var downLevel := data.getLevelByPoint(currentPoint)
-	if downLevel == cardId:
-		downLevel -= 1
-	# dateExpireSoon.setMonth(month - 3)
-	var expMonth: int = month - 3
+		cardId = NA
+	var downCardId := data.getMemberIdByPoint(point3M)
+	# the points still keep the rank: the rank lost is the one right under by rank
+	if downCardId == cardId:
+		downCardId = data.getPreviousMemberId(cardId)
+	# dateExpireSoon.setMonth(month - 4)
+	var expMonth: int = month - 4
 	var expYear: int = date["year"]
 	if expMonth < 1:
 		expMonth += 12
 		expYear -= 1
 	var dateStrExpire := "%d/%d" % [expMonth, expYear]
-	_point1 = relegationPoint - currentPoint
-	_point2 = relegationPoint - currentPoint
-	_point3 = promotionPoint - currentPoint
-	_updateNodeInfo(ui("_nodePrevious"), ui("_imgCardPrevious"), ui("_imgIconPrevious"), _html("_txtPrevious"), downLevel, relegationPoint - currentPoint, month)
-	_updateNodeInfo(ui("_nodeCurrent"), ui("_imgCardCurrent"), ui("_imgIconCurrent"), _html("_txtCurrent"), cardId, relegationPoint - currentPoint, month)
-	_updateNodeInfo(ui("_nodeNext"), ui("_imgCardNext"), ui("_imgIconNext"), _html("_txtNext"), cardId + 1, promotionPoint - currentPoint - expirePoint, month)
-	if cardId != 0:  # (no txt_member_ship_0: the name box is hidden)
-		Utility.reloadImageTexture(ui("_imgCardName"), "txt_member_ship_%d.png" % cardId)
-	var textNote := "<font size=22 color=#5C2714 >" + Localization.text("txt_member_expire_point") + "</font>"
-	textNote = textNote \
-		.replace("{1}", "<font outline=#562F1F,2 size=24 color=#FCCE00 > {1} </font>") \
-		.replace("{2}", "<font outline=#562F1F,2 size=24 color=#FCCE00 > {2} </font>") \
-		.replace("{3}", "<font outline=#562F1F,2 size=24 color=#FCCE00 > {3} </font>") \
-		.replace("{1}", MeowUtils.formatNumber(expirePoint, 7, true) + "  " + "<img src=#member_ship_token.png scale=0.65>") \
-		.replace("{2}", dateStrExpire) \
-		.replace("{3}", dateStr)
+	var pointsToMaintain := relegationPoint - point3M
+	var pointsToPromote := promotionPoint - point4M
+	_point1 = pointsToMaintain
+	_point2 = pointsToMaintain
+	_point3 = pointsToPromote
+	var hasCard := cardId > NA
+	(ui("_nodePrevious") as Control).visible = hasCard
+	(ui("_imgNameBox") as Control).visible = hasCard
+	_updatePreviousRank(downCardId, pointsToMaintain)
+	_updateCurrentRank(cardId, pointsToMaintain, month)
+	_updateNextRank(data.getNextMemberId(cardId), pointsToPromote)
+	if hasCard:  # (no txt_member_ship_0: the name box is hidden)
+		Utility.reloadImageTexture(ui("_imgCardName"), MemberShipUtils.getCardNameFile(cardId))
+	var textNote := Localization.text("txt_member_expire_point") \
+		.replace("{1}", _buildPointText(expirePoint, 24, 0.65)) \
+		.replace("{2}", MemberShipUtils.highlighted(dateStrExpire, 24)) \
+		.replace("{3}", MemberShipUtils.highlighted(dateStr, 24))
 	var note := _html("_txtNote")
 	if note:
-		note.setString(textNote)
+		note.setString(MemberShipUtils.font(textNote, {"size": 22, "color": "#5C2714"}))
 
 
-func _updateNodeInfo(node: Control, card: Control, icon: Control, text: HtmlText, cardId: int, point: float, month: int) -> void:
-	if cardId < 0:
-		cardId = 0
-	var maxLevel := MemberShipData.getInstance().getMaxCardLevel()
-	if cardId > maxLevel:
-		if node:
-			node.visible = false
+func _updatePreviousRank(cardId: int, pointsToMaintain: float) -> void:
+	var NA := MemberShipConstants.MEMBER_ID.NOT_AVAILABLE
+	cardId = maxi(cardId, NA)
+	_updateCardAppearance(ui("_imgCardPrevious"), ui("_imgIconPrevious"), cardId, _previousCardScale)
+	var hasCard := cardId != NA
+	var text := _html("_txtPrevious")
+	if text == null:
 		return
-	var pointStr := MeowUtils.formatNumber(point, 7, true) + "  " + "<img src=#member_ship_token.png scale=0.55>"
-	Utility.reloadImageTexture(card, "member_card_black.png" if cardId == 0 else "member_card_%d.png" % cardId)
-	if cardId != 0:  # (no member_icon_0: hidden below)
-		Utility.reloadImageTexture(icon, "member_icon_%d.png" % cardId)
-	if cardId == 0:
-		card.scale = Vector2.ONE * 1.5
-		icon.visible = false
-	var string := ""
-	if node == ui("_nodePrevious"):
-		if cardId == 0:
-			string = "<font size=22 color=#5C2714 >" + Localization.text("txt_member_ship_card_0") + "</font>"
-		else:
-			string = "<font size=22 color=#5C2714 >" + Localization.text("txt_member_ship_down_rank") + "</font>"
-		if point <= 0 and cardId != 0 and text:
-			text.visible = false
-	elif node == ui("_nodeCurrent"):
-		if cardId == 0:
-			string = "<font size=22 color=#5C2714 >" + Localization.text("txt_member_ship_card_0") + "</font>"
-			(ui("_nodePrevious") as Control).visible = false
-			(ui("_imgNameBox") as Control).visible = false
-			card.scale = Vector2.ONE * 1.8
-		elif point <= 0:
-			string = "<font size=24 color=#5C2714 >" + Localization.text("txt_had_relegation") + "</font>"
-			string = string.replace("{1}", str(month))
-		else:
-			string = "<font size=24 color=#5C2714>" + Localization.text("txt_member_extend_point_1") + "</font>"
-			string = string.replace("{1}", "<font outline=#562F1F,2 size=28 color=#FCCE00 > {1} </font>").replace("{1}", pointStr)
-			string = string.replace("{2}", str(month))
-	elif node == ui("_nodeNext"):
-		if point <= 0:
-			node.visible = false
-		else:
-			string = "<font size=20 color=#5C2714>" + Localization.text("txt_member_extend_point_2") + "</font>"
-			string = string.replace("{1}", "<font outline=#562F1F,2 size=24 color=#FCCE00 > {1} </font>").replace("{1}", pointStr)
-	if text:
-		text.setString(string)
+	text.visible = not hasCard or pointsToMaintain > 0
+	text.setString(MemberShipUtils.font(Localization.text("txt_member_ship_down_rank" if hasCard else "txt_member_ship_card_0"),
+		{"size": 22, "color": "#5C2714"}))
+
+
+func _updateCurrentRank(cardId: int, pointsToMaintain: float, month: int) -> void:
+	var NA := MemberShipConstants.MEMBER_ID.NOT_AVAILABLE
+	cardId = maxi(cardId, NA)
+	_updateCardAppearance(ui("_imgCardCurrent"), ui("_imgIconCurrent"), cardId, _currentCardScale)
+	var text := ""
+	var fontSize := 24
+	if cardId == NA:
+		text = Localization.text("txt_member_ship_card_0")
+		fontSize = 22
+		(ui("_imgCardCurrent") as Control).scale = Vector2.ONE * 1.8
+	elif pointsToMaintain <= 0:
+		text = Localization.text("txt_had_relegation").replace("{1}", str(month))
+	else:
+		text = Localization.text("txt_member_extend_point_1") \
+			.replace("{1}", _buildPointText(pointsToMaintain, 28, 0.55)) \
+			.replace("{2}", str(month))
+	var t := _html("_txtCurrent")
+	if t:
+		t.setString(MemberShipUtils.font(text, {"size": fontSize, "color": "#5C2714"}))
+
+
+func _updateNextRank(cardId: int, pointsToPromote: float) -> void:
+	var NA := MemberShipConstants.MEMBER_ID.NOT_AVAILABLE
+	cardId = maxi(cardId, NA)
+	var showNextRank := cardId != NA and pointsToPromote > 0
+	(ui("_nodeNext") as Control).visible = showNextRank
+	if not showNextRank:
+		return
+	_updateCardAppearance(ui("_imgCardNext"), ui("_imgIconNext"), cardId, _nextCardScale)
+	var text := Localization.text("txt_member_extend_point_2").replace("{1}", _buildPointText(pointsToPromote, 24, 0.55))
+	var t := _html("_txtNext")
+	if t:
+		t.setString(MemberShipUtils.font(text, {"size": 20, "color": "#5C2714"}))
+
+
+## the black card for no rank (this popup only)
+func _updateCardAppearance(card: Control, icon: Control, cardId: int, defaultScale: float) -> void:
+	var hasCard := cardId != MemberShipConstants.MEMBER_ID.NOT_AVAILABLE
+	Utility.reloadImageTexture(card, MemberShipUtils.getCardFile(cardId) if hasCard else "member_card_black.png")
+	if hasCard:  # (no member_icon_0: hidden below)
+		Utility.reloadImageTexture(icon, MemberShipUtils.getCardIconFile(cardId))
+	MemberShipUtils.applyCardEffect(card, cardId)
+	MemberShipUtils.applyIconSpine(icon, cardId)
+	card.scale = Vector2.ONE * (defaultScale if hasCard else 1.5)
+	icon.visible = hasCard
+
+
+func _buildPointText(point: float, fontSize: int, iconScale: float) -> String:
+	return MemberShipUtils.highlighted(MeowUtils.formatNumber(point, 7, true) + "  " + MemberShipUtils.img("member_ship_token.png", iconScale), fontSize)
 
 
 func hideBtnPayment() -> void:

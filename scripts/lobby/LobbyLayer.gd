@@ -118,6 +118,7 @@ func _localize() -> void:
 
 func _exit_tree() -> void:
 	LobbyModule.getInstance().removeDelegate(self)
+	_rankingCommonInfoListener = false
 	OfferNetworkManager.getInstance().removeDelegate(self)
 
 
@@ -193,12 +194,11 @@ func _syncWheelX() -> void:
 	if _txtWheelX == null or not is_instance_valid(_txtWheelX):
 		_txtWheelX = Utility.createText("", 40)  # Utility.createUTLabel (default font)
 		_txtWheelX.name = "textWheelX"
-		_txtWheelX.z_index = 1
 		var ls := Utility._settings(_txtWheelX)
 		ls.font_color = Color8(245, 240, 150)
 		ls.outline_color = Color("#D85F17")
 		ls.outline_size = 8
-		img.add_child(_txtWheelX)
+		CCZOrder.addChild(img, _txtWheelX, 1)  # sibling order, not z_index (z_index would rise over scenes / popups)
 	_txtWheelX.text = "X" + str(x)
 	_txtWheelX.reset_size()
 	# setPosition(width * 0.8, height * 0.6), anchor (0.5, 0.5), Cocos y up
@@ -304,7 +304,7 @@ func addArrow(desNode: Control, dpos: Vector2, rot: float) -> void:
 
 ## removeTips(fromDesNode): only the arrow of that node (any when null)
 func removeTips(fromDesNode: Control = null) -> void:
-	if fromDesNode and _arrow and is_instance_valid(_arrow) and _arrow.get_meta(&"desNode", null) != fromDesNode:
+	if fromDesNode and _arrow and is_instance_valid(_arrow) and (_arrow.get_meta(&"desNode") if _arrow.has_meta(&"desNode") else null) != fromDesNode:
 		return
 	if _tip and is_instance_valid(_tip):
 		_tip.queue_free()
@@ -515,11 +515,10 @@ func checkItemCollected(items: Array) -> void:
 func _getItemDesNode(itemID: int) -> CanvasItem:
 	var IID := ItemConstants.ITEM_ID
 	var EID := EventConstant.EVENT_ID
-	var eventOf := {IID.EVT04_TOKEN: EID.EVENT_04, IID.EVT06_TOKEN: EID.EVENT_06, IID.EVT12_TOKEN: EID.EVENT_12,
-		IID.EVENT08_TOKEN: EID.EVENT_08, IID.EVENT14_TOKEN: EID.EVENT_14, IID.EVENT_21_TOKEN: EID.EVENT_21,
-		IID.EVENT20_GIFT_TICKET: EID.EVENT_20, IID.EVENT_27_TOKEN: EID.EVENT_27, IID.EVENT_32_TOKEN: EID.EVENT_27,
-		IID.EVENT_28_TOKEN: EID.EVENT_28, IID.EVENT_34_TOKEN: EID.EVENT_34, IID.EVENT_35_TOKEN: EID.EVENT_35,
-		IID.EVENT_30_TOKEN: EID.EVENT_30, IID.EVENT_33_TOKEN: EID.EVENT_33}
+	var eventOf := {IID.EVT04_TOKEN: EID.EVENT_04, IID.EVENT14_TOKEN: EID.EVENT_14, IID.EVENT_21_TOKEN: EID.EVENT_21,
+		IID.EVENT_27_TOKEN: EID.EVENT_27, IID.EVENT_32_TOKEN: EID.EVENT_27, IID.EVENT_28_TOKEN: EID.EVENT_28,
+		IID.EVENT_35_TOKEN: EID.EVENT_35, IID.EVENT_30_TOKEN: EID.EVENT_30, IID.EVENT_33_TOKEN: EID.EVENT_33,
+		IID.EVENT_36_TOKEN: EID.EVENT_36}
 	var inventory: CanvasItem = ui("_btnInventory")
 	match itemID:
 		IID.GOLD:
@@ -529,10 +528,7 @@ func _getItemDesNode(itemID: int) -> CanvasItem:
 		IID.MEDAL:
 			return ui("_imgIconShell")
 		IID.EXP, IID.RANKING_POINT, IID.EXP_BONUS:
-			var e34 = _eventMenu.getEventItem(EID.EVENT_34) if _eventMenu else null  # Event34 uses EXP as its token
-			if e34:
-				return e34
-			return ui("_layoutOffer1").get_node_or_null("_iconRanking") as CanvasItem
+			return _getRankingIcon()
 		IID.EVENT16_FRUIT_BASKET:
 			return ui("_btnMail")
 		IID.ENDLESS_BOSS_FLAME, IID.ENDLESS_BOSS_PEARL, IID.ENDLESS_BOSS_ENERGY, IID.NOC_INDEX_CANDLE:
@@ -601,7 +597,7 @@ func _centreOf(n: Control) -> Vector2:
 # enters only the feature unlock / streak up / coupon / pinball tip ones (_processCheckPopups).
 
 const N_AUTO_POPUP := 5  # GAME_CONFIG.N_AUTO_POPUP
-const POPUP_ID := {OFFER = 1, EVT25 = 11, EVT_ZALOPAY_1 = 15, EVT_ZALOPAY_2 = 16, CHECKIN = 18, RECOMMEND_UPDATE = 19,
+const POPUP_ID := {OFFER = 1, EVT25 = 11, EVT_ZLP_1 = 15, EVT_ZLP_2 = 16, CHECKIN = 18, RECOMMEND_UPDATE = 19,
 	OFFER_FIRST_PAY = 23, CHANGELOG = 25, POPUP_EVENT = "POPUP_EVENT",
 	GUILD_INTRODUCTION = 20, GUILD_CHANGE_POSITION = 21, GUILD_CLAIM_REWARD = 22}  # CONSTANTS.POPUP_ID
 
@@ -639,6 +635,7 @@ func _processCheckPopups() -> void:
 	_checkFeatureUnlocked()
 	_checkStreakUpPopup()
 	checkPopupClaimCoupon()
+	_checkSessionEndOfferPopup()
 	checkPlayTipsPinball()
 	get_tree().create_timer(0.5).timeout.connect(func():
 		if is_instance_valid(self) and is_inside_tree():
@@ -653,16 +650,12 @@ func checkPopups() -> void:
 		if not is_instance_valid(self) or not is_inside_tree():
 			return
 		_checkRecommendUpdatePopup()
-		_checkEventZaloPayPopup()
+		_checkEventZLPPopup()
 		_checkWarningPopup()
 		_checkChangelogPopup()
 		_checkShowReplaceItemsPopup()
-		_checkOfferPopup()
-		_checkFirstPayOfferPopup()
-		_checkEventsPopup()
-		_checkEvent25Popup()
+		_checkLobbyPopups()  # (offer / first pay / events / event25 / guild introduction left the queue)
 		_checkCheckInPopup()
-		_checkGuildIntroductionPopup()
 		_checkGuildChangePositionPopup()
 		_checkExpiredItems()
 		_checkExpiredVipCoupon()
@@ -683,69 +676,69 @@ func checkPopupSecondVN() -> void:
 	_checkFuncsQueue()
 
 
-## _checkEventZaloPayPopup: the ZaloPay sale banner (level 50+ or reborn, offer running, at most 2 a day)
-func _checkEventZaloPayPopup() -> void:
+## _checkEventZLPPopup: the ZLP sale banner (level 50+ or reborn, offer running, at most 2 a day)
+func _checkEventZLPPopup() -> void:
 	var me := LobbyModule.getInstance().getMyUserInfo()
 	if int(me.get("level", 0)) < 50 and int(me.get("levelReborn", 0)) < 1:
 		return
 	if ShopModule.getInstance().getZlpOfferExpiredTime() - TimeUtil.now() <= 0:
 		return
-	var isShow := int(UserData.getNumberFromKey("ZaloPay_Popup", 0)) == ShopModule.getCurrentNumOfDays()
-	if isShow and int(UserData.getNumberFromKey("ZaloPay_Popup_Count", 0)) == 2:
+	var isShow := int(UserData.getNumberFromKey("ZLP_Popup", 0)) == ShopModule.getCurrentNumOfDays()
+	if isShow and int(UserData.getNumberFromKey("ZLP_Popup_Count", 0)) == 2:
 		return
 	if SystemModule.isOn("USE_EVENT_ZALOPAY"):
-		_addFuncToQueue(_popupEventZaloPay)
+		_addFuncToQueue(_popupEventZLP)
 
 
-func _popupEventZaloPay() -> void:
-	var type := _zaloPayOfferType()
+func _popupEventZLP() -> void:
+	var type := _ZLPOfferType()
 	if type < 0:
 		_checkFuncsQueue()
 		return
-	PopupManager.markPopup(POPUP_ID.EVT_ZALOPAY_1 if type == EventZalopayBanner.TYPE.SALE_90 else POPUP_ID.EVT_ZALOPAY_2)
-	if ShopModule.getInstance().showEventZalopayBanner(_checkFuncsQueue, type) == null:
+	PopupManager.markPopup(POPUP_ID.EVT_ZLP_1 if type == EventZLPBanner.TYPE.SALE_90 else POPUP_ID.EVT_ZLP_2)
+	if ShopModule.getInstance().showEventZLPBanner(_checkFuncsQueue, type) == null:
 		_checkFuncsQueue()
 
 
-## the ZaloPay sale running: first pay (-90%) before repay (-50%), -1 when none
-func _zaloPayOfferType() -> int:
+## the ZLP sale running: first pay (-90%) before repay (-50%), -1 when none
+func _ZLPOfferType() -> int:
 	var sm := ShopModule.getInstance()
-	if sm.getZaloPayPromoFirstPay().size() > 0 and SystemModule.isOn("USE_EVENT_ZALOPAY_1ST"):
-		return EventZalopayBanner.TYPE.SALE_90
-	if sm.getZaloPayPromoRePay().size() > 0 and SystemModule.isOn("USE_EVENT_ZALOPAY_RE"):
-		return EventZalopayBanner.TYPE.SALE_50
+	if sm.getZLPPromoFirstPay().size() > 0 and SystemModule.isOn("USE_EVENT_ZALOPAY_1ST"):
+		return EventZLPBanner.TYPE.SALE_90
+	if sm.getZLPPromoRePay().size() > 0 and SystemModule.isOn("USE_EVENT_ZALOPAY_RE"):
+		return EventZLPBanner.TYPE.SALE_50
 	return -1
 
 
-## refreshOfferZaloPay (ShopModule after ZALOPAY_PROMOTION): the ZaloPay sale icon in the offer column 1
-func refreshOfferZaloPay() -> void:
+## refreshOfferZLP (ShopModule after ZLP_PROMOTION): the ZLP sale icon in the offer column 1
+func refreshOfferZLP() -> void:
 	var col: Control = ui("_layoutOffer1")
-	for n in ["ZaloPayOfferFisrtPayIcon", "ZaloPayOfferRepayIcon"]:
+	for n in ["ZLPOfferFisrtPayIcon", "ZLPOfferRepayIcon"]:
 		var old := col.get_node_or_null(n)
 		if old:
 			old.queue_free()
 			old.name = n + "_old"
-	_initOffersZaloPay()
+	_initOffersZLP()
 
 
-func _initOffersZaloPay() -> void:
+func _initOffersZLP() -> void:
 	if not SystemModule.isOn("USE_EVENT_ZALOPAY") or ShopModule.getInstance().getZlpOfferExpiredTime() - TimeUtil.now() <= 0:
 		return
-	var type := _zaloPayOfferType()
+	var type := _ZLPOfferType()
 	if type < 0:
 		return
-	var nodeName := "ZaloPayOfferFisrtPayIcon" if type == EventZalopayBanner.TYPE.SALE_90 else "ZaloPayOfferRepayIcon"
+	var nodeName := "ZLPOfferFisrtPayIcon" if type == EventZLPBanner.TYPE.SALE_90 else "ZLPOfferRepayIcon"
 	var col: Control = ui("_layoutOffer1")
 	if col.get_node_or_null(nodeName):
 		return
-	var icon := EventZalopayBanner.ZaloPayOfferIcon.create(type)
+	var icon := EventZLPBanner.ZLPOfferIcon.create(type)
 	icon.name = nodeName
 	col.add_child(icon)
-	_layoutZaloPayOfferIcon()
+	_layoutZLPOfferIcon()
 
 
-## the ZaloPay icon goes last in the offer column 1 (under the offer icons)
-func _layoutZaloPayOfferIcon() -> void:
+## the ZLP icon goes last in the offer column 1 (under the offer icons)
+func _layoutZLPOfferIcon() -> void:
 	var col: Control = ui("_layoutOffer1")
 	var top := 10.0
 	if col.get_node_or_null("_iconRanking"):
@@ -753,10 +746,10 @@ func _layoutZaloPayOfferIcon() -> void:
 	if _offerIconContainer:
 		top = _offerIconContainer.position.y + _offerIconContainer.getHeight() * _offerIconContainer.scale.y + 10
 	var w := col.size.x if col.size.x > 0 else 100.0
-	for n in ["ZaloPayOfferFisrtPayIcon", "ZaloPayOfferRepayIcon"]:
+	for n in ["ZLPOfferFisrtPayIcon", "ZLPOfferRepayIcon"]:
 		var icon := col.get_node_or_null(n) as Control
 		if icon:
-			icon.position = Vector2(w * 0.5, top + EventZalopayBanner.ZaloPayOfferIcon.SIZE.y * 0.5)
+			icon.position = Vector2(w * 0.5, top + EventZLPBanner.ZLPOfferIcon.SIZE.y * 0.5)
 
 
 ## _checkWarningPopup: the server's warning (REFUND_WARNING) once, titled "warning"
@@ -790,6 +783,55 @@ func _checkChangelogPopup() -> void:
 			MailModule.getInstance().showChangelogPopup(_checkFuncsQueue))
 
 
+## _checkLobbyPopups: the lobby popups are server-driven — PopupRuleManager's lobbyIds (priority order; VIP already
+## filtered by the server) up to lobbyShowCnt; an id not available now (piggy bank event over) is skipped; "queued"
+## = the queue grew. No ids (no answer yet) -> no lobby popup this session.
+func _checkLobbyPopups() -> void:
+	PopupRuleManager.resetLobbyPopupIndex()
+	var ids := PopupRuleManager.getLobbyPopupIds()
+	var maxCnt := PopupRuleManager.getLobbyShowCnt()
+	var shownCnt := 0
+	var LID := ProtoEnum.popup.LobbyPopupID
+	for id in ids:
+		if shownCnt >= maxCnt:
+			break
+		var before := _funcsQueue.size()
+		match int(id):
+			LID.LOBBY_PIGGY_BANK:
+				_checkLobbyPiggyBank()
+			LID.LOBBY_OFFER:
+				_checkOfferPopup()
+			LID.LOBBY_VIP:
+				_checkLobbyVip()
+		if _funcsQueue.size() > before:
+			shownCnt += 1
+
+
+## the piggy bank (Event15) after its shop info (SHOP_FISHY_BANK)
+func _checkLobbyPiggyBank() -> void:
+	if not Event15Data.getInstance().isAvailable():
+		return
+	_addFuncToQueue(func():
+		OfferManager.getInstance().requestShopInfo(ShopConstant.SHOP_TYPE.SHOP_FISHY_BANK, func():
+			if is_instance_valid(self) and is_inside_tree():
+				Event15Manager.getInstance().showPopup(_checkFuncsQueue, ItemConstants.ITEM_ID.GOLD, -1,
+					OfferManager.FROM_FLOW.LOBBY)))
+
+
+## LOBBY_VIP is in lobbyIds only when the server resolved it: no VipData.isAvailable() check here (unlike bankrupt)
+func _checkLobbyVip() -> void:
+	_addFuncToQueue(func():
+		VipManager.getInstance().showPopup(VipData.getInstance().getRecommendType(), _checkFuncsQueue,
+			OfferManager.FROM_FLOW.LOBBY))
+
+
+## _checkSessionEndOfferPopup: the prophecy's session end offer
+func _checkSessionEndOfferPopup() -> void:
+	if not ProphecyManager.getInstance().hasSessionEndOfferReady():
+		return
+	_addFuncToQueue(func(): ProphecyManager.getInstance().showSessionEndOfferPopup(self, _checkFuncsQueue))
+
+
 ## _checkOfferPopup: each main menu / wheel offer (not the inverse group) pops once, in turn
 func _checkOfferPopup() -> void:
 	if not PopupManager.canPopup(POPUP_ID.OFFER):
@@ -803,6 +845,7 @@ func _checkOfferPopup() -> void:
 
 
 ## _checkFirstPayOfferPopup: the first pay offer (a pay channel with gifts), once
+## (removed from checkPopups: the first pay offer is icon-only in the lobby now)
 func _checkFirstPayOfferPopup() -> void:
 	if PopupManager.canPopup(POPUP_ID.OFFER_FIRST_PAY) and OfferFistPayData.getInstance().hasOffer():
 		_addFuncToQueue(_popupFirstPayOffer)
@@ -820,6 +863,7 @@ func _popupFirstPayOffer() -> void:
 
 
 ## _checkEventsPopup: the running events' banners (a banner's "play" opens its event and ends the queue, as in JS)
+## (removed from checkPopups: the event banner moved to the mailbox hot news; not in the auto queue any more)
 func _checkEventsPopup() -> void:
 	if EventPopupBanner.getListEventAvailable().size() > 0 and PopupManager.canPopup(POPUP_ID.POPUP_EVENT):
 		_addFuncToQueue(func():
@@ -828,6 +872,7 @@ func _checkEventsPopup() -> void:
 				_checkFuncsQueue())
 
 
+## (no longer in the auto queue: Event25's milestone shows as a reward item in the payment UI instead)
 func _checkEvent25Popup() -> void:
 	if Event25Data.getInstance().isAvailable() and PopupManager.canPopup(POPUP_ID.EVT25):
 		_addFuncToQueue(func():
@@ -944,7 +989,7 @@ func getDestinationNodeOfFeature(featureId: int) -> Control:
 		F.EVENT:
 			return _eventMenu
 		F.RANKING:
-			return ui("_layoutOffer1").get_node_or_null("_iconRanking") as Control
+			return _getRankingIcon()
 		F.OFFER:
 			return _offerIconContainer
 		F.REBORN:
@@ -1111,11 +1156,14 @@ func _initReborn() -> void:
 		var icon := RebornArmorial.new(rank, RebornArmorial.TYPE_MINI, 0.8)
 		icon.name = "_iconReborn"
 		node.add_child(icon)
-		node.z_index = 2
+		CCZOrder.setLocalZOrder(node, 2)  # sibling order, not z_index
 
 
 ## _initRanking: the ranking icon at the top of the offer column (ranking open + level reached)
+## (the JS returns at once now: RankingCommonIcon replaced it; kept until ranking-common is ported)
 func _initRanking() -> void:
+	if NotifyUtil.globalClass("RankingCommonModule") != null:
+		return
 	var m := RankingNewModule.getInstance()
 	if not (m.rankingIsOpen() and m.isUnlocked()):
 		return
@@ -1125,6 +1173,92 @@ func _initRanking() -> void:
 	var icon := RankingIcon.new()
 	col.add_child(icon)
 	icon.position = Vector2(col.size.x * 0.5 if col.size.x > 0 else 50.0, 10 + RankingIcon.SIZE.y * 0.5)
+
+
+var _iconRankingCommon: Control = null
+var _rankingCommonInfoListener := false
+
+
+## _loadRankingCommonIcon: RankingCommonModule's icon at the top of the offer column 1 (ranking-common is a new JS
+## module: everything below is looked up at run time, a no-op until it is ported)
+func _loadRankingCommonIcon() -> void:
+	var module := _rankingCommonModule()
+	if module == null:
+		return
+	_addRankingCommonInfoListener()
+	_refreshRankingCommonIcon()
+	if module.has_method("requestInfo"):
+		module.call("requestInfo")
+
+
+func _rankingCommonModule() -> Object:
+	var c := NotifyUtil.globalClass("RankingCommonModule")
+	return c.call(&"getInstance") if c else null
+
+
+func _addRankingCommonInfoListener() -> void:
+	if _rankingCommonInfoListener:
+		return
+	_rankingCommonInfoListener = true
+	# RankingCommonConstants.Event.Info / DetailInfo / Reddot, the CUSTOM_EVENT ranking ones, NocIndexConstants.Event
+	for eventName in ["RankingCommonInfo", "RankingCommonDetailInfo", "RankingCommonReddot",
+			CustomEvent.UPDATE_RANKING_ICON_INFO, CustomEvent.UPDATE_GUILD_LEAGUE_RANKING_INFO,
+			CustomEvent.ENDLESS_BOSS_RANKING_INFO, CustomEvent.ENDLESS_BOSS_RANKING_TABLE,
+			CustomEvent.ENDLESS_BOSS_RANKING_CLAIM, "NocIndexRankingUpdated", "NocIndexInfoLoaded",
+			"NocIndexDailyRankingClaimed"]:
+		EventBus.addListenerToNode(self, eventName, func(_v): _refreshRankingCommonIcon())
+
+
+## the icon of the available priority ranking type: removed when there is no info, re-created when its layout
+## class changes, else updated
+func _refreshRankingCommonIcon() -> void:
+	var col := ui("_layoutOffer1") as Control
+	var module := _rankingCommonModule()
+	var iconClass := NotifyUtil.globalClass("RankingCommonIcon")
+	if col == null or module == null or iconClass == null:
+		return
+	var hasInfo := bool(module.call("hasInfo"))
+	var priorityType = module.call("getAvailablePriorityType")
+	var eventT1Id = module.call("getCurrentEventT1RankingEventId")
+	if not eventT1Id:
+		eventT1Id = module.call("getCurrentEventT1EventId")
+	if not hasInfo or priorityType == null:
+		if _iconRankingCommon and is_instance_valid(_iconRankingCommon):
+			_iconRankingCommon.queue_free()
+			_iconRankingCommon = null
+			_syncOfferData()  # the offer column takes the room back
+		_iconRankingCommon = null
+		return
+	var ccsClassName = iconClass.call(&"getCCSClassName", priorityType, eventT1Id)
+	if _iconRankingCommon and is_instance_valid(_iconRankingCommon):
+		if _iconRankingCommon.get("_ccsClassName") == ccsClassName:
+			_iconRankingCommon.call("updateInfo")
+			return
+		_iconRankingCommon.queue_free()
+		_iconRankingCommon.name = "_iconRankingCommon_old"
+	_iconRankingCommon = iconClass.call(&"create", ccsClassName)
+	if _iconRankingCommon == null:
+		return
+	_iconRankingCommon.name = "_iconRankingCommon"
+	col.add_child(_iconRankingCommon)
+	var w := col.size.x if col.size.x > 0 else 100.0
+	_iconRankingCommon.position = Vector2((w - _iconRankingCommon.size.x) * 0.5, 10)  # top-left origin, 100 x 90
+	if _iconRankingCommon.has_method("syncLayoutVisibility"):
+		_iconRankingCommon.call("syncLayoutVisibility")
+	_syncOfferData()  # the icon came after RANKING_INFO: lay the offer column out around it
+
+
+## _getRankingIcon: the ranking common icon, else the old ranking icon
+func _getRankingIcon() -> Control:
+	if _iconRankingCommon and is_instance_valid(_iconRankingCommon):
+		return _iconRankingCommon
+	return ui("_layoutOffer1").get_node_or_null("_iconRanking") as Control
+
+
+## getBtnRankingPos: the ranking icon's world position (its centre on the canvas)
+func getBtnRankingPos() -> Vector2:
+	var icon := _getRankingIcon()
+	return icon.get_global_transform_with_canvas() * (icon.size * 0.5) if icon else Vector2.ZERO
 
 
 ## _initSurveys: an icon per survey not expired (VIP, piggy bank voucher, world boss) in the offer column 2
@@ -1292,7 +1426,7 @@ func _initAvatar() -> void:
 	img.add_child(_avatar)
 	_avatar.position = img.size * 0.5
 	_avatar.updateAvatar(str(LobbyModule.getInstance().getMyUserInfo().get("avatar", "")))
-	ui("_nodeReborn").z_index = 2
+	CCZOrder.setLocalZOrder(ui("_nodeReborn"), 2)  # sibling order, not z_index
 	UIUtils.setCocosY(img, 10)
 	_avatar.adaptWithSize(135, 135)
 
@@ -1317,10 +1451,11 @@ func refreshProfile() -> void:
 	setAvatar(str(me.get("avatar", "")))
 	_initReborn()
 	_initRanking()  # MenuLayer._initRanking
+	_loadRankingCommonIcon()
 	_initSurveys()  # MenuLayer._initSurveys
 	_initStreak()
 	_syncWheelX()
-	_initOffersZaloPay()
+	_initOffersZLP()
 	_initFishyBank()  # MenuLayer._initFishyBank (Event15, session bb)
 	_initOffer()  # MenuLayer._initOffer (offer session bb)
 	checkName()
@@ -1402,6 +1537,24 @@ static func isSexy() -> bool:
 
 
 # ──────────────────────── Background (_initBgr / _initMascot) ────────────────────────
+
+## the start map's background images + spines into the LOBBY loading (LoaderScene.loadForScreen): created at _initBgr,
+## they are not in the resMg.json lobby group, so the mascot spine (atlas, skeleton, texture) loaded on the lobby's
+## first frame (100-200 ms)
+static func addStartMapResources(info: ResourceInfo) -> void:
+	var module := MapSagaModule.getInstance()
+	var isNewAccount := bool(LobbyModule.getInstance().getMyUserInfo().get("isRegister", false))
+	var mapId := module.getActiveMapId()
+	if module.hasTrialMapSagaToTry() and RoomModule.getInstance().sessionCount == 0 and not isNewAccount:
+		mapId = module.getTrialMapId()
+	var table := resSexy if isSexy() else resNoSexy
+	var r: Dictionary = table.get(str(mapId) if mapId > 0 else "1", resNoSexy["1"])
+	info.addResource(ResourceInfo.SPINE, [r.get("mascot", ""), r.get("backgroundSpine", "")])
+	info.addResource(ResourceInfo.IMAGE, [r.get("background", ""), r.get("backgroundMark", "")])
+	# scripts found at run time (NotifyUtil.globalClass): not compiled with the lobby, their first load compiles them
+	# and the classes they use (RankingCommonIcon: 170 ms on the lobby's first frame)
+	info.addResource(ResourceInfo.IMAGE, ["res://scripts/ranking_common/view/RankingCommonIcon.gd"])
+
 
 func _getStartMapId() -> int:
 	var module := MapSagaModule.getInstance()
@@ -1938,6 +2091,8 @@ func _onEnterTransitionDidFinishEvents() -> void:
 	fd.resetSessionData()
 	loadEvents()
 	EventActiveListNetworkHandler.getInstance().refreshOnLobbyEnter()
+	# refreshCycleHintEventsOnLobbyEnter (Event15's part waits for its port)
+	ProphecyManager.getInstance().refreshCycleHintIfNeeded()
 	# isNewAccount / in the tutorial: no lobby popups, JS continues the tutorial instead (a room again)
 	if not TutorialManager.getInstance().checkContinueInLobby(self):
 		_processCheckPopups()
@@ -1965,7 +2120,7 @@ const OFFER_MENU_TYPES := [OfferConstant.TYPE.MAIN_MENU, OfferConstant.TYPE.ZALO
 var _offerIconContainer: OfferIconContainer = null
 
 
-## the offer icons (main menu / ZaloPay / wheel offers) in the offer column 1, under the ranking icon
+## the offer icons (main menu / ZLP / wheel offers) in the offer column 1, under the ranking icon
 func _initOffer() -> void:
 	if _offerIconContainer:
 		return
@@ -1986,13 +2141,15 @@ func _syncOfferData() -> void:
 	var ranking := col.get_node_or_null("_iconRanking")
 	if ranking:
 		top += RankingIcon.SIZE.y + 10
+	elif is_instance_valid(_iconRankingCommon) and _iconRankingCommon.visible:
+		top += _iconRankingCommon.size.y + 10
 	if is_instance_valid(_iconFishyBank):  # the piggy bank under the ranking icon, the offers under it
 		var h: float = _iconFishyBank.getDefaultSize().y * _iconFishyBank.scale.y
 		_iconFishyBank.position = Vector2((col.size.x if col.size.x > 0 else 100.0) * 0.5, top + h * 0.5)
 		top += h + 10
 	var w := (col.size.x if col.size.x > 0 else 100.0)
 	_offerIconContainer.position = Vector2(w * 0.5 - OfferConstant.ICON_WIDTH * 0.9 * 0.5, top)
-	_layoutZaloPayOfferIcon()  # (lobby session: the ZaloPay sale icon stays under the offers)
+	_layoutZLPOfferIcon()  # (lobby session: the ZLP sale icon stays under the offers)
 
 
 func onOfferInfoResponse(r) -> void:
@@ -2085,6 +2242,7 @@ func refreshRedDotGuild() -> void:
 
 
 ## _checkGuildIntroductionPopup: the guild introduction, once per user when the feature is open
+## (removed from checkPopups' lobby queue)
 func _checkGuildIntroductionPopup() -> void:
 	if GuildManager.getInstance().hasIntroduction() and PopupManager.canPopup(POPUP_ID.GUILD_INTRODUCTION):
 		_addFuncToQueue(_popupGuildIntroduction)

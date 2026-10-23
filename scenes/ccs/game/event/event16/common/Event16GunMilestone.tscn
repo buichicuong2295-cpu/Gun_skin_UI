@@ -1,10 +1,10 @@
 [gd_scene load_steps=7 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-info/event16_frame_gun_1.png.tres" id="1038"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/gun-n-bullet/new_gun_small_11.png.tres" id="1039"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-info/event16_line_1.png.tres" id="1040"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-info/icon_check_circle_green.png.tres" id="1041"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-info/event16_frame_gun_1.png.tres" id="922"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/gun-n-bullet/new_gun_small_11.png.tres" id="923"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-info/event16_line_1.png.tres" id="924"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-info/icon_check_circle_green.png.tres" id="925"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
 font = ExtResource("9")
@@ -17,6 +17,8 @@ offset_right = 0
 
 offset_bottom = 0
 
+mouse_filter = 2
+
 [node name="_imgMilestone" type="TextureRect" parent="."]
 anchor_left = 0
 anchor_right = 0
@@ -27,7 +29,7 @@ offset_right = 240
 offset_top = -30.4808
 offset_bottom = 29.5192
 pivot_offset = Vector2(240.0, 30.0)
-texture = ExtResource("1038")
+texture = ExtResource("922")
 expand_mode = 1
 mouse_filter = 2
 
@@ -41,7 +43,7 @@ offset_right = 69.9463
 offset_top = -59.4647
 offset_bottom = -0.4647
 pivot_offset = Vector2(30.0, 29.5)
-texture = ExtResource("1039")
+texture = ExtResource("923")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.8, 0.8)
@@ -74,7 +76,7 @@ offset_right = 2.5
 offset_top = -27
 offset_bottom = 27
 pivot_offset = Vector2(2.5, 27.0)
-texture = ExtResource("1040")
+texture = ExtResource("924")
 expand_mode = 1
 mouse_filter = 2
 
@@ -99,7 +101,7 @@ offset_right = 17.5
 offset_top = -17.5
 offset_bottom = 17.5
 pivot_offset = Vector2(17.5, 17.5)
-texture = ExtResource("1041")
+texture = ExtResource("925")
 expand_mode = 1
 mouse_filter = 2
 
@@ -113,7 +115,7 @@ offset_right = -112.5
 offset_top = -17.5
 offset_bottom = 17.5
 pivot_offset = Vector2(17.5, 17.5)
-texture = ExtResource("1041")
+texture = ExtResource("925")
 expand_mode = 1
 mouse_filter = 2
 
@@ -127,7 +129,7 @@ offset_right = -47.5
 offset_top = -17.5
 offset_bottom = 17.5
 pivot_offset = Vector2(17.5, 17.5)
-texture = ExtResource("1041")
+texture = ExtResource("925")
 expand_mode = 1
 mouse_filter = 2
 
@@ -141,7 +143,7 @@ offset_right = 82.5
 offset_top = -17.5
 offset_bottom = 17.5
 pivot_offset = Vector2(17.5, 17.5)
-texture = ExtResource("1041")
+texture = ExtResource("925")
 expand_mode = 1
 mouse_filter = 2
 
@@ -155,6 +157,6 @@ offset_right = 147.5
 offset_top = -17.5
 offset_bottom = 17.5
 pivot_offset = Vector2(17.5, 17.5)
-texture = ExtResource("1041")
+texture = ExtResource("925")
 expand_mode = 1
 mouse_filter = 2

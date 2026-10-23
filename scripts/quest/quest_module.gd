@@ -1,7 +1,7 @@
 ## QuestModule — ported from src/game/quest/QuestModule.js (+ protocol/QuestRequests.js, QuestResponses.js as inner
 ## classes; field order is the wire format). Daily quests: list, claim (one at a time, 3 s guard), renew with gems,
 ## quick finish, weekly progress gifts.
-## TODO(GĐ3-5): EventManager.earnToken(rewards) on claim / weekly gift, offer coupon rewards (OfferManager),
+## TODO(GĐ3-5): EventManager.earnToken(rewards) on claim / weekly gift,
 ##              in-room "quest complete" notification, event token fly (PopupNewUserGiftDaily.getTokenIDByEvent).
 class_name QuestModule
 extends RootNetworkHandler
@@ -129,6 +129,7 @@ func onQuestClaimResponse(response: QuestClaimResponse) -> void:
 			for item in quest.getItems():
 				if ItemsManager.getInstance().getItemCategory(item["id"]) == ItemConstants.CATEGORY.OFFER_COUPON:
 					needToUpdateInventory = true
+					OfferManager.getInstance().onReceiveOfferCoupon(item["id"], float(item.get("amount", 0)))
 		if needToUpdateInventory:
 			LobbyModule.getInstance().sendUpdateInventory()
 		data.removeQuest(id)

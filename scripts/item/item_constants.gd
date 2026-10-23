@@ -6,8 +6,8 @@ extends RefCounted
 ## ItemConstants.BuffGoldIds
 const BUFF_GOLD_IDS := [10014, 10015, 10020, 10021, 10022, 10023, 10024, 10025, 10026, 10027, 10028, 10029, 10030, 10031, 10032, 10033]
 ## ITEM_CONFIG.ITEMS / ITEM_CONFIG.ANIMATION
-const ITEM_CONFIG_ITEMS := [{"id":-2,"scale":1,"scaleTo":0.3,"rotate":-90,"frames":["xu1.png","xu2.png","xu3.png"]},{"id":-3,"scale":0.7,"scaleTo":0.7,"rotate":0,"frames":[]},{"id":-4,"scale":0.7,"scaleTo":0.7,"rotate":0,"frames":[]},{"id":20401,"scale":1,"scaleTo":0.3,"rotate":0,"frames":[]},{"id":20501,"scale":0.8,"scaleTo":0.3,"rotate":0,"frames":[]}]
-const ITEM_CONFIG_ANIMATION := {"COIN":["Gold_01.png","Gold_02.png","Gold_03.png","Gold_04.png","Gold_05.png","Gold_06.png","Gold_07.png","Gold_08.png"],"RANKING_POINT":["common_exp.png"],"GEM":["common_diamond.png"],"EXP":["common_exp.png"],"MEDAL":["icon_medal.png"],"E26_POINT":["e26_point.png"]}
+const ITEM_CONFIG_ITEMS := [{"id":-2,"scale":1,"scaleTo":0.3,"rotate":-90,"frames":["xu1.png","xu2.png","xu3.png"]},{"id":-3,"scale":0.7,"scaleTo":0.7,"rotate":0,"frames":[]},{"id":-4,"scale":0.7,"scaleTo":0.7,"rotate":0,"frames":[]},{"id":20401,"scale":1,"scaleTo":0.3,"rotate":0,"frames":[]}]
+const ITEM_CONFIG_ANIMATION := {"COIN":["Gold_01.png","Gold_02.png","Gold_03.png","Gold_04.png","Gold_05.png","Gold_06.png","Gold_07.png","Gold_08.png"],"RANKING_POINT":["common_exp.png"],"GEM":["common_diamond.png"],"EXP":["common_exp.png"],"MEDAL":["icon_medal.png"]}
 
 
 ## ItemConstants.CATEGORY
@@ -80,11 +80,7 @@ class ATTRIBUTE_TYPE:
 class FROM_FEATURE:
 	const NONE := 0
 	const EVENT_01 := 1
-	const EVENT_03 := 2
 	const EVENT_04 := 3
-	const EVENT_06 := 4
-	const EVENT_08 := 6
-	const EVENT_12 := 8
 	const EVENT_14 := 9
 	const EVENT_15 := 10
 	const EVENT_16 := 11
@@ -93,13 +89,11 @@ class FROM_FEATURE:
 	const OFFER := 14
 	const VIP := 15
 	const EVENT_21 := 16
-	const EVENT_11_NEW := 17
 	const PROPHECY := 18
 	const GUILD_QUEST := 19
 	const QUEST := 20
 	const EVENT_27 := 27
 	const EVENT_28 := 28
-	const EVENT_29 := 29
 
 
 ## ItemConstants.ITEM_ID
@@ -110,7 +104,7 @@ class ITEM_ID:
 	const MEDAL := -4
 	const RANKING_POINT := -10
 	const PROPHECY := 12
-	const EVENT13_ACTION_POINT := -6
+	const EVENT_ACTION_POINT := -6
 	const EVENT24_ACTION_POINT := -7
 	const ACHIEVEMENT_POINT := -5
 	const EXP_BONUS := -11
@@ -230,21 +224,8 @@ class ITEM_ID:
 	const ATW_HUD_PLATINUM := 20203
 	const ATW_HUD_DIAMOND := 20204
 	const ATW_WING := 20205
-	const EVT02_TOKEN := 20100
 	const EVT03_TOKEN := 9091
 	const EVT04_TOKEN := 20201
-	const EVT06_TOKEN := 20401
-	const EVT07_TOKEN := 20501
-	const EVT12_TOKEN := 20551
-	const BP_01_GOLD := 20320
-	const BP_02_GOLD := 20330
-	const BP_03_GOLD := 20340
-	const BP_01_SHELL := 20350
-	const BP_02_SHELL := 20360
-	const BP_01_DIAMOND := 20370
-	const BP_02_DIAMOND := 20380
-	const BP_03_DIAMOND := 20390
-	const BUBBLE_SHARK_BBGOLD := 20420
 	const GEM_001 := 10071
 	const GEM_002 := 10072
 	const GEM_003 := 10073
@@ -252,7 +233,6 @@ class ITEM_ID:
 	const GEM_005 := 10075
 	const GEM_006 := 10076
 	const GEM_007 := 10077
-	const EVENT08_TOKEN := 20601
 	const DRAGON_KNIGHT_HUD := 20602
 	const DRAGON_KNIGHT_BULLET := 20603
 	const DRAGON_KNIGHT_WING := 20605
@@ -266,7 +246,6 @@ class ITEM_ID:
 	const IRON_MAN_GUN_SKIN := 30007
 	const LUFFY_GUN_SKIN := 30008
 	const YASUO_GUN_SKIN := 30009
-	const EVENT12_PASS := 21002
 	const EVENT14_TOKEN := 20704
 	const EVENT14_SUB_TOKEN := 20705
 	const EVENT15_TOKEN := 20706
@@ -386,7 +365,6 @@ class ITEM_ID:
 	const RONALDO_WINGS := 20942
 	const RONALDO_TRAIL := 20943
 	const LUFFY_GEM := 10081
-	const EVENT20_GIFT_TICKET := 21102
 	const EVENT_21_TOKEN := 21201
 	const EVENT_21_SUB_TOKEN := 21202
 	const EVENT_31_TOKEN := 21601
@@ -403,11 +381,7 @@ class ITEM_ID:
 	const EVENT_27_SUB_TOKEN := 20481
 	const EVENT_32_TOKEN := 21900
 	const EVENT_28_TOKEN := 21501
-	const EVENT_29_TOKEN := 21600
 	const EVENT_35_TOKEN := 20651
-	const EVENT_34_TOKEN := 21850
-	const EVENT_34_ACC_TOKEN := 21851
-	const EVENT_34_PASS := 21852
 	const EVENT_30_TOKEN := 21701
 	const EVENT_30_SUB_TOKEN := 21702
 	const EVENT_30_PRIVATE_TOKEN_1 := 21703
@@ -418,10 +392,10 @@ class ITEM_ID:
 	const EVENT_30_PRIVATE_TOKEN_6 := 21708
 	const EVENT_33_TOKEN := 21800
 	const EVENT_33_SUB_TOKEN := 21801
+	const EVENT_36_TOKEN := 21950
 	const EVENT_24_TICKET := 21003
 	const MEMBER_SHIP_TOKEN := 21004
 	const MEMBERSHIP_CARD := 10101
-	const EVENT26_POINT := 21005
 	const SANJI_GUN_SKIN := 20929
 	const SANJI_PREMIUM_GUN_SKIN := 20944
 	const SANJI_TRAIL := 20930
@@ -545,6 +519,11 @@ class ITEM_ID:
 	const GOLDEN_DUCK_GUN := 30093
 	const GOLDEN_DUCK_TRAIL := 30094
 	const GOLDEN_DUCK_WINGS := 30095
+	const METAL_DRAGON_WINGS := 30801
+	const WOOD_DRAGON_WINGS := 30802
+	const WATER_DRAGON_WINGS := 30803
+	const FIRE_DRAGON_WINGS := 30804
+	const EARTH_DRAGON_WINGS := 30805
 	const TRUNK_GUN := 20990
 	const GENOS_GUN := 20991
 	const HISOKA_GUN := 20992
@@ -609,6 +588,11 @@ class ITEM_ID:
 	const ENDLESS_BOSS_FLAME := 60003
 	const NOC_INDEX_MILESTONE := 20650
 	const NOC_INDEX_CANDLE := 15
+
+
+## ItemConstants.isGuildRequired: the buffs that need a guild (BUFF_GUILD_SCORE)
+static func isGuildRequired(itemId: int) -> bool:
+	return itemId in [ITEM_ID.BUFF_GUILD_SCORE]
 
 
 static func isBuffGold(itemId: int) -> bool:

@@ -1,9 +1,9 @@
 [gd_scene load_steps=9 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/trophy_c1.png.tres" id="2963"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/room_item_bg_bar.png.tres" id="2964"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/room_item_green_bar.png.tres" id="2965"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/trophy_c1.png.tres" id="2978"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/room_item_bg_bar.png.tres" id="2979"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/room_item_green_bar.png.tres" id="2980"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -25,6 +25,8 @@ outline_color = Color(0, 0, 0, 1)
 offset_right = 0
 
 offset_bottom = 0
+
+mouse_filter = 2
 
 [node name="_layoutBgr" type="Panel" parent="."]
 anchor_left = 0
@@ -49,7 +51,7 @@ offset_right = 95.5
 offset_top = -184.5
 offset_bottom = 184.5
 pivot_offset = Vector2(95.5, 184.5)
-texture = ExtResource("2963")
+texture = ExtResource("2978")
 expand_mode = 1
 mouse_filter = 2
 
@@ -89,7 +91,7 @@ offset_right = 57
 offset_top = -22.5
 offset_bottom = 22.5
 pivot_offset = Vector2(57.0, 22.5)
-texture = ExtResource("2964")
+texture = ExtResource("2979")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.75, 0.75)
@@ -104,7 +106,7 @@ offset_right = 58
 offset_top = -23.5
 offset_bottom = 23.5
 pivot_offset = Vector2(58.0, 23.5)
-texture_progress = ExtResource("2965")
+texture_progress = ExtResource("2980")
 min_value = 0
 max_value = 100
 value = 50.0

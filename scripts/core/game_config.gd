@@ -1,5 +1,6 @@
 ## GC — ported subset of gc.* (src/gamemgr/GameConfig.js, src/config/ServerConfig.js)
-## Server is chosen by res://config_env.json {"ServerConnect": "local|dev|sandbox|live|happy", "UserId": 123}
+## Server is chosen by res://config_env.json {"ServerConnect": "local|dev|sandbox|live|happy", "UserId": 123,
+## "Market": "vn|br|gl|..."}
 ## (gitignored). Missing file -> local, same as the Cocos win simulator (ServerConfig.js). Never defaults to live.
 class_name GC
 extends RefCounted
@@ -36,6 +37,20 @@ static func loadEnv() -> void:
 	if data is Dictionary:
 		LOGIN_USER_ID = int(data.get("UserId", 0))
 		PACKET_LOG = bool(data.get("PacketLog", false))
+		setMarket(str(data.get("Market", "")))
+
+
+## the build market by its country code (config_env.json "Market", written by the CI from the build folder's
+## config.json "country", like the JS build's market): DEFAULT_LANGUAGE + MARKET. Unknown / empty: VN.
+static func setMarket(countryCode: String) -> void:
+	if countryCode == "":
+		return
+	for lang in LangsConfig.CONFIG:
+		if LangsConfig.CONFIG[lang].get("countryCode", "") == countryCode:
+			DEFAULT_LANGUAGE = lang
+			MARKET = LangsConfig.CONFIG[lang]
+			return
+	push_warning("[GC] unknown market %s, keeping %s" % [countryCode, MARKET.get("countryCode", "")])
 
 
 static func isLocal() -> bool:

@@ -1,18 +1,18 @@
-[gd_scene load_steps=29 format=3]
+[gd_scene load_steps=30 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_guild_league_score.png.tres" id="113"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_help.png.tres" id="173"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/common_reddot.png.tres" id="331"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/guild_medal_1.png.tres" id="2092"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/guild_league_frame_tab_1.png" id="2115"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/guild_league_frame_tab_2.png.tres" id="2116"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/guild_league_frame_info.png.tres" id="2117"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/popup/wanted_frame.png.tres" id="2118"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/guild_league_frame_time.png.tres" id="2119"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/guild_league_tag_level.png.tres" id="2120"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/guild_league_tab.png.tres" id="2122"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/guild_league_tab_btn.png.tres" id="2123"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/common_reddot.png.tres" id="336"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/guild_medal_1.png.tres" id="2087"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/guild_league_frame_tab_1.png" id="2114"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/guild_league_frame_tab_2.png.tres" id="2115"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/guild_league_frame_info.png.tres" id="2116"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/popup/wanted_frame.png.tres" id="2117"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/guild_league_frame_time.png.tres" id="2118"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/guild_league_tag_level.png.tres" id="2119"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/guild_league_tab.png.tres" id="2121"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-1/guild_league_tab_btn.png.tres" id="2122"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -57,26 +57,22 @@ texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
-[sub_resource type="LabelSettings" id="LabelSettings_9"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_9"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_10"]
 font = ExtResource("9")
 font_size = 25
 outline_size = 6
 outline_color = Color(0, 0.29804, 0, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_10"]
-bg_color = Color(1, 1, 1, 0)
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_11"]
-bg_color = Color(0.33333, 0.22745, 0.16471, 0.4)
+bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_12"]
 bg_color = Color(0.33333, 0.22745, 0.16471, 0.4)
 
-[sub_resource type="LabelSettings" id="LabelSettings_13"]
-font = ExtResource("9")
-font_size = 25
-outline_size = 6
-outline_color = Color(0.83922, 0.2549, 0, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_13"]
+bg_color = Color(0.33333, 0.22745, 0.16471, 0.4)
 
 [sub_resource type="LabelSettings" id="LabelSettings_14"]
 font = ExtResource("9")
@@ -90,11 +86,19 @@ font_size = 25
 outline_size = 6
 outline_color = Color(0.83922, 0.2549, 0, 1)
 
+[sub_resource type="LabelSettings" id="LabelSettings_16"]
+font = ExtResource("9")
+font_size = 25
+outline_size = 6
+outline_color = Color(0.83922, 0.2549, 0, 1)
+
 [node name="Node" type="Control"]
 
 offset_right = 0
 
 offset_bottom = 0
+
+mouse_filter = 2
 
 [node name="_pnl" type="Panel" parent="."]
 anchor_left = 0
@@ -119,7 +123,7 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(320.0, 0.0)
-texture = ExtResource("2115")
+texture = ExtResource("2114")
 patch_margin_left = 243
 patch_margin_right = 262
 patch_margin_top = 433
@@ -136,7 +140,7 @@ offset_right = 0
 offset_top = -860.5
 offset_bottom = -689.5
 pivot_offset = Vector2(320.0, 85.5)
-texture = ExtResource("2116")
+texture = ExtResource("2115")
 expand_mode = 1
 mouse_filter = 2
 
@@ -150,7 +154,7 @@ offset_right = 215.5
 offset_top = -81
 offset_bottom = 81
 pivot_offset = Vector2(215.5, 81.0)
-texture = ExtResource("2117")
+texture = ExtResource("2116")
 expand_mode = 1
 mouse_filter = 2
 
@@ -164,7 +168,7 @@ offset_right = 166
 offset_top = -16.5
 offset_bottom = 16.5
 pivot_offset = Vector2(166.0, 16.5)
-texture = ExtResource("2118")
+texture = ExtResource("2117")
 expand_mode = 1
 mouse_filter = 2
 
@@ -212,7 +216,7 @@ offset_right = 101
 offset_top = -16
 offset_bottom = 16
 pivot_offset = Vector2(101.0, 16.0)
-texture = ExtResource("2119")
+texture = ExtResource("2118")
 expand_mode = 1
 mouse_filter = 2
 
@@ -261,6 +265,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_5")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_6")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_7")
 theme_override_styles/hover = SubResource("StyleBoxTexture_8")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_9")
 mouse_filter = 0
 scale = Vector2(0.5, 0.5)
 
@@ -274,7 +279,7 @@ offset_right = 61.5
 offset_top = -61.5
 offset_bottom = 61.5
 pivot_offset = Vector2(61.5, 61.5)
-texture = ExtResource("2092")
+texture = ExtResource("2087")
 expand_mode = 1
 mouse_filter = 2
 
@@ -288,7 +293,7 @@ offset_right = 0
 offset_top = -32.5
 offset_bottom = 32.5
 pivot_offset = Vector2(73.0, 32.5)
-texture = ExtResource("2120")
+texture = ExtResource("2119")
 expand_mode = 1
 mouse_filter = 2
 
@@ -307,7 +312,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_9")
+label_settings = SubResource("LabelSettings_10")
 mouse_filter = 2
 
 [node name="_pnlBottom" type="Panel" parent="_pnl"]
@@ -320,7 +325,7 @@ offset_right = 0
 offset_top = -130
 offset_bottom = -0
 pivot_offset = Vector2(320.0, 130.0)
-theme_override_styles/panel = SubResource("StyleBoxFlat_10")
+theme_override_styles/panel = SubResource("StyleBoxFlat_11")
 mouse_filter = 0
 
 [node name="_imgBottomBgr" type="TextureRect" parent="_pnl/_pnlBottom"]
@@ -346,7 +351,7 @@ offset_right = 306
 offset_top = -42
 offset_bottom = -0
 pivot_offset = Vector2(306.0, 42.0)
-texture = ExtResource("2122")
+texture = ExtResource("2121")
 expand_mode = 1
 mouse_filter = 2
 
@@ -360,7 +365,7 @@ offset_right = 3
 offset_top = -20
 offset_bottom = 20
 pivot_offset = Vector2(3.0, 20.0)
-theme_override_styles/panel = SubResource("StyleBoxFlat_11")
+theme_override_styles/panel = SubResource("StyleBoxFlat_12")
 mouse_filter = 0
 
 [node name="Panel_2" type="Panel" parent="_pnl/_imgBtnBar"]
@@ -373,7 +378,7 @@ offset_right = 3
 offset_top = -20
 offset_bottom = 20
 pivot_offset = Vector2(3.0, 20.0)
-theme_override_styles/panel = SubResource("StyleBoxFlat_12")
+theme_override_styles/panel = SubResource("StyleBoxFlat_13")
 mouse_filter = 0
 
 [node name="_imgActiveBtn" type="TextureRect" parent="_pnl/_imgBtnBar"]
@@ -386,7 +391,7 @@ offset_right = 112
 offset_top = -28
 offset_bottom = 28
 pivot_offset = Vector2(112.0, 28.0)
-texture = ExtResource("2123")
+texture = ExtResource("2122")
 expand_mode = 1
 mouse_filter = 2
 
@@ -400,6 +405,11 @@ offset_right = 102
 offset_top = -21
 offset_bottom = 21
 pivot_offset = Vector2(102.0, 21.0)
+theme_override_styles/normal = SubResource("StyleBoxEmpty_9")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_9")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_9")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_9")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_9")
 mouse_filter = 0
 
 [node name="_txtLeague" type="Label" parent="_pnl/_imgBtnBar/_btnLeague"]
@@ -417,7 +427,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_13")
+label_settings = SubResource("LabelSettings_14")
 mouse_filter = 2
 
 [node name="_imgReddotLeague" type="TextureRect" parent="_pnl/_imgBtnBar/_btnLeague"]
@@ -430,7 +440,7 @@ offset_right = 201.474
 offset_top = -55.2937
 offset_bottom = -24.2937
 pivot_offset = Vector2(15.5, 15.5)
-texture = ExtResource("331")
+texture = ExtResource("336")
 expand_mode = 1
 mouse_filter = 2
 visible = false
@@ -445,6 +455,11 @@ offset_right = 611.613
 offset_top = -21
 offset_bottom = 21
 pivot_offset = Vector2(102.0, 21.0)
+theme_override_styles/normal = SubResource("StyleBoxEmpty_9")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_9")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_9")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_9")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_9")
 mouse_filter = 0
 
 [node name="_txtRankUser" type="Label" parent="_pnl/_imgBtnBar/_btnRankUser"]
@@ -462,7 +477,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_14")
+label_settings = SubResource("LabelSettings_15")
 mouse_filter = 2
 
 [node name="_btnRankGuild" type="Button" parent="_pnl/_imgBtnBar"]
@@ -475,6 +490,11 @@ offset_right = 102
 offset_top = -21
 offset_bottom = 21
 pivot_offset = Vector2(102.0, 21.0)
+theme_override_styles/normal = SubResource("StyleBoxEmpty_9")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_9")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_9")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_9")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_9")
 mouse_filter = 0
 
 [node name="_txtRankGuild" type="Label" parent="_pnl/_imgBtnBar/_btnRankGuild"]
@@ -492,5 +512,5 @@ horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_15")
+label_settings = SubResource("LabelSettings_16")
 mouse_filter = 2

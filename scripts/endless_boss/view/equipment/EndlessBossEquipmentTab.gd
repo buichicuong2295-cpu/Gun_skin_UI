@@ -1,6 +1,7 @@
 ## EndlessBossEquipmentTab — ported from src/game/endless-boss/view/equipment/EndlessBossEquipmentTab.js
 ## The 6 worn gear slots around the player skin, the total stats / power panel (tap = total stat popup), the owned
-## gears (rarity / type sort, quick equip = best level then rarity per type), merge (evolve tab), the gear popup.
+## gears (rarity / type sort, quick equip = best level then rarity per type), merge (evolve tab), the gear popup;
+## the Gear / Skin sub-tab switch on top (the skin tab shares the equipment slot of the layer).
 class_name EndlessBossEquipmentTab
 extends EndlessBossTab
 
@@ -20,6 +21,8 @@ var _totalStatContainer: EndlessBossTotalStatContainer = null
 var _nodePlayerSkin: EndlessBossPlayerSkin = null
 var _evolveTab: EndlessBossEvolveTab = null
 var _grid: EndlessBossUi.Grid = null
+var _btnTabGears: EndlessBossEquipmentTabButton = null
+var _btnTabSkins: EndlessBossEquipmentTabButton = null
 
 
 static func create() -> EndlessBossEquipmentTab:
@@ -39,6 +42,8 @@ func _initTab() -> void:
 	_nodePlayerSkin = EndlessBossPlayerSkin.adoptFrom(ui("_nodePlayerSkin"))
 	_evolveTab = EndlessBossEvolveTab.adoptFrom(ui("_evolveTab"))
 	_evolveTab.visible = false
+	_btnTabGears = EndlessBossEquipmentTabButton.adoptFrom(ui("_btnTabGears"))
+	_btnTabSkins = EndlessBossEquipmentTabButton.adoptFrom(ui("_btnTabSkins"))
 	for type in EndlessBossConfig.EBGear.getGameGearTypes():
 		var n := "_selectedGearItem%d" % type
 		if hasUi(n):
@@ -55,7 +60,29 @@ func _initTab() -> void:
 	GameUtils.initPressableWidget(ui("_imgBtnMerge"), _onBtnMergePressed)
 	GameUtils.initPressableWidget(ui("_imgBtnViewShop"), _onBtnViewShopPressed)
 	GameUtils.initPressableWidget(_totalStatContainer, _onTotalStatContainerPressed)
+	_initTabs()
 	_updateRedDots()
+
+
+func _initTabs() -> void:
+	_btnTabGears.setTabName(Localization.text("txt_strength"))
+	_btnTabSkins.setTabName(Localization.text("txt_skin"))
+	_btnTabGears.setTabImgIcon("endless-boss-equip/icon_sucmanh.png")
+	_btnTabSkins.setTabImgIcon("endless-boss-equip/icon_NgoaiTrang.png")
+	_btnTabGears.setSelected(true)
+	_btnTabSkins.setSelected(false)
+	_btnTabGears.setPressCallback(_onBtnTabGearsPressed)
+	_btnTabSkins.setPressCallback(_onBtnTabSkinsPressed)
+
+
+## (already on the gears: nothing)
+func _onBtnTabGearsPressed(_sender = null) -> void:
+	pass
+
+
+func _onBtnTabSkinsPressed(_sender = null) -> void:
+	if _endlessBossLayer:
+		_endlessBossLayer.gotoSkinTab()
 
 
 func _ready() -> void:
@@ -65,6 +92,9 @@ func _ready() -> void:
 	var btn: Control = ui("_imgBtnQuickEquip")
 	TextUtils.fitTextWidth(ui("_txtQuickEquip"), btn.size.x * 0.9)
 	_adjust()
+	# (the labels have their layout now)
+	_btnTabGears.alignCenterIconName()
+	_btnTabSkins.alignCenterIconName()
 	var createCell := func():
 		var item := EndlessBossGearItem.create()
 		item.setUseEquippedState(true)
@@ -142,8 +172,11 @@ func _reloadSkins() -> void:
 
 func _adjust() -> void:
 	var bgr: Control = ui("_imgBgrGearItems")
-	(ui("_imgBgrGearItemsInside") as Control).size.y = bgr.size.y - 95
-	(ui("_tableViewGearItems") as Control).size.y = bgr.size.y - 125
+	# (setContentSize keeps the anchor point: these grow up from their bottom)
+	EndlessBossSkinTab._setHeight(ui("_imgBgrGearItemsInside"), bgr.size.y - 95)
+	EndlessBossSkinTab._setHeight(ui("_tableViewGearItems"), bgr.size.y - 125)
+	EventUiUtils.setY(ui("_imgLine"), bgr.size.y - 3)
+	EventUiUtils.setY(ui("_layoutBtnTabs"), bgr.size.y + 2)
 
 
 func _onBtnSortPressed() -> void:
@@ -152,16 +185,14 @@ func _onBtnSortPressed() -> void:
 	_reloadTableView()
 
 
-## the button shows the next sort
+## (the button no longer shows the next sort: commented out in the JS)
 func _sortGearsData() -> void:
 	if not _currentSortType:
 		_currentSortType = SortType.Rarity
 	if _currentSortType == SortType.Rarity:
 		EndlessBossUtils.sortGearsDataByRarity(_gearsData)
-		(ui("_txtSort") as Label).text = Localization.text("txt_sort_by_type")
 	else:
 		EndlessBossUtils.sortGearsDataByType(_gearsData)
-		(ui("_txtSort") as Label).text = Localization.text("txt_sort_by_rarity")
 
 
 func _reloadTableView() -> void:

@@ -1,8 +1,10 @@
 ## OfferPremiumLayer — src/offer/view/layer/OfferPremiumLayer.js + OfferPremiumLayer1.js (themes PREMIUM_NEW_1..3,
 ## layout offer_premium_layer_1_ccs): the two offers of an OfferPremium side by side, each with its main item, its
 ## bonus items (3 per row), its bonus percent stamp and its buy button (the offer's price); one countdown, the name.
+## The running magic wand (OfferCouponIcon on each panel's _nodeCoupon) adds its percent to the gold / gems of both
+## offers; once shown, the wands fly to them (OfferLayer's _checkCouponAnim, per panel).
 ## TODO(GĐ3): payment channel panel (OfferChannelPanel), the packs' price / tokens per channel (ShopModule),
-## gold <-> gem exchange, coupons. A buy pays the cheapest pack of the default channel for the offer's price.
+## gold <-> gem exchange. A buy pays the cheapest pack of the default channel for the offer's price.
 class_name OfferPremiumLayer
 extends PopupBehavior
 
@@ -23,6 +25,8 @@ var _exp := -1.0
 var _tick := 0.0
 var _isAuto := true
 var _hintDelegate: ItemHintDelegate = null
+var _popupIsShown := false
+var _updateTextValueAnimated := false
 
 
 static func createTheme(theme: int) -> OfferPremiumLayer:
@@ -54,6 +58,7 @@ func _build() -> void:
 		var btn: BaseButton = p.get_node("_btnBuy")
 		btn.pressed.connect(_onBuy.bind(p))
 	_hintDelegate = ItemHintDelegate.new(self)
+	initOfferCoupons()
 
 
 ## the theme's time frame, name colour and the places (percent of the banner, Cocos y up)
@@ -116,6 +121,7 @@ func setData(offer: Offer) -> void:
 		TextUtils.fitTextWidth(txtName, 315)
 	for i in 2:
 		_fillPanel(_panels[i], _offers[i])
+		_applyCoupon(_panels[i])
 	_exp = _offers[0].getEXP()
 	(ui("_txtTime") as Label).visible = _exp >= 0
 	_updateRemainTime()
@@ -135,6 +141,7 @@ func _fillPanel(panel: Control, offer: Offer) -> void:
 		cell.setAmount(ceilf(it.getAmount()))
 		pnl.add_child(cell)
 		cell.setItemSize(Vector2(55, 55))
+		cell.set_meta(&"originalAmount", ceilf(it.getAmount()))
 		var itemId := it.getID()
 		var img := cell.getImgItem()
 		img.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -171,6 +178,9 @@ func _addMainItem(box: Control, item: Offer.Item) -> void:
 	text.setColor(Color8(243, 255, 47))
 	text.enableOutline(Color8(110, 47, 8), 3)
 	text.fitIconHeight()
+	text.set_meta(&"itemId", itemId)
+	text.set_meta(&"originalAmount", item.getAmount())
+	text.set_meta(&"isPercent", item.getType() == OfferConstant.ITEM_TYPE.PERCENT)
 
 
 func _setBonusPercentage(box: Control, percent: int) -> void:
@@ -188,7 +198,7 @@ func _setBonusPercentage(box: Control, percent: int) -> void:
 
 
 ## the panel's offer paid on its shop's default channel (the cheapest pack for its price; the channel panel is not
-## ported); ZaloPay asks first (ShopModule.showPopupConfirmBuy). No shop data: the gold shop at the price.
+## ported); ZLP asks first (ShopModule.showPopupConfirmBuy). No shop data: the gold shop at the price.
 func _onBuy(panel: Control) -> void:
 	var i := _panels.find(panel)
 	var offer: Offer = _offers[i] if i >= 0 and i < _offers.size() else null
@@ -203,6 +213,94 @@ func _onBuy(panel: Control) -> void:
 	OfferManager.getInstance().sendAutoPopupTracking(OfferManager.FEATURE.OFFER, OfferManager.POPUP_ACTION.PopupClickPay,
 		str(offer.getID()), pack.channel, _isAuto, 0, null)
 	ShopModule.getInstance().showPopupConfirmBuy(self, pack, pack.channel)
+
+
+# ──────────────────────── Offer coupon ────────────────────────
+
+## addOfferCouponToPanel on both panels
+func initOfferCoupons() -> void:
+	var coupon := OfferManager.getInstance().getNextExpiringCoupon()
+	if coupon == null:
+		return
+	for p: Control in _panels:
+		var nodeCoupon := p.get_node_or_null("_nodeCoupon")
+		if nodeCoupon == null:
+			continue
+		var icon := OfferCouponIcon.create()
+		icon.setCoupon(coupon)
+		icon.name = "_couponIcon"
+		nodeCoupon.add_child(icon)
+
+
+func getCouponIcon(panel: Control) -> OfferCouponIcon:
+	return panel.get_node_or_null("_nodeCoupon/_couponIcon") as OfferCouponIcon
+
+
+func _getCouponPercent(panel: Control) -> float:
+	var icon := getCouponIcon(panel)
+	if icon == null or icon.is_queued_for_deletion():
+		return 0.0
+	var data := icon.getCouponData()
+	if data == null or data.isExpired():
+		return 0.0
+	return maxf(0.0, data.getPercentValue())
+
+
+## the panel's gold / gem amounts (the main item, the bonus cells) with the coupon (setOfferBuff, channel rate 1)
+func _couponTexts(panel: Control) -> Array:
+	var out := []  # [text control, amount, maxChar]
+	var box: Control = panel.get_node("_imgItemContainer")
+	var main := box.get_node_or_null("_mainItem") as TextWithIcon
+	if main and not main.get_meta(&"isPercent", false) and OfferLayer._isCouponItem(main.get_meta(&"itemId", 0)):
+		out.append([main, float(main.get_meta(&"amountValue", main.get_meta(&"originalAmount"))), 13])
+	for cell in box.get_node("_imgRewardsBg/_pnlBonusItems").get_children():
+		if cell is ItemCell and OfferLayer._isCouponItem(cell.getID()) and cell.getTxtAmount():
+			out.append([cell.getTxtAmount(), float(cell.get_meta(&"amountValue", cell.getAmount())), cell.getMaxChar()])
+	return out
+
+
+func _applyCoupon(panel: Control) -> void:
+	var percent := _getCouponPercent(panel)
+	if percent <= 0:
+		return
+	var box: Control = panel.get_node("_imgItemContainer")
+	var main := box.get_node_or_null("_mainItem") as TextWithIcon
+	if main and not main.get_meta(&"isPercent", false) and OfferLayer._isCouponItem(main.get_meta(&"itemId", 0)):
+		var amount := ceilf(float(main.get_meta(&"originalAmount")) * (1 + percent / 100.0))
+		main.set_meta(&"amountValue", amount)
+		main.setString(GameUtils.formatTextAmountItem(main.get_meta(&"itemId"), amount, 13, true))
+	for cell in box.get_node("_imgRewardsBg/_pnlBonusItems").get_children():
+		if cell is ItemCell and OfferLayer._isCouponItem(cell.getID()):
+			var amount := floorf(float(cell.get_meta(&"originalAmount", cell.getAmount())) * (1 + percent / 100.0))
+			cell.set_meta(&"amountValue", amount)
+			cell.setAmount(amount)
+
+
+func _onShowDone() -> void:
+	super()
+	_popupIsShown = true
+	_checkCouponAnimations()
+
+
+## both panels, then the trail is done for the session
+func _checkCouponAnimations() -> void:
+	var animated := _updateTextValueAnimated
+	for p: Control in _panels:
+		_updateTextValueAnimated = animated
+		_checkCouponAnim(p)
+	OfferManager.getInstance().setCouponTrailAnimated(true)
+
+
+func _checkCouponAnim(panel: Control) -> void:
+	var percent := _getCouponPercent(panel)
+	var icon := getCouponIcon(panel)
+	if percent <= 0:
+		if icon:
+			icon.queue_free()
+		return
+	for e: Array in _couponTexts(panel):
+		OfferCouponUtils.animUpdateTxtAmount(self, icon, e[0], e[1], percent, e[2], _updateTextValueAnimated)
+	_updateTextValueAnimated = true
 
 
 func _process(dt: float) -> void:

@@ -2,14 +2,14 @@
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/common_gold.png.tres" id="591"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/quest/event13_icon_catch_boss.png.tres" id="919"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/received.png.tres" id="926"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event24/e24_quest_bar_grey.png.tres" id="1324"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event24/e24_quest_progress_bg.png.tres" id="1325"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event24/e24_quest_progress.png.tres" id="1326"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event24/e24_quest_gift_bg.png.tres" id="1327"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event24/e24_action_point_icon.png.tres" id="1328"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/common_gold.png.tres" id="643"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/quest/event13_icon_catch_boss.png.tres" id="1162"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/received.png.tres" id="1169"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event24/e24_quest_bar_grey.png.tres" id="1184"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event24/e24_quest_progress_bg.png.tres" id="1185"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event24/e24_quest_progress.png.tres" id="1186"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event24/e24_quest_gift_bg.png.tres" id="1187"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event24/e24_action_point_icon.png.tres" id="1188"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -55,6 +55,8 @@ offset_right = 0
 
 offset_bottom = 0
 
+mouse_filter = 2
+
 [node name="_layoutRoot" type="Panel" parent="."]
 anchor_left = 0
 anchor_right = 0
@@ -78,7 +80,7 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(303.5, 47.0)
-texture = ExtResource("1324")
+texture = ExtResource("1184")
 patch_margin_left = 24
 patch_margin_right = 24
 patch_margin_top = 24
@@ -95,7 +97,7 @@ offset_right = 82.4395
 offset_top = -39
 offset_bottom = 39
 pivot_offset = Vector2(39.0, 39.0)
-texture = ExtResource("919")
+texture = ExtResource("1162")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.89, 0.89)
@@ -123,7 +125,7 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(168.5, 14.0)
-texture = ExtResource("1325")
+texture = ExtResource("1185")
 patch_margin_left = 15
 patch_margin_right = 15
 mouse_filter = 2
@@ -138,7 +140,7 @@ offset_right = 337
 offset_top = -12
 offset_bottom = 12
 pivot_offset = Vector2(0.0, 12.0)
-texture_progress = ExtResource("1326")
+texture_progress = ExtResource("1186")
 min_value = 0
 max_value = 100
 value = 72.0
@@ -173,6 +175,9 @@ offset_right = 428.301
 offset_top = -89.63
 offset_bottom = -37.72
 text = "Sử dụng vật phẩm đạn đôi & hồng tâm cùng lúc"
+metadata/ck_text = true
+metadata/ck_fit = "multiple"
+metadata/ck_custom_size = true
 vertical_alignment = 1
 clip_text = true
 autowrap_mode = 3
@@ -180,6 +185,7 @@ grow_horizontal = 1
 grow_vertical = 1
 label_settings = SubResource("LabelSettings_4")
 mouse_filter = 2
+metadata/user_data = "fitMultipleLine"
 
 [node name="_imgGiftGold" type="TextureRect" parent="_layoutRoot"]
 anchor_left = 0
@@ -191,7 +197,7 @@ offset_right = 522.67
 offset_top = -35
 offset_bottom = 35
 pivot_offset = Vector2(34.0, 35.0)
-texture = ExtResource("1327")
+texture = ExtResource("1187")
 expand_mode = 1
 mouse_filter = 2
 
@@ -205,7 +211,7 @@ offset_right = 50
 offset_top = -50
 offset_bottom = 50
 pivot_offset = Vector2(50.0, 50.0)
-texture = ExtResource("591")
+texture = ExtResource("643")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.5, 0.5)
@@ -221,6 +227,9 @@ offset_top = -16.5
 offset_bottom = 16.5
 pivot_offset = Vector2(32.82585, 16.5)
 text = "8.000"
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -228,6 +237,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_5")
 mouse_filter = 2
+metadata/user_data = "fitSingleLine"
 
 [node name="_imgGiftToken" type="TextureRect" parent="_layoutRoot"]
 anchor_left = 0
@@ -239,7 +249,7 @@ offset_right = 602
 offset_top = -35
 offset_bottom = 35
 pivot_offset = Vector2(34.0, 35.0)
-texture = ExtResource("1327")
+texture = ExtResource("1187")
 expand_mode = 1
 mouse_filter = 2
 
@@ -253,7 +263,7 @@ offset_right = 45.5
 offset_top = -50
 offset_bottom = 50
 pivot_offset = Vector2(45.5, 50.0)
-texture = ExtResource("1328")
+texture = ExtResource("1188")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.55, 0.55)
@@ -269,6 +279,9 @@ offset_top = -16.5
 offset_bottom = 16.5
 pivot_offset = Vector2(32.82585, 16.5)
 text = "8.000"
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -276,6 +289,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_6")
 mouse_filter = 2
+metadata/user_data = "fitSingleLine"
 
 [node name="_imgCover" type="NinePatchRect" parent="_layoutRoot"]
 anchor_left = 0
@@ -287,7 +301,7 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(303.5, 47.0)
-texture = ExtResource("1324")
+texture = ExtResource("1184")
 patch_margin_left = 13
 patch_margin_right = 13
 patch_margin_top = 12
@@ -306,7 +320,7 @@ offset_right = 49.5
 offset_top = -29.5
 offset_bottom = 29.5
 pivot_offset = Vector2(49.5, 29.5)
-texture = ExtResource("926")
+texture = ExtResource("1169")
 expand_mode = 1
 modulate = Color(0.67451, 0.062745, 0.062745, 1)
 mouse_filter = 2

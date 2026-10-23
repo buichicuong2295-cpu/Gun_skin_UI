@@ -1,13 +1,13 @@
-[gd_scene load_steps=23 format=3]
+[gd_scene load_steps=24 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_orange.png.tres" id="106"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30/event30_number_bg.png.tres" id="1564"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30/event30_guide_4.png.tres" id="1565"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30/event30_guide_3.png.tres" id="1566"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30/event30_guide_2.png.tres" id="1567"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30/event30_guide_1.png.tres" id="1568"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30/event30_title_bar_2.png.tres" id="1569"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30/event30_number_bg.png.tres" id="1425"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30/event30_guide_4.png.tres" id="1426"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30/event30_guide_3.png.tres" id="1427"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30/event30_guide_2.png.tres" id="1428"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30/event30_guide_1.png.tres" id="1429"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30/event30_title_bar_2.png.tres" id="1430"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
 font = ExtResource("9")
@@ -55,17 +55,35 @@ font_size = 27
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_9"]
 texture = ExtResource("106")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_10"]
 texture = ExtResource("106")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_11"]
 texture = ExtResource("106")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_12"]
 texture = ExtResource("106")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
-[sub_resource type="LabelSettings" id="LabelSettings_13"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_13"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_14"]
 font = ExtResource("9")
 font_size = 30
 outline_size = 9
@@ -74,7 +92,7 @@ shadow_size = 1
 shadow_color = Color(0.33725, 0.18431, 0.12157, 1)
 shadow_offset = Vector2(0.0, 1.0)
 
-[sub_resource type="LabelSettings" id="LabelSettings_14"]
+[sub_resource type="LabelSettings" id="LabelSettings_15"]
 font = ExtResource("9")
 font_size = 50
 font_color = Color(0.43922, 1, 0.79608, 1)
@@ -129,7 +147,7 @@ offset_right = 21.289
 offset_top = -62.3224
 offset_bottom = 5.6776
 pivot_offset = Vector2(35.711, 27.322400000000002)
-texture = ExtResource("1564")
+texture = ExtResource("1425")
 expand_mode = 1
 mouse_filter = 2
 
@@ -161,7 +179,7 @@ offset_right = 536.784
 offset_top = -119.278
 offset_bottom = 2.7225
 pivot_offset = Vector2(239.0, 61.0)
-texture = ExtResource("1565")
+texture = ExtResource("1426")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.9, 0.9)
@@ -207,7 +225,7 @@ offset_right = 208.376
 offset_top = -80.1789
 offset_bottom = 26.8211
 pivot_offset = Vector2(110.5, 53.5)
-texture = ExtResource("1566")
+texture = ExtResource("1427")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.7, 0.7)
@@ -222,7 +240,7 @@ offset_right = 21.289
 offset_top = -62.3224
 offset_bottom = 5.6776
 pivot_offset = Vector2(35.711, 27.322400000000002)
-texture = ExtResource("1564")
+texture = ExtResource("1425")
 expand_mode = 1
 mouse_filter = 2
 
@@ -265,7 +283,7 @@ offset_right = 21.289
 offset_top = -63.4002
 offset_bottom = 4.5998
 pivot_offset = Vector2(35.711, 27.322400000000002)
-texture = ExtResource("1564")
+texture = ExtResource("1425")
 expand_mode = 1
 mouse_filter = 2
 
@@ -319,7 +337,7 @@ offset_right = 248.768
 offset_top = -181.344
 offset_bottom = 105.656
 pivot_offset = Vector2(143.5, 143.5)
-texture = ExtResource("1567")
+texture = ExtResource("1428")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.5, 0.5)
@@ -345,7 +363,7 @@ offset_right = 21.289
 offset_top = -62.3224
 offset_bottom = 5.6776
 pivot_offset = Vector2(35.711, 27.322400000000002)
-texture = ExtResource("1564")
+texture = ExtResource("1425")
 expand_mode = 1
 mouse_filter = 2
 
@@ -399,7 +417,7 @@ offset_right = 144.954
 offset_top = -73.8276
 offset_bottom = 10.1724
 pivot_offset = Vector2(46.0, 42.0)
-texture = ExtResource("1568")
+texture = ExtResource("1429")
 expand_mode = 1
 mouse_filter = 2
 
@@ -417,6 +435,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_9")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_10")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_11")
 theme_override_styles/hover = SubResource("StyleBoxTexture_12")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_13")
 mouse_filter = 0
 scale = Vector2(1.1, 1.1)
 
@@ -436,8 +455,9 @@ horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_13")
+label_settings = SubResource("LabelSettings_14")
 mouse_filter = 2
+metadata/user_data = "localize"
 
 [node name="_frameTitle" type="TextureRect" parent="."]
 anchor_left = 0.5156
@@ -449,7 +469,7 @@ offset_right = 192.5
 offset_top = -45
 offset_bottom = 45
 pivot_offset = Vector2(192.5, 45.0)
-texture = ExtResource("1569")
+texture = ExtResource("1430")
 expand_mode = 1
 mouse_filter = 2
 
@@ -470,5 +490,6 @@ horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_14")
+label_settings = SubResource("LabelSettings_15")
 mouse_filter = 2
+metadata/user_data = "localize;toUpperCase"

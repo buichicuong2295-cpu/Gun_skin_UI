@@ -30,7 +30,6 @@ static func showPopup() -> GuildLevelUpPopup:
 func _init() -> void:
 	super()
 	syncAllChild(Ccs.GuildLevelUpPopup)
-	GuildInfoUi.applyTextures(self, "GuildLevelUpPopup")
 	_initPopup()
 	_initTxtLevel()
 

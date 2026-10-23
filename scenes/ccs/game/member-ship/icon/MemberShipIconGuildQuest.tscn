@@ -1,12 +1,14 @@
 [gd_scene load_steps=2 format=3]
 
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild_icon_quest.png.tres" id="2419"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild_icon_quest.png.tres" id="2424"]
 
 [node name="Node" type="Control"]
 
 offset_right = 0
 
 offset_bottom = 0
+
+mouse_filter = 2
 
 [node name="_imgIcon" type="TextureRect" parent="."]
 anchor_left = 0
@@ -18,7 +20,7 @@ offset_right = 45.5
 offset_top = -45.5
 offset_bottom = 45.5
 pivot_offset = Vector2(45.5, 45.5)
-texture = ExtResource("2419")
+texture = ExtResource("2424")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.55, 0.55)

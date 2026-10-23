@@ -23,7 +23,6 @@ static func showLayer() -> GuildQuestCompletedPopup:
 func _init() -> void:
 	super()
 	syncAllChild(Ccs.GuildQuestCompletedPopup)
-	GuildQuestUi.applyTextures(self, "GuildQuestCompletedPopup")
 	_initPopup()
 	(ui("_layoutTouch") as Control).mouse_filter = Control.MOUSE_FILTER_STOP
 	_hint = ItemHintDelegate.new(ui("_layoutPopup"), 10)

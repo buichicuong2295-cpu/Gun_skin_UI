@@ -430,16 +430,13 @@ func spawnReward(id: int, amount: float, pos: Vector2) -> void:
 		t.tween_callback(reward.queue_free))
 
 
-## "+amount <icon>" flies up from the gold / token / inventory
+## "+amount <icon>" flies up from the gold / inventory
 func earnItem(itemId: int, amount: float) -> void:
 	var node: Control = _btnInventory
 	if itemId == ItemConstants.ITEM_ID.GOLD:
 		node = _imgGoldBgr
 		_desGold += amount
 		setGold(_desGold)
-	elif itemId == ItemConstants.ITEM_ID.EVT06_TOKEN:
-		node = _imgToken
-		setToken(_token + amount)
 	var str_ := "<stroke = 2;#000000>%s</stroke> <scale = 0.5><image = %s></image></scale>" % [
 		"+" + MeowUtils.formatNumber(amount, 5, true), ItemUtils.getItemImage(itemId)]  # TXT_ITEM_FORMAT
 	var txt := CustomRichText.create(str_, Vector2(400, 50), Utility.getNumberFont(), 30)
@@ -482,7 +479,7 @@ func checkCollectRewardsDone() -> void:
 	_collectItems = []
 	for chest in _chests:
 		for item in chest.getListItems():
-			var d = item.get_meta(&"itemAttach", null)
+			var d = (item.get_meta(&"itemAttach") if item.has_meta(&"itemAttach") else null)
 			if d:
 				_rewards.append(ItemGiftData.create(d["itemId"], d["amount"]))
 			_collectItems.append(item)

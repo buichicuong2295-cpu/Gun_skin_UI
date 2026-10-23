@@ -1,15 +1,15 @@
 [gd_scene load_steps=19 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="3"]
-[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="12"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/icons/icon_TangTruong.png.tres" id="22"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/mls_tab_gift_1.png.tres" id="23"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/other/mls_progress_1.png.tres" id="24"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-0/other/mls_progress_2.png.tres" id="25"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/icons/tab_item_2.png.tres" id="26"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/mls_frame_number.png.tres" id="27"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/icons/chest.png.tres" id="28"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/check_in_checkbox.png.tres" id="29"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="15"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/icons/icon_TangTruong.png.tres" id="25"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/mls_tab_gift_1.png.tres" id="26"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-0/other/mls_progress_1.png.tres" id="27"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-0/other/mls_progress_2.png.tres" id="28"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/icons/tab_item_2.png.tres" id="29"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/mls_frame_number.png.tres" id="30"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/icons/chest.png.tres" id="31"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/check_in_checkbox.png.tres" id="32"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -24,7 +24,7 @@ outline_size = 6
 outline_color = Color(0.090196, 0.48235, 0.058824, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_4"]
-font = ExtResource("12")
+font = ExtResource("15")
 font_size = 24
 font_color = Color(0.63137, 0.07451, 0, 1)
 
@@ -56,6 +56,8 @@ offset_right = 0
 
 offset_bottom = 0
 
+mouse_filter = 2
+
 [node name="_layout" type="Panel" parent="."]
 anchor_left = 0
 anchor_right = 0
@@ -79,7 +81,11 @@ offset_right = 149
 offset_top = -64
 offset_bottom = 64
 pivot_offset = Vector2(149.0, 64.0)
-texture = ExtResource("23")
+texture = ExtResource("26")
+patch_margin_left = 98
+patch_margin_right = 98
+patch_margin_top = 42
+patch_margin_bottom = 42
 mouse_filter = 2
 
 [node name="_panelProgress" type="Panel" parent="_layout"]
@@ -106,7 +112,11 @@ offset_right = 22.5
 offset_top = -538
 offset_bottom = 51
 pivot_offset = Vector2(22.5, 589.0)
-texture = ExtResource("24")
+texture = ExtResource("27")
+patch_margin_left = 11
+patch_margin_right = 11
+patch_margin_top = 48
+patch_margin_bottom = 45
 mouse_filter = 2
 
 [node name="_imgProgress" type="NinePatchRect" parent="_layout/_panelProgress/_imgProgressBgr"]
@@ -119,7 +129,11 @@ offset_right = 15
 offset_top = -51.4214
 offset_bottom = -4
 pivot_offset = Vector2(15.0, 47.4214)
-texture = ExtResource("25")
+texture = ExtResource("28")
+patch_margin_left = 11
+patch_margin_right = 12
+patch_margin_top = 11
+patch_margin_bottom = 11
 mouse_filter = 2
 
 [node name="_imgProgressMax" type="NinePatchRect" parent="_layout/_panelProgress/_imgProgressBgr"]
@@ -132,7 +146,11 @@ offset_right = 37.39
 offset_top = -118.46
 offset_bottom = -4.0004
 pivot_offset = Vector2(14.5, 114.46)
-texture = ExtResource("25")
+texture = ExtResource("28")
+patch_margin_left = 11
+patch_margin_right = 12
+patch_margin_top = 11
+patch_margin_bottom = 11
 modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
 
@@ -146,7 +164,7 @@ offset_right = 59
 offset_top = -59
 offset_bottom = 59
 pivot_offset = Vector2(59.0, 59.0)
-texture = ExtResource("26")
+texture = ExtResource("29")
 expand_mode = 1
 mouse_filter = 2
 
@@ -160,7 +178,7 @@ offset_right = 27
 offset_top = -28.5
 offset_bottom = 28.5
 pivot_offset = Vector2(27.0, 28.5)
-texture = ExtResource("22")
+texture = ExtResource("25")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(1.5, 1.5)
@@ -182,6 +200,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
+metadata/user_data = "fitSingleLine"
 
 [node name="_imgCurrentToken" type="NinePatchRect" parent="_layout"]
 anchor_left = 0.052
@@ -193,7 +212,11 @@ offset_right = 0
 offset_top = -23.5
 offset_bottom = 23.5
 pivot_offset = Vector2(97.0, 23.5)
-texture = ExtResource("27")
+texture = ExtResource("30")
+patch_margin_left = 34
+patch_margin_right = 34
+patch_margin_top = 16
+patch_margin_bottom = 16
 mouse_filter = 2
 
 [node name="_txtCurrentToken" type="Label" parent="_layout/_imgCurrentToken"]
@@ -214,6 +237,7 @@ grow_horizontal = 0
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_4")
 mouse_filter = 2
+metadata/user_data = "fitSingleLine"
 
 [node name="_panelWall" type="Panel" parent="_layout"]
 anchor_left = 0.6517
@@ -238,7 +262,7 @@ offset_right = 87
 offset_top = -184
 offset_bottom = -0
 pivot_offset = Vector2(87.0, 184.0)
-texture = ExtResource("28")
+texture = ExtResource("31")
 expand_mode = 1
 mouse_filter = 2
 
@@ -288,7 +312,7 @@ offset_right = 23
 offset_top = -19
 offset_bottom = 19
 pivot_offset = Vector2(23.0, 19.0)
-texture = ExtResource("29")
+texture = ExtResource("32")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.9, 0.9)
@@ -312,3 +336,4 @@ grow_vertical = 2
 label_settings = SubResource("LabelSettings_8")
 mouse_filter = 2
 visible = false
+metadata/user_data = "localize"

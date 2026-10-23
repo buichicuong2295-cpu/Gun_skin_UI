@@ -1,7 +1,7 @@
 [gd_scene load_steps=7 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/item/ItemCell.tscn" id="425"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/item/ItemCell.tscn" id="431"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/progressbar_greenBG.png.tres" id="2255"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/progressbar_green.png.tres" id="2256"]
 
@@ -22,6 +22,8 @@ shadow_offset = Vector2(0.0, 1.0)
 offset_right = 0
 
 offset_bottom = 0
+
+mouse_filter = 2
 
 [node name="_containers" type="Panel" parent="."]
 anchor_left = 0
@@ -47,6 +49,10 @@ offset_top = -17.5
 offset_bottom = 17.5
 pivot_offset = Vector2(0.0, 17.5)
 texture = ExtResource("2255")
+patch_margin_left = 37
+patch_margin_right = 37
+patch_margin_top = 6
+patch_margin_bottom = 6
 mouse_filter = 2
 
 [node name="_progressBar" type="NinePatchRect" parent="_containers/_imgProgressBg"]
@@ -60,6 +66,10 @@ offset_top = -11.5
 offset_bottom = 11.5
 pivot_offset = Vector2(0.0, 11.5)
 texture = ExtResource("2256")
+patch_margin_left = 9
+patch_margin_right = 9
+patch_margin_top = 9
+patch_margin_bottom = 6
 mouse_filter = 2
 
 [node name="_txtProgress" type="Label" parent="_containers/_imgProgressBg"]
@@ -80,7 +90,7 @@ grow_vertical = 2
 label_settings = SubResource("LabelSettings_2")
 mouse_filter = 2
 
-[node name="_item" parent="_containers" instance=ExtResource("425")]
+[node name="_item" parent="_containers" instance=ExtResource("431")]
 anchor_left = 0.895
 anchor_right = 0.895
 anchor_top = 0.43

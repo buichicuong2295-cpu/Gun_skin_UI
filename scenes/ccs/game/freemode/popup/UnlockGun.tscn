@@ -2,11 +2,11 @@
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/gun-n-bullet/new_gun_12.png.tres" id="87"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/glow/glow_blue_1.png.tres" id="1959"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/glow/glow_blue_2.png.tres" id="1960"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_lock_body.png.tres" id="1961"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_lock_head.png.tres" id="1962"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/glow/animation_glow_01.png.tres" id="1963"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/glow/glow_blue_1.png.tres" id="1946"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/glow/glow_blue_2.png.tres" id="1947"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_lock_body.png.tres" id="1948"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_lock_head.png.tres" id="1949"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/glow/animation_glow_01.png.tres" id="1950"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -615,6 +615,8 @@ offset_right = 0
 
 offset_bottom = 0
 
+mouse_filter = 2
+
 [node name="_baseGun" type="Panel" parent="."]
 anchor_left = 0
 anchor_right = 0
@@ -630,14 +632,14 @@ mouse_filter = 2
 
 [node name="fx_round1" type="Sprite2D" parent="_baseGun"]
 position = Vector2(100, 100)
-texture = ExtResource("1959")
+texture = ExtResource("1946")
 modulate = Color(1, 1, 1, 0.24706)
 scale = Vector2(0.2575, 0.2575)
 rotation = 3.14159265
 
 [node name="fx_round2" type="Sprite2D" parent="_baseGun"]
 position = Vector2(100, 100)
-texture = ExtResource("1960")
+texture = ExtResource("1947")
 modulate = Color(1, 1, 1, 0.24706)
 
 [node name="_spriteGun" type="Sprite2D" parent="_baseGun"]
@@ -682,16 +684,16 @@ scale = Vector2(1.5, 1.5)
 
 [node name="lock2_10" type="Sprite2D" parent="lock"]
 position = Vector2(39.87, 50.53)
-texture = ExtResource("1961")
+texture = ExtResource("1948")
 
 [node name="lock1_9" type="Sprite2D" parent="lock"]
 position = Vector2(51.212, 41.605)
 offset = Vector2(-5.8867, -14.414)
-texture = ExtResource("1962")
+texture = ExtResource("1949")
 rotation = 0.8726646250000001
 
 [node name="fx_glow" type="Sprite2D" parent="."]
-texture = ExtResource("1963")
+texture = ExtResource("1950")
 modulate = Color(1, 1, 1, 0.66667)
 scale = Vector2(0.415, 0.415)
 

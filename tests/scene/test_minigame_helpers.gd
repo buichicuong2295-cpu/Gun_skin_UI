@@ -90,14 +90,15 @@ func run() -> int:
 	out.put_32(RoomConstants.FishType.JACKPOT); out.put_32(RoomConstants.ROOM_TYPE.VIP_GOLD); out.put_double(123456)  # getLong reads a double
 	BroadcastNetworkManager.getInstance().onGameMessage(PacketId.BROADCAST, out.data_array)
 	await _wait(0.3)
-	var label: Label = layer.ui("_txtBroadcast")
-	_check("broadcast visible", layer.visible and label.visible)
-	print("  msg: ", label.text)
-	_check("broadcast message", label.text.contains("Tester") and label.text.contains("123,456"))
+	var widget := layer.getActiveWidget()
+	var label: HtmlText = widget.ui("_txtBroadcast") if widget else null
+	_check("broadcast visible", widget != null and widget.visible)
+	print("  msg: ", label.getPlainString() if label else "")
+	_check("broadcast message", label != null and label.getPlainString().contains("Tester") and label.getPlainString().contains("123,456"))
 	var slot := BroadcastData.new()
 	slot.initTypeSlot3("Bob", 5000000)
-	layer.broadcast(slot.getMessage(), slot.getType())
-	_check("broadcast slot3 rich", layer._richTxtBroadcast.visible and not label.visible)
+	layer.broadcast(slot)
+	_check("broadcast slot3 rich", label != null and label.getPlainString().contains("Bob"))
 
 	screen.queue_free()
 	return _fail

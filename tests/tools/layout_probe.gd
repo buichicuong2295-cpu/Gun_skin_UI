@@ -3,6 +3,10 @@
 ## each visible node's anchor point with the Cocos JSON of that layout (same rules as tools/scripts/layout_diff.gd).
 ## A difference here is a node the game code moved (or a converter bug): check it against the JS code.
 ## Output: one JSON line per new (layout, node) difference, appended to env LAYOUT_PROBE_OUT (default user://layout_probe.jsonl).
+## offscreen(view): the screen-shape check (tests/scene/smoke_all_layouts.gd calls it once a view has settled, the
+## runner's last scan for the layouts still on screen): the visible buttons, texts and close / back buttons whose rect
+## sticks out of the visible viewport rect, and the buttons that overlap another one by most of their area. One JSON
+## line per new (view, node), appended to env LAYOUT_OFFSCREEN_OUT (default user://layout_offscreen.jsonl).
 class_name LayoutProbe
 extends Node
 
@@ -14,6 +18,10 @@ var _json := {}
 var _out := ""
 var _test := ""
 var _t := 0.0
+var _offOut := ""
+var _offSeen := {}
+
+const CLOSE_NAMES := ["_btnClose", "_btnBack", "_btnQuit"]
 
 
 static func enabled() -> bool:
@@ -25,6 +33,9 @@ func _init(testPath: String = "") -> void:
 	_out = OS.get_environment("LAYOUT_PROBE_OUT")
 	if _out == "":
 		_out = "user://layout_probe.jsonl"
+	_offOut = OS.get_environment("LAYOUT_OFFSCREEN_OUT")
+	if _offOut == "":
+		_offOut = "user://layout_offscreen.jsonl"
 	process_mode = Node.PROCESS_MODE_ALWAYS
 
 
@@ -35,17 +46,142 @@ func _process(dt: float) -> void:
 		scan()
 
 
-## scan(): every layout root in the tree
-func scan() -> void:
-	var stack: Array = [get_tree().root]
+## scan(): every layout root in the tree; final: the off-screen check of the outermost ones too
+func scan(final: bool = false) -> void:
+	var stack: Array = [[get_tree().root, false]]
 	while not stack.is_empty():
-		var n: Node = stack.pop_back()
+		var top: Array = stack.pop_back()
+		var n: Node = top[0]
+		var inLayout: bool = top[1]
 		# layout roots (syncAllChild) and the layouts nested in them (Cocos ProjectNodes: instanced sub-scenes)
 		var path := str(n.get_meta(&"ccs_path")) if n.has_meta(&"ccs_path") else n.scene_file_path
 		if path.begins_with("res://scenes/") and n is Control and (n as Control).is_visible_in_tree():
 			_check(n as Control, path)
+			if final and not inLayout:
+				var owner_ := n.get_parent()
+				offscreen(owner_ if owner_ is Control else n, path.get_file().get_basename())
+			inLayout = true
 		for c in n.get_children():
-			stack.append(c)
+			stack.append([c, inLayout])
+
+
+# ──────────────────────── off-screen / overlap check ────────────────────────
+
+## the rect a node shows on the screen (canvas coordinates: the visible rect's space), its text's rect for a label
+static func _screenRect(c: Control) -> Rect2:
+	var r := Rect2(Vector2.ZERO, c.size)
+	if c is Label:
+		var l := c as Label
+		if l.autowrap_mode == TextServer.AUTOWRAP_OFF and not l.clip_text:
+			var m := l.get_minimum_size()
+			var fx: float = [0.0, 0.5, 1.0, 0.0][l.horizontal_alignment]
+			var fy: float = [0.0, 0.5, 1.0, 0.0][l.vertical_alignment]
+			r = Rect2(Vector2((c.size.x - m.x) * fx, (c.size.y - m.y) * fy), m)
+	return c.get_global_transform_with_canvas() * r
+
+
+## the parents' clip rects (clip_contents, scroll containers) a node is drawn in: null when it is fully clipped
+static func _clipped(c: Control, r: Rect2):
+	var p := c.get_parent()
+	while p:
+		if p is Control and ((p as Control).clip_contents or p is ScrollContainer):
+			var cr := (p as Control).get_global_transform_with_canvas() * Rect2(Vector2.ZERO, (p as Control).size)
+			if not cr.intersects(r):
+				return null
+			r = r.intersection(cr)
+		p = p.get_parent()
+	return r
+
+
+static func _alpha(n: Node) -> float:
+	var a := 1.0
+	while n:
+		if n is CanvasItem:
+			a *= (n as CanvasItem).modulate.a
+		n = n.get_parent()
+	return a
+
+
+func _important(c: Control) -> bool:
+	if str(c.name) in CLOSE_NAMES or c is BaseButton:
+		return true
+	return c is Label and (c as Label).text.strip_edges() != ""
+
+
+## the visible important nodes of view that stick out of the visible viewport rect, the overlapping buttons
+func offscreen(view: Node, label: String) -> void:
+	if not is_instance_valid(view) or not view.is_inside_tree():
+		return
+	var vr := view.get_viewport().get_visible_rect()
+	# the view's own rect: a widget shown alone (smaller than the screen) is placed by the test, not by the game
+	var vRect := _screenRect(view as Control) if view is Control else vr
+	var vSize := [snappedf(vRect.size.x, 0.1), snappedf(vRect.size.y, 0.1)]
+	var buttons := []
+	var stack: Array = [view]
+	while not stack.is_empty():
+		var n: Node = stack.pop_back()
+		for k in n.get_children():
+			stack.append(k)
+		if not n is Control or not (n as Control).is_visible_in_tree() or not _important(n as Control):
+			continue
+		var c := n as Control
+		if c.size.x < 1 or c.size.y < 1 or _alpha(c) < 0.05:
+			continue
+		var r = _clipped(c, _screenRect(c))
+		if r == null:
+			continue
+		var rr: Rect2 = r
+		if c is BaseButton and rr.size.x > 10 and rr.size.y > 10:
+			buttons.append([c, rr])
+		var out := [vr.position.x - rr.position.x, vr.position.y - rr.position.y, rr.end.x - vr.end.x, rr.end.y - vr.end.y]
+		if out.max() <= TOL:
+			continue
+		var rel := str(view.get_path_to(c))
+		var key := label + "|" + rel
+		if _offSeen.has(key):
+			continue
+		_offSeen[key] = true
+		var rec := {"test": _test, "view": label, "node": rel, "class": c.get_class(), "layout": _layoutOf(c),
+			"rect": [snappedf(rr.position.x, 0.1), snappedf(rr.position.y, 0.1), snappedf(rr.size.x, 0.1), snappedf(rr.size.y, 0.1)],
+			"vp": [snappedf(vr.size.x, 0.1), snappedf(vr.size.y, 0.1)],
+			"out": out.map(func(v): return snappedf(maxf(v, 0.0), 0.1)), "full": not rr.intersects(vr), "viewSize": vSize}
+		if c is Label:
+			rec["text"] = (c as Label).text.left(40)
+		_emitTo(_offOut, rec)
+	# buttons covering most of another one (not a parent / child pair: a button inside a button is a design choice)
+	for i in buttons.size():
+		for j in range(i + 1, buttons.size()):
+			var a: Control = buttons[i][0]
+			var b: Control = buttons[j][0]
+			if a.is_ancestor_of(b) or b.is_ancestor_of(a):
+				continue
+			var ra: Rect2 = buttons[i][1]
+			var rb: Rect2 = buttons[j][1]
+			if not ra.intersects(rb):
+				continue
+			var ia := ra.intersection(rb).get_area()
+			var ratio := ia / minf(ra.get_area(), rb.get_area())
+			if ratio < 0.6:
+				continue
+			var pa := str(view.get_path_to(a))
+			var pb := str(view.get_path_to(b))
+			var key := label + "|" + pa + "|" + pb
+			if _offSeen.has(key):
+				continue
+			_offSeen[key] = true
+			_emitTo(_offOut, {"test": _test, "view": label, "overlap": [pa, pb], "ratio": snappedf(ratio, 0.01),
+				"layout": _layoutOf(a)})
+
+
+## the nearest layout a node belongs to
+static func _layoutOf(n: Node) -> String:
+	while n:
+		if n.has_meta(&"ccs_path"):
+			return str(n.get_meta(&"ccs_path"))
+		if n.scene_file_path.begins_with("res://scenes/"):
+			return n.scene_file_path
+		n = n.get_parent()
+	return ""
 
 
 ## the Cocos sources of a scene: res(_vn)/content JSON, or the ccs export JSON and the .csd (the export lags behind
@@ -113,7 +249,10 @@ func _check(root: Control, tscn: String) -> void:
 
 
 ## ccui.LayoutComponent.refreshLayout: a child's size / anchor position once its parent is resized (setContentSize +
-## doLayout, BaseNode stretches >= 640x1136 layouts to the screen). Edge None keeps the distance to the left / bottom.
+## doLayout, BaseNode stretches >= 640x1136 layouts to the screen), with the flag rules of its setters and of
+## timelineParser-2.x setLayoutComponent (same model as tools/csd2tscn/properties.py cocos_layout_axis): an edge
+## disables position percent, stretch wins over percent size, BothEdge is ccui CENTER (no stretch: position percent),
+## edge None without percent keeps the distance to the left / bottom.
 static func _layoutChild(c: Dictionary, parentNew: Vector2, parentOld: Vector2) -> Array:
 	var pos := Vector2(float(c.get("Position", {}).get("X", 0)), float(c.get("Position", {}).get("Y", 0)))
 	var s = c.get("Size", {})
@@ -123,32 +262,37 @@ static func _layoutChild(c: Dictionary, parentNew: Vector2, parentOld: Vector2) 
 	var ap := Vector2(float(c.get("AnchorPoint", {}).get("ScaleX", 0)), float(c.get("AnchorPoint", {}).get("ScaleY", 0)))
 	var pre = c.get("PrePosition", {})
 	var preS = c.get("PreSize", {})
-	var lm := float(c.get("LeftMargin", 0))
-	var rm := float(c.get("RightMargin", 0))
-	var tm := float(c.get("TopMargin", 0))
-	var bm := float(c.get("BottomMargin", 0))
-	var he := str(c.get("HorizontalEdge", ""))
-	var ve := str(c.get("VerticalEdge", ""))
-	if _truthy(c.get("PercentWidthEnabled", false)):
-		sz.x = float(preS.get("X", 0)) * parentNew.x
-	elif he == "BothEdge" and _truthy(c.get("StretchWidthEnable", false)):
-		sz.x = parentNew.x - lm - rm
-	if _truthy(c.get("PercentHeightEnabled", false)):
-		sz.y = float(preS.get("Y", 0)) * parentNew.y
-	elif ve == "BothEdge" and _truthy(c.get("StretchHeightEnable", false)):
-		sz.y = parentNew.y - tm - bm
-	if _truthy(c.get("PositionPercentXEnabled", false)):
-		pos.x = float(pre.get("X", 0)) * parentNew.x
-	elif he == "RightEdge":
-		pos.x = parentNew.x - rm - (1.0 - ap.x) * sz.x
-	elif he == "LeftEdge" or he == "BothEdge":
-		pos.x = lm + ap.x * sz.x
-	if _truthy(c.get("PositionPercentYEnabled", false)):
-		pos.y = float(pre.get("Y", 0)) * parentNew.y
-	elif ve == "TopEdge":
-		pos.y = parentNew.y - tm - (1.0 - ap.y) * sz.y
-	elif ve == "BottomEdge" or ve == "BothEdge":
-		pos.y = bm + ap.y * sz.y
+	var x := _layoutAxis(str(c.get("HorizontalEdge", "")), "LeftEdge", "RightEdge",
+		_truthy(c.get("PositionPercentXEnabled", c.get("PositionPercentXEnable", false))),
+		_truthy(c.get("PercentWidthEnabled", c.get("PercentWidthEnable", false))), _truthy(c.get("StretchWidthEnable", false)),
+		float(c.get("LeftMargin", 0)), float(c.get("RightMargin", 0)), pos.x, sz.x, ap.x,
+		float(pre.get("X", 0)), float(preS.get("X", 0)), parentNew.x)
+	var y := _layoutAxis(str(c.get("VerticalEdge", "")), "BottomEdge", "TopEdge",
+		_truthy(c.get("PositionPercentYEnabled", c.get("PositionPercentYEnable", false))),
+		_truthy(c.get("PercentHeightEnabled", c.get("PercentHeightEnable", false))), _truthy(c.get("StretchHeightEnable", false)),
+		float(c.get("BottomMargin", 0)), float(c.get("TopMargin", 0)), pos.y, sz.y, ap.y,
+		float(pre.get("Y", 0)), float(preS.get("Y", 0)), parentNew.y)
+	return [Vector2(x[0], y[0]), Vector2(x[1], y[1])]
+
+
+## one axis of refreshLayout: [anchor position, size] in a parent of size p (Cocos: from the left / bottom)
+static func _layoutAxis(edge: String, lowEdge: String, highEdge: String, posPct: bool, sizePct: bool, stretch: bool,
+		mLow: float, mHigh: float, pos: float, size: float, anchor: float, pp: float, ps: float, p: float) -> Array:
+	if not edge in [lowEdge, highEdge, "BothEdge"]:
+		edge = ""
+	else:
+		posPct = false
+	var sz := size
+	if edge == "BothEdge" and stretch:
+		sz = p - mLow - mHigh
+	elif stretch or sizePct:
+		sz = ps * p
+	if edge == lowEdge or (edge in ["", "BothEdge"] and stretch):
+		return [mLow + anchor * sz, sz]
+	if edge == highEdge:
+		return [p - mHigh - (1.0 - anchor) * sz, sz]
+	if posPct or edge == "BothEdge":
+		return [pp * p, sz]
 	return [pos, sz]
 
 
@@ -209,7 +353,11 @@ func _walk(o: Dictionary, g: Node, parentT: Transform2D, inv: Transform2D, rootH
 
 
 func _emit(rec: Dictionary) -> void:
-	var f := FileAccess.open(_out, FileAccess.READ_WRITE if FileAccess.file_exists(_out) else FileAccess.WRITE)
+	_emitTo(_out, rec)
+
+
+static func _emitTo(out: String, rec: Dictionary) -> void:
+	var f := FileAccess.open(out, FileAccess.READ_WRITE if FileAccess.file_exists(out) else FileAccess.WRITE)
 	if f == null:
 		return
 	f.seek_end()

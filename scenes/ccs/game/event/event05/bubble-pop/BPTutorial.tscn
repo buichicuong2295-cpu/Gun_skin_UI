@@ -1,11 +1,11 @@
 [gd_scene load_steps=13 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/blue-balette.png.tres" id="778"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/shortcut/step_1.png.tres" id="779"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/shortcut/step_2.png.tres" id="780"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/shortcut/step_3.png.tres" id="781"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/popup/NgoisaoHyVong_Banner.png.tres" id="782"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/blue-balette.png.tres" id="423"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/shortcut/step_1.png.tres" id="778"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/shortcut/step_2.png.tres" id="779"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/shortcut/step_3.png.tres" id="780"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/popup/NgoisaoHyVong_Banner.png.tres" id="781"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
 font = ExtResource("9")
@@ -59,7 +59,9 @@ offset_right = 131.506
 offset_top = -263.012
 offset_bottom = -0
 pivot_offset = Vector2(131.50625, 263.0125)
-texture = ExtResource("778")
+texture = ExtResource("423")
+patch_margin_left = 20
+patch_margin_top = 20
 mouse_filter = 2
 
 [node name="_imgStep1Content" type="NinePatchRect" parent="_imgStep1Bgr"]
@@ -85,7 +87,9 @@ offset_right = 38.5
 offset_top = -40
 offset_bottom = 40
 pivot_offset = Vector2(38.5, 40.0)
-texture = ExtResource("779")
+texture = ExtResource("778")
+patch_margin_left = 25
+patch_margin_top = 16
 mouse_filter = 2
 
 [node name="_txtStep1" type="Label" parent="_imgStep1Bgr"]
@@ -118,7 +122,9 @@ offset_right = 131.505
 offset_top = -263.012
 offset_bottom = -0
 pivot_offset = Vector2(131.505, 263.0125)
-texture = ExtResource("778")
+texture = ExtResource("423")
+patch_margin_left = 20
+patch_margin_top = 20
 mouse_filter = 2
 
 [node name="_imgStep2Content" type="NinePatchRect" parent="_imgStep2Bgr"]
@@ -145,7 +151,10 @@ offset_right = 37.5
 offset_top = -39
 offset_bottom = 39
 pivot_offset = Vector2(37.5, 39.0)
-texture = ExtResource("780")
+texture = ExtResource("779")
+patch_margin_left = 25
+patch_margin_right = 2
+patch_margin_top = 16
 mouse_filter = 2
 
 [node name="_txtStep2" type="Label" parent="_imgStep2Bgr"]
@@ -178,7 +187,9 @@ offset_right = 237.752
 offset_top = -0
 offset_bottom = 460.115
 pivot_offset = Vector2(237.7516, 0.0)
-texture = ExtResource("778")
+texture = ExtResource("423")
+patch_margin_left = 20
+patch_margin_top = 20
 mouse_filter = 2
 
 [node name="_imgStep3Content" type="NinePatchRect" parent="_imgStep3Bgr"]
@@ -204,7 +215,9 @@ offset_right = 38.5
 offset_top = -40
 offset_bottom = 40
 pivot_offset = Vector2(38.5, 40.0)
-texture = ExtResource("781")
+texture = ExtResource("780")
+patch_margin_left = 25
+patch_margin_top = 16
 mouse_filter = 2
 
 [node name="_txtStep3_1" type="Label" parent="_imgStep3Bgr"]
@@ -273,7 +286,7 @@ offset_right = 249.501
 offset_top = -119.071
 offset_bottom = 119.071
 pivot_offset = Vector2(249.5009, 119.0711)
-texture = ExtResource("782")
+texture = ExtResource("781")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.9, 0.9)

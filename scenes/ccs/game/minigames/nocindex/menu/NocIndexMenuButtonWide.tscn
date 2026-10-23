@@ -1,8 +1,8 @@
 [gd_scene load_steps=6 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="3"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-2-vn/txt_NocIndex.png.tres" id="15"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/common_reddot.png.tres" id="16"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-2-vn/txt_NocIndex.png.tres" id="18"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/common_reddot.png.tres" id="19"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -19,6 +19,8 @@ outline_color = Color(0.33725, 0.18431, 0.12157, 1)
 offset_right = 0
 
 offset_bottom = 0
+
+mouse_filter = 2
 
 [node name="_panelContainer" type="Panel" parent="."]
 anchor_left = 0
@@ -54,7 +56,7 @@ offset_right = 112.5
 offset_top = -27.5
 offset_bottom = 27.5
 pivot_offset = Vector2(112.5, 27.5)
-texture = ExtResource("15")
+texture = ExtResource("18")
 expand_mode = 1
 mouse_filter = 2
 
@@ -86,6 +88,6 @@ offset_right = 565.45
 offset_top = -199.568
 offset_bottom = -168.568
 pivot_offset = Vector2(15.5, 15.5)
-texture = ExtResource("16")
+texture = ExtResource("19")
 expand_mode = 1
 mouse_filter = 2

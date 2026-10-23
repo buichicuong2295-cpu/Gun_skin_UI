@@ -52,6 +52,9 @@ func onGameMessage(id: int, data: PackedByteArray) -> bool:
 		ProtoCmd.POPUP_BANKRUPT_IDS:
 			onBankruptPopup(Proto.decode("popup.ResponsePopupBankruptIDs", InPacket.new(data).getFlatBuffer()))
 			return true
+		ProtoCmd.AUTO_POPUP_INFO:
+			onAutoPopupInfo(Proto.decode("popup.ResponseAutoPopupInfo", InPacket.new(data).getFlatBuffer()))
+			return true
 	return false
 
 
@@ -65,6 +68,27 @@ func onBankruptPopup(r: Dictionary) -> void:
 	PopupRuleManager.setMaxCnt(int(r.get("unitShowCnt", 0)))
 	PopupRuleManager.setPopupBankruptIds(r.get("ids", []) if r.get("ids") else [])
 	PopupRuleManager.setPopupBankruptTestType(str(r.get("popupBankruptTestType", "")))
+
+
+## sendGetAutoPopupInfo: split from POPUP_BANKRUPT_IDS (bankrupt only) — the lobby popup ids + first pay offer channels
+func sendGetAutoPopupInfo() -> void:
+	sendProtobuf(ProtoCmd.AUTO_POPUP_INFO)
+
+
+## onAutoPopupInfo (popup.ResponseAutoPopupInfo): lobbyIds, lobbyShowCnt, popupLobbyTestType, offer1stShownChannels
+## -> PopupRuleManager
+func onAutoPopupInfo(r: Dictionary) -> void:
+	PopupRuleManager.setLobbyPopupIds(r.get("lobbyIds", []) if r.get("lobbyIds") else [])
+	PopupRuleManager.setLobbyShowCnt(int(r.get("lobbyShowCnt", 0)))
+	PopupRuleManager.setPopupLobbyTestType(str(r.get("popupLobbyTestType", "")))
+	PopupRuleManager.setOffer1stShownChannels(r.get("offer1stShownChannels", []) if r.get("offer1stShownChannels") else [])
+
+
+## sendGetPopupInfo: every trigger that refreshes the popup rules (login, membership change, after a payment) —
+## two round trips on the wire, grouped so neither is forgotten
+func sendGetPopupInfo() -> void:
+	sendGetBankruptPopupInfo()
+	sendGetAutoPopupInfo()
 
 
 ## onConstantsResponse2 (protobuf CONSTANTS): the pinball's gems per shot / min gold / min gems, web pay, build
@@ -134,6 +158,7 @@ func cmdReceiveInventory(r: Dictionary) -> void:
 	# set (_updateItemSet)
 	if r.get("equipIds") is Array:
 		ItemSet.getMine().updateFromIds(r["equipIds"])
+	OfferManager.getInstance().setOfferCouponsFromProto(r.get("offerCoupons", []))  # OfferCouponData
 	_receivedInventory = true
 	EventBus.dispatchCustomEvent(CustomEvent.INVENTORY_UPDATED, -1)
 

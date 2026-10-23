@@ -86,11 +86,14 @@ func onEvent16Info(r: Dictionary) -> void:
 	for d in r.get("ingameDrops", []):
 		gunMap[int(d.get("gunValue", 0))] = (d.get("fruitIds", []) as Array).map(func(x): return int(x))
 	data.setFruitGunMap(gunMap)
+	data.setBasketProgress(r.get("basketToday", 0), r.get("basketLimit", 0))
 	data.setUnitPrice(float(r.get("tokenPrice", 0)))
 	data.setUnitToken(float(r.get("tokenUnit", 0)))
 	data.setRemainToReceiveBestToken(int(r.get("rarePityRemain", 0)))
+	data.setFestivalMermaidPrize(r.get("festivalMermaidPrize", 0))
 	Event16Manager.getInstance().onInfoUpdated()
 	sendEnterRequest()
+	EventBus.dispatchCustomEvent(CustomEvent.EVENT16_BASKET_CHANGED)
 
 
 func onEvent16Enter(r: Dictionary) -> void:
@@ -133,6 +136,9 @@ func onEvent16FruitDrop(r: Dictionary) -> void:
 	var dropInfo := RewardItemData.createWithData(fruitId, amount)
 	data.setDropFruitInfo(dropInfo)
 	EventBus.dispatchCustomEvent(EVENT16_FRUIT_DROP, dropInfo)
+	if r.get("fromBasket", false):
+		data.setBasketProgress(r.get("basketToday", 0), r.get("basketLimit", 0))
+		EventBus.dispatchCustomEvent(CustomEvent.EVENT16_BASKET_CHANGED)
 
 
 func onEvent16Exchange(r: Dictionary) -> void:

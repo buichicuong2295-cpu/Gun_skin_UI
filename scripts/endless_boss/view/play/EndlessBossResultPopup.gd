@@ -1,6 +1,6 @@
 ## EndlessBossResultPopup — ported from src/game/endless-boss/view/play/EndlessBossResultPopup.js
 ## (EndlessBossResultPopupBehavior + EndlessBossWinPopup / EndlessBossLosePopup, `isWin`) The play result: boss damage,
-## time, monsters killed, the rewards (tap = hint) or "no reward", the streak buff, exit / continue (continue only
+## time, monsters killed, the rewards (tap = hint) or "no reward", the streak panel (EndlessBossStreakPanel), exit / continue (continue only
 ## with enough energy); the lose one shows the reason.
 class_name EndlessBossResultPopup
 extends BaseNode
@@ -10,7 +10,7 @@ var _gridViewRewards: GridView = null
 var _btnExitCallback: Callable = Callable()
 var _btnContinueCallback: Callable = Callable()
 var _hint: ItemHintDelegate = null
-var _streakBuffTexts: Array = []
+var _streakPanel: EndlessBossStreakPanel = null
 var _gridY := 0.5
 
 
@@ -23,7 +23,7 @@ static func adoptFrom(placeholder: Control, isWin: bool) -> EndlessBossResultPop
 	p._gridViewRewards = GridView.create(6)
 	p._gridViewRewards.setMargin(0)
 	(p.ui("_layoutRewards") as Control).add_child(p._gridViewRewards)
-	p._streakBuffTexts = [p.ui("_txtPearlStreakBuff"), p.ui("_txtFlameStreakBuff")]
+	p._streakPanel = EndlessBossStreakPanel.adoptFrom(p.ui("_streakPanel"))
 	GameUtils.initPressableWidget(p.ui("_imgBtnExit"), func():
 		if p._btnExitCallback.is_valid():
 			p._btnExitCallback.call())
@@ -92,26 +92,5 @@ func _updateButtonsLayout() -> void:
 
 
 func _reloadStreak() -> void:
-	var streakInfo = EndlessBossManager.getInstance().getData().getStreakInfo()
-	if not streakInfo:
-		(ui("_pnlStreak") as Control).visible = false
-		_gridY = 0.5
-		return
-	(ui("_pnlStreak") as Control).visible = true
-	_gridY = 0.65
-	var currentDay := int(streakInfo.get("currentDay", 0))
-	var info = getStreakTodayInfo(streakInfo.get("streakDays", []), currentDay)
-	var buffValue: float = float(info.multiplier) * 100 - 100 if info else 0.0
-	for t in _streakBuffTexts:
-		if t:
-			(t as Label).text = "+" + str(roundi(buffValue) if is_equal_approx(buffValue, roundf(buffValue)) else buffValue) + "%"
-	(ui("_txtStreakDay") as Label).text = str(currentDay)
-
-
-## endless_boss.StreakDay[]: the last day reached
-func getStreakTodayInfo(streakDays: Array, currentDay: int):
-	var info = null
-	for d in streakDays:
-		if d and int(d.get("day", 0)) <= currentDay and (info == null or int(d.day) >= int(info.day)):
-			info = d
-	return info
+	var hasStreak := _streakPanel.reload()
+	_gridY = 0.65 if hasStreak else 0.5

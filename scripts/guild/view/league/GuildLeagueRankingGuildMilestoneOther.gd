@@ -9,6 +9,7 @@ const SCORE_ICON := "icon_guild_league_score.png"
 
 var _info: GuildData = null
 var _touchCb: Callable = Callable()
+var _clickDisabled := false
 ## GuildLeagueRankingGuildPopup / GuildLeagueDetailGuildTab (isScrolling)
 var _delegate = null
 var _txtScore: TextWithIcon = null
@@ -30,7 +31,6 @@ static func create() -> GuildLeagueRankingGuildMilestoneOther:
 
 func _initRow() -> void:
 	LayoutUtils.freezeAnchors(getRootNode())  # laid out before entering the tree
-	GuildLeagueUi.loadMissingTextures(self, {"_imgRankBox": "guild-league/Box_Rank_1.png"})
 	_imgMilestone = ui("_imgMilestone")
 	_imgScoreBox = ui("_imgScoreBox")
 	_imgRankBox = ui("_imgRankBox")
@@ -74,6 +74,7 @@ func _initEvents() -> void:
 
 func disableClickEvent() -> void:
 	_imgMilestone.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_clickDisabled = true
 
 
 ## began: 0.98, ended: the touch callback (my row), canceled: back to 1. A list row's tap is the list's
@@ -92,7 +93,7 @@ func _onMilestoneTouched(e: InputEvent) -> void:
 
 ## TOUCH_ENDED without a touch callback: the guild detail (not while the list scrolls)
 func onClicked() -> void:
-	if _touchCb.is_valid():
+	if _touchCb.is_valid() or _clickDisabled:
 		return
 	if _delegate != null and is_instance_valid(_delegate) and _delegate.isScrolling():
 		return

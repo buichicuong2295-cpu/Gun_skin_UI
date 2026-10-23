@@ -48,7 +48,6 @@ func onCheatSuccessful(response) -> void:
 		"ENDLESSBOSSSKINS", "ENDLESSBOSSCLEARSKINS":
 			LobbyModule.getInstance().sendUpdateInventory()
 		"STREAK":
-			# StreakManager.onCheat(response) is not ported yet (scripts/streak is another module)
 			var sm := StreakManager.getInstance()
 			if sm.has_method(&"onCheat"):
 				sm.call(&"onCheat", response)
@@ -76,7 +75,7 @@ func debounceLogout(debounceSeconds: float) -> void:
 ## NetworkConnector.disconnect + LoginManager.connectAndLogin (same user)
 func _reconnect() -> void:
 	Net.disconnectServer()
-	LoginManager.loginWithID(UserData.currentUserId)
+	LoginManager.getInstance().connectAndLogin()  # the same session (ID or social)
 
 
 ## CheatResponse.js

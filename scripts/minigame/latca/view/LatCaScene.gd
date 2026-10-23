@@ -69,6 +69,7 @@ func _init() -> void:
 	super()
 	_initColors()
 	syncAllChild(Res.LCaScene)
+	_reloadRatingTexture()
 	offTouchSound()
 	_addGuiLatCaTimer()
 	_addGuiLatCaUser()
@@ -81,6 +82,13 @@ func _init() -> void:
 	_localize()
 	_initGoldBar()
 	_initSpineNpc()
+
+
+## "rating.png" is both a loose file in texture/particular/ and a frame of login.plist: the layout resolved the login
+## frame (wrong picture), load the loose file
+func _reloadRatingTexture() -> void:
+	if hasUi("imgRating"):
+		(ui("imgRating") as TextureRect).texture = ResMgr.getTexture(Res.rating_png)
 
 
 func _initColors() -> void:
@@ -128,6 +136,9 @@ func _process(_dt: float) -> void:
 
 
 func _layout() -> void:
+	if btnExit:  # cc.winSize.width * 0.07 (known once in the tree)
+		btnExit.offset_left = GameUtils.getWinSize(self).x * 0.07 - btnExit.pivot_offset.x
+		btnExit.offset_right = btnExit.offset_left + btnExit.size.x
 	var r := _root()
 	guiLatCaTimer.position = _rp(Vector2(r.size.x * 0.5, r.size.y * 0.37))
 	var lp: Control = ui("layoutPlayers")

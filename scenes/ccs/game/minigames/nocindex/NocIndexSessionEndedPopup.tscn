@@ -1,9 +1,9 @@
 [gd_scene load_steps=10 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="3"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/mls_tab_gift_2.png.tres" id="34"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/frame_title.png.tres" id="51"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/Button_Square_Green.png.tres" id="52"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/mls_tab_gift_2.png.tres" id="37"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-0/board_frame/frame_title.png.tres" id="54"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/Button_Square_Green.png.tres" id="55"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -24,7 +24,7 @@ bg_color = Color(1, 1, 1, 0)
 font = ExtResource("3")
 font_size = 35
 outline_size = 9
-outline_color = Color(0, 0, 0, 1)
+outline_color = Color(0, 0, 0, 0.50196)
 
 [node name="Layer" type="Control"]
 offset_right = 640
@@ -54,7 +54,11 @@ offset_right = 222.053
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(222.053, 177.538)
-texture = ExtResource("34")
+texture = ExtResource("37")
+patch_margin_left = 40
+patch_margin_right = 40
+patch_margin_top = 40
+patch_margin_bottom = 40
 mouse_filter = 0
 
 [node name="_imgTitleBG" type="NinePatchRect" parent="_layoutPopup/_imgPanel"]
@@ -67,7 +71,11 @@ offset_right = 176.257
 offset_top = -51
 offset_bottom = 51
 pivot_offset = Vector2(176.2568, 51.0)
-texture = ExtResource("51")
+texture = ExtResource("54")
+patch_margin_left = 120
+patch_margin_right = 120
+patch_margin_top = 22
+patch_margin_bottom = 22
 mouse_filter = 2
 
 [node name="_txtTitle" type="Label" parent="_layoutPopup/_imgPanel/_imgTitleBG"]
@@ -82,6 +90,7 @@ offset_bottom = 18
 pivot_offset = Vector2(217.1143, 18.0)
 text = "notice_text"
 metadata/localize_key = true
+metadata/ck_text = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -89,6 +98,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_2")
 mouse_filter = 2
+metadata/user_data = "localize"
 
 [node name="_txtDesc" type="Label" parent="_layoutPopup/_imgPanel"]
 anchor_left = 0.5
@@ -102,6 +112,7 @@ offset_bottom = 97.1677
 pivot_offset = Vector2(196.55265, 97.16775)
 text = "txt_noc_index_end_session_non_gifts"
 metadata/localize_key = true
+metadata/ck_text = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -110,6 +121,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
+metadata/user_data = "localize"
 
 [node name="_layoutOk" type="Panel" parent="_layoutPopup"]
 anchor_left = 0.5
@@ -134,7 +146,11 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(91.97525, 36.31585)
-texture = ExtResource("52")
+texture = ExtResource("55")
+patch_margin_left = 20
+patch_margin_right = 20
+patch_margin_top = 19
+patch_margin_bottom = 19
 mouse_filter = 2
 
 [node name="_txtOk" type="Label" parent="_layoutPopup/_layoutOk/_imgOk"]
@@ -149,6 +165,7 @@ offset_bottom = 27.5
 pivot_offset = Vector2(73.1577, 27.5)
 text = "txt_ok"
 metadata/localize_key = true
+metadata/ck_text = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -156,3 +173,4 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_5")
 mouse_filter = 2
+metadata/user_data = "localize,stroke:#000000@50"

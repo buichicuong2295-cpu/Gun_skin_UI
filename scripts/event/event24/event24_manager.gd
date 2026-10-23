@@ -122,7 +122,7 @@ func onClaimFail() -> void:
 
 ## flat event24.ResponseEvent24Update {questId, newValue}: notify, then a debounced info refresh
 func onUpdateResponse(r: Dictionary) -> void:
-	Event13Utils.notifyAccumulateComplete(int(r.get("questId", 0)), float(r.get("newValue", 0)), "TXT_EVENT24")
+	EventActionUtils.notifyAccumulateComplete(int(r.get("questId", 0)), float(r.get("newValue", 0)), "TXT_EVENT24")
 	_refreshGen += 1
 	var gen := _refreshGen
 	Engine.get_main_loop().create_timer(0.1).timeout.connect(func():

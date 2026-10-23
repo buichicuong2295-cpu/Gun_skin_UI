@@ -2,22 +2,34 @@
 ## The profile popup of a player with an active membership card (ProfileLayer.showLayer picks it): the card's popup
 ## background (MemberShipUtils.getPopupProfile), card name image, tab bar in a frame (inactive tabs transparent, the
 ## active one shown, white texts), tap on the membership info: the membership popup.
-## The JS subclasses ProfileLayerWithMemberShip_1.._6 (one layout per card level, Res.PROFILE_LAYER_N_CCS, their panel
-## positions / sizes) are the match blocks on _cardId below.
+## The JS subclasses ProfileLayerWithMemberShip_1.._7 (one layout per member id, Res.PROFILE_LAYER_N_CCS, their panel
+## positions / sizes; 6 Than Long / 7 Con Bang add the animated card icon spine on _nodeSpine) are the match blocks on
+## _cardId below.
 class_name ProfileLayerWithMemberShip
 extends ProfileLayer
 
 var _cardId := 1
+var _spine: EventSpine = null
 
 
 static func create() -> ProfileLayerWithMemberShip:
 	return ProfileLayerWithMemberShip.new()
 
 
-## ProfileLayerWithMemberShip.create: the layout of the current card level (1 for unknown levels)
+## ProfileLayerWithMemberShip.create: the layout of the current member id (1 for unknown ids)
 static func _layoutCardId() -> int:
-	var cardId := MemberShipData.getInstance().getCurrentLevel()
-	return cardId if cardId >= 1 and cardId <= 6 else 1
+	var cardId := _currentMemberId()
+	return cardId if cardId >= 1 and cardId <= 7 else 1
+
+
+static func _currentMemberId() -> int:
+	return MemberShipData.getInstance().getCurrentMemberId()
+
+
+## Res.PROFILE_LAYER_7_CCS (res.gd still lists it as missing until it is regenerated)
+static func _profileLayer7() -> String:
+	var path: String = (Res as Script).get_script_constant_map().get("PROFILE_LAYER_7_CCS", "")
+	return path if path != "" else "res://scenes/content/profile/ProfileLayerWithMemberShip_7.tscn"
 
 
 func _getCCSFile() -> String:
@@ -28,6 +40,7 @@ func _getCCSFile() -> String:
 		4: return Res.PROFILE_LAYER_4_CCS
 		5: return Res.PROFILE_LAYER_5_CCS
 		6: return Res.PROFILE_LAYER_6_CCS
+		7: return _profileLayer7()
 	return Res.PROFILE_LAYER_1_CCS
 
 
@@ -44,16 +57,16 @@ func _init() -> void:
 func _localize() -> void:
 	super()
 	InventoryItemUI._setText(ui("_txtMember"), Localization.text("txt_member_ship"))
-	var cardId := MemberShipData.getInstance().getCurrentLevel()
+	var cardId := _currentMemberId()
 	UIUtils.loadTexture(ui("_imgPopup"), MemberShipUtils.getPopupProfile(cardId))
 	if hasUi("_imgTitle"):  # (not in these layouts)
 		UIUtils.loadTexture(ui("_imgTitle"), "title_info_1.png")
-	UIUtils.loadTexture(ui("_imgMember"), "txt_member_ship_%d.png" % cardId)
+	UIUtils.loadTexture(ui("_imgMember"), MemberShipUtils.getCardNameFile(cardId))
 	for pair in [["_labelRanking", "_btnRanking"], ["_labelReborn", "_btnReborn"], ["_labelAchievement", "_btnAchievement"],
 			["_labelPersonalRecord", "_btnPersonalRecord"]]:
 		var btn: Control = ui(pair[1])
 		InventoryItemUI._fitWidth(ui(pair[0]), btn.size.x * btn.scale.x - 10)
-	# ProfileLayerWithMemberShip_4 / _5 / _6._localize
+	# ProfileLayerWithMemberShip_4 / _5 / _6 / _7._localize
 	var popup: Control = ui("_imgPopup")
 	match _cardId:
 		4:
@@ -72,12 +85,40 @@ func _localize() -> void:
 			_setPanelContentSize(_rebornPanel, "_panel", Vector2(530, 628), "_imgBgr")
 		6:
 			UIUtils.setCocosWidth(popup, 610)
+			UIUtils.setCocosX(ui("_imgFrame"), popup.size.x * 0.50)
 			_setPanelPos(_rankingPanel, 0.50, 0.37)
 			_setPanelPos(_rebornPanel, 0.50, 0.37)
 			_setPanelPos(_achievementPanel, 0.50, 0.37)
 			_setPanelPos(_personalRecordPanel, 0.50, 0.36)
 			_setPanelContentSize(_rebornPanel, "_panel", Vector2(530, 633), "_imgBgr")
+			_initSpine("ThanLong")
+		7:
+			UIUtils.setCocosWidth(popup, 620)
+			UIUtils.setCocosX(ui("_imgFrame"), popup.size.x * 0.50)
+			_setPanelPos(_rankingPanel, 0.50, 0.38)
+			_setPanelPos(_rebornPanel, 0.50, 0.38)
+			_setPanelPos(_achievementPanel, 0.50, 0.38)
+			_setPanelPos(_personalRecordPanel, 0.50, 0.37)
+			_setPanelContentSize(_rebornPanel, "_panel", Vector2(530, 633), "_imgBgr")
+			_initSpine("ConBang")
 	# (rebornPanel.adjustBtnReborn(dy) is empty in the JS)
+
+
+## _initSpine(anim): the membership icon spine (Icon_TL_CB) on the layout's anchor node _nodeSpine (its designer-only
+## child _fake is not exported), with the diamond plate under it and Than Long's sparkle
+func _initSpine(anim: String) -> void:
+	if not hasUi("_nodeSpine") or (_spine and is_instance_valid(_spine)):
+		return
+	var spine := EventSpine.attach(ui("_nodeSpine"), Res.spine_member_ship_icon_atlas, anim, true)
+	var sp := spine.getSprite()
+	if sp == null:
+		spine.queue_free()
+		return
+	MemberShipUtils.setIconSpineBg(sp, true)
+	_spine = spine
+	sp.update_skeleton(0)
+	var sk := sp.get_skeleton()
+	MemberShipUtils.applyIconSpineEffect(sp, anim, sk.get_bounds() if sk else Rect2())
 
 
 ## ProfileLayerWithMemberShip_1 / _2 / _3._initChild

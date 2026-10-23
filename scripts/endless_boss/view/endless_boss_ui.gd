@@ -124,6 +124,98 @@ static func _setText(n: Node, s: String) -> void:
 		(n as RichTextLabel).text = s
 
 
+## AnimationUtils.fadeIn(node, duration, callback, delay)
+static func fadeIn(node: CanvasItem, duration: float = 0.25, callback: Callable = Callable(), delay: float = 0) -> void:
+	_fadeTo(node, 1.0, duration, callback, delay)
+
+
+## AnimationUtils.fadeOut(node, duration, callback, delay)
+static func fadeOut(node: CanvasItem, duration: float = 0.25, callback: Callable = Callable(), delay: float = 0) -> void:
+	_fadeTo(node, 0.0, duration, callback, delay)
+
+
+static func _fadeTo(node: CanvasItem, alpha: float, duration: float, callback: Callable, delay: float) -> void:
+	if not is_instance_valid(node):
+		if callback.is_valid():
+			callback.call()
+		return
+	_killTween(node, &"_ebFadeTween")
+	var t := node.create_tween()
+	node.set_meta(&"_ebFadeTween", t)
+	if delay > 0:
+		t.tween_interval(delay)
+	t.tween_property(node, "modulate:a", alpha, duration)
+	if callback.is_valid():
+		t.tween_callback(callback)
+
+
+## AnimationUtils.visibleThenFadeIn
+static func visibleThenFadeIn(node: CanvasItem, duration: float = 0.25, callback: Callable = Callable(), delay: float = 0) -> void:
+	if is_instance_valid(node):
+		node.visible = true
+	fadeIn(node, duration, callback, delay)
+
+
+## AnimationUtils.fadeOutThenHide
+static func fadeOutThenHide(node: CanvasItem, duration: float = 0.25, callback: Callable = Callable(), delay: float = 0) -> void:
+	fadeOut(node, duration, func():
+		if is_instance_valid(node):
+			node.visible = false
+		if callback.is_valid():
+			callback.call(), delay)
+
+
+## AnimationUtils.zoomAndFadeOut: fade out while scaling to 6 (quintic in)
+static func zoomAndFadeOut(node: CanvasItem, duration: float = 0.25, callback: Callable = Callable(), delay: float = 0) -> void:
+	if not is_instance_valid(node):
+		if callback.is_valid():
+			callback.call()
+		return
+	if node is Control:
+		(node as Control).pivot_offset = (node as Control).size * 0.5
+	var t := node.create_tween()
+	if delay > 0:
+		t.tween_interval(delay)
+	t.tween_property(node, "modulate:a", 0.0, duration)
+	t.parallel().tween_property(node, "scale", Vector2.ONE * 6, duration).set_trans(Tween.TRANS_QUINT).set_ease(Tween.EASE_IN)
+	if callback.is_valid():
+		t.tween_callback(callback)
+
+
+## AnimationUtils.touchMe(node, scale): a pulse every 1.6 s (stopAllActions: stopTouchMe)
+static func touchMe(node: Control, s: float = 1.0) -> void:
+	if not is_instance_valid(node):
+		return
+	stopTouchMe(node)
+	node.pivot_offset = node.size * 0.5
+	var t := node.create_tween().set_loops()
+	node.set_meta(&"_ebTouchMeTween", t)
+	t.tween_property(node, "scale", Vector2.ONE * (s + 0.1), 0.1)
+	t.tween_property(node, "scale", Vector2.ONE * (s + 0.05), 0.1)
+	t.tween_property(node, "scale", Vector2.ONE * (s + 0.15), 0.1)
+	t.tween_property(node, "scale", Vector2.ONE * s, 0.3)
+	t.tween_interval(1)
+
+
+## the touchMe pulse stopped (the scale it was at stays, as stopAllActions)
+static func stopTouchMe(node: Node) -> void:
+	if is_instance_valid(node):
+		_killTween(node, &"_ebTouchMeTween")
+
+
+## meow.cc.setAllChildGrayScaleEnabled(node, enabled): the gray shader on the node and all its descendants
+static func setAllChildGrayScaleEnabled(node: CanvasItem, enabled: bool) -> void:
+	if not is_instance_valid(node):
+		return
+	GameUtils.setGrayScaleEnabled(node, enabled)
+	var stack: Array = node.get_children()
+	while not stack.is_empty():
+		var c = stack.pop_back()
+		if c is CanvasItem:
+			(c as CanvasItem).use_parent_material = enabled
+		stack.append_array(c.get_children())
+
+
 ## AnimationUtils.moveUpDownForever (Cocos up = -y)
 static func moveUpDownForever(node: CanvasItem, duration: float, deltaY: float) -> void:
 	if not is_instance_valid(node):

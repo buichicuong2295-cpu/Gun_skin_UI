@@ -2,9 +2,9 @@
 
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/icons/icon_tokennen.png.tres" id="2"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="3"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/icons/item_oil.png.tres" id="134"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/frame_number_1.png.tres" id="135"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/other/tab.png.tres" id="140"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/other/tab.png.tres" id="112"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/icons/item_oil.png.tres" id="144"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/frame_number_1.png.tres" id="145"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -33,6 +33,8 @@ offset_right = 0
 
 offset_bottom = 0
 
+mouse_filter = 2
+
 [node name="_panelContainer" type="Panel" parent="."]
 anchor_left = 0
 anchor_right = 0
@@ -56,7 +58,7 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(100.0, 137.9986)
-texture = ExtResource("140")
+texture = ExtResource("112")
 expand_mode = 1
 mouse_filter = 2
 
@@ -70,7 +72,7 @@ offset_right = 37
 offset_top = -117
 offset_bottom = -0
 pivot_offset = Vector2(37.0, 117.0)
-texture = ExtResource("134")
+texture = ExtResource("144")
 expand_mode = 1
 mouse_filter = 2
 
@@ -84,7 +86,7 @@ offset_right = 54
 offset_top = -20
 offset_bottom = 20
 pivot_offset = Vector2(54.0, 20.0)
-texture = ExtResource("135")
+texture = ExtResource("145")
 expand_mode = 1
 mouse_filter = 2
 
@@ -104,6 +106,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_2")
 mouse_filter = 2
+metadata/user_data = "EmptyString"
 
 [node name="_txtName" type="Label" parent="_panelContainer"]
 anchor_left = 0.5
@@ -120,6 +123,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
+metadata/user_data = "EmptyString"
 
 [node name="_txtPrice" type="Label" parent="_panelContainer"]
 anchor_left = 0.6344
@@ -137,6 +141,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_4")
 mouse_filter = 2
+metadata/user_data = "EmptyString"
 
 [node name="_imgPriceIcon" type="TextureRect" parent="_panelContainer"]
 anchor_left = 0.3694

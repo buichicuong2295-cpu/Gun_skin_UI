@@ -1,10 +1,10 @@
 [gd_scene load_steps=8 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/glow/Glow_bright.png.tres" id="2288"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/Bar_11.png.tres" id="2289"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/Bar_12.png.tres" id="2290"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_level_up.png.tres" id="2291"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/glow/Glow_bright.png.tres" id="2289"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/Bar_11.png.tres" id="2290"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/Bar_12.png.tres" id="2291"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_level_up.png.tres" id="2292"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -20,6 +20,8 @@ outline_color = Color(0.10196, 0.10196, 0.10196, 1)
 offset_right = 0
 
 offset_bottom = 0
+
+mouse_filter = 2
 
 [node name="_layoutBar" type="Panel" parent="."]
 anchor_left = 0
@@ -45,7 +47,7 @@ offset_right = 45.257
 offset_top = -11.3233
 offset_bottom = 11.3233
 pivot_offset = Vector2(45.25705, 11.3233)
-texture = ExtResource("2288")
+texture = ExtResource("2289")
 expand_mode = 1
 mouse_filter = 2
 visible = false
@@ -60,7 +62,7 @@ offset_right = 39
 offset_top = -7
 offset_bottom = 7
 pivot_offset = Vector2(39.0, 7.0)
-texture = ExtResource("2289")
+texture = ExtResource("2290")
 expand_mode = 1
 mouse_filter = 2
 
@@ -74,7 +76,7 @@ offset_right = 39
 offset_top = -7
 offset_bottom = 7
 pivot_offset = Vector2(39.0, 7.0)
-texture_progress = ExtResource("2290")
+texture_progress = ExtResource("2291")
 min_value = 0
 max_value = 100
 value = 61.0
@@ -108,6 +110,6 @@ offset_right = -45.7986
 offset_top = -22.3632
 offset_bottom = 17.6368
 pivot_offset = Vector2(29.5, 20.0)
-texture = ExtResource("2291")
+texture = ExtResource("2292")
 expand_mode = 1
 mouse_filter = 2

@@ -79,6 +79,23 @@ func addBotImmediately() -> void:
 	AvatarModule.getInstance().sendGetAvatar(-1)
 
 
+## checkAddBotForTut (RoomScene._checkTutorial): in the tutorial MAX_BOT_NUM bots come, 0.5 s then 1 s apart
+## (setTimeout; tutBotRequests counts the timers that fired)
+var tutBotRequests := 0
+
+
+func checkAddBotForTut() -> void:
+	if not TutorialData.getInstance().inTutorial():
+		return
+	var tree := Engine.get_main_loop() as SceneTree
+	var delay := 0.5
+	for i in BotConstants.MAX_BOT_NUM:
+		tree.create_timer(delay).timeout.connect(func():
+			tutBotRequests += 1
+			addBotImmediately())
+		delay += 1.0
+
+
 func onReceiveNewHordes() -> void:
 	for b in _bots:
 		b.onReceiveNewHordes()

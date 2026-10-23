@@ -1,0 +1,416 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_endless_boss_pearl.png.tres" id="463"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-lobby/icon_fire_streak_bg.png.tres" id="466"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-lobby/icon_fire_streak.png.tres" id="467"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_endless_boss_flame.png.tres" id="468"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/board_choose_reward.png.tres" id="469"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1"]
+font = ExtResource("9")
+font_size = 34
+font_color = Color(0.61961, 0.13333, 0.023529, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font = ExtResource("9")
+font_size = 24
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3"]
+font = ExtResource("9")
+font_size = 24
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_4"]
+font = ExtResource("9")
+font_size = 25
+font_color = Color(0.61961, 0.13333, 0.023529, 1)
+
+[sub_resource type="Animation" id="Anim_0"]
+resource_name = "default"
+length = 0.83333
+loop_mode = 0
+step = 0.016667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("_pnlStreak/_streakCallout:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 0.53333, 0.58333, 0.83333),
+"transitions": PackedFloat32Array(1, 1, 1, -1.6, 1),
+"update": 0,
+"values": [Vector2(-24.65, -179.27), Vector2(-24.65, -179.27), Vector2(-24.65, -179.27), Vector2(-24.65, -179.27), Vector2(-24.65, -179.27)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("_pnlStreak/_streakCallout:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5, 0.53333, 0.58333, 0.83333),
+"transitions": PackedFloat32Array(1, 1, 1, -1.6, 1),
+"update": 0,
+"values": [Vector2(0.0001, 0.0001), Vector2(1, 1), Vector2(0.0001, 0.0001), Vector2(1, 1), Vector2(0.0001, 0.0001)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("_pnlStreak/_streakCallout:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5, 0.53333, 0.58333, 0.83333),
+"transitions": PackedFloat32Array(1, 1, 1, -1.6, 1),
+"update": 0,
+"values": [-2.3562, 0, 0, 0, 0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("_pnlStreak/_streakCallout:modulate:a")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.53333, 0.58333, 0.83333),
+"transitions": PackedFloat32Array(1, 1, -1.6, 1),
+"update": 0,
+"values": [1, 1, 1, 0]
+}
+
+[sub_resource type="Animation" id="Anim_1"]
+resource_name = "streakCalloutPopIn"
+length = 0.5
+loop_mode = 0
+step = 0.016667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("_pnlStreak/_streakCallout:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-24.65, -179.27), Vector2(-24.65, -179.27)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("_pnlStreak/_streakCallout:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.0001, 0.0001), Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("_pnlStreak/_streakCallout:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-2.3562, 0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("_pnlStreak/_streakCallout:modulate:a")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1]
+}
+
+[sub_resource type="Animation" id="Anim_2"]
+resource_name = "streakCalloutPopOut"
+length = 0.25
+loop_mode = 0
+step = 0.016667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("_pnlStreak/_streakCallout:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(-1.6, 1),
+"update": 0,
+"values": [Vector2(-24.65, -179.27), Vector2(-24.65, -179.27)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("_pnlStreak/_streakCallout:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(-1.6, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(0.0001, 0.0001)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("_pnlStreak/_streakCallout:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(-1.6, 1),
+"update": 0,
+"values": [0, 0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("_pnlStreak/_streakCallout:modulate:a")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(-1.6, 1),
+"update": 0,
+"values": [1, 0]
+}
+
+[sub_resource type="Animation" id="Anim_3"]
+resource_name = "streakCalloutInit"
+length = 0
+loop_mode = 0
+step = 0.016667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("_pnlStreak/_streakCallout:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-24.65, -179.27)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("_pnlStreak/_streakCallout:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.0001, 0.0001)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("_pnlStreak/_streakCallout:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("_pnlStreak/_streakCallout:modulate:a")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimLib_default"]
+_data = {
+"default": SubResource("Anim_0"),
+"streakCalloutPopIn": SubResource("Anim_1"),
+"streakCalloutPopOut": SubResource("Anim_2"),
+"streakCalloutInit": SubResource("Anim_3")
+}
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+mouse_filter = 2
+
+[node name="_pnlStreak" type="NinePatchRect" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -115
+offset_right = 115
+offset_top = -27.5
+offset_bottom = 27.5
+pivot_offset = Vector2(115.0, 27.5)
+texture = ExtResource("466")
+patch_margin_left = 86
+patch_margin_right = 86
+patch_margin_top = 18
+patch_margin_bottom = 18
+mouse_filter = 2
+
+[node name="_imgStreakIcon" type="TextureRect" parent="_pnlStreak"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -27
+offset_right = 33
+offset_top = -64.631
+offset_bottom = 4.369
+pivot_offset = Vector2(30.0, 34.5)
+texture = ExtResource("467")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtStreakDay" type="Label" parent="_pnlStreak/_imgStreakIcon"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.579
+anchor_bottom = 0.579
+offset_left = -18
+offset_right = 18
+offset_top = -23.5
+offset_bottom = 23.5
+pivot_offset = Vector2(18.0, 23.5)
+text = "52"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_1")
+mouse_filter = 2
+
+[node name="_imgFlameStreakBuff" type="TextureRect" parent="_pnlStreak"]
+anchor_left = 0.255
+anchor_right = 0.255
+anchor_top = 0.45
+anchor_bottom = 0.45
+offset_left = -20.5
+offset_right = 20.5
+offset_top = -20
+offset_bottom = 20
+pivot_offset = Vector2(20.5, 20.0)
+texture = ExtResource("468")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtFlameStreakBuff" type="Label" parent="_pnlStreak/_imgFlameStreakBuff"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 24.2039
+offset_right = 86.2039
+offset_top = -32.2232
+offset_bottom = 4.7768
+pivot_offset = Vector2(0.0, 18.5)
+text = "+25%"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 1
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_2")
+mouse_filter = 2
+
+[node name="_imgPearlStreakBuff" type="TextureRect" parent="_pnlStreak"]
+anchor_left = 0.655
+anchor_right = 0.655
+anchor_top = 0.45
+anchor_bottom = 0.45
+offset_left = -17.5
+offset_right = 17.5
+offset_top = -18.5
+offset_bottom = 18.5
+pivot_offset = Vector2(17.5, 18.5)
+texture = ExtResource("463")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtPearlStreakBuff" type="Label" parent="_pnlStreak/_imgPearlStreakBuff"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 24.2039
+offset_right = 86.2039
+offset_top = -32.2232
+offset_bottom = 4.7768
+pivot_offset = Vector2(0.0, 18.5)
+text = "+25%"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 1
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_3")
+mouse_filter = 2
+
+[node name="_streakCallout" type="TextureRect" parent="_pnlStreak"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -24.65
+offset_right = 225.35
+offset_top = -234.266
+offset_bottom = -64.2663
+pivot_offset = Vector2(154.65, 170.0)
+texture = ExtResource("469")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.0001, 0.0001)
+rotation = -2.3561944875000003
+
+[node name="_txtStreakInfo" type="Label" parent="_pnlStreak/_streakCallout"]
+anchor_left = 0.5021
+anchor_right = 0.5021
+anchor_top = 0.4647
+anchor_bottom = 0.4647
+offset_left = -106.899
+offset_right = 106.899
+offset_top = -68.1774
+offset_bottom = 68.1774
+pivot_offset = Vector2(106.89855, 68.1774)
+text = "Text Label"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+autowrap_mode = 3
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_4")
+mouse_filter = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimLib_default")
+}

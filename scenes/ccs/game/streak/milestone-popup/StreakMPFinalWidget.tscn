@@ -1,9 +1,15 @@
-[gd_scene load_steps=16 format=3]
+[gd_scene load_steps=22 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/currency/SupperGold.png.tres" id="1685"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_calendar.png.tres" id="3123"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/currency/SupperGold.png.tres" id="1564"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/streak/streak/milestone/frame_prize_6a539f.png.tres" id="3182"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/streak/streak/milestone/progress_bar1.png.tres" id="3183"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/streak/streak/milestone/progress_bar2.png.tres" id="3184"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/streak/streak/milestone/icon_date.png.tres" id="3185"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/streak/streak/icon_calendar.png.tres" id="3186"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/streak/streak/milestone/btn_2.png.tres" id="3187"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/streak/streak/milestone/btn_1.png.tres" id="3188"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -62,6 +68,8 @@ offset_right = 0
 
 offset_bottom = 0
 
+mouse_filter = 2
+
 [node name="_layout" type="Panel" parent="."]
 anchor_left = 0
 anchor_right = 0
@@ -74,6 +82,7 @@ offset_bottom = 100.645
 pivot_offset = Vector2(257.5, 103.62995)
 theme_override_styles/panel = SubResource("StyleBoxFlat_1")
 mouse_filter = 0
+metadata/user_data = "IgnoreFill"
 
 [node name="_panelWall" type="Panel" parent="_layout"]
 anchor_left = 0.508
@@ -111,7 +120,7 @@ offset_right = 147
 offset_top = -77
 offset_bottom = 77
 pivot_offset = Vector2(147.0, 77.0)
-texture = ExtResource("1685")
+texture = ExtResource("1564")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.8, 0.8)
@@ -126,6 +135,7 @@ offset_right = 339.299
 offset_top = -52.5493
 offset_bottom = -0.5493
 pivot_offset = Vector2(180.0, 26.0)
+texture = ExtResource("3182")
 expand_mode = 1
 modulate = Color(0.44706, 0.33333, 0.58431, 1)
 mouse_filter = 2
@@ -201,7 +211,11 @@ offset_right = 16
 offset_top = -99.9623
 offset_bottom = 51
 pivot_offset = Vector2(16.0, 150.9623)
-self_modulate = Color(1, 1, 1, 0)
+texture = ExtResource("3183")
+patch_margin_left = 11
+patch_margin_right = 11
+patch_margin_top = 38
+patch_margin_bottom = 44
 mouse_filter = 2
 
 [node name="_imgProgress" type="NinePatchRect" parent="_layout/_panelProgress/_imgProgressBgr"]
@@ -214,7 +228,11 @@ offset_right = 16
 offset_top = -58
 offset_bottom = -0
 pivot_offset = Vector2(16.0, 58.0)
-self_modulate = Color(1, 1, 1, 0)
+texture = ExtResource("3184")
+patch_margin_left = 11
+patch_margin_right = 12
+patch_margin_top = 11
+patch_margin_bottom = 11
 mouse_filter = 2
 
 [node name="_imgProgressMax" type="NinePatchRect" parent="_layout/_panelProgress/_imgProgressBgr"]
@@ -227,7 +245,11 @@ offset_right = 16
 offset_top = -147.718
 offset_bottom = -4
 pivot_offset = Vector2(16.0, 143.7182)
-self_modulate = Color(1, 1, 1, 0)
+texture = ExtResource("3184")
+patch_margin_left = 11
+patch_margin_right = 12
+patch_margin_top = 11
+patch_margin_bottom = 11
 mouse_filter = 2
 
 [node name="_imgCurrentToken" type="TextureRect" parent="_layout"]
@@ -240,6 +262,7 @@ offset_right = 97
 offset_top = -31.5
 offset_bottom = 31.5
 pivot_offset = Vector2(0.0, 31.5)
+texture = ExtResource("3185")
 expand_mode = 1
 mouse_filter = 2
 
@@ -253,6 +276,9 @@ offset_right = 21.4442
 offset_top = -18.5
 offset_bottom = 18.5
 pivot_offset = Vector2(21.4442, 18.5)
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -260,6 +286,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_7")
 mouse_filter = 2
+metadata/user_data = "Empty,fitSingleLine"
 
 [node name="_imgTokenBg" type="TextureRect" parent="_layout"]
 anchor_left = 0.23
@@ -271,7 +298,7 @@ offset_right = 34
 offset_top = -28.25
 offset_bottom = 28.25
 pivot_offset = Vector2(34.0, 28.25)
-texture = ExtResource("3123")
+texture = ExtResource("3186")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(1.35, 1.35)
@@ -286,6 +313,9 @@ offset_right = 26.7074
 offset_top = -18
 offset_bottom = 18
 pivot_offset = Vector2(26.7074, 18.0)
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -293,6 +323,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_8")
 mouse_filter = 2
+metadata/user_data = "Empty,fitSingleLine"
 
 [node name="_nodeClaimed" type="Control" parent="_layout"]
 anchor_left = 0.872
@@ -315,6 +346,7 @@ offset_right = 61.5
 offset_top = -20
 offset_bottom = 20
 pivot_offset = Vector2(61.5, 20.0)
+texture = ExtResource("3187")
 expand_mode = 1
 mouse_filter = 2
 
@@ -330,6 +362,9 @@ offset_bottom = 17.5
 pivot_offset = Vector2(54.61195, 17.5)
 text = "txt_claimed"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -337,6 +372,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_9")
 mouse_filter = 2
+metadata/user_data = "localize2,fitSingleLine"
 
 [node name="_btnClaim" type="Panel" parent="_layout"]
 anchor_left = 0.872
@@ -361,6 +397,7 @@ offset_right = 61.5
 offset_top = -22
 offset_bottom = 22
 pivot_offset = Vector2(61.5, 22.0)
+texture = ExtResource("3188")
 expand_mode = 1
 mouse_filter = 2
 
@@ -376,6 +413,9 @@ offset_bottom = 19
 pivot_offset = Vector2(53.96065, 19.0)
 text = "txt_claim"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -383,3 +423,4 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_11")
 mouse_filter = 2
+metadata/user_data = "localize2,fitSingleLine"

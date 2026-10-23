@@ -140,6 +140,12 @@ func run() -> int:
 	await _wait(1.2)
 	await _shot("noc_2_tick")
 
+	# ── the funding packs: the Gold / Diamond shop caches (ZLP + ATM) and the NocIndex tiers
+	_seedShops()
+	data.setPaymentPackages([{price = 20000.0, priceVnd = 20000.0, candleAmount = 200.0, goldAmount = 0, gemAmount = 0},
+		{price = 50000.0, priceVnd = 50000.0, candleAmount = 500.0, goldAmount = 0, gemAmount = 0},
+		{price = 100000.0, priceVnd = 100000.0, candleAmount = 1000.0, goldAmount = 0, gemAmount = 0}])
+
 	# ── tabs
 	var T := NocIndexConstants.Tab
 	for pair in [[T.NEWS, "_news", "noc_3_news"], [T.RANKING, "_ranking", "noc_4_ranking"], [T.FUNDING, "_funding", "noc_5_funding"]]:
@@ -147,8 +153,12 @@ func run() -> int:
 		await _wait(0.8)
 		_check("tab " + pair[1], scene.get(pair[1]).visible)
 		await _shot(pair[2])
+	_testFundingPay(scene)
+	await _testRankingCheat(scene)
 	scene._switchTab(T.MARKET)
 	await _wait(0.5)
+	await _testOffer(scene)
+	await _testEmbeddedRankingClaim(scene)
 
 	# ── popups
 	scene._showTradeSuggestPopup(5000)
@@ -251,6 +261,217 @@ func run() -> int:
 	scene.queue_free()
 	await _wait(0.3)
 	return _fail
+
+
+## a shop channel with packs (gold: price * 10, gems: price / 100)
+func _channel(ch: int, shopType: int, prices: Array) -> PaymentChannelInfo:
+	var c := PaymentChannelInfo.new()
+	c.channel = ch
+	c.setShopType(shopType)
+	for price in prices:
+		var p := PaymentPackageInfo.new()
+		p.channel = ch
+		p.price = price
+		p.amount = price * 10 if shopType == ShopConstant.SHOP_TYPE.SHOP_GOLD else price / 100
+		p.shopType = shopType
+		c.addPack(p)
+	c.sortPackByPrice()
+	return c
+
+
+func _seedShops() -> void:
+	var CH := ShopConstant.CHANNEL
+	for t in [ShopConstant.SHOP_TYPE.SHOP_GOLD, ShopConstant.SHOP_TYPE.SHOP_DIAMOND]:
+		var d: ShopModuleData = ShopModule.getInstance().getCacheShopData(t)
+		d.setListChannelsData([_channel(CH.ZLP, t, [20000.0, 50000.0, 100000.0]), _channel(CH.ATM, t, [22000.0, 100000.0])])
+		d.setDefaultChannel(CH.ZLP)
+
+
+## the funding tab's payment (JS NocIndexFundingTab + NocIndexGiftRowBehavior): channels, the tier carousel, the
+## gift row of the picked pack (the candles on _nodeSpine, the Gold / Gem selector), a channel switch keeps the tier
+func _testFundingPay(scene) -> void:
+	var fund = scene._funding
+	var nodePay: NocIndexNodePay = fund.getNodePay()
+	var row: NocIndexGiftRow = fund.getGiftRow()
+	_check("funding: 2 pay channels, ZLP picked", fund.getChannelPanel().getChannelCnt() == 2
+		and fund.getChannelPanel().getSelectedChannel() == ShopConstant.CHANNEL.ZLP)
+	_check("funding: one pay button per tier (ZLP 20K / 50K / 100K)", nodePay.getButtons().size() == 3
+		and nodePay.getSelectedButton() != null and nodePay.getSelectedButton().getPrice() == 20000.0)
+	var main := row.getMainGiftCell()
+	_check("funding: the main gift = the tier's candles", main != null and main.getAmount() == 200.0
+		and main.get_parent() == fund.ui("_nodeSpine"))
+	var ex := row.getExchangeIcon()
+	_check("funding: the Gold / Gem selector (Gold 20K x 10)", ex != null and ex.getID() == ItemConstants.ITEM_ID.GOLD
+		and ex.getAmount() == 200000.0 and row.getExchangeOptions().size() == 2)
+	nodePay._onBtnNextClicked()
+	nodePay._onSwitchButton()  # (the slide tween ends it)
+	_check("funding: next pack -> 50K, its candles", nodePay.getSelectedButton().getPrice() == 50000.0
+		and row.getMainGiftCell() != null and row.getMainGiftCell().getAmount() == 500.0)
+	# ATM has no 50K pack (the 50K tier resolves to its 100K pack, merged with the 100K tier): the next tier up
+	fund.getChannelPanel().onSelectChannel(ShopConstant.CHANNEL.ATM)
+	_check("funding: ATM -> 2 buttons (22K, 100K), the 50K tier -> 100K", nodePay.getButtons().size() == 2
+		and nodePay.getSelectedButton().getPrice() == 100000.0)
+	fund.getChannelPanel().onSelectChannel(ShopConstant.CHANNEL.ZLP)
+	_check("funding: back on ZLP the picked tier (100K) kept", nodePay.getSelectedButton().getPrice() == 100000.0)
+	nodePay.selectIndex(0)
+	nodePay._onSwitchButton()
+
+
+## the NocIndex offer (PersonalizedOffer placement "nocindex"): routed from ProphecyManager's handler, the icon
+## beside the header timer (market tab only), the repay popup (bonus, promos left), the 1st-pay icon -> funding tab
+func _testOffer(scene) -> void:
+	var T := NocIndexConstants.Tab
+	var nm := NocIndexManager.getInstance()
+	_check("offer: ProphecyManager routes placement nocindex here",
+		ProphecyManager.Network._offerOwnerOfPlacement(NocIndexManager.OFFER_PLACEMENT) == nm)
+	var offer := {offerID = 77, placement = "nocindex", variant = NocIndexOfferData.VARIANT_REPAY,
+		expiresAtMillis = _now() + 600000, bonusPercent = 20, promoRemainingToday = 2, promoMaxPerDay = 3,
+		priceVnd = 50000, price = 50000.0, giftTiers = [{priceVnd = 100000, gifts = [{itemId = 15, amount = 500}]},
+			{priceVnd = 20000, gifts = [{itemId = 15, amount = 100}]}]}
+	nm.onOfferResponse({placement = "nocindex", offers = [{offerID = 5, placement = "prophecy"}, offer]})
+	var d := nm.getOffer()
+	_check("offer parsed (repay)", d != null and d.getOfferId() == 77 and d.isRepay() and nm.isOwnOffer(77))
+	if d == null:
+		return
+	_check("offer pack eligible from priceVnd", d.isPackEligible({priceVnd = 50000}) and not d.isPackEligible({priceVnd = 20000}))
+	_check("offer gift by tier", d.getRewardsForPack({priceVnd = 50000})[0]["amount"] == 100
+		and d.getRewardsForPack({priceVnd = 150000})[0]["amount"] == 500 and d.getRewardsForPack({priceVnd = 10000}).is_empty())
+	await _wait(1.2)
+	var icon: NocIndexOfferIcon = scene._iconOffer
+	var hdr: NocIndexHeader = scene._header
+	var timeBar: Control = hdr.ui("_imgTime")
+	_check("offer icon shown on the market tab", is_instance_valid(icon) and icon.visible)
+	_check("header timer moved right, the icon on its left", hdr._imgTimeShiftX > 0
+		and icon.global_position.x < timeBar.get_global_rect().position.x)
+	_check("offer icon countdown", (icon.ui("_txtTime") as Label).text != "")
+	await _shot("noc_offer_1_icon")
+	scene._switchTab(T.NEWS)
+	await _wait(0.5)
+	_check("offer icon hidden off the market tab, timer centred", not icon.visible and is_zero_approx(hdr._imgTimeShiftX))
+	scene._switchTab(T.MARKET)
+	await _wait(0.5)
+	icon._onClicked()
+	await _wait(0.8)
+	var popup = scene.get_node_or_null(NocIndexOfferPopup.NAME)
+	_check("repay offer: tap -> the offer popup", popup is NocIndexOfferPopup)
+	if popup:
+		_check("offer popup: bonus +20%, promos left 2/3", (popup.ui("_txtBonus") as Label).text == "+20%"
+			and popup._txtPromo != null and popup._txtPromo.visible and popup._txtPromo.getString().contains("2/3"))
+		_check("offer popup countdown", (popup.ui("_txtTimer") as Label).text != "")
+		var pNode: NocIndexNodePay = popup.getNodePay()
+		_check("offer popup: only the offer tiers (50K, 100K)", pNode != null and pNode.getButtons().size() == 2
+			and pNode.getSelectedButton().getPrice() == 50000.0)
+		_check("offer popup: candles of the pack + the offer's (500 + 100)",
+			(popup.ui("_txtMainAmount") as Label).visible and (popup.ui("_txtMainAmount") as Label).text.contains("600"))
+		await _shot("noc_offer_2_popup")
+	nm.onSelectPaymentRewardResponse({offerID = 77, paymentRewardItemId = -3})
+	_check("offer gold / gem pick from the server", nm.getOffer() and nm.getOffer().getSelectedPaymentRewardItemId() == -3)
+	nm.onOfferResponse({placement = "nocindex", offers = []})
+	await _wait(1.2)
+	_check("offer gone: popup closed, icon hidden", (not is_instance_valid(popup) or not popup.is_inside_tree())
+		and not icon.visible and nm.getOffer() == null)
+	# a 1st-pay offer: the icon opens the funding tab
+	offer["offerID"] = 78
+	offer["variant"] = NocIndexOfferData.VARIANT_FIRST_PAY
+	nm.onOfferResponse({placement = "nocindex", offers = [offer]})
+	await _wait(0.3)
+	icon._onClicked()
+	await _wait(0.6)
+	_check("1st-pay offer: tap -> funding tab", scene._currentTab == T.FUNDING
+		and scene.get_node_or_null(NocIndexOfferPopup.NAME) == null)
+	# the funding tab's offer panel: the 1st-pay frame + the offer icon in funding mode (not tappable)
+	var fund = scene._funding
+	var fIcon: NocIndexOfferIcon = fund._iconOffer
+	_check("funding offer panel shown, 1st-pay frame", (fund.ui("_panelOffer") as Control).visible
+		and (fund.ui("_imgFrame") as TextureRect).texture == ResMgr.getFrame(NocIndexFundingTab.OFFER_FRAME_1ST))
+	_check("funding offer icon (funding mode)", is_instance_valid(fIcon) and fIcon._fundingMode and fIcon.visible)
+	_check("funding: the offer candles of the 20K tier on the offer icon (100), the main cell the pack's own (200)",
+		fIcon._candleAmount == 100.0 and (fIcon.ui("_panelCandle") as Control).visible
+		and fund.getGiftRow().getMainGiftCell().getAmount() == 200.0)
+	await _shot("noc_offer_3_funding")
+	offer["variant"] = NocIndexOfferData.VARIANT_REPAY
+	nm.onOfferResponse({placement = "nocindex", offers = [offer]})
+	_check("funding offer panel: repay frame",
+		(fund.ui("_imgFrame") as TextureRect).texture == ResMgr.getFrame(NocIndexFundingTab.OFFER_FRAME_REPAY))
+	nm.onOfferResponse({placement = "nocindex", offers = []})
+	_check("funding offer panel hidden without an offer", not (fund.ui("_panelOffer") as Control).visible)
+	scene._switchTab(T.MARKET)
+	await _wait(0.5)
+
+
+## the ranking tab's dev cheat (btnTool, non-live): NocIndexRankingCheat sends NOCINDEXRANKADD / NOCINDEXRANKFINISH
+func _testRankingCheat(scene) -> void:
+	var T := NocIndexConstants.Tab
+	scene._switchTab(T.RANKING)
+	await _wait(0.5)
+	var rt: NocIndexRankingTab = scene._ranking
+	var sent: Array = CheatModule.getInstance().getHandler().sentCommands
+	_check("ranking cheat: btnTool shown (not live)", (rt.ui("btnTool") as Control).visible
+		and (rt.ui("lbTool") as Label).text == "Cheat")
+	rt._onTools()
+	await _wait(0.6)
+	var pc = PopupManager.getParentForPopup().get_node_or_null("NocIndexRankingCheat")
+	_check("ranking cheat: popup shown", pc is NocIndexRankingCheat and (pc.ui("_txtSendEnd") as Label).text == "Kết thúc")
+	if not pc is NocIndexRankingCheat:
+		return
+	pc._editAdd.text = "abc"
+	pc._onAdd()
+	_check("ranking cheat: junk score -> 100", sent.back() == "NOCINDEXRANKADD;100")
+	pc._editAdd.text = "250"
+	pc._onAdd100()
+	# (sentCommands keeps the last 20) the 110 adds end with the suffix 109
+	_check("ranking cheat: +100 bot = 110 distinct adds", sent.back() == "NOCINDEXRANKADD;250;109"
+		and sent[sent.size() - 2] == "NOCINDEXRANKADD;250;108")
+	await _shot("noc_4b_ranking_cheat")
+	pc._editEnd.text = "30"
+	pc._onEnd()
+	_check("ranking cheat: finish", sent.back() == "NOCINDEXRANKFINISH;30")
+	await _wait(0.5)
+
+
+## the embedded ranking (RankingCommonPopup) claim: NocIndexManager.openAndClaimDailyRanking -> the scene on the
+## ranking tab claims; the NocIndex popups / the system message box parent + z (JS 1d13026ebc / 482e308295)
+func _testEmbeddedRankingClaim(scene) -> void:
+	var T := NocIndexConstants.Tab
+	var nm := NocIndexManager.getInstance()
+	var data := NocIndexData.getInstance()
+	data.setPendingDailyRankingReward({rewardId = 9, rank = 2, score = 10.0, rewards = [], ranking = null})
+	nm.openAndClaimDailyRanking()
+	await _wait(0.3)
+	_check("embedded claim: ranking tab, claim sent, pending flag consumed", scene._currentTab == T.RANKING
+		and scene._dailyClaimRequesting and not nm.hasOpenDailyRankingClaimPending())
+	scene._dailyClaimRequesting = false
+	# not in the session yet: the claim waits for the info
+	data._inSession = false
+	nm.openAndClaimDailyRanking()
+	_check("embedded claim waits outside the session", nm.hasOpenDailyRankingClaimPending() and not scene._dailyClaimRequesting)
+	data._inSession = true
+	EventBus.dispatchCustomEvent(NocIndexConstants.Event.SessionEntered)
+	await _wait(0.2)
+	_check("embedded claim sent once the session is entered", scene._dailyClaimRequesting
+		and not nm.hasOpenDailyRankingClaimPending())
+	scene._dailyClaimRequesting = false
+	data.clearPendingDailyRankingReward()
+	nm.openAndClaimDailyRanking()
+	_check("embedded claim: no pending reward -> nothing, flag cleared", not nm.hasOpenDailyRankingClaimPending()
+		and not scene._dailyClaimRequesting)
+	# the popups go above the offer popup, the message box above them
+	var confirm := NocIndexConfirmPopup.showRemainTimeConfirm("txt_noc_index_claim_ranking", func(): pass)
+	await _wait(0.3)
+	_check("confirm popup in the scene at z 1030", is_instance_valid(confirm) and confirm.get_parent() == scene
+		and confirm.z_index == NocIndexConfirmPopup.Z_ORDER and NocIndexConfirmPopup.Z_ORDER > NocIndexOfferPopup.Z_ORDER)
+	NocIndexNetworkHandler.getInstance()._showFail(-1, "test")
+	await _wait(0.3)
+	var box := _findByClass(scene, "PopupInformWithEmo") as CanvasItem
+	_check("system message box raised into the scene", box != null
+		and box.z_index == NocIndexNetworkHandler.SYSTEM_MESSAGE_Z)
+	await _shot("noc_offer_4_message_box")
+	if box:
+		box.queue_free()
+	if is_instance_valid(confirm):
+		confirm.queue_free()
+	scene._switchTab(T.MARKET)
+	await _wait(0.5)
 
 
 func _findByClass(n: Node, cls: String) -> Node:

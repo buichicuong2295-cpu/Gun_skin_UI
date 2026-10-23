@@ -1,24 +1,24 @@
 [gd_scene load_steps=21 format=3]
 
-[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="19"]
-[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="21"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-guide/guide_header.png.tres" id="24"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-1-vn/endless_boss_ranking_tut_title.png.tres" id="25"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-shop/btn_fx.png.tres" id="34"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-shop/btn_yellow.png.tres" id="35"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss-ranking/endless_boss_ranking_tut_frame_number.png.tres" id="287"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss-ranking/endless_boss_ranking_boss_tut.png.tres" id="288"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-2-vn/endless_boss_ranking_tut_info.png.tres" id="289"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss-ranking/endless_boss_ranking_tut_gift.png.tres" id="290"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-guide/guide_header.png.tres" id="470"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-2-vn/endless_boss_ranking_tut_title.png.tres" id="471"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-shop/btn_fx.png.tres" id="480"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-shop/btn_yellow.png.tres" id="481"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss-ranking/endless_boss_ranking_tut_frame_number.png.tres" id="750"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss-ranking/endless_boss_ranking_boss_tut.png.tres" id="751"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-0-vn/endless_boss_ranking_tut_info.png.tres" id="752"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss-ranking/endless_boss_ranking_tut_gift.png.tres" id="753"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
-font = ExtResource("21")
+font = ExtResource("9")
 font_size = 33
 outline_size = 9
 outline_color = Color(0.019608, 0.43137, 0.79216, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_2"]
-font = ExtResource("19")
+font = ExtResource("2")
 font_size = 23
 outline_size = 1
 outline_color = Color(0, 0, 0, 1)
@@ -27,13 +27,13 @@ shadow_color = Color(0, 0, 0, 1)
 shadow_offset = Vector2(1.0, 1.0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_3"]
-font = ExtResource("21")
+font = ExtResource("9")
 font_size = 33
 outline_size = 9
 outline_color = Color(0.019608, 0.43137, 0.79216, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_4"]
-font = ExtResource("19")
+font = ExtResource("2")
 font_size = 23
 outline_size = 1
 outline_color = Color(0, 0, 0, 1)
@@ -42,7 +42,7 @@ shadow_color = Color(0, 0, 0, 1)
 shadow_offset = Vector2(1.0, 1.0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_5"]
-font = ExtResource("19")
+font = ExtResource("2")
 font_size = 23
 font_color = Color(1, 1, 0, 1)
 outline_size = 1
@@ -52,13 +52,13 @@ shadow_color = Color(0, 0, 0, 1)
 shadow_offset = Vector2(1.0, 1.0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_6"]
-font = ExtResource("21")
+font = ExtResource("9")
 font_size = 33
 outline_size = 9
 outline_color = Color(0.019608, 0.43137, 0.79216, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_7"]
-font = ExtResource("19")
+font = ExtResource("2")
 font_size = 23
 outline_size = 1
 outline_color = Color(0, 0, 0, 1)
@@ -67,7 +67,7 @@ shadow_color = Color(0, 0, 0, 1)
 shadow_offset = Vector2(1.0, 1.0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_8"]
-font = ExtResource("21")
+font = ExtResource("9")
 font_size = 30
 outline_size = 1
 outline_color = Color(0, 0, 0, 1)
@@ -113,7 +113,7 @@ offset_right = 268.5
 offset_top = -29
 offset_bottom = 29
 pivot_offset = Vector2(268.5, 29.0)
-texture = ExtResource("24")
+texture = ExtResource("470")
 expand_mode = 1
 mouse_filter = 2
 
@@ -127,7 +127,7 @@ offset_right = 192.5
 offset_top = -37.5
 offset_bottom = 37.5
 pivot_offset = Vector2(192.5, 37.5)
-texture = ExtResource("25")
+texture = ExtResource("471")
 expand_mode = 1
 mouse_filter = 2
 
@@ -152,7 +152,7 @@ offset_right = 179
 offset_top = -131
 offset_bottom = -89
 pivot_offset = Vector2(21.0, 21.0)
-texture = ExtResource("287")
+texture = ExtResource("750")
 expand_mode = 1
 mouse_filter = 2
 
@@ -182,7 +182,7 @@ offset_right = -24.7426
 offset_top = -160.989
 offset_bottom = 99.0108
 pivot_offset = Vector2(129.0, 130.0)
-texture = ExtResource("288")
+texture = ExtResource("751")
 expand_mode = 1
 mouse_filter = 2
 rotation = -0.0010297442575
@@ -231,7 +231,7 @@ offset_right = 179.66
 offset_top = -95.8
 offset_bottom = -53.8
 pivot_offset = Vector2(21.0, 21.0)
-texture = ExtResource("287")
+texture = ExtResource("750")
 expand_mode = 1
 mouse_filter = 2
 
@@ -272,7 +272,7 @@ offset_right = 140.547
 offset_top = -123.637
 offset_bottom = 126.363
 pivot_offset = Vector2(136.5, 125.0)
-texture = ExtResource("289")
+texture = ExtResource("752")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.9, 0.9)
@@ -308,7 +308,7 @@ offset_left = -218.148
 offset_right = 354.148
 offset_top = 112.902
 offset_bottom = 176.115
-pivot_offset = Vector2(286.148, 0.0)
+pivot_offset_ratio = Vector2(0.5, 0.0)
 text = "Lay diem cao nhat trong cac lan choi."
 metadata/html_text = true
 metadata/html_wrap = true
@@ -355,7 +355,7 @@ offset_right = 130.491
 offset_top = -106.511
 offset_bottom = 123.489
 pivot_offset = Vector2(140.0, 115.0)
-texture = ExtResource("290")
+texture = ExtResource("753")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.7, 0.7)
@@ -370,7 +370,7 @@ offset_right = 180.609
 offset_top = -53.5097
 offset_bottom = -11.5097
 pivot_offset = Vector2(21.0, 21.0)
-texture = ExtResource("287")
+texture = ExtResource("750")
 expand_mode = 1
 mouse_filter = 2
 
@@ -422,7 +422,7 @@ offset_right = 125
 offset_top = -34
 offset_bottom = 34
 pivot_offset = Vector2(125.0, 34.0)
-texture = ExtResource("34")
+texture = ExtResource("480")
 expand_mode = 1
 mouse_filter = 2
 
@@ -436,7 +436,7 @@ offset_right = 97
 offset_top = -35
 offset_bottom = 35
 pivot_offset = Vector2(97.0, 35.0)
-texture = ExtResource("35")
+texture = ExtResource("481")
 expand_mode = 1
 mouse_filter = 2
 
@@ -452,12 +452,15 @@ offset_bottom = 22
 pivot_offset = Vector2(18.5, 22.0)
 text = "txt_ok"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "width:170"
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_8")
 mouse_filter = 2
+metadata/user_data = "localize2,fitTextWidth:170"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {

@@ -1,12 +1,12 @@
 [gd_scene load_steps=19 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
-[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/popup/bangron_xanh_1.png.tres" id="125"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/frame_item_1.png.tres" id="2697"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/arrow_yellow.png.tres" id="2855"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_orange.png.tres" id="2991"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/frame_item_11.png.tres" id="3050"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/frame_item_1.png.tres" id="2708"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/arrow_yellow.png.tres" id="2869"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_orange.png.tres" id="3006"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/frame_item_11.png.tres" id="3113"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -41,7 +41,7 @@ font_color = Color(0.38824, 0.090196, 0.51765, 1)
 bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_7"]
-font = ExtResource("2")
+font = ExtResource("9")
 font_size = 34
 font_color = Color(0.41961, 0.16078, 0.031373, 1)
 shadow_size = 1
@@ -49,7 +49,7 @@ shadow_color = Color(1, 1, 1, 1)
 shadow_offset = Vector2(1.0, 1.0)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8"]
-bg_color = Color(0.58824, 0.78431, 1, 0.4)
+bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_9"]
 bg_color = Color(1, 1, 1, 0)
@@ -60,7 +60,7 @@ font_size = 34
 font_color = Color(0.57255, 0.17255, 0.11765, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_11"]
-bg_color = Color(0.58824, 0.78431, 1, 0.4)
+bg_color = Color(1, 1, 1, 0)
 
 [node name="Layer" type="Control"]
 offset_right = 640
@@ -107,12 +107,14 @@ offset_bottom = 37
 pivot_offset_ratio = Vector2(0.5, 0.5)
 text = "notice_text"
 metadata/localize_key = true
+metadata/ck_text = true
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_2")
 mouse_filter = 2
+metadata/user_data = "localize"
 scale = Vector2(1.16, 1.16)
 
 [node name="_txtDesc" type="Label" parent="_root"]
@@ -127,6 +129,7 @@ offset_bottom = 44.3362
 pivot_offset = Vector2(272.0, 44.33615)
 text = "txt_items_replace_desc"
 metadata/localize_key = true
+metadata/ck_text = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -135,6 +138,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
+metadata/user_data = "localize2"
 
 [node name="_itemsRemoved" type="Panel" parent="_root"]
 anchor_left = 0.22
@@ -159,7 +163,11 @@ offset_right = 138.5
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(138.5, 0.0)
-texture = ExtResource("3050")
+texture = ExtResource("3113")
+patch_margin_left = 138
+patch_margin_right = 139
+patch_margin_top = 112
+patch_margin_bottom = 35
 mouse_filter = 2
 
 [node name="_txtItemsRemovedTitle" type="Label" parent="_root/_itemsRemoved"]
@@ -174,12 +182,14 @@ offset_bottom = 28.221
 pivot_offset = Vector2(64.4598, 17.778999999999996)
 text = "txt_items_old"
 metadata/localize_key = true
+metadata/ck_text = true
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_5")
 mouse_filter = 2
+metadata/user_data = "localize2"
 
 [node name="_layoutClaim" type="Panel" parent="_root/_itemsRemoved"]
 anchor_left = 1.0633
@@ -204,7 +214,11 @@ offset_right = 0
 offset_top = -38.5
 offset_bottom = 38.5
 pivot_offset = Vector2(71.0973, 38.5)
-texture = ExtResource("2991")
+texture = ExtResource("3006")
+patch_margin_left = 15
+patch_margin_right = 15
+patch_margin_top = 23
+patch_margin_bottom = 23
 mouse_filter = 2
 
 [node name="_txtClaim" type="Label" parent="_root/_itemsRemoved/_layoutClaim"]
@@ -219,6 +233,9 @@ offset_bottom = 22
 pivot_offset = Vector2(64.7491, 22.0)
 text = "Ok"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -226,6 +243,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_7")
 mouse_filter = 2
+metadata/user_data = "fitSingleLine, localize"
 
 [node name="_gridRemovedItems" type="Panel" parent="_root/_itemsRemoved"]
 anchor_left = 0.5
@@ -239,6 +257,7 @@ offset_bottom = 467.223
 pivot_offset = Vector2(117.35385, 0.0)
 theme_override_styles/panel = SubResource("StyleBoxFlat_8")
 mouse_filter = 2
+metadata/user_data = "IgnoreFill"
 
 [node name="_itemsNew" type="Panel" parent="_root"]
 anchor_left = 0.78
@@ -263,7 +282,11 @@ offset_right = 138.5
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(138.5, 0.0)
-texture = ExtResource("2697")
+texture = ExtResource("2708")
+patch_margin_left = 138
+patch_margin_right = 139
+patch_margin_top = 112
+patch_margin_bottom = 35
 mouse_filter = 2
 
 [node name="_txtItemsNewTitle" type="Label" parent="_root/_itemsNew"]
@@ -278,12 +301,14 @@ offset_bottom = 23.5
 pivot_offset = Vector2(80.0, 23.5)
 text = "txt_items_new"
 metadata/localize_key = true
+metadata/ck_text = true
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_10")
 mouse_filter = 2
+metadata/user_data = "localize2"
 
 [node name="_gridNewItems" type="Panel" parent="_root/_itemsNew"]
 anchor_left = 0.5
@@ -297,6 +322,7 @@ offset_bottom = 465.232
 pivot_offset = Vector2(117.35385, 0.0)
 theme_override_styles/panel = SubResource("StyleBoxFlat_11")
 mouse_filter = 2
+metadata/user_data = "IgnoreFill"
 
 [node name="_imgArrow" type="TextureRect" parent="_root"]
 anchor_left = 0.5049
@@ -308,7 +334,7 @@ offset_right = 15.5
 offset_top = -26
 offset_bottom = 26
 pivot_offset = Vector2(15.5, 26.0)
-texture = ExtResource("2855")
+texture = ExtResource("2869")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(1.5, 1.5)

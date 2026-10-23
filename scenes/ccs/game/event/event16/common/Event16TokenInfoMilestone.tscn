@@ -1,12 +1,12 @@
 [gd_scene load_steps=9 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-info/event16_frame_token.png.tres" id="1042"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-fall/fruit_icon_20804.png.tres" id="1043"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-fall/fruit_icon_20802.png.tres" id="1044"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-fall/fruit_icon_20803.png.tres" id="1045"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-fall/fruit_icon_20805.png.tres" id="1046"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-fall/fruit_icon_20806.png.tres" id="1047"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-info/event16_frame_token.png.tres" id="926"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-black-friday/fruit_icon_20804.png.tres" id="927"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-black-friday/fruit_icon_20802.png.tres" id="928"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-black-friday/fruit_icon_20803.png.tres" id="929"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-black-friday/fruit_icon_20805.png.tres" id="930"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-black-friday/fruit_icon_20806.png.tres" id="931"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
 font = ExtResource("9")
@@ -21,6 +21,8 @@ offset_right = 0
 
 offset_bottom = 0
 
+mouse_filter = 2
+
 [node name="_imgMilestone" type="TextureRect" parent="."]
 anchor_left = 0
 anchor_right = 0
@@ -31,7 +33,7 @@ offset_right = 250.5
 offset_top = -22
 offset_bottom = 22
 pivot_offset = Vector2(250.5, 22.0)
-texture = ExtResource("1042")
+texture = ExtResource("926")
 expand_mode = 1
 mouse_filter = 2
 
@@ -73,7 +75,7 @@ offset_right = 56.5
 offset_top = -54.5
 offset_bottom = 54.5
 pivot_offset = Vector2(56.5, 54.5)
-texture = ExtResource("1043")
+texture = ExtResource("927")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.4, 0.4)
@@ -88,7 +90,7 @@ offset_right = -76
 offset_top = -49
 offset_bottom = 49
 pivot_offset = Vector2(54.0, 49.0)
-texture = ExtResource("1044")
+texture = ExtResource("928")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.4, 0.4)
@@ -103,7 +105,7 @@ offset_right = -15
 offset_top = -58.3934
 offset_bottom = 57.6066
 pivot_offset = Vector2(50.0, 58.0)
-texture = ExtResource("1045")
+texture = ExtResource("929")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.4, 0.4)
@@ -118,7 +120,7 @@ offset_right = 119.5
 offset_top = -52.5
 offset_bottom = 52.5
 pivot_offset = Vector2(54.5, 52.5)
-texture = ExtResource("1046")
+texture = ExtResource("930")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.4, 0.4)
@@ -133,7 +135,7 @@ offset_right = 184.5
 offset_top = -52
 offset_bottom = 52
 pivot_offset = Vector2(54.5, 52.0)
-texture = ExtResource("1047")
+texture = ExtResource("931")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.4, 0.4)

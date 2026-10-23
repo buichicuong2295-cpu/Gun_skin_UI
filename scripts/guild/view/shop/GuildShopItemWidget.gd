@@ -17,7 +17,6 @@ var _updating := false
 static func create() -> GuildShopItemWidget:
 	var w := GuildShopItemWidget.new()
 	w.syncAllChild(Ccs.GuildShopItemWidget)
-	GuildQuestUi.applyTextures(w, "GuildShopItemWidget")
 	GuildQuestUi.setContainer(w, w.ui("_root"))
 	w._initUI()
 	return w

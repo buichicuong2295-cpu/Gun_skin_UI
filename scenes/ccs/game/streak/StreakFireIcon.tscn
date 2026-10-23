@@ -1,6 +1,7 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/streak/streak/icon_streak_lobby.png.tres" id="3195"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -16,6 +17,8 @@ outline_color = Color(0.80784, 0.28235, 0.0078431, 1)
 offset_right = 0
 
 offset_bottom = 0
+
+mouse_filter = 2
 
 [node name="_root" type="Panel" parent="."]
 anchor_left = 0
@@ -40,6 +43,7 @@ offset_right = 19.5
 offset_top = -20.5
 offset_bottom = 20.5
 pivot_offset = Vector2(19.5, 20.5)
+texture = ExtResource("3195")
 expand_mode = 1
 mouse_filter = 2
 
@@ -53,6 +57,9 @@ offset_right = 20
 offset_top = -19.5
 offset_bottom = 19.5
 pivot_offset = Vector2(20.0, 19.5)
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -60,3 +67,4 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_2")
 mouse_filter = 2
+metadata/user_data = "Empty,fitSingleLine"

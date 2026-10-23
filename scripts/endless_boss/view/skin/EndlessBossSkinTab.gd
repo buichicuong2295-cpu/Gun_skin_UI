@@ -1,7 +1,8 @@
 ## EndlessBossSkinTab — ported from src/game/endless-boss/view/skin/EndlessBossSkinTab.js
 ## The boss mode skin set: the player (gun skin + wings) with the gun skin / wings / trail slots (tap = unequip), the
 ## total stats / power (tap = total stat popup), the owned skins by category (4–5 columns, tap = equip; gun skin,
-## wings and trail only); the set is sent when the tab is left (EndlessBossLayer).
+## wings and trail only); the set is sent when the tab is left (EndlessBossLayer). It is the Skin sub-tab of the
+## equipment slot (the Gear / Skin switch on top).
 class_name EndlessBossSkinTab
 extends EndlessBossTab
 
@@ -26,6 +27,8 @@ var _gunSkinSlot: InventoryItemSlotUI = null
 var _wingsSlot: InventoryItemSlotUI = null
 var _trailSlot: InventoryItemSlotUI = null
 var _grid: EndlessBossUi.Grid = null
+var _btnTabGears: EndlessBossEquipmentTabButton = null
+var _btnTabSkins: EndlessBossEquipmentTabButton = null
 
 
 static func create() -> EndlessBossSkinTab:
@@ -39,7 +42,31 @@ static func create() -> EndlessBossSkinTab:
 	t._addSlots()
 	t._addTip()
 	GameUtils.initPressableWidget(t._totalStatContainer, t._onTotalStatContainerPressed)
+	t._initTabs()
 	return t
+
+
+func _initTabs() -> void:
+	_btnTabGears = EndlessBossEquipmentTabButton.adoptFrom(ui("_btnTabGears"))
+	_btnTabSkins = EndlessBossEquipmentTabButton.adoptFrom(ui("_btnTabSkins"))
+	_btnTabGears.setTabName(Localization.text("txt_strength"))
+	_btnTabSkins.setTabName(Localization.text("txt_skin"))
+	_btnTabGears.setTabImgIcon("endless-boss-equip/icon_sucmanh.png")
+	_btnTabSkins.setTabImgIcon("endless-boss-equip/icon_NgoaiTrang.png")
+	_btnTabGears.setSelected(false)
+	_btnTabSkins.setSelected(true)
+	_btnTabGears.setPressCallback(_onBtnTabGearsPressed)
+	_btnTabSkins.setPressCallback(_onBtnTabSkinsPressed)
+
+
+func _onBtnTabGearsPressed(_sender = null) -> void:
+	if _endlessBossLayer:
+		_endlessBossLayer.gotoEquipmentTab()
+
+
+## (already on the skins: nothing)
+func _onBtnTabSkinsPressed(_sender = null) -> void:
+	pass
 
 
 ## the buttons, the table and the sizes need the laid out tab
@@ -48,6 +75,9 @@ func _ready() -> void:
 	if not is_inside_tree():
 		return
 	_adjust()
+	# (the labels have their layout now)
+	_btnTabGears.alignCenterIconName()
+	_btnTabSkins.alignCenterIconName()
 	_initButtons()
 	_initTableView()
 	_reloadSkins()
@@ -175,9 +205,11 @@ static func _setHeight(n: Control, h: float) -> void:
 
 func _adjust() -> void:
 	var bgr: Control = ui("_imgBgrSkins")
-	_setHeight(ui("_imgBgrSkinsInside"), bgr.size.y - 60)
-	_setHeight(ui("_tableViewSkins"), bgr.size.y - 90)
-	EventUiUtils.setY(ui("_pnlBtns"), bgr.size.y - 61)
+	_setHeight(ui("_imgBgrSkinsInside"), bgr.size.y - 63)
+	_setHeight(ui("_tableViewSkins"), bgr.size.y - 93)
+	EventUiUtils.setY(ui("_pnlBtns"), bgr.size.y - 64)
+	EventUiUtils.setY(ui("_imgLine"), bgr.size.y - 3)
+	EventUiUtils.setY(ui("_layoutBtnTabs"), bgr.size.y + 2)
 
 
 func _onTotalStatContainerPressed() -> void:

@@ -19,7 +19,9 @@ static func showPopup(parent: Node) -> EndlessBossStrongerPopup:
 
 
 func _onBtnCraftGearPressed() -> void:
-	EndlessBossManager.getInstance().showPaymentLayer(Callable(), null, "EndlessBossPaymentShow_StrongerPopup")
+	var layer = EndlessBossManager.getInstance().getLayer()
+	if layer:
+		layer.gotoPaymentTab()
 	_onBtnCloseClicked()
 
 

@@ -137,6 +137,8 @@ class Tag extends Control:
 		# (imgTag w * 0.5, h * 0.4) y up
 		_icon.position = Vector2(_imgTag.size.x * 0.5, _imgTag.size.y * 0.6) - _icon.pivot_offset
 		_imgTag.add_child(_icon)
+		if type == TYPE.MEMBER_SHIP:  # the animated card icon (Than Long / Con Bang)
+			MemberShipUtils.applyIconSpine(_icon, MemberShipData.getInstance().getCurrentMemberId(), true)
 
 	func _onTouched() -> void:
 		match _type:

@@ -1,13 +1,13 @@
 [gd_scene load_steps=11 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_grandprize_container.png.tres" id="730"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event22/event22_milestone_1.png.tres" id="1247"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event22/event22_icon_info.png.tres" id="1248"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event22/event22_milestone_2.png.tres" id="1249"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event22/event22_frame_gift.png.tres" id="1250"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event22/event22_beer_1.png.tres" id="1251"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event22/event22_milestone_3.png.tres" id="1252"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event22/event22_milestone_1.png.tres" id="1082"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event22/event22_icon_info.png.tres" id="1083"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event22/event22_milestone_2.png.tres" id="1084"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event22/event22_frame_gift.png.tres" id="1085"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_grandprize_container.png.tres" id="1086"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event22/event22_beer_1.png.tres" id="1087"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event22/event22_milestone_3.png.tres" id="1088"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -24,6 +24,8 @@ offset_right = 0
 
 offset_bottom = 0
 
+mouse_filter = 2
+
 [node name="Image_4" type="TextureRect" parent="."]
 anchor_left = 0
 anchor_right = 0
@@ -34,7 +36,7 @@ offset_right = 70.5
 offset_top = -228.579
 offset_bottom = 228.579
 pivot_offset = Vector2(70.5, 228.57895)
-texture = ExtResource("1247")
+texture = ExtResource("1082")
 expand_mode = 1
 mouse_filter = 2
 
@@ -61,7 +63,7 @@ offset_right = 22
 offset_top = -23
 offset_bottom = 23
 pivot_offset = Vector2(22.0, 23.0)
-texture = ExtResource("1248")
+texture = ExtResource("1083")
 expand_mode = 1
 mouse_filter = 2
 
@@ -75,7 +77,11 @@ offset_right = 23
 offset_top = -105.265
 offset_bottom = 192.735
 pivot_offset = Vector2(23.0, 298.0)
-texture = ExtResource("1249")
+texture = ExtResource("1084")
+patch_margin_left = 15
+patch_margin_right = 15
+patch_margin_top = 10
+patch_margin_bottom = 10
 mouse_filter = 2
 
 [node name="_nodeGift1" type="Control" parent="_imgProgressBg"]
@@ -99,7 +105,7 @@ offset_right = 26.5
 offset_top = -27
 offset_bottom = 27
 pivot_offset = Vector2(26.5, 27.0)
-texture = ExtResource("1250")
+texture = ExtResource("1085")
 expand_mode = 1
 mouse_filter = 2
 
@@ -124,7 +130,7 @@ offset_right = 26.5
 offset_top = -27
 offset_bottom = 27
 pivot_offset = Vector2(26.5, 27.0)
-texture = ExtResource("1250")
+texture = ExtResource("1085")
 expand_mode = 1
 mouse_filter = 2
 
@@ -149,7 +155,7 @@ offset_right = 57.5
 offset_top = -59.5
 offset_bottom = 59.5
 pivot_offset = Vector2(57.5, 59.5)
-texture = ExtResource("730")
+texture = ExtResource("1086")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.85, 0.85)
@@ -182,7 +188,7 @@ offset_right = 58.0728
 offset_top = -38
 offset_bottom = 38
 pivot_offset = Vector2(35.0, 38.0)
-texture = ExtResource("1251")
+texture = ExtResource("1087")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.88, 0.88)
@@ -208,6 +214,10 @@ offset_right = 43.0001
 offset_top = -123.874
 offset_bottom = -5
 pivot_offset = Vector2(19.0, 118.8735)
-texture = ExtResource("1252")
+texture = ExtResource("1088")
+patch_margin_left = 12
+patch_margin_right = 12
+patch_margin_top = 87
+patch_margin_bottom = 31
 mouse_filter = 2
 visible = false

@@ -2,10 +2,10 @@
 
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/icons/icon_tokennen.png.tres" id="2"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="3"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/ava_4.png.tres" id="55"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/frame_token_other.png.tres" id="124"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/frame_ranking_slot.png.tres" id="129"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/frame_number.png.tres" id="130"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/ava_4.png.tres" id="58"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/frame_token_other.png.tres" id="135"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-0/board_frame/frame_ranking_slot.png.tres" id="139"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/frame_number.png.tres" id="140"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -30,30 +30,32 @@ offset_right = 0
 
 offset_bottom = 0
 
+mouse_filter = 2
+
 [node name="_panelContainer" type="Panel" parent="."]
 anchor_left = 0
 anchor_right = 0
 anchor_top = 1
 anchor_bottom = 1
-offset_left = -290
-offset_right = 290
+offset_left = -302.5
+offset_right = 302.5
 offset_top = -45
 offset_bottom = 45
-pivot_offset = Vector2(290.0, 45.0)
+pivot_offset = Vector2(302.5, 45.0)
 theme_override_styles/panel = SubResource("StyleBoxFlat_1")
 mouse_filter = 2
 
 [node name="_imgBg" type="TextureRect" parent="_panelContainer"]
-anchor_left = 0.5
-anchor_right = 0.5
-anchor_top = 0.5222
-anchor_bottom = 0.5222
-offset_left = -282.5
-offset_right = 282.5
-offset_top = -47.5
-offset_bottom = 47.5
-pivot_offset = Vector2(282.5, 47.5)
-texture = ExtResource("129")
+anchor_left = 0
+anchor_right = 1
+anchor_top = -0.0056
+anchor_bottom = 1.05
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(302.5, 47.502)
+texture = ExtResource("139")
 expand_mode = 1
 mouse_filter = 2
 
@@ -67,7 +69,7 @@ offset_right = 33
 offset_top = -32
 offset_bottom = 32
 pivot_offset = Vector2(33.0, 32.0)
-texture = ExtResource("130")
+texture = ExtResource("140")
 expand_mode = 1
 mouse_filter = 2
 
@@ -88,6 +90,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_2")
 mouse_filter = 2
+metadata/user_data = "EmptyString"
 
 [node name="_imgAvatar" type="TextureRect" parent="_panelContainer"]
 anchor_left = 0
@@ -99,7 +102,7 @@ offset_right = 161
 offset_top = -91
 offset_bottom = -3
 pivot_offset = Vector2(44.0, 44.0)
-texture = ExtResource("55")
+texture = ExtResource("58")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.89, 0.89)
@@ -110,7 +113,7 @@ anchor_right = 0.2731
 anchor_top = 0.256
 anchor_bottom = 0.256
 offset_left = 0
-offset_right = 200
+offset_right = 303.075
 offset_top = -15
 offset_bottom = 15
 pivot_offset = Vector2(0.0, 15.0)
@@ -120,6 +123,7 @@ grow_horizontal = 1
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
+metadata/user_data = "EmptyString"
 
 [node name="_imgScoreBg" type="NinePatchRect" parent="_panelContainer"]
 anchor_left = 0.27
@@ -131,7 +135,11 @@ offset_right = 143
 offset_top = -15.5
 offset_bottom = 15.5
 pivot_offset = Vector2(0.0, 15.5)
-texture = ExtResource("124")
+texture = ExtResource("135")
+patch_margin_left = 15
+patch_margin_right = 15
+patch_margin_top = 10
+patch_margin_bottom = 10
 mouse_filter = 2
 
 [node name="_imgScoreIcon" type="TextureRect" parent="_panelContainer/_imgScoreBg"]
@@ -165,10 +173,11 @@ grow_horizontal = 1
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_4")
 mouse_filter = 2
+metadata/user_data = "EmptyString"
 
 [node name="_nodeGift" type="Control" parent="_panelContainer"]
-anchor_left = 0.72
-anchor_right = 0.72
+anchor_left = 0.93
+anchor_right = 0.93
 anchor_top = 0.5
 anchor_bottom = 0.5
 offset_left = 0

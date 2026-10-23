@@ -2,13 +2,15 @@
 
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/hotpot/Star.png.tres" id="140"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/hotpot/hotpot_plate.png.tres" id="166"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/hotpot/hotpot_user_table.png.tres" id="188"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/hotpot/hotpot_user_table.png.tres" id="189"]
 
 [node name="Node" type="Control"]
 
 offset_right = 0
 
 offset_bottom = 0
+
+mouse_filter = 2
 
 [node name="_imgTicket" type="TextureRect" parent="."]
 anchor_left = 0
@@ -20,7 +22,7 @@ offset_right = 157.894
 offset_top = -49
 offset_bottom = 49
 pivot_offset = Vector2(154.5, 49.0)
-texture = ExtResource("188")
+texture = ExtResource("189")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.65, 0.65)

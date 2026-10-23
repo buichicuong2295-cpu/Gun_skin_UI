@@ -1,8 +1,12 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=14 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_tokennen.png.tres" id="2536"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/icons/icon_tokennen.png.tres" id="2540"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/button/btn_cancel_.png.tres" id="2578"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/popup.png.tres" id="2661"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/frame_chart.png.tres" id="2662"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/icons/item_oil.png.tres" id="2663"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -25,7 +29,9 @@ font_color = Color(0.15686, 0.81176, 0.96471, 1)
 outline_size = 6
 outline_color = Color(0, 0.078431, 0.15686, 1)
 
-[sub_resource type="LabelSettings" id="LabelSettings_5"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_6"]
 font = ExtResource("9")
 font_size = 34
 outline_size = 9
@@ -59,6 +65,7 @@ offset_right = 280
 offset_top = -388
 offset_bottom = 388
 pivot_offset = Vector2(280.0, 388.0)
+texture = ExtResource("2661")
 expand_mode = 1
 mouse_filter = 0
 
@@ -72,7 +79,9 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(276.91956372000004, 217.9808)
-self_modulate = Color(1, 1, 1, 0)
+texture = ExtResource("2662")
+patch_margin_left = 20
+patch_margin_top = 20
 mouse_filter = 2
 
 [node name="_nodeChart" type="Control" parent="_panelContainer/_imgPanel"]
@@ -96,6 +105,7 @@ offset_right = 37
 offset_top = -58.5
 offset_bottom = 58.5
 pivot_offset = Vector2(37.0, 58.5)
+texture = ExtResource("2663")
 expand_mode = 1
 mouse_filter = 2
 
@@ -114,6 +124,7 @@ grow_horizontal = 1
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_2")
 mouse_filter = 2
+metadata/user_data = "EmptyString"
 
 [node name="_txtPriceLabel" type="Label" parent="_panelContainer/_imgPanel"]
 anchor_left = 0
@@ -131,6 +142,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
+metadata/user_data = "EmptyString"
 
 [node name="_imgPriceBg" type="NinePatchRect" parent="_panelContainer/_imgPanel"]
 anchor_left = 0
@@ -161,6 +173,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_4")
 mouse_filter = 2
+metadata/user_data = "EmptyString"
 
 [node name="_imgPriceIcon" type="TextureRect" parent="_panelContainer/_imgPanel/_imgPriceBg"]
 anchor_left = 0
@@ -172,7 +185,7 @@ offset_right = 230.5
 offset_top = -58.1609
 offset_bottom = 1.8391
 pivot_offset = Vector2(29.5, 30.0)
-texture = ExtResource("2536")
+texture = ExtResource("2540")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.8, 0.8)
@@ -187,6 +200,11 @@ offset_right = 411.5
 offset_top = -149
 offset_bottom = -29.0004
 pivot_offset = Vector2(131.5, 60.0)
+theme_override_styles/normal = SubResource("StyleBoxEmpty_5")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_5")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_5")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_5")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_5")
 mouse_filter = 0
 
 [node name="_txtTrade" type="Label" parent="_panelContainer/_imgPanel/_btnTrade"]
@@ -203,8 +221,9 @@ horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_5")
+label_settings = SubResource("LabelSettings_6")
 mouse_filter = 2
+metadata/user_data = "EmptyString"
 
 [node name="_btnClose" type="TextureButton" parent="_panelContainer"]
 anchor_left = 0
@@ -216,6 +235,9 @@ offset_right = 617.66
 offset_top = -790.585
 offset_bottom = -728.585
 pivot_offset = Vector2(29.0, 31.0)
+texture_normal = ExtResource("2578")
+texture_pressed = ExtResource("2578")
+texture_disabled = ExtResource("2578")
 ignore_texture_size = true
 stretch_mode = 0
 mouse_filter = 0

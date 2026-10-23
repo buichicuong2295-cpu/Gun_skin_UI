@@ -27,7 +27,7 @@ static func showLayer() -> EndlessBossTutLayer:
 	popup.mouse_filter = Control.MOUSE_FILTER_STOP
 	popup.gui_input.connect(func(e: InputEvent):
 		var released: bool = (e is InputEventMouseButton and (e as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT \
-			and not e.pressed) or (e is InputEventScreenTouch and not e.pressed)
+			and not e.pressed) or (GameUtils.isRealTouch(e) and not e.pressed)
 		if released:
 			p._onTap())
 	GameUtils.initPressableWidget(p.ui("_panelSkip"), p.skip)
@@ -53,6 +53,12 @@ func setVisibleSkip(v: bool) -> void:
 
 func skip() -> void:
 	EndlessBossManager.getInstance().skip(_curStageID)
+
+
+## the PopupBehavior close (back key, a tap outside) disabled: the tutorial ends only by finishStage() / skip(). Closed
+## midway the layer would go with the highlighted node (e.g. the player at stage 5) and the game stays paused
+func _onBtnCloseClicked() -> void:
+	pass
 
 
 func _onTap() -> void:

@@ -1,25 +1,25 @@
-[gd_scene load_steps=33 format=3]
+[gd_scene load_steps=34 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_orange.png.tres" id="106"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/glow/wheel_eff_congrate2.png.tres" id="135"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_vn.ttf" id="141"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/glow/wheel_eff_congrate.png.tres" id="393"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/freemode/frames/bubble/bubble_normal_01.png.tres" id="765"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/gun-n-bullet/room_fire_neon.png.tres" id="768"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/gun-n-bullet/new_gun_11.png.tres" id="769"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/login/common_title_bgr.png.tres" id="800"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/star_light_yellow.png.tres" id="950"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/star_light_green.png.tres" id="951"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/blue_dot.png.tres" id="997"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/star_yellow.png.tres" id="1000"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_star.png.tres" id="1001"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/currency/daily_gold6.png.tres" id="1071"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-fall/Tiencalehoi_00000.png.tres" id="1119"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-fall/fruit_icon_20805.png.tres" id="1120"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-fall/fruit_icon_20804.png.tres" id="1121"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-fall/fruit_icon_20806.png.tres" id="1122"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/glow/wheel_eff_congrate.png.tres" id="398"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/star_light_yellow.png.tres" id="804"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/star_light_green.png.tres" id="805"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/login/common_title_bgr.png.tres" id="844"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/blue_dot.png.tres" id="852"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/gun-n-bullet/room_fire_neon.png.tres" id="853"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/gun-n-bullet/new_gun_11.png.tres" id="854"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/freemode/frames/bubble/bubble_normal_01.png.tres" id="857"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/star_yellow.png.tres" id="862"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_star.png.tres" id="863"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/currency/daily_gold6.png.tres" id="921"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-black-friday/Tiencalehoi_00000.png.tres" id="996"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-black-friday/fruit_icon_20805.png.tres" id="997"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-black-friday/fruit_icon_20804.png.tres" id="998"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event16/frames/event16-black-friday/fruit_icon_20806.png.tres" id="999"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
 font = ExtResource("9")
@@ -78,17 +78,35 @@ shadow_offset = Vector2(1.0, 1.0)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8"]
 texture = ExtResource("106")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_9"]
 texture = ExtResource("106")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_10"]
 texture = ExtResource("106")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_11"]
 texture = ExtResource("106")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
-[sub_resource type="LabelSettings" id="LabelSettings_12"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_12"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_13"]
 font = ExtResource("9")
 font_size = 30
 outline_size = 9
@@ -112,7 +130,7 @@ offset_right = 284.5
 offset_top = -124
 offset_bottom = 124
 pivot_offset = Vector2(284.5, 124.0)
-texture = ExtResource("800")
+texture = ExtResource("844")
 expand_mode = 1
 mouse_filter = 2
 
@@ -155,7 +173,7 @@ offset_right = -207.5
 offset_top = -53.5
 offset_bottom = 53.5
 pivot_offset = Vector2(52.5, 53.5)
-texture = ExtResource("997")
+texture = ExtResource("852")
 expand_mode = 1
 mouse_filter = 2
 
@@ -185,7 +203,7 @@ offset_right = 10.4894
 offset_top = -95.4897
 offset_bottom = -8.4897
 pivot_offset = Vector2(96.0, 43.5)
-texture = ExtResource("768")
+texture = ExtResource("853")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.7, 0.7)
@@ -201,7 +219,7 @@ offset_right = -81.4274
 offset_top = -54.3804
 offset_bottom = 68.6196
 pivot_offset = Vector2(62.5, 61.5)
-texture = ExtResource("769")
+texture = ExtResource("854")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.9, 0.9)
@@ -217,7 +235,7 @@ offset_right = 270.866
 offset_top = -385.582
 offset_bottom = 206.657
 pivot_offset = Vector2(298.7639, 296.1198)
-texture = ExtResource("765")
+texture = ExtResource("857")
 expand_mode = 1
 modulate = Color(1, 1, 1, 0.76471)
 mouse_filter = 2
@@ -255,7 +273,7 @@ offset_right = 36.2883
 offset_top = -219.51
 offset_bottom = 100.49
 pivot_offset = Vector2(67.0, 160.0)
-texture = ExtResource("1119")
+texture = ExtResource("996")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.7, 0.7)
@@ -281,7 +299,7 @@ offset_right = -207.5
 offset_top = -53.5
 offset_bottom = 53.5
 pivot_offset = Vector2(52.5, 53.5)
-texture = ExtResource("997")
+texture = ExtResource("852")
 expand_mode = 1
 mouse_filter = 2
 
@@ -322,7 +340,7 @@ offset_right = 126.602
 offset_top = -94.8494
 offset_bottom = 0.1506
 pivot_offset = Vector2(46.0, 47.5)
-texture = ExtResource("1120")
+texture = ExtResource("997")
 expand_mode = 1
 mouse_filter = 2
 
@@ -336,7 +354,7 @@ offset_right = -12.2132
 offset_top = -101.103
 offset_bottom = -9.1028
 pivot_offset = Vector2(45.5, 46.0)
-texture = ExtResource("1121")
+texture = ExtResource("998")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.8, 0.8)
@@ -351,28 +369,28 @@ offset_right = 47.047
 offset_top = -48.6368
 offset_bottom = 51.3632
 pivot_offset = Vector2(43.0, 50.0)
-texture = ExtResource("1122")
+texture = ExtResource("999")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.9, 0.9)
 
 [node name="star_light_green_7_0_0_0" type="Sprite2D" parent="_nodeStep2/_nodeFruits"]
 position = Vector2(27.778, -78.101)
-texture = ExtResource("1001")
+texture = ExtResource("863")
 
 [node name="star_light_green_7_0_0" type="Sprite2D" parent="_nodeStep2/_nodeFruits"]
 position = Vector2(59.016, 42.806)
-texture = ExtResource("1000")
+texture = ExtResource("862")
 
 [node name="star_light_green_7_0" type="Sprite2D" parent="_nodeStep2/_nodeFruits"]
 position = Vector2(-84.195, 7.085)
 offset = Vector2(3.2178, -3.0744)
-texture = ExtResource("950")
+texture = ExtResource("804")
 scale = Vector2(0.89, 0.89)
 
 [node name="star_light_green_7" type="Sprite2D" parent="_nodeStep2/_nodeFruits"]
 position = Vector2(-30.274, 57.508)
-texture = ExtResource("951")
+texture = ExtResource("805")
 
 [node name="_txtCallout02" type="Label" parent="_nodeStep2"]
 anchor_left = 0
@@ -415,7 +433,7 @@ offset_right = -207.5
 offset_top = -53.5
 offset_bottom = 53.5
 pivot_offset = Vector2(52.5, 53.5)
-texture = ExtResource("997")
+texture = ExtResource("852")
 expand_mode = 1
 mouse_filter = 2
 
@@ -456,7 +474,7 @@ offset_right = 177.915
 offset_top = -166.96
 offset_bottom = 191.04
 pivot_offset = Vector2(179.0, 179.0)
-texture = ExtResource("393")
+texture = ExtResource("398")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.7, 0.7)
@@ -486,7 +504,7 @@ offset_right = 52.9913
 offset_top = -57.0109
 offset_bottom = 73.9891
 pivot_offset = Vector2(62.5, 65.5)
-texture = ExtResource("1071")
+texture = ExtResource("921")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.7, 0.7)
@@ -525,6 +543,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_8")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_9")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_10")
 theme_override_styles/hover = SubResource("StyleBoxTexture_11")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_12")
 mouse_filter = 0
 scale = Vector2(1.1, 1.1)
 
@@ -543,5 +562,5 @@ horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_12")
+label_settings = SubResource("LabelSettings_13")
 mouse_filter = 2

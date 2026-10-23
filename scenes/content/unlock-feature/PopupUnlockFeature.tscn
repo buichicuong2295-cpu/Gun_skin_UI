@@ -1,10 +1,10 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_orange.png.tres" id="106"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-0-vn/rankingChucMung.png.tres" id="242"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/login/common_title_bgr.png.tres" id="800"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/popup_02.png" id="2042"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-1-vn/rankingChucMung.png.tres" id="243"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/login/common_title_bgr.png.tres" id="844"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/popup_02.png" id="1941"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
 font = ExtResource("2")
@@ -13,17 +13,35 @@ font_color = Color(0.039216, 0.32549, 0.46667, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2"]
 texture = ExtResource("106")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
 texture = ExtResource("106")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
 texture = ExtResource("106")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5"]
 texture = ExtResource("106")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
-[sub_resource type="LabelSettings" id="LabelSettings_6"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_7"]
 font = ExtResource("2")
 font_size = 35
 font_color = Color(0.41961, 0.16078, 0.031373, 1)
@@ -33,6 +51,8 @@ font_color = Color(0.41961, 0.16078, 0.031373, 1)
 offset_right = 0
 
 offset_bottom = 0
+
+mouse_filter = 2
 
 [node name="_imgPannel" type="NinePatchRect" parent="."]
 anchor_left = 0
@@ -44,7 +64,11 @@ offset_right = 292.5
 offset_top = -185.465
 offset_bottom = 185.465
 pivot_offset = Vector2(292.5, 185.465)
-texture = ExtResource("2042")
+texture = ExtResource("1941")
+patch_margin_left = 193
+patch_margin_right = 193
+patch_margin_top = 183
+patch_margin_bottom = 183
 mouse_filter = 2
 
 [node name="_imgBgTitle" type="TextureRect" parent="_imgPannel"]
@@ -57,7 +81,7 @@ offset_right = 284.5
 offset_top = -124
 offset_bottom = 124
 pivot_offset = Vector2(284.5, 124.0)
-texture = ExtResource("800")
+texture = ExtResource("844")
 expand_mode = 1
 mouse_filter = 2
 
@@ -71,7 +95,7 @@ offset_right = 250
 offset_top = -77.5
 offset_bottom = 77.5
 pivot_offset = Vector2(250.0, 77.5)
-texture = ExtResource("242")
+texture = ExtResource("243")
 expand_mode = 1
 mouse_filter = 2
 
@@ -108,6 +132,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_2")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_3")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_4")
 theme_override_styles/hover = SubResource("StyleBoxTexture_5")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_6")
 mouse_filter = 0
 
 [node name="_txtOk" type="Label" parent="_imgPannel/_btnOk"]
@@ -123,7 +148,7 @@ pivot_offset = Vector2(53.5, 24.5)
 text = "Đồng ý"
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_6")
+label_settings = SubResource("LabelSettings_7")
 mouse_filter = 2
 
 [node name="_nodeFeatureIcons" type="Control" parent="_imgPannel"]

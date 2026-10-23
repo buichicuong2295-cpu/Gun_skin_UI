@@ -1,0 +1,157 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/event36_token.png.tres" id="1672"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event36-0/event36_ranking_milestone_normal.png.tres" id="1722"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/box_number_normal_1.png.tres" id="1723"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/hud/avatar_frame_square.png.tres" id="1724"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1"]
+font = ExtResource("9")
+font_size = 35
+outline_size = 9
+outline_color = Color(0.30196, 0.30196, 0.30196, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font = ExtResource("9")
+font_size = 24
+
+[sub_resource type="LabelSettings" id="LabelSettings_3"]
+font = ExtResource("9")
+font_size = 24
+font_color = Color(0.64706, 0.16471, 0.16471, 1)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+mouse_filter = 2
+
+[node name="_imgMilestone" type="NinePatchRect" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -256.5
+offset_right = 256.5
+offset_top = -50.5
+offset_bottom = 50.5
+pivot_offset = Vector2(256.5, 50.5)
+texture = ExtResource("1722")
+patch_margin_left = 72
+patch_margin_right = 72
+patch_margin_top = 37
+patch_margin_bottom = 37
+mouse_filter = 2
+
+[node name="_txtRank" type="Label" parent="_imgMilestone"]
+anchor_left = 0.07
+anchor_right = 0.07
+anchor_top = 0.4179
+anchor_bottom = 0.4179
+offset_left = -21
+offset_right = 21
+offset_top = -27.5
+offset_bottom = 27.5
+pivot_offset = Vector2(21.0, 27.5)
+text = "50"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_1")
+mouse_filter = 2
+
+[node name="_imgScoreBox" type="NinePatchRect" parent="_imgMilestone"]
+anchor_left = 0.4396
+anchor_right = 0.4396
+anchor_top = 0.6396
+anchor_bottom = 0.6396
+offset_left = -52.5
+offset_right = 52.5
+offset_top = -14.5
+offset_bottom = 14.5
+pivot_offset = Vector2(52.5, 14.5)
+texture = ExtResource("1723")
+patch_margin_left = 33
+patch_margin_right = 33
+patch_margin_top = 12
+patch_margin_bottom = 12
+mouse_filter = 2
+
+[node name="Image_1" type="TextureRect" parent="_imgMilestone/_imgScoreBox"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -18.1088
+offset_right = 24.8912
+offset_top = -41.2197
+offset_bottom = 5.7803
+pivot_offset = Vector2(21.5, 23.5)
+texture = ExtResource("1672")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.8, 0.8)
+
+[node name="_txtScore" type="Label" parent="_imgMilestone/_imgScoreBox"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 30.2843
+offset_right = 81.2843
+offset_top = -33.2917
+offset_bottom = -0.2917
+pivot_offset = Vector2(25.5, 16.5)
+text = "9999"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_2")
+mouse_filter = 2
+
+[node name="_imgAvatar" type="TextureRect" parent="_imgMilestone"]
+anchor_left = 0.211
+anchor_right = 0.211
+anchor_top = 0.4631
+anchor_bottom = 0.4631
+offset_left = -34.5
+offset_right = 34.5
+offset_top = -36
+offset_bottom = 36
+pivot_offset = Vector2(34.5, 36.0)
+texture = ExtResource("1724")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtUserName" type="Label" parent="_imgMilestone"]
+anchor_left = 0.317
+anchor_right = 0.317
+anchor_top = 0.1974
+anchor_bottom = 0.1974
+offset_left = 0
+offset_right = 149
+offset_top = -16.5
+offset_bottom = 16.5
+pivot_offset = Vector2(0.0, 16.5)
+text = "Bo may la Tran"
+vertical_alignment = 1
+grow_horizontal = 1
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_3")
+mouse_filter = 2
+
+[node name="_nodeGift" type="Control" parent="_imgMilestone"]
+anchor_left = 0.8446
+anchor_right = 0.8446
+anchor_top = 0.45
+anchor_bottom = 0.45
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+mouse_filter = 2

@@ -12,7 +12,7 @@ const EXCHANGE := {SUCCESS = 1, FAILED = -1, FAILED_HARASS = -2, NOT_ENOUGH_FRUI
 
 ## Event16ThemeId
 const THEME := {FRUIT = 0, XMAS = 1, TET = 2, WOMAN = 3, LABOUR = 4, SUMMER = 5, MID_AUTUMN = 6, HALLOWEEN = 7,
-	FALL = 8, LOVE = 9, QIXI_FESTIVAL = 10, LAC_VIET = 11}
+	FALL = 8, LOVE = 9, QIXI_FESTIVAL = 10, LAC_VIET = 11, BLACK_FRIDAY = 12}
 
 
 ## Event16Utils.isFruitId
@@ -20,6 +20,10 @@ static func isFruitId(itemId: int) -> bool:
 	return itemId in FRUIT_IDS
 
 
-## Event16Utils.getFruitImageFromId: "fruit_icon_<id>.png" (in the theme sheet)
+## Event16Utils.getFruitImageFromId: "fruit_icon_<id>.png" (in the theme sheet); the basket: its item image
 static func getFruitImageFromId(fruitId: int) -> String:
-	return "fruit_icon_%d.png" % fruitId if isFruitId(fruitId) else ""
+	if isFruitId(fruitId):
+		return "fruit_icon_%d.png" % fruitId
+	if fruitId == ItemConstants.ITEM_ID.EVENT16_FRUIT_BASKET:
+		return ItemUtils.getItemImage(fruitId)
+	return ""

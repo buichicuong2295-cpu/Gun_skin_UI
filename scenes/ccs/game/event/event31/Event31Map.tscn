@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3]
 
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/line_red.png.tres" id="1609"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/event/event31/Event31Character.tscn" id="1610"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/line_red.png.tres" id="1481"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/event/event31/Event31Character.tscn" id="1482"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -14,6 +14,8 @@ bg_color = Color(1, 1, 1, 0)
 offset_right = 0
 
 offset_bottom = 0
+
+mouse_filter = 2
 
 [node name="_panelContainer" type="Panel" parent="."]
 anchor_left = 0
@@ -51,7 +53,7 @@ offset_right = 382
 offset_top = -1
 offset_bottom = 1
 pivot_offset = Vector2(0.0, 1.0)
-texture = ExtResource("1609")
+texture = ExtResource("1481")
 expand_mode = 1
 modulate = Color(0.10196, 0.10196, 0.10196, 1)
 mouse_filter = 2
@@ -68,13 +70,13 @@ offset_right = 510.835
 offset_top = -370.808
 offset_bottom = -368.808
 pivot_offset = Vector2(0.0, 1.0)
-texture = ExtResource("1609")
+texture = ExtResource("1481")
 expand_mode = 1
 modulate = Color(0.10196, 0.10196, 0.10196, 1)
 mouse_filter = 2
 visible = false
 
-[node name="_character" parent="_panelContainer" instance=ExtResource("1610")]
+[node name="_character" parent="_panelContainer" instance=ExtResource("1482")]
 anchor_left = 0.5
 anchor_right = 0.5
 anchor_top = 1.23

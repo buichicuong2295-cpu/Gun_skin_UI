@@ -62,6 +62,7 @@ func onInfoResponse(r: Dictionary) -> void:
 	data.setHasReward(bool(r.get("hasRankingReward", false)))
 	data.setGrandPrizeOptions(grandGifts)
 	requestRankingInfo()
+	EventManager.notifyRankingCommonEventT1Info()
 	updateCommonData(r)
 
 
@@ -177,6 +178,11 @@ func onRankingInfoResponse(r: Dictionary) -> void:
 		u.setRewards(rewardsByRank.get(i + 1))
 		users.append(u)
 	data.setRankingUsers(users)
+	var rankingPopup = getRankingPopup()
+	if rankingPopup:
+		if rankingPopup.has_method("markRankingDataReady"):
+			rankingPopup.markRankingDataReady()
+		rankingPopup.syncData()
 	var scene = getScene()
 	if scene:
 		scene.onRankingInfoResponse()

@@ -1,8 +1,8 @@
 [gd_scene load_steps=5 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/inventory/inventory_tab_left_1.png.tres" id="2230"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/inventory/inventory_tab_left_2.png.tres" id="2231"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/inventory/inventory_tab_left_1.png.tres" id="2229"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/inventory/inventory_tab_left_2.png.tres" id="2230"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
 font = ExtResource("9")
@@ -14,6 +14,8 @@ offset_right = 0
 
 offset_bottom = 0
 
+mouse_filter = 2
+
 [node name="_btn" type="TextureButton" parent="."]
 anchor_left = 0
 anchor_right = 0
@@ -24,9 +26,9 @@ offset_right = 95
 offset_top = -50
 offset_bottom = -0
 pivot_offset = Vector2(0.0, 50.0)
-texture_normal = ExtResource("2230")
-texture_pressed = ExtResource("2230")
-texture_disabled = ExtResource("2231")
+texture_normal = ExtResource("2229")
+texture_pressed = ExtResource("2229")
+texture_disabled = ExtResource("2230")
 ignore_texture_size = true
 stretch_mode = 0
 mouse_filter = 0

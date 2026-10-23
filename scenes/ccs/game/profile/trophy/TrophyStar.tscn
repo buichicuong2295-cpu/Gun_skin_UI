@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3]
 
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/star_yellow.png.tres" id="1000"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/star_yellow.png.tres" id="862"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -10,6 +10,8 @@ bg_color = Color(1, 1, 1, 0)
 offset_right = 0
 
 offset_bottom = 0
+
+mouse_filter = 2
 
 [node name="_layoutBgr" type="Panel" parent="."]
 anchor_left = 0
@@ -34,7 +36,7 @@ offset_right = 26.5
 offset_top = -25.5
 offset_bottom = 25.5
 pivot_offset = Vector2(26.5, 25.5)
-texture = ExtResource("1000")
+texture = ExtResource("862")
 expand_mode = 1
 modulate = Color(0.66667, 0.66667, 0.23529, 1)
 mouse_filter = 2
@@ -49,7 +51,7 @@ offset_right = 26.5
 offset_top = -25.5
 offset_bottom = 25.5
 pivot_offset = Vector2(26.5, 25.5)
-texture_progress = ExtResource("1000")
+texture_progress = ExtResource("862")
 min_value = 0
 max_value = 100
 value = 55.0

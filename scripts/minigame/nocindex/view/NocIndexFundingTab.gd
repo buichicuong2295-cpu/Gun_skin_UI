@@ -1,8 +1,11 @@
 ## NocIndexFundingTab — ported from src/game/mini-game/menu/nocindex/view/funding/NocIndexFundingTab.js
 ## "Gọi vốn": free candle chest (tap = claim, else "remaining" popup; shakes while claimable, countdown to the next
-## one), the mRP milestone bar (locked while a top-up fill animation plays), the bonus banner.
-## TODO(GĐ3): payment (NocIndexPaymentChannel / NocIndexNodePay / NocIndexButtonPay, gift row, Gold / Gem selector)
-## needs ShopModule + PaymentQuickPayAPI + Event15Utils: _nodePay / _layoutChannel / _layoutGiftsHint stay hidden.
+## one), the mRP milestone bar (locked while a top-up fill animation plays), the bonus banner, the offer panel (top
+## right: the 1st-pay / repay frame + the offer icon in funding mode, shown while the NocIndex offer runs).
+## Payment: the channel rail (NocIndexPaymentChannel) -> the pack carousel (NocIndexNodePay, NocIndexButtonPay ->
+## PaymentQuickPayAPI) -> the gift row of the picked pack (NocIndexGiftRow: the candles on _nodeSpine, the bonus row,
+## the Gold / Gem selector). The offer's gifts of the pack are merged in the row, except its candles: those show on
+## the offer icon (_panelCandle).
 class_name NocIndexFundingTab
 extends BaseNode
 
@@ -14,6 +17,9 @@ const FREE_SHAKE_STEP := 0.06
 const FREE_SHAKE_REST := 1.2
 const FREE_CANDLE_DIM_OPACITY := 160
 const FREE_CANDLE_TEXT_WIDTH := 105.0
+const OFFER_FRAME_1ST := "board_frame/frame_1stpay.png"
+const OFFER_FRAME_REPAY := "board_frame/frame_repay.png"
+const CHANNEL_SCALE := 0.79
 
 var _grandPrize: NocIndexMilestone.GrandPrize = null
 var _milestoneRefreshLocked := false
@@ -23,6 +29,11 @@ var _shakeTween: Tween = null
 var _spine: SpineSprite = null
 var _spineLoop := ""
 var _freeAmount = null
+var _iconOffer: NocIndexOfferIcon = null
+var _nodePay: NocIndexNodePay = null
+var _channelPanel: NocIndexPaymentChannel = null
+var _giftRow: NocIndexGiftRow = null
+var _hintDelegate: ItemHintDelegate = null
 
 
 static func adoptFrom(placeholder: Control) -> NocIndexFundingTab:
@@ -30,6 +41,10 @@ static func adoptFrom(placeholder: Control) -> NocIndexFundingTab:
 	EventUiUtils.adopt(t, placeholder)
 	NocIndexUi.preferOwnNodes(t)
 	t._grandPrize = NocIndexMilestone.GrandPrize.adoptFrom(t.ui("_grandPrize"))
+	if t.hasUi("_iconOffer"):
+		t._iconOffer = NocIndexOfferIcon.adoptFrom(t.ui("_iconOffer"))
+		t._iconOffer.setFundingMode(true)
+	t._nodePay = NocIndexNodePay.adoptFrom(t.ui("_nodePay"))
 	return t
 
 
@@ -37,15 +52,113 @@ func fit(sz: Vector2) -> void:
 	var panel: Control = ui("_panelContainer")
 	NocIndexUi.setPanelSize(panel, Vector2(panel.size.x, sz.y))
 	(ui("_txtBannerBonus") as Label).text = Localization.text("txt_noc_index_funding_banner")
-	for n in ["_nodePay", "_layoutChannel", "_layoutGiftsHint"]:  # TODO(GĐ3)
-		(ui(n) as Control).visible = false
-	EventBus.addListenerToNode(self, NocIndexConstants.Event.InfoLoaded, func(_d): refreshMilestone())
+	_hintDelegate = ItemHintDelegate.new(self)
+	_giftRow = NocIndexGiftRow.new(ui("_layoutGiftsHint"), _nodePay, _hintDelegate, self)
+	_giftRow.mainGiftParent = ui("_nodeSpine")
+	_giftRow.splitGiftItems = _splitGiftItems
+	# the listeners before the channels load: loadChannels selects a channel at once (the first render)
+	EventBus.addListenerToNode(self, NocIndexNodePay.EVENT_PACK_CHANGED, func(d):
+		if d is Dictionary and d.get("source") != _nodePay:
+			return
+		_refreshGiftsHint(d.get("pack") if d is Dictionary else null, d.get("nocIndexPack") if d is Dictionary else null))
+	EventBus.addListenerToNode(self, NocIndexConstants.Event.InfoLoaded, func(_d):
+		_refreshFromShopData()
+		refreshMilestone())
+	EventBus.addListenerToNode(self, NocIndexConstants.Event.PaymentRewardUpdated, func(_d): _refreshSelectedPackGifts())
 	EventBus.addListenerToNode(self, NocIndexConstants.Event.MilestoneUpdated, func(_d): refreshMilestone())
 	EventBus.addListenerToNode(self, NocIndexConstants.Event.UpdateAsset, func(_d): _refreshFreeCandle())
 	EventBus.addListenerToNode(self, NocIndexConstants.Event.FreeCandleGranted, func(_d): _refreshFreeCandle())
+	# the offer came / went / ran out: the panel, and the gifts of the picked pack (offer gifts added / gone)
+	EventBus.addListenerToNode(self, NocIndexConstants.Event.OfferUpdated, func(_d):
+		_refreshOfferPanel()
+		_refreshSelectedPackGifts())
+	_refreshOfferPanel()
+	_initChannelPanel()
 	_initSpine()
 	_initFreeCandle()
 	refreshMilestone()
+
+
+## the offer panel shows while the NocIndex offer runs, its frame by the variant (1st pay / repay)
+func _refreshOfferPanel() -> void:
+	var offer := NocIndexManager.getInstance().getOffer()
+	if hasUi("_panelOffer"):
+		(ui("_panelOffer") as Control).visible = offer != null
+	if offer and hasUi("_imgFrame"):
+		var tex := ResMgr.getFrame(OFFER_FRAME_REPAY if offer.isRepay() else OFFER_FRAME_1ST)
+		if tex:
+			(ui("_imgFrame") as TextureRect).texture = tex
+
+
+func _initChannelPanel() -> void:
+	var holder: Control = ui("_layoutChannel")
+	_channelPanel = NocIndexPaymentChannel.createPanel()
+	_channelPanel.setDelegate(self)
+	_channelPanel.scale = Vector2.ONE * CHANNEL_SCALE
+	_channelPanel.position = holder.size * 0.5
+	holder.add_child(_channelPanel)
+	_channelPanel.loadChannels()
+
+
+## the channels + packs again from the shop data, the channel kept
+func _refreshFromShopData() -> void:
+	if _channelPanel:
+		_channelPanel.loadChannels(_channelPanel.getSelectedChannel())
+
+
+# ──────────────────────── NocIndexPaymentChannelDelegate ────────────────────────
+
+## the gifts of the picked pack drawn right here (not waiting for EVENT_PACK_CHANGED)
+func onSelectChannel(channel: int) -> void:
+	if not _nodePay:
+		return
+	_nodePay.setChannel(channel)
+	_refreshSelectedPackGifts()
+
+
+## one channel: the rail still shows (the user sees which one); none: hidden
+func updateChannelPanelVisible() -> void:
+	if _channelPanel:
+		(ui("_layoutChannel") as Control).visible = _channelPanel.getChannelCnt() > 0
+
+
+func _refreshSelectedPackGifts() -> void:
+	var btn := _nodePay.getSelectedButton() if _nodePay else null
+	_refreshGiftsHint(btn.getPack() if btn else null, btn.getNocIndexPack() if btn else null)
+
+
+## the offer candles on the icon reset first (a null pack does not go through _splitGiftItems)
+func _refreshGiftsHint(pack, paymentPackage) -> void:
+	_setOfferCandle(0)
+	if _giftRow:
+		_giftRow.refresh(pack, paymentPackage)
+
+
+## the main candle cell is the pack's own candles only; the offer candles show on the offer icon's _panelCandle, the
+## other offer gifts go into the row
+func _splitGiftItems(pack: PaymentPackageInfo, paymentPackage) -> Dictionary:
+	var items := NocIndexGiftRow.buildBonusItems(pack, paymentPackage, null)
+	var offer := NocIndexManager.getInstance().getOffer()
+	var offerCandle := 0.0
+	var otherRewards := []
+	for r in (offer.getRewardsForPack(paymentPackage) if offer else []):
+		if int(r.get("itemId", 0)) == NocIndexConstants.CandleItemId:
+			offerCandle += float(r.get("amount", 0))
+		else:
+			otherRewards.append(r)
+	NocIndexGiftRow.mergeOfferRewards(items, otherRewards)
+	_setOfferCandle(offerCandle)
+	return NocIndexGiftRow.splitMain(items)
+
+
+func _setOfferCandle(amount: float) -> void:
+	if is_instance_valid(_iconOffer):
+		_iconOffer.setCandleAmount(amount)
+
+
+func getNodePay() -> NocIndexNodePay: return _nodePay
+func getGiftRow() -> NocIndexGiftRow: return _giftRow
+func getChannelPanel() -> NocIndexPaymentChannel: return _channelPanel
 
 
 func onTabSelected() -> void:

@@ -1,13 +1,13 @@
 [gd_scene load_steps=25 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/wheel/PinballTableBg.png.tres" id="3294"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/wheel/PinballBall.png.tres" id="3295"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/wheel/PinballBoundary.png.tres" id="3296"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/wheel/PinballPeg.png.tres" id="3297"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/wheel/PinballSpring.png.tres" id="3298"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/wheel/PinballSpringDisc.png.tres" id="3299"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/wheel/PinballGun.png.tres" id="3300"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/wheel/PinballTableBg.png.tres" id="3359"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/wheel/PinballBall.png.tres" id="3360"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/wheel/PinballBoundary.png.tres" id="3361"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/wheel/PinballPeg.png.tres" id="3362"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/wheel/PinballSpring.png.tres" id="3363"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/wheel/PinballSpringDisc.png.tres" id="3364"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/wheel/PinballGun.png.tres" id="3365"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -64,6 +64,8 @@ offset_right = 0
 
 offset_bottom = 0
 
+mouse_filter = 2
+
 [node name="_layoutContainer" type="Panel" parent="."]
 anchor_left = 0
 anchor_right = 0
@@ -76,6 +78,7 @@ offset_bottom = 450
 pivot_offset = Vector2(275.0, 450.0)
 theme_override_styles/panel = SubResource("StyleBoxFlat_1")
 mouse_filter = 2
+metadata/user_data = "IgnoreFill"
 
 [node name="_imgTableBg" type="TextureRect" parent="_layoutContainer"]
 anchor_left = 0
@@ -87,7 +90,7 @@ offset_right = 560
 offset_top = -825.5
 offset_bottom = 16.5
 pivot_offset = Vector2(279.0, 842.0)
-texture = ExtResource("3294")
+texture = ExtResource("3359")
 expand_mode = 1
 mouse_filter = 2
 
@@ -104,6 +107,7 @@ pivot_offset = Vector2(0.0, 900.0)
 clip_contents = true
 theme_override_styles/panel = SubResource("StyleBoxFlat_2")
 mouse_filter = 2
+metadata/user_data = "IgnoreFill"
 
 [node name="_imgBall" type="TextureRect" parent="_layoutContainer/_layoutPhysic"]
 anchor_left = 0
@@ -115,7 +119,7 @@ offset_right = 536.42
 offset_top = -98
 offset_bottom = -58
 pivot_offset = Vector2(20.0, 20.0)
-texture = ExtResource("3295")
+texture = ExtResource("3360")
 expand_mode = 1
 mouse_filter = 2
 
@@ -155,7 +159,7 @@ offset_right = 13.5
 offset_top = 4
 offset_bottom = 4
 pivot_offset = Vector2(3.5, 606.0)
-texture = ExtResource("3296")
+texture = ExtResource("3361")
 patch_margin_left = 2
 patch_margin_right = 2
 patch_margin_top = 5
@@ -173,7 +177,7 @@ offset_right = 3.5
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(3.5, 606.0)
-texture = ExtResource("3296")
+texture = ExtResource("3361")
 patch_margin_left = 2
 patch_margin_right = 2
 patch_margin_top = 5
@@ -203,7 +207,7 @@ offset_right = 13.5
 offset_top = 4
 offset_bottom = 4
 pivot_offset = Vector2(3.5, 75.0)
-texture = ExtResource("3296")
+texture = ExtResource("3361")
 patch_margin_left = 2
 patch_margin_right = 2
 patch_margin_top = 5
@@ -221,7 +225,7 @@ offset_right = 3.5
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(3.5, 75.0)
-texture = ExtResource("3296")
+texture = ExtResource("3361")
 patch_margin_left = 2
 patch_margin_right = 2
 patch_margin_top = 5
@@ -251,7 +255,7 @@ offset_right = 13.5
 offset_top = 4
 offset_bottom = 4
 pivot_offset = Vector2(3.5, 75.0)
-texture = ExtResource("3296")
+texture = ExtResource("3361")
 patch_margin_left = 2
 patch_margin_right = 2
 patch_margin_top = 5
@@ -269,7 +273,7 @@ offset_right = 8.5
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(3.5, 75.0)
-texture = ExtResource("3296")
+texture = ExtResource("3361")
 patch_margin_left = 2
 patch_margin_right = 2
 patch_margin_top = 5
@@ -299,7 +303,7 @@ offset_right = 13.5
 offset_top = 4
 offset_bottom = 4
 pivot_offset = Vector2(3.5, 75.0)
-texture = ExtResource("3296")
+texture = ExtResource("3361")
 patch_margin_left = 2
 patch_margin_right = 2
 patch_margin_top = 5
@@ -317,7 +321,7 @@ offset_right = 8.5
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(3.5, 75.0)
-texture = ExtResource("3296")
+texture = ExtResource("3361")
 patch_margin_left = 2
 patch_margin_right = 2
 patch_margin_top = 5
@@ -347,7 +351,7 @@ offset_right = 13.5
 offset_top = 4
 offset_bottom = 4
 pivot_offset = Vector2(3.5, 75.0)
-texture = ExtResource("3296")
+texture = ExtResource("3361")
 patch_margin_left = 2
 patch_margin_right = 2
 patch_margin_top = 5
@@ -365,7 +369,7 @@ offset_right = 8.5
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(3.5, 75.0)
-texture = ExtResource("3296")
+texture = ExtResource("3361")
 patch_margin_left = 2
 patch_margin_right = 2
 patch_margin_top = 5
@@ -395,7 +399,7 @@ offset_right = 13.5
 offset_top = 4
 offset_bottom = 4
 pivot_offset = Vector2(3.5, 75.0)
-texture = ExtResource("3296")
+texture = ExtResource("3361")
 patch_margin_left = 2
 patch_margin_right = 2
 patch_margin_top = 5
@@ -413,7 +417,7 @@ offset_right = 8.5
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(3.5, 75.0)
-texture = ExtResource("3296")
+texture = ExtResource("3361")
 patch_margin_left = 2
 patch_margin_right = 2
 patch_margin_top = 5
@@ -444,7 +448,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -458,7 +462,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -472,7 +476,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -486,7 +490,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -500,7 +504,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -514,7 +518,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -528,7 +532,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -542,7 +546,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -556,7 +560,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -570,7 +574,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -584,7 +588,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -598,7 +602,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -612,7 +616,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -626,7 +630,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -640,7 +644,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -654,7 +658,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -668,7 +672,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -682,7 +686,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -696,7 +700,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -710,7 +714,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -724,7 +728,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -738,7 +742,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -752,7 +756,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -766,7 +770,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -780,7 +784,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -794,7 +798,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -808,7 +812,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -822,7 +826,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -836,7 +840,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -850,7 +854,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -864,7 +868,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -878,7 +882,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -892,7 +896,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -906,7 +910,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -920,7 +924,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -934,7 +938,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -948,7 +952,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -962,7 +966,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -976,7 +980,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -990,7 +994,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1004,7 +1008,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1018,7 +1022,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1032,7 +1036,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1046,7 +1050,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1060,7 +1064,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1074,7 +1078,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1088,7 +1092,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1102,7 +1106,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1116,7 +1120,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1130,7 +1134,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1144,7 +1148,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1158,7 +1162,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1172,7 +1176,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1186,7 +1190,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1200,7 +1204,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1214,7 +1218,7 @@ offset_right = 251.23
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1228,7 +1232,7 @@ offset_right = 307.06
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1255,7 +1259,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1269,7 +1273,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1283,7 +1287,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1297,7 +1301,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1311,7 +1315,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1325,7 +1329,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1339,7 +1343,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1353,7 +1357,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1367,7 +1371,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1381,7 +1385,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1395,7 +1399,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1409,7 +1413,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1423,7 +1427,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1437,7 +1441,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1451,7 +1455,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1465,7 +1469,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1479,7 +1483,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1493,7 +1497,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1507,7 +1511,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1521,7 +1525,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1535,7 +1539,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1549,7 +1553,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1563,7 +1567,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1577,7 +1581,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1591,7 +1595,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1605,7 +1609,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1619,7 +1623,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1633,7 +1637,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1647,7 +1651,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1661,7 +1665,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1675,7 +1679,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1689,7 +1693,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1703,7 +1707,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1717,7 +1721,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1731,7 +1735,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1745,7 +1749,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1759,7 +1763,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1773,7 +1777,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1787,7 +1791,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1801,7 +1805,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1815,7 +1819,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1829,7 +1833,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1843,7 +1847,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1857,7 +1861,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1871,7 +1875,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1885,7 +1889,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1899,7 +1903,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1913,7 +1917,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1927,7 +1931,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1941,7 +1945,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1955,7 +1959,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1969,7 +1973,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1983,7 +1987,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -1997,7 +2001,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -2011,7 +2015,7 @@ offset_right = 6
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -2025,7 +2029,7 @@ offset_right = 251.23
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -2039,7 +2043,7 @@ offset_right = 307.06
 offset_top = -6
 offset_bottom = 6
 pivot_offset = Vector2(6.0, 6.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -2066,7 +2070,7 @@ offset_right = 25
 offset_top = -25
 offset_bottom = 25
 pivot_offset = Vector2(25.0, 25.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -2080,7 +2084,7 @@ offset_right = 25
 offset_top = -25
 offset_bottom = 25
 pivot_offset = Vector2(25.0, 25.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -2094,7 +2098,7 @@ offset_right = 25
 offset_top = -25
 offset_bottom = 25
 pivot_offset = Vector2(25.0, 25.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -2108,7 +2112,7 @@ offset_right = 25
 offset_top = -25
 offset_bottom = 25
 pivot_offset = Vector2(25.0, 25.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -2122,7 +2126,7 @@ offset_right = 25
 offset_top = -25
 offset_bottom = 25
 pivot_offset = Vector2(25.0, 25.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -2136,7 +2140,7 @@ offset_right = 25
 offset_top = -25
 offset_bottom = 25
 pivot_offset = Vector2(25.0, 25.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -2150,7 +2154,7 @@ offset_right = 25
 offset_top = -25
 offset_bottom = 25
 pivot_offset = Vector2(25.0, 25.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -2164,7 +2168,7 @@ offset_right = 25
 offset_top = -25
 offset_bottom = 25
 pivot_offset = Vector2(25.0, 25.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -2178,7 +2182,7 @@ offset_right = 25
 offset_top = -25
 offset_bottom = 25
 pivot_offset = Vector2(25.0, 25.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -2192,7 +2196,7 @@ offset_right = 25
 offset_top = -25
 offset_bottom = 25
 pivot_offset = Vector2(25.0, 25.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -2206,7 +2210,7 @@ offset_right = 25
 offset_top = -25
 offset_bottom = 25
 pivot_offset = Vector2(25.0, 25.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -2220,7 +2224,7 @@ offset_right = 25
 offset_top = -25
 offset_bottom = 25
 pivot_offset = Vector2(25.0, 25.0)
-texture = ExtResource("3297")
+texture = ExtResource("3362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -2269,6 +2273,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_15")
 mouse_filter = 2
+metadata/user_data = "KeepString"
 
 [node name="_layoutGun" type="Panel" parent="_layoutContainer/_layoutUI"]
 anchor_left = 0
@@ -2293,7 +2298,7 @@ offset_right = 21.5
 offset_top = -47.2148
 offset_bottom = -3
 pivot_offset = Vector2(21.5, 44.2148)
-texture = ExtResource("3298")
+texture = ExtResource("3363")
 expand_mode = 1
 mouse_filter = 2
 
@@ -2307,7 +2312,7 @@ offset_right = 53.6743
 offset_top = -57.0608
 offset_bottom = -41.0608
 pivot_offset = Vector2(22.5, 11.0608)
-texture = ExtResource("3299")
+texture = ExtResource("3364")
 expand_mode = 1
 mouse_filter = 2
 
@@ -2321,6 +2326,6 @@ offset_right = 28
 offset_top = -130
 offset_bottom = -0
 pivot_offset = Vector2(28.0, 130.0)
-texture = ExtResource("3300")
+texture = ExtResource("3365")
 expand_mode = 1
 mouse_filter = 2

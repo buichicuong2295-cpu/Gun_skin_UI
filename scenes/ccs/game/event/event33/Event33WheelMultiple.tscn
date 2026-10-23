@@ -1,13 +1,15 @@
 [gd_scene load_steps=3 format=3]
 
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event33/event33_wheel_x.png.tres" id="1693"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event33/event33_wheel_needle.png.tres" id="1694"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event33/event33_wheel_x.png.tres" id="1576"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event33/event33_wheel_needle.png.tres" id="1577"]
 
 [node name="Node" type="Control"]
 
 offset_right = 0
 
 offset_bottom = 0
+
+mouse_filter = 2
 
 [node name="_nodeWheel" type="Control" parent="."]
 anchor_left = 0
@@ -31,7 +33,7 @@ offset_right = 102
 offset_top = -102.5
 offset_bottom = 102.5
 pivot_offset = Vector2(102.0, 102.5)
-texture = ExtResource("1693")
+texture = ExtResource("1576")
 expand_mode = 1
 mouse_filter = 2
 rotation = 6.2831853
@@ -46,6 +48,6 @@ offset_right = 35.5
 offset_top = -53.9999
 offset_bottom = 32.0001
 pivot_offset = Vector2(35.5, 43.0)
-texture = ExtResource("1694")
+texture = ExtResource("1577")
 expand_mode = 1
 mouse_filter = 2

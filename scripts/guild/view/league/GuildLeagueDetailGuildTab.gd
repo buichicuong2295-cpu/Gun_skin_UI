@@ -34,6 +34,7 @@ func _initTab() -> void:
 
 func _initData() -> void:
 	_table = GuildLeagueGuildTable.new(self, _pnl, false)
+	_setNoteVisible(false)
 
 
 ## my guild's row on the panel's bottom centre (zOrder 3: over the list)
@@ -54,6 +55,8 @@ func _localize() -> void:
 
 ## the tab grows with the screen: the list, the league bar and the note go up by dy, the background grows
 func _layout() -> void:
+	if ResourceLoader.exists(Res.background_guild_league_frame_guild):
+		UIUtils.loadTexture(ui("_imgBgr"), Res.background_guild_league_frame_guild)
 	var dy := GameUtils.getWinSize(self).y - DESIGN_HEIGHT
 	if dy != 0:
 		_pnl.offset_top -= dy
@@ -66,6 +69,18 @@ func _layout() -> void:
 
 func _initTableView() -> void:
 	_table.initTableView()
+
+
+## setGuildMilestoneTouchEnabled(false) (RankingCommonPopup): the rows and my row don't react to taps
+func setGuildMilestoneTouchEnabled(enabled: bool) -> void:
+	_table.disableMilestoneTouch = not enabled
+	_syncGuildMilestoneTouch(_myRank)
+	_table.reloadData()
+
+
+func _syncGuildMilestoneTouch(slot: GuildLeagueRankingGuildMilestoneOther) -> void:
+	if _table.disableMilestoneTouch and slot:
+		slot.disableClickEvent()
 
 
 func getTabWidget() -> GuildLeagueDetailTab:
@@ -85,18 +100,34 @@ func setExpireTime(endTime: float) -> void:
 	_countdown.setExpireTime(endTime)
 
 
+func _setNoteVisible(visible: bool) -> void:
+	if hasUi("_txtNote"):
+		(ui("_txtNote") as Control).visible = visible
+
+
+## my league's tier / time left and the note; no league or no guild: the note hidden. The note's first row (the
+## promotion / relegation counts) is dropped when both are 0.
 func _syncData() -> void:
 	var myLeague := GuildManager.getInstance().getMyGuildLeagueInfo()
-	if myLeague:
-		var rank := myLeague.getTier()
-		(ui("_txtGuildLeague") as Label).text = Localization.text("txt_guild_tier_%d" % rank)
-		Utility.reloadImageTexture(ui("_imgGuildLeagueMedal"), "guild_medal_%d.png" % rank)
-		setExpireTime(myLeague.getEndTime())
-		var text := Localization.text("txt_rank_guild_note")
-		text = text.replace("{1}", str(_table.promotionCount())) \
-			.replace("{2}", str(_table.relegationCount())) \
-			.replace("{3}", str(myLeague.getRankUserRewards().size()))
-		(ui("_txtNote") as Label).text = text
+	if myLeague == null or _table.getGuilds().is_empty():
+		_setNoteVisible(false)
+		_syncMyGuildRankInfo()
+		return
+	var rank := myLeague.getTier()
+	(ui("_txtGuildLeague") as Label).text = Localization.text("txt_guild_tier_%d" % rank)
+	Utility.reloadImageTexture(ui("_imgGuildLeagueMedal"), "guild_medal_%d.png" % rank)
+	setExpireTime(myLeague.getEndTime())
+	var rankUserRewards: Array = myLeague.getRankUserRewards() if myLeague.getRankUserRewards() else []
+	var text := Localization.text("txt_rank_guild_note")
+	if _table.promotionCount() == 0 and _table.relegationCount() == 0:
+		var rows := text.split("\n")
+		if rows.size() > 1:
+			text = "\n".join(rows.slice(1))
+	text = text.replace("{1}", str(_table.promotionCount())) \
+		.replace("{2}", str(_table.relegationCount())) \
+		.replace("{3}", str(rankUserRewards.size()))
+	(ui("_txtNote") as Label).text = text
+	_setNoteVisible(true)
 	_syncMyGuildRankInfo()
 
 
@@ -113,17 +144,29 @@ func _syncMyGuildRankInfo() -> void:
 			break
 	if _myRank:
 		_myRank.setInfo(myGuild, idx + 1, _table.getCellStatus(idx))
+		_syncGuildMilestoneTouch(_myRank)
 
 
 func getCellStatus(idx: int) -> int:
 	return _table.getCellStatus(idx)
 
 
+## no guild: the data reset (note hidden), the list emptied
 func _updateRank(data) -> void:
 	if not _table.setData(data):
+		_setNoteVisible(false)
+		_table.reloadData()
 		return
 	_syncData()
 	_table.reloadData()
+
+
+func syncData() -> void:
+	_updateRank(GuildManager.getInstance().getGuildRankingData())
+
+
+func _onRankDataUpdated(data = null) -> void:
+	_updateRank(data if data != null else GuildManager.getInstance().getGuildRankingData())
 
 
 func isScrolling() -> bool:
@@ -137,4 +180,6 @@ func scrollToGuild(guildId: int) -> void:
 ## onEnter: the layout needs the screen size (in the tree), then the ranking data
 func _ready() -> void:
 	_layout()
-	_updateRank(GuildManager.getInstance().getGuildRankingData())
+	syncData()
+	EventBus.addListenerToNode(self, CustomEvent.UPDATE_GUILD_LEAGUE_RANKING_INFO, _onRankDataUpdated)
+	EventBus.addListenerToNode(self, CustomEvent.UPDATE_GUILD_LEAGUE_REWARD_INFO, func(_v = null): syncData())

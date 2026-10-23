@@ -101,6 +101,15 @@ func getDefaultFontColor() -> Color:
 	return _defaultFontColor
 
 
+func getDefaultFont() -> Font:
+	return _defaultFont
+
+
+## {color: Color or null, size}
+func getDefaultOutline() -> Dictionary:
+	return {"color": _defaultOutlineColor, "size": _defaultOutlineSize}
+
+
 func setDefaultOutline(color: Color, sz: int) -> void:
 	_defaultOutlineColor = color
 	_defaultOutlineSize = sz

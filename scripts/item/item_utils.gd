@@ -119,8 +119,14 @@ static func getIconLuckyStar(id: int) -> String:
 		FT.DRAGON:
 			return "Icon_Dragon.png"  # gc.isin() (Snake skin) not ported
 		FT.JACKPOT:
-			if ScreenMgr.getCurScreenId() == ScreenMgr.SCREEN_ID.ROOM_DRAGON_PALACE:
+			# the jackpot skin of the room (5d85cafd92): dragon palace / VIP (lion) / VIP royal (turtle), else the crab
+			var curScreenId := ScreenMgr.getCurScreenId()
+			if curScreenId == ScreenMgr.SCREEN_ID.ROOM_DRAGON_PALACE:
 				return "Icon_DragonJackpot.png"
+			if curScreenId == ScreenMgr.SCREEN_ID.ROOM_VIP:
+				return "Icon_LionJackpot.png"
+			if curScreenId == ScreenMgr.SCREEN_ID.ROOM_VIP_ROYAL:
+				return "Icon_TurtleJackpot.png"
 			return "icon_crab.png"
 		FT.MINI_JACKPOT:
 			return "icon_croc.png"

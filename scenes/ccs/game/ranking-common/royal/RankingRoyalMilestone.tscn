@@ -1,0 +1,202 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/common_small_gold.png.tres" id="154"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ranking-common/ranking_royal_board_normal.png.tres" id="3088"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ranking-common/ranking_royal_gold_3.png.tres" id="3089"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ranking-common/ranking_royal_avatar_4.png.tres" id="3090"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ranking-common/ranking_royal_icon_mine.png.tres" id="3091"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1"]
+font = ExtResource("9")
+font_size = 22
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font = ExtResource("9")
+font_size = 24
+font_color = Color(0.63922, 0.20784, 0.20784, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3"]
+font = ExtResource("9")
+font_size = 26
+font_color = Color(0.75686, 0.56863, 0.46275, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_4"]
+font = ExtResource("9")
+font_size = 34
+outline_size = 6
+outline_color = Color(0.75686, 0.56863, 0.47451, 1)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+mouse_filter = 2
+
+[node name="_imgMilestone" type="TextureRect" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -251.5
+offset_right = 251.5
+offset_top = -50
+offset_bottom = 50
+pivot_offset = Vector2(251.5, 50.0)
+texture = ExtResource("3088")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgScoreBox" type="TextureRect" parent="_imgMilestone"]
+anchor_left = 0.7828
+anchor_right = 0.7828
+anchor_top = 0.45
+anchor_bottom = 0.45
+offset_left = -81.5
+offset_right = 81.5
+offset_top = -14
+offset_bottom = 14
+pivot_offset = Vector2(81.5, 14.0)
+texture = ExtResource("3089")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Image_1" type="TextureRect" parent="_imgMilestone/_imgScoreBox"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -16.567
+offset_right = 33.433
+offset_top = -41.5323
+offset_bottom = 8.4677
+pivot_offset = Vector2(25.0, 25.0)
+texture = ExtResource("154")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.85, 0.85)
+
+[node name="_txtScore" type="Label" parent="_imgMilestone/_imgScoreBox"]
+anchor_left = 0.5155
+anchor_right = 0.5155
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -24
+offset_right = 24
+offset_top = -31.2919
+offset_bottom = 1.7081
+pivot_offset = Vector2(24.0, 16.5)
+text = "9999"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_1")
+mouse_filter = 2
+
+[node name="_imgAvatar" type="TextureRect" parent="_imgMilestone"]
+anchor_left = 0.2362
+anchor_right = 0.2362
+anchor_top = 0.4654
+anchor_bottom = 0.4654
+offset_left = -39.5
+offset_right = 39.5
+offset_top = -39.5
+offset_bottom = 39.5
+pivot_offset = Vector2(39.5, 39.5)
+texture = ExtResource("3090")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtUserName" type="Label" parent="_imgMilestone"]
+anchor_left = 0.46
+anchor_right = 0.46
+anchor_top = 0.2928
+anchor_bottom = 0.2928
+offset_left = -74.039
+offset_right = 74.039
+offset_top = -18
+offset_bottom = 18
+pivot_offset = Vector2(74.039, 18.0)
+metadata/ck_text = true
+metadata/ck_fit = "ellipsis"
+metadata/ck_custom_size = true
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_2")
+mouse_filter = 2
+metadata/user_data = "ellipsis,EmptyString"
+
+[node name="_txtUserTitle" type="Label" parent="_imgMilestone"]
+anchor_left = 0.46
+anchor_right = 0.46
+anchor_top = 0.6257
+anchor_bottom = 0.6257
+offset_left = -69.9351
+offset_right = 69.9351
+offset_top = -18
+offset_bottom = 18
+pivot_offset = Vector2(69.9351, 18.0)
+metadata/ck_text = true
+metadata/ck_fit = "ellipsis"
+metadata/ck_custom_size = true
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_3")
+mouse_filter = 2
+metadata/user_data = "ellipsis,EmptyString"
+
+[node name="_txtRank" type="Label" parent="_imgMilestone"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0.45
+anchor_bottom = 0.45
+offset_left = 26.4997
+offset_right = 61.4997
+offset_top = -25.5
+offset_bottom = 25.5
+pivot_offset = Vector2(17.5, 25.5)
+text = "10"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_4")
+mouse_filter = 2
+
+[node name="_imgRankBox" type="TextureRect" parent="_imgMilestone"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 9.9657
+offset_right = 27.9657
+offset_top = -10
+offset_bottom = 10
+pivot_offset = Vector2(9.0, 10.0)
+texture = ExtResource("3091")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="_nodeGift" type="Control" parent="_imgMilestone"]
+anchor_left = 0.5008
+anchor_right = 0.5008
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = 39.6659
+offset_bottom = 39.6659
+mouse_filter = 2
+visible = false

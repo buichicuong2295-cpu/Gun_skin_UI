@@ -1,7 +1,7 @@
 [gd_scene load_steps=7 format=3]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
-bg_color = Color(0.58824, 0.78431, 1, 0.4)
+bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_2"]
 font_size = 18
@@ -24,6 +24,8 @@ offset_right = 0
 
 offset_bottom = 0
 
+mouse_filter = 2
+
 [node name="_root" type="Panel" parent="."]
 anchor_left = 0
 anchor_right = 0
@@ -36,6 +38,7 @@ offset_bottom = 12.5
 pivot_offset = Vector2(195.0, 12.5)
 theme_override_styles/panel = SubResource("StyleBoxFlat_1")
 mouse_filter = 2
+metadata/user_data = "IgnoreFill"
 
 [node name="_txtFish" type="Label" parent="_root"]
 anchor_left = 0.01
@@ -48,12 +51,16 @@ offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(0.0, 12.5)
 text = "Cá thần tài"
+metadata/ck_text = true
+metadata/ck_fit = "ellipsis"
+metadata/ck_custom_size = true
 vertical_alignment = 1
 clip_text = true
 grow_horizontal = 1
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_2")
 mouse_filter = 2
+metadata/user_data = "ellipsis"
 
 [node name="_txtBulletPercent" type="Label" parent="_root"]
 anchor_left = 0.3857
@@ -66,6 +73,9 @@ offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(0.0, 12.5)
 text = "100k"
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 vertical_alignment = 1
 clip_text = true
 grow_horizontal = 1
@@ -73,6 +83,7 @@ grow_vertical = 2
 label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
 visible = false
+metadata/user_data = "fitSingleLine"
 
 [node name="_txtFishPercent" type="Label" parent="_root"]
 anchor_left = 0.4315
@@ -85,12 +96,16 @@ offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(0.0, 12.5)
 text = "32066"
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 vertical_alignment = 1
 clip_text = true
 grow_horizontal = 1
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_4")
 mouse_filter = 2
+metadata/user_data = "fitSingleLine"
 
 [node name="_txtBoost" type="Label" parent="_root"]
 anchor_left = 0.71
@@ -103,12 +118,16 @@ offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(0.0, 12.5)
 text = "240\n"
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 vertical_alignment = 1
 clip_text = true
 grow_horizontal = 1
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_5")
 mouse_filter = 2
+metadata/user_data = "fitSingleLine"
 
 [node name="_txtValue" type="Label" parent="_root"]
 anchor_left = 0.8663
@@ -121,9 +140,13 @@ offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(0.0, 12.5)
 text = "240\n"
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 vertical_alignment = 1
 clip_text = true
 grow_horizontal = 1
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_6")
 mouse_filter = 2
+metadata/user_data = "fitSingleLine"

@@ -65,13 +65,33 @@ func run() -> int:
 		data.getShop().getGearShopPacks().size(), " skin packs ", data.getShop().getSkinShopPacks().size())
 	_check("home tab", layer._getHomeTab() != null and layer._getHomeTab().visible)
 	await _shot("live_eb_1_home")
-	for t in [["shop", layer._btnTabShop], ["equipment", layer._btnTabEquipment], ["skin", layer._btnTabSkin],
-			["ranking", layer._btnTabRanking]]:
+	print("  ascension loop ", data.getAscensionLoop(), " map ", data.getAscensionMap(), " next milestone ",
+		data.getNextMilestoneMap(), " map rewards ", data.getMapRewards().size(), " offer ", mgr.getOffer() != null)
+	for t in [["shop", layer._btnTabShop], ["equipment", layer._btnTabEquipment], ["ranking", layer._btnTabRanking]]:
 		layer._onBtnTabPressed(t[1])
 		await get_tree().create_timer(2.0).timeout
 		var tab = layer._getLayoutTab(t[0])
 		_check(t[0] + " tab", tab != null and tab.visible)
 		await _shot("live_eb_%s" % t[0])
+	# the payment (forge) tab: the server's purchase packs + the SHOP_ENDLESS_BOSS channels (asked with the purchase info)
+	var payment := mgr.getPaymentData()
+	await _waitFor(func(): return payment.getShopData().getListChannelsData().size() > 0, 5.0)
+	layer.gotoPaymentTab()
+	await get_tree().create_timer(2.0).timeout
+	var payTab = layer.getPaymentTab()
+	print("  payment packs ", payment.getPurchasePacks().size(), " today ", payment.getTodayCnt(), "/",
+		payment.getLimitPerDay(), " channels ", payment.getShopData().getListChannelsData().size(), " currencies ",
+		payment.getCurrencyIds(), " bought ", payment.getPaidPackIdMap())
+	_check("payment tab", payTab != null and payTab.visible and payment.getPurchasePacks().size() > 0)
+	if payTab and not payment.getShopData().getListChannelsData().is_empty() and payment.getPaidPackIdMap().is_empty() \
+			and payment.hasRemainPaymentTimeToday():
+		_check("payment tab: pack buttons", payTab.getNodePay().getButtons().size() > 0 and payTab.getSelectedRollPack() != null)
+	await _shot("live_eb_payment")
+	# the skin tab is the Skin sub-tab of the equipment slot
+	layer.gotoSkinTab()
+	await get_tree().create_timer(2.0).timeout
+	_check("skin tab", layer.getSkinTab() != null and layer.getSkinTab().visible)
+	await _shot("live_eb_skin")
 	layer._onBtnTabPressed(layer._btnTabHome)
 	await get_tree().create_timer(1.0).timeout
 	# ── a play: start, move around for a while, leave

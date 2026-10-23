@@ -24,7 +24,6 @@ static func adoptFrom(placeholder: Control) -> GuildQuestTypeIcon:
 
 func _initUI() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	GuildQuestUi.applyTextures(self, "GuildQuestTypeIcon")
 
 
 func setData(quest: GuildQuestItemData) -> void:

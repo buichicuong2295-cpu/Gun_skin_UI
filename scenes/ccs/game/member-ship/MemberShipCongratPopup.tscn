@@ -1,11 +1,11 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=15 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/member_btn_pay.png.tres" id="1940"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/dynamic-update/background_congrat_member.png" id="2436"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/member-ship-0/member_card_1.png.tres" id="2437"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/member-ship-0/member_icon_1.png.tres" id="2438"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-0-vn/txt_member_ship_benefit.png.tres" id="2439"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/member_btn_pay.png.tres" id="1917"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/dynamic-update/background_congrat_member.png" id="2441"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/member-ship-0/member_card_1.png.tres" id="2442"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/member-ship-1/member_icon_1.png.tres" id="2443"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-2-vn/txt_member_ship_benefit.png.tres" id="2444"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
 font = ExtResource("9")
@@ -20,34 +20,36 @@ outline_size = 6
 outline_color = Color(0.24314, 0.22745, 0.60392, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
-texture = ExtResource("1940")
+texture = ExtResource("1917")
 texture_margin_left = 15.0
 texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
-texture = ExtResource("1940")
+texture = ExtResource("1917")
 texture_margin_left = 15.0
 texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5"]
-texture = ExtResource("1940")
+texture = ExtResource("1917")
 texture_margin_left = 15.0
 texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6"]
-texture = ExtResource("1940")
+texture = ExtResource("1917")
 texture_margin_left = 15.0
 texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
-[sub_resource type="LabelSettings" id="LabelSettings_7"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_8"]
 font = ExtResource("9")
 font_size = 40
 font_color = Color(0.30196, 0.56863, 0.26667, 1)
@@ -67,7 +69,7 @@ offset_right = 319.5
 offset_top = -476
 offset_bottom = 476
 pivot_offset = Vector2(319.5, 476.0)
-texture = ExtResource("2436")
+texture = ExtResource("2441")
 expand_mode = 1
 mouse_filter = 2
 
@@ -99,7 +101,7 @@ offset_right = 80.5
 offset_top = -104
 offset_bottom = 104
 pivot_offset = Vector2(80.5, 104.0)
-texture = ExtResource("2437")
+texture = ExtResource("2442")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.95, 0.95)
@@ -114,7 +116,7 @@ offset_right = 43
 offset_top = -52.5
 offset_bottom = 52.5
 pivot_offset = Vector2(43.0, 52.5)
-texture = ExtResource("2438")
+texture = ExtResource("2443")
 expand_mode = 1
 mouse_filter = 2
 
@@ -139,6 +141,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_2")
 mouse_filter = 2
+metadata/user_data = "NoOutline"
 
 [node name="_btnOk" type="Button" parent="_imgPopup"]
 anchor_left = 0.5
@@ -154,6 +157,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_3")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_4")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_5")
 theme_override_styles/hover = SubResource("StyleBoxTexture_6")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_7")
 mouse_filter = 0
 
 [node name="_txtOk" type="Label" parent="_imgPopup/_btnOk"]
@@ -171,7 +175,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_7")
+label_settings = SubResource("LabelSettings_8")
 mouse_filter = 2
 
 [node name="_imgBenefit" type="TextureRect" parent="_imgPopup"]
@@ -184,7 +188,7 @@ offset_right = 96
 offset_top = -607.822
 offset_bottom = -563.822
 pivot_offset = Vector2(96.0, 22.0)
-texture = ExtResource("2439")
+texture = ExtResource("2444")
 expand_mode = 1
 mouse_filter = 2
 

@@ -1,7 +1,9 @@
 ## OfferIcon — src/offer/view/root/OfferIcon.js + OfferIconBase001.js and the icon themes (OfferIcon001..008,
-## ZaloPay, Spine 001/002, Premium): the offer picture (glow behind), its countdown; tap = the offer popup.
+## ZLP (OfferIconZLP.js, was OfferIconZaloPay.js), Spine 001/002, Premium): the offer picture (glow behind), its countdown; tap = the offer popup.
 ## Zero-size node, origin = the icon centre (the ccs root). Hidden when the offer runs out (delegate.onIconHide).
-## TODO(GĐ3): the coupon badge (offer coupons), the payment channel / churn icon themes (default picture for now).
+## The running magic wand's badge (OfferCouponBadge, +N%) sits on its top right (refreshCoupon); the icon is listed in
+## OfferManager while in the tree (the coupon trails fly to it).
+## TODO(GĐ3): the payment channel / churn icon themes (default picture for now).
 class_name OfferIcon
 extends BaseNode
 
@@ -17,7 +19,7 @@ const THEMES := {
 	8: ["offer_icon_008.png", Vector2(0.34, 0.44), 0.75, ""],
 	10: ["offer_icon_009.png", Vector2(0.56, 0.43), 0.75, Res.spine_icon_onboard_atlas],
 	11: ["offer_icon_009.png", Vector2(0.56, 0.43), 0.75, Res.spine_icon_schedule_atlas],
-	12: ["icon_ZaloPay.png", Vector2(0.56, 0.43), 0.75, ""],
+	12: ["offer_icon_zlp.png", Vector2(0.56, 0.43), 0.75, ""],  # OfferZLPIcon
 	19: ["offer_premium_1.png", Vector2(0.56, 0.43), 0.7, ""],
 	20: ["offer_premium_2.png", Vector2(0.56, 0.43), 0.7, ""],
 	21: ["offer_premium_3.png", Vector2(0.56, 0.43), 0.7, ""],
@@ -36,6 +38,7 @@ var _btnOffer: TextureButton
 var _txtTime: Label
 var _spine: SpineSprite = null
 var _tick := 0.0
+var _couponBadge: OfferCouponBadge = null
 
 
 ## OfferIcon.create(theme)
@@ -91,6 +94,15 @@ func _ready() -> void:
 	show_()
 
 
+func _enter_tree() -> void:
+	OfferManager.getInstance().addOfferIcon(self)
+	refreshCoupon()
+
+
+func _exit_tree() -> void:
+	OfferManager.getInstance().removeOfferIcon(self)
+
+
 func _process(dt: float) -> void:
 	_tick += dt
 	if _tick >= 0.5:
@@ -109,6 +121,7 @@ func updateRemainTime() -> void:
 	else:
 		_txtTime.text = TimeUtil.formatCountdownTime(remain)
 		TextUtils.fitTextWidth(_txtTime, 80)
+		_checkCouponIconRemainTime()
 
 
 func _onClicked() -> void:
@@ -141,6 +154,53 @@ func setOfferLayerParent(p: Node) -> void:
 
 func setInfo(offer: Offer) -> void:
 	_offer = offer
+
+
+# ──────────────────────── Offer coupon badge ────────────────────────
+
+## the badge of the coupon that runs out first (removed without one); true when the icon has a badge now
+func refreshCoupon() -> bool:
+	var coupon := OfferManager.getInstance().getNextExpiringCoupon()
+	if coupon == null:
+		removeCouponBadge()
+		return false
+	if not is_instance_valid(_couponBadge):
+		_couponBadge = OfferCouponBadge.create()
+		CCZOrder.addChild(self, _couponBadge, 100)
+		adjustCouponBadge()
+	_couponBadge.setCoupon(coupon)
+	return true
+
+
+func getCouponBadge() -> OfferCouponBadge:
+	return _couponBadge if is_instance_valid(_couponBadge) else null
+
+
+func _checkCouponIconRemainTime() -> void:
+	if is_instance_valid(_couponBadge) and _couponBadge.isExpired():
+		refreshCoupon()
+
+
+func removeCouponBadge() -> void:
+	if is_instance_valid(_couponBadge):
+		_couponBadge.queue_free()
+	_couponBadge = null
+
+
+## setScale(0.8), setPosition(26, 18) (Cocos, y up from the icon centre)
+func adjustCouponBadge() -> void:
+	_couponBadge.scale = Vector2.ONE * 0.8
+	_couponBadge.position = Vector2(26, -18)
+
+
+## OfferManager.refreshOfferIconCoupon: scaleTo(0.2, 1.15), scaleTo(0.1, 1)
+func popCoupon() -> void:
+	if _isHiding:
+		return
+	var base := Vector2.ONE * _baseScale()
+	var t := create_tween()
+	t.tween_property(self, "scale", base * 1.15, 0.2)
+	t.tween_property(self, "scale", base, 0.1)
 
 
 ## show: pops in (meow actionMaker.showPopup)

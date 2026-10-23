@@ -16,7 +16,6 @@ var _pressCallback: Callable = Callable()
 static func create() -> GuildWeeklyMemberContributeMilestone:
 	var m := GuildWeeklyMemberContributeMilestone.new()
 	m.syncAllChild(Ccs.GuildWeeklyMemberContributeMilestone)
-	GuildLobbyUtils.applyTextures(m, "GuildWeeklyMemberContributeMilestone")
 	m._init_()
 	GuildLobbyUtils.setContainer(m, m.ui("_pnl"))
 	return m

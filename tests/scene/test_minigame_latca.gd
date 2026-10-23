@@ -77,6 +77,7 @@ func run() -> int:
 		b.put_32(77); _str(b, "Bob"); _str(b, ""); b.put_16(0); b.put_double(0); b.put_32(9); b.put_8(1))
 	_check("scene opened", await _waitFor(func(): return is_instance_valid(LatCaScene.instance), 3.0))
 	var scene: LatCaScene = LatCaScene.instance
+	_check("rating badge: the loose particular/rating.png", (scene.ui("imgRating") as TextureRect).texture == ResMgr.getTexture(Res.rating_png))
 	await _wait(0.5)
 	var data := LatCaModule.getInstance().getData()
 	_check("bet buttons", (scene.guiLatCaUser._label(0) as Label).text == "10K" and data.indexActiveBetButton == 1)

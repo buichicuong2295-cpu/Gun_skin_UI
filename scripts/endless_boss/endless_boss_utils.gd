@@ -5,9 +5,10 @@ class_name EndlessBossUtils
 extends RefCounted
 
 const EXPECTED_DT := 1.0 / 30
-const PLAY_SCALE := 0.6
-const USE_DEBUG_CIRCLES := false
-const USE_DEBUG_PATH := false
+## static vars: the dev tool (EndlessBossHomeCheat) changes them at run time, like the JS
+static var PLAY_SCALE := 0.6
+static var USE_DEBUG_CIRCLES := false
+static var USE_DEBUG_PATH := false
 const ICON_TITLE := ["trophy_bronze.png", "trophy_silver.png", "trophy_gold.png", "trophy_plantium.png",
 	"trophy_diamond.png", "trophy_master.png"]
 const CURRENCIES := [ItemConstants.ITEM_ID.ENDLESS_BOSS_PEARL, ItemConstants.ITEM_ID.ENDLESS_BOSS_ENERGY,
@@ -172,7 +173,9 @@ static func sortBuffs(buffs) -> void:
 
 static func getStrStatValue(type: int, value: float, isPlus: bool) -> String:
 	var percentValue := snappedf(value * 100, 0.01)
-	var strValue := MeowUtils.formatNumber(value, 13, true)
+	# number stats (Attack, HP...) of the Option B gears can be .5 (e.g. +2.5 Attack / level); the fight rounds them
+	# (Math.round, Buffs.getBuffValueInt) so the display rounds too
+	var strValue := MeowUtils.formatNumber(floorf(value + 0.5), 13, true)
 	var strPercentValue := MeowUtils.formatNumber(percentValue, 13, true)
 	var B := ProtoEnum.endless_boss.BuffType
 	var s := ""
@@ -425,3 +428,10 @@ static func removeFromItemSet(itemSet: ItemSet, itemId: int) -> void:
 		ItemConstants.CATEGORY.HUD: itemSet.setHUD(null)
 		ItemConstants.CATEGORY.TRAIL: itemSet.setTrail(null)
 		ItemConstants.CATEGORY.SHIELD: itemSet.setShield(null)
+
+
+## the shared "Màn X": "{loop}-{map}" (2 digits each) inside the ascension, else the scenario id
+static func formatDisplayScenario(scenarioID: int, ascensionLoop: int, ascensionMap: int) -> String:
+	if ascensionLoop > 0:
+		return str(ascensionLoop).pad_zeros(2) + "-" + str(ascensionMap).pad_zeros(2)
+	return str(scenarioID)

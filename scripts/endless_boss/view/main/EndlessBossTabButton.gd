@@ -1,6 +1,7 @@
 ## EndlessBossTabButton — ported from src/game/endless-boss/view/main/EndlessBossTabButton.js (+ ck.TabSelectorItem,
 ## EndlessBossTabButtonData.js as the inner class Data) A bottom navigation button: icon, name, selected background,
-## red dot, the bouncing "upgrade" arrow.
+## red dot, the bouncing "upgrade" arrow; the payment tab shows the forge icon (EndlessBossPaymentIcon) instead of
+## its image in _nodeCustomIcon.
 class_name EndlessBossTabButton
 extends BaseNode
 
@@ -9,6 +10,7 @@ var _id := -1
 var _pressCallback: Callable = Callable()
 var _txtName: Control = null
 var _imgUpgradeOriginPos = null
+var _layer = null  # EndlessBossLayer
 
 
 static func adoptFrom(placeholder: Control) -> EndlessBossTabButton:
@@ -68,12 +70,17 @@ func setSelected(isSelected: bool) -> void:
 	if isSelected and hasUi("_imgRedDot"):
 		(ui("_imgRedDot") as Control).visible = false
 	var icon: Control = ui("_imgIcon")
+	var customIcon: Control = ui("_nodeCustomIcon") if hasUi("_nodeCustomIcon") else null
 	if isSelected:
 		UIUtils.setPositionByPercent(icon, 0.5, 0.6)
+		if customIcon:
+			UIUtils.setPositionByPercent(customIcon, 0.5, 0.6)
 		setImgUpgradeVisible(false)
 		_outline(Color("#1F48C4"))
 	else:
 		UIUtils.setPositionByPercent(icon, 0.5, 0.5)
+		if customIcon:
+			UIUtils.setPositionByPercent(customIcon, 0.5, 0.5)
 		_outline(Color.BLACK)
 
 
@@ -93,6 +100,29 @@ func setImgUpgradeVisible(v: bool) -> void:
 	img.visible = v
 	if v:
 		EndlessBossUi.moveUpDownForever(img, 1.0, 5)
+
+
+## the payment tab: the forge icon in _nodeCustomIcon (centred on it), the tab image hidden
+func enablePaymentIcon() -> void:
+	var paymentIcon := EndlessBossPaymentIcon.create(0.6)
+	paymentIcon.setLayer(_layer)
+	var node: Control = ui("_nodeCustomIcon")
+	node.add_child(paymentIcon)
+	paymentIcon.position = -paymentIcon.size * 0.5
+	(ui("_imgIcon") as Control).visible = false
+
+
+func getPaymentIcon() -> EndlessBossPaymentIcon:
+	if not hasUi("_nodeCustomIcon"):
+		return null
+	for c in (ui("_nodeCustomIcon") as Node).get_children():
+		if c is EndlessBossPaymentIcon:
+			return c
+	return null
+
+
+func setLayer(layer) -> void:
+	_layer = layer
 
 
 ## EndlessBossTabButtonData (ck.TabSelectorItemData): id, name, icon, the tab it opens ("shop", "home"...)

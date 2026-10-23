@@ -24,8 +24,7 @@ func _init() -> void:
 func setBenefitID(id: int) -> void:
 	var text := ""
 	var data := MemberShipData.getInstance()
-	var currentLevel := data.getCurrentLevel()
-	var boxFile := "frame_member_ship_profile_1.png" if currentLevel <= 0 else "frame_member_ship_profile_%d.png" % currentLevel
+	var boxFile := MemberShipUtils.getProfileFrameFile(data.getCurrentMemberId())
 	var box := ui("_imgBox") as Control
 	UIUtils.loadTexture(box, boxFile)
 	var txtBenefit := ui("_txtBenefit") as Label

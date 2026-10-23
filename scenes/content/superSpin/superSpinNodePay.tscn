@@ -1,13 +1,17 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=3 format=3]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2"]
 
 [node name="Node" type="Control"]
 
 offset_right = 0
 
 offset_bottom = 0
+
+mouse_filter = 2
 
 [node name="_imgShadow" type="TextureRect" parent="."]
 anchor_left = 0
@@ -57,6 +61,11 @@ offset_right = 244.344
 offset_top = -40.1829
 offset_bottom = 36.8171
 pivot_offset = Vector2(27.0, 38.5)
+theme_override_styles/normal = SubResource("StyleBoxEmpty_2")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_2")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_2")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_2")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_2")
 mouse_filter = 0
 scale = Vector2(-1, 1)
 
@@ -70,4 +79,9 @@ offset_right = -190.616
 offset_top = -41.3114
 offset_bottom = 35.6886
 pivot_offset = Vector2(27.0, 38.5)
+theme_override_styles/normal = SubResource("StyleBoxEmpty_2")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_2")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_2")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_2")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_2")
 mouse_filter = 0

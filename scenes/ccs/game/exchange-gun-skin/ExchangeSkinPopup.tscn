@@ -1,12 +1,12 @@
-[gd_scene load_steps=15 format=3]
+[gd_scene load_steps=16 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_green_1.png.tres" id="241"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/exchange-gun-skin/exchange_skin_popup.png.tres" id="1785"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/exchange-gun-skin/exchange_skin_title_board.png.tres" id="1786"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-0-vn/exchange_skin_title.png.tres" id="1787"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/exchange-gun-skin/exchange_skin_reward_board.png.tres" id="1788"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/exchange-gun-skin/exchange_skin_line.png.tres" id="1789"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_green_1.png.tres" id="242"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/exchange-gun-skin/exchange_skin_popup.png.tres" id="1759"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/exchange-gun-skin/exchange_skin_title_board.png.tres" id="1760"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-0-vn/exchange_skin_title.png.tres" id="1761"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/exchange-gun-skin/exchange_skin_reward_board.png.tres" id="1762"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/exchange-gun-skin/exchange_skin_line.png.tres" id="1763"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
 font = ExtResource("9")
@@ -23,18 +23,36 @@ outline_size = 6
 outline_color = Color(0.5451, 0.16863, 0.90196, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
-texture = ExtResource("241")
+texture = ExtResource("242")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
-texture = ExtResource("241")
+texture = ExtResource("242")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5"]
-texture = ExtResource("241")
+texture = ExtResource("242")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6"]
-texture = ExtResource("241")
+texture = ExtResource("242")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
-[sub_resource type="LabelSettings" id="LabelSettings_7"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_8"]
 font = ExtResource("9")
 font_size = 30
 outline_size = 6
@@ -55,7 +73,7 @@ offset_right = 320
 offset_top = -504
 offset_bottom = 504
 pivot_offset = Vector2(320.0, 504.0)
-texture = ExtResource("1785")
+texture = ExtResource("1759")
 expand_mode = 1
 mouse_filter = 2
 
@@ -69,7 +87,7 @@ offset_right = 235
 offset_top = -114
 offset_bottom = 114
 pivot_offset = Vector2(235.0, 114.0)
-texture = ExtResource("1786")
+texture = ExtResource("1760")
 expand_mode = 1
 mouse_filter = 2
 
@@ -83,7 +101,7 @@ offset_right = 532.543
 offset_top = -269.856
 offset_bottom = 78.1439
 pivot_offset = Vector2(258.5, 174.0)
-texture = ExtResource("1787")
+texture = ExtResource("1761")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.5, 0.5)
@@ -111,6 +129,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_1")
 mouse_filter = 2
+metadata/user_data = "localize"
 
 [node name="_scrollView" type="ScrollContainer" parent="_imgPopup"]
 anchor_left = 0.5
@@ -137,7 +156,7 @@ offset_right = 192.5
 offset_top = -35
 offset_bottom = 35
 pivot_offset = Vector2(192.5, 35.0)
-texture = ExtResource("1788")
+texture = ExtResource("1762")
 expand_mode = 1
 mouse_filter = 2
 
@@ -159,6 +178,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_2")
 mouse_filter = 2
+metadata/user_data = "localize "
 
 [node name="_imgLine" type="TextureRect" parent="_imgPopup"]
 anchor_left = 0.5
@@ -170,7 +190,7 @@ offset_right = 209
 offset_top = -17.5
 offset_bottom = 17.5
 pivot_offset = Vector2(209.0, 17.5)
-texture = ExtResource("1789")
+texture = ExtResource("1763")
 expand_mode = 1
 mouse_filter = 2
 
@@ -188,6 +208,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_3")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_4")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_5")
 theme_override_styles/hover = SubResource("StyleBoxTexture_6")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_7")
 mouse_filter = 0
 
 [node name="_txtClaim" type="Label" parent="_imgPopup/_btnClaim"]
@@ -206,5 +227,6 @@ horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_7")
+label_settings = SubResource("LabelSettings_8")
 mouse_filter = 2
+metadata/user_data = "localize"

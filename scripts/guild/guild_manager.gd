@@ -343,6 +343,10 @@ func showPopupLeaveGuildSuccessfully() -> void:
 
 ## "joined": OK opens the guild (in the lobby); the quick join callback runs when it hides
 func onJoinSuccess() -> void:
+	var parent := _runningScene()
+	if parent == null or parent.get_node_or_null("PopupJoinGuildSuccessfully"):
+		return
+	EventBus.dispatchCustomEvent(CustomEvent.HIDE_RANKING_COMMON_POPUP)
 	var popup := _informWithEmo("PopupJoinGuildSuccessfully", "emo_8.png", Localization.text("txt_join_guild_successfully"))
 	if popup == null:
 		return
@@ -672,7 +676,7 @@ func onQuestClaimResponse(response: Dictionary) -> void:
 	if coupon != null:
 		LobbyModule.getInstance().sendUpdateInventory()
 		_questData.decreaseRemainAvailableOfferCoupon()
-		# TODO(GĐ4): OfferManager.onReceiveOfferCoupon (offer coupons not ported) when the popup hides
+		# OfferManager.onReceiveOfferCoupon when the popup hides
 		var om := OfferManager.getInstance()
 		if popup and om.has_method(&"onReceiveOfferCoupon"):
 			popup.setHideCallback(func(): om.call(&"onReceiveOfferCoupon", int(coupon.get("itemId", 0)), float(coupon.get("amount", 0))))

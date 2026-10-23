@@ -1,0 +1,156 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/freemode/ui/FreeItemTrialItemNode.tscn" id="1944"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/freemode/free_item_trial_option_normal.png.tres" id="1954"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/freemode/free_item_trial_tag_gun.png.tres" id="1955"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/super_mode/Gun_Buff_0_0.png.tres" id="1956"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/gun-n-bullet/new_gun_10.png.tres" id="1957"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/ui_btn_check.png.tres" id="1958"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3"]
+font = ExtResource("9")
+font_size = 25
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+mouse_filter = 2
+
+[node name="_root" type="Panel" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -105
+offset_right = 105
+offset_top = -107
+offset_bottom = 107
+pivot_offset = Vector2(105.0, 107.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 2
+
+[node name="_imgBackground" type="TextureRect" parent="_root"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -105
+offset_right = 105
+offset_top = -107
+offset_bottom = 107
+pivot_offset = Vector2(105.0, 107.0)
+texture = ExtResource("1954")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgGunTag" type="TextureRect" parent="_root/_imgBackground"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 7.5
+offset_right = 202.5
+offset_top = -233
+offset_bottom = -163
+pivot_offset = Vector2(97.5, 35.0)
+texture = ExtResource("1955")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_layoutGun" type="Panel" parent="_root/_imgBackground"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 28
+offset_right = 178
+offset_top = -263
+offset_bottom = -113
+pivot_offset = Vector2(0.0, 75.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_2")
+mouse_filter = 2
+scale = Vector2(0.4, 0.4)
+rotation = -0.6981317
+
+[node name="_imgGunAura" type="TextureRect" parent="_root/_imgBackground/_layoutGun"]
+anchor_left = -0.35
+anchor_right = -0.35
+anchor_top = 0.52
+anchor_bottom = 0.52
+offset_left = 0
+offset_right = 360
+offset_top = -104.5
+offset_bottom = 104.5
+pivot_offset = Vector2(0.0, 104.5)
+texture = ExtResource("1956")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.7, 0.7)
+
+[node name="_imgGun" type="TextureRect" parent="_root/_imgBackground/_layoutGun"]
+anchor_left = 0.3
+anchor_right = 0.3
+anchor_top = 0.52
+anchor_bottom = 0.52
+offset_left = -62
+offset_right = 62
+offset_top = -61
+offset_bottom = 61
+pivot_offset = Vector2(62.0, 61.0)
+texture = ExtResource("1957")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtGun" type="Label" parent="_root/_imgBackground"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 92.5
+offset_right = 181.5
+offset_top = -217.5
+offset_bottom = -182.5
+pivot_offset = Vector2(44.5, 17.5)
+text = "Súng 1K"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_3")
+mouse_filter = 2
+metadata/user_data = "fitTextWidth:117"
+
+[node name="_itemInfo" parent="_root/_imgBackground" instance=ExtResource("1944")]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 105
+offset_right = 105
+offset_top = -107
+offset_bottom = -107
+mouse_filter = 2
+
+[node name="_imgCheck" type="TextureRect" parent="_root/_imgBackground"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 165
+offset_right = 225
+offset_top = -43.5
+offset_bottom = 19.5
+pivot_offset = Vector2(30.0, 31.5)
+texture = ExtResource("1958")
+expand_mode = 1
+mouse_filter = 2

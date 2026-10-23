@@ -49,5 +49,5 @@ func _process(delta: float) -> void:
 
 func _input(event: InputEvent) -> void:
 	if (event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F3) \
-		or (event is InputEventScreenTouch and event.pressed and event.index == 2):
+		or (GameUtils.isRealTouch(event) and event.pressed and event.index == 2):
 		visible = not visible

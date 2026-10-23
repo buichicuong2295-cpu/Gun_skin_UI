@@ -1,6 +1,7 @@
-## Shop offline: SHOP_INFO (gold shop: ZaloPay default, ATM with a gift, Zing card, SMS with carrier masks, VietQR,
+## Shop offline: SHOP_INFO (gold shop: ZLP default, ATM with a gift, Zing card, SMS with carrier masks, VietQR,
 ## Google IAP dropped) -> ShopModuleData; the shop screen (tabs, packs, gold / gems); the Zing tab (card form);
-## an SMS pack -> the carrier popup (unsupported carriers dimmed); ZaloPay promotion -> the discounted price;
+## an SMS pack -> the carrier popup (unsupported carriers dimmed); ZLP promotion -> the discounted price;
+## the Offer 1st min gift pack (gift hint with the price);
 ## SHOP_BUY_INFO -> my gold / gems, "payment successful", the shop closes.
 ## Run: godot --path . res://tests/runner.tscn -- res://tests/scene/test_shop.gd [shot_dir]
 extends Node
@@ -73,11 +74,11 @@ func run() -> int:
 	var prices := [20000.0, 50000.0, 100000.0, 200000.0, 500000.0, 1000000.0]
 	var p := _pk(PacketId.SHOP_INFO)
 	p.putByte(ST.SHOP_GOLD)
-	p.putByte(CH.ZALOPAY)
+	p.putByte(CH.ZLP)
 	p.putByte(6)
-	for ch in [CH.ZALOPAY, CH.ATM, CH.ZING, CH.SMS, CH.BANK_TRANSFER]:
+	for ch in [CH.ZLP, CH.ATM, CH.ZING, CH.SMS, CH.BANK_TRANSFER]:
 		p.putByte(ch)
-		p.putInt(10 if ch == CH.ZALOPAY else 0)  # bonus %
+		p.putInt(10 if ch == CH.ZLP else 0)  # bonus %
 		_putLocalPacks(p, prices if ch != CH.SMS else [20000.0, 50000.0], ShopConstant.SHOP_MASK_VIETTEL | ShopConstant.SHOP_MASK_MOBIPHONE if ch == CH.SMS else 7, ch == CH.ATM)
 	p.putByte(CH.IAP_GOOGLE)
 	p.putInt(0)
@@ -96,13 +97,37 @@ func run() -> int:
 	sm.cmdSendShopInfo(ST.SHOP_GOLD, func(): gotInfo[0] = true)
 	_check("shop info handled", sm.onGameMessage(PacketId.SHOP_INFO, p.getData()) and gotInfo[0])
 	var d := ShopModuleData.getInstance()
-	_check("5 channels (IAP dropped), default ZaloPay", d.getListChannelsData().size() == 5 and d.getDefaultChannel() == CH.ZALOPAY)
+	_check("5 channels (IAP dropped), default ZaloPay", d.getListChannelsData().size() == 5 and d.getDefaultChannel() == CH.ZLP)
 	_check("ATM gift + token rate", d.getChannelInfo(CH.ATM).haveGift() and is_equal_approx(d.getTokenRate(CH.ATM), 1.5))
 	_check("min pack >= 60000 = 100000", sm.getMinPackForPrice(ST.SHOP_GOLD, 60000).price == 100000.0)
+	# the Offer 1st min price: the cheapest pack with gifts only when a cheaper one has none
+	var ci := PaymentChannelInfo.new()
+	for pr in [20000.0, 50000.0, 100000.0]:
+		var pp := PaymentPackageInfo.new()
+		pp.price = pr
+		if pr >= 50000.0:
+			var g := ShopModuleData.Gift.new()
+			g.itemId = ItemConstants.ITEM_ID.FREEZE
+			g.amount = 2
+			pp.addGift(g)
+		ci.addPack(pp)
+	ci.initChannelGifts()
+	_check("restricted min gift pack = 50k", ci.getRestrictedMinGiftPack() != null and ci.getRestrictedMinGiftPack().price == 50000.0)
+	_check("min price gift pack = 50k", ci.getMinPriceGiftPack() != null and ci.getMinPriceGiftPack().price == 50000.0)
+	_check("ATM: every pack has gifts -> no min gift pack", d.getChannelInfo(CH.ATM).getRestrictedMinGiftPack() == null)
+	_check("ZLP channel logo / sale icons (renamed frames)", ShopConstant.channelToLogo(CH.ZLP) == "icon_ZLP.png" 		and ResMgr.getFrame("icon_ZLP.png") != null and ResMgr.getFrame("zlp_sale_90.png") != null 		and ResMgr.getFrame(ShopConstant.channelToLogo(CH.ATM)) != null and ResMgr.getFrame(ShopConstant.channelToLogo(CH.SMS)) != null)
+	var hintPanel := GuiShopTab.PannelGifts.create(ci.getListGifts(), ci.getRestrictedMinGiftPack())
+	scene.add_child(hintPanel)
+	hintPanel.position = Vector2(320, 300)
+	await get_tree().process_frame
+	var hintText := (hintPanel.ui("labelHint") as Label).text
+	_check("gift hint with the min price", hintText.contains(MeowUtils.formatNumber(50000, 10, true)) 		and hintText != Localization.text("shop_gift_hint").to_upper())
+	await _shot("shop_gift_hint_min_price")
+	hintPanel.queue_free()
 	var view := sm.showShop(0, 0, ST.SHOP_GOLD)
 	await get_tree().create_timer(0.8).timeout
-	_check("shop screen: 5 tabs, ZaloPay active", view != null and view.getListTabs().size() == 5 and view.getActiveChannel() == CH.ZALOPAY)
-	var zlpTab := view.getTabByChannel(CH.ZALOPAY)
+	_check("shop screen: 5 tabs, ZaloPay active", view != null and view.getListTabs().size() == 5 and view.getActiveChannel() == CH.ZLP)
+	var zlpTab := view.getTabByChannel(CH.ZLP)
 	_check("ZaloPay tab: 6 packs", zlpTab.getListPacks().size() == 6)
 	_check("gold shown", (view.ui("labelGold") as Label).text == MeowUtils.formatNumber(1000, 9, true))
 	await _shot("shop_zalopay")
@@ -128,7 +153,7 @@ func run() -> int:
 		await get_tree().create_timer(0.4).timeout
 	# ZaloPay promotion: 50000 -> 25000 off (first pay)
 	SystemModule.GAME_FUNCTION["USE_EVENT_ZALOPAY"] = true
-	var promo := _pk(PacketId.ZALOPAY_PROMOTION)
+	var promo := _pk(PacketId.ZLP_PROMOTION)
 	promo.putInt(1)
 	promo.putInt(50000)
 	promo.putInt(25000)
@@ -136,11 +161,11 @@ func run() -> int:
 	promo.putInt(0)
 	promo.putInt(0)
 	promo.putInt(int(TimeUtil.now()) + 3600)
-	sm.onGameMessage(PacketId.ZALOPAY_PROMOTION, promo.getData())
-	view.activeChannel(CH.ZALOPAY)
+	sm.onGameMessage(PacketId.ZLP_PROMOTION, promo.getData())
+	view.activeChannel(CH.ZLP)
 	await get_tree().create_timer(0.4).timeout
 	var p50: GuiShopPack = null
-	for pk in view.getTabByChannel(CH.ZALOPAY).getListPacks():
+	for pk in view.getTabByChannel(CH.ZLP).getListPacks():
 		if pk.price == 50000.0:
 			p50 = pk
 	_check("ZaloPay discount on 50k", p50 != null and p50.labelPrice.text.begins_with(MeowUtils.formatNumber(25000, 10, true)))
@@ -148,7 +173,7 @@ func run() -> int:
 	await _shot("shop_zalopay_promo")
 	# the purchase
 	var buy := _pk(PacketId.SHOP_BUY_INFO)
-	buy.putShort(CH.ZALOPAY)
+	buy.putShort(CH.ZLP)
 	buy.putInt(50000)
 	buy.putDouble(6000000)
 	buy.putInt(5000000)

@@ -1,9 +1,12 @@
-[gd_scene load_steps=15 format=3]
+[gd_scene load_steps=19 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_close.png.tres" id="107"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/popup_02.png" id="2042"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/guild_contribute_point.png.tres" id="2044"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/popup_02.png" id="1941"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-contribute/btn_green.png.tres" id="1997"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-shop/noc_cay_cuoc.png.tres" id="2038"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/guild_contribute_point.png.tres" id="2039"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-quest/icon_Quest.png.tres" id="2040"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -59,6 +62,8 @@ texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_11"]
+
 [node name="Layer" type="Control"]
 offset_right = 640
 offset_bottom = 1136
@@ -87,7 +92,7 @@ offset_right = 576.5
 offset_top = -278
 offset_bottom = 278
 pivot_offset = Vector2(292.5, 278.0)
-texture = ExtResource("2042")
+texture = ExtResource("1941")
 patch_margin_left = 58
 patch_margin_right = 58
 patch_margin_top = 75
@@ -106,6 +111,9 @@ offset_bottom = 60.7011
 pivot_offset = Vector2(211.17675, 60.70115)
 text = "txt_out_of_contribute_points"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "multiple"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -114,6 +122,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_2")
 mouse_filter = 2
+metadata/user_data = "localize2,fitMultipleLine"
 
 [node name="_iconNoc" type="TextureRect" parent="_layoutRoot"]
 anchor_left = 0.5
@@ -125,6 +134,7 @@ offset_right = 117.5
 offset_top = -407.58
 offset_bottom = -209.58
 pivot_offset = Vector2(117.5, 99.0)
+texture = ExtResource("2038")
 expand_mode = 1
 mouse_filter = 2
 
@@ -151,11 +161,11 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(100.0, 45.0)
+texture = ExtResource("1997")
 patch_margin_left = 20
 patch_margin_right = 20
 patch_margin_top = 21
 patch_margin_bottom = 45
-self_modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
 
 [node name="_imgContributeIcon" type="NinePatchRect" parent="_layoutRoot/_btnGoToContribute"]
@@ -168,7 +178,7 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(50.0, 47.7225)
-texture = ExtResource("2044")
+texture = ExtResource("2039")
 patch_margin_left = 20
 patch_margin_right = 20
 patch_margin_top = 21
@@ -188,12 +198,15 @@ offset_bottom = 19.5
 pivot_offset = Vector2(57.0, 19.5)
 text = "txt_contribute"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "width:130"
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_4")
 mouse_filter = 2
+metadata/user_data = "localize2,fitTextWidth:130"
 
 [node name="_btnGoToQuest" type="Panel" parent="_layoutRoot"]
 anchor_left = 0.7
@@ -218,11 +231,11 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(100.0, 45.0)
+texture = ExtResource("1997")
 patch_margin_left = 20
 patch_margin_right = 20
 patch_margin_top = 21
 patch_margin_bottom = 45
-self_modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
 
 [node name="_imgQuestIcon" type="NinePatchRect" parent="_layoutRoot/_btnGoToQuest"]
@@ -235,11 +248,11 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(45.5, 45.4995)
+texture = ExtResource("2040")
 patch_margin_left = 20
 patch_margin_right = 20
 patch_margin_top = 21
 patch_margin_bottom = 45
-self_modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
 scale = Vector2(0.5, 0.5)
 
@@ -255,12 +268,15 @@ offset_bottom = 19.5
 pivot_offset = Vector2(55.0, 19.5)
 text = "quest_title"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "width:130"
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_6")
 mouse_filter = 2
+metadata/user_data = "localize,fitTextWidth:130"
 
 [node name="_btnClose" type="Button" parent="_layoutRoot"]
 anchor_left = 0.9541
@@ -276,5 +292,6 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_7")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_8")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_9")
 theme_override_styles/hover = SubResource("StyleBoxTexture_10")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_11")
 mouse_filter = 0
 scale = Vector2(0.9, 0.9)

@@ -77,6 +77,10 @@ func setPos(p: Vector2) -> void:
 
 ## p in Godot coords of the parent; the quadrant is taken on the window
 func updateTypeByPosition(_p: Vector2) -> void:
+	if not is_inside_tree():  # placed while its popup is built (Cocos convertToWorldSpace works off the scene)
+		if not tree_entered.is_connected(_updateTypeOnEnter):
+			tree_entered.connect(_updateTypeOnEnter, CONNECT_ONE_SHOT)
+		return
 	var g := get_global_transform_with_canvas().origin
 	var win := get_viewport_rect().size
 	var left := g.x <= win.x * 0.5
@@ -89,6 +93,10 @@ func updateTypeByPosition(_p: Vector2) -> void:
 		setType(TYPE_BOT_RIGHT)
 	else:
 		setType(TYPE_BOT_LEFT)
+
+
+func _updateTypeOnEnter() -> void:
+	updateTypeByPosition.call_deferred(position)  # once the popup is laid out on screen
 
 
 func setType(ty: int) -> void:

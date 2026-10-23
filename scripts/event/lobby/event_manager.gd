@@ -39,7 +39,10 @@ func setMenuType(menu, type: int) -> void:
 func getEventInfo(eventId: int):
 	var eventData := getEventDataById(eventId)
 	if eventData and eventData.isAvailable():
-		return {"id": eventId, "time": eventData.getTimeLeft(), "reddot": eventData.hasReddot()}
+		var time = eventData.getTimeLeft()
+		if eventId == EID.EVENT_36 and eventData.has_method("isRanking") and eventData.isRanking():
+			time = -1
+		return {"id": eventId, "time": time, "reddot": eventData.hasReddot()}
 	if eventId == EID.EVENT_ALL:
 		return getLastEventInfo()
 	match eventId:
@@ -97,7 +100,7 @@ func getIcons(type: int) -> Array:
 		EventMenu.Type.Event:
 			eventIds = [EID.EVENT_ALL]
 		EventMenu.Type.Feature:
-			eventIds = [EID.STREAK, EID.EVENT_02, EID.PICK_LUCK, EID.PROPHECY, EID.CARD_COLLECTION]
+			eventIds = [EID.STREAK, EID.PICK_LUCK, EID.PROPHECY, EID.CARD_COLLECTION]
 	var events := []
 	for eventId in eventIds:
 		var info = getEventInfo(eventId)
@@ -109,9 +112,9 @@ func getIcons(type: int) -> Array:
 ## @return EventInfoObject[]
 func getEvents() -> Array:
 	var events := []
-	for eventId in [EID.EVENT_13, EID.EVENT_01, EID.EVENT_22, EID.EVENT_21, EID.EVENT_20, EID.EVENT_16, EID.EVENT_08,
-			EID.EVENT_14, EID.EVENT_23, EID.EVENT_24, EID.EVENT_25, EID.EVENT_26, EID.EVENT_27, EID.EVENT_28,
-			EID.EVENT_30, EID.EVENT_31, EID.EVENT_33, EID.EVENT_34, EID.EVENT_35]:
+	for eventId in [EID.EVENT_01, EID.EVENT_22, EID.EVENT_21, EID.EVENT_16, EID.EVENT_14, EID.EVENT_23, EID.EVENT_24,
+			EID.EVENT_25, EID.EVENT_27, EID.EVENT_28, EID.EVENT_30, EID.EVENT_31, EID.EVENT_33, EID.EVENT_35,
+			EID.EVENT_36]:
 		var info = getEventInfo(eventId)
 		if info:
 			events.append(info)
@@ -172,14 +175,16 @@ func getEventDataById(eventId: int) -> RootEventData:
 			return Event35Manager.getInstance().getData()
 		EID.EVENT_16:
 			return Event16Data.getInstance()
+		EID.EVENT_36:
+			return _getEvent36Data()
 		EID.PROPHECY:
 			return ProphecyManager.getInstance().getData()
 	return null
 
 
 func getCurrentEventsHaveToken() -> Array:
-	var havingTokenEvents := [EID.EVENT_08, EID.EVENT_14, EID.EVENT_16, EID.EVENT_20, EID.EVENT_21, EID.EVENT_22,
-		EID.EVENT_28, EID.EVENT_27, EID.EVENT_30, EID.EVENT_33, EID.EVENT_34, EID.EVENT_35]
+	var havingTokenEvents := [EID.EVENT_14, EID.EVENT_16, EID.EVENT_21, EID.EVENT_22, EID.EVENT_28, EID.EVENT_27,
+		EID.EVENT_30, EID.EVENT_33, EID.EVENT_35, EID.EVENT_36]
 	var ids := []
 	for event in getEvents():
 		if event and havingTokenEvents.has(event["id"]):
@@ -219,28 +224,58 @@ func getEventDataByTokenId(tokenId: int) -> RootEventData:
 			return Event35Manager.getInstance().getData()
 		IID.EVENT16_FRUIT_BASKET:
 			return Event16Data.getInstance()
+		IID.EVENT_36_TOKEN:
+			return _getEvent36Data()
 	return null
+
+
+## Event36Manager.getInstance().getData() — Event36 is ported by another session: looked up at run time so this file
+## parses before it exists (returns null = event hidden until then)
+func _getEvent36Data() -> RootEventData:
+	var manager = getEvent36Manager()
+	return manager.getData() if manager and manager.has_method("getData") else null
+
+
+## Event36Manager.getInstance() or null (not ported yet)
+static func getEvent36Manager():
+	var c := NotifyUtil.globalClass("Event36Manager")
+	return c.getInstance() if c else null
+
+
+## RankingCommonModule.getInstance() or null (`typeof RankingCommonModule !== "undefined"`): ranking-common is ported
+## by another session
+static func getRankingCommonModule():
+	var c := NotifyUtil.globalClass("RankingCommonModule")
+	return c.getInstance() if c else null
+
+
+## RankingCommonModule.getInstance().onEventT1InfoResponse() (Event28 / 30 / 31 info), when ported
+static func notifyRankingCommonEventT1Info() -> void:
+	var m = getRankingCommonModule()
+	if m and m.has_method(&"onEventT1InfoResponse"):
+		m.onEventT1InfoResponse()
+
+
+## RankingCommonModule.getInstance().isEventT1InfoPending(), false when not ported
+static func isRankingCommonEventT1InfoPending() -> bool:
+	var m = getRankingCommonModule()
+	return bool(m.isEventT1InfoPending()) if m and m.has_method(&"isEventT1InfoPending") else false
 
 
 func getEventNameByToken(tokenId: int):
 	match tokenId:
 		IID.EVT04_TOKEN: return Localization.text("TXT_EVENT04")
-		IID.EVT06_TOKEN: return Localization.text("TXT_EVENT06")
-		IID.EVT07_TOKEN: return Localization.text("TXT_EVENT07")
-		IID.EVENT08_TOKEN: return Localization.text("TXT_EVENT08")
-		IID.EVENT12_PASS: return Localization.text("TXT_EVENT12")
 		IID.EVENT14_TOKEN: return Localization.text("TXT_EVENT14")
 		IID.EVENT15_PIGGY_TOKEN: return Localization.text("TXT_EVENT15")
-		IID.EVENT20_GIFT_TICKET: return Localization.text("TXT_EVENT20")
 		IID.EVENT_21_TOKEN: return Localization.text("TXT_EVENT21")
 		IID.EVENT_22_TOKEN: return Localization.text("TXT_EVENT22")
 		IID.EVENT_24_TICKET: return Localization.text("TXT_EVENT24")
 		IID.EVENT_27_TOKEN, IID.EVENT_32_TOKEN: return Localization.text(Event27Manager.getInstance().getEventNameKey())
 		IID.EVENT_28_TOKEN: return Localization.text("TXT_EVENT28")
 		IID.EVENT_30_TOKEN, IID.EVENT_30_SUB_TOKEN: return Localization.text("TXT_EVENT30")
-		IID.EVENT_34_TOKEN: return Localization.text("TXT_EVENT34")
 		IID.EVENT_31_TOKEN: return Localization.text("TXT_EVENT31")
 		IID.EVENT_33_TOKEN, IID.EVENT_33_SUB_TOKEN: return Localization.text("TXT_EVENT33")
 		IID.EVENT16_FRUIT_BASKET: return Event16Manager.getInstance().getConfig().getEventName()
 		IID.EVENT_35_TOKEN: return Localization.text(Event35Data.getEventNameKey())
+		IID.EVENT_36_TOKEN: return Localization.text("TXT_EVENT36")
 	return null

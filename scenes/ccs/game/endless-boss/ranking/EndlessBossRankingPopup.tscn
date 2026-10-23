@@ -1,21 +1,21 @@
-[gd_scene load_steps=34 format=3]
+[gd_scene load_steps=35 format=3]
 
-[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="21"]
-[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="21"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-shop/btn_yellow.png.tres" id="35"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/dynamic-update/background_endless_boss_1.png" id="107"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/button_white.png.tres" id="120"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/item_hint_bubble_speech2.png.tres" id="164"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/endless-boss/ranking/EndlessBossRankingTabButton.tscn" id="260"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss-ranking/endless_boss_ranking_popup.png.tres" id="261"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/endless-boss/ranking/EndlessBossRankingMilestoneTop1.tscn" id="262"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/endless-boss/ranking/EndlessBossRankingMilestoneTop2.tscn" id="263"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/endless-boss/ranking/EndlessBossRankingMilestoneTop3.tscn" id="264"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/endless-boss/ranking/EndlessBossRankingMilestone.tscn" id="265"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss-ranking/endless_boss_ranking_frame_title.png.tres" id="266"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/frame_time_3.png.tres" id="267"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_clock.png.tres" id="268"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/endless-boss/ranking/EndlessBossRankingEmpty.tscn" id="269"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/item_hint_bubble_speech2.png.tres" id="349"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss2/endless-boss-shop/btn_yellow.png.tres" id="481"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/dynamic-update/background_endless_boss_1.png" id="569"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/button_white.png.tres" id="582"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/endless-boss/ranking/EndlessBossRankingTabButton.tscn" id="723"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss-ranking/endless_boss_ranking_popup.png.tres" id="724"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/endless-boss/ranking/EndlessBossRankingMilestoneTop1.tscn" id="725"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/endless-boss/ranking/EndlessBossRankingMilestoneTop2.tscn" id="726"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/endless-boss/ranking/EndlessBossRankingMilestoneTop3.tscn" id="727"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/endless-boss/ranking/EndlessBossRankingMilestone.tscn" id="728"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss-ranking/endless_boss_ranking_frame_title.png.tres" id="729"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/frame_time_3.png.tres" id="730"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_clock.png.tres" id="731"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/endless-boss/ranking/EndlessBossRankingEmpty.tscn" id="732"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -33,7 +33,7 @@ bg_color = Color(1, 1, 1, 0)
 bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_6"]
-font = ExtResource("21")
+font = ExtResource("9")
 font_size = 20
 font_color = Color(0, 0.14118, 0.50196, 1)
 
@@ -41,62 +41,64 @@ font_color = Color(0, 0.14118, 0.50196, 1)
 bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_8"]
-font = ExtResource("21")
+font = ExtResource("9")
 font_size = 20
 
 [sub_resource type="LabelSettings" id="LabelSettings_9"]
-font = ExtResource("21")
+font = ExtResource("9")
 font_size = 25
 shadow_size = 1
 shadow_color = Color(0.27843, 0.25098, 0.25098, 1)
 shadow_offset = Vector2(0.0, 2.0)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_10"]
-texture = ExtResource("120")
+texture = ExtResource("582")
 texture_margin_left = 15.0
 texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_11"]
-texture = ExtResource("120")
+texture = ExtResource("582")
 texture_margin_left = 15.0
 texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_12"]
-texture = ExtResource("120")
+texture = ExtResource("582")
 texture_margin_left = 15.0
 texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_13"]
-texture = ExtResource("120")
+texture = ExtResource("582")
 texture_margin_left = 15.0
 texture_margin_right = 15.0
 texture_margin_top = 11.0
 texture_margin_bottom = 11.0
 
-[sub_resource type="LabelSettings" id="LabelSettings_14"]
-font = ExtResource("21")
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_14"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_15"]
+font = ExtResource("2")
 font_size = 29
 font_color = Color(0.30196, 0.30196, 0.30196, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_15"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_16"]
 bg_color = Color(1, 1, 1, 0)
 
-[sub_resource type="LabelSettings" id="LabelSettings_16"]
-font = ExtResource("21")
+[sub_resource type="LabelSettings" id="LabelSettings_17"]
+font = ExtResource("9")
 font_size = 33
 font_color = Color(0.99608, 0.82353, 0, 1)
 shadow_size = 1
 shadow_color = Color(0.17255, 0.17255, 0.46275, 1)
 shadow_offset = Vector2(0.0, 2.0)
 
-[sub_resource type="LabelSettings" id="LabelSettings_17"]
-font = ExtResource("21")
+[sub_resource type="LabelSettings" id="LabelSettings_18"]
+font = ExtResource("9")
 font_size = 31
 outline_size = 1
 outline_color = Color(0.094118, 0.60784, 0.94902, 1)
@@ -119,9 +121,10 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(320.0, 568.0)
-texture = ExtResource("107")
+texture = ExtResource("569")
 expand_mode = 1
 mouse_filter = 2
+metadata/user_data = "LocalTexture:dynamic-update"
 
 [node name="_layoutPopup" type="Panel" parent="."]
 anchor_left = 0
@@ -162,7 +165,7 @@ pivot_offset = Vector2(257.5146, 0.0)
 theme_override_styles/panel = SubResource("StyleBoxFlat_3")
 mouse_filter = 2
 
-[node name="_btnRanking1" parent="_layoutPopup/_panelTabs" instance=ExtResource("260")]
+[node name="_btnRanking1" parent="_layoutPopup/_panelTabs" instance=ExtResource("723")]
 anchor_left = 0.25
 anchor_right = 0.25
 anchor_top = 0
@@ -173,7 +176,7 @@ offset_top = -0
 offset_bottom = -0
 mouse_filter = 2
 
-[node name="_btnRanking2" parent="_layoutPopup/_panelTabs" instance=ExtResource("260")]
+[node name="_btnRanking2" parent="_layoutPopup/_panelTabs" instance=ExtResource("723")]
 anchor_left = 0.75
 anchor_right = 0.75
 anchor_top = 0
@@ -206,8 +209,8 @@ offset_left = -320
 offset_right = 320
 offset_top = -0
 offset_bottom = -0
-pivot_offset = Vector2(320.0, 422.99)
-texture = ExtResource("261")
+pivot_offset = Vector2(320.0, 422.9896)
+texture = ExtResource("724")
 patch_margin_left = 105
 patch_margin_right = 105
 patch_margin_top = 689
@@ -241,6 +244,7 @@ clip_contents = true
 horizontal_scroll_mode = 3
 vertical_scroll_mode = 3
 mouse_filter = 0
+metadata/user_data = "noscrollbar"
 
 [node name="_nodeTop1" type="Control" parent="_layoutPopup/_panelContainers/_imgPopup"]
 anchor_left = 0.5
@@ -253,7 +257,7 @@ offset_top = 317.918
 offset_bottom = 317.918
 mouse_filter = 2
 
-[node name="_userTop1" parent="_layoutPopup/_panelContainers/_imgPopup/_nodeTop1" instance=ExtResource("262")]
+[node name="_userTop1" parent="_layoutPopup/_panelContainers/_imgPopup/_nodeTop1" instance=ExtResource("725")]
 anchor_left = 0
 anchor_right = 0
 anchor_top = 1
@@ -275,7 +279,7 @@ offset_top = 331.712
 offset_bottom = 331.712
 mouse_filter = 2
 
-[node name="_userTop2" parent="_layoutPopup/_panelContainers/_imgPopup/_nodeTop2" instance=ExtResource("263")]
+[node name="_userTop2" parent="_layoutPopup/_panelContainers/_imgPopup/_nodeTop2" instance=ExtResource("726")]
 anchor_left = 0
 anchor_right = 0
 anchor_top = 1
@@ -297,7 +301,7 @@ offset_top = 327.352
 offset_bottom = 327.352
 mouse_filter = 2
 
-[node name="_userTop3" parent="_layoutPopup/_panelContainers/_imgPopup/_nodeTop3" instance=ExtResource("264")]
+[node name="_userTop3" parent="_layoutPopup/_panelContainers/_imgPopup/_nodeTop3" instance=ExtResource("727")]
 anchor_left = 0
 anchor_right = 0
 anchor_top = 1
@@ -320,7 +324,7 @@ offset_bottom = -0
 mouse_filter = 2
 scale = Vector2(1.1, 1.1)
 
-[node name="_myRank" parent="_layoutPopup/_panelContainers/_imgPopup/_nodeMe" instance=ExtResource("265")]
+[node name="_myRank" parent="_layoutPopup/_panelContainers/_imgPopup/_nodeMe" instance=ExtResource("728")]
 anchor_left = 0
 anchor_right = 0
 anchor_top = 1
@@ -341,6 +345,9 @@ offset_right = 265.915
 offset_top = 347.099
 offset_bottom = 375.099
 pivot_offset_ratio = Vector2(0.5, 0.5)
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -348,6 +355,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_6")
 mouse_filter = 2
+metadata/user_data = "Empty,fitSingleLine"
 rotation = -0.00027576202150000006
 metadata/skew_rad = 0.000276
 
@@ -360,7 +368,7 @@ offset_left = 0
 offset_right = 0
 offset_top = -133.3
 offset_bottom = -133.3
-pivot_offset = Vector2(320.0, 87.38975)
+pivot_offset = Vector2(320.0, 87.38965)
 theme_override_styles/panel = SubResource("StyleBoxFlat_7")
 mouse_filter = 2
 
@@ -374,7 +382,7 @@ offset_right = 244
 offset_top = -68
 offset_bottom = 68
 pivot_offset = Vector2(244.0, 68.0)
-texture = ExtResource("164")
+texture = ExtResource("349")
 patch_margin_left = 10
 patch_margin_right = 10
 patch_margin_top = 11
@@ -393,6 +401,7 @@ offset_bottom = 28.7856
 pivot_offset = Vector2(235.4253, 28.78555)
 text = "Thời_gian_xếp_hạng_đã_kết_thúc._Săn_Boss_để_được_xếp_hạng_tiếp."
 metadata/localize_key = true
+metadata/ck_text = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -401,6 +410,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_8")
 mouse_filter = 2
+metadata/user_data = "localize"
 
 [node name="_imgContinue" type="NinePatchRect" parent="_layoutPopup/_panelContainers/_imgPopup/_layoutFinished"]
 anchor_left = 0.5
@@ -412,7 +422,7 @@ offset_right = 83.305
 offset_top = -27
 offset_bottom = 27
 pivot_offset = Vector2(83.305, 27.0)
-texture = ExtResource("35")
+texture = ExtResource("481")
 patch_margin_left = 10
 patch_margin_right = 10
 patch_margin_top = 11
@@ -431,6 +441,9 @@ offset_bottom = 24
 pivot_offset = Vector2(83.0241, 24.0)
 text = "txt_continue"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -438,6 +451,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_9")
 mouse_filter = 2
+metadata/user_data = "localize2,fitSingleLine"
 
 [node name="btnTool" type="Button" parent="_layoutPopup/_panelContainers/_imgPopup"]
 anchor_left = 0
@@ -453,6 +467,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_10")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_11")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_12")
 theme_override_styles/hover = SubResource("StyleBoxTexture_13")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_14")
 mouse_filter = 0
 
 [node name="lbTool" type="Label" parent="_layoutPopup/_panelContainers/_imgPopup/btnTool"]
@@ -468,7 +483,7 @@ pivot_offset = Vector2(32.0, 20.0)
 text = "Tools"
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_14")
+label_settings = SubResource("LabelSettings_15")
 mouse_filter = 2
 
 [node name="_layoutTitle" type="Panel" parent="_layoutPopup/_panelContainers"]
@@ -480,7 +495,7 @@ offset_left = 0
 offset_right = 0
 offset_top = 63
 offset_bottom = 140
-theme_override_styles/panel = SubResource("StyleBoxFlat_15")
+theme_override_styles/panel = SubResource("StyleBoxFlat_16")
 mouse_filter = 2
 
 [node name="_imgTitle" type="NinePatchRect" parent="_layoutPopup/_panelContainers/_layoutTitle"]
@@ -493,7 +508,7 @@ offset_right = 621
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(0.0, 38.5)
-texture = ExtResource("266")
+texture = ExtResource("729")
 patch_margin_left = 120
 patch_margin_right = 120
 patch_margin_top = 22
@@ -511,10 +526,11 @@ offset_top = -23
 offset_bottom = 23
 pivot_offset = Vector2(0.0, 23.0)
 text = "CLAIM"
+metadata/ck_text = true
 vertical_alignment = 1
 grow_horizontal = 1
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_16")
+label_settings = SubResource("LabelSettings_17")
 mouse_filter = 2
 
 [node name="_iconRanking" type="TextureRect" parent="_layoutPopup/_panelContainers/_layoutTitle/_imgTitle"]
@@ -540,7 +556,7 @@ offset_right = 0
 offset_top = 76.1272
 offset_bottom = 123.127
 pivot_offset = Vector2(195.7151, 23.5)
-texture = ExtResource("267")
+texture = ExtResource("730")
 patch_margin_left = 15
 patch_margin_right = 15
 patch_margin_top = 10
@@ -558,7 +574,7 @@ offset_right = 23.5
 offset_top = -28
 offset_bottom = 28
 pivot_offset = Vector2(23.5, 28.0)
-texture = ExtResource("268")
+texture = ExtResource("731")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.7, 0.7)
@@ -578,7 +594,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_17")
+label_settings = SubResource("LabelSettings_18")
 mouse_filter = 2
 
 [node name="_imgBgEmpty" type="TextureRect" parent="_layoutPopup/_panelContainers"]
@@ -591,11 +607,11 @@ offset_right = 320
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(320.0, 422.9896)
-texture = ExtResource("261")
+texture = ExtResource("724")
 expand_mode = 1
 mouse_filter = 2
 
-[node name="_rankingEmpty" parent="_layoutPopup/_panelContainers/_imgBgEmpty" instance=ExtResource("269")]
+[node name="_rankingEmpty" parent="_layoutPopup/_panelContainers/_imgBgEmpty" instance=ExtResource("732")]
 anchor_left = 0.5
 anchor_right = 0.5
 anchor_top = 0.5

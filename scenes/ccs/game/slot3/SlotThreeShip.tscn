@@ -1,7 +1,7 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene load_steps=14 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/slot3-0/title_jackpot.png.tres" id="3067"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/slot3-0/title_jackpot.png.tres" id="3130"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
 font = ExtResource("9")
@@ -9,8 +9,7 @@ font_size = 35
 outline_size = 1
 outline_color = Color(1, 0, 0.32941, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2"]
-bg_color = Color(1, 1, 1, 0)
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3"]
 bg_color = Color(1, 1, 1, 0)
@@ -27,21 +26,24 @@ bg_color = Color(1, 1, 1, 0)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7"]
 bg_color = Color(1, 1, 1, 0)
 
-[sub_resource type="LabelSettings" id="LabelSettings_8"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_9"]
 font = ExtResource("9")
 font_size = 25
 font_color = Color(1, 0.95294, 0.21961, 1)
 outline_size = 1
 outline_color = Color(0, 0, 0, 1)
 
-[sub_resource type="LabelSettings" id="LabelSettings_9"]
+[sub_resource type="LabelSettings" id="LabelSettings_10"]
 font = ExtResource("9")
 font_size = 20
 font_color = Color(0.30588, 0.95686, 0.6902, 1)
 outline_size = 1
 outline_color = Color(0, 0, 0, 1)
 
-[sub_resource type="LabelSettings" id="LabelSettings_10"]
+[sub_resource type="LabelSettings" id="LabelSettings_11"]
 font = ExtResource("9")
 font_size = 40
 font_color = Color(1, 0.95294, 0.21961, 1)
@@ -54,6 +56,8 @@ shadow_offset = Vector2(0.0, 1.0)
 offset_right = 0
 
 offset_bottom = 0
+
+mouse_filter = 2
 
 [node name="_imgShipWheel" type="TextureRect" parent="."]
 anchor_left = 0
@@ -89,7 +93,7 @@ offset_top = -135.5
 offset_right = 100
 offset_bottom = -6.5
 pivot_offset = Vector2(100.0, 64.5)
-texture = ExtResource("3067")
+texture = ExtResource("3130")
 expand_mode = 1
 mouse_filter = 2
 
@@ -103,6 +107,11 @@ offset_right = 48.0131
 offset_top = -251.116
 offset_bottom = -157.116
 pivot_offset = Vector2(28.5, 47.0)
+theme_override_styles/normal = SubResource("StyleBoxEmpty_2")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_2")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_2")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_2")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_2")
 mouse_filter = 0
 
 [node name="_btnClose" type="Button" parent="_imgShipWheel"]
@@ -115,6 +124,11 @@ offset_right = 575.556
 offset_top = -251.622
 offset_bottom = -157.622
 pivot_offset = Vector2(29.0, 47.0)
+theme_override_styles/normal = SubResource("StyleBoxEmpty_2")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_2")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_2")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_2")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_2")
 mouse_filter = 0
 
 [node name="_imgShipShadow" type="TextureRect" parent="."]
@@ -180,7 +194,7 @@ offset_top = -90.772
 offset_bottom = 84.8364
 pivot_offset = Vector2(65.58034864, 90.77198196)
 clip_contents = true
-theme_override_styles/panel = SubResource("StyleBoxFlat_2")
+theme_override_styles/panel = SubResource("StyleBoxFlat_3")
 mouse_filter = 0
 
 [node name="_pnlLeftBlur" type="Panel" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlLeft"]
@@ -193,7 +207,7 @@ offset_right = 60
 offset_top = -4000.35
 offset_bottom = -0.3501
 pivot_offset = Vector2(60.0, 4000.0)
-theme_override_styles/panel = SubResource("StyleBoxFlat_3")
+theme_override_styles/panel = SubResource("StyleBoxFlat_4")
 mouse_filter = 0
 
 [node name="Image_1" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlLeft/_pnlLeftBlur"]
@@ -727,7 +741,7 @@ offset_top = -87.9677
 offset_bottom = 87.9677
 pivot_offset = Vector2(59.6291, 87.96765)
 clip_contents = true
-theme_override_styles/panel = SubResource("StyleBoxFlat_4")
+theme_override_styles/panel = SubResource("StyleBoxFlat_5")
 mouse_filter = 0
 
 [node name="_pnlMidBlur" type="Panel" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlMid"]
@@ -740,7 +754,7 @@ offset_right = 60
 offset_top = -3999.38
 offset_bottom = 0.6217
 pivot_offset = Vector2(60.0, 4000.0)
-theme_override_styles/panel = SubResource("StyleBoxFlat_5")
+theme_override_styles/panel = SubResource("StyleBoxFlat_6")
 mouse_filter = 0
 
 [node name="Image_1" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlMid/_pnlMidBlur"]
@@ -1274,7 +1288,7 @@ offset_top = -88.2535
 offset_bottom = 88.2535
 pivot_offset = Vector2(57.40045, 88.25345)
 clip_contents = true
-theme_override_styles/panel = SubResource("StyleBoxFlat_6")
+theme_override_styles/panel = SubResource("StyleBoxFlat_7")
 mouse_filter = 0
 
 [node name="_pnlRightBlur" type="Panel" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlRight"]
@@ -1287,7 +1301,7 @@ offset_right = 60
 offset_top = -3999.47
 offset_bottom = 0.5321
 pivot_offset = Vector2(60.0, 4000.0)
-theme_override_styles/panel = SubResource("StyleBoxFlat_7")
+theme_override_styles/panel = SubResource("StyleBoxFlat_8")
 mouse_filter = 0
 
 [node name="Image_1" type="TextureRect" parent="_imgShipBanner/_imgShipCenter/_imgReel/_pnlRight/_pnlRightBlur"]
@@ -1838,7 +1852,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_8")
+label_settings = SubResource("LabelSettings_9")
 mouse_filter = 2
 
 [node name="_btnDecreaseBet" type="Button" parent="_imgShipBanner/_imgBarBet"]
@@ -1851,6 +1865,11 @@ offset_right = 33
 offset_top = -32
 offset_bottom = 32
 pivot_offset = Vector2(33.0, 32.0)
+theme_override_styles/normal = SubResource("StyleBoxEmpty_2")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_2")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_2")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_2")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_2")
 mouse_filter = 0
 
 [node name="_btnIncreaseBet" type="Button" parent="_imgShipBanner/_imgBarBet"]
@@ -1863,6 +1882,11 @@ offset_right = 33
 offset_top = -32
 offset_bottom = 32
 pivot_offset = Vector2(33.0, 32.0)
+theme_override_styles/normal = SubResource("StyleBoxEmpty_2")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_2")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_2")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_2")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_2")
 mouse_filter = 0
 
 [node name="_txtBet" type="Label" parent="_imgShipBanner/_imgBarBet"]
@@ -1879,7 +1903,7 @@ text = "Bet"
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_9")
+label_settings = SubResource("LabelSettings_10")
 mouse_filter = 2
 
 [node name="_txtPrize" type="Label" parent="."]
@@ -1895,7 +1919,7 @@ pivot_offset = Vector2(132.5, 28.0)
 text = "100.000.000.000"
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_10")
+label_settings = SubResource("LabelSettings_11")
 mouse_filter = 2
 
 [node name="_imgPosBtnSpin" type="TextureRect" parent="."]

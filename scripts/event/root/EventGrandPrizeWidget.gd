@@ -289,6 +289,14 @@ func animEarnGifts(score: float, gifts: Array, callback: Callable) -> void:
 		popup.highLight([self])
 
 
+## the progress reached a milestone and its gift flew out. Subclasses override it to add an animation (e.g. on a
+## round reset); call next when done so the score animation goes on.
+## isRoundReset: the last milestone was passed and the progress restarted a new round
+func onMilestoneReached(_isRoundReset: bool, next: Callable) -> void:
+	updateProgress()
+	next.call()
+
+
 func animIncreaseProgress(score: float, gifts: Array, onFinished: Callable) -> void:
 	if score <= 0:
 		if _nodeClaimGift.get_child_count() > 0:
@@ -309,6 +317,8 @@ func animIncreaseProgress(score: float, gifts: Array, onFinished: Callable) -> v
 		newScore = _grandPrizeData.addScore(needScore)
 		score -= needScore
 		var restScore := score
+		# addScore returns the score before the wrap: current < newScore = the last milestone passed, a new round
+		var isRoundReset := _grandPrizeData.getCurrentAccumulate() < newScore
 		callback = func():
 			var item := getDropItem()
 			if not is_instance_valid(item):
@@ -323,11 +333,15 @@ func animIncreaseProgress(score: float, gifts: Array, onFinished: Callable) -> v
 			t.tween_property(item, "scale", Vector2.ONE, 0.2)
 			t.tween_method(func(k: float):  # cc.jumpTo(0.2, pos, 80, 1)
 				item.position = from.lerp(target, k) + Vector2(0, -80 * 4 * k * (1 - k)), 0.0, 1.0, 0.2)
-			t.chain().tween_callback(updateProgress)
-			t.tween_interval(0.1)
 			t.chain().tween_callback(func():
-				animIncreaseProgress(restScore, gifts, onFinished)
-				_dropGifts.append(item))
+				onMilestoneReached(isRoundReset, func():
+					if not is_instance_valid(item):
+						return
+					var t2 := item.create_tween()
+					t2.tween_interval(0.1)
+					t2.tween_callback(func():
+						animIncreaseProgress(restScore, gifts, onFinished)
+						_dropGifts.append(item))))
 	var dt := 0.02
 	var time := 30
 	var plusScore := newScore - currScore

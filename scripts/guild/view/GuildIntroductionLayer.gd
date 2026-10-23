@@ -85,7 +85,7 @@ func _initBtnFeature() -> void:
 ## the student mascot (TiencaHocSinh_01 / 02, 0.3 s) at (10 %, -10 %) of the screen from the centre, the callout
 ## 20 left / 130 above it
 func _initMascot() -> void:
-	var win := BaseNode.DESIGN_SIZE
+	var win := GameUtils.getWinSize(self)  # the layer's size: cc.winSize
 	_mascot = TextureRect.new()
 	_mascot.name = "_mascot"
 	_mascot.mouse_filter = Control.MOUSE_FILTER_IGNORE

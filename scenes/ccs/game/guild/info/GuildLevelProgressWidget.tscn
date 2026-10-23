@@ -1,6 +1,9 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-info/icon_XP.png.tres" id="1990"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-info/XP_progress_2.png.tres" id="1998"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/guild-2/guild-info/XP_progress_1.png.tres" id="1999"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -16,6 +19,8 @@ outline_color = Color(0.45882, 0.27843, 0.19608, 1)
 offset_right = 0
 
 offset_bottom = 0
+
+mouse_filter = 2
 
 [node name="_layoutLevelProgress" type="Panel" parent="."]
 anchor_left = 0
@@ -40,11 +45,11 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(0.0, 14.5)
+texture = ExtResource("1998")
 patch_margin_left = 52
 patch_margin_right = 52
 patch_margin_top = 6
 patch_margin_bottom = 6
-self_modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
 
 [node name="_imgProgressBar" type="NinePatchRect" parent="_layoutLevelProgress"]
@@ -57,11 +62,11 @@ offset_right = 296.341
 offset_top = -12.5
 offset_bottom = 12.5
 pivot_offset = Vector2(0.0, 12.5)
+texture = ExtResource("1999")
 patch_margin_left = 15
 patch_margin_right = 15
 patch_margin_top = 8
 patch_margin_bottom = 8
-self_modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
 
 [node name="_txtProgressLevel" type="Label" parent="_layoutLevelProgress"]
@@ -74,6 +79,9 @@ offset_right = 128.981
 offset_top = -15
 offset_bottom = 15
 pivot_offset = Vector2(128.9806, 15.0)
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -81,6 +89,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_2")
 mouse_filter = 2
+metadata/user_data = "EmptyString,fitSingleLine"
 
 [node name="_imgXpIcon" type="TextureRect" parent="_layoutLevelProgress"]
 anchor_left = 0
@@ -92,5 +101,6 @@ offset_right = 29.9469
 offset_top = -37.4564
 offset_bottom = 7.5436
 pivot_offset = Vector2(20.5, 22.5)
+texture = ExtResource("1990")
 expand_mode = 1
 mouse_filter = 2

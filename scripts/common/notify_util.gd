@@ -19,10 +19,14 @@ static func _layer() -> Object:
 
 ## a global class (class_name) by name, or null: for classes of other modules that may not exist yet
 static func globalClass(className: String) -> Script:
-	for c in ProjectSettings.get_global_class_list():
-		if c.get("class") == className:
-			return load(c["path"])
-	return null
+	if _classPaths.is_empty():  # get_global_class_list() builds ~1500 dictionaries per call: read it once
+		for c in ProjectSettings.get_global_class_list():
+			_classPaths[String(c.get("class", ""))] = String(c.get("path", ""))
+	var path: String = _classPaths.get(className, "")
+	return load(path) if path != "" else null
+
+
+static var _classPaths: Dictionary = {}  # class_name -> script path
 
 
 ## call(method, args): true when the notification layer took it

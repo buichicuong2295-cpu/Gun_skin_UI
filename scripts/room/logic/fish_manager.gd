@@ -63,6 +63,14 @@ func getFishByHordeId(horde_id: int) -> Fish:
 
 
 ## getListFishIdForShock: the living fish without an anti-shock shield
+## getAliveFish(type): the first live fish of a type (on its path, not caught)
+func getAliveFish(fishType: int) -> Fish:
+	for f in liveFish:
+		if is_instance_valid(f) and f.type == fishType and f.isAlive() and not f.isDead:
+			return f
+	return null
+
+
 func getListFishIdForShock() -> Array:
 	return liveFish.filter(func(f): return f.isLiving() and not f.isAntiShock()).map(func(f): return f.hordeId)
 

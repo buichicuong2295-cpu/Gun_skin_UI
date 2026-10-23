@@ -149,6 +149,25 @@ static func popupInform(message: String, emo: String = "") -> PopupInformWithEmo
 	return inform(message, emo)
 
 
+## popupLoginFailed(strError, callback): "try again", the callback when the popup hides
+static func popupLoginFailed(strError: String, callback: Callable = Callable()) -> PopupInformWithEmo:
+	var popup := inform(Localization.text("TXT_LOGIN_FAILED") + "\n" + strError, "emo_2.png")  # JS popupInform always shows emo_2
+	if popup:
+		popup.setHideCallback(callback)
+		popup.setButtonText(Localization.text("try_text"))
+	return popup
+
+
+## popupLoginFBGGFailed(strError, callback): "try again" runs the callback, the close button just closes
+static func popupLoginFBGGFailed(strError: String, callback: Callable = Callable()) -> PopupInformWithEmo:
+	var popup := inform(Localization.text("TXT_LOGIN_FAILED") + "\n" + strError, "emo_2.png")  # JS popupInform always shows emo_2
+	if popup:
+		popup.setOkFunc(callback)
+		popup.setButtonText(Localization.text("try_text"))
+		popup.setBtnCloseVisible(true)
+	return popup
+
+
 ## showPopupConfirm(name, message, emo, yesCallback, noCallBack): returns the existing one if already shown
 static func showPopupConfirm(popup_name: String, message: String, emo: String = "", yes_callback: Callable = Callable(), no_callback: Callable = Callable()) -> PopupConfirmWithEmo:
 	var parent := getParentForPopup()

@@ -62,7 +62,7 @@ func run() -> int:
 	await _closePopups()
 	var sm := ShopModule.getInstance()
 	print("  carriers=%s zlpPromo first=%s repay=%s" % [ShopModuleData.getInstance().getListCarriers().map(func(c): return [c.getId(), c.isAvailable()]),
-		sm.getZaloPayPromoFirstPay(), sm.getZaloPayPromoRePay()])
+		sm.getZLPPromoFirstPay(), sm.getZLPPromoRePay()])
 	lobby.onBtnBuyGoldClicked()
 	_check("gold shop opens", await _waitFor(func(): return sm.getShopLayer() != null, 8.0))
 	var view := sm.getShopLayer()

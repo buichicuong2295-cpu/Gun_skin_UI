@@ -36,7 +36,7 @@ func _initState() -> void:
 
 ## TOUCH_BEGAN: click sound; TOUCH_ENDED: switch
 func _onBackgroundInput(event: InputEvent) -> void:
-	var is_press: bool = (event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT) or event is InputEventScreenTouch
+	var is_press: bool = (event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT) or GameUtils.isRealTouch(event)
 	if not is_press:
 		return
 	if event.pressed:

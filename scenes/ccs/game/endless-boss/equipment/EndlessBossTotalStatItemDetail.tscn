@@ -1,16 +1,16 @@
 [gd_scene load_steps=5 format=3]
 
-[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="21"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_2"]
-font = ExtResource("21")
+font = ExtResource("9")
 font_size = 26
 
 [sub_resource type="LabelSettings" id="LabelSettings_3"]
-font = ExtResource("21")
+font = ExtResource("9")
 font_size = 28
 font_color = Color(0.4, 0.8902, 1, 1)
 
@@ -19,6 +19,8 @@ font_color = Color(0.4, 0.8902, 1, 1)
 offset_right = 0
 
 offset_bottom = 0
+
+mouse_filter = 2
 
 [node name="_root" type="Panel" parent="."]
 anchor_left = 0
@@ -55,12 +57,16 @@ offset_top = -21
 offset_bottom = 15
 pivot_offset = Vector2(0.0, 18.0)
 text = "Tỉ lệ chí mạng"
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 vertical_alignment = 1
 clip_text = true
 grow_horizontal = 1
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_2")
 mouse_filter = 2
+metadata/user_data = "fitSingleLine"
 
 [node name="_txtTotal" type="Label" parent="_root/_nodeDetail"]
 anchor_left = 0
@@ -73,6 +79,9 @@ offset_top = -22.5
 offset_bottom = 16.5
 pivot_offset = Vector2(150.0, 19.5)
 text = "+0.08%"
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
 horizontal_alignment = 2
 vertical_alignment = 1
 clip_text = true
@@ -80,3 +89,4 @@ grow_horizontal = 0
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
+metadata/user_data = "fitSingleLine"

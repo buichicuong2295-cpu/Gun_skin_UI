@@ -281,7 +281,7 @@ func _input(e: InputEvent) -> void:
 			_stopTouching()
 	elif e is InputEventMouseMotion and _isTouching:
 		_touchPosition = _toPlay(e.global_position)
-	elif e is InputEventScreenTouch:
+	elif GameUtils.isRealTouch(e):
 		if e.pressed:
 			if _isOnHudButton(e.position):
 				return
@@ -517,7 +517,7 @@ func _setupPlaying() -> void:
 	_initWaves()
 	_startAutoFire()
 	_initPlayerSkillManager()
-	var name_ := Localization.text("txt_endless_boss_scenario").replace("{scenario}", "%02d" % _data.getCurrentScenarioID())
+	var name_ := Localization.text("txt_endless_boss_scenario").replace("{scenario}", _data.getDisplayScenarioText())
 	(ui("_txtScenario") as Label).text = name_
 
 

@@ -5,7 +5,9 @@
 ## (imageInGame), set with _setCocosPos.
 ## Also: avatar + HUDs (spine VIP), skills / auras, super mode buttons, gun list, wings, gun skins, gems, shield icon,
 ## lion extra gun, interact popup / quick inventory / super mode info buttons.
-## TODO: guild medal / reborn rows (unused in the JS layout), tutorial states.
+## Guild: the seat's userInfo keeps its guild (guildId / guildBadge / guildName / guildMedal from GuildManager), shown
+## by the interact profile tab; the JS draws no guild medal on the seat (_addGuildMedal calls are commented out).
+## Tutorial: setTouchEnabled (the avatar), TUT_VERSION_2_CAN_CHANGE_GUN, the hand tip on my avatar, highlightChangeGun.
 class_name GuiUserInRoom
 extends BaseNode
 
@@ -93,6 +95,27 @@ func _ready() -> void:
 	initPosSkill()  # the skill markers' places too (read through the same anchored parents)
 	_placeChairLabels()  # gold / level labels, then the gold text against the gold icon
 	updateGoldText(float(userInfo.get("gold", 0)) if userInfo else 0.0)
+	EventBus.addListenerToNode(self, CustomEvent.TUT_VERSION_2_CAN_CHANGE_GUN, func(_d): _canChangeGun())
+
+
+## _canChangeGun: the tutorial's change gun step gives my avatar its touch back
+func _canChangeGun() -> void:
+	if isMe():
+		setTouchEnabled(true)
+
+
+## setTouchEnabled(enabled): the avatar button only (RoomScene.setDistractionVisible)
+func setTouchEnabled(enabled: bool) -> void:
+	if hasUi("btnAvatar"):
+		(ui("btnAvatar") as Control).mouse_filter = Control.MOUSE_FILTER_STOP if enabled else Control.MOUSE_FILTER_IGNORE
+
+
+func isTouchEnabled() -> bool:
+	return hasUi("btnAvatar") and (ui("btnAvatar") as Control).mouse_filter != Control.MOUSE_FILTER_IGNORE
+
+
+func setReddotGunVisible(v: bool) -> void:
+	ui("imageReddotGun").visible = v
 
 
 func updateChild() -> void:
@@ -302,6 +325,8 @@ func changeGun(id: int, noActionChange: bool = false) -> void:
 		gun.changeGun(gunId)
 		_placeFireEff()
 		return
+	if isMine and TutorialData.getInstance().inTutorial():
+		highlightChangeGun()
 	isCannonChanging = true
 	# slide the cannon back along its axis by its size, swap the image, slide it back
 	var sz := maxf(imageGun.size.x, imageGun.size.y)
@@ -490,6 +515,44 @@ func updateUserInRoom(info) -> void:
 	_initReborn()
 	if userInfo.get("gunMode", 0) > 1:
 		updateSuperMode(userInfo["gunMode"])
+	_getAndUpdateInfoGuild()
+
+
+# ──────────────────────── Guild ────────────────────────
+
+var guildMedalId := -1
+
+
+## _getAndUpdateInfoGuild: the guild GuildManager already knows for this user (GET_USER_FREEMODE_INFO)
+func _getAndUpdateInfoGuild() -> void:
+	if userInfo == null:
+		return
+	var info = GuildManager.getInstance().getUserFreemodeInfo(int(userInfo["userId"]))
+	if info:
+		userInfo["guildId"] = int(info.get("guildId", -1))
+		userInfo["guildBadge"] = int(info.get("guildAvatar", 0))
+		userInfo["guildName"] = str(info.get("guildName", ""))
+		userInfo["guildMedal"] = int(info.get("guildMedal", -1))
+
+
+## updateGuildInfo(guildId, guildBadge, guildName, guildMedal, userId): GuildNetworkHandler's answer for this seat
+func updateGuildInfo(guildId: int, guildBadge: int, guildName: String, guildMedal: int, userId: int) -> void:
+	if userInfo and int(userInfo["userId"]) == userId:
+		userInfo["guildId"] = guildId
+		userInfo["guildBadge"] = guildBadge
+		userInfo["guildName"] = guildName
+		userInfo["guildMedal"] = guildMedal
+
+
+## updateGuildMedal(guildMedalId): the worn guild medal item (kept only, like the JS)
+func updateGuildMedal(id: int) -> void:
+	guildMedalId = id
+	if userInfo:
+		userInfo["guildMedalId"] = id
+
+
+func hasGuild() -> bool:
+	return userInfo != null and int(userInfo.get("guildId", -1)) > 0
 
 
 ## exp of my shots (OPEN_FIRE), shown with the next catch (getAccomulateExpPoint)
@@ -665,7 +728,13 @@ func setShowSelectGun(isShow: bool) -> void:
 		wings.visible = not isShow
 	imageGun.visible = not isShow
 	for panel in [imageBgGunList, imageBgSuperMode]:
+		# stopAllActions first: a swing still running would end later with its old state (the list shut but
+		# isShowSelectGun true, so the next avatar tap only "closes" it)
+		var old = panel.get_meta(&"_selectGunTween") if panel.has_meta(&"_selectGunTween") else null
+		if old is Tween and (old as Tween).is_valid():
+			(old as Tween).kill()
 		var t: Tween = panel.create_tween()
+		panel.set_meta(&"_selectGunTween", t)
 		t.tween_property(panel, "rotation_degrees", rotateTo, 0.2)
 		if panel == imageBgGunList:
 			t.tween_callback(func():
@@ -675,7 +744,7 @@ func setShowSelectGun(isShow: bool) -> void:
 		labelLevel.visible = not isShow
 		if is_instance_valid(_imgRank):
 			_imgRank.visible = not isShow
-	if RoomScene.instance:  # (not in the tutorial — not ported; setGuiAccumulateVisible is empty in the JS)
+	if RoomScene.instance and not TutorialData.getInstance().inTutorialV1():  # (setGuiAccumulateVisible is empty in the JS)
 		RoomScene.instance.setGuiSkillItemListVisible(not isShow)
 		RoomScene.instance.setItemCollecterVisible(not isShow)
 
@@ -697,6 +766,7 @@ func onBtnAvatarTouched() -> void:
 			updateGunItemListAfterChangeGun()
 			setShowSelectGun(not isShowSelectGun)
 			ui("imageReddotGun").visible = false
+		EventBus.dispatchCustomEvent("FINISHED_HAND_TIPS", avatar)  # the tutorial's hand on my avatar
 	elif userInfo:
 		RoomModule.getInstance().showGuiUseItem(userInfo)
 	RoomModule.getInstance().hideGuiChat()
@@ -1076,7 +1146,7 @@ func removeAllCountDown() -> void:
 
 ## updateSkillTimer: skills count down every frame, finished ones are removed
 func _process(dt: float) -> void:
-	for s in _mapSkills.values().duplicate():
+	for s in _mapSkills.values():  # values() is already a copy (deleteSkill erases from the map)
 		if s:
 			s.updateTime(dt)
 			if s.isFinished():
@@ -1927,3 +1997,42 @@ func _initReborn() -> void:
 	UIUtils.setCocosPosition(_imgRank, Vector2(_imgRank.getSize().x * _imgRank.scale.x - 10, posY))
 	_imgRank.rotation_degrees = 180 if _myRotation != 0 else 0
 	_layoutLv()
+
+
+## highlightChangeGun: two circles pulse on my avatar (in 3 -> 0.4 -> 0.25, out 0.05 -> 0.4 -> 3), the gun power
+## label pops (x4)
+func highlightChangeGun() -> void:
+	var pos := get_global_transform_with_canvas().affine_inverse() * (imageAvatar.get_global_transform_with_canvas() * (imageAvatar.size * 0.5))
+	var tex := ResMgr.getFrame("circle_highlight.png")
+	var spriteIn := Sprite2D.new()
+	spriteIn.name = "highlightIn"
+	spriteIn.texture = tex
+	spriteIn.position = pos
+	spriteIn.modulate.a = 0
+	spriteIn.scale = Vector2.ONE * 3
+	add_child(spriteIn)
+	var tIn := spriteIn.create_tween()
+	tIn.tween_property(spriteIn, "modulate:a", 1.0, 2.0 / 3)
+	tIn.parallel().tween_property(spriteIn, "scale", Vector2.ONE * 0.4, 2.0 / 3)
+	tIn.tween_property(spriteIn, "modulate:a", 0.0, 2.0 / 3)
+	tIn.parallel().tween_property(spriteIn, "scale", Vector2.ONE * 0.25, 2.0 / 3)
+	tIn.tween_callback(spriteIn.queue_free)  # the JS leaves the faded sprites on the seat
+	var spriteOut := Sprite2D.new()
+	spriteOut.name = "highlightOut"
+	spriteOut.texture = tex
+	spriteOut.position = pos
+	spriteOut.modulate.a = 0
+	spriteOut.scale = Vector2.ONE * 0.05
+	add_child(spriteOut)
+	var tOut := spriteOut.create_tween()
+	tOut.tween_property(spriteOut, "modulate:a", 1.0, 22.0 / 30)
+	tOut.parallel().tween_property(spriteOut, "scale", Vector2.ONE * 0.4, 22.0 / 30)
+	tOut.tween_property(spriteOut, "modulate:a", 0.0, 13.0 / 30)
+	tOut.parallel().tween_property(spriteOut, "scale", Vector2.ONE * 3, 33.0 / 30)
+	tOut.tween_callback(spriteOut.queue_free)
+	labelMyGunPower.pivot_offset = labelMyGunPower.size * 0.5
+	var tl := labelMyGunPower.create_tween()
+	tl.tween_interval(2.0 / 3)
+	tl.tween_property(labelMyGunPower, "scale", Vector2.ONE * 4, 1.0 / 3)
+	tl.tween_property(labelMyGunPower, "scale", Vector2.ONE * 0.8, 0.5)
+	tl.tween_property(labelMyGunPower, "scale", Vector2.ONE, 1.0 / 3)

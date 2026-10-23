@@ -2,7 +2,7 @@
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/icon_dragon_knight_wing.png.tres" id="60"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/room_item_slot.png.tres" id="1732"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/room_item_slot.png.tres" id="1605"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -25,6 +25,8 @@ outline_color = Color(0.27059, 0.19216, 0.12941, 1)
 offset_right = 0
 
 offset_bottom = 0
+
+mouse_filter = 2
 
 [node name="_pnlBackground" type="Panel" parent="."]
 anchor_left = 0
@@ -49,7 +51,7 @@ offset_right = 57.5
 offset_top = -58
 offset_bottom = 58
 pivot_offset = Vector2(57.5, 58.0)
-texture = ExtResource("1732")
+texture = ExtResource("1605")
 expand_mode = 1
 mouse_filter = 2
 

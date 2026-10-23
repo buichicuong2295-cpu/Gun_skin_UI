@@ -33,6 +33,13 @@ func run() -> int:
 	rm.onMegalotCheckJellyResponse({"hasJelly": true})
 	var boss := rm.getCurrentMegalotBoss()
 	_check("megalot spawned", boss != null and boss.spine != null and boss.blockMove)
+	# setPath puts it on the orbit point of its moved time (Fish.js:478-480) and the intro plays there (blockMove)
+	var path := OrbitConfig.getOrbitById(orbitId)
+	var movedTime: float = -fd["appearSecond"]  # currentTime 0
+	var spawnPos := room.toView(path[int(floor((movedTime * path.size()) / (path.size() / 30.0) + 0.5))])
+	_check("megalot drawn on its setPath point at once", boss.position.distance_to(spawnPos) < 0.01)
+	await get_tree().create_timer(1.0).timeout
+	_check("megalot held there during the intro", boss.blockMove and boss.position.distance_to(spawnPos) < 0.01)
 	rm.onMegalotBossStartResponse({})
 	_check("info ticking", rm.megalotInfoTicking)
 	await get_tree().create_timer(4.0).timeout
@@ -47,6 +54,23 @@ func run() -> int:
 	_check("countdown runs + warning", boss.getRemainTimeText() == "00:04" and boss._remainTimeWarning)
 	_check("gold counted up", boss._gold == 5000000)
 	_check("random avatars", boss._getRandomAvatars().size() >= 3)
+	# a later info re-syncs the countdown from the server (57ca58ec1f), no second schedule
+	boss.startRemainTimeCountdown(9.0)
+	_check("countdown re-synced 00:09, warning kept off", boss.getRemainTimeText() == "00:09" and boss._remainTimeStarted)
+	boss.startRemainTimeCountdown(4.0)
+	_check("countdown re-synced 00:04 + warning", boss.getRemainTimeText() == "00:04" and boss._remainTimeWarning)
+	boss.startRemainTimeCountdown(0.0)
+	_check("countdown 0 stops (can start again)", boss.getRemainTimeText() == "00:00" and not boss._remainTimeStarted
+		and boss._remainTick < 0)
+	# the boss info request is throttled for every caller (one per interval)
+	rm._lastTimeBossInfoRequested = JackpotInfo.now()
+	var n0: int = rm._currentRequestInfoCount
+	rm.requestMegalotBossInfo()
+	rm.sendGetMegalotBossInfoWhenUserFire()
+	_check("boss info request throttled", rm._currentRequestInfoCount == n0)
+	rm._lastTimeBossInfoRequested = 0
+	rm.requestMegalotBossInfo()
+	_check("boss info requested after the interval", rm._currentRequestInfoCount == n0 + 1)
 	if shots != "":
 		await RenderingServer.frame_post_draw
 		get_viewport().get_texture().get_image().save_png(shots.path_join("megalot_board.png"))

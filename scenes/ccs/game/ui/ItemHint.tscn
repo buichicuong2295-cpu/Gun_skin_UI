@@ -1,8 +1,8 @@
 [gd_scene load_steps=10 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/item_hint_bubble_speech2.png.tres" id="344"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/Bubble_Speech_Arrow2.png.tres" id="345"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/item_hint_bubble_speech2.png.tres" id="349"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/Bubble_Speech_Arrow2.png.tres" id="350"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -88,6 +88,8 @@ offset_right = 0
 
 offset_bottom = 0
 
+mouse_filter = 2
+
 [node name="_root" type="Control" parent="."]
 anchor_left = 0
 anchor_right = 0
@@ -135,7 +137,11 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(110.0, 65.0)
-texture = ExtResource("344")
+texture = ExtResource("349")
+patch_margin_left = 11
+patch_margin_right = 11
+patch_margin_top = 11
+patch_margin_bottom = 11
 mouse_filter = 2
 
 [node name="_txtDescription" type="Label" parent="_root/_layoutContent/_layoutInnerContent"]
@@ -158,6 +164,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
+metadata/user_data = "NoOutline,Empty"
 
 [node name="_txtItemName" type="Label" parent="_root/_layoutContent/_layoutInnerContent"]
 anchor_left = 0.5
@@ -187,7 +194,11 @@ offset_right = 17
 offset_top = -23
 offset_bottom = -0
 pivot_offset = Vector2(17.0, 23.0)
-texture = ExtResource("345")
+texture = ExtResource("350")
+patch_margin_left = 11
+patch_margin_right = 11
+patch_margin_top = 7
+patch_margin_bottom = 7
 mouse_filter = 2
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]

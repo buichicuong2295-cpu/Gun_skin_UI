@@ -1,0 +1,217 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_orange.png.tres" id="47"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/freemode/free_item_trial_popup.png.tres" id="1936"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_close_4.png.tres" id="1937"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/freemode/free_item_trial_line.png.tres" id="1938"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/freemode/ui/FreeItemTrialOptionNode.tscn" id="1939"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_orange_disabled.png.tres" id="1940"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1"]
+font = ExtResource("9")
+font_size = 38
+outline_size = 9
+outline_color = Color(0.71765, 0.22745, 0.078431, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font = ExtResource("9")
+font_size = 35
+font_color = Color(1, 0.92157, 0, 1)
+outline_size = 9
+outline_color = Color(0.72549, 0.24314, 0.082353, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3"]
+font = ExtResource("9")
+font_size = 25
+font_color = Color(0.21176, 0.26275, 0.61176, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_4"]
+font = ExtResource("9")
+font_size = 31
+outline_size = 9
+outline_color = Color(0.70588, 0.21569, 0.078431, 1)
+
+[node name="Layer" type="Control"]
+offset_right = 640
+offset_bottom = 1136
+mouse_filter = 2
+
+[node name="_panel" type="TextureRect" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -295
+offset_right = 295
+offset_top = -358.5
+offset_bottom = 358.5
+pivot_offset = Vector2(295.0, 358.5)
+texture = ExtResource("1936")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_txtHeader" type="Label" parent="_panel"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 145
+offset_right = 445
+offset_top = -687
+offset_bottom = -627
+pivot_offset = Vector2(150.0, 30.0)
+text = "Quà tặng"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_1")
+mouse_filter = 2
+
+[node name="_btnClose" type="TextureButton" parent="_panel"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 506
+offset_right = 564
+offset_top = -641
+offset_bottom = -579
+pivot_offset = Vector2(29.0, 31.0)
+texture_normal = ExtResource("1937")
+texture_pressed = ExtResource("1937")
+texture_disabled = ExtResource("1937")
+ignore_texture_size = true
+stretch_mode = 0
+mouse_filter = 0
+scale = Vector2(1.6, 1.6)
+
+[node name="_txtTitle" type="Label" parent="_panel"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 70
+offset_right = 520
+offset_top = -567
+offset_bottom = -517
+pivot_offset = Vector2(225.0, 25.0)
+text = "Hồng tâm miễn phí"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_2")
+mouse_filter = 2
+
+[node name="_lineLeft" type="TextureRect" parent="_panel"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 35
+offset_right = 126
+offset_top = -468
+offset_bottom = -458
+pivot_offset = Vector2(45.5, 5.0)
+texture = ExtResource("1938")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_lineRight" type="TextureRect" parent="_panel"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 464
+offset_right = 555
+offset_top = -468
+offset_bottom = -458
+pivot_offset = Vector2(45.5, 5.0)
+texture = ExtResource("1938")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(-1, 1)
+
+[node name="_txtDescription" type="Label" parent="_panel"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 125
+offset_right = 465
+offset_top = -497
+offset_bottom = -427
+pivot_offset = Vector2(170.0, 35.0)
+text = "Chọn 1 súng để dùng thử buff miễn phí trong trận này"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+autowrap_mode = 3
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_3")
+mouse_filter = 2
+
+[node name="_optionLeft" parent="_panel" instance=ExtResource("1939")]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 173
+offset_right = 173
+offset_top = -247
+offset_bottom = -247
+mouse_filter = 2
+
+[node name="_optionRight" parent="_panel" instance=ExtResource("1939")]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 417
+offset_right = 417
+offset_top = -247
+offset_bottom = -247
+mouse_filter = 2
+
+[node name="_btnConfirm" type="TextureButton" parent="_panel"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 203
+offset_right = 387
+offset_top = -58.5
+offset_bottom = 18.5
+pivot_offset = Vector2(92.0, 38.5)
+texture_normal = ExtResource("47")
+texture_pressed = ExtResource("47")
+texture_disabled = ExtResource("1940")
+ignore_texture_size = true
+stretch_mode = 0
+mouse_filter = 0
+scale = Vector2(1.4, 1.4)
+
+[node name="_txtConfirm" type="Label" parent="_panel"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 180
+offset_right = 410
+offset_top = -70.5
+offset_bottom = 6.5
+pivot_offset = Vector2(115.0, 38.5)
+text = "Xác nhận"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+autowrap_mode = 3
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_4")
+mouse_filter = 2

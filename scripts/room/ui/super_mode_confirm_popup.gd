@@ -53,7 +53,7 @@ func showGui(message: String, onOk: Callable = Callable(), onCancel: Callable = 
 		return
 	if get_parent():
 		get_parent().remove_child(self)
-	z_index = 200
+	z_index = RoomScene.layerZ(200)  # getCurrScreen().addChild(this, 200): a RoomLayer child
 	parent.add_child(self)
 	setMessage(message)
 	ActionGame.showPopup(_rootNode)

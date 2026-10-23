@@ -1,19 +1,19 @@
 [gd_scene load_steps=30 format=3]
 
-[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="21"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/endless-boss/equipment/EndlessBossGearItem.tscn" id="23"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/stat/btn_green.png.tres" id="32"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/stat/btn_blue.png.tres" id="43"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/stat/gear_header_rarity_1.png.tres" id="48"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/stat/tooltip.png.tres" id="61"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/stat/popup.png.tres" id="74"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/stat/gear_header_type_1.png.tres" id="75"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/stat/frame_info_item.png.tres" id="76"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/stat/frame_lv.png.tres" id="77"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/stat/icon_reverse.png.tres" id="78"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/stat/frame_attack_info.png.tres" id="79"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/stat/frame_token_request.png.tres" id="80"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/stat/btn_yellow.png.tres" id="81"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/endless-boss/equipment/EndlessBossGearItem.tscn" id="465"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/stat/btn_green.png.tres" id="478"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/stat/gear_header_rarity_1.png.tres" id="499"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/stat/tooltip.png.tres" id="512"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/stat/popup.png.tres" id="526"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/stat/gear_header_type_1.png.tres" id="527"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/stat/frame_info_item.png.tres" id="528"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/stat/frame_lv.png.tres" id="529"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/stat/icon_reverse.png.tres" id="530"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/stat/frame_attack_info.png.tres" id="531"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/stat/frame_token_request.png.tres" id="532"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/stat/btn_blue.png.tres" id="533"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-equip/stat/btn_yellow.png.tres" id="534"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(0, 0, 0, 0.69804)
@@ -22,7 +22,7 @@ bg_color = Color(0, 0, 0, 0.69804)
 bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_3"]
-font = ExtResource("21")
+font = ExtResource("9")
 font_size = 30
 outline_size = 6
 outline_color = Color(0.29412, 0.2902, 0.2902, 1)
@@ -31,17 +31,17 @@ shadow_color = Color(0.29412, 0.2902, 0.2902, 1)
 shadow_offset = Vector2(0.0, 2.0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_4"]
-font = ExtResource("21")
+font = ExtResource("9")
 font_size = 21
 font_color = Color(0.29412, 0.2902, 0.2902, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_5"]
-font = ExtResource("21")
+font = ExtResource("9")
 font_size = 18
 font_color = Color(0.65882, 0.67843, 0.69412, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_6"]
-font = ExtResource("21")
+font = ExtResource("9")
 font_size = 24
 outline_size = 1
 outline_color = Color(0, 0, 0, 1)
@@ -53,7 +53,7 @@ shadow_offset = Vector2(0.0, 1.0)
 bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_8"]
-font = ExtResource("21")
+font = ExtResource("9")
 font_size = 24
 outline_size = 1
 outline_color = Color(0, 0, 0, 1)
@@ -62,7 +62,7 @@ shadow_color = Color(0, 0, 0, 1)
 shadow_offset = Vector2(0.0, 2.0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_9"]
-font = ExtResource("21")
+font = ExtResource("9")
 font_size = 30
 outline_size = 1
 outline_color = Color(0, 0, 0, 1)
@@ -71,7 +71,7 @@ shadow_color = Color(0, 0, 0, 1)
 shadow_offset = Vector2(0.0, 2.0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_10"]
-font = ExtResource("21")
+font = ExtResource("9")
 font_size = 30
 outline_size = 1
 outline_color = Color(0, 0, 0, 1)
@@ -80,17 +80,17 @@ shadow_color = Color(0, 0, 0, 1)
 shadow_offset = Vector2(0.0, 2.0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_11"]
-font = ExtResource("21")
+font = ExtResource("9")
 font_size = 24
 font_color = Color(0.66667, 0.66667, 0.65882, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_12"]
-font = ExtResource("21")
+font = ExtResource("9")
 font_size = 24
 font_color = Color(0.66667, 0.66667, 0.65882, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_13"]
-font = ExtResource("21")
+font = ExtResource("9")
 font_size = 24
 outline_size = 1
 outline_color = Color(0, 0, 0, 1)
@@ -99,7 +99,7 @@ shadow_color = Color(0, 0, 0, 1)
 shadow_offset = Vector2(0.0, 2.0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_14"]
-font = ExtResource("21")
+font = ExtResource("9")
 font_size = 24
 font_color = Color(0.66667, 0.66667, 0.65882, 1)
 
@@ -147,7 +147,7 @@ offset_right = 273
 offset_top = -358.5
 offset_bottom = 358.5
 pivot_offset = Vector2(273.0, 358.5)
-texture = ExtResource("74")
+texture = ExtResource("526")
 patch_margin_left = 158
 patch_margin_right = 158
 patch_margin_top = 110
@@ -164,7 +164,7 @@ offset_right = 156.5
 offset_top = -29
 offset_bottom = 29
 pivot_offset = Vector2(156.5, 29.0)
-texture = ExtResource("75")
+texture = ExtResource("527")
 expand_mode = 1
 mouse_filter = 2
 
@@ -179,12 +179,15 @@ offset_top = -23
 offset_bottom = 23
 pivot_offset = Vector2(42.0, 23.0)
 text = "Vũ khí"
+metadata/ck_text = true
+metadata/ck_fit = "width:290"
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
+metadata/user_data = "fitTextWidth:290"
 
 [node name="_imgHeaderRarity" type="TextureRect" parent="_root/_imgPopup"]
 anchor_left = 0.5
@@ -196,7 +199,7 @@ offset_right = 77
 offset_top = -12.5
 offset_bottom = 12.5
 pivot_offset = Vector2(77.0, 12.5)
-texture = ExtResource("48")
+texture = ExtResource("499")
 expand_mode = 1
 mouse_filter = 2
 
@@ -211,14 +214,17 @@ offset_top = -14.5
 offset_bottom = 14.5
 pivot_offset = Vector2(37.0, 14.5)
 text = "Bất Diệt"
+metadata/ck_text = true
+metadata/ck_fit = "width:290"
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_4")
 mouse_filter = 2
+metadata/user_data = "fitTextWidth:290"
 
-[node name="_gearItem" parent="_root/_imgPopup" instance=ExtResource("23")]
+[node name="_gearItem" parent="_root/_imgPopup" instance=ExtResource("465")]
 anchor_left = 0.225
 anchor_right = 0.225
 anchor_top = 0.23
@@ -240,7 +246,7 @@ offset_right = 139
 offset_top = -41
 offset_bottom = 41
 pivot_offset = Vector2(139.0, 41.0)
-texture = ExtResource("76")
+texture = ExtResource("528")
 patch_margin_left = 5
 patch_margin_right = 5
 patch_margin_top = 6
@@ -276,7 +282,7 @@ offset_right = 82
 offset_top = -15
 offset_bottom = 15
 pivot_offset = Vector2(82.0, 15.0)
-texture = ExtResource("77")
+texture = ExtResource("529")
 patch_margin_left = 21
 patch_margin_right = 21
 patch_margin_top = 9
@@ -300,6 +306,7 @@ grow_horizontal = 1
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_6")
 mouse_filter = 2
+metadata/user_data = "NoOutline"
 
 [node name="_imgBtnReset" type="TextureRect" parent="_root/_imgPopup"]
 anchor_left = 0.73
@@ -311,7 +318,7 @@ offset_right = 17
 offset_top = -18.5
 offset_bottom = 18.5
 pivot_offset = Vector2(17.0, 18.5)
-texture = ExtResource("78")
+texture = ExtResource("530")
 expand_mode = 1
 mouse_filter = 2
 
@@ -325,7 +332,7 @@ offset_right = 216
 offset_top = -134.5
 offset_bottom = 134.5
 pivot_offset = Vector2(216.0, 134.5)
-texture = ExtResource("79")
+texture = ExtResource("531")
 expand_mode = 1
 mouse_filter = 2
 
@@ -352,7 +359,7 @@ offset_right = 210.5
 offset_top = -20
 offset_bottom = 20
 pivot_offset = Vector2(210.5, 20.0)
-texture = ExtResource("80")
+texture = ExtResource("532")
 expand_mode = 1
 mouse_filter = 2
 
@@ -374,6 +381,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_8")
 mouse_filter = 2
+metadata/user_data = "NoOutline"
 
 [node name="_imgBtnEquip" type="TextureRect" parent="_root/_imgPopup"]
 anchor_left = 0.19
@@ -385,7 +393,7 @@ offset_right = 77
 offset_top = -30
 offset_bottom = 30
 pivot_offset = Vector2(77.0, 30.0)
-texture = ExtResource("43")
+texture = ExtResource("533")
 expand_mode = 1
 mouse_filter = 2
 
@@ -401,12 +409,15 @@ offset_bottom = 22
 pivot_offset = Vector2(35.5, 22.0)
 text = "txt_equip"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "width:135"
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_9")
 mouse_filter = 2
+metadata/user_data = "localize2,fitTextWidth:135"
 
 [node name="_imgBtnUpgrade" type="TextureRect" parent="_root/_imgPopup"]
 anchor_left = 0.5
@@ -418,7 +429,7 @@ offset_right = 77
 offset_top = -30
 offset_bottom = 30
 pivot_offset = Vector2(77.0, 30.0)
-texture = ExtResource("32")
+texture = ExtResource("478")
 expand_mode = 1
 mouse_filter = 2
 
@@ -434,12 +445,15 @@ offset_bottom = 22
 pivot_offset = Vector2(55.5, 22.0)
 text = "txt_upgrade"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "width:125"
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_10")
 mouse_filter = 2
+metadata/user_data = "localize2,fitTextWidth:125"
 
 [node name="_imgUpgradeTooltip" type="TextureRect" parent="_root/_imgPopup/_imgBtnUpgrade"]
 anchor_left = 0.5
@@ -451,7 +465,7 @@ offset_right = 140.5
 offset_top = -58
 offset_bottom = -0
 pivot_offset = Vector2(140.5, 58.0)
-texture = ExtResource("61")
+texture = ExtResource("512")
 expand_mode = 1
 mouse_filter = 2
 visible = false
@@ -468,12 +482,15 @@ offset_bottom = 16.5
 pivot_offset = Vector2(108.5, 16.5)
 text = "txt_not_enough_materials"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "width:260"
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_11")
 mouse_filter = 2
+metadata/user_data = "localize2,fitTextWidth:260"
 
 [node name="_imgUpgradeTooltipBig" type="NinePatchRect" parent="_root/_imgPopup/_imgBtnUpgrade"]
 anchor_left = 0.5
@@ -485,7 +502,7 @@ offset_right = 140.5
 offset_top = -115
 offset_bottom = -0
 pivot_offset = Vector2(140.5, 115.0)
-texture = ExtResource("61")
+texture = ExtResource("512")
 patch_margin_left = 92
 patch_margin_right = 92
 patch_margin_top = 19
@@ -504,6 +521,9 @@ offset_top = -47.5
 offset_bottom = 47.5
 pivot_offset = Vector2(132.5, 47.5)
 text = "Đây là tooltip Đây là tooltip Đây là tooltip Đây là tooltip Đây là tooltip"
+metadata/ck_text = true
+metadata/ck_fit = "multiple"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -512,6 +532,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_12")
 mouse_filter = 2
+metadata/user_data = "fitMultipleLine"
 
 [node name="_imgBtnMaxUpgrade" type="TextureRect" parent="_root/_imgPopup"]
 anchor_left = 0.81
@@ -523,7 +544,7 @@ offset_right = 77
 offset_top = -30
 offset_bottom = 30
 pivot_offset = Vector2(77.0, 30.0)
-texture = ExtResource("81")
+texture = ExtResource("534")
 expand_mode = 1
 mouse_filter = 2
 
@@ -539,12 +560,15 @@ offset_bottom = 17.5
 pivot_offset = Vector2(65.0, 17.5)
 text = "txt_max_upgrade"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "width:135"
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_13")
 mouse_filter = 2
+metadata/user_data = "localize2,fitTextWidth:135"
 
 [node name="_imgMaxUpgradeTooltip" type="TextureRect" parent="_root/_imgPopup/_imgBtnMaxUpgrade"]
 anchor_left = 0.5
@@ -556,7 +580,7 @@ offset_right = 140.5
 offset_top = -58
 offset_bottom = -0
 pivot_offset = Vector2(140.5, 58.0)
-texture = ExtResource("61")
+texture = ExtResource("512")
 expand_mode = 1
 mouse_filter = 2
 visible = false
@@ -573,12 +597,15 @@ offset_bottom = 16.5
 pivot_offset = Vector2(108.5, 16.5)
 text = "txt_not_enough_materials"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "width:260"
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_14")
 mouse_filter = 2
+metadata/user_data = "localize2,fitTextWidth:260"
 
 [node name="_layoutClose" type="Panel" parent="_root/_imgPopup"]
 anchor_left = 0.875

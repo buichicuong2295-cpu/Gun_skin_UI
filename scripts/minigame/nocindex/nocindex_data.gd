@@ -51,6 +51,7 @@ var _milestone: MilestoneProgress = null
 var _tutorial: Tutorial = null
 var _tutorialActive := false
 var _featureConfig = null
+var _offer: NocIndexOfferData = null  # the 1st-pay / repay offer running
 var _enabled := false
 
 
@@ -104,6 +105,7 @@ func clearLogin() -> void:
 	_tutorial = null
 	_tutorialActive = false
 	_featureConfig = null
+	_offer = null
 	_enabled = false
 
 
@@ -478,6 +480,17 @@ func shouldRunTutorial() -> bool:
 
 func setTutorialActive(v: bool) -> void: _tutorialActive = v
 func isTutorialActive() -> bool: return _tutorialActive
+
+
+func setOffer(offer: NocIndexOfferData) -> void:
+	_offer = offer
+
+
+## the offer still running, null when none / over
+func getOffer() -> NocIndexOfferData:
+	if _offer and not _offer.isActive():
+		_offer = null
+	return _offer
 
 
 func setFeatureConfig(cfg) -> void:

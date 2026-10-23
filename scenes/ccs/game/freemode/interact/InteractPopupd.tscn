@@ -1,14 +1,14 @@
-[gd_scene load_steps=20 format=3]
+[gd_scene load_steps=21 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_close.png.tres" id="107"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/freemode/frames/interact/interact_popup.png.tres" id="1918"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/freemode/frames/interact/interact_frame_name.png.tres" id="1919"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_add_friend_green.png.tres" id="1921"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/member-ship-0/frame_member_ship_1.png.tres" id="1922"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/freemode/frames/interact/interact_tab.png.tres" id="1924"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/freemode/frames/interact/interact_btn_tab_1.png.tres" id="1925"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/freemode/frames/interact/interact_btn_tab_2.png.tres" id="1926"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/freemode/frames/interact/interact_popup.png.tres" id="1895"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/freemode/frames/interact/interact_frame_name.png.tres" id="1896"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_add_friend_green.png.tres" id="1898"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/member-ship-1/frame_member_ship_1.png.tres" id="1899"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/freemode/frames/interact/interact_tab.png.tres" id="1901"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/freemode/frames/interact/interact_btn_tab_1.png.tres" id="1902"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/freemode/frames/interact/interact_btn_tab_2.png.tres" id="1903"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
 font = ExtResource("9")
@@ -21,21 +21,34 @@ font_size = 24
 font_color = Color(0.85882, 0.85882, 0.043137, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
-texture = ExtResource("1921")
+texture = ExtResource("1898")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
-texture = ExtResource("1921")
+texture = ExtResource("1898")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5"]
-texture = ExtResource("1921")
+texture = ExtResource("1898")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6"]
-texture = ExtResource("1921")
+texture = ExtResource("1898")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
-[sub_resource type="LabelSettings" id="LabelSettings_7"]
-font = ExtResource("9")
-font_size = 26
-font_color = Color(0.35686, 0.56078, 0.78039, 1)
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_8"]
 font = ExtResource("9")
@@ -47,7 +60,12 @@ font = ExtResource("9")
 font_size = 26
 font_color = Color(0.35686, 0.56078, 0.78039, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_10"]
+[sub_resource type="LabelSettings" id="LabelSettings_10"]
+font = ExtResource("9")
+font_size = 26
+font_color = Color(0.35686, 0.56078, 0.78039, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_11"]
 bg_color = Color(1, 1, 1, 0)
 
 [node name="Node" type="Control"]
@@ -55,6 +73,8 @@ bg_color = Color(1, 1, 1, 0)
 offset_right = 0
 
 offset_bottom = 0
+
+mouse_filter = 2
 
 [node name="_imgPopup" type="TextureRect" parent="."]
 anchor_left = 0
@@ -66,7 +86,7 @@ offset_right = 272.5
 offset_top = -311
 offset_bottom = 311
 pivot_offset = Vector2(272.5, 311.0)
-texture = ExtResource("1918")
+texture = ExtResource("1895")
 expand_mode = 1
 mouse_filter = 2
 
@@ -80,7 +100,7 @@ offset_right = 269
 offset_top = -366.5
 offset_bottom = 366.5
 pivot_offset = Vector2(269.0, 366.5)
-texture = ExtResource("1922")
+texture = ExtResource("1899")
 expand_mode = 1
 mouse_filter = 2
 
@@ -94,7 +114,7 @@ offset_right = 110
 offset_top = -37
 offset_bottom = 37
 pivot_offset = Vector2(110.0, 37.0)
-texture = ExtResource("1919")
+texture = ExtResource("1896")
 expand_mode = 1
 mouse_filter = 2
 
@@ -159,6 +179,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_3")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_4")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_5")
 theme_override_styles/hover = SubResource("StyleBoxTexture_6")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_7")
 mouse_filter = 0
 
 [node name="_imgFlag" type="TextureRect" parent="_imgPopup/_frameName"]
@@ -184,7 +205,7 @@ offset_right = 511.5
 offset_top = -30
 offset_bottom = 30
 pivot_offset = Vector2(240.5, 30.0)
-texture = ExtResource("1924")
+texture = ExtResource("1901")
 expand_mode = 1
 mouse_filter = 2
 
@@ -198,9 +219,9 @@ offset_right = 160.392
 offset_top = -60
 offset_bottom = -4
 pivot_offset = Vector2(80.0, 0.0)
-texture_normal = ExtResource("1925")
-texture_pressed = ExtResource("1925")
-texture_disabled = ExtResource("1926")
+texture_normal = ExtResource("1902")
+texture_pressed = ExtResource("1902")
+texture_disabled = ExtResource("1903")
 ignore_texture_size = true
 stretch_mode = 0
 mouse_filter = 0
@@ -221,8 +242,9 @@ horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_7")
+label_settings = SubResource("LabelSettings_8")
 mouse_filter = 2
+metadata/user_data = "localize"
 
 [node name="_btnInteract" type="TextureButton" parent="_imgPopup/_frameTab"]
 anchor_left = 0.5009
@@ -234,9 +256,9 @@ offset_right = 80
 offset_top = -60
 offset_bottom = -4
 pivot_offset = Vector2(80.0, 0.0)
-texture_normal = ExtResource("1925")
-texture_pressed = ExtResource("1925")
-texture_disabled = ExtResource("1926")
+texture_normal = ExtResource("1902")
+texture_pressed = ExtResource("1902")
+texture_disabled = ExtResource("1903")
 ignore_texture_size = true
 stretch_mode = 0
 mouse_filter = 0
@@ -256,7 +278,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_8")
+label_settings = SubResource("LabelSettings_9")
 mouse_filter = 2
 
 [node name="_btnInventory" type="TextureButton" parent="_imgPopup/_frameTab"]
@@ -269,9 +291,9 @@ offset_right = 80
 offset_top = -60
 offset_bottom = -4
 pivot_offset = Vector2(80.0, 0.0)
-texture_normal = ExtResource("1925")
-texture_pressed = ExtResource("1925")
-texture_disabled = ExtResource("1926")
+texture_normal = ExtResource("1902")
+texture_pressed = ExtResource("1902")
+texture_disabled = ExtResource("1903")
 ignore_texture_size = true
 stretch_mode = 0
 mouse_filter = 0
@@ -291,7 +313,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_9")
+label_settings = SubResource("LabelSettings_10")
 mouse_filter = 2
 
 [node name="_btnClose" type="TextureButton" parent="_imgPopup"]
@@ -322,5 +344,5 @@ offset_top = -93.7396
 offset_bottom = 293.077
 pivot_offset = Vector2(239.23515, 0.0)
 clip_contents = true
-theme_override_styles/panel = SubResource("StyleBoxFlat_10")
+theme_override_styles/panel = SubResource("StyleBoxFlat_11")
 mouse_filter = 0

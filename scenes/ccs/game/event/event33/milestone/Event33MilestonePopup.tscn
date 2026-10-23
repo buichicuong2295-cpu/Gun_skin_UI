@@ -1,16 +1,16 @@
-[gd_scene load_steps=20 format=3]
+[gd_scene load_steps=21 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_close.png.tres" id="20"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30/event30_milestone_bg.png.tres" id="739"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event22/event22_bigreward_bar.png.tres" id="743"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event33/event33_milestone_progress_1.png.tres" id="1696"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event33/event33_milestone_progress_2.png.tres" id="1697"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event33/event33_popup_milestone.png.tres" id="1699"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/event/event33/milestone/Event33MilestoneFinalWidget.tscn" id="1700"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event33/event33_callout.png.tres" id="1701"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event33/event33_title_base.png.tres" id="1702"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event22/event22_bigreward_bar.png.tres" id="1131"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event30/event30_milestone_bg.png.tres" id="1436"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event33/event33_milestone_progress_1.png.tres" id="1581"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event33/event33_milestone_progress_2.png.tres" id="1582"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event33/event33_popup_milestone.png.tres" id="1584"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/event/event33/milestone/Event33MilestoneFinalWidget.tscn" id="1585"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event33/event33_callout.png.tres" id="1586"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event33/event33_title_base.png.tres" id="1587"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(0, 0, 0, 0.23137)
@@ -32,15 +32,33 @@ outline_color = Color(0.66275, 0.35686, 0.062745, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5"]
 texture = ExtResource("20")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6"]
 texture = ExtResource("20")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7"]
 texture = ExtResource("20")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8"]
 texture = ExtResource("20")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_9"]
 
 [node name="Layer" type="Control"]
 offset_right = 640
@@ -70,7 +88,7 @@ offset_right = 140
 offset_top = -226.975
 offset_bottom = 226.975
 pivot_offset = Vector2(140.0, 226.975)
-texture = ExtResource("739")
+texture = ExtResource("1436")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(2, 2)
@@ -85,10 +103,14 @@ offset_right = 370
 offset_top = -490.5
 offset_bottom = 490.5
 pivot_offset = Vector2(370.0, 490.5)
-texture = ExtResource("1699")
+texture = ExtResource("1584")
+patch_margin_left = 224
+patch_margin_right = 191
+patch_margin_top = 443
+patch_margin_bottom = 130
 mouse_filter = 2
 
-[node name="_finalMilestone" parent="_layout/_imgPopup" instance=ExtResource("1700")]
+[node name="_finalMilestone" parent="_layout/_imgPopup" instance=ExtResource("1585")]
 anchor_left = 0.5
 anchor_right = 0.5
 anchor_top = 1
@@ -127,7 +149,11 @@ offset_right = 17.5
 offset_top = -980
 offset_bottom = 20
 pivot_offset = Vector2(17.5, 1000.0)
-texture = ExtResource("1696")
+texture = ExtResource("1581")
+patch_margin_left = 11
+patch_margin_right = 11
+patch_margin_top = 28
+patch_margin_bottom = 28
 mouse_filter = 2
 
 [node name="_imgProgress" type="NinePatchRect" parent="_layout/_imgPopup/_scrollView/_scrollView_Content/_imgProgressBgr"]
@@ -140,7 +166,11 @@ offset_right = 12.5
 offset_top = -67
 offset_bottom = -0
 pivot_offset = Vector2(12.5, 67.0)
-texture = ExtResource("1697")
+texture = ExtResource("1582")
+patch_margin_left = 6
+patch_margin_right = 6
+patch_margin_top = 22
+patch_margin_bottom = 22
 mouse_filter = 2
 
 [node name="_panelBottom" type="Panel" parent="_layout/_imgPopup/_scrollView/_scrollView_Content"]
@@ -166,7 +196,7 @@ offset_right = 113
 offset_top = -29.5
 offset_bottom = 29.5
 pivot_offset = Vector2(0.0, 29.5)
-texture = ExtResource("1701")
+texture = ExtResource("1586")
 expand_mode = 1
 mouse_filter = 2
 
@@ -198,9 +228,10 @@ offset_right = 170
 offset_top = -58
 offset_bottom = 58
 pivot_offset = Vector2(170.0, 58.0)
-texture = ExtResource("1702")
+texture = ExtResource("1587")
 expand_mode = 1
 mouse_filter = 2
+metadata/user_data = "resetSize"
 
 [node name="_txtTitle" type="Label" parent="_layout/_imgPopup/_imgTitleBase"]
 anchor_left = 0.5
@@ -220,6 +251,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_4")
 mouse_filter = 2
+metadata/user_data = "localize"
 
 [node name="_imgBgrTop" type="TextureRect" parent="_layout"]
 anchor_left = 0.5
@@ -231,7 +263,7 @@ offset_right = 248
 offset_top = -320
 offset_bottom = -0
 pivot_offset = Vector2(248.0, 320.0)
-texture = ExtResource("743")
+texture = ExtResource("1131")
 expand_mode = 1
 mouse_filter = 2
 visible = false
@@ -250,4 +282,5 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_5")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_6")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_7")
 theme_override_styles/hover = SubResource("StyleBoxTexture_8")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_9")
 mouse_filter = 0

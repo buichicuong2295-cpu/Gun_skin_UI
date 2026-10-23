@@ -1,8 +1,11 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/e28_token.png.tres" id="1441"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event-ranking/event04_frame_token_1.png.tres" id="1487"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/e28_token.png.tres" id="1329"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event28/e28-train/ranking/rank_01.png.tres" id="1374"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event-ranking/event04_frame_token_1.png.tres" id="1375"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event28/e28-train/ranking/Frame_ava_yellow.png.tres" id="1376"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event28/e28-train/ranking/yellow_star_rank.png.tres" id="1377"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -23,6 +26,8 @@ font_color = Color(1, 1, 0.38431, 1)
 offset_right = 0
 
 offset_bottom = 0
+
+mouse_filter = 2
 
 [node name="_layoutRoot" type="Panel" parent="."]
 anchor_left = 0
@@ -47,6 +52,7 @@ offset_right = 98
 offset_top = -121
 offset_bottom = 121
 pivot_offset = Vector2(98.0, 121.0)
+texture = ExtResource("1374")
 expand_mode = 1
 mouse_filter = 2
 
@@ -60,7 +66,7 @@ offset_right = 54
 offset_top = -16.5
 offset_bottom = 16.5
 pivot_offset = Vector2(54.0, 16.5)
-texture = ExtResource("1487")
+texture = ExtResource("1375")
 expand_mode = 1
 mouse_filter = 2
 
@@ -74,7 +80,7 @@ offset_right = 53.6608
 offset_top = -69.5273
 offset_bottom = 30.4727
 pivot_offset = Vector2(50.0, 50.0)
-texture = ExtResource("1441")
+texture = ExtResource("1329")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.4, 0.4)
@@ -95,6 +101,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_2")
 mouse_filter = 2
+metadata/user_data = "Empty"
 
 [node name="_nodeAvatar" type="Control" parent="_layoutRoot"]
 anchor_left = 0.5
@@ -130,6 +137,7 @@ offset_right = 44.5
 offset_top = -54
 offset_bottom = 50
 pivot_offset = Vector2(44.5, 52.0)
+texture = ExtResource("1376")
 expand_mode = 1
 mouse_filter = 2
 
@@ -143,6 +151,9 @@ offset_right = 72.5
 offset_top = -18
 offset_bottom = 18
 pivot_offset = Vector2(72.5, 18.0)
+metadata/ck_text = true
+metadata/ck_fit = "ellipsis"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -150,6 +161,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
+metadata/user_data = "ellipsis,EmptyString"
 
 [node name="_imgRankBox" type="TextureRect" parent="_layoutRoot"]
 anchor_left = 0
@@ -161,6 +173,7 @@ offset_right = 53.368
 offset_top = -271.016
 offset_bottom = -211.016
 pivot_offset = Vector2(29.0, 30.0)
+texture = ExtResource("1377")
 expand_mode = 1
 mouse_filter = 2
 

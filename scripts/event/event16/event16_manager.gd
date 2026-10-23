@@ -10,7 +10,7 @@ const T := Event16Constants.THEME
 ## theme -> its sheet folder (event16-<name>)
 const SHEETS := {T.FRUIT: "fruit", T.XMAS: "xmas", T.TET: "tet", T.WOMAN: "woman", T.LABOUR: "labour",
 	T.SUMMER: "summer", T.MID_AUTUMN: "mid-autumn", T.HALLOWEEN: "halloween", T.FALL: "fall", T.LOVE: "love",
-	T.QIXI_FESTIVAL: "qixi", T.LAC_VIET: "lac-viet"}
+	T.QIXI_FESTIVAL: "qixi", T.LAC_VIET: "lac-viet", T.BLACK_FRIDAY: "black-friday"}
 
 const EVENT16_OPEN_LAYER := "EVENT16_OPEN_LAYER"  # CUSTOM_EVENT
 const EVENT16_SHOW_ITEM_TIP := "EVENT16_SHOW_ITEM_TIP"  # {itemId, node}
@@ -108,6 +108,9 @@ func getCCS(layoutName: String) -> String:
 	var p := CCS_DIR + _themeConfig.getCCSFolder() + "/" + layoutName + ".tscn"
 	if ResourceLoader.exists(p):
 		return p
+	p = CCS_DIR + _themeConfig.getCCSFolder().replace("_", "-") + "/" + layoutName + ".tscn"  # lac_viet -> lac-viet
+	if ResourceLoader.exists(p):
+		return p
 	p = CCS_DIR + "common/" + layoutName + ".tscn"
 	return p if ResourceLoader.exists(p) else CCS_DIR + "fruit/" + layoutName + ".tscn"
 
@@ -121,7 +124,7 @@ const FISH_ATLAS := {"fruit": Res.spine_Tiencalehoi_fruit, "xmas": Res.spine_Tie
 	"woman": Res.spine_Tiencalehoi_woman, "labor": Res.spine_Tiencalehoi_labor, "summer": Res.spine_Tiencalehoi_summer,
 	"mid_autumn": Res.spine_Tiencalehoi_mid_autumn, "halloween": Res.spine_Tiencalehoi_halloween,
 	"fall": Res.spine_Tiencalehoi_fall, "love": Res.spine_Tiencalehoi_love, "qixi": Res.spine_Tiencalehoi_qixi,
-	"lac_viet": Res.spine_Tiencalehoi_lac_viet}
+	"lac_viet": Res.spine_Tiencalehoi_lac_viet, "black_friday": Res.spine_Tiencalehoi_black_friday}
 
 
 ## the info arrived: the lobby event menu shows / refreshes the event

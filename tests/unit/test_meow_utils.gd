@@ -9,6 +9,7 @@ const CASES := [
 
 
 func _initialize() -> void:
+	load("res://tests/tools/error_logger.gd").install("test_meow_utils")  # env ERROR_LOG=<file>
 	var fail := 0
 	for c in CASES:
 		var a := MeowUtils.formatNumber(c[0], 9, true)

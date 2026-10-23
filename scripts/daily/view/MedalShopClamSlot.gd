@@ -4,7 +4,8 @@
 ## waiting: tap to open; opening: countdown, bobbing; ready: "touch to open", bouncing, red dot. A tap sends the
 ## open / claim request (DailyModule); CLAIM_CLAM refreshes it to the next clam.
 ## The node's origin is the slot centre (192 x 308, like MedalShopItemUI).
-## TODO(GĐ3): VIP shell bonus line (VipData), cheat button.
+## TODO(GĐ3): VIP shell bonus line (VipData).
+## Non-live: the "Mở lẹ" cheat button (_layoutCheat) shortens the opening clam ("pearl;<h>;<m>").
 class_name MedalShopClamSlot
 extends BaseNode
 
@@ -31,7 +32,9 @@ func _init() -> void:
 	clam.position = _clamBase
 	ui("_bgTimer").visible = false
 	ui("_imgPanelInfo").visible = false
-	ui("_layoutCheat").visible = false
+	ui("_layoutCheat").visible = CheatModule.getInstance().isEnabled()
+	if CheatModule.getInstance().isEnabled():
+		GameUtils.initPressableWidget(ui("_layoutCheat"), _cheatClamTime)
 	(ui("_btnInfo") as Control).modulate.a = 1.0
 	for n in ["_txtName", "_txtTimer", "_txtTimeDuration", "_txtOpening", "_txtTouchToOpen"]:
 		var l: Label = ui(n)
@@ -368,3 +371,23 @@ func show_item(delay: float) -> void:
 
 func hasRedDot() -> bool:
 	return _status == DailyModuleData.CLAM_READY_TO_CLAIM
+
+
+## createLayoutCheat / _cheatClamTime: cheat "pearl;<hours>;<minutes>" of the time left (a minute less when under 10 s
+## of the minute are left), not under 70 s
+func _cheatClamTime() -> void:
+	var remainTime := _remainTimeCooldown
+	if remainTime == 0:
+		return
+	if remainTime < 70:
+		GuiSystemToast.showSystemToast("Còn ít giây thôi, không cheat được, đợi tí nha")
+		return
+	var hours := floori(remainTime / 3600)
+	var minutes := floori(fmod(remainTime, 3600) / 60)
+	var seconds := fmod(remainTime, 60)
+	if seconds < 10:
+		minutes -= 1
+		if minutes < 0:
+			hours -= 1
+			minutes = 59
+	CheatModule.getInstance().sendCmd("pearl;%d;%d" % [hours, minutes])

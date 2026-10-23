@@ -87,6 +87,9 @@ func run() -> int:
 	_check("scene opened", await _waitFor(func(): return is_instance_valid(BCScene.instance), 3.0))
 	var scene: BCScene = BCScene.instance
 	await _wait(0.5)
+	var rating := scene.imgRating
+	_check("rating badge bottom right (margin 12 / 8)", is_instance_valid(rating) and rating.texture == ResMgr.getTexture(Res.rating_png)
+		and rating.get_rect().end.distance_to(scene.size - BCScene.RATING_MARGIN) < 2)
 	var data := BCModule.getInstance().getData()
 	_check("mode gold", data.getMode() == BCUtils.BC_MODE.GOLD)
 	print("  labels: ", (scene.guiBCUser._label(0) as Label).text, " | ", (scene.guiBCUser._label(2) as Label).text, " | gold ", (scene.guiBCUser.ui("labelNumDiamond") as Label).text)

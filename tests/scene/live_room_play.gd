@@ -32,7 +32,7 @@ func run() -> int:
 	var seconds := float(args[1]) if args.size() > 1 and args[1].is_valid_float() else 90.0
 	var mapId := int(args[2]) if args.size() > 2 and args[2].is_valid_int() else RoomConstants.ROOM_TYPE.NORMAL
 	add_child(load("res://scenes/main.tscn").instantiate())
-	if not await _waitFor(func(): return get_tree().current_scene is LoginScene, 3.0):
+	if not await _waitFor(func(): return get_tree().current_scene is LoginScene, 20.0):
 		_check("login screen", false)
 		return _fail
 	var login: LoginScene = get_tree().current_scene

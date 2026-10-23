@@ -3,6 +3,7 @@
 ## Index: assets/markets/<mk>/frame_index.json, written by tools/pipeline/build_ui.py:
 ##   frames: sprite-frame name -> AtlasTexture .tres     files: loose image/font file name -> path
 ## Market files win over common ones (same order as Cocos search paths res_<mk>/ then res/).
+## Text sheet frames (images with text) follow the language: Localization.localizeTexturePath (replaceTextSheet).
 class_name ResMgr
 extends RefCounted
 
@@ -24,11 +25,11 @@ static func _load() -> void:
 	_files = data.get("files", {})
 
 
-## cc.spriteFrameCache.getSpriteFrame(name): null when unknown
+## cc.spriteFrameCache.getSpriteFrame(name): null when unknown (a text sheet frame: the current language's)
 static func getFrame(name: String) -> Texture2D:
 	_load()
 	var p: String = _frames.get(name, "")
-	return load(p) if p != "" else null
+	return load(Localization.localizeTexturePath(p)) if p != "" else null
 
 
 static func hasFrame(name: String) -> bool:
@@ -39,10 +40,10 @@ static func hasFrame(name: String) -> bool:
 ## res:// path of a texture by frame name / file name / path ("" when unknown) — for BBCode [img]
 static func getTexturePath(name_or_path: String) -> String:
 	if name_or_path.begins_with("res://"):
-		return name_or_path if ResourceLoader.exists(name_or_path) else ""
+		return Localization.localizeTexturePath(name_or_path) if ResourceLoader.exists(name_or_path) else ""
 	_load()
 	var base := name_or_path.get_file()
-	return _frames.get(base, _files.get(base, ""))
+	return Localization.localizeTexturePath(_frames.get(base, _files.get(base, "")))
 
 
 ## Texture by sprite-frame name, loose file name, or res:// path (PLIST_TEXTURE and LOCAL_TEXTURE alike)
@@ -50,7 +51,7 @@ static func getTexture(name_or_path: String) -> Texture2D:
 	if name_or_path == "":
 		return null
 	if name_or_path.begins_with("res://"):
-		return load(name_or_path) if ResourceLoader.exists(name_or_path) else null
+		return load(Localization.localizeTexturePath(name_or_path)) if ResourceLoader.exists(name_or_path) else null
 	# frames with a folder in their name ("latca/fish/17.png") are keyed by the full name, like cc.spriteFrameCache
 	var tex := getFrame(name_or_path) if name_or_path.contains("/") else null
 	if tex:

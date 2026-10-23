@@ -15,6 +15,7 @@ var _pnl: Control
 var _layoutClaim: Control
 var _txtNote: Label
 var _idleTween: Tween = null
+var _rankingDataPending := false
 
 
 func _init() -> void:
@@ -79,6 +80,27 @@ func _checkIsRanking() -> void:
 		removeEventListeners()
 
 
+## the ranking is being asked again: nothing shown (no stale rows / claim button) until markRankingDataReady
+func markRankingDataPending() -> void:
+	_rankingDataPending = true
+	_users = []
+	if _myRank:
+		_myRank.visible = false
+	for top in _tops:
+		top.visible = false
+	if _list:
+		_list.clear_items()
+	_layoutClaim.visible = false
+	_layoutClaim.scale = Vector2.ONE
+	if _idleTween:
+		_idleTween.kill()
+		_idleTween = null
+
+
+func markRankingDataReady() -> void:
+	_rankingDataPending = false
+
+
 func setBtnCloseVisible(v: bool) -> void:
 	_btnClose.visible = v
 
@@ -99,7 +121,7 @@ func _syncData() -> void:
 	if _list == null:
 		return
 	_myRank.visible = false
-	_users = Event28Manager.getInstance().getData().getRankingUsers()
+	_users = [] if _rankingDataPending else Event28Manager.getInstance().getData().getRankingUsers()
 	var me := EventRankingData._myUserId()
 	for i in _users.size():
 		if _users[i] and _users[i].getUserID() == me:
@@ -132,7 +154,7 @@ func _syncData() -> void:
 
 func updateStateBtnClaimGift() -> void:
 	var data := Event28Manager.getInstance().getData()
-	var hasReward := data.hasReward() and _myRank.hasReward()
+	var hasReward := not _rankingDataPending and data.hasReward() and _myRank != null and _myRank.hasReward()
 	_layoutClaim.visible = hasReward
 	if _idleTween:
 		_idleTween.kill()

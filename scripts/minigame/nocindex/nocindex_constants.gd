@@ -34,6 +34,7 @@ const Event := {
 	SessionEnded = "NocIndexSessionEnded",
 	TutorialUpdated = "NocIndexTutorialUpdated",
 	TutorialCandleArrived = "NocIndexTutorialCandleArrived",
+	OfferUpdated = "NocIndexOfferUpdated",  # the 1st-pay / repay offer changed: new / gone / expired / gold-gem pick
 }
 
 ## onboarding steps (GDD tutorial §1.4)
@@ -53,6 +54,8 @@ const Commodity := {FUEL = 1, STEEL = 2, BANK = 3}
 const TradeSide := {BUY = 1, SELL = 2}
 const RewardItemId := {GOLD = -2, DIAMOND = -3, SHELL = -4}
 const CandleItemId := 15
+## RequestPersonalizedOfferList.context: "funding_tab" lets the server decide the auto popup (1st-pay offer)
+const OfferContext := {ENTER = "", FUNDING_TAB = "funding_tab"}
 const RankingPointItemId := 20650
 const DefaultConversionRates := [
 	{itemId = -2, exchangeRateX10000 = 160000},

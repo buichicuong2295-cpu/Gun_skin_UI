@@ -233,6 +233,8 @@ func run() -> int:
 	_check("offer popup closed (close + hide): callback once", opened and calls[0] == 1)
 
 	await _testFirstPay(screen)
+	_testCouponsAndTracking()
+	_testZLP(screen)
 
 	# a new OFFER_INFO of the same type replaces the offers
 	OfferNetworkManager.getInstance().onGameMessage(PacketId.OFFER_INFO, _packet(OfferConstant.TYPE.MAIN_MENU))
@@ -294,3 +296,70 @@ func _testFirstPay(screen: Control) -> void:
 	await get_tree().create_timer(0.6).timeout
 	_check("a purchase on ATM: closed, the callback once", not is_instance_valid(popup) and calls[0] == 1)
 	fp.clearOnLogin()
+
+
+## JS 6b72009327 -> 847b77248c: the magic wand bonus on offer gifts, MANUAL tracking default, the Offer 1st channel
+## list filtered once (shown kinds from the server), getGiftForChannel, the ZLP rename (theme 12)
+func _testCouponsAndTracking() -> void:
+	var om := OfferManager.getInstance()
+	var lm := LobbyModule.getInstance()
+	var couponId: int = ItemConstants.ITEM_ID.OFFER_COUPON_01
+	var hadInv: bool = lm._inventoryItemsMap.has(couponId)
+	var oldInv = lm._inventoryItemsMap.get(couponId)
+	lm._inventoryItemsMap[couponId] = {"itemId": couponId, "val1": 50.0}
+	var now := TimeUtil.now()
+	om.setOfferCouponsFromProto([{"itemId": couponId, "expiredSec": [now + 7200, now + 3600]},
+		{"itemId": couponId, "expiredSec": []}, {"itemId": couponId, "expiredSec": [now - 10]}])
+	_check("coupons: the empty one skipped", om.getOfferCoupons().size() == 2)
+	var next := om.getNextExpiringCoupon()
+	_check("next expiring coupon: the running one", next != null and is_equal_approx(next.getMinExpiredSeconds(), now + 3600))
+	_check("active coupon percent 50", is_equal_approx(om.getActiveCouponPercent(), 50))
+	_check("coupon bonus: gold 1001 -> 1501 (floor)", is_equal_approx(om.applyCouponToGiftAmount(ItemConstants.ITEM_ID.GOLD, 1001), 1501))
+	_check("coupon bonus: gems too", is_equal_approx(om.applyCouponToGiftAmount(ItemConstants.ITEM_ID.GEM, 10), 15))
+	_check("coupon bonus: not other items", is_equal_approx(om.applyCouponToGiftAmount(ItemConstants.ITEM_ID.FREEZE, 10), 10))
+	om.setOfferCouponsFromProto([{"itemId": couponId, "expiredSec": [now - 10]}])
+	_check("expired coupon: no bonus", om.getActiveCouponPercent() == 0
+		and is_equal_approx(om.applyCouponToGiftAmount(ItemConstants.ITEM_ID.GOLD, 1000), 1000))
+	om.setOfferCoupons([])
+	if hadInv:
+		lm._inventoryItemsMap[couponId] = oldInv
+	else:
+		lm._inventoryItemsMap.erase(couponId)
+	# a manual open (no fromFlow) still tracks, as MANUAL
+	om.markOfferFirstPayClickTracking(CH.ATM, false, null)
+	var pend = om.getPendingOfferFirstPayTracking()
+	_check("first pay click without flow: MANUAL", pend is Dictionary and pend["fromFlow"] == OfferManager.FROM_FLOW.MANUAL)
+	om.sendAutoPopupTracking(OfferManager.FEATURE.OFFER, OfferManager.POPUP_ACTION.PopupClickPay, "7", CH.ATM, false, 0, null)
+	pend = om.getPendingOfferPaymentTracking()
+	_check("offer click without flow: pending, MANUAL", pend is Dictionary and pend["fromFlow"] == OfferManager.FROM_FLOW.MANUAL
+		and om.getPendingOfferFirstPayTracking() == null)
+	om.clearOnLogin()
+	# the Offer 1st channel list: index and channel from the same filtered list (SMS is not a shown kind)
+	var fp := OfferFistPayData.getInstance()
+	var sms := _channel(CH.SMS, [20000.0], true)
+	var atm := _channel(CH.ATM, [22000.0], true)
+	fp._channels = [sms, atm]
+	fp._currentShownChannel = 0
+	fp._beginTime = TimeUtil.now()
+	var show = fp.getShowingChannel()
+	_check("showing channel: a shown kind (ATM), not SMS at index 0", show is Dictionary and show["channel"].channel == CH.ATM)
+	_check("getGiftForChannel: exactly that channel", fp.getGiftForChannel(CH.SMS) == sms and fp.getGiftForChannel(CH.ZLP) == null)
+	_check("shown kinds: the server's, else ATM / ZLP / VietQR", not OfferFistPayData.getShownChannelIds().is_empty())
+	fp._channels = []
+	fp.refreshChannels()  # not initialised: no-op
+	_check("refreshChannels before init: no-op", fp.getChannels().is_empty())
+	fp.clearOnLogin()
+
+
+func _testZLP(screen: Control) -> void:
+	var icon := OfferIcon.create(OfferConstant.ICON_THEME.THEME_REPAY_ZLP)
+	_check("ZLP icon theme: offer_icon_zlp.png", OfferIcon.THEMES[12][0] == "offer_icon_zlp.png"
+		and ResMgr.getFrame("offer_icon_zlp.png") != null)
+	icon.free()
+	var layer = OfferLayer.create(OfferConstant.THEME.THEME_REPAY_ZLP)
+	screen.add_child(layer)
+	var banner = layer.ui("_imgBanner")
+	var tex = banner.texture if banner is TextureRect or banner is NinePatchRect else null
+	_check("ZLP popup (theme 12): the popup_zlp_2 banner", layer._theme == 12 and tex != null
+		and str(tex.resource_path).ends_with("popup_zlp_2.png"))
+	layer.queue_free()

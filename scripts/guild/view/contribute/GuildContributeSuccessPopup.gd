@@ -16,7 +16,6 @@ static func create() -> GuildContributeSuccessPopup:
 func _init() -> void:
 	super()
 	syncAllChild(Ccs.GuildContributeSuccessPopup)
-	GuildQuestUi.applyTextures(self, "GuildContributeSuccessPopup")
 	_initPopup()
 	GameUtils.initPressableWidget(ui("_layoutClaim"), _onClaimPressed)
 

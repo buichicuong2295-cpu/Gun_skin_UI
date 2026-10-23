@@ -1,9 +1,9 @@
 [gd_scene load_steps=12 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/skip_btn.png.tres" id="239"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/skip_icon.png.tres" id="240"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-1-vn/ChucMung_4.png.tres" id="307"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/skip_btn.png.tres" id="240"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/skip_icon.png.tres" id="241"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-1-vn/ChucMung_4.png.tres" id="312"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(0, 0, 0, 0.69804)
@@ -75,7 +75,7 @@ offset_right = 207.5
 offset_top = -56.5
 offset_bottom = 56.5
 pivot_offset = Vector2(207.5, 56.5)
-texture = ExtResource("307")
+texture = ExtResource("312")
 expand_mode = 1
 mouse_filter = 2
 
@@ -97,6 +97,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
+metadata/user_data = "localize"
 
 [node name="_txtTouchToReceive" type="Label" parent="_layout/_layoutCongrat"]
 anchor_left = 0.5
@@ -116,6 +117,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_4")
 mouse_filter = 2
+metadata/user_data = "localize"
 
 [node name="_layoutOpen" type="Panel" parent="_layout"]
 anchor_left = 0
@@ -151,6 +153,7 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 mouse_filter = 2
+metadata/user_data = "{\"atlas\":\"res.spine.card_collection.bag\",\"animation\":\"tap_to_open\"}"
 
 [node name="_txtTouchToOpen" type="Label" parent="_layout/_layoutOpen"]
 anchor_left = 0.5
@@ -171,6 +174,7 @@ grow_vertical = 2
 label_settings = SubResource("LabelSettings_6")
 mouse_filter = 2
 visible = false
+metadata/user_data = "localize"
 
 [node name="_nodeText" type="Control" parent="_layout/_layoutOpen"]
 anchor_left = 0
@@ -210,7 +214,7 @@ offset_right = 59
 offset_top = -28
 offset_bottom = 28
 pivot_offset = Vector2(59.0, 28.0)
-texture = ExtResource("239")
+texture = ExtResource("240")
 expand_mode = 1
 mouse_filter = 2
 
@@ -224,6 +228,6 @@ offset_right = 17
 offset_top = -18
 offset_bottom = 18
 pivot_offset = Vector2(17.0, 18.0)
-texture = ExtResource("240")
+texture = ExtResource("241")
 expand_mode = 1
 mouse_filter = 2

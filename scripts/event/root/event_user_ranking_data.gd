@@ -1,5 +1,5 @@
-## EventUserRankingData — ported from src/game/event/event22/data/Event22UserRanking.js (Event22UserRanking),
-## the base of Event28UserRankingData / Event30UserRankingData (they only add rewards + createFromProtobufObj).
+## EventUserRankingData — ported from src/game/event/event22/data/Event22UserRanking.js (Event22UserRanking) +
+## src/game/event/root/data/EventUserRankingData.js (rewards, createFromRankingUser), the base of Event28UserRankingData / Event30UserRankingData (they only add rewards + createFromProtobufObj).
 class_name EventUserRankingData
 extends RefCounted
 
@@ -36,4 +36,19 @@ static func createFromProtobufObj(obj: Dictionary) -> EventUserRankingData:
 	res.setUserID(int(obj.get("userID", 0)))
 	res.setUserName(str(obj.get("userName", "")))
 	res.setUserScore(float(obj.get("score", 0)))
+	return res
+
+
+## EventUserRankingData.createFromRankingUser(obj): ica.proto.common.RankingUser or a plain object
+## {userID|userId, userName, score|userScore, rewards, lastUpdated}
+static func createFromRankingUser(obj) -> EventUserRankingData:
+	var res := EventUserRankingData.new()
+	var o: Dictionary = obj if obj is Dictionary else {}
+	res.setUserID(int(o.get("userID", o.get("userId", 0))))
+	res.setUserName(str(o.get("userName", "")))
+	res.setUserScore(float(o.get("score", o.get("userScore", 0))))
+	if o.get("rewards"):
+		res.setRewards(o["rewards"])
+	if o.get("lastUpdated"):
+		res.setLastUpdated(float(o["lastUpdated"]))
 	return res

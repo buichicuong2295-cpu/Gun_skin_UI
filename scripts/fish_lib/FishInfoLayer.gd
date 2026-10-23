@@ -1,7 +1,8 @@
 ## FishInfoLayer — src/game/fish-lib/view/FishInfoLayer.js (layout Ccs.FishInfoLayer): a fish's picture (its swimming
 ## spine / frames for the bosses), name and description; "Catch" joins the map the fish lives in (or shows that the
 ## map is locked). Opened by the info button of a FishCell, one at a time ("popup_fish_info").
-## The jackpot skins (dragon / lion / turtle) show their idle spine. Not ported: FESTIVAL_FISH event token names (Event16).
+## The jackpot skins (dragon / lion / turtle) show their idle spine. The festival fish carries the Event16 token /
+## event names and prize.
 class_name FishInfoLayer
 extends PopupBehavior
 
@@ -96,6 +97,17 @@ func _setData(fishConfig: FishConfigData) -> void:
 ## the numbers some descriptions carry
 func customTextInfo(info: String) -> String:
 	match _fishID:
+		T.FESTIVAL_FISH:
+			# the event's token / name; the prize sent by the server, 0: the fish_config value ("x80") (0618d4cc0c)
+			var e16Config := Event16Manager.getInstance().getConfig()
+			var prize: float = Event16Data.getInstance().getFestivalMermaidPrize()
+			var prizeStr := ""
+			if prize > 0:
+				prizeStr = MeowUtils.formatNumber(prize, 6, true)
+			else:
+				var cfg := FishConfigManager.getInstance().getConfigByID(_fishID)
+				prizeStr = str(cfg.getValue() if cfg else "").trim_prefix("x")
+			info = info.replace("{item}", e16Config.getEventTokenName()).replace("{eventName}", e16Config.getEventName()) 				.replace("{prize}", prizeStr)
 		T.METAL_DRAGON, T.WOOD_DRAGON, T.WATER_DRAGON, T.FIRE_DRAGON, T.EARTH_DRAGON:
 			var cfg := FishConfigManager.getInstance().getConfigByID(_fishID)
 			info = info.replace("@num@", str(cfg.getValue() if cfg else ""))

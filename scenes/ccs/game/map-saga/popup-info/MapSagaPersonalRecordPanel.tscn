@@ -1,9 +1,9 @@
 [gd_scene load_steps=9 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/map-saga/frame_quest1.png.tres" id="2387"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/map-saga/personal_record_flag.png.tres" id="2388"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/map-saga/frame_personal_record.png.tres" id="2389"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/map-saga/frame_quest1.png.tres" id="2390"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/map-saga/personal_record_flag.png.tres" id="2391"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/map-saga/frame_personal_record.png.tres" id="2392"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
 font = ExtResource("9")
@@ -32,6 +32,8 @@ offset_right = 0
 
 offset_bottom = 0
 
+mouse_filter = 2
+
 [node name="_imgPnl" type="NinePatchRect" parent="."]
 anchor_left = 0
 anchor_right = 0
@@ -42,7 +44,11 @@ offset_right = 240
 offset_top = 50
 offset_bottom = 260
 pivot_offset = Vector2(240.0, 0.0)
-texture = ExtResource("2387")
+texture = ExtResource("2390")
+patch_margin_left = 10
+patch_margin_right = 11
+patch_margin_top = 74
+patch_margin_bottom = 74
 mouse_filter = 2
 
 [node name="_txtNote" type="Label" parent="_imgPnl"]
@@ -72,7 +78,7 @@ offset_right = 199.698
 offset_top = -215.556
 offset_bottom = 35.444
 pivot_offset = Vector2(100.5, 125.5)
-texture = ExtResource("2388")
+texture = ExtResource("2391")
 expand_mode = 1
 mouse_filter = 2
 
@@ -135,7 +141,11 @@ offset_right = 128.329
 offset_top = -97.6118
 offset_bottom = 97.6118
 pivot_offset = Vector2(128.32905, 97.61175)
-texture = ExtResource("2389")
+texture = ExtResource("2392")
+patch_margin_left = 9
+patch_margin_right = 10
+patch_margin_top = 10
+patch_margin_bottom = 10
 mouse_filter = 2
 
 [node name="_scrollView" type="ScrollContainer" parent="_imgPnl/_imgSubActions"]

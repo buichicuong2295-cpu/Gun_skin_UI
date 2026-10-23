@@ -15,7 +15,12 @@ static func collectItems(parent: Node, _name: String, frames: Array, amount: int
 		itemCallback: Callable = Callable(), duration: float = 1.0, itemSize = null, targetSize = null,
 		onFinish: Callable = Callable(), firstItemCallBack: Callable = Callable(), firstDelay: float = 0.0,
 		zOrder: int = 0, _itemId: int = 0) -> void:
-	if not is_instance_valid(parent) or frames.is_empty() or frames[0] == null or str(frames[0]) == "":
+	if not is_instance_valid(parent):
+		return
+	if frames.is_empty() or frames[0] == null or str(frames[0]) == "" or amount <= 0:
+		# nothing to fly still reports done: the caller may wait for onFinish to run its next step
+		if onFinish.is_valid():
+			_runAfter(parent, maxf(firstDelay, 0.0), onFinish)
 		return
 	var win := GameUtils.getWinSize(parent)
 	var center := win * 0.5

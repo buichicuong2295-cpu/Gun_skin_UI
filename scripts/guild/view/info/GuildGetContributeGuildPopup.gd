@@ -12,7 +12,6 @@ static func create() -> GuildGetContributeGuildPopup:
 func _init() -> void:
 	super()
 	syncAllChild(Ccs.GuildGetContributeGuildPopup)
-	GuildInfoUi.applyTextures(self, "GuildGetContributeGuildPopup")
 	_initPopup()
 	_initUI.call_deferred()
 	_initEvents()

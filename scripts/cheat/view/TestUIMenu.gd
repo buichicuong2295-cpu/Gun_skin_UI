@@ -1,7 +1,9 @@
 ## TestUIMenu — ported from src/game/cheat/views/TestUIMenu.js (layout Ccs.TestUiMenu)
 ## The "Test UI" side panel of the assistive touch (non-live): slides in from the left (kept on hide), buttons that
-## show a UI without its server flow — share boards in a room (dragon 5 elements / dragon 6 levels / others / fairy
-## fish), a temporary profile cheat, blind box opening, guild level up; "close on run", "clear all".
+## show a UI without its server flow — share boards in a room (dragon 5 elements / dragon 6 levels / others / festival
+## fish with a fruit), a temporary profile cheat, blind box opening, guild level up, the 11 broadcast cases, the
+## interact popup per membership level; "close on run", "clear all".
+## (loadBoardAssets: Cocos sprite sheets, nothing to load in Godot)
 ## Room-only tests need RoomScene.instance (owned by the room port); without a room they say so with a toast.
 ## Not ported: the anti-bomb fish test (FishManager / Jackpot fish nodes with shieldUp + emoTroll: room port), the
 ## prophecy result test (ProphecyPopups.ResultPopup is bound to the prophecy layer's layout, not standalone).
@@ -20,6 +22,9 @@ var _blindBoxIndex := -1
 var _blindBoxItemIds: Array = []
 var _timeoutToRun: SceneTreeTimer = null
 var _guildLevelUpPopup: Node = null
+var _broadcastCases: Array = []  # {label, data: BroadcastData}
+var _broadcastCaseIdx := -1
+var _interactMemberLevel := -1
 
 
 static func create() -> TestUIMenu:
@@ -65,6 +70,10 @@ func _initUI() -> void:
 	onClick(ui("_btnGuildLevelUp"), _testGuildLevelUp)
 	onClick(ui("_btnAntiBomb"), _testAntiBomb)
 	onClick(ui("_btnPopupTienCa"), _testFishBoard)
+	if hasUi("_btnBroadcast"):
+		onClick(ui("_btnBroadcast"), _testBroadcast)
+	if hasUi("_btnPopupInteract"):
+		onClick(ui("_btnPopupInteract"), _testPopupInteract)
 
 
 func _toggleCloseOnRun() -> void:
@@ -127,17 +136,26 @@ func _removeBoard() -> void:
 	_fishBoard = null
 
 
+## _showTestBoard: the previous test board removed, the new one kept on screen (preventAutoHide when the room port
+## has it)
+func _showTestBoard(room: RoomScene, fishType: int, reward: float, boardType: int = -1):
+	_removeBoard()
+	_fishBoard = ShareBoardUtils.showShareBoard(room, room.myGun, fishType, reward, boardType)
+	if _fishBoard and _fishBoard.has_method("preventAutoHide"):
+		_fishBoard.call("preventAutoHide")
+	return _fishBoard
+
+
 func _testDragon5Board() -> void:
 	var room := _room()
 	if room == null:
 		return
-	_removeBoard()
 	if _dragon5BoardType == 0 or _dragon5BoardType == 26:
 		_dragon5BoardType = 12
 	else:
 		_dragon5BoardType += 1
 	var fishId: int = FT.EARTH_DRAGON  # one of the 5 element dragons
-	_fishBoard = ShareBoardUtils.showShareBoard(room, room.myGun, fishId, 3e12, _dragon5BoardType)
+	_showTestBoard(room, fishId, 3e12, _dragon5BoardType)
 	if _fishBoard:
 		_fishBoard.setBonusPercent(300, fishId)
 
@@ -148,26 +166,25 @@ func _testDragon6Board() -> void:
 	if room == null:
 		return
 	var boardIds := [1, 2, 3, 5, 6, 7, 11, 12, 13, 15, 16, 17]
-	_removeBoard()
 	_boardIdx = 0 if _boardIdx < 0 or _boardIdx >= boardIds.size() - 1 else _boardIdx + 1
 	var boardId: int = boardIds[_boardIdx]
-	_fishBoard = ShareBoardUtils.showShareBoard(room, room.myGun, FT.DRAGON, 3e12, boardId % 10)
+	_showTestBoard(room, FT.DRAGON, 3e12, boardId % 10)
 	if _fishBoard and boardId > 10:
 		_fishBoard.setBonusPercent(300, FT.DRAGON)
 
 
-## thunder god, golden carp, boss lion, golden turtle (2 boards), king dragon, thunder cat, octopus mermaid, frog
+## thunder god, golden carp, boss lion, golden turtle (2 boards), king dragon, thunder cat, octopus mermaid, frog,
+## boss Sua (Megalot), jackpot turtle / lion
 func _testOthersBoard() -> void:
 	var room := _room()
 	if room == null:
 		return
-	_removeBoard()
 	var tuples := [[FT.FISH_CATHANTAI], [FT.GOLDEN_CARP], [FT.LION], [FT.WHEEL_BOSS, RoomModule.BOARD_TYPE.TURTLE_NORMAL],
 		[FT.WHEEL_BOSS, RoomModule.BOARD_TYPE.TURTLE_SPECIAL_1], [FT.KING_DRAGON], [FT.THUNDER_CAT], [FT.OCTOPUS_MERMAID],
-		[FT.FISH_COC]]
+		[FT.FISH_COC], [FT.MEGALOT], [FT.JACKPOT, JackpotInfo.SKIN.TURTLE], [FT.JACKPOT, JackpotInfo.SKIN.LION]]
 	_boardIdx = 0 if _boardIdx < 0 or _boardIdx >= tuples.size() - 1 else _boardIdx + 1
 	var config: Array = tuples[_boardIdx]
-	_fishBoard = ShareBoardUtils.showShareBoard(room, room.myGun, config[0], 3e12, config[1] if config.size() > 1 else -1)
+	_showTestBoard(room, config[0], 3e12, config[1] if config.size() > 1 else -1)
 
 
 ## FishManager.createNewFishByType + shieldUp + emoTroll: the room port's fish nodes
@@ -175,11 +192,80 @@ func _testAntiBomb() -> void:
 	GuiSystemToast.showSystemToast("Anti bomb test: not ported (room fish)")
 
 
+## the festival fish board with a fruit: the board listens to the fruit drop when it is mine -> dispatched after the
+## show (the first Event16 fruit, else the peach)
 func _testFishBoard() -> void:
 	var room := _room()
 	if room == null:
 		return
-	ShareBoardUtils.showShareBoard(room, room.myGun, FT.FISH_TIENCAVANG, 3000000)
+	var board = ShareBoardUtils.showShareBoard(room, room.myGun, FT.FESTIVAL_FISH, 3000000)
+	if board == null:
+		return
+	if board.has_method("preventAutoHide"):
+		board.call("preventAutoHide")
+	var fruitIds: Array = Event16Data.getInstance().getAllFruitIds()
+	var fruitId: int = fruitIds[0] if fruitIds.size() > 0 else Event16Constants.FRUIT_IDS[4]  # PEACH
+	EventBus.dispatchCustomEvent(CustomEvent.EVENT16_FRUIT_DROP, RewardItemData.createWithData(fruitId, 1))
+
+
+## _createBroadcastCases: 11 broadcast cases — Slot3, Pegasus (the shortest message: shows the scroll speed), 3
+## jackpots (by room) x 3 membership widgets (0 -> Widget1, Con Bang -> Widget2, Than Long -> Widget3)
+func _createBroadcastCases() -> Array:
+	var cases := []
+	var slot3 := BroadcastData.new()
+	slot3.initTypeSlot3("NguDanSlot3", 88888888)
+	cases.append({label = "1. Slot3 (bang thuong)", data = slot3})
+	var pegasus := BroadcastData.new()
+	pegasus.initTypePegasus(FT.PEGASUS_DIVINE, RoomConstants.ROOM_TYPE.DRAGON_PALACE)
+	cases.append({label = "2. Than Ma xuat hien (bang thuong)", data = pegasus})
+	var jackpots := [{roomType = RoomConstants.ROOM_TYPE.DRAGON_PALACE, name = "Jackpot Rong"},
+		{roomType = RoomConstants.ROOM_TYPE.VIP_GOLD, name = "Jackpot Lan"},
+		{roomType = RoomConstants.ROOM_TYPE.VIP_PLATINUM, name = "Jackpot Rua"}]
+	var MID := MemberShipConstants.MEMBER_ID
+	var members := [{id = 0, name = "khong hoi vien (Widget1)"}, {id = MID.CON_BANG, name = "Con Bang (Widget2)"},
+		{id = MID.THAN_LONG, name = "Than Long (Widget3)"}]
+	for jackpot in jackpots:
+		for member in members:
+			var index := cases.size() + 1
+			var data := BroadcastData.new()
+			data.initTypeFish("NguDanSo%d" % index, FT.JACKPOT, 123456789012, jackpot.roomType, member.id)
+			cases.append({label = "%d. %s - %s" % [index, jackpot.name, member.name], data = data})
+	return cases
+
+
+## _testBroadcast: one case per tap, through the server's path (a BroadcastResponse to onBroadcastResponse, no interval)
+func _testBroadcast() -> void:
+	if _broadcastCases.is_empty():
+		_broadcastCases = _createBroadcastCases()
+	_broadcastCaseIdx = 0 if _broadcastCaseIdx < 0 or _broadcastCaseIdx >= _broadcastCases.size() - 1 else _broadcastCaseIdx + 1
+	var testCase: Dictionary = _broadcastCases[_broadcastCaseIdx]
+	print("[TestUIMenu] Broadcast case ", testCase.label, " | ", testCase.data.getMessage())
+	var response := BroadcastNetworkManager.BroadcastResponse.new(PackedByteArray())
+	response.broadcasts = [testCase.data]
+	response.interval = 0
+	BroadcastNetworkManager.getInstance().onBroadcastResponse(response)
+
+
+## _testPopupInteract: the interact popup with the membership level going 0 -> 7 (Con Bang), a fake user from my
+## info in the room (only the name / level / gold / memberShipLevel changed)
+func _testPopupInteract() -> void:
+	var room := _room()
+	if room == null:
+		return
+	var maxLevel: int = MemberShipConstants.MEMBER_ID.CON_BANG
+	_interactMemberLevel = 0 if _interactMemberLevel < 0 or _interactMemberLevel >= maxLevel else _interactMemberLevel + 1
+	var userInfo := _createFakeUserInRoom(room, _interactMemberLevel)
+	print("[TestUIMenu] InteractPopup member level ", _interactMemberLevel, " ", userInfo["userName"])
+	RoomModule.getInstance().showGuiUseItem(userInfo)
+
+
+func _createFakeUserInRoom(room: RoomScene, memberLevel: int) -> Dictionary:
+	var fake: Dictionary = (room.myGun.userInfo as Dictionary).duplicate(true) if room.myGun and room.myGun.userInfo else {}
+	fake["userName"] = "HoiVienCap%d" % memberLevel
+	fake["level"] = 999
+	fake["gold"] = 123456789
+	fake["memberShipLevel"] = memberLevel
+	return fake
 
 
 func _testBB() -> void:

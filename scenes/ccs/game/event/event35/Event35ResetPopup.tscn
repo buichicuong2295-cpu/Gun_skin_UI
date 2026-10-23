@@ -1,13 +1,13 @@
 [gd_scene load_steps=14 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_popup_bg_brown.png.tres" id="1724"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_popup_frame.png.tres" id="1725"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_Noc_top.png.tres" id="1762"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_ribbon_red.png.tres" id="1763"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_back_light_circle.png.tres" id="1764"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_trophy.png.tres" id="1765"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_blue_2.png.tres" id="1766"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_popup_bg_brown.png.tres" id="1596"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_popup_frame.png.tres" id="1597"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_Noc_top.png.tres" id="1635"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_ribbon_red.png.tres" id="1636"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_back_light_circle.png.tres" id="1637"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event35/e35_trophy.png.tres" id="1638"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_blue_2.png.tres" id="1639"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
 font = ExtResource("9")
@@ -59,7 +59,11 @@ offset_right = 242.651
 offset_top = -255.85
 offset_bottom = 255.85
 pivot_offset = Vector2(242.651, 255.85)
-texture = ExtResource("1724")
+texture = ExtResource("1596")
+patch_margin_left = 38
+patch_margin_right = 49
+patch_margin_top = 37
+patch_margin_bottom = 48
 mouse_filter = 2
 
 [node name="_imgDecor0" type="NinePatchRect" parent="_imgPopup"]
@@ -72,7 +76,11 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(242.651, 0.0)
-texture = ExtResource("1725")
+texture = ExtResource("1597")
+patch_margin_left = 60
+patch_margin_right = 60
+patch_margin_top = 46
+patch_margin_bottom = 46
 mouse_filter = 2
 
 [node name="_imgDecor1" type="TextureRect" parent="_imgPopup"]
@@ -85,7 +93,7 @@ offset_right = 210.5
 offset_top = -189
 offset_bottom = 189
 pivot_offset = Vector2(210.5, 189.0)
-texture = ExtResource("1762")
+texture = ExtResource("1635")
 expand_mode = 1
 mouse_filter = 2
 
@@ -99,7 +107,7 @@ offset_right = 259
 offset_top = -53
 offset_bottom = 53
 pivot_offset = Vector2(259.0, 53.0)
-texture = ExtResource("1763")
+texture = ExtResource("1636")
 expand_mode = 1
 mouse_filter = 2
 
@@ -122,6 +130,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_1")
 mouse_filter = 2
+metadata/user_data = "localize"
 
 [node name="_txtMessage" type="Label" parent="_imgPopup"]
 anchor_left = 0.5041
@@ -156,7 +165,7 @@ offset_right = 108.5
 offset_top = -108.5
 offset_bottom = 108.5
 pivot_offset = Vector2(108.5, 108.5)
-texture = ExtResource("1764")
+texture = ExtResource("1637")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(1.67, 1.67)
@@ -171,7 +180,7 @@ offset_right = 165.5
 offset_top = -137.5
 offset_bottom = 137.5
 pivot_offset = Vector2(165.5, 137.5)
-texture = ExtResource("1765")
+texture = ExtResource("1638")
 expand_mode = 1
 mouse_filter = 2
 
@@ -193,6 +202,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_3")
 mouse_filter = 2
+metadata/user_data = "localize"
 
 [node name="_txtMilestoneIndex" type="Label" parent="_imgPopup/_imgEmo"]
 anchor_left = 0.5054
@@ -222,7 +232,11 @@ offset_right = 155.13
 offset_top = -40
 offset_bottom = 40
 pivot_offset = Vector2(155.1303, 40.0)
-texture = ExtResource("1766")
+texture = ExtResource("1639")
+patch_margin_left = 60
+patch_margin_right = 60
+patch_margin_top = 25
+patch_margin_bottom = 25
 mouse_filter = 2
 
 [node name="_txtOk" type="Label" parent="_imgPopup/_layoutOk"]
@@ -243,3 +257,4 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_5")
 mouse_filter = 2
+metadata/user_data = "localize"

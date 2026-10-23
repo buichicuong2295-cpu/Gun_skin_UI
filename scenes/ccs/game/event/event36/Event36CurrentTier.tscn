@@ -1,0 +1,132 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/common_small_gold.png.tres" id="154"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event36-0/event36_icon_base_chest.png.tres" id="1661"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event36-0/event36_chest_reward_board.png.tres" id="1662"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1"]
+font = ExtResource("9")
+font_size = 34
+font_color = Color(1, 1, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font = ExtResource("9")
+font_size = 21
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+mouse_filter = 2
+
+[node name="_imgBase" type="TextureRect" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -150
+offset_right = 150
+offset_top = -85.5
+offset_bottom = 85.5
+pivot_offset = Vector2(150.0, 85.5)
+texture = ExtResource("1661")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgRewardBox" type="TextureRect" parent="_imgBase"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.6655
+anchor_bottom = 0.6655
+offset_left = -121.267
+offset_right = 121.267
+offset_top = -51.3893
+offset_bottom = 51.3893
+pivot_offset = Vector2(121.26745, 51.3893)
+texture = ExtResource("1662")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_imgItem" type="TextureRect" parent="_imgBase/_imgRewardBox"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0.65
+anchor_bottom = 0.65
+offset_left = 42.2271
+offset_right = 92.2271
+offset_top = -25
+offset_bottom = 25
+pivot_offset = Vector2(25.0, 25.0)
+texture = ExtResource("154")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.7, 0.7)
+
+[node name="_txtItemAmount" type="Label" parent="_imgBase/_imgRewardBox"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0.65
+anchor_bottom = 0.65
+offset_left = 87.8082
+offset_right = 161.808
+offset_top = -23.5
+offset_bottom = 23.5
+pivot_offset = Vector2(37.0, 23.5)
+text = "200M"
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_1")
+mouse_filter = 2
+
+[node name="_txtSafe" type="Label" parent="_imgBase/_imgRewardBox"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.22
+anchor_bottom = 0.22
+offset_left = -97.5
+offset_right = 97.5
+offset_top = -15.5
+offset_bottom = 15.5
+pivot_offset = Vector2(97.5, 15.5)
+text = "Ti le thanh cong: 30%"
+metadata/html_text = true
+metadata/html_outline = true
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_2")
+mouse_filter = 2
+
+[node name="_spineChest" type="Control" parent="_imgBase"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 160
+offset_right = 160
+offset_top = -120
+offset_bottom = -120
+mouse_filter = 2
+metadata/user_data = "{\"atlas\":\"res.spine.event36.chest\",\"animation\":\"idle\"}"
+scale = Vector2(0.85, 0.85)
+
+[node name="_spineSearch" type="Control" parent="_imgBase"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -160
+offset_bottom = -160
+mouse_filter = 2
+metadata/user_data = "{\"atlas\":\"res.spine.event36.search_board\",\"animation\":\"idle\"}"
+scale = Vector2(0.5, 0.5)

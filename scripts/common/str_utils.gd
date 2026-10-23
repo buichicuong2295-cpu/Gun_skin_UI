@@ -29,3 +29,9 @@ static func _str(a: Variant) -> String:
 	if typeof(a) == TYPE_FLOAT and a == floorf(a) and absf(a) < 1e15:
 		return str(int(a))
 	return str(a)
+
+
+## capitalizeFirst(text): upper-cases the first character, keeps the rest (accented characters too)
+static func capitalizeFirst(text) -> String:
+	var s := str(text) if text != null else ""
+	return s.substr(0, 1).to_upper() + s.substr(1) if s.length() > 0 else s

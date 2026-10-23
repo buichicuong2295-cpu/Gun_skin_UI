@@ -1,4 +1,4 @@
-[gd_scene load_steps=59 format=3]
+[gd_scene load_steps=60 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_orange.png.tres" id="47"]
@@ -6,22 +6,22 @@
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/check_in_checkbox.png.tres" id="78"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/button_left.png.tres" id="128"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/button_left_disable.png.tres" id="129"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/popup_03.png" id="377"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/channel_mission/mission_Frame.png.tres" id="378"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/channel_mission/mission_zlp_Step_01.png.tres" id="379"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/channel_mission/mission_step_1.png.tres" id="380"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/channel_mission/mission_zl_Step_02.png.tres" id="381"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/channel_mission/mission_step_2.png.tres" id="382"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/channel_mission/mission_zl_Step_03.png.tres" id="383"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/channel_mission/mission_step_3.png.tres" id="384"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/channel_mission/mission_zing_Step_01.png.tres" id="385"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/channel_mission/mission_zin_Step_02.png.tres" id="386"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/channel_mission/mission_zin_Step_03.png.tres" id="387"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/channel_mission/mission_am_Step_01.png.tres" id="388"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/channel_mission/mission_am_Step_02.png.tres" id="389"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/channel_mission/mission_am_Step_03.png.tres" id="390"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/check_in_checkbox.png.tres" id="391"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_orange_disabled.png.tres" id="392"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/popup_03.png" id="382"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/channel_mission/mission_Frame.png.tres" id="383"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/channel_mission/mission_zlp_Step_01.png.tres" id="384"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/channel_mission/mission_step_1.png.tres" id="385"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/channel_mission/mission_zl_Step_02.png.tres" id="386"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/channel_mission/mission_step_2.png.tres" id="387"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/channel_mission/mission_zl_Step_03.png.tres" id="388"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/channel_mission/mission_step_3.png.tres" id="389"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/channel_mission/mission_zing_Step_01.png.tres" id="390"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/channel_mission/mission_zin_Step_02.png.tres" id="391"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/channel_mission/mission_zin_Step_03.png.tres" id="392"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/channel_mission/mission_am_Step_01.png.tres" id="393"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/channel_mission/mission_am_Step_02.png.tres" id="394"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/channel_mission/mission_am_Step_03.png.tres" id="395"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/check_in_checkbox.png.tres" id="396"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_orange_disabled.png.tres" id="397"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
 font = ExtResource("2")
@@ -107,59 +107,125 @@ bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_19"]
 texture = ExtResource("47")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_20"]
 texture = ExtResource("47")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_21"]
-texture = ExtResource("392")
+texture = ExtResource("397")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_22"]
 texture = ExtResource("47")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
-[sub_resource type="LabelSettings" id="LabelSettings_23"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_23"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_24"]
 font = ExtResource("2")
 font_size = 30
 font_color = Color(0.45098, 0.14118, 0.078431, 1)
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_24"]
-texture = ExtResource("69")
-
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_25"]
 texture = ExtResource("69")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_26"]
 texture = ExtResource("69")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_27"]
 texture = ExtResource("69")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_28"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_28"]
+texture = ExtResource("69")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_29"]
 bg_color = Color(1, 1, 1, 0)
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_29"]
-texture = ExtResource("128")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_30"]
 texture = ExtResource("128")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_31"]
-texture = ExtResource("129")
+texture = ExtResource("128")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_32"]
-texture = ExtResource("128")
+texture = ExtResource("129")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_33"]
 texture = ExtResource("128")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_34"]
 texture = ExtResource("128")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_35"]
-texture = ExtResource("129")
+texture = ExtResource("128")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_36"]
+texture = ExtResource("129")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_37"]
 texture = ExtResource("128")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [node name="Layer" type="Control"]
 offset_right = 640
@@ -176,7 +242,11 @@ offset_right = 293.5
 offset_top = -525
 offset_bottom = 525
 pivot_offset = Vector2(293.5, 525.0)
-texture = ExtResource("377")
+texture = ExtResource("382")
+patch_margin_left = 65
+patch_margin_right = 65
+patch_margin_top = 300
+patch_margin_bottom = 300
 mouse_filter = 0
 
 [node name="_lbTitle" type="Label" parent="_imgPopup"]
@@ -250,7 +320,11 @@ offset_right = 225
 offset_top = -0
 offset_bottom = 148.691
 pivot_offset = Vector2(225.0, 0.0)
-texture = ExtResource("378")
+texture = ExtResource("383")
+patch_margin_left = 164
+patch_margin_right = 164
+patch_margin_top = 74
+patch_margin_bottom = 74
 mouse_filter = 2
 
 [node name="_imgZLPStep1Content" type="TextureRect" parent="_imgPopup/_pageViewContent/_pageZLP/_imgZLPStep1"]
@@ -263,7 +337,7 @@ offset_right = 206.5
 offset_top = -45.5
 offset_bottom = 45.5
 pivot_offset = Vector2(206.5, 45.5)
-texture = ExtResource("379")
+texture = ExtResource("384")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.9, 0.9)
@@ -278,7 +352,7 @@ offset_right = 38.5
 offset_top = -40
 offset_bottom = 40
 pivot_offset = Vector2(38.5, 40.0)
-texture = ExtResource("380")
+texture = ExtResource("385")
 expand_mode = 1
 mouse_filter = 2
 
@@ -311,7 +385,11 @@ offset_right = 225
 offset_top = -0
 offset_bottom = 157.513
 pivot_offset = Vector2(225.0, 0.0)
-texture = ExtResource("378")
+texture = ExtResource("383")
+patch_margin_left = 164
+patch_margin_right = 164
+patch_margin_top = 78
+patch_margin_bottom = 79
 mouse_filter = 2
 
 [node name="_imgZLPStep2Content" type="TextureRect" parent="_imgPopup/_pageViewContent/_pageZLP/_imgZLPStep2"]
@@ -324,7 +402,7 @@ offset_right = 204.5
 offset_top = -56.5
 offset_bottom = 56.5
 pivot_offset = Vector2(204.5, 56.5)
-texture = ExtResource("381")
+texture = ExtResource("386")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.8, 0.8)
@@ -339,7 +417,7 @@ offset_right = 38.5
 offset_top = -40
 offset_bottom = 40
 pivot_offset = Vector2(38.5, 40.0)
-texture = ExtResource("382")
+texture = ExtResource("387")
 expand_mode = 1
 mouse_filter = 2
 
@@ -373,7 +451,11 @@ offset_right = 225
 offset_top = -0
 offset_bottom = 306.378
 pivot_offset = Vector2(225.0, 0.0)
-texture = ExtResource("378")
+texture = ExtResource("383")
+patch_margin_left = 164
+patch_margin_right = 164
+patch_margin_top = 133
+patch_margin_bottom = 133
 mouse_filter = 2
 
 [node name="_imgZLPStep2Content" type="TextureRect" parent="_imgPopup/_pageViewContent/_pageZLP/_imgZLPStep3"]
@@ -386,7 +468,7 @@ offset_right = 182
 offset_top = -175
 offset_bottom = 175
 pivot_offset = Vector2(182.0, 175.0)
-texture = ExtResource("383")
+texture = ExtResource("388")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.7, 0.7)
@@ -401,7 +483,7 @@ offset_right = 38.5
 offset_top = -40
 offset_bottom = 40
 pivot_offset = Vector2(38.5, 40.0)
-texture = ExtResource("384")
+texture = ExtResource("389")
 expand_mode = 1
 mouse_filter = 2
 
@@ -433,7 +515,7 @@ offset_left = -239.845
 offset_right = 239.845
 offset_top = -16
 offset_bottom = 16
-pivot_offset = Vector2(239.8446, 16.0)
+pivot_offset_ratio = Vector2(0.5, 0.5)
 text = "ZaloPay là kênh nạp nhanh và tiện lợi nhất"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -467,7 +549,11 @@ offset_right = 225
 offset_top = -0
 offset_bottom = 148.691
 pivot_offset = Vector2(225.0, 0.0)
-texture = ExtResource("378")
+texture = ExtResource("383")
+patch_margin_left = 164
+patch_margin_right = 164
+patch_margin_top = 74
+patch_margin_bottom = 74
 mouse_filter = 2
 
 [node name="_imgZingStep1Content" type="TextureRect" parent="_imgPopup/_pageViewContent/_pageZing/_imgZingStep1"]
@@ -480,7 +566,7 @@ offset_right = 206.5
 offset_top = -45.5
 offset_bottom = 45.5
 pivot_offset = Vector2(206.5, 45.5)
-texture = ExtResource("385")
+texture = ExtResource("390")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.9, 0.9)
@@ -495,7 +581,7 @@ offset_right = 38.5
 offset_top = -40
 offset_bottom = 40
 pivot_offset = Vector2(38.5, 40.0)
-texture = ExtResource("380")
+texture = ExtResource("385")
 expand_mode = 1
 mouse_filter = 2
 
@@ -528,7 +614,11 @@ offset_right = 225
 offset_top = -0
 offset_bottom = 157.513
 pivot_offset = Vector2(225.0, 0.0)
-texture = ExtResource("378")
+texture = ExtResource("383")
+patch_margin_left = 164
+patch_margin_right = 164
+patch_margin_top = 78
+patch_margin_bottom = 79
 mouse_filter = 0
 
 [node name="_imgZingStep2Content" type="TextureRect" parent="_imgPopup/_pageViewContent/_pageZing/_imgZingStep2"]
@@ -541,7 +631,7 @@ offset_right = 84
 offset_top = -60
 offset_bottom = 60
 pivot_offset = Vector2(84.0, 60.0)
-texture = ExtResource("386")
+texture = ExtResource("391")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.75, 0.75)
@@ -556,7 +646,7 @@ offset_right = 38.5
 offset_top = -40
 offset_bottom = 40
 pivot_offset = Vector2(38.5, 40.0)
-texture = ExtResource("382")
+texture = ExtResource("387")
 expand_mode = 1
 mouse_filter = 2
 
@@ -589,7 +679,11 @@ offset_right = 225
 offset_top = -0
 offset_bottom = 306.378
 pivot_offset = Vector2(225.0, 0.0)
-texture = ExtResource("378")
+texture = ExtResource("383")
+patch_margin_left = 164
+patch_margin_right = 164
+patch_margin_top = 133
+patch_margin_bottom = 133
 mouse_filter = 2
 
 [node name="_imgZingStep3Content" type="TextureRect" parent="_imgPopup/_pageViewContent/_pageZing/_imgZingStep3"]
@@ -602,7 +696,7 @@ offset_right = 207
 offset_top = -68
 offset_bottom = 68
 pivot_offset = Vector2(207.0, 68.0)
-texture = ExtResource("387")
+texture = ExtResource("392")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.9, 0.9)
@@ -617,7 +711,7 @@ offset_right = 38.5
 offset_top = -40
 offset_bottom = 40
 pivot_offset = Vector2(38.5, 40.0)
-texture = ExtResource("384")
+texture = ExtResource("389")
 expand_mode = 1
 mouse_filter = 2
 
@@ -682,7 +776,11 @@ offset_right = 225
 offset_top = -0
 offset_bottom = 148.691
 pivot_offset = Vector2(225.0, 0.0)
-texture = ExtResource("378")
+texture = ExtResource("383")
+patch_margin_left = 164
+patch_margin_right = 164
+patch_margin_top = 74
+patch_margin_bottom = 74
 mouse_filter = 2
 
 [node name="_imgAmStep1Content" type="TextureRect" parent="_imgPopup/_pageViewContent/_pageAM/_imgAmStep1"]
@@ -695,7 +793,7 @@ offset_right = 206.5
 offset_top = -45.5
 offset_bottom = 45.5
 pivot_offset = Vector2(206.5, 45.5)
-texture = ExtResource("388")
+texture = ExtResource("393")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.9, 0.9)
@@ -710,7 +808,7 @@ offset_right = 38.5
 offset_top = -40
 offset_bottom = 40
 pivot_offset = Vector2(38.5, 40.0)
-texture = ExtResource("380")
+texture = ExtResource("385")
 expand_mode = 1
 mouse_filter = 2
 
@@ -743,7 +841,11 @@ offset_right = 225
 offset_top = -0
 offset_bottom = 157.513
 pivot_offset = Vector2(225.0, 0.0)
-texture = ExtResource("378")
+texture = ExtResource("383")
+patch_margin_left = 164
+patch_margin_right = 164
+patch_margin_top = 78
+patch_margin_bottom = 79
 mouse_filter = 2
 
 [node name="_imgAmStep2Content" type="TextureRect" parent="_imgPopup/_pageViewContent/_pageAM/_imgAmStep2"]
@@ -756,7 +858,7 @@ offset_right = 134
 offset_top = -70
 offset_bottom = 70
 pivot_offset = Vector2(134.0, 70.0)
-texture = ExtResource("389")
+texture = ExtResource("394")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.75, 0.75)
@@ -771,7 +873,7 @@ offset_right = 38.5
 offset_top = -40
 offset_bottom = 40
 pivot_offset = Vector2(38.5, 40.0)
-texture = ExtResource("382")
+texture = ExtResource("387")
 expand_mode = 1
 mouse_filter = 2
 
@@ -805,7 +907,11 @@ offset_right = 225
 offset_top = -0
 offset_bottom = 306.378
 pivot_offset = Vector2(225.0, 0.0)
-texture = ExtResource("378")
+texture = ExtResource("383")
+patch_margin_left = 164
+patch_margin_right = 164
+patch_margin_top = 133
+patch_margin_bottom = 133
 mouse_filter = 2
 
 [node name="_imgAmStep3Content" type="TextureRect" parent="_imgPopup/_pageViewContent/_pageAM/_imgAmStep3"]
@@ -818,7 +924,7 @@ offset_right = 207
 offset_top = -131.5
 offset_bottom = 131.5
 pivot_offset = Vector2(207.0, 131.5)
-texture = ExtResource("390")
+texture = ExtResource("395")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.75, 0.75)
@@ -833,7 +939,7 @@ offset_right = 38.5
 offset_top = -40
 offset_bottom = 40
 pivot_offset = Vector2(38.5, 40.0)
-texture = ExtResource("384")
+texture = ExtResource("389")
 expand_mode = 1
 mouse_filter = 2
 
@@ -898,7 +1004,7 @@ offset_right = 23
 offset_top = -19
 offset_bottom = 19
 pivot_offset = Vector2(23.0, 19.0)
-texture = ExtResource("391")
+texture = ExtResource("396")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(1.5, 1.5)
@@ -917,6 +1023,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_19")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_20")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_21")
 theme_override_styles/hover = SubResource("StyleBoxTexture_22")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_23")
 mouse_filter = 0
 
 [node name="_lbBtnOk" type="Label" parent="_imgPopup/_pageViewContent/_pageQuiz/_btnOk"]
@@ -935,7 +1042,7 @@ vertical_alignment = 1
 clip_text = true
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_23")
+label_settings = SubResource("LabelSettings_24")
 mouse_filter = 2
 
 [node name="_btnClose" type="Button" parent="_imgPopup"]
@@ -948,10 +1055,11 @@ offset_right = 38
 offset_top = -39.5
 offset_bottom = 39.5
 pivot_offset = Vector2(38.0, 39.5)
-theme_override_styles/normal = SubResource("StyleBoxTexture_24")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_25")
-theme_override_styles/disabled = SubResource("StyleBoxTexture_26")
-theme_override_styles/hover = SubResource("StyleBoxTexture_27")
+theme_override_styles/normal = SubResource("StyleBoxTexture_25")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_26")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_27")
+theme_override_styles/hover = SubResource("StyleBoxTexture_28")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_23")
 mouse_filter = 0
 
 [node name="_imgCheck" type="TextureRect" parent="_imgPopup"]
@@ -978,7 +1086,7 @@ offset_right = 150
 offset_top = -28.5
 offset_bottom = 28.5
 pivot_offset = Vector2(150.0, 28.5)
-theme_override_styles/panel = SubResource("StyleBoxFlat_28")
+theme_override_styles/panel = SubResource("StyleBoxFlat_29")
 mouse_filter = 0
 
 [node name="_btnLeft" type="Button" parent="_imgPopup/_panelDots"]
@@ -991,10 +1099,11 @@ offset_right = 26.5
 offset_top = -38
 offset_bottom = 38
 pivot_offset = Vector2(26.5, 38.0)
-theme_override_styles/normal = SubResource("StyleBoxTexture_29")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_30")
-theme_override_styles/disabled = SubResource("StyleBoxTexture_31")
-theme_override_styles/hover = SubResource("StyleBoxTexture_32")
+theme_override_styles/normal = SubResource("StyleBoxTexture_30")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_31")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_32")
+theme_override_styles/hover = SubResource("StyleBoxTexture_33")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_23")
 mouse_filter = 0
 
 [node name="_btnRight" type="Button" parent="_imgPopup/_panelDots"]
@@ -1007,9 +1116,10 @@ offset_right = 26.5
 offset_top = -38
 offset_bottom = 38
 pivot_offset = Vector2(26.5, 38.0)
-theme_override_styles/normal = SubResource("StyleBoxTexture_33")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_34")
-theme_override_styles/disabled = SubResource("StyleBoxTexture_35")
-theme_override_styles/hover = SubResource("StyleBoxTexture_36")
+theme_override_styles/normal = SubResource("StyleBoxTexture_34")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_35")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_36")
+theme_override_styles/hover = SubResource("StyleBoxTexture_37")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_23")
 mouse_filter = 0
 scale = Vector2(-1, 1)

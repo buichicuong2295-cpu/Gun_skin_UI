@@ -1,15 +1,15 @@
-[gd_scene load_steps=18 format=3]
+[gd_scene load_steps=19 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="3"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/mls_tab_gift_2.png.tres" id="34"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/frame_reward.png.tres" id="49"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/frame_title.png.tres" id="51"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/icons/item_oil.png.tres" id="134"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-0/other/glow_2.png.tres" id="141"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/other/star.png.tres" id="142"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-0-vn/txt_sell_success.png.tres" id="143"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/icons/item_GiaoDich.png.tres" id="144"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/button/btn_buy.png.tres" id="145"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/mls_tab_gift_2.png.tres" id="37"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/board_frame/frame_reward.png.tres" id="52"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-0/board_frame/frame_title.png.tres" id="54"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/icons/item_oil.png.tres" id="144"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-0/other/glow_2.png.tres" id="150"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/other/star.png.tres" id="151"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/text-2-vn/txt_sell_success.png.tres" id="152"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/icons/item_GiaoDich.png.tres" id="153"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/noc_index-1/button/btn_buy.png.tres" id="154"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -20,18 +20,36 @@ font_size = 25
 font_color = Color(0.38824, 0.24314, 0.12941, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
-texture = ExtResource("145")
+texture = ExtResource("154")
+texture_margin_left = 30.0
+texture_margin_right = 30.0
+texture_margin_top = 20.0
+texture_margin_bottom = 20.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
-texture = ExtResource("145")
+texture = ExtResource("154")
+texture_margin_left = 30.0
+texture_margin_right = 30.0
+texture_margin_top = 20.0
+texture_margin_bottom = 20.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5"]
-texture = ExtResource("145")
+texture = ExtResource("154")
+texture_margin_left = 30.0
+texture_margin_right = 30.0
+texture_margin_top = 20.0
+texture_margin_bottom = 20.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6"]
-texture = ExtResource("145")
+texture = ExtResource("154")
+texture_margin_left = 30.0
+texture_margin_right = 30.0
+texture_margin_top = 20.0
+texture_margin_bottom = 20.0
 
-[sub_resource type="LabelSettings" id="LabelSettings_7"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_8"]
 font = ExtResource("3")
 font_size = 40
 outline_size = 9
@@ -65,7 +83,7 @@ offset_right = 240.5
 offset_top = -86.5
 offset_bottom = 86.5
 pivot_offset = Vector2(240.5, 86.5)
-texture = ExtResource("141")
+texture = ExtResource("150")
 expand_mode = 1
 mouse_filter = 2
 
@@ -79,7 +97,7 @@ offset_right = 146
 offset_top = -78.5
 offset_bottom = 78.5
 pivot_offset = Vector2(146.0, 78.5)
-texture = ExtResource("142")
+texture = ExtResource("151")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.8, 0.8)
@@ -94,7 +112,11 @@ offset_right = 296.598
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(296.59835, 211.2795)
-texture = ExtResource("34")
+texture = ExtResource("37")
+patch_margin_left = 40
+patch_margin_right = 40
+patch_margin_top = 40
+patch_margin_bottom = 40
 mouse_filter = 2
 
 [node name="_imgTitleBG" type="NinePatchRect" parent="_panelContainer/_imgPanel"]
@@ -107,7 +129,11 @@ offset_right = 229.5
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(229.5, 45.8899)
-texture = ExtResource("51")
+texture = ExtResource("54")
+patch_margin_left = 120
+patch_margin_right = 120
+patch_margin_top = 22
+patch_margin_bottom = 22
 mouse_filter = 2
 
 [node name="_imgTitle" type="TextureRect" parent="_panelContainer/_imgPanel/_imgTitleBG"]
@@ -120,7 +146,7 @@ offset_right = 176.5
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(176.5, 20.70095)
-texture = ExtResource("143")
+texture = ExtResource("152")
 expand_mode = 1
 mouse_filter = 2
 
@@ -134,7 +160,7 @@ offset_right = 74
 offset_top = -117
 offset_bottom = -0
 pivot_offset = Vector2(0.0, 117.0)
-texture = ExtResource("134")
+texture = ExtResource("144")
 expand_mode = 1
 mouse_filter = 2
 
@@ -148,7 +174,7 @@ offset_right = 125.5
 offset_top = -119
 offset_bottom = 119
 pivot_offset = Vector2(125.5, 119.0)
-texture = ExtResource("144")
+texture = ExtResource("153")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.8, 0.8)
@@ -163,7 +189,11 @@ offset_right = 269.003
 offset_top = -96.048
 offset_bottom = 96.048
 pivot_offset = Vector2(269.0029, 96.048)
-texture = ExtResource("49")
+texture = ExtResource("52")
+patch_margin_left = 125
+patch_margin_right = 125
+patch_margin_top = 45
+patch_margin_bottom = 45
 mouse_filter = 2
 
 [node name="_nodeRewards" type="Control" parent="_panelContainer/_imgPanel"]
@@ -209,6 +239,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_2")
 mouse_filter = 2
+metadata/user_data = "EmptyString"
 
 [node name="_btnConfirm" type="Button" parent="_panelContainer"]
 anchor_left = 0.5
@@ -224,6 +255,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_3")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_4")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_5")
 theme_override_styles/hover = SubResource("StyleBoxTexture_6")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_7")
 mouse_filter = 0
 
 [node name="_txtConfirm" type="Label" parent="_panelContainer/_btnConfirm"]
@@ -241,5 +273,6 @@ vertical_alignment = 1
 clip_text = true
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_7")
+label_settings = SubResource("LabelSettings_8")
 mouse_filter = 2
+metadata/user_data = "EmptyString"

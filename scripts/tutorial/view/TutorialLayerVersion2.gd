@@ -5,8 +5,8 @@
 ## where they live (claimQuest). Skip ("Bỏ qua") after timeToShowQuickFinish. The end: the rewards popup, then the
 ## change gun tip (finished, no buff) and the layer goes.
 ## Arrows / tip live on RoomScene.imageBgr (getImgBg) like the JS.
-## TODO(room): fish.chat ("catch me" bubble) is not ported on Fish, RoomModule.sendNewbieBuffRequest neither (both are
-## skipped when missing); _addBlackLayer returns at once in the JS (kept off).
+## fish.chat ("catch me" bubble) and RoomModule.sendNewbieBuffRequest come from the room; _addBlackLayer returns at once
+## in the JS (kept off).
 class_name TutorialLayerVersion2
 extends NewTutorialLayer
 
@@ -168,7 +168,7 @@ func _onFinishClaimItems() -> void:
 
 
 func _onUpdatePositionHandTips(node) -> void:
-	if is_instance_valid(_arrow) and node != null and node == _arrow.get_meta(&"desNode", null):
+	if is_instance_valid(_arrow) and node != null and node == (_arrow.get_meta(&"desNode") if _arrow.has_meta(&"desNode") else null):
 		_arrow.position = _arrowPosOf(node)
 
 
@@ -178,7 +178,7 @@ func _onFinishHandTips(node = null, fromEvent := false) -> void:
 		return
 	var remove := true
 	if fromEvent:
-		remove = node != null and node == _arrow.get_meta(&"desNode", null)
+		remove = node != null and node == (_arrow.get_meta(&"desNode") if _arrow.has_meta(&"desNode") else null)
 	if remove:
 		_arrow.queue_free()
 		_arrow = null

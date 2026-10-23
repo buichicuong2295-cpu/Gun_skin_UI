@@ -1,6 +1,13 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=21 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event28/e28-train/banner_event.png.tres" id="1325"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event28/e28-train/building/MuiCaMau.png.tres" id="1326"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event28/e28-train/guide/slot_info_tut.png.tres" id="1360"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event28/e28-train/battery_item.png.tres" id="1361"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event28/e28-train/guide/icon_arrow_tutorial.png.tres" id="1362"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event28/e28-train/item_event.png.tres" id="1363"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event28/e28-train/guide/popup_gif_tut.png.tres" id="1364"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -112,9 +119,9 @@ offset_right = 227.5
 offset_top = -0
 offset_bottom = 138
 pivot_offset = Vector2(227.5, 0.0)
+texture = ExtResource("1325")
 patch_margin_left = 80
 patch_margin_right = 80
-self_modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
 
 [node name="_txtHeaderTitle" type="Label" parent="_layoutPopup/_pnlHeaderArea"]
@@ -129,10 +136,12 @@ offset_bottom = 44
 pivot_offset = Vector2(77.0, 44.0)
 text = "txt_guide"
 metadata/localize_key = true
+metadata/ck_text = true
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_4")
 mouse_filter = 2
+metadata/user_data = "localize2"
 
 [node name="_pnlStep1" type="Panel" parent="_layoutPopup"]
 anchor_left = 0.4986
@@ -157,7 +166,7 @@ offset_right = 0
 offset_top = -101.5
 offset_bottom = 101.5
 pivot_offset = Vector2(255.0, 101.5)
-self_modulate = Color(1, 1, 1, 0)
+texture = ExtResource("1360")
 mouse_filter = 2
 
 [node name="_imgCloverLarge" type="TextureRect" parent="_layoutPopup/_pnlStep1"]
@@ -170,6 +179,7 @@ offset_right = 44
 offset_top = -54
 offset_bottom = 54
 pivot_offset = Vector2(44.0, 54.0)
+texture = ExtResource("1361")
 expand_mode = 1
 mouse_filter = 2
 
@@ -193,6 +203,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_6")
 mouse_filter = 2
+metadata/user_data = "Empty,NoOutline"
 
 [node name="_pnlStep2" type="Panel" parent="_layoutPopup"]
 anchor_left = 0.5
@@ -217,11 +228,11 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(255.0, 101.5)
+texture = ExtResource("1360")
 patch_margin_left = 168
 patch_margin_right = 168
 patch_margin_top = 66
 patch_margin_bottom = 66
-self_modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
 
 [node name="_imgArrowS1ToS2" type="TextureRect" parent="_layoutPopup/_pnlStep2"]
@@ -234,6 +245,7 @@ offset_right = 28
 offset_top = -20.5
 offset_bottom = 20.5
 pivot_offset = Vector2(28.0, 20.5)
+texture = ExtResource("1362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -247,6 +259,7 @@ offset_right = 40.5
 offset_top = -43.5
 offset_bottom = 43.5
 pivot_offset = Vector2(40.5, 43.5)
+texture = ExtResource("1363")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(1.5, 1.5)
@@ -271,6 +284,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_8")
 mouse_filter = 2
+metadata/user_data = "Empty,NoOutline"
 
 [node name="_pnlStep3" type="Panel" parent="_layoutPopup"]
 anchor_left = 0.5
@@ -295,11 +309,11 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(255.0, 152.7601)
+texture = ExtResource("1360")
 patch_margin_left = 184
 patch_margin_right = 118
 patch_margin_top = 67
 patch_margin_bottom = 51
-self_modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
 
 [node name="_imgArrowS2ToS3" type="TextureRect" parent="_layoutPopup/_pnlStep3"]
@@ -312,6 +326,7 @@ offset_right = 28
 offset_top = -20.5
 offset_bottom = 20.5
 pivot_offset = Vector2(28.0, 20.5)
+texture = ExtResource("1362")
 expand_mode = 1
 mouse_filter = 2
 
@@ -325,6 +340,7 @@ offset_right = 161.5
 offset_top = -148
 offset_bottom = 148
 pivot_offset = Vector2(161.5, 148.0)
+texture = ExtResource("1326")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.6, 0.6)
@@ -352,6 +368,9 @@ offset_bottom = -47.002
 pivot_offset = Vector2(115.0, 40.998)
 text = "txt_event28_guide_3_1"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "multiple"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -360,6 +379,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_10")
 mouse_filter = 2
+metadata/user_data = "localize2,fitMultipleLine"
 
 [node name="_txtStep32" type="Label" parent="_layoutPopup/_pnlStep3/_nodeDesc3"]
 anchor_left = 0
@@ -373,6 +393,9 @@ offset_bottom = 15.4987
 pivot_offset = Vector2(110.0, 30.49865)
 text = "txt_event28_guide_3_2"
 metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "multiple"
+metadata/ck_custom_size = true
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -381,6 +404,7 @@ grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_11")
 mouse_filter = 2
+metadata/user_data = "localize2,fitMultipleLine"
 
 [node name="_nodeBubbleReward3" type="Control" parent="_layoutPopup/_pnlStep3/_nodeDesc3"]
 anchor_left = 0
@@ -403,9 +427,9 @@ offset_right = 129
 offset_top = -54.5
 offset_bottom = 54.5
 pivot_offset = Vector2(139.0, 54.5)
+texture = ExtResource("1364")
 patch_margin_left = 57
 patch_margin_right = 30
-self_modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
 
 [node name="_nodeRewards" type="Control" parent="_layoutPopup/_pnlStep3/_nodeDesc3/_nodeBubbleReward3"]
@@ -432,9 +456,11 @@ offset_bottom = 21
 pivot_offset = Vector2(92.5, 21.0)
 text = "txt_touch_to_close"
 metadata/localize_key = true
+metadata/ck_text = true
 horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_12")
 mouse_filter = 2
+metadata/user_data = "localize2"

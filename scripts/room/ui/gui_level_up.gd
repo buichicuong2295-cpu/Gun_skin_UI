@@ -34,18 +34,43 @@ func showGui(parent: Control, pos: Vector2, newLevel: int, onFinish: Callable = 
 	parent.add_child(self)
 	position = Vector2(pos.x, parent.size.y - pos.y - size.y)
 	labelLevelUp.text = RoomUtil.numberToStr(newLevel)
-	var s := 0.55
-	imageBg.scale = Vector2.ONE * 0.5 * s
+	imageBg.scale = Vector2.ONE * 0.5 * SCALE
 	imageBg.modulate.a = 1
-	var t := imageBg.create_tween()
-	t.tween_property(imageBg, "scale", Vector2.ONE * s, 0.5)
-	t.tween_interval(0.5)
-	t.tween_property(imageBg, "modulate:a", 0.0, 0.1)
-	t.parallel().tween_property(imageBg, "scale", Vector2.ZERO, 0.1)
-	t.tween_callback(func():
+	_time = 0.0
+	_onFinish = onFinish
+	set_process(true)
+
+
+const SCALE := 0.55
+const MAX_STEP := 1.0 / 30.0
+var _time := -1.0
+var _onFinish := Callable()
+
+
+## scaleTo(0.5, 0.55), delayTime(0.5), spawn(fadeTo(0.1, 0), scaleTo(0.1, 0)), then hide. Driven here with the
+## frame time capped: the level up comes with the kill (coins, board, unlock popup) and a long first frame would
+## jump a tween to its end (the badge popped in at full size)
+func _process(delta: float) -> void:
+	if _time < 0:
+		set_process(false)
+		return
+	_time += minf(delta, MAX_STEP)
+	if _time < 0.5:
+		imageBg.scale = Vector2.ONE * SCALE * (0.5 + 0.5 * _time / 0.5)
+	elif _time < 1.0:
+		imageBg.scale = Vector2.ONE * SCALE
+	elif _time < 1.1:
+		var k := (_time - 1.0) / 0.1
+		imageBg.scale = Vector2.ONE * SCALE * (1.0 - k)
+		imageBg.modulate.a = 1.0 - k
+	else:
+		_time = -1.0
+		set_process(false)
+		var cb := _onFinish
+		_onFinish = Callable()
 		hideGui()
-		if onFinish.is_valid():
-			onFinish.call())
+		if cb.is_valid():
+			cb.call()
 
 
 func hideGui() -> void:

@@ -1,12 +1,12 @@
 [gd_scene load_steps=10 format=3]
 
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/blind-box/blind_box_black.png.tres" id="205"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/blind-box/blind_box_white_anim.png.tres" id="206"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/blind-box/blind_box_step_1.png.tres" id="207"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/blind-box/blind_box_highlight.png.tres" id="208"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/blind-box/blind_box_fx_glow.png.tres" id="209"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/blind-box/blind_box_fx_sparks.png.tres" id="210"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/blind-box/blind_box_piece.png.tres" id="211"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/blind-box/blind_box_black.png.tres" id="206"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/blind-box/blind_box_white_anim.png.tres" id="207"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/blind-box/blind_box_step_1.png.tres" id="208"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/blind-box/blind_box_highlight.png.tres" id="209"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/blind-box/blind_box_fx_glow.png.tres" id="210"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/blind-box/blind_box_fx_sparks.png.tres" id="211"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/blind-box/blind_box_piece.png.tres" id="212"]
 
 [sub_resource type="Animation" id="Anim_0"]
 resource_name = "default"
@@ -1064,105 +1064,107 @@ offset_right = 0
 
 offset_bottom = 0
 
+mouse_filter = 2
+
 [node name="Tuimu_Black_1" type="Sprite2D" parent="."]
-texture = ExtResource("205")
+texture = ExtResource("206")
 modulate = Color(1, 1, 1, 0)
 
 [node name="Tuimu_White_12" type="Sprite2D" parent="."]
-texture = ExtResource("206")
+texture = ExtResource("207")
 modulate = Color(1, 1, 1, 0)
 scale = Vector2(1.2, 1.2)
 
 [node name="step_1_13" type="Sprite2D" parent="."]
-texture = ExtResource("207")
+texture = ExtResource("208")
 
 [node name="Tuimu_Highlight_14" type="Sprite2D" parent="."]
-texture = ExtResource("208")
+texture = ExtResource("209")
 modulate = Color(1, 1, 1, 0.66667)
 scale = Vector2(1.5, 1.5)
 
 [node name="fx_glow_15" type="Sprite2D" parent="."]
 position = Vector2(5.0001, -51.001)
-texture = ExtResource("209")
+texture = ExtResource("210")
 scale = Vector2(4.5, 4.5)
 
 [node name="fx_sparks_16" type="Sprite2D" parent="."]
 position = Vector2(3.2554, -1.3662)
-texture = ExtResource("210")
+texture = ExtResource("211")
 modulate = Color(1, 1, 1, 0.66667)
 scale = Vector2(2.6667, 2.6667)
 
 [node name="fx_sparks_16_0" type="Sprite2D" parent="."]
 position = Vector2(3.26, -1.37)
-texture = ExtResource("210")
+texture = ExtResource("211")
 modulate = Color(1, 1, 1, 0.33333)
 scale = Vector2(1, -1)
 rotation = -0.6981317
 
 [node name="Manhtuimu_1" type="Sprite2D" parent="."]
 position = Vector2(4.5104, -16.735)
-texture = ExtResource("211")
+texture = ExtResource("212")
 modulate = Color(1, 1, 1, 0)
 scale = Vector2(0.6, 0.6)
 
 [node name="Manhtuimu_2" type="Sprite2D" parent="."]
 position = Vector2(12.285, 4.7804)
-texture = ExtResource("211")
+texture = ExtResource("212")
 modulate = Color(1, 1, 1, 0)
 scale = Vector2(0.5, 0.5)
 rotation = -0.64575960519525
 
 [node name="Manhtuimu_3" type="Sprite2D" parent="."]
 position = Vector2(6.738, 0.5443)
-texture = ExtResource("211")
+texture = ExtResource("212")
 modulate = Color(1, 1, 1, 0)
 scale = Vector2(0.5, 0.5)
 rotation = 1.029730294866
 
 [node name="Manhtuimu_4" type="Sprite2D" parent="."]
 position = Vector2(13.06, 7.35)
-texture = ExtResource("211")
+texture = ExtResource("212")
 modulate = Color(1, 1, 1, 0)
 scale = Vector2(0.7, 0.7)
 rotation = 2.268907081049
 
 [node name="Manhtuimu_5" type="Sprite2D" parent="."]
 position = Vector2(13.06, 7.35)
-texture = ExtResource("211")
+texture = ExtResource("212")
 modulate = Color(1, 1, 1, 0)
 scale = Vector2(0.5, 0.5)
 rotation = 2.2689035903905004
 
 [node name="Manhtuimu_6" type="Sprite2D" parent="."]
 position = Vector2(13.06, 7.35)
-texture = ExtResource("211")
+texture = ExtResource("212")
 modulate = Color(1, 1, 1, 0)
 scale = Vector2(0.5, 0.5)
 
 [node name="Manhtuimu_7" type="Sprite2D" parent="."]
 position = Vector2(13.06, 7)
-texture = ExtResource("211")
+texture = ExtResource("212")
 modulate = Color(1, 1, 1, 0)
 scale = Vector2(0.6, 0.6)
 rotation = -0.64575960519525
 
 [node name="Manhtuimu_8" type="Sprite2D" parent="."]
 position = Vector2(13.06, 7)
-texture = ExtResource("211")
+texture = ExtResource("212")
 modulate = Color(1, 1, 1, 0)
 scale = Vector2(0.7, 0.7)
 rotation = 1.0297041149272501
 
 [node name="Manhtuimu_9" type="Sprite2D" parent="."]
 position = Vector2(13.06, 7)
-texture = ExtResource("211")
+texture = ExtResource("212")
 modulate = Color(1, 1, 1, 0)
 scale = Vector2(0.6, 0.6)
 rotation = 2.2689035903905004
 
 [node name="Manhtuimu_10" type="Sprite2D" parent="."]
 position = Vector2(13.06, 7.08)
-texture = ExtResource("211")
+texture = ExtResource("212")
 modulate = Color(1, 1, 1, 0)
 scale = Vector2(0.6, 0.6)
 rotation = 2.2689035903905004

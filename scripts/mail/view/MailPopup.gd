@@ -1,7 +1,9 @@
 ## MailPopup — ported from src/game/mail/view/MailPopup.js (layout Res.MailPopup_CCS)
-## Inbox: mails (MailSlot) then hot news (HotNewsSlot) in one list (cc.TableView -> ScrollList over _imgTableView),
+## Inbox: mails (MailSlot), the "Sự kiện Hot" events row (EventNewsBanner, while the server's banner window is open and
+## events run), then hot news (HotNewsSlot) in one list (cc.TableView -> ScrollList over _imgTableView),
 ## "claim all" when more than one mail has rewards, changelog button + red dot.
 ## TODO(GĐ3): UnlockFeatureData.setRedDotFeature(FEATURE_ID.INBOX, false) on enter.
+## Not ported: the gc.isLocal() fake banner news (a debug picsum image appended to the hot news).
 class_name MailPopup
 extends PopupBehavior
 
@@ -9,6 +11,7 @@ const NEWS_HEIGHT := 150.0
 
 var listItems: Array = []
 var listHotNews: Array = []
+var _showEventNewsBanner := false
 var _tableView: ScrollList = null
 
 
@@ -83,10 +86,29 @@ func _refresh() -> void:
 	var data := MailData.getInstance()
 	listItems = data.getListItems()
 	listHotNews = data.getListHotNews()
+	_showEventNewsBanner = _computeEventNewsBannerVisible()
 	reloadData()
-	ui("_labelEmpty").visible = listItems.size() <= 0 and listHotNews.size() <= 0
+	ui("_labelEmpty").visible = listItems.size() <= 0 and listHotNews.size() <= 0 and not _showEventNewsBanner
 	ui("_btnClaimAll").visible = data.hasItemToClaim()
 	ui("_btnChangelog").visible = data.hasChangelog()
+
+
+## the "Sự kiện Hot" row shows within the server's banner window of this cycle, while events run
+func _computeEventNewsBannerVisible() -> bool:
+	return EventActiveListNetworkHandler.getInstance().isHotEventBannerVisible() and EventNewsBanner.hasContent()
+
+
+## on screen top to bottom: [mails][events banner][hot news]
+func _bannerIndex() -> int:
+	return listItems.size()
+
+
+func _hotNewsStartIndex() -> int:
+	return _bannerIndex() + (1 if _showEventNewsBanner else 0)
+
+
+func numberOfCellsInTableView() -> int:
+	return listItems.size() + listHotNews.size() + (1 if _showEventNewsBanner else 0)
 
 
 func reloadData() -> void:
@@ -95,15 +117,17 @@ func reloadData() -> void:
 		return
 	var offset := _tableView._scroll_offset
 	_tableView.clear_items()
-	for idx in listItems.size() + listHotNews.size():
+	for idx in numberOfCellsInTableView():
 		_tableView.add_item(tableCellAtIndex(idx))
 	# TableView.reloadData keeps the offset; ScrollList relayouts deferred, so restore after it
 	(func(): _tableView.scroll_to(offset, 0.0)).call_deferred()
 
 
-## tableCellAtIndex(table, idx): MailSlot (495×180, centred in its cell) or HotNewsSlot (495×150)
+## tableCellAtIndex(table, idx): MailSlot (495×180, centred in its cell), EventNewsBanner (496×187) or HotNewsSlot
+## (495×150)
 func tableCellAtIndex(idx: int) -> Control:
 	var inboxCount := listItems.size()
+	var hotNewsStart := _hotNewsStartIndex()
 	var cell := Control.new()
 	cell.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	if idx < inboxCount:
@@ -113,12 +137,18 @@ func tableCellAtIndex(idx: int) -> Control:
 		cell.add_child(slot)
 		slot.position = MailSlot.SIZE * 0.5
 		slot.setInfo(listItems[idx], idx)
+	elif idx < hotNewsStart:
+		cell.custom_minimum_size = Vector2(MailSlot.SIZE.x, EventNewsBanner.SIZE.y)
+		cell.size = cell.custom_minimum_size
+		var banner := EventNewsBanner.new()
+		cell.add_child(banner)
+		banner.refresh()
 	else:
 		cell.custom_minimum_size = Vector2(MailSlot.SIZE.x, NEWS_HEIGHT)
 		cell.size = cell.custom_minimum_size
 		var news := HotNewsSlot.new()
 		cell.add_child(news)
-		news.setInfo(listHotNews[idx - inboxCount], idx)
+		news.setInfo(listHotNews[idx - hotNewsStart], idx)
 	return cell
 
 

@@ -2,7 +2,7 @@
 ## The market's languages (config.json listLang) as buttons, two per row (a lone last one centred); confirm sends
 ## SYSTEM_CHANGE_LANGUAGE, the success answer (SystemModule.onChangeLanguageResponse -> onChangeLanguage) swaps the
 ## text file, caches the choice and dispatches EVENT_LOCALIZE.
-## The language's text sheets (replaceTextSheet: title images with text) are not swapped (resource layer TODO).
+## The language's text sheets (replaceTextSheet: title images with text) are swapped by Localization.replaceTextSheet.
 class_name PopupLanguage
 extends PopupBehavior
 
@@ -225,6 +225,7 @@ func onChangeLanguage() -> void:
 		return
 	_currentLanguage = _currenntIndex
 	var languageCode := int(_listButton[_currentLanguage].get_meta(&"lang"))
+	Localization.replaceTextSheet(languageCode)
 	UserData.setNumberFromKey("reddot_change_language", ShopModule.getCurrentNumOfDays())
 	UserData.setNumberFromKey("cache_language", languageCode)
 	# setOptionLanguage: the cached language (in listLang) becomes the game language

@@ -1,18 +1,18 @@
-[gd_scene load_steps=24 format=3]
+[gd_scene load_steps=25 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_help.png.tres" id="173"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/menu/base_map_normal.png.tres" id="2358"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/menu/base_map_active.png.tres" id="2359"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/iconic_bossLan.png.tres" id="2362"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/map-saga/frame_lock_saga.png.tres" id="2363"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/map-saga/icon_lock_saga.png.tres" id="2364"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/map-saga/icon_quest_box.png.tres" id="2365"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/iconic_pegasus_base.png.tres" id="2366"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/iconic_pegasus_1.png.tres" id="2367"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/map-saga/map_saga_trial_box.png.tres" id="2368"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/map-saga/btn_map_dragon.png.tres" id="2369"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/map-saga/btn_map_dragon_disable.png.tres" id="2370"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/menu/base_map_normal.png.tres" id="2361"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/menu/base_map_active.png.tres" id="2362"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/iconic_bossLan.png.tres" id="2365"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/map-saga/frame_lock_saga.png.tres" id="2366"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/map-saga/icon_lock_saga.png.tres" id="2367"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/map-saga/icon_quest_box.png.tres" id="2368"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/iconic_pegasus_base.png.tres" id="2369"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/iconic_pegasus_1.png.tres" id="2370"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/map-saga/map_saga_trial_box.png.tres" id="2371"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/map-saga/btn_map_dragon.png.tres" id="2372"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/map-saga/btn_map_dragon_disable.png.tres" id="2373"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
 font = ExtResource("9")
@@ -56,17 +56,35 @@ shadow_offset = Vector2(2.0, 2.0)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6"]
 texture = ExtResource("173")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7"]
 texture = ExtResource("173")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8"]
 texture = ExtResource("173")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_9"]
 texture = ExtResource("173")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
 
-[sub_resource type="LabelSettings" id="LabelSettings_10"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_10"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_11"]
 font = ExtResource("9")
 font_size = 38
 font_color = Color(0.24706, 0.96863, 0.24706, 1)
@@ -76,6 +94,8 @@ font_color = Color(0.24706, 0.96863, 0.24706, 1)
 offset_right = 0
 
 offset_bottom = 0
+
+mouse_filter = 2
 
 [node name="_imgCircleContainer" type="TextureRect" parent="."]
 anchor_left = 0
@@ -87,7 +107,7 @@ offset_right = 64.5
 offset_top = -64.5
 offset_bottom = 64.5
 pivot_offset = Vector2(64.5, 64.5)
-texture = ExtResource("2358")
+texture = ExtResource("2361")
 expand_mode = 1
 mouse_filter = 2
 visible = false
@@ -121,7 +141,7 @@ offset_right = 105
 offset_top = -99
 offset_bottom = 129
 pivot_offset = Vector2(105.0, 114.0)
-texture = ExtResource("2359")
+texture = ExtResource("2362")
 expand_mode = 1
 mouse_filter = 2
 visible = false
@@ -155,9 +175,9 @@ offset_right = 99.9999
 offset_top = -117
 offset_bottom = 137
 pivot_offset = Vector2(100.0, 127.0)
-texture_normal = ExtResource("2369")
-texture_pressed = ExtResource("2369")
-texture_disabled = ExtResource("2370")
+texture_normal = ExtResource("2372")
+texture_pressed = ExtResource("2372")
+texture_disabled = ExtResource("2373")
 ignore_texture_size = true
 stretch_mode = 0
 mouse_filter = 0
@@ -190,7 +210,7 @@ offset_right = -62.4255
 offset_top = -104.035
 offset_bottom = -40.0354
 pivot_offset = Vector2(32.5, 32.0)
-texture = ExtResource("2362")
+texture = ExtResource("2365")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(-1, 1)
@@ -205,7 +225,7 @@ offset_right = 112.5
 offset_top = -30.5
 offset_bottom = 30.5
 pivot_offset = Vector2(112.5, 30.5)
-texture = ExtResource("2363")
+texture = ExtResource("2366")
 expand_mode = 1
 mouse_filter = 2
 visible = false
@@ -220,7 +240,7 @@ offset_right = 55.9294
 offset_top = -60.2664
 offset_bottom = -1.2664
 pivot_offset = Vector2(27.5, 29.5)
-texture = ExtResource("2364")
+texture = ExtResource("2367")
 expand_mode = 1
 mouse_filter = 2
 
@@ -271,7 +291,7 @@ offset_right = 100
 offset_top = -117
 offset_bottom = 137
 pivot_offset = Vector2(100.0, 127.0)
-texture = ExtResource("2369")
+texture = ExtResource("2372")
 expand_mode = 1
 modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
@@ -291,6 +311,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_6")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_7")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_8")
 theme_override_styles/hover = SubResource("StyleBoxTexture_9")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_10")
 mouse_filter = 0
 visible = false
 scale = Vector2(0.8, 0.8)
@@ -316,7 +337,7 @@ offset_right = 42.5
 offset_top = -105
 offset_bottom = -0
 pivot_offset = Vector2(42.5, 105.0)
-texture = ExtResource("2365")
+texture = ExtResource("2368")
 expand_mode = 1
 mouse_filter = 2
 
@@ -330,7 +351,7 @@ offset_right = 115.094
 offset_top = -41
 offset_bottom = -19
 pivot_offset = Vector2(29.5, 11.0)
-texture = ExtResource("2366")
+texture = ExtResource("2369")
 expand_mode = 1
 mouse_filter = 2
 visible = false
@@ -345,7 +366,7 @@ offset_right = 29.5
 offset_top = -95
 offset_bottom = -18
 pivot_offset = Vector2(29.5, 77.0)
-texture = ExtResource("2367")
+texture = ExtResource("2370")
 expand_mode = 1
 mouse_filter = 2
 
@@ -359,7 +380,11 @@ offset_right = 85.8516
 offset_top = 31.6698
 offset_bottom = 108.33
 pivot_offset = Vector2(85.85155, 38.33025)
-texture = ExtResource("2368")
+texture = ExtResource("2371")
+patch_margin_left = 35
+patch_margin_right = 39
+patch_margin_top = 19
+patch_margin_bottom = 18
 mouse_filter = 2
 visible = false
 
@@ -379,5 +404,6 @@ horizontal_alignment = 1
 vertical_alignment = 1
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_10")
+label_settings = SubResource("LabelSettings_11")
 mouse_filter = 2
+metadata/user_data = "localize"

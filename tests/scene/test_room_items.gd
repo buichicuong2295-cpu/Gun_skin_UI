@@ -36,7 +36,7 @@ func run() -> int:
 	print("  bar: ", ids)
 	_check("tracker / speed up / freeze / defrost first", ids.slice(0, 4) == [ID.TRACKER, ID.SPEED_UP, ID.FREEZE, ID.DEFROST])
 	_check("all owned items on the bar", ids.has(ID.X2EXP) and ids.has(ID.ANTI_BOMB) and ids.has(ID.BOMB))
-	_check("empty tracker greyed", bar.getSkillById(ID.TRACKER).modulate.r < 0.6)
+	_check("empty tracker greyed", bar.getSkillById(ID.TRACKER).self_modulate.r < 0.6)  # the button's own picture (not its rings)
 	# level up (INGAME_LEVEL_UP): the badge near my seat, my level label
 	var lu := RoomPackets.CmdReceiveIngameLevelUp.new()
 	lu.isIngame = true

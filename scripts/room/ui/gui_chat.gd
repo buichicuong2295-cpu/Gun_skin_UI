@@ -170,10 +170,14 @@ func _createTextSlot(text: String, sz: Vector2) -> Button:
 	bg.texture = ResMgr.getFrame("common_toast_bg.png")
 	if bg.texture:
 		var ts := bg.texture.get_size()
-		bg.patch_margin_left = int(ts.x / 3)
-		bg.patch_margin_right = int(ts.x / 3)
-		bg.patch_margin_top = int(ts.y / 3)
-		bg.patch_margin_bottom = int(ts.y / 3)
+		# Scale9Sprite default insets (a third), scaled down by Cocos when the slot is smaller: here not sliced on that
+		# axis (the margins' minimum size grew the fish slots past the board)
+		if ts.x / 3 * 2 <= sz.x:
+			bg.patch_margin_left = int(ts.x / 3)
+			bg.patch_margin_right = int(ts.x / 3)
+		if ts.y / 3 * 2 <= sz.y:
+			bg.patch_margin_top = int(ts.y / 3)
+			bg.patch_margin_bottom = int(ts.y / 3)
 	bg.size = sz
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.add_child(bg)

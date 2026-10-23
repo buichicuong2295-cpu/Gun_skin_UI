@@ -153,6 +153,7 @@ func resetNewGame() -> void:
 	imageNet.visible = false
 	imageBgGunList.rotation = 0
 	imageBgSuperMode.rotation = 0
+	setReddotGunVisible(false)  # shown by the unlock gun popup / the tutorial only
 	setGunActive(false)
 	setGunMine(false)
 	isStunTime = false

@@ -20,6 +20,9 @@ var gunByLevel: Dictionary = {}  # gunPower -> level (CONSTANTS)
 var _myCurrGunId := -1
 ## FreemodeData._sessionCount: rooms joined since login (FreemodeData.onJoinRoom)
 var sessionCount := 0
+## join room (RoomUtil.DEFAULT_SUPERMODE_GUN / _ID): the super mode gun to take on entering (checkAutoActiveSuperMode)
+var defaultSuperModeGun := 1
+var defaultSuperModeId := 0
 var ignoreGuiSummary := false  # _ignoreGuiSummary
 
 
@@ -443,6 +446,8 @@ const TXT_JOIN_ROOM := {-1: "txt_cant_join_this_room_now", -2: "txt_join_room_no
 
 func cmdReceiveIngameJoinRoom(cmd: RoomPackets.CmdReceiveIngameJoinRoom) -> void:
 	SystemManager.hideProcessing()
+	defaultSuperModeGun = cmd.DEFAULT_SUPERMODE_GUN  # set by the packet's readData in JS, whatever the result
+	defaultSuperModeId = cmd.DEFAULT_SUPERMODE_ID
 	if cmd.result == RETURN_CODE_SUCCESS:
 		zoneID = cmd.zoneID
 		zoneType = cmd.zoneType
@@ -540,7 +545,15 @@ func updateCurGunChannel(list: Array) -> void:
 
 
 ## autoChooseGun (POC: no tutorial / supermode / gun-by-level checks yet)
+## the gun on entering: the smallest in the tutorial (under level 50), the saved super mode gun (checkAutoActiveSuperMode),
+## else the biggest gun under gold / FREEMODE_FIRST_GUN_CHANGE that my level opens
 func autoChooseGun(first_gun_change: int, gold: float) -> void:
+	var level := int(LobbyModule.getInstance().myUserInfo.get("level", 0))
+	if TutorialData.getInstance().inTutorial() and level < 50:
+		doChangeGun(getGunClientID(getGunMinCurChannel()))
+		return
+	if checkAutoActiveSuperMode():
+		return
 	if curGunChannel.is_empty():
 		return
 	var gun_power: int = curGunChannel[0]["gunPower"]
@@ -548,9 +561,20 @@ func autoChooseGun(first_gun_change: int, gold: float) -> void:
 	var default_power := gold / first_gun_change
 	for j in range(curGunChannel.size() - 1, -1, -1):
 		if default_power > curGunChannel[j]["gunPower"]:
-			gun_id = getGunClientID(curGunChannel[j]["gunPower"])
+			if getLevelForGun(int(curGunChannel[j]["gunPower"])) <= level:
+				gun_id = getGunClientID(curGunChannel[j]["gunPower"])
 			break
 	checkAndChangeGun(gun_id, true)
+
+
+## RoomUtil.checkAutoActiveSuperMode: the join room's default super mode gun (its power x the mode's value) taken at
+## once; false without one (gun <= 1) or with super mode off
+func checkAutoActiveSuperMode() -> bool:
+	if not SystemModule.isOn("FREEMODE_SUPERMODE") or defaultSuperModeGun <= 1:
+		return false
+	var mode := defaultSuperModeId if defaultSuperModeId > 0 else RoomConstants.GunModeId.NORMAL
+	requestChangeToGunPower(defaultSuperModeGun * getSuperModeValue(mode))
+	return true
 
 
 # ──────────────────────── Client bots (bot-freemode) ────────────────────────

@@ -103,6 +103,9 @@ func _ready() -> void:
 	FPS.applyFreemodeFPS()  # onEnterTransitionDidFinish: the battery saver frame rate
 
 
+var _closing := false  # _exit_tree runs: the room goes (its bots leave)
+
+
 func _exit_tree() -> void:
 	# the trial never resumes in another room: popup / countdown / effect go with the scene, also on a disconnect
 	# or a forced leave
@@ -114,7 +117,10 @@ func _exit_tree() -> void:
 		c.queue_free()
 	_touchCirclePool.clear()
 	PoolIngame.clearAll()  # the pooled fish / bullets / nets / labels... go with the room (the JS kept them app-long)
-	BotFreemodeManager.getInstance().removeAllBot()  # (the bots' leave packets still reach this room)
+	# the bots' leave packets still reach this room: no "X vừa rời phòng" card for them (the JS notify layer went with
+	# the room scene; this one is the game's, the cards showed in the lobby after leaving)
+	_closing = true
+	BotFreemodeManager.getInstance().removeAllBot()
 	BotFreemodeManager.getInstance().clear()
 	FPS.restoreFPS()  # onExit: setAnimationInterval(1 / GAME_CONFIG.MAX_FPS)
 	GuildManager.POS_SPAWN_TOKEN_LEAGUE = []
@@ -391,6 +397,14 @@ func textTimePhoenixSkillInit() -> void:
 	for n in ["textTimePhoenixSkill", "imageBgPhoenixSkill", "imageBgPegasusSkill", "imageBgTimeOverlapMamTom"]:
 		if hasUi(n):
 			ui(n).visible = false
+	# setDefaultFont(Utility.getNumberFont()): the buff countdowns and the accumulated gold in the number font (the
+	# layout's default font drew them thin)
+	for n in ["textPegasusRemainTime", "textTimePhoenixSkill", "textGoldAccu"]:
+		if hasUi(n) and ui(n).has_method(&"setDefaultFont"):
+			ui(n).setDefaultFont(Utility.getNumberFont())
+			(ui(n) as Control).clip_contents = false  # a ccui Text never clips: the taller number font was cut
+			if ui(n).has_method(&"reformat"):
+				ui(n).reformat()
 
 
 func initPlayers() -> void:
@@ -2169,7 +2183,8 @@ func onLeaveZone(cmd: RoomPackets.CmdReceiveIngameLeaveZone) -> void:
 		users.erase(cmd.userId)
 		leaveRoom(cmd.userId)
 		var leaveName: String = cmd.userName if cmd.userName != "" else str(cmd.userId)
-		NotificationLayer.getInstance().notifyLeaveRoom(leaveName, cmd.avatar)
+		if not _closing:
+			NotificationLayer.getInstance().notifyLeaveRoom(leaveName, cmd.avatar)
 
 
 var jackpotData = null  # the jackpot horde of the wave

@@ -202,9 +202,9 @@ func _setNormalQuantityVisible(v: bool) -> void:
 ## the button during the flight)
 func beginFreeTrialReveal() -> void:
 	if _freeTrialRevealState == null:
-		_freeTrialRevealState = {"mouseFilter": mouse_filter, "color": modulate}
+		_freeTrialRevealState = {"mouseFilter": mouse_filter, "color": self_modulate}
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	modulate = _freeTrialRevealState["color"]
+	self_modulate = _freeTrialRevealState["color"]
 
 
 func completeFreeTrialReveal() -> void:
@@ -218,16 +218,17 @@ func setEnableItem(isEnabled: bool) -> void:
 	if item and item.isCooldown():
 		return
 	if _freeTrialRevealState != null:
-		modulate = _freeTrialRevealState["color"]
+		self_modulate = _freeTrialRevealState["color"]
 		return
 	_isItemEnabled = isEnabled
 	refreshAvailability()
 
 
-## setColor(128 grey) when it cannot be used (Widget colour cascades to the item)
+## setColor(128 grey) when it cannot be used: the ccui.Button's own picture only (it cascades opacity, not colour:
+## the item's rings / badge stay bright; a modulate greyed the remain time ring too)
 func refreshAvailability() -> void:
 	var on := _isItemEnabled and (item.enoughAmount() or isFreeTrialItem()) and not item.isUsing()
-	modulate = Color.WHITE if on else Color8(128, 128, 128)
+	self_modulate = Color.WHITE if on else Color8(128, 128, 128)
 
 
 ## setZoomScale(-0.05): relative to the scale the list gives (0.9), taken on press when no zoom tween runs
@@ -297,7 +298,7 @@ func updateItemFactor() -> void:
 	if item:
 		item.updateItemFactor()
 		if _freeTrialRevealState != null:
-			modulate = _freeTrialRevealState["color"]
+			self_modulate = _freeTrialRevealState["color"]
 			return
 		refreshAvailability()
 

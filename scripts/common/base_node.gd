@@ -146,7 +146,10 @@ func _collect(n: Node) -> void:
 	for c in n.get_children():
 		var nm := String(c.name)
 		if c is NinePatchRect:
+			fixClampedNinePatch(c as NinePatchRect)
 			fixTrimmedNinePatch(c as NinePatchRect)
+		elif c is BaseButton:
+			fixClampedButtonStyles(c as Control)
 		elif c is TextureProgressBar:
 			fixLoadingBar(c as TextureProgressBar)
 		# Godot clips a clip_text Label's children too; a Cocos Text never clips its children (e.g. a value label
@@ -197,6 +200,49 @@ const _TEXTURE_PROPS := {"TextureRect": [&"texture"], "NinePatchRect": [&"textur
 
 ## images with text (text sheet frames) take the current language's frame (LanguageMgr.addTextSheet: the sheets are
 ## swapped before the layout loads its frames)
+## A 9-slice smaller than its caps: Cocos scales both caps down (the whole frame, squeezed); csd2tscn used to clamp the
+## margins to the node size, which Godot draws 1:1 and drops the middle of the frame (the GuiChat tab buttons: caps
+## 98 + 97 of a 196 px frame clamped to 92 + 92 on a 184 px button). Margins that fill the node exactly while the frame
+## is bigger are such a clamp: that axis is not sliced.
+static func _clampedAxis(a: float, b: float, nodeSize: float, texSize: float) -> bool:
+	return nodeSize > 0 and a + b > 0 and absf(a + b - nodeSize) <= 1.0 and texSize > nodeSize + 1.0
+
+
+static func fixClampedNinePatch(np: NinePatchRect) -> void:
+	if np.texture == null:
+		return
+	var ts := np.texture.get_size()
+	if _clampedAxis(np.patch_margin_left, np.patch_margin_right, np.size.x, ts.x):
+		np.patch_margin_left = 0
+		np.patch_margin_right = 0
+	if _clampedAxis(np.patch_margin_top, np.patch_margin_bottom, np.size.y, ts.y):
+		np.patch_margin_top = 0
+		np.patch_margin_bottom = 0
+
+
+## the same for a scale9 Button's state pictures (StyleBoxTexture overrides)
+static func fixClampedButtonStyles(btn: Control) -> void:
+	for st in [&"normal", &"pressed", &"hover", &"disabled", &"hover_pressed"]:
+		if not btn.has_theme_stylebox_override(st):
+			continue
+		var sb := btn.get_theme_stylebox(st) as StyleBoxTexture
+		if sb == null or sb.texture == null:
+			continue
+		var ts := sb.texture.get_size()
+		var fixX := _clampedAxis(sb.texture_margin_left, sb.texture_margin_right, btn.size.x, ts.x)
+		var fixY := _clampedAxis(sb.texture_margin_top, sb.texture_margin_bottom, btn.size.y, ts.y)
+		if not (fixX or fixY):
+			continue
+		sb = sb.duplicate() as StyleBoxTexture
+		if fixX:
+			sb.texture_margin_left = 0
+			sb.texture_margin_right = 0
+		if fixY:
+			sb.texture_margin_top = 0
+			sb.texture_margin_bottom = 0
+		btn.add_theme_stylebox_override(st, sb)
+
+
 ## A 9-slice of a trimmed sheet frame (AtlasTexture margin): the native Scale9Sprite slices the untrimmed frame (the
 ## trim stays transparent), the layout's insets are untrimmed too; Godot slices the trimmed region with them (more than
 ## its size: event30 progress bar, 244 + 305 of 376 px -> a white arc) and shrinks the drawn rect by the trim. The node

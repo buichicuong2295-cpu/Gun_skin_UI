@@ -17,6 +17,12 @@ static func setLoadingBarCapInsets(bar: TextureProgressBar, caps: Rect2) -> void
 	bar.stretch_margin_bottom = int(maxf(ts.y - caps.end.y, 0))
 
 
+## the node's anchor point (Cocos) in its rect: pivot_offset + pivot_offset_ratio * size (csd2tscn writes the ratio for
+## a turned / scaled node: GuiUserInRoom label_Level, 0.5 x 0.5 with a zero pivot_offset, sat 75 px right)
+static func pivotOf(node: Control) -> Vector2:
+	return node.pivot_offset + node.pivot_offset_ratio * node.size
+
+
 ## node.x = x (Cocos, anchor point)
 static func setCocosX(node: Control, x: float) -> void:
 	var parent := node.get_parent() as Control
@@ -26,10 +32,10 @@ static func setCocosX(node: Control, x: float) -> void:
 		var w := node.offset_right - node.offset_left
 		node.anchor_left = x / pw
 		node.anchor_right = x / pw
-		node.offset_left = -node.pivot_offset.x
+		node.offset_left = -pivotOf(node).x
 		node.offset_right = node.offset_left + w
 	else:
-		node.position.x = x - node.pivot_offset.x
+		node.position.x = x - pivotOf(node).x
 
 
 ## node.y = y (Cocos, y up, anchor point)
@@ -41,10 +47,10 @@ static func setCocosY(node: Control, y: float) -> void:
 		var h := node.offset_bottom - node.offset_top
 		node.anchor_top = gy / ph
 		node.anchor_bottom = gy / ph
-		node.offset_top = -node.pivot_offset.y
+		node.offset_top = -pivotOf(node).y
 		node.offset_bottom = node.offset_top + h
 	else:
-		node.position.y = gy - node.pivot_offset.y
+		node.position.y = gy - pivotOf(node).y
 
 
 static func setCocosPosition(node: Control, p: Vector2) -> void:
@@ -95,7 +101,7 @@ static func loadTexture(node: Control, file_name: String, _tex_type: int = 0) ->
 static func getCocosY(node: Control) -> float:
 	var parent := node.get_parent() as Control
 	var ph := parent.size.y if parent else 0.0
-	return ph - (node.position.y + node.pivot_offset.y)
+	return ph - (node.position.y + pivotOf(node).y)
 
 
 ## node.height = h: the anchor point (pivot) stays where it is, like Cocos setContentSize
@@ -124,7 +130,7 @@ static func setCocosWidth(node: Control, w: float) -> void:
 
 ## node.x (Cocos, anchor point) for nodes converted with equal left/right anchors
 static func getCocosX(node: Control) -> float:
-	return node.position.x + node.pivot_offset.x
+	return node.position.x + pivotOf(node).x
 
 
 ## UIUtils.addParticleEffect(parent, file, position, removeOnFinish): position is a Cocos point in the parent

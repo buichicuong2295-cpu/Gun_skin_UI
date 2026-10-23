@@ -19,7 +19,7 @@ static func create() -> VipBuyPopup:
 ## the popup on the current screen (one at a time), or null without VIP data
 static func showPopup() -> VipBuyPopup:
 	if not VipData.getInstance().isAvailable():
-		PopupManager.showPopupUnavailable()  # showPopupFeatureComingSoon
+		PopupManager.inform(Localization.text("coming_soon_text"), "emo_7.png")  # showPopupFeatureComingSoon
 		return null
 	var parent := PopupManager.getParentForPopup()
 	if parent == null:

@@ -54,6 +54,9 @@ func refresh() -> void:
 		listQuestIds.append(DAILY_ATTENDANCE)
 	if SystemModule.isOn("USE_WHEEL"):
 		listQuestIds.append(QUEST_FREE_GOLD_JOIN_WHEEL)
+	# TODO: QUEST_FREE_GOLD_SHARE_IMG_GIVE_CODE (a Facebook account with a share reward: ShareImageModule not ported)
+	if InviteFriendModule.getInstance().getDataInfo():
+		listQuestIds.append(QUEST_FREE_GOLD_INVITE_FRIEND)
 	_reload()
 
 
@@ -119,6 +122,18 @@ class QuestFreeSlot extends BaseNode:
 				if SystemModule.isOn("USE_WHEEL"):
 					WheelNetworkHandler.getInstance().sendWheelEnterRequest()
 				else:
-					PopupManager.showPopupUnavailable()
-			_:
-				PopupManager.showPopupUnavailable()
+					PopupManager.inform(Localization.text("noti_maintaining"), "emo_16.png")  # showPopupMaintaining
+			GuiGetFreeGold.QUEST_FREE_GOLD_INVITE_FRIEND:
+				_showInviteFriend()
+
+	## the invite friend popup on the lobby, the room or the popup layer (once)
+	func _showInviteFriend() -> void:
+		var scene := get_tree().current_scene if is_inside_tree() else null
+		if scene is LobbyLayer:
+			(scene as LobbyLayer).showGuiInviteFriend()
+		elif RoomScene.instance:
+			InviteFriendModule.getInstance().showguiInviteFriend(RoomScene.instance)
+		else:
+			var parent := PopupManager.getParentForPopup()
+			if parent and not parent.has_node(^"PopupInviteFriend"):
+				InviteFriendModule.getInstance().showguiInviteFriend(parent)

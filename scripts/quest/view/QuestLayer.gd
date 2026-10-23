@@ -257,12 +257,11 @@ func onQuickFinishQuest() -> void:
 	QuestModule.getInstance().sendQuestQuickFinishRequest(data.getQuickFinishCost(), data.getQuickFinishUnit())
 
 
-## out of gems: shoot fish (join a room) or buy more (shop)
-## TODO(GĐ3): "buy more" opens the gem shop (ShopModule)
+## out of gems: shoot fish (join a room) or buy more (the gem shop)
 func showSuggestChargeDiamon() -> void:
 	# TODO(GĐ3): SystemModule.showSystemAlertConfirm button texts TXT_SHOOT_FISH / TXT_BUY_MORE
 	PopupManager.showPopupConfirm("quest_out_of_ticket", Localization.text("txt_bc_out_of_tickets"),
-		"emo_9.png", func(): QuestUtils.checkAndJoinRoom(), func(): PopupManager.showPopupUnavailable())
+		"emo_9.png", func(): QuestUtils.checkAndJoinRoom(), func(): ShopModule.getInstance().openShop(ShopConstant.SHOP_TYPE.SHOP_DIAMOND))
 
 
 ## showHintGift: the 3 random weekly gifts pop up above the chest for 3.5 s

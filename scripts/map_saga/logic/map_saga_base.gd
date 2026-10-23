@@ -92,9 +92,10 @@ func showPopupLockFeature() -> void:
 		showPopupNotEnoughGold()
 
 
-## TODO(GĐ3): OfferManager / ShopModule
+## the first main menu offer, else the gold shop
 func showOfferMainMenu() -> void:
-	PopupManager.showPopupUnavailable()
+	if not OfferManager.getInstance().showFirstOfferByType(OfferConstant.TYPE.MAIN_MENU):
+		ShopModule.getInstance().openShop(ShopConstant.SHOP_TYPE.SHOP_GOLD)
 
 
 func showPopupNotEnoughGold() -> void:

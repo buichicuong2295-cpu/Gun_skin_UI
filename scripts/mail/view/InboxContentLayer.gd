@@ -69,8 +69,9 @@ func onBtnDeleteClicked() -> void:
 	_close()
 
 
+## onBtnReplyClicked: LobbyScene.showGuiSendMessage(senderId)
 func onBtnReplyClicked() -> void:
-	PopupManager.showPopupUnavailable()
+	FriendModule.getInstance().showGuiSendMessage(senderId)
 
 
 func setId(value: int) -> void:

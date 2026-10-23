@@ -185,9 +185,9 @@ func onTouchEndEvent(sender: Control) -> void:
 				_onActiveButtonBet(i)
 
 
-## TODO(GĐ3): ShopModule.cmdSendShopInfo(SHOP_GOLD) + PoolFunction.SHOP_SHOW_SHOP
+## cmdSendShopInfo(SHOP_GOLD) + PoolFunction.SHOP_SHOW_SHOP
 func _onBtnAddClick() -> void:
-	PopupManager.showPopupUnavailable()
+	ShopModule.getInstance().openShop(ShopConstant.SHOP_TYPE.SHOP_GOLD)
 
 
 func _onBtnAutoBetClick() -> void:

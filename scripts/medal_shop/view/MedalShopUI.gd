@@ -184,10 +184,9 @@ func _tab(kind: int, topCocosY: float) -> MedalShopTab:
 
 # ──────────────────────── Currency ────────────────────────
 
-## TODO(GĐ3): ShopModule.openShop(SHOP_GOLD / SHOP_DIAMOND)
 func _onFrameGoldClicked() -> void:
 	_hideShop()
-	PopupManager.showPopupUnavailable()
+	ShopModule.getInstance().openShop(ShopConstant.SHOP_TYPE.SHOP_GOLD)
 
 
 func _onFrameMedalClicked() -> void:
@@ -197,7 +196,7 @@ func _onFrameMedalClicked() -> void:
 
 func _onFrameDiamondClicked() -> void:
 	_hideShop()
-	PopupManager.showPopupUnavailable()
+	ShopModule.getInstance().openShop(ShopConstant.SHOP_TYPE.SHOP_DIAMOND)
 
 
 func _hideShop() -> void:

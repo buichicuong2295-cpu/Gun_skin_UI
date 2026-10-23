@@ -273,7 +273,7 @@ func _onBtnTabPressed(sender: EndlessBossTabButton, isGotoDefaultSubTab: bool = 
 	var config = getConfig(data.getLayoutCls())
 	var script = load(config.script) if config and ResourceLoader.exists(config.script) else null
 	if not script:
-		PopupManager.showPopupUnavailable()  # PopupManager.showPopupFeatureComingSoon
+		PopupManager.inform(Localization.text("coming_soon_text"), "emo_7.png")  # showPopupFeatureComingSoon
 		return
 	disableInfoIcon()
 	for btn in _btnTabs:

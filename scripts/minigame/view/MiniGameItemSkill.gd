@@ -90,7 +90,8 @@ func _onBtnItemClicked() -> void:
 		return
 	if quantity <= 0:
 		enableAutoUse(false)
-		PopupManager.showPopupUnavailable()  # TODO(GĐ3): MedalShopModule.showMedalShop(100, itemId)
+		MedalShopModule.getInstance().sendMedalShopInfoRequest(MedalShopData.FROM_MINIGAME)
+		MedalShopModule.getInstance().showMedalShop(itemId)  # showMedalShop(100, itemId): the item's tab
 		return
 	MiniGameManager.getInstance().sendMinigameUseItem(itemId, 1)
 	setEnableItem(false)

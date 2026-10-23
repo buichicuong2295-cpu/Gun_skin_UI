@@ -119,8 +119,14 @@ func _onBtnClicked() -> void:
 	match _achievement.achievementType:
 		AchievementData.CATCH_FISH, AchievementData.REACH_LEVEL, AchievementData.GOLD_CATCH_FISH:
 			QuestUtils.checkAndJoinRoom()
-		AchievementData.GOLD_WIN_MINIGAME:
-			PopupManager.showPopupUnavailable()
+		AchievementData.GOLD_WIN_MINIGAME:  # the mini-game of the achievement (param)
+			match _achievement.param:
+				AchievementData.MINIGAME_BINGO:
+					BingoManager.getInstance().goToMinigame()
+				AchievementData.MINIGAME_BAU_CUA:
+					BCModule.getInstance().goToMinigame(BCUtils.BC_MODE.GOLD)
+				AchievementData.MINIGAME_LAT_CA:
+					LatCaModule.getInstance().goToMinigame()
 
 
 ## the claimed rewards fly from the row to their destination (delegate.getClaimGiftPos)

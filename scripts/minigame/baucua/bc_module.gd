@@ -392,7 +392,9 @@ func resetZOderPlayers() -> void:
 
 
 func showShop() -> void:
-	PopupManager.showPopupUnavailable()  # TODO(GĐ3): ShopModule.cmdSendShopInfo(SHOP_DIAMOND / SHOP_GOLD)
+	# cmdSendShopInfo(mode GEM ? SHOP_DIAMOND : SHOP_GOLD) + SHOP_SHOW_SHOP
+	ShopModule.getInstance().openShop(ShopConstant.SHOP_TYPE.SHOP_DIAMOND if data.getMode() == BC_MODE.GEM
+		else ShopConstant.SHOP_TYPE.SHOP_GOLD)
 
 
 func hideInteractMenu() -> void:

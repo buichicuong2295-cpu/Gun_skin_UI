@@ -183,7 +183,7 @@ func onEarnItemFreemode(rewards: Array) -> void:
 static func showPopupOutOfFreemodeEventToken(tokenNameKey: String) -> void:
 	var msg := Localization.text("txt_notify_not_enough_token").replace("@token@", Localization.text(tokenNameKey))
 	var popup := PopupManager.showPopupConfirm("PopupOutOfFreemodeEventToken", msg, "emo_2.png",
-		func(): PopupManager.showPopupUnavailable(),  # ShopModule.openShop(SHOP_GOLD)
+		func(): ShopModule.getInstance().openShop(ShopConstant.SHOP_TYPE.SHOP_GOLD),
 		func(): RoomModule.getInstance().checkGoToFreemode() if RoomModule.getInstance().has_method(&"checkGoToFreemode") else null)
 	if popup:
 		popup.setBtnCloseVisible(true)

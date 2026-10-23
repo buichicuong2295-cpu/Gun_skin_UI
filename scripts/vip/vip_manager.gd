@@ -31,7 +31,7 @@ func showPopup(type: int = VipConstants.TYPE_NONE, closeCallback := Callable(), 
 		if closeCallback.is_valid():
 			closeCallback.call()
 	if not VipData.getInstance().isAvailable():
-		PopupManager.showPopupUnavailable()  # showPopupFeatureComingSoon
+		PopupManager.inform(Localization.text("coming_soon_text"), "emo_7.png")  # showPopupFeatureComingSoon
 		complete.call()
 		return null
 	var parent := PopupManager.getParentForPopup()
@@ -79,16 +79,16 @@ func showPopupUnlock(type: int, gifts: Array) -> Node:
 	return popup
 
 
-## TODO(GĐ3): ShopModule.openShop(SHOP_VIP) (shop not ported)
+## the VIP shop (coming soon without VIP, maintenance while its shop is closed)
 func openShopVip() -> void:
 	if not VipData.getInstance().isAvailable():
-		PopupManager.showPopupUnavailable()
+		PopupManager.inform(Localization.text("coming_soon_text"), "emo_7.png")  # showPopupFeatureComingSoon
 		return
 	if not VipData.getInstance().isOpenShop():
-		PopupManager.showPopupUnavailable()  # PopupManager.maintain
+		PopupManager.inform(Localization.text("txt_feature_is_in_maintaining"), Emoticon.random(Emoticon.GROUP_NEGATIVE))  # maintain
 		return
 	hideRelateUIs()
-	PopupManager.showPopupUnavailable()
+	ShopModule.getInstance().openShop(ShopConstant.SHOP_TYPE.SHOP_VIP)
 
 
 ## closes the quest layer, the streak popup and the profile layer (daily / shop are not ported)

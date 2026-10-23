@@ -157,7 +157,7 @@ func onBtnWheelClicked() -> void:
 		WheelNetworkHandler.getInstance().sendWheelEnterRequest()
 		removeTips(ui("_btnWheel"))
 	else:
-		PopupManager.showPopupUnavailable()  # showPopupMaintaining
+		PopupManager.inform(Localization.text("noti_maintaining"), "emo_16.png")  # showPopupMaintaining
 
 
 # ──────────────────────── Wheel / pinball (MenuLayer) ────────────────────────

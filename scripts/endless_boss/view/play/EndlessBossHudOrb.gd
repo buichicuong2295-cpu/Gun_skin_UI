@@ -103,7 +103,7 @@ func setTooltip(tooltip) -> void: _tooltip = tooltip
 ## TOUCH_BEGAN: the tooltip
 func _onTouch(e: InputEvent) -> void:
 	var pressed: bool = (e is InputEventMouseButton and (e as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT and e.pressed) \
-		or (e is InputEventScreenTouch and e.pressed)
+		or (GameUtils.isRealTouch(e) and e.pressed)
 	if pressed:
 		Sound.playSoundEffect(SoundEffects.button_click)
 		_showOrbTooltip(self)

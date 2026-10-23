@@ -45,7 +45,7 @@ func _localize() -> void:
 ## _root.addClickEventListener
 func _onRootInput(e: InputEvent) -> void:
 	var released: bool = (e is InputEventMouseButton and (e as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT \
-		and not e.pressed) or (e is InputEventScreenTouch and not e.pressed)
+		and not e.pressed) or (GameUtils.isRealTouch(e) and not e.pressed)
 	if released:
 		_onRootClicked()
 

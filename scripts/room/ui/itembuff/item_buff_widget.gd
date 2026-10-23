@@ -226,7 +226,7 @@ func _onRootInput(event: InputEvent) -> void:
 	var pressed: bool
 	if event is InputEventMouseButton and (event as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
 		pressed = (event as InputEventMouseButton).pressed
-	elif event is InputEventScreenTouch:
+	elif GameUtils.isRealTouch(event):
 		pressed = (event as InputEventScreenTouch).pressed
 	else:
 		return

@@ -23,7 +23,7 @@ static func onTap(widget: Control, callback: Callable, pressAction: bool = true)
 			pressed = e.pressed
 			released = not e.pressed
 			pos = (e as InputEventMouseButton).global_position
-		elif e is InputEventScreenTouch:
+		elif GameUtils.isRealTouch(e):
 			pressed = e.pressed
 			released = not e.pressed
 			pos = (e as InputEventScreenTouch).position

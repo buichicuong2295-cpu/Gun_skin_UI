@@ -27,7 +27,7 @@ static func showLayer() -> EndlessBossTutLayer:
 	popup.mouse_filter = Control.MOUSE_FILTER_STOP
 	popup.gui_input.connect(func(e: InputEvent):
 		var released: bool = (e is InputEventMouseButton and (e as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT \
-			and not e.pressed) or (e is InputEventScreenTouch and not e.pressed)
+			and not e.pressed) or (GameUtils.isRealTouch(e) and not e.pressed)
 		if released:
 			p._onTap())
 	GameUtils.initPressableWidget(p.ui("_panelSkip"), p.skip)

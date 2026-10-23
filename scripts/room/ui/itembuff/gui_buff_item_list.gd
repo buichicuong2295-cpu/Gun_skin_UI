@@ -164,7 +164,7 @@ func relayoutItems() -> void:
 
 func _onToggleInput(event: InputEvent) -> void:
 	var released: bool = (event is InputEventMouseButton and (event as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT \
-		and not event.pressed) or (event is InputEventScreenTouch and not event.pressed)
+		and not event.pressed) or (GameUtils.isRealTouch(event) and not event.pressed)
 	if released:
 		accept_event()
 		_toggleVisible()

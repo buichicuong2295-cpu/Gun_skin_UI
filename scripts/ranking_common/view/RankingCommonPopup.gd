@@ -657,7 +657,7 @@ func _onLayoutPopupInput(e: InputEvent) -> void:
 	if not _closeEnabled or not visible:
 		return
 	var released: bool = (e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT and not e.pressed) \
-		or (e is InputEventScreenTouch and not e.pressed)
+		or (GameUtils.isRealTouch(e) and not e.pressed)
 	if not released:
 		return
 	var gp: Vector2 = _layoutPopup.get_global_transform() * e.position

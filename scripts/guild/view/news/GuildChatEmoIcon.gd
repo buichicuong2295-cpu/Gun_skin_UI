@@ -37,7 +37,7 @@ func _initEvent() -> void:
 
 
 func _onEmoTouched(e: InputEvent) -> void:
-	var isTouch := e is InputEventScreenTouch
+	var isTouch := GameUtils.isRealTouch(e)
 	if not (isTouch or (e is InputEventMouseButton and (e as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT)):
 		return
 	if e.pressed:

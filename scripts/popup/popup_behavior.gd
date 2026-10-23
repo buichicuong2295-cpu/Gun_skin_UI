@@ -92,7 +92,7 @@ func _onTapRelease(event: InputEvent, action: Callable) -> void:
 	if not _closeEnabled:
 		return
 	var released: bool = (event is InputEventMouseButton and not event.pressed and event.button_index == MOUSE_BUTTON_LEFT) \
-		or (event is InputEventScreenTouch and not event.pressed)
+		or (GameUtils.isRealTouch(event) and not event.pressed)
 	if released:
 		action.call()
 

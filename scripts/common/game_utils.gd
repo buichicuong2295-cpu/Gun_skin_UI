@@ -157,6 +157,14 @@ static func setGrayScaleEnabled(node: CanvasItem, enabled: bool) -> void:
 
 
 ## UIUtils.initPressableWidget(widget, onPressed): scale 0.9 while held, click sound, callback on release inside
+## a touch event to handle: not the first finger's touch while Godot emulates the mouse from it (the default,
+## input_devices/pointing/emulate_mouse_from_touch), else every tap reaches a gui_input twice (the emulated
+## InputEventMouseButton first, then this InputEventScreenTouch, in another coordinate space): actions ran twice
+## (toggles flipped back) or the tap was dropped (press / release positions from the two streams)
+static func isRealTouch(e: InputEvent) -> bool:
+	return e is InputEventScreenTouch and not ((e as InputEventScreenTouch).index == 0 and Input.is_emulating_mouse_from_touch())
+
+
 static func initPressableWidget(widget: Control, onPressed: Callable, useSound: bool = true) -> void:
 	if not is_instance_valid(widget):
 		return

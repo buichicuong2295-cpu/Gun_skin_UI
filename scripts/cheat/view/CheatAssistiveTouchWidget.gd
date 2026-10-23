@@ -85,7 +85,7 @@ func onTouched(event: InputEvent) -> void:
 			_onBegan(pos)
 		elif _pressed:
 			_onEnded(pos)
-	elif event is InputEventScreenTouch:
+	elif GameUtils.isRealTouch(event):
 		pos = (event as InputEventScreenTouch).position
 		if event.pressed:
 			_onBegan(pos)
@@ -161,7 +161,7 @@ func _input(event: InputEvent) -> void:
 	if not _showMenu or not visible:
 		return
 	var released: bool = (event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.pressed) \
-		or (event is InputEventScreenTouch and not event.pressed)
+		or (GameUtils.isRealTouch(event) and not event.pressed)
 	if not released:
 		return
 	var p: Vector2 = event.global_position if event is InputEventMouseButton else event.position

@@ -72,7 +72,7 @@ func _init() -> void:
 	_layoutShowAndHide()
 	showAndHide.gui_input.connect(func(e: InputEvent):
 		if (e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT and not e.pressed) \
-				or (e is InputEventScreenTouch and not e.pressed):
+				or (GameUtils.isRealTouch(e) and not e.pressed):
 			_onShowAndHidePressed())
 	imageBg.visible = false
 	_posY = imageBg.position.y

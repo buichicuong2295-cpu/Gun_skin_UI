@@ -112,7 +112,7 @@ func _onWidgetInput(e: InputEvent) -> void:
 		pressed = e.pressed
 		released = not e.pressed
 		y = (e as InputEventMouseButton).global_position.y
-	elif e is InputEventScreenTouch:
+	elif GameUtils.isRealTouch(e):
 		pressed = e.pressed
 		released = not e.pressed
 		y = (e as InputEventScreenTouch).position.y

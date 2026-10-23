@@ -281,7 +281,7 @@ func _input(e: InputEvent) -> void:
 			_stopTouching()
 	elif e is InputEventMouseMotion and _isTouching:
 		_touchPosition = _toPlay(e.global_position)
-	elif e is InputEventScreenTouch:
+	elif GameUtils.isRealTouch(e):
 		if e.pressed:
 			if _isOnHudButton(e.position):
 				return

@@ -1,8 +1,8 @@
 [gd_scene load_steps=16 format=3]
 
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_gift_green.png.tres" id="414"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_gift_red.png.tres" id="417"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/Bubble_Speech_Arrow1.png.tres" id="422"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_gift_green.png.tres" id="4"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_gift_red.png.tres" id="7"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/container/Bubble_Speech_Arrow1.png.tres" id="12"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 0)
@@ -155,7 +155,7 @@ offset_right = 17.5
 offset_top = -17.5
 offset_bottom = 17.5
 pivot_offset = Vector2(17.5, 17.5)
-texture = ExtResource("414")
+texture = ExtResource("4")
 expand_mode = 1
 mouse_filter = 2
 
@@ -211,7 +211,7 @@ offset_right = 17.5
 offset_top = -17.5
 offset_bottom = 17.5
 pivot_offset = Vector2(17.5, 17.5)
-texture = ExtResource("414")
+texture = ExtResource("4")
 expand_mode = 1
 mouse_filter = 2
 
@@ -267,7 +267,7 @@ offset_right = 27
 offset_top = -27
 offset_bottom = 27
 pivot_offset = Vector2(27.0, 27.0)
-texture = ExtResource("417")
+texture = ExtResource("7")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(1.07, 1.07)
@@ -394,22 +394,13 @@ offset_right = 32.5937
 offset_top = -301.2
 offset_bottom = -14.3429
 pivot_offset = Vector2(72.70459199999999, 301.20027)
-self_modulate = Color(1, 1, 1, 0)
-mouse_filter = 2
-visible = false
-rotation = 1.570796325
-
-[node name="imageTipsBgr_flip" type="NinePatchRect" parent="panelProgress/imageTipsBgr"]
-anchor_right = 1
-anchor_bottom = 1
-pivot_offset = Vector2(50.489, 143.43)
-patch_margin_left = 50
-patch_margin_right = 50
 patch_margin_top = 39
 patch_margin_bottom = 39
 self_modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
+visible = false
 scale = Vector2(-1, 1)
+rotation = 1.570796325
 
 [node name="imageBlack" type="NinePatchRect" parent="panelProgress/imageTipsBgr"]
 anchor_left = 0
@@ -421,8 +412,6 @@ offset_right = 0
 offset_top = -0
 offset_bottom = -0
 pivot_offset = Vector2(50.4893, 143.4287)
-patch_margin_left = 50
-patch_margin_right = 50
 patch_margin_top = 39
 patch_margin_bottom = 39
 self_modulate = Color(1, 1, 1, 0)
@@ -460,6 +449,6 @@ offset_right = 18.5
 offset_top = -0
 offset_bottom = 16
 pivot_offset = Vector2(18.5, 0.0)
-texture = ExtResource("422")
+texture = ExtResource("12")
 expand_mode = 1
 mouse_filter = 2

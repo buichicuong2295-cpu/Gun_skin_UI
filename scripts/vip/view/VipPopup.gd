@@ -192,7 +192,6 @@ func _initStates() -> void:
 	for n in ["_imgBonus", "_imgBaseVip"]:
 		_ctl(n).mouse_filter = Control.MOUSE_FILTER_STOP
 	ui("_imgHightLightInstantGifts").get_parent().move_child(ui("_imgHightLightInstantGifts"), 0)
-	_mirrorFlippedX(_ctl("_imgNext"))
 	# the arrows wiggle
 	for pair in [["_imgPrev", -1.0], ["_imgNext", 1.0]]:
 		var img := _ctl(pair[0])
@@ -210,20 +209,6 @@ func _initStates() -> void:
 			t.tween_method(shift, from, d * dx, 0.3).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 			from = d * dx
 		t.tween_interval(1.0)
-
-
-## a FlipX ImageView: Cocos html5 ccui.Widget.setFlippedX is a negative scale X, so the rect mirrors around the anchor
-## point. The layout keeps the unflipped rect + flip_h: _imgNext (anchor (1, 0.5) at the left edge of _btnNext) sat
-## left of the button, over the daily gift grid, instead of on the button's left 40 px
-static func _mirrorFlippedX(img: Control) -> void:
-	if img == null or not (img is TextureRect and (img as TextureRect).flip_h) or img.anchor_left != img.anchor_right:
-		return
-	var px := img.offset_left + img.pivot_offset.x  # the anchor point (offsets from the anchor)
-	var l := img.offset_left
-	var r := img.offset_right
-	img.offset_left = 2 * px - r
-	img.offset_right = 2 * px - l
-	img.pivot_offset.x = (r - l) - img.pivot_offset.x
 
 
 func _ready() -> void:

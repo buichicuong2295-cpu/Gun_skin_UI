@@ -260,10 +260,10 @@ class TSCNConverter:
         node_name = _sanitize_name(node.name)
         skew_ctx = self._skew_ctx
         skew_shift = skew_ctx.shift(node) if skew_ctx is not None else (0.0, 0.0)
-        # Flipped Scale9 image with children: a NinePatchRect cannot flip its texture and a negative scale would mirror
-        # the children (Cocos flips only the renderer) -> the node stays an unflipped, textureless NinePatchRect holding
-        # the children; a first child <name>_flip draws the texture over the full rect, flipped around the centre
-        split_flip = godot_type == "NinePatchRect" and (node.flip_x or node.flip_y) and bool(node.children)
+        # A widget's FlipX / FlipY (ccui.Widget.setFlippedX) is a negative scale around the anchor point: the rect and
+        # the children mirror too, which the negative Godot scale below does. Only a cc.Sprite flips its texture alone
+        # (Sprite2D flip_h / flip_v), and a Sprite is never a NinePatchRect: no split node any more.
+        split_flip = False
 
         lines = []
 
@@ -359,14 +359,11 @@ class TSCNConverter:
             lines.extend(self._user_data_meta(node, user_data, is_root))
 
         # Common: scale + flip
-        # Cocos FlipX / FlipY flip the texture inside the node's rect (Sprite / ImageView renderer), never the
-        # children. A negative Godot scale mirrors the children too and mirrors the rect around the pivot (= anchor
-        # point). Texture nodes use flip_h / flip_v where that differs: the node has children or its anchor is off
-        # the rect's centre on a flipped axis. Other flips keep the negative scale (same look; scripts read it).
+        # ccui.Widget.setFlippedX / Y = setScaleX / Y(-scale) around the anchor point: the rect mirrors around the
+        # anchor and the children mirror too, as a negative Godot scale around the pivot (= anchor point) does. Only a
+        # cc.Sprite (Sprite2D) flips its texture alone, its children and rect unchanged: flip_h / flip_v.
         scale_x, scale_y = node.scale
-        ax_, ay_ = node.anchor
-        tex_flip = godot_type in ("TextureRect", "TextureButton", "Sprite2D") and (node.flip_x or node.flip_y) and (
-            bool(node.children) or (node.flip_x and abs(ax_ - 0.5) > 1e-3) or (node.flip_y and abs(ay_ - 0.5) > 1e-3))
+        tex_flip = godot_type == "Sprite2D" and (node.flip_x or node.flip_y)
         if tex_flip:
             if node.flip_x:
                 lines.append("flip_h = true")

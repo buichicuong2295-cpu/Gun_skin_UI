@@ -98,9 +98,12 @@ func run() -> int:
 	_check("popup, 3 tabs, platinum", popup != null and popup.getButtons().size() == 3 and popup._currentType == VipConstants.TYPE_PLATINUM)
 	_check("benefits without daily / rooms", popup.getBenefitIcons().size() == 5)
 	# the flipped next arrow mirrors around its anchor (the button's left edge): on the button's left 40 px (+ wiggle)
+	# (FlipX = a negative scale around the pivot: the drawn span is [left + 2 pivot - w, left + 2 pivot])
 	var imgNext: Control = popup.ui("_imgNext")
-	_check("next arrow on its button (%.1f..%.1f)" % [imgNext.offset_left, imgNext.offset_right], imgNext.offset_left > -0.01 \
-		and imgNext.offset_left < 10.01 and is_equal_approx(imgNext.offset_right - imgNext.offset_left, 40))
+	var w := imgNext.offset_right - imgNext.offset_left
+	var drawnL := imgNext.offset_left + 2 * UIUtils.pivotOf(imgNext).x - w
+	_check("next arrow on its button (%.1f..%.1f)" % [drawnL, drawnL + w], imgNext.scale.x < 0 and drawnL > -0.01 \
+		and drawnL < 10.01 and is_equal_approx(w, 40))
 	await _shot("vip_popup")
 	popup._onBtnNextClicked()
 	await get_tree().create_timer(0.5).timeout

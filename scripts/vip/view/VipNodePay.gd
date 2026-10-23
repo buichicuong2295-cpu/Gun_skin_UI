@@ -1,6 +1,8 @@
 ## VipNodePay — ported from src/game/vip/view/VipNodePay.js (VipNodePay extends OfferNodePay, layout
-## Res.offer_node_pay): the pay buttons of the VIP popup. One VipButtonPay per gold shop channel that has a pack for
-## the VIP price (the cheapest such pack); with a VIP coupon (sale off, the gold coupon on the gold tab) a channel
+## Res.offer_node_pay): the pay buttons of the VIP popup. One VipButtonPay per VIP shop channel that has a pack for
+## the VIP price (the cheapest such pack). The VIP shop = ShopModule.shopVip, filled by the SHOP_INFO answer
+## VipManager.showPopup asks before opening (JS: ShopModuleData.getInstance() right after that answer); its packs carry
+## shopType SHOP_VIP, which PaymentQuickPayAPI.onPay sends (a gold shop pack was paid as a plain gold top-up); with a VIP coupon (sale off, the gold coupon on the gold tab) a channel
 ## outside the coupon bonus channels shows the cheaper pack of the discounted price (setSaleOff), else the coupon
 ## bonus state. Re-syncing keeps the shown channel. A switch dispatches OfferNodePay.EVENT_UPDATE_PACK
 ## {pack, hasSaleOff, originalPrice, bonusPercentage} (VipPopup.onUpdateVipChannel).
@@ -10,7 +12,7 @@ extends OfferNodePay
 var _vipInfo: VipData.Info = null
 
 
-static func create(shopType: int = ShopConstant.SHOP_TYPE.SHOP_GOLD) -> VipNodePay:
+static func create(shopType: int = ShopConstant.SHOP_TYPE.SHOP_VIP) -> VipNodePay:
 	var n := VipNodePay.new()
 	n.name = "_nodePay"
 	n.syncAllChild(Res.offer_node_pay)

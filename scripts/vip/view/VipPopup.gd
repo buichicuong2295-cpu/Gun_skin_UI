@@ -3,7 +3,7 @@
 ## benefits (VipBenefitIcon, tap = VipBenefitInfo tip), the instant + daily gifts for the selected gift type
 ## (prev / next = VIP_SELECT_GIFT_TYPE), the total, the coupons (sale off / bonus, expiry, hint), the time left or
 ## the pack's days. VipManager.showPopup(type) opens it; activeTab(type).
-## The pay buttons (VipNodePay at _nodePayPos: a VipButtonPay per gold shop channel, coupon sale off / bonus); the
+## The pay buttons (VipNodePay at _nodePayPos: a VipButtonPay per VIP shop channel, coupon sale off / bonus); the
 ## shown channel's pack (_pack, from _syncNodePay and OfferNodePay.EVENT_UPDATE_PACK) gives the coupon bonus state and
 ## the event tokens of the payment (setBonusTokens: Event15Utils.getListTokenEvent(price, channel) in
 ## _layoutItemFromShop, x the channel's token rate except gold / gems / membership / the gift bundles; a tap on a token
@@ -192,6 +192,7 @@ func _initStates() -> void:
 	for n in ["_imgBonus", "_imgBaseVip"]:
 		_ctl(n).mouse_filter = Control.MOUSE_FILTER_STOP
 	ui("_imgHightLightInstantGifts").get_parent().move_child(ui("_imgHightLightInstantGifts"), 0)
+	_mirrorFlippedX(_ctl("_imgNext"))
 	# the arrows wiggle
 	for pair in [["_imgPrev", -1.0], ["_imgNext", 1.0]]:
 		var img := _ctl(pair[0])
@@ -209,6 +210,20 @@ func _initStates() -> void:
 			t.tween_method(shift, from, d * dx, 0.3).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 			from = d * dx
 		t.tween_interval(1.0)
+
+
+## a FlipX ImageView: Cocos html5 ccui.Widget.setFlippedX is a negative scale X, so the rect mirrors around the anchor
+## point. The layout keeps the unflipped rect + flip_h: _imgNext (anchor (1, 0.5) at the left edge of _btnNext) sat
+## left of the button, over the daily gift grid, instead of on the button's left 40 px
+static func _mirrorFlippedX(img: Control) -> void:
+	if img == null or not (img is TextureRect and (img as TextureRect).flip_h) or img.anchor_left != img.anchor_right:
+		return
+	var px := img.offset_left + img.pivot_offset.x  # the anchor point (offsets from the anchor)
+	var l := img.offset_left
+	var r := img.offset_right
+	img.offset_left = 2 * px - r
+	img.offset_right = 2 * px - l
+	img.pivot_offset.x = (r - l) - img.pivot_offset.x
 
 
 func _ready() -> void:
@@ -543,7 +558,14 @@ func setBonusTokens(price: float) -> void:
 		Event15Utils.attachBundleOverlayIcon(item, token)
 		item.setAmount(floorf(amount))
 		item.setAlignVerticalCenter()
-		item.getTxtAmount().position.y -= 12  # Cocos y += 12
+		# Cocos _txtAmount.y += 12: the amount is kept centred on a point (Utility.setCenter, re-applied on every
+		# resize), so move that point; a plain position change was undone at once (the amounts sat at the bar's bottom)
+		var txt := item.getTxtAmount()
+		if txt.has_meta(&"_center"):
+			txt.set_meta(&"_center", (txt.get_meta(&"_center") as Vector2) - Vector2(0, 12))
+			Utility._recenter(txt)
+		else:
+			txt.position.y -= 12
 		_tokens.append(item)
 		layout.add_child(item)
 		item.setItemTouchCallback(true, _onTokenTouched)

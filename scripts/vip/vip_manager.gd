@@ -24,29 +24,39 @@ func clearOnLogin() -> void:
 	_popup = null
 
 
-## the VIP popup on the tab of type (closeCallback when it closes, or at once when it cannot open)
-## TODO(GĐ3): ShopModule.cmdSendShopInfo(SHOP_VIP) before showing (the pay buttons), popup tracking
-func showPopup(type: int = VipConstants.TYPE_NONE, closeCallback := Callable(), fromFlow = null) -> Node:
+## the VIP popup on the tab of type (closeCallback when it closes, or at once when it cannot open). As the JS it asks
+## the VIP shop info first (ShopModule.cmdSendShopInfo(SHOP_VIP)) and opens the popup on its answer: the pay buttons
+## take the VIP shop's packs (shop type SHOP_VIP), so the payment requests carry SHOP_VIP and the server grants the
+## VIP pack (the gold shop's packs bought a plain gold top-up). The popup comes later: use getPopup().
+## TODO(GĐ3): popup tracking
+func showPopup(type: int = VipConstants.TYPE_NONE, closeCallback := Callable(), fromFlow = null) -> void:
+	var completed := [false]
 	var complete := func():
+		if completed[0]:
+			return
+		completed[0] = true
 		if closeCallback.is_valid():
 			closeCallback.call()
 	if not VipData.getInstance().isAvailable():
 		PopupManager.inform(Localization.text("coming_soon_text"), "emo_7.png")  # showPopupFeatureComingSoon
 		complete.call()
-		return null
-	var parent := PopupManager.getParentForPopup()
-	if parent == null or parent.get_node_or_null(POPUP_NAME):
-		complete.call()
-		return null
-	var popup := VipPopup.create()
-	popup.setTrackingFromFlow(fromFlow)
-	popup.setCloseCallback(complete)
-	PopupManager.showLayer(popup, POPUP_NAME, parent)
-	popup.activeTab(type)
-	_popup = popup
-	hideRelateUIs()
-	VipNetworkHandler.getInstance().sendVipEnterRequest()
-	return popup
+		return
+	var showFunc := func():
+		if completed[0]:
+			return
+		var parent := PopupManager.getParentForPopup()
+		if parent == null or parent.get_node_or_null(POPUP_NAME):
+			complete.call()
+			return
+		var popup := VipPopup.create()
+		popup.setTrackingFromFlow(fromFlow)
+		popup.setCloseCallback(complete)
+		PopupManager.showLayer(popup, POPUP_NAME, parent)
+		popup.activeTab(type)
+		_popup = popup
+		hideRelateUIs()
+		VipNetworkHandler.getInstance().sendVipEnterRequest()
+	ShopModule.getInstance().cmdSendShopInfo(ShopConstant.SHOP_TYPE.SHOP_VIP, showFunc)
 
 
 func hidePopup() -> void:

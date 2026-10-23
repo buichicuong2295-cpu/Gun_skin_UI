@@ -175,7 +175,9 @@ func _initTableView() -> void:
 	_grid.setMaxColumn(MAX_COL)
 	for rarity in range(1, 9):
 		for type in range(1, 7):
-			_gearsData.append(_inventory.createPreviewGearData(type, rarity))
+			var gear = _inventory.createPreviewGearData(type, rarity)
+			if gear != null:  # no gear config (endless boss info not received yet): no cell
+				_gearsData.append(gear)
 	_grid.reloadData(_gearsData.size())
 
 

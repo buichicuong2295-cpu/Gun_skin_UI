@@ -44,7 +44,7 @@ func run() -> int:
 	info["medal"] = 300.0
 	info["level"] = 20
 	var wings := im.getItemsConfigByCategories([ItemConstants.CATEGORY.WING]).filter(func(c): return Wings.has(c.getId()))
-	var guns := im.getItemsConfigByCategories([ItemConstants.CATEGORY.GUN_SKIN])
+	var guns := im.getItemsConfigByCategories([ItemConstants.CATEGORY.GUN_SKIN]).filter(func(c): return GunSkin.has(c.getId()))
 	var fish := im.getItemsConfigByCategories([ItemConstants.CATEGORY.FISH_SKIN]).filter(func(c): return not c.isSkinDefault())
 	var now := int(SystemModule.getInstance().getTimeServer() / 1000.0)
 	# [shopId, itemId, price, unit, level, amount, cooldown, promotionEnd]
@@ -131,6 +131,9 @@ func run() -> int:
 	shop.activeTab(MedalShopData.Tab.EQUIPMENT)
 	await get_tree().create_timer(0.6).timeout
 	_check("equipment tab", shop._equipmentsTab.visible and shop._equipmentsTab._items.size() == (1 if wings.size() > 0 else 0) + (1 if guns.size() > 0 else 0))
+	if guns.size() > 0:
+		var gunItem = shop._equipmentsTab.getItemById(30009) if shop._equipmentsTab.has_method("getItemById") else null
+		_check("gun skin item: spine preview", gunItem != null and gunItem.find_children("_gunSkin", "GunSkin", true, false).size() == 1)
 	await _shot("medal_shop_equipment")
 	shop.activeTab(MedalShopData.Tab.ITEMS)
 	await get_tree().create_timer(0.3).timeout

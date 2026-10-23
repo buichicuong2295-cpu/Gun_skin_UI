@@ -1,7 +1,7 @@
 ## EventManager — ported from src/game/lobby/logic/EventManager.js (+ LobbyScene.getEventIcon)
 ## Which events the lobby shows (EventInfoObject = {id, time, reddot, active}), their data by id / token id.
 ## Only ported events have data here; the others return null until they are ported (they are hidden like events the
-## server has turned off). TODO: CARD_COLLECTION, LUCKY_STAR, PICK_LUCK and the other events.
+## server has turned off). TODO: CARD_COLLECTION, PICK_LUCK and the other events.
 class_name EventManager
 extends RefCounted
 

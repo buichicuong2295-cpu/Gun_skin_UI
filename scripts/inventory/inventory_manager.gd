@@ -1,8 +1,7 @@
 ## InventoryManager — ported from src/game/inventory/InventoryManager.js: the fish types of the aquarium tab
 ## (fish_skin_config.json -> FishSkinConfig), their skins (FISH_SKIN item configs), the items received this session
 ## ("new" tags) and the blind box show / new skin ids.
-## TODO(GĐ3): addNewItem callers (JS: LobbyModule / ItemsManager when an item is received) are not ported yet, so no
-##            item is "new" for now.
+## addNewItem callers (as the JS): MedalShopModule (bought items), Event14QuestPopup (event 14 not ported).
 class_name InventoryManager
 extends RefCounted
 

@@ -1,5 +1,6 @@
 ## OfferData — src/offer/data/OfferData.js: the offers of OFFER_INFO by id (Offer.createID), per type (main menu,
-## freemode, mini-games...), the payment channel rates. TODO(GĐ3): the offer wheel's shop data (ShopModule).
+## freemode, mini-games...), the payment channel rates. Not ported: the offer wheel's shop data (the
+## wheel is off on the server).
 class_name OfferData
 extends RefCounted
 

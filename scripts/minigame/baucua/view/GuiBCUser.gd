@@ -1,7 +1,7 @@
 ## GuiBCUser — ported from src/game/mini-game/menu/baucua/ui/GuiBCUser.js (layout Res.GBCUser)
 ## My panel in Bầu Cua: avatar, name, gems / gold, 3 bet buttons (the active one is big), reset, +, level bar,
 ## x2 exp item, win text + diadem. Node = Cocos widget (zero size).
-## TODO(GĐ3): HUD avatar frame (game.userData.itemSet.getHUD().getMinigameAvatarFrame), ShopModule on "+"
+## The avatar takes my HUD's getMinigameAvatarFrame (game.userData.itemSet.getHUD()). TODO(GĐ3): ShopModule on "+"
 class_name GuiBCUser
 extends BaseNode
 
@@ -94,7 +94,8 @@ func onBtnAddClicked() -> void:
 
 func _initAvatar() -> void:
 	var img: Control = ui("imageUserAvatar")
-	userAvatar = Avatar.create("", Avatar.AVATAR_TYPE_SQUARE)
+	var hud := ItemSet.getMine().getHUD()
+	userAvatar = Avatar.create("", Avatar.AVATAR_TYPE_SQUARE, Avatar.getMinigameAvatarFrame(hud.getId()) if hud else "")
 	img.add_child(userAvatar)
 	var half := img.size * img.scale * 0.5
 	userAvatar.position = half

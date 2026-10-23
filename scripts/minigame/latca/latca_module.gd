@@ -1,7 +1,7 @@
 ## LatCaModule — ported from src/game/mini-game/menu/LatCa/LatCaModule.js (+ cmd/LatCaRequests.js, cmd/LatCaResponses.js)
 ## Lật Cá (MINIGAME3): everyone bets gold, each bettor gets a billiard ball with a hidden fish number, the highest
 ## number takes the pot. Network, game flow and the callbacks of LatCaScene (SCREEN_ID.LATCA).
-## TODO(GĐ3): OfferData MG03, ShopModule (showShop)
+## TODO(GĐ3): ShopModule (showShop)
 ## TODO(GĐ4): InviteFriendToBoardModule (called to a freemode room)
 class_name LatCaModule
 extends RootNetworkHandler
@@ -139,7 +139,7 @@ func sendMG3ReadyRequest() -> void:
 
 
 func sendMG3EnterRequest() -> void:
-	# TODO(GĐ3): OfferData.removeOffersByType(MG03)
+	OfferData.getInstance().removeOffersByType(OfferConstant.TYPE.MG03)
 	data.reset()
 	sendPacketId(PacketId.MINIGAME3_ENTER)
 	activeBetButton(0)

@@ -8,7 +8,8 @@
 ## Guild: the seats keep the guild of their user (GuildManager.getUserFreemodeInfo / EVENT_USERS_INFO_UPDATE, shown in
 ## the interact profile tab), league tokens fly to my avatar (EVENT_LEAGUE_SCORE_EARNED), the guild quest icon in the
 ## column. Tutorial hooks: setDistractionVisible (TutorialRoom), the battery saver frame rate (FPS.applyFreemodeFPS).
-## TODO: offers / event icons in the column (their modules), auto shoot item (GĐ3), bots (off in the JS).
+## The freemode offers' icons (one per group) head the column (_initOffer).
+## TODO: the other event icons in the column (their modules), auto shoot item (GĐ3), bots (off in the JS).
 class_name RoomScene
 extends BaseNode
 

@@ -3,7 +3,7 @@
 ## hasAttribute / getAttributeValue (+ ItemAttributesData.getAttributeText), ItemsManager.checkItemIsFishSkinDefault /
 ## getFishBuff, InventoryItemUI.Config / getItemTargetSize,
 ## Utility.second2Exp.
-## TODO(GĐ3): event token / blind box piece descriptions (EventManager, blind box exchange), endless boss stats.
+## TODO(GĐ3): event token descriptions (EventManager), endless boss stats.
 class_name InventoryUtils
 extends RefCounted
 

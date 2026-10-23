@@ -2,7 +2,7 @@
 ## Buy a consumable in bulk: item icon (wings drawn), name, description, amount (invisible edit box over the amount
 ## frame + / - buttons, held = repeat, faster after 1.5 s), total price with the currency icon, "not enough" notice,
 ## hot deal (-x %, remaining x/y, sale countdown). Buying closes it (or resets it on a hot deal).
-## TODO(GĐ3): spine gun skin preview.
+## A gun skin is its spine preview (GunSkin.createForShop, idle) 15 px under the icon's place.
 class_name MedalShopBuyPopup
 extends PopupBehavior
 
@@ -24,6 +24,7 @@ var _saleCountdown := false
 var _holdDir := 0  # +1 / -1 while a +/- button is held
 var _holdTime := 0.0
 var _holdAcc := 0.0
+var _gunSkin: GunSkin = null
 
 
 static func showPopup(shopId: int, price: int, unitPrice: int) -> MedalShopBuyPopup:
@@ -155,7 +156,13 @@ func setItemId(shopId: int) -> void:
 func setIcon(itemId: int) -> void:
 	var img: Control = ui("_imgItem")
 	img.visible = false
-	if ItemsManager.getInstance().checkItemCategory(itemId, ItemConstants.CATEGORY.WING) and Wings.has(itemId):
+	var gunSkin := GunSkin.createForShop(itemId) 		if ItemsManager.getInstance().checkItemCategory(itemId, ItemConstants.CATEGORY.GUN_SKIN) else null
+	if gunSkin:
+		gunSkin.position = InventoryItemUI._anchorCenter(img) + Vector2(0, 15)
+		img.get_parent().add_child(gunSkin)
+		gunSkin.playAnimIdle()
+		_gunSkin = gunSkin
+	elif ItemsManager.getInstance().checkItemCategory(itemId, ItemConstants.CATEGORY.WING) and Wings.has(itemId):
 		var wings := Wings.create(itemId)
 		wings.position = InventoryItemUI._anchorCenter(img) + Vector2(0, 70)
 		wings.rotation_degrees = -90

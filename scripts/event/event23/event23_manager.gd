@@ -1,6 +1,5 @@
 ## Event23Manager — ported from src/game/event/event23/Event23Manager.js (+ network/Event23NetworkHandler.js as the
 ## inner Network, FlatBuffers ica.protocol.event23). Daily quests: claim one quest, a milestone, or everything.
-## TODO(GĐ3): game.userData.addItemsToInventory (the inventory refreshes from the server).
 class_name Event23Manager
 extends RefCounted
 
@@ -90,7 +89,7 @@ func onClaimResponse(r: Dictionary) -> void:
 			_data.claimMilestone(claimId - 1)
 		Event23Data.CLAIM_TYPE.All:
 			_data.claimAllAction()
-	# TODO(GĐ3): game.userData.addItemsToInventory(gifts)
+	LobbyModule.getInstance().addItemsToInventory(gifts)
 	var layer = getLayer()
 	if layer:
 		match claimType:

@@ -1,6 +1,6 @@
 // assets/common/config/gun_skin_config.json — every gun skin of src/game/gun-skin (ConfigGunSkin from
 // GUN_SKIN_CONFIGS): the spine node it builds (atlas, skin, scale, rotation, position, mixes, aura children) for each
-// chair x super mode, plus its animation rules (idle / shoot names, rotating shoot anims, time scale, width).
+// chair x super mode and for the shop preview (setUpForShop, per super mode), plus its animation rules (idle / shoot names, rotating shoot anims, time scale, width).
 // Captured by running the classes in cc_sandbox. GunSkin.gd rebuilds a skin from it.
 // Usage: node tools/pipeline/gen_gun_skins.js [client_master_dir] [market]
 const fs = require("fs");
@@ -49,6 +49,24 @@ for (const id of Object.keys(cfgs)) {
 				entry.byChair[chair][sm] = { sprite: spriteState(k), idle: k.getIdleAnimationName(), shoot: k.getShootAnimationName() };
 			}
 		}
+		// the shop preview (BaseGunSkin.create + [setSuperModeId] + setUpForShop: MedalShopBuyPopup, ItemHint), no chair
+		entry.shop = {};
+		for (const sm of [0, 1, 2]) {
+			const k = evalExpr(`(function(){ var g = new ConfigGunSkin(${id}); if (${sm} > 0) g.setSuperModeId(${sm}); g.setUpForShop(); return g; })()`);
+			entry.shop[sm] = { sprite: spriteState(k), idle: k.getIdleAnimationName(), shoot: k.getShootAnimationName() };
+		}
+		// ItemHint._getGunSkinCycleModes / _scheduleGunSkinSuperModeCycle: the super modes the hint preview cycles
+		const sm = cfg.superMode;
+		let cycle = [];
+		if (sm && sm.reloadAtlas) cycle = sm.previewModes || [];
+		else if (sm && sm.skins) {
+			const seen = {};
+			for (const m of Object.keys(sm.skins).sort((a, b) => Number(a) - Number(b))) {
+				if (!seen[sm.skins[m]]) { seen[sm.skins[m]] = true; cycle.push(Number(m)); }
+			}
+		}
+		entry.previewModes = cycle;
+		entry.reloadAtlas = !!(sm && sm.reloadAtlas);
 		out[id] = entry;
 	} catch (e) { errs.push(`${id}: ${e.message.split("\n")[0]}`); }
 }

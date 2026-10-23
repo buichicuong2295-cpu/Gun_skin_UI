@@ -1,7 +1,7 @@
 ## VipUnlockPopup — ported from src/game/vip/view/VipUnlockPopup.js (layout Ccs.VipUnlockPopup)
 ## After buying a VIP pack: congratulations, the VIP icon, the pack's gifts (grid of 4, VipDailyGiftIcon); close or
 ## "buy more" fly the gifts to the lobby currency icons, then (buy more) the VIP popup opens again.
-## TODO(GĐ3): EffectConfetti on show; the event popups as delegates for the gifts' destination.
+## EffectConfetti (z 3) runs on show. TODO(GĐ3): the event popups as delegates for the gifts' destination.
 class_name VipUnlockPopup
 extends PopupBehavior
 
@@ -9,6 +9,7 @@ var _gifts: Array = []  # VipDailyGiftIcon
 var _giftsData: Array = []  # ItemGiftData
 var _txtNote = null
 var _collecting := false
+var _effectConfetti: EffectConfetti = null
 
 
 static func create() -> VipUnlockPopup:
@@ -23,6 +24,7 @@ func _init() -> void:
 	_btnClose.pressed.connect(_onPopupClosed)
 	_localize()
 	_initRichText()
+	_initConfetti()
 	(ui("_imgPopup") as Control).mouse_filter = Control.MOUSE_FILTER_STOP
 	(ui("_btnOK") as BaseButton).pressed.connect(_onBtnBuyMoreClicked)
 	VipUtils.idleBtn(ui("_btnOK"), 0.9, 60)
@@ -46,6 +48,17 @@ func _initRichText() -> void:
 		_txtNote = CustomRichText.createFromText(l)
 	else:
 		_txtNote = lbl
+
+
+## new EffectConfetti(), addChild(z 3): above the layout
+func _initConfetti() -> void:
+	_effectConfetti = EffectConfetti.create()
+	add_child(_effectConfetti)
+
+
+func show_popup() -> void:
+	super()
+	_effectConfetti.run()
 
 
 ## outside taps / back key do nothing: the gifts must be collected

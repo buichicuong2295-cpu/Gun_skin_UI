@@ -127,7 +127,8 @@ func initWithDictionary(d: Dictionary) -> bool:
 		return false
 	life = _f(d, "particleLifespan")
 	lifeVar = _f(d, "particleLifespanVariance")
-	emissionRate = totalParticles / life if life != 0 else 0.0
+	# Cocos divides by a 0 lifespan too: an infinite rate emits every particle at once (fire.plist big-reward burst)
+	emissionRate = totalParticles / life if life != 0 else INF
 	setTexture(_loadTexture(plistFile, d))
 	_updateBlend()
 	return true

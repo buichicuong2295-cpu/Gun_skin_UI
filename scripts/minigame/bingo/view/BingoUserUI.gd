@@ -1,7 +1,8 @@
 ## BingoUserUI — ported from src/game/mini-game/menu/bingo/view/BingoUserUI.js (layout Res.BINGO_USER_CSS)
 ## My panel in Bingo: avatar, name, gold ("+" opens the gold shop), 3 bet buttons, auto bet, gold bet bar, level bar,
 ## x2 exp item, my ticket on 5 dish slots, "wait" when one number is missing, "Thắng +N", crown, win / lose badge.
-## Node = Cocos node (zero size). TODO(GĐ3): HUD avatar frame (hudConfig.getMinigameAvatarFrame)
+## Node = Cocos node (zero size). No HUD frame: _initAvatar reads getMinigameAvatarFrame but builds a plain circle
+## Avatar (JS).
 class_name BingoUserUI
 extends BaseNode
 

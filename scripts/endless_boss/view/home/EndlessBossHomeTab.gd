@@ -6,7 +6,7 @@
 ## granted meanwhile play one by one (the bar slides to the milestone, the chest shakes, the "cleared" popup, its gifts
 ## fly), then the new offer popup (lose / time out), then the stronger popup.
 ## _btnTool (non-live only) opens EndlessBossHomeCheat.
-## TODO(GĐ3): HUD avatar frame (ItemConfig.getEndlessBossAvatarFrame)
+## My avatar takes my HUD's getEndlessBossAvatarFrame.
 class_name EndlessBossHomeTab
 extends EndlessBossTab
 
@@ -99,7 +99,9 @@ func _ready() -> void:
 func _initAvatar() -> void:
 	var img: Control = ui("_imgUserAvatar")
 	var me := LobbyModule.getInstance().getMyUserInfo()
-	_userAvatar = Avatar.create(str(me.get("avatar", "")), Avatar.AVATAR_TYPE_SQUARE)
+	var hud := ItemSet.getMine().getHUD()
+	var border := Avatar.getEndlessBossAvatarFrame(hud.getId()) if hud else ""
+	_userAvatar = Avatar.create(str(me.get("avatar", "")), Avatar.AVATAR_TYPE_SQUARE, border)
 	_userAvatar.setUserID(UserData.currentUserId, true)
 	img.add_child(_userAvatar)
 	var half := img.size * img.scale * 0.5

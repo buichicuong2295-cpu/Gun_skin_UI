@@ -619,6 +619,9 @@ const particle_particle_texture := "res://assets/common/texture/particle/particl
 const particle_particle_trail := "res://assets/common/texture/particle/particle_trail.plist"
 const particle_confetti_two_stage_burst := "res://assets/common/texture/particle/confetti/confetti-burst.plist"
 const particle_confetti_two_stage_fall := "res://assets/common/texture/particle/confetti/confetti-fall.plist"
+# res/shaders LightSweep.fsh / LightSweep2.fsh (ShaderUtils.lightSweep / lightSweep2)
+const shader_light_sweep := "res://shaders/light_sweep.gdshader"
+const shader_light_sweep2 := "res://shaders/light_sweep2.gdshader"
 const timeline_fx_boom_smoke_path := "res://assets/markets/vn/texture/timeline-fx/boom-smoke"
 const background_blind_box_secret_card := "res://assets/markets/vn/texture/particular/dynamic-update/frame_secret_skin.png"
 const background_member_ship_congrat := "res://assets/markets/vn/texture/particular/dynamic-update/background_congrat_member.png"

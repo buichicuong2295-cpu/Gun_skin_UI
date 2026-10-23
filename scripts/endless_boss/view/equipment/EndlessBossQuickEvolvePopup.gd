@@ -1,7 +1,7 @@
 ## EndlessBossQuickEvolvePopup — ported from src/game/endless-boss/view/equipment/EndlessBossQuickEvolvePopup.js
 ## (+ EndlessBossQuickEvolveResultPopup.js, `isResult`) Quick merge: the gears it will make (preview, 4 columns, tap =
 ## item hint) and "merge all"; the result variant shows the gears made + the pearl refund, tap anywhere closes.
-## TODO(GĐ4): EffectConfetti on the result
+## The result: EffectConfetti.create(0.1, 7000, true) runs on show (EndlessBossQuickEvolveResultPopup._initConfetti).
 class_name EndlessBossQuickEvolvePopup
 extends PopupBehavior
 
@@ -34,7 +34,10 @@ static func showResultPopup(parent: Node, gearsData: Array, normalRewards: Array
 	ActionUtils.fadeIdle(p.ui("_txtTapAnywhere"))
 	p.mouse_filter = Control.MOUSE_FILTER_STOP
 	p.gui_input.connect(p._onTapRelease.bind(p._onBtnCloseClicked))
+	var confetti := EffectConfetti.create(0.1, 7000, true)
+	p.add_child(confetti)
 	PopupManager.showLayer(p, "EndlessBossQuickEvolveResultPopup", parent)
+	confetti.run()
 	p._gearsData = gearsData
 	p._setRefund(normalRewards)
 	p._initGrid.call_deferred()

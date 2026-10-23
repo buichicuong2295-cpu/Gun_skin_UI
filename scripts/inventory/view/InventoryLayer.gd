@@ -3,7 +3,8 @@
 ## between the title and the bottom bar, call-out tip. game.inventoryUI = InventoryLayer.getCurrent().
 ## Shown by LobbyModule.showInventoryUI -> InventoryLayer.showInventoryUI().
 ## Aquarium tab: FishSkinTabUI (full screen, z 3 under the bottom bar).
-## TODO(GĐ3): latest bought group from the medal shop; unlock-feature red dot.
+## Entering clears the INVENTORY unlock-feature red dot.
+## TODO(GĐ3): latest bought group from the medal shop.
 class_name InventoryLayer
 extends BaseNode
 
@@ -59,6 +60,10 @@ func _init() -> void:
 
 func _ready() -> void:
 	_current = self
+	UnlockFeatureData.getInstance().setRedDotFeature(UnlockFeatureData.FEATURE_ID.INVENTORY, false)
+	var lobby := ScreenMgr.getCurrScreen()
+	if lobby is LobbyLayer:
+		(lobby as LobbyLayer).refreshReddotInventory()
 	_addTabs()
 	_addTip()
 	# LobbyModule.cmdReceiveInventory -> game.inventoryUI.reload(itemSet)

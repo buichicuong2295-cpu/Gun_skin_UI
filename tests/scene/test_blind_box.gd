@@ -1,8 +1,15 @@
 ## Blind box offline: BLIND_BOX_INFO (box contents) -> info popup grid; BLIND_BOX_OPEN -> queued gacha popup (skip ->
 ## the gift shown, claim, flow done); exchange info + pieces -> exchange sent, BLINK_BOX_EXCHANGE -> combine popup;
-## BLIND_BOX_QUICK_OPEN -> reward popup.
+## BLIND_BOX_QUICK_OPEN -> reward popup; normal boxes in the inventory list -> quick open sent once the lobby is up.
 ## Run: godot --path . res://tests/runner.tscn -- res://tests/scene/test_blind_box.gd [shot_dir]
 extends Node
+
+
+## captures the quick open requests
+class StubNetwork extends BlindBoxManager.Network:
+	var quickOpens: Array = []
+	func sendQuickOpenBlindBox(boxes: Array) -> void:
+		quickOpens.append(boxes)
 
 var _fail := 0
 var _shots := ""
@@ -98,4 +105,24 @@ func run() -> int:
 	var rp := scene.get_node_or_null("BlindBoxRewardPopup") as BlindBoxRewardPopup
 	_check("reward popup: 3 items", rp != null and rp.getItems().size() == 3)
 	await _shot("blind_box_reward")
+	# normal boxes (BB_NORMAL) hold unknown gifts: the inventory list asks the server to open them, after the lobby
+	var stub := StubNetwork.new()
+	var realNet := m._network
+	m._network = stub
+	m._lobbyLoaded = false
+	var white := ItemConstants.ITEM_ID.BLIND_BOX_WHITE
+	var green := ItemConstants.ITEM_ID.BLIND_BOX_GREEN
+	LobbyModule.getInstance().cmdReceiveInventory({"simpleItems": [{"itemId": white, "quantity": 3},
+		{"itemId": green, "quantity": 1}]})
+	await get_tree().create_timer(0.2).timeout
+	_check("quick open waits for the lobby", stub.quickOpens.is_empty())
+	m._lobbyLoaded = true  # the lobby scene showed up (current_scene is LobbyLayer)
+	await get_tree().create_timer(0.7).timeout
+	var sent: Array = stub.quickOpens[0] if stub.quickOpens.size() == 1 else []
+	_check("quick open sent: 3 white + 1 green", sent.size() == 2 and sent.has({"boxId": white, "boxAmount": 3}) 		and sent.has({"boxId": green, "boxAmount": 1}))
+	m.setPendingOpenBlindBox(true)
+	m.checkAndQuickOpenBlindBox()
+	_check("pending open: no quick open", stub.quickOpens.size() == 1)
+	m.setPendingOpenBlindBox(false)
+	m._network = realNet
 	return _fail

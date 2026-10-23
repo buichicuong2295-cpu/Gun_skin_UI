@@ -3,7 +3,7 @@
 ## effect flies), session flag "Phiên N/total" + remaining time, next price update countdown + progress, the reward
 ## estimate bar, close button. The countdown panel slides away on the ranking / funding tabs, and moves right when
 ## the offer icon stands on its left (setTimeBarShiftX).
-## TODO(GĐ3): HUD avatar frame
+## No HUD avatar frame: the JS _initAvatar hides the border and leaves setHUD(hudID) commented out.
 class_name NocIndexHeader
 extends BaseNode
 

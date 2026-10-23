@@ -170,26 +170,52 @@ class RewardLayer extends BaseNode:
 
 # ──────────────────────── Event15EffectLayer ────────────────────────
 
-## TODO: GunSkinRewardItem (the gun skin preview) is not ported: the layer only closes on a touch
+## A gun skin reward: GunSkinRewardItem (violet glow) pops in at the centre (0.25 s back out) with the star net
+## particle, stays 4.5 s, then the black layer fades out (0.5 s) and the item fades away (0.3 s). A touch closes it.
 class EffectLayer extends Control:
 	var callback: Callable = Callable()
+	var _bgr: ColorRect = null
 
 	func _init() -> void:
 		set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		var bgr := ColorRect.new()
-		bgr.color = Color(0, 0, 0, 210 / 255.0)
-		bgr.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		bgr.mouse_filter = Control.MOUSE_FILTER_STOP
-		bgr.gui_input.connect(func(e: InputEvent):
+		_bgr = ColorRect.new()
+		_bgr.color = Color(0, 0, 0, 210 / 255.0)
+		_bgr.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		_bgr.mouse_filter = Control.MOUSE_FILTER_STOP
+		_bgr.gui_input.connect(func(e: InputEvent):
 			if e is InputEventMouseButton and not e.pressed:
 				if callback.is_valid():
 					callback.call()
 				queue_free())
-		add_child(bgr)
+		add_child(_bgr)
 
 	func showEffect(itemId: int) -> void:
-		if not ItemsManager.getInstance().checkItemCategory(itemId, ItemConstants.CATEGORY.GUN_SKIN):
+		if ItemsManager.getInstance().checkItemCategory(itemId, ItemConstants.CATEGORY.GUN_SKIN):
+			showGunSkin(itemId)
+		else:
 			queue_free()
+
+	func showGunSkin(id: int) -> void:
+		if not is_inside_tree():
+			await ready
+		var pos := size * 0.5
+		var gunSkin := GunSkinRewardItem.create(id, 1, "name")
+		gunSkin.useGlowViolet()
+		gunSkin.scale = Vector2.ZERO
+		gunSkin.position = pos
+		add_child(gunSkin)
+		var t := gunSkin.create_tween()
+		t.tween_property(gunSkin, "scale", Vector2.ONE, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		t.tween_interval(4.5)
+		t.tween_callback(func(): _bgr.create_tween().tween_property(_bgr, "modulate:a", 0.0, 0.5))
+		t.tween_property(gunSkin, "modulate:a", 0.0, 0.3)
+		t.tween_callback(func():
+			remove_child(gunSkin)
+			gunSkin.queue_free())
+		# star net particle (speed 500) over the item, removed when done
+		var particle := UIUtils.addParticleEffect(self, Res.star_net_plist, Vector2(pos.x, size.y - pos.y), true)
+		if particle:
+			particle.speed = 500
 
 
 # ──────────────────────── Event15TutorialLayer ────────────────────────

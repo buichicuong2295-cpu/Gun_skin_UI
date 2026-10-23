@@ -2,7 +2,7 @@
 ## Inbox: mails (MailSlot), the "Sự kiện Hot" events row (EventNewsBanner, while the server's banner window is open and
 ## events run), then hot news (HotNewsSlot) in one list (cc.TableView -> ScrollList over _imgTableView),
 ## "claim all" when more than one mail has rewards, changelog button + red dot.
-## TODO(GĐ3): UnlockFeatureData.setRedDotFeature(FEATURE_ID.INBOX, false) on enter.
+## Entering clears the INBOX unlock-feature red dot.
 ## Not ported: the gc.isLocal() fake banner news (a debug picsum image appended to the hot news).
 class_name MailPopup
 extends PopupBehavior
@@ -70,6 +70,8 @@ func _initStates() -> void:
 func _ready() -> void:
 	super()
 	_refresh()
+	# LobbyScene.refreshReddotInbox: refreshRedDotMenu below (MailConstants.EVENT_REFRESH_RED_DOT)
+	UnlockFeatureData.getInstance().setRedDotFeature(UnlockFeatureData.FEATURE_ID.INBOX, false)
 	MailData.getInstance().awareAllHotNews()
 	MailModule.getInstance().setMailPopup(self)
 	MailModule.getInstance().refreshRedDotMenu()

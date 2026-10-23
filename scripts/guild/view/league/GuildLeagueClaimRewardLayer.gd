@@ -3,7 +3,7 @@
 ## squashes, then the light and the gift frame fade in, the gifts pop one by one, then the title, my name, the rank
 ## (TOP 1..3 art, else "TOP n") and the claim button. A tap anywhere / back / claim closes it; when hidden the
 ## manager's function queue goes on.
-## TODO: EffectConfetti (the effect is not ported)
+## EffectConfetti (z 3) runs when the show is done.
 class_name GuildLeagueClaimRewardLayer
 extends PopupBehavior
 
@@ -20,6 +20,7 @@ var _txtRank: Label = null
 var _imgTitle: Control = null
 var _txtUserName: Label = null
 var _btnClaim: BaseButton = null
+var _effectConfetti: EffectConfetti = null
 
 
 static func create() -> GuildLeagueClaimRewardLayer:
@@ -79,7 +80,8 @@ func _initAvatar() -> void:
 
 
 func _initEffectConfetti() -> void:
-	pass  # TODO: EffectConfetti
+	_effectConfetti = EffectConfetti.create()
+	add_child(_effectConfetti)
 
 
 ## claim, back key, a tap anywhere: close (RootPopup.hide is ignored while showing)
@@ -117,6 +119,7 @@ func _onBtnCloseClicked() -> void:
 func _onShowDone() -> void:
 	super()
 	_playAnim()
+	_effectConfetti.run()
 
 
 func _onHideDone() -> void:

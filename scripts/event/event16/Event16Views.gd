@@ -159,6 +159,22 @@ class RewardWidget extends Control:
 	func getWidth() -> float:
 		return _width
 
+	## addGlow(isBlindBox): the rotating aura behind an eternal reward (e16_aura_gunskin_2 for a blind box)
+	func addGlow(isBlindBox: bool) -> void:
+		var glow := TextureRect.new()
+		glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		glow.texture = ResMgr.getFrame("e16_aura_gunskin_2.png" if isBlindBox else "e16_aura_gunskin_1.png")
+		if glow.texture == null:
+			return
+		glow.size = glow.texture.get_size()
+		glow.position = -glow.size * 0.5
+		glow.pivot_offset = glow.size * 0.5
+		glow.scale = Vector2.ONE * 1.3
+		glow.show_behind_parent = true  # addChild(glow, -1)
+		add_child(glow)
+		glow.create_tween().set_loops().tween_property(glow, "rotation_degrees", 360.0, 5.0).as_relative()  # rotateForever(5)
+
+
 	func updateMultiple(multiple: int) -> void:
 		_txt.text = GameUtils.formatTextAmountItem(_itemId, _amount * multiple)
 		var ms := _txt.get_minimum_size()
@@ -276,6 +292,10 @@ class MilestoneWidget extends BaseNode:
 			w = RewardWidget.new(r.getID(), r.getAmount())
 			lay.add_child(w)
 			_rewardWidgets.append(w)
+			# check special item
+			if EndlessBossUtils.isEternalConfig(ItemsManager.getInstance().getItemConfig(r.getID())):
+				special = true
+				w.addGlow(ItemsManager.getInstance().checkItemGroup(r.getID(), ItemConstants.GROUP.BLIND_BOX))
 			if ItemsManager.getInstance().checkItemGroup(r.getID(), ItemConstants.GROUP.BLIND_BOX):
 				blindBox = true
 		if w:

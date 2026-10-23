@@ -41,9 +41,12 @@ func initAvatar(reInit: bool, border: String) -> void:
 		userAvatar.updateAvatar(avatar)
 
 
-## TODO(GĐ3): ItemConfigData.getMinigameOtherAvatarFrame (HUD items), always empty for now
+## updateHud(hudId): the HUD's getMinigameOtherAvatarFrame rebuilds the avatar (url kept)
 func updateHud(hudId: int) -> void:
 	_hud = ItemsManager.getInstance().getItemConfig(hudId)
+	var border := Avatar.getMinigameOtherAvatarFrame(hudId)
+	if border != "":
+		initAvatar(true, border)
 
 
 func reset() -> void:

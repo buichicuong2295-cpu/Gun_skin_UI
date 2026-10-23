@@ -5,8 +5,8 @@
 ## Call (in a room: invite an online friend not here, 10 s cooldown shown on the button) / join (in the lobby: the
 ## friend's room has a seat) per the list's state (GuiFriendListLayer.STATE_CALL_JOIN_ROOM).
 ## Streak: StreakFireIcon (room session's class, found at runtime) at nodeStreakIcon, scale 0.8.
-## TODO(GĐ4): HUD avatar frame,
-##            big avatar popup.
+## The row's avatar keeps the default square frame: initAvatarHud reads the HUD frame but builds the Avatar with
+## `undefined` (JS). TODO(GĐ4): big avatar popup.
 class_name GuiFriendListLayout
 extends BaseNode
 
@@ -44,14 +44,23 @@ static func setLeft(n: Control, x: float, parentW: float) -> void:
 	n.offset_right = n.offset_left + w + (n.anchor_left - n.anchor_right) * parentW
 
 
-## a square avatar filling an image of the layout (initAvatar)
-static func addAvatar(img: Control) -> Avatar:
-	var a := Avatar.create("", Avatar.AVATAR_TYPE_SQUARE)
+## a square avatar filling an image of the layout (initAvatar); border: a HUD frame ("" = the default square one)
+static func addAvatar(img: Control, border: String = "", url: String = "") -> Avatar:
+	var a := Avatar.create(url, Avatar.AVATAR_TYPE_SQUARE, border)
 	img.add_child(a)
 	var sz := Vector2(img.offset_right - img.offset_left, img.offset_bottom - img.offset_top)
 	a.position = sz * 0.5
 	a.adaptWithSize(sz.x * img.scale.x, sz.y * img.scale.y)
 	return a
+
+
+## initAvatarVIP / initAvatarHud(hudId): the avatar rebuilt with the HUD's friend frame, the url kept
+static func replaceAvatarHud(img: Control, old: Avatar, hudId: int) -> Avatar:
+	var url := old.getUrl() if is_instance_valid(old) else ""
+	if is_instance_valid(old):
+		old.get_parent().remove_child(old)
+		old.queue_free()
+	return addAvatar(img, Avatar.getFriendAvatarFrame(hudId), url)
 
 
 func onTouchEndEvent(sender: Control) -> void:

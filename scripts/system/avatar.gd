@@ -4,7 +4,9 @@
 ## The node's origin is the avatar centre (JS anchor 0.5): position it at the Cocos point, adaptWithSize scales it.
 ## Record avatars (custom_2_<id>) show personal_record_icon_<id>.png on avatar_bg.png.
 ## VIP HUD borders (Avatar_VIP_*_Round / _Square) play the VIP spine ("round" / "square") over the hidden border.
-## TODO(GĐ2): HUD paddings, user-id updates (AvatarModule), big avatar popup, facebook avatar.
+## HUD frames: a square avatar's picture sits inside the border minus its padding (setPadding); the HUD item frames
+## (ItemHUDConfigData get*AvatarFrame: the item's hud.squareAvatar) come from getFriendAvatarFrame & co.
+## TODO(GĐ2): user-id updates (AvatarModule), big avatar popup, facebook avatar.
 class_name Avatar
 extends Control
 
@@ -28,6 +30,7 @@ var _borderSize := Vector2.ZERO
 var _holder: Control = null
 var _defaultBg: TextureRect = null  # avatar_bg.png behind a record avatar
 var _objectAvatar: TextureRect = null  # record avatar (custom_2_<id>)
+var padding := {"top": 0.0, "right": 0.0, "bottom": 0.0, "left": 0.0}
 
 
 static func create(p_url: String = "", p_type: int = AVATAR_TYPE_CIRCLE, p_border: String = "") -> Avatar:
@@ -43,10 +46,13 @@ func _init_ui() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	border = _image(borderName.trim_prefix("#"))
 	_borderSize = border.size
+	setPadding()
 	var defTex := ResMgr.getTexture(Res.default_avatar)
 	var inner: Vector2
+	var shift := Vector2.ZERO  # the picture's centre off the border's (Godot y down)
 	if type == AVATAR_TYPE_SQUARE:
-		inner = _borderSize - Vector2.ONE * SQUARE_BORDER_THICKNESS
+		inner = _borderSize - Vector2.ONE * SQUARE_BORDER_THICKNESS 			- Vector2(padding["left"] + padding["right"], padding["top"] + padding["bottom"])
+		shift = Vector2(padding["left"] - padding["right"], padding["top"] - padding["bottom"]) * 0.5
 	else:
 		inner = defTex.get_size() if defTex else _borderSize
 	# picture holder: circle -> clipped by a round mask (cc.ClippingNode + drawSolidCircle)
@@ -65,7 +71,7 @@ func _init_ui() -> void:
 		holder = Control.new()
 		holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		holder.size = inner
-		holder.position = -inner * 0.5
+		holder.position = -inner * 0.5 + shift
 		add_child(holder)
 	_holder = holder
 	_defaultBg = TextureRect.new()
@@ -89,6 +95,48 @@ func _init_ui() -> void:
 	add_child(border)  # border above the picture
 	border.position = -_borderSize * 0.5
 	_initSpineAvatar()
+
+
+## setPadding: the HUD borders whose picture area is not the 8 px border (Avatar.js)
+const PADDINGS := {
+	"Avatar_BachKim.png": [4, 4, 16, 4], "Avatar_KimCuong.png": [6, 6, 18, 6], "Avatar_Vang.png": [6, 6, 9, 6],
+	"Avatar_Bac.png": [5, 5, 5, 5], "Avatar_Dong.png": [5, 5, 5, 5], "BCUserAvatarFrameGolden.png": [0, 0, 19, 0],
+	"hud_avatar_square_dragon.png": [13, 13, 13, 13], "Avatar_Fruit.png": [12, 12, 12, 12],
+	"Avatar_Noel.png": [12, 12, 12, 12], "Avatar_Tet.png": [12, 12, 12, 12], "Avatar_Woman.png": [12, 16, 12, 12],
+	"Avatar_Labour.png": [3, 5, 5, 6], "Avatar_VIP_Gold_Square.png": [6, 15, 8, 9],
+	"Avatar_VIP_Platinum_Square.png": [6, 12, 8, 9], "Avatar_VIP_Diamond_Square.png": [6, 15, 8, 7],
+	"Avatar_Royal_Square.png": [27, 22, 22, 22], "Avatar_MidAutumn.png": [4, 11, 14, 22],
+	"Avatar_Halloween.png": [8, 8, 14, 11], "Avatar_Mitsuri.png": [14, 16, 14, 16], "Avatar_Xmas.png": [4, 4, 4, 4],
+}  # [top, right, bottom, left]
+
+
+func setPadding() -> void:
+	var p: Array = PADDINGS.get(borderName.trim_prefix("#"), [0, 0, 0, 0])
+	padding = {"top": float(p[0]), "right": float(p[1]), "bottom": float(p[2]), "left": float(p[3])}
+
+
+## ItemHUDConfigData.getFriendAvatarFrame / getMinigameAvatarFrame / getMinigameOtherAvatarFrame /
+## getEndlessBossAvatarFrame (setHudData: all the item's "squareAvatar"); "" when the id is no HUD item
+static func getFriendAvatarFrame(p_hudId: int) -> String:
+	if p_hudId <= 0 or p_hudId == ItemConstants.ITEM_ID.UNKNOWN:
+		return ""
+	var cfg := ItemsManager.getInstance().getItemConfig(p_hudId)
+	if cfg == null:
+		return ""
+	var hud = cfg.data.get("hud")
+	return str(hud.get("squareAvatar", "")) if hud is Dictionary else ""
+
+
+static func getMinigameAvatarFrame(p_hudId: int) -> String:
+	return getFriendAvatarFrame(p_hudId)
+
+
+static func getMinigameOtherAvatarFrame(p_hudId: int) -> String:
+	return getFriendAvatarFrame(p_hudId)
+
+
+static func getEndlessBossAvatarFrame(p_hudId: int) -> String:
+	return getFriendAvatarFrame(p_hudId)
 
 
 func _image(frame: String) -> TextureRect:

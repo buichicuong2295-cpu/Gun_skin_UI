@@ -103,10 +103,16 @@ func run() -> int:
 		tut._onBtnCloseClicked()
 	_check("intro -> grand prize choice", await _waitFor(func(): return is_instance_valid(layer._giftSelectPopup), 5.0))
 	await get_tree().create_timer(0.8).timeout
-	await _shot("event28_choose_gift")
 	var sel := layer._giftSelectPopup
 	if sel:
+		sel.showHintChooseGift()  # the "choose a gift" inform's callback
+		await get_tree().create_timer(0.4).timeout
+		_check("no choice: hint hand on the first option", is_instance_valid(sel._nodeHint) and sel._isShowedHint)
+	await _shot("event28_choose_gift")
+	if sel:
 		sel.onSelectOption(sel._optionWidgets[1])
+		await get_tree().process_frame
+		_check("option picked: hint hand gone", not is_instance_valid(sel._nodeHint))
 		_check("option selected", sel._selectedIndex == 1)
 	_send(ProtoCmd.EVENT_28_CHOOSE_GRAND_PRIZE, "ResponseEvent28ChooseGrandPrize", {"resultCode": 1, "grandGiftGroupId": 901})
 	_check("grand prize chosen", data.isChosenGiftParis() and data.getGrandPrize().getId() == 901

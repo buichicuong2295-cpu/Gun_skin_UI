@@ -4,7 +4,6 @@
 ## waiting: tap to open; opening: countdown, bobbing; ready: "touch to open", bouncing, red dot. A tap sends the
 ## open / claim request (DailyModule); CLAIM_CLAM refreshes it to the next clam.
 ## The node's origin is the slot centre (192 x 308, like MedalShopItemUI).
-## TODO(GĐ3): VIP shell bonus line (VipData).
 ## Non-live: the "Mở lẹ" cheat button (_layoutCheat) shortens the opening clam ("pearl;<h>;<m>").
 class_name MedalShopClamSlot
 extends BaseNode
@@ -254,11 +253,9 @@ func _setDisable(disable: bool) -> void:
 	(ui("_txtTimeDuration") as CanvasItem).self_modulate = c
 
 
-## reward range (gold, medal / 200, gem / 1000) and the level bonus, as rich text in the info panel
+## reward range (gold, medal / 200, gem / 1000), the level bonus and the VIP shell bonus, as rich text in the info panel
 func addTextInfo(mn: float, mx: float, bonus: float) -> void:
 	var texts := infoTexts(mn, mx, bonus)
-	var t1: String = texts[0]
-	var t2: String = texts[1]
 	var panel: Control = ui("_imgPanelInfo")
 	var ps := Vector2(panel.offset_right - panel.offset_left, panel.offset_bottom - panel.offset_top)
 	var sz := ps - Vector2(15, 15)
@@ -269,15 +266,15 @@ func addTextInfo(mn: float, mx: float, bonus: float) -> void:
 	_txtInfo.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	panel.add_child(_txtInfo)
 	_txtInfo.position = ps * 0.5
-	# Cocos y 30 / -15 around the centre (the VIP line at -45 is not shown, TODO)
-	for pair in [[t1, 30.0], [t2, -15.0]]:
+	# Cocos y 30 / -15 / -45 around the centre
+	for pair in [[texts[0], 30.0], [texts[1], -15.0], [texts[2], -45.0]]:
 		var rt := CustomRichText.create(pair[0], sz, Utility.getDefaultFont(), fontSize)
 		rt.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_txtInfo.add_child(rt)
 		rt.position = Vector2(0, -pair[1]) - sz * 0.5
 
 
-## ClamSlot.addTextInfo texts: "random from min - max <icon>", "Lv N +bonus% <icon>"
+## ClamSlot.addTextInfo texts: "random from min - max <icon>", "Lv N +(bonus - vip)% <icon>", "VIP +vip% <icon>"
 static func infoTexts(mn: float, mx: float, bonus: float) -> Array:
 	var icon := "common_small_gold.png"
 	match DailyModuleData.getInstance().getClamGiftId():
@@ -293,8 +290,10 @@ static func infoTexts(mn: float, mx: float, bonus: float) -> Array:
 	var stroke := "2;#000000"
 	var hl := "#FCF02A"
 	var t1 := Localization.text("txt_description_clam_1").replace("@stroke@", stroke).replace("@color@", hl) 		.replace("@rangeGift@", MeowUtils.formatNumber(mn, 9, true) + " - " + MeowUtils.formatNumber(mx, 9, true)) 		.replace("@item@", icon)
-	var t2 := fmt.replace("@bonus@", "+" + str(floori(bonus)) + "%").replace("@stroke@", stroke).replace("@color@", hl) 		.replace("@level@", Localization.text("txt_level")).replace("@num@", str(LobbyModule.getInstance().getMyUserInfo().get("level", 0))) 		.replace("@item@", icon)
-	return [t1, t2]
+	var vipBonus := VipData.getInstance().getVipBenefitBonusValue(VipConstants.BENEFIT_SHELL_BONUS)
+	var t2 := fmt.replace("@bonus@", "+" + VipUtils._num(floorf(bonus) - vipBonus) + "%").replace("@stroke@", stroke).replace("@color@", hl) 		.replace("@level@", Localization.text("txt_level")).replace("@num@", str(LobbyModule.getInstance().getMyUserInfo().get("level", 0))) 		.replace("@item@", icon)
+	var t3 := fmt.replace("@bonus@", "+" + VipUtils._num(vipBonus) + "%").replace("@stroke@", stroke).replace("@color@", hl) 		.replace("@level@", "VIP").replace("@num@", "").replace("@item@", icon)
+	return [t1, t2, t3]
 
 
 # ──────────────────────── Animations (shop-clam.js) ────────────────────────

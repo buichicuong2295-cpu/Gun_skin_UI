@@ -2,7 +2,7 @@
 ## (+ EndlessBossEvolveSuccessPopup.js / EndlessBossEvolveFailPopup.js, `isSuccess`) The merge result, placed in the
 ## evolve tab and kept on hide: success = the new gear (glow, rarity, max level, max stats); fail = the broken gears;
 ## both: the refund (pearl, kept gear). Tap anywhere closes.
-## TODO(GĐ4): EffectConfetti on success (not ported yet)
+## Success: EffectConfetti.create(0.1, 7000, true) runs on show (EndlessBossEvolveSuccessPopup._initConfetti).
 class_name EndlessBossEvolveResultPopup
 extends PopupBehavior
 
@@ -14,6 +14,7 @@ var _gearItem: EndlessBossGearItem = null
 var _gearItems: Array = []
 var _statItemMaxLevel: EndlessBossStatItem = null
 var _statItems: Array = []
+var _effectConfetti: EffectConfetti = null
 
 
 static func adoptFrom(placeholder: Control, isSuccess: bool) -> EndlessBossEvolveResultPopup:
@@ -38,6 +39,8 @@ func _initResult() -> void:
 		_gearItem = EndlessBossGearItem.adoptFrom(ui("_gearItem"))
 		_statItemMaxLevel = EndlessBossStatItem.adoptFrom(ui("_statItemMaxLevel"), 3)
 		_statItems = [EndlessBossStatItem.adoptFrom(ui("_statItem1"), 3), EndlessBossStatItem.adoptFrom(ui("_statItem2"), 3)]
+		_effectConfetti = EffectConfetti.create(0.1, 7000, true)
+		add_child(_effectConfetti)
 	else:
 		_gearItems = [EndlessBossGearItem.adoptFrom(ui("_gearItem1")), EndlessBossGearItem.adoptFrom(ui("_gearItem2"))]
 		for g in _gearItems:
@@ -52,6 +55,8 @@ func setEvolveTab(tab) -> void: _evolveTab = tab
 
 func showResult() -> void:
 	show_popup()
+	if _effectConfetti:
+		_effectConfetti.run()
 
 
 ## refund: the gear rewards then the normal rewards

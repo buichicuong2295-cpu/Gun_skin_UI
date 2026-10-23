@@ -581,10 +581,7 @@ class Chest extends BaseNode:
 			_chestTween.parallel().tween_property(_imgChest, "scale", sc, 0.25).set_delay(0.25)
 			_chestTween.tween_interval(1)
 			_glowEffect.stopHighlight()
-			if _glowEffect.has_method("highlight"):  # TODO: EffectGlowRect.highlight (only highlight3 is ported)
-				_glowEffect.call("highlight")
-			else:
-				_glowEffect.highlight3()
+			_glowEffect.highlight()
 		elif _currentAccumulate < req - 1:
 			_resetChestAction()
 			_glowEffect.stopHighlight()

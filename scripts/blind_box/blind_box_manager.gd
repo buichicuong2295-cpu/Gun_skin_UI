@@ -13,6 +13,7 @@ var _data := Data.new()
 var _exchangeItems := {}  # fragment id -> {fragmentId, quantity, boxId}
 var _pendingOpen := false
 var _network: Network = null
+var _lobbyLoaded := false  # LobbyModule.isFinishedFirstLoadRes
 
 
 static func getInstance() -> BlindBoxManager:
@@ -71,6 +72,33 @@ func interceptAddItem(id: int, amountAfter: float) -> bool:
 ## ItemConfigData.hasAttribute
 static func hasAttribute(config: ItemConfigData, type: int) -> bool:
 	return config != null and config.getAttributes().any(func(a): return int(a.get("type", -1)) == type)
+
+
+## ItemsManager.checkAndQuickOpenBlindBox: the BB_NORMAL boxes in the inventory hold unknown gifts; the server opens
+## them all at once (BLIND_BOX_QUICK_OPEN -> BlindBoxRewardPopup)
+func checkAndQuickOpenBlindBox() -> void:
+	if _pendingOpen:
+		return
+	var im := ItemsManager.getInstance()
+	var boxes := []
+	for id in im._inventoryItems:
+		var config := im.getItemConfig(id)
+		if config and config.getGroup() == ItemConstants.GROUP.BLIND_BOX and config.getCategory() == ItemConstants.CATEGORY.BB_NORMAL:
+			boxes.append({"boxId": id, "boxAmount": int(im._inventoryItems[id].getAmount())})
+	if not boxes.is_empty():
+		_sendQuickOpenWhenLobbyLoaded(boxes)
+
+
+## ItemsNetworkHandler.sendQuickOpenBlindBox: before the lobby's first load (LobbyModule.addLazyFunc) the request
+## waits, so the reward popup does not open on the loading screen
+func _sendQuickOpenWhenLobbyLoaded(boxes: Array) -> void:
+	var tree := Engine.get_main_loop() as SceneTree
+	if not _lobbyLoaded and tree and tree.current_scene is LobbyLayer:
+		_lobbyLoaded = true
+	if _lobbyLoaded or tree == null:
+		_network.sendQuickOpenBlindBox(boxes)
+		return
+	tree.create_timer(0.5).timeout.connect(_sendQuickOpenWhenLobbyLoaded.bind(boxes))
 
 
 func refreshBlindBoxInfoIfRewardQueueEmpty() -> void:

@@ -2,7 +2,7 @@
 ## What a blind box can give: the note ("open <box> to get one of ...", or "100% insured"), a 3-column grid of
 ## InventoryItemUI (secret / eternal / super mode / exp first; released secret skins not owned are added), from the
 ## top of the (hidden) secret card. Refreshes the note on BLIND_BOX_INFO_UPDATE.
-## TODO(GĐ3): the "new" tag (InventoryManager new skin ids, not ported).
+## The "new" tag on the skins in InventoryManager's new skin ids (skin state of the inventory list), sorted first.
 class_name BlindBoxInfoPopup
 extends PopupBehavior
 
@@ -96,7 +96,8 @@ static func _priority(config: ItemConfigData) -> int:
 	return -1
 
 
-## + the released secret skins (an eternal skin in the list or owned has one) not owned; no boxes; priority sort
+## + the released secret skins (an eternal skin in the list or owned has one) not owned; no boxes; new skins first,
+## then the priority sort (stable)
 static func sortItems(items: Array) -> Array:
 	var im := ItemsManager.getInstance()
 	var ids := items.map(func(it): return it.getId())
@@ -122,6 +123,10 @@ static func sortItems(items: Array) -> Array:
 	var out := items.filter(func(it):
 		var c := im.getItemConfig(it.getId())
 		return c != null and c.getGroup() != ItemConstants.GROUP.BLIND_BOX)
+	# sort new
+	var newSkinIds := InventoryManager.getInstance().getNewSkinIds()
+	ItemsManager._stableSort(out, func(a, b) -> float:
+		return int(b.getId() in newSkinIds) - int(a.getId() in newSkinIds))
 	ItemsManager._stableSort(out, func(a, b) -> float:
 		return _priority(im.getItemConfig(a.getId())) - _priority(im.getItemConfig(b.getId())))
 	return out
@@ -150,6 +155,7 @@ func syncItems(items: Array) -> void:
 			row.add_child(ui_)
 			ui_.setInfo(items[i], i)
 			ui_.enableTxtEternal()
+			ui_.setIsNew(InventoryManager.getInstance().isNewSkin(items[i].getId()))  # customizeCell
 			ui_.position = Vector2(cell.x * 0.5 + c * (cell.x + DX), DY + cell.y * 0.5)  # left aligned
 			_cells.append(ui_)
 

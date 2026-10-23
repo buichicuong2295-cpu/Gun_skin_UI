@@ -238,10 +238,8 @@ class UserDetail extends BaseNode:
 		id = uid
 		RankingNewViews._setText(ui("_labelId"), Localization.text("txt_id") + ": " + str(uid))
 		RankingNewViews._setText(ui("_labelLevel"), "Lv: " + str(lv))
-		if hudId > 0:
-			var hud := ItemsManager.getInstance().getItemConfig(hudId)
-			if hud and hud.has_method(&"getMinigameAvatarFrame"):
-				_initAvatar(hud.getMinigameAvatarFrame())
+		if hudId > 0 and ItemsManager.getInstance().getItemConfig(hudId):
+			_initAvatar(Avatar.getMinigameAvatarFrame(hudId))  # hud.getMinigameAvatarFrame()
 		if not isMe:
 			(ui("_btnAddFriend") as BaseButton).disabled = isFriend or RankingNewModule.getInstance().getFriendInfo(uid) != null
 

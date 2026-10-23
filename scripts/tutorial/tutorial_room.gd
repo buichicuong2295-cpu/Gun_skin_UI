@@ -142,8 +142,9 @@ static func checkNewbieGift(room: RoomScene) -> bool:
 	var td := TutorialData.getInstance()
 	var hasPopupNewbieGift := false
 	if td.inTutorialV1():
-		# game.userData.isRegister && !isShownNewbieGift: TODO(login) isRegister is not kept by the port
-		hasPopupNewbieGift = false
+		# game.userData.isRegister (USER_INFO_REQ) && !isShownNewbieGift
+		var lm := LobbyModule.getInstance()
+		hasPopupNewbieGift = bool(lm.getMyUserInfo().get("isRegister", false)) and not lm.isShownNewbieGift()
 	elif td.inTutorialV2():
 		var curStep := td.getCurrentStep()
 		hasPopupNewbieGift = curStep != null and curStep.getAction() == TutorialData.ACTION.WELCOME_GIFT
@@ -158,6 +159,7 @@ static func checkNewbieGift(room: RoomScene) -> bool:
 		TutorialManager.getInstance().finishAction(TutorialData.ACTION.WELCOME_GIFT))
 	if popup:
 		popup.setRichTextEnabled(true)
+	LobbyModule.getInstance().cacheShowNewbieGift()
 	return true
 
 

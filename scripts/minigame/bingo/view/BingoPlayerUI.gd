@@ -1,7 +1,7 @@
 ## BingoPlayerUI — ported from src/game/mini-game/menu/bingo/view/BingoPlayerUI.js (layout Res.BINGO_PLAYER_CSS)
 ## A seat around the hotpot table: avatar, level, flag, the ticket shown on 5 dish slots (3 used), "wait" badge when
 ## one number is missing, crown + win / lose badge. Left seats are mirrored (Cocos widget flip = scaleX -1).
-## Node = Cocos node (zero size). TODO(GĐ3): HUD avatar frame
+## Node = Cocos node (zero size). No HUD frame: _initAvatar(reInit, border) builds a plain circle Avatar (JS).
 class_name BingoPlayerUI
 extends BaseNode
 

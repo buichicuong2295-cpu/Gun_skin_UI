@@ -2,7 +2,7 @@
 ## (layout Ccs.MemberShipCongratPopup) A card and its benefits with a note: unlocked (setCongrat), the monthly rating
 ## result (setRatingType: down / down insured / keep, MemberShipUtils.buildRatingText). Closing it opens the main
 ## popup.
-## TODO: EffectConfetti on setCongrat (the effect is not ported).
+## EffectConfetti runs on setCongrat.
 class_name MemberShipCongratPopup
 extends PopupBehavior
 
@@ -11,6 +11,7 @@ const BENEFIT_DY := 70.0
 var _benefits: Array = []  # MemberShipBenefitMilestone
 var _txtNote: HtmlText = null
 var _cardId := -1
+var _effectConfetti: EffectConfetti = null
 
 
 func _init() -> void:
@@ -21,6 +22,8 @@ func _init() -> void:
 	(ui("_btnOk") as BaseButton).pressed.connect(_onBtnOk)
 	_txtNote = MemberShipUtils.html(ui("_txtNote"))
 	_nodes["_txtNote"] = _txtNote
+	_effectConfetti = EffectConfetti.create()  # _initConfetti
+	add_child(_effectConfetti)
 	_localize()
 
 
@@ -64,7 +67,7 @@ func setCongrat(id: int) -> void:
 	var string := "<font outline=#3E3A9A,2 size=24 color=#ffffff>" + Localization.text("txt_member_ship_unlock") + "</font>"
 	string = string.replace("{1}", "<font outline=#562F1F,2 size=26 color=#FCCE00> " + Localization.text("txt_member_ship_card_" + str(id)) + "</font>")
 	_txtNote.setString(string)
-	# TODO: this._effectConfetti.run()
+	_effectConfetti.run()
 
 
 ## setRatingType(cardId, type, previousCardId): previousCardId = the rank before the rating (DOWN_INSURED only);

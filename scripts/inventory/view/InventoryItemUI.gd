@@ -2,8 +2,8 @@
 ## One inventory cell: frame by item type (normal / bonus gold / time / buff / eternal / secret), name, icon fitted to
 ## the item's target size, amount ("x12") or time left, "not available" + find-more (+) button, equipped tick,
 ## selection, trial frame, new red dot. The node's origin is the cell centre (the layout root has no size).
-## TODO(GĐ3): equipable trial / fitting room (INVENTORY_TRIAL_SKIN), endless boss stats, "new" items
-##            (InventoryManager.isNewItem), find-more targets other than the quest.
+## TODO(GĐ3): equipable trial / fitting room (INVENTORY_TRIAL_SKIN), endless boss stats,
+##            find-more targets other than the quest.
 class_name InventoryItemUI
 extends BaseNode
 
@@ -67,9 +67,9 @@ func setId(id: int) -> void:
 	setStateNew()
 
 
-## TODO(GĐ3): InventoryManager.isNewItem(id)
+## the red dot of an item received this session (InventoryManager.isNewItem)
 func setStateNew() -> void:
-	ui("_imgReddot").visible = false
+	ui("_imgReddot").visible = InventoryManager.getInstance().isNewItem(_id) > 0
 
 
 ## setItemName: one line (the Cocos text sizes itself), shrunk to 130 px, centred where the layout put it

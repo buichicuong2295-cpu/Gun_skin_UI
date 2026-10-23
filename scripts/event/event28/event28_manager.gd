@@ -1,6 +1,6 @@
 ## Event28Manager — ported from src/game/event/event28/Event28Manager.js (+ network/Event28NetworkHandler.js as the
 ## inner Network): "train trip" event. Enter opens the Event28 screen (ScreenMgr EVENT_28).
-## TODO(GĐ3): game.userData.addItemsToInventory (the inventory is refreshed from the server).
+## The rewards go into the inventory when the scene's claim is done (Event28Layer.onClaimDone).
 class_name Event28Manager
 extends RootEventManager
 

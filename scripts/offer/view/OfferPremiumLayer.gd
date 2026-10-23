@@ -6,7 +6,8 @@
 ## The payment channels (OfferChannelPanel at the banner's bottom): the selected channel gives each panel its pack (the
 ## cheapest of that channel for the offer's price: the buy button's channel logo and price, its token row, the channel's
 ## offer rate on the bonus percent), a buy pays it.
-## TODO(GĐ3): gold <-> gem exchange on the token row.
+## The pack's gold / gems on each token row carry the change arrow (both shops having a pack of the channel at the
+## price): the other currency becomes that offer's shop type (offer.__shopType) and the channel maps the panels again.
 class_name OfferPremiumLayer
 extends PopupBehavior
 
@@ -31,6 +32,9 @@ var _popupIsShown := false
 var _updateTextValueAnimated := false
 var _channelPanel: OfferChannelPanel = null
 var _channelID := -1
+var _offerShopTypes := {}  # Offer -> shop type (JS offer.__shopType)
+var _changeRewardPopup = null  # Event33Views.ChangeRewardPopup, made on the first arrow tap
+var _exchangePanel: Control = null  # the panel whose arrow opened the popup (JS item.index -> getTokenWidget)
 
 
 static func createTheme(theme: int) -> OfferPremiumLayer:
@@ -211,7 +215,7 @@ func _setTokenBonus(box: Control, offer: Offer, pack: PaymentPackageInfo = null)
 	var tokens: Array = []
 	if pack:
 		var v := pack.getValue()
-		tokens.append({"id": int(v["itemId"]), "amount": float(v["amount"])})
+		tokens.append({"id": int(v["itemId"]), "amount": float(v["amount"]), "canExchange": bool(v.get("canExchange", false))})
 		tokens.append_array(Event15Utils.getListTokenEvent(pack.price, pack.channel))
 	else:
 		tokens.append_array(Event15Utils.getListTokenEvent(offer.getPrice()))
@@ -233,6 +237,8 @@ func _setTokenBonus(box: Control, offer: Offer, pack: PaymentPackageInfo = null)
 		banner.add_child(cell)
 		cell.setItemSize(Vector2(cellSize, cellSize))
 		Event15Utils.attachBundleOverlayIcon(cell, token)
+		if token.get("canExchange", false) and pack:
+			_addBtnExchange(cell, box.get_parent(), pack, id)
 		var img := cell.getImgItem()
 		img.mouse_filter = Control.MOUSE_FILTER_STOP
 		img.gui_input.connect(func(e: InputEvent):
@@ -287,11 +293,85 @@ func setPayChannel(channel: int) -> void:
 		_setBonusPercentage(box, ceili(offer.getBonusPercentage() * OfferData.getInstance().getChannelRate(channel)))
 
 
-## the shop of the offer's main item (gems -> the gem shop, else gold)
-static func _shopTypeOf(offer: Offer) -> int:
+## the shop of the offer's main item (gems -> the gem shop, else gold), or the currency chosen on its token row
+func _shopTypeOf(offer: Offer) -> int:
+	if _offerShopTypes.has(offer):
+		return _offerShopTypes[offer]
 	var main := offer.getMainItem()
 	return ShopConstant.SHOP_TYPE.SHOP_DIAMOND if main and main.getID() == ShopConstant.SHOP_TYPE.SHOP_DIAMOND \
 		else ShopConstant.SHOP_TYPE.SHOP_GOLD
+
+
+# ──────────────────────── gold <-> gem exchange (OfferLayerBase001.addBtnExchange) ────────────────────────
+
+## the gold / gem pack of the pack's channel at its price (getPackGold / getPackDiamond)
+static func _exchangePack(shopData: ShopModuleData, shopType: int, pack: PaymentPackageInfo) -> PaymentPackageInfo:
+	if pack == null or shopData == null:
+		return null
+	var channel := shopData.getChannelInfo(pack.channel)
+	var p := channel.getPackWithPrice(pack.price) if channel else null
+	if p:
+		p.shopType = shopType
+	return p
+
+
+## the arrow (change_arrow, scale 0.525) at (0.3, 1.25) of the cell's background; hidden without both packs
+func _addBtnExchange(cell: ItemCell, panel: Control, pack: PaymentPackageInfo, selectedId: int) -> void:
+	var sm := ShopModule.getInstance()
+	var packGold := _exchangePack(sm.shopDataGold, ShopConstant.SHOP_TYPE.SHOP_GOLD, pack)
+	var packDiamond := _exchangePack(sm.shopDataDiamond, ShopConstant.SHOP_TYPE.SHOP_DIAMOND, pack)
+	var options := []
+	if packGold:
+		options.append(Event33Data.RewardOption.create3(ItemConstants.ITEM_ID.GOLD, packGold.getValueAmount(),
+			selectedId == ItemConstants.ITEM_ID.GOLD))
+	if packDiamond:
+		options.append(Event33Data.RewardOption.create3(ItemConstants.ITEM_ID.GEM, packDiamond.getValueAmount(),
+			selectedId == ItemConstants.ITEM_ID.GEM))
+	CCZOrder.setLocalZOrder(cell, 1)
+	var btn := TextureButton.new()
+	btn.name = "_exchangeBtn"
+	btn.texture_normal = ResMgr.getTexture("change_arrow.png")
+	if btn.texture_normal:
+		btn.size = btn.texture_normal.get_size()
+	btn.pivot_offset = btn.size * 0.5
+	btn.scale = Vector2.ONE * 0.525
+	cell._pnlBackground.add_child(btn)
+	EventUiUtils.setPos(btn, Vector2(cell._pnlBackground.size.x * 0.3, cell._pnlBackground.size.y * 1.25))
+	btn.visible = packGold != null and packDiamond != null
+	btn.pressed.connect(onBtnExchangeGiftClicked.bind(cell, panel, options))
+
+
+## onBtnExchangeGiftClicked: the options popup over the cell, kept inside the screen
+func onBtnExchangeGiftClicked(cell: ItemCell, panel: Control, options: Array) -> void:
+	if _changeRewardPopup == null:
+		var placeholder: Control = load(Ccs.CCChangeRewardPopup).instantiate()
+		placeholder.name = "_changeRewardPopup"
+		_rootNode.add_child(placeholder)
+		_changeRewardPopup = Event33Views.ChangeRewardPopup.adoptFrom(placeholder)
+		_changeRewardPopup.setOnDoneCallback(_onChangeReward)
+		_changeRewardPopup.z_index = 100
+	_exchangePanel = panel
+	var worldPos := GameUtils.getWorldPosition(cell)
+	var popupSize: Vector2 = _changeRewardPopup.getPopupSize()
+	var win := GameUtils.getWinSize(self)
+	worldPos.x = clampf(worldPos.x, popupSize.x * 0.5, win.x - popupSize.x * 0.5)
+	_changeRewardPopup.setGiftOptions(_panels.find(panel), options)
+	EventUiUtils.setPos(_changeRewardPopup, GameUtils.toNodeSpace(_changeRewardPopup.get_parent(), worldPos))
+	_changeRewardPopup.show_popup()
+
+
+## _onChangeReward: the chosen currency is the offer's shop type, the channel maps both panels again
+func _onChangeReward(_index: int, selectedItemId: int, _optionWidget) -> void:
+	_changeRewardPopup.hide_popup()
+	var i := _panels.find(_exchangePanel)
+	if i < 0 or i >= _offers.size():
+		return
+	var offer: Offer = _offers[i]
+	_offerShopTypes[offer] = selectedItemId  # ITEM_ID.GOLD / GEM = SHOP_TYPE.SHOP_GOLD / SHOP_DIAMOND
+	if _channelID >= 0:
+		setPayChannel(_channelID)
+	else:
+		_setTokenBonus(_exchangePanel.get_node("_imgItemContainer"), offer, null)
 
 
 ## the panel's pack (the selected channel's; without one the cheapest of the shop's default channel); ZLP asks first

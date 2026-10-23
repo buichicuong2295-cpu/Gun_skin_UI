@@ -3,7 +3,6 @@
 ## then the intro (gift bubbles pop, the map scrolls) and the grand prize choice; a turn spends tokens, the train
 ## visits the rewarded stations, the dropped gifts fly to the centre, then the result popup. All stations claimed:
 ## the reset layer (pay gems to play the map again). Ranking phase: only the ranking popup.
-## TODO(GĐ3): game.userData.addItemsToInventory.
 class_name Event28Layer
 extends BaseNode
 
@@ -380,7 +379,8 @@ func showRewardPopup() -> void:
 
 
 func onClaimDone() -> void:
-	_rewards = []  # game.userData.addItemsToInventory(rewards): the server refreshes the inventory
+	LobbyModule.getInstance().addItemsToInventory(_rewards)
+	_rewards = []
 	if is_instance_valid(self):
 		_refreshUI()
 

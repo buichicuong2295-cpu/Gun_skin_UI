@@ -82,6 +82,8 @@ func run() -> int:
 	_check("year summary", d.getTitlesDescriptionForYear(year - 1).begins_with(Localization.text("txt_total") + ": 2"))
 	_check("boss gold format", PersonalRecordIcon._formatBossGold(1234567) == "1.23M" and PersonalRecordIcon._formatBossGold(999) == "999")
 
+	UserData.setBoolFromKey("TUTORIAL_ALBUM_POPUP", false)
+	UserData.setBoolFromKey("TUTORIAL_ALBUM_RECORD", false)
 	var layer := ProfileLayer.showLayer(ProfileLayer.INDEX.RANKING)
 	await get_tree().create_timer(0.5).timeout
 	_check("tab red dot", layer._btns[ProfileLayer.INDEX.PERSONAL_RECORD].get_node("reddot_personal_record").visible)
@@ -95,6 +97,7 @@ func run() -> int:
 	_check("red dot gone once seen", not d.checkReddot() \
 		and not layer._btns[ProfileLayer.INDEX.PERSONAL_RECORD].get_node("reddot_personal_record").visible)
 	_check("icons drawn", pp._milestones[0]._icon._imgMedal.texture != null and pp._milestones[0]._icon._imgIcon.texture != null)
+	_check("album button: light sweep + hint hand", pp.ui("_btnAlbum").material is ShaderMaterial 		and is_instance_valid(pp._hintAlbum) and pp._hintAlbum.get_parent() == pp.ui("_btnAlbum").get_parent())
 	await _shot("personal_record_panel")
 	# CHANGE_TITLE ok -> fox is shown
 	h.onGameMessage(PacketId.PERSONAL_RECORD_CHANGE_TITLE, _bytes(PacketId.PERSONAL_RECORD_CHANGE_TITLE, ID.CATCH_FOX, 1))
@@ -123,11 +126,14 @@ func run() -> int:
 	pp._onBtnSelectTitleClicked()
 	await get_tree().create_timer(0.6).timeout
 	var al := pp._albumPopup
+	_check("album opened: hint hand gone", pp._hintAlbum == null and UserData.getBoolFromKey("TUTORIAL_ALBUM_POPUP", false))
+	_check("album cover: 2 tutorial hint hands, light sweep on open", is_instance_valid(al) and al._nodeHints.size() == 2 		and al.ui("_btnOpen").material is ShaderMaterial)
 	_check("album cover", is_instance_valid(al) and al._selectedYear == year and al.ui("_layoutCover").visible \
 		and not al.ui("_btnPrevYear").has_meta(&"_disabled") and al.ui("_btnNextYear").has_meta(&"_disabled"))
 	await _shot("personal_record_album_cover")
 	al._onChangeToLayoutTitle()
 	await get_tree().create_timer(0.5).timeout
+	_check("album book: hint hands gone", al._nodeHints.is_empty())
 	_check("album book: 4 medals, summary", al.ui("_layoutBook").visible and al._listIcon.size() == 4 \
 		and (al.ui("_txtSummary") as Label).text.contains("4"))
 	al.showTitleDescription(d.getAllRecordOfYear(year)[0], al._listIcon[0])

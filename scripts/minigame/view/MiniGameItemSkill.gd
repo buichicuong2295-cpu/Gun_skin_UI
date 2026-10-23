@@ -2,7 +2,7 @@
 ## Item button used inside mini-games (x2 exp): tap = use one (MINIGAME_USE_ITEM), hold 0.5 s = auto use, radial
 ## countdown while active, quantity badge. The delegate (mini-game manager) gets deactivateX2ExpItem(userId).
 ## Node = the Cocos widget (zero size, origin = Cocos position).
-## TODO(GĐ3): MedalShopModule (buy the item when out of it); game.userData.removeItemFromInventory
+## TODO(GĐ3): MedalShopModule (buy the item when out of it).
 class_name MiniGameItemSkill
 extends BaseNode
 
@@ -153,7 +153,7 @@ func use(result: int, end: float) -> void:
 		var now := SystemModule.getInstance().getTimeServer() / 1000.0
 		totalTime = endTime - now
 		setQuantity(quantity - 1)
-		ItemsManager.getInstance().addItemInventoryAmount(itemId, -1)  # removeItemFromInventory
+		LobbyModule.getInstance().removeItemFromInventory(itemId, 1)
 		createLabelUse(1)
 		if totalTime > 0:
 			startCountdown()

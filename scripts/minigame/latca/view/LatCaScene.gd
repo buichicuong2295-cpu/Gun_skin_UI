@@ -3,7 +3,7 @@
 ## room, "Đặt đế" opens betting (gold coins fly to the middle, the pot bar counts up), "Lật nhà" turns every ball,
 ## the highest fish number wins: its ball jumps, the coins fly to the winner, "Thắng +N" / diadem.
 ## Children of pnlRoot use Cocos points of pnlRoot (y up).
-## TODO(GĐ3): offers (MG03), ShopModule.resetFlags
+## Offers: the MG03 offers' icons bottom right (OfferIconContainer, kept in sync with OFFER_INFO).
 ## TODO(GĐ4): share image (btnCamera), notification layer
 ## TODO(GĐ2): fr.tracker.logDebugObj in _logNoWinner
 class_name LatCaScene
@@ -80,6 +80,7 @@ func _init() -> void:
 	_addBtnExit()
 	_initState()
 	_localize()
+	_initOffer()
 	_initGoldBar()
 	_initSpineNpc()
 
@@ -108,11 +109,13 @@ func _rp(p: Vector2) -> Vector2:
 
 func _enter_tree() -> void:
 	instance = self
+	OfferData.getInstance().setCurrType(OfferConstant.TYPE.MG03)
 
 
 func _exit_tree() -> void:
 	if instance == self:
 		instance = null
+	OfferNetworkManager.getInstance().removeDelegate(self)
 
 
 func _ready() -> void:
@@ -124,6 +127,7 @@ func _ready() -> void:
 	PegasusBroadcast.broadcast()
 	if LatCaModule.getInstance().getData().getGemDailyReward() > 0:
 		showPopupLatCaDailyReward()
+	ShopModule.getInstance().resetFlags()
 	var eq = LatCaModule.getInstance().getListEquipment()
 	if eq:
 		updateEquipment(eq)
@@ -161,6 +165,44 @@ func _layout() -> void:
 		textWaiting.position = animWaiting.position + Vector2(0, -180)
 	chatBox.setBoxSize(Vector2(230, 130))
 	chatBox.position = Vector2(220 - 115, 30)  # centre (220, H - 30 - 65)
+	_layoutOffer()
+
+
+# ──────────────────────── Offers (LatCaScene._initOffer / _syncOfferData) ────────────────────────
+
+var _offerIconContainer: OfferIconContainer = null
+
+
+## _initOffer: the MG03 offers' icons (scale 0.8) anchored (0.5, 0) 10 above the bottom, 15 from the right edge
+func _initOffer() -> void:
+	_offerIconContainer = OfferIconContainer.new()
+	_offerIconContainer.scale = Vector2.ONE * 0.8
+	_offerIconContainer.z_index = Z_HUD
+	add_child(_offerIconContainer)
+	_syncOfferData()
+	OfferNetworkManager.getInstance().addDelegate(self)
+
+
+func _syncOfferData() -> void:
+	if _offerIconContainer == null:
+		return
+	_offerIconContainer.setIcons(OfferManager.getInstance().createIcons([OfferConstant.TYPE.MG03], false, 1.0, self))
+	_layoutOffer()
+
+
+## x = width - the container's half width * scale - 15 (centre), its bottom 10 above the screen's (Cocos y up)
+func _layoutOffer() -> void:
+	if _offerIconContainer == null:
+		return
+	var win := GameUtils.getWinSize(self)
+	var s := _offerIconContainer.scale.x
+	_offerIconContainer.position = Vector2(win.x - OfferConstant.ICON_WIDTH * s - 15,
+		win.y - 10 - _offerIconContainer.getHeight() * s)
+
+
+func onOfferInfoResponse(r) -> void:
+	if r and r.type == OfferConstant.TYPE.MG03:
+		_syncOfferData()
 
 
 func _addGuiLatCaTimer() -> void:

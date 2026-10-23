@@ -177,3 +177,63 @@ static func loadButtonTextures(btn: Control, normal: String, pressed: String = "
 		sb = sb.duplicate() if sb else StyleBoxTexture.new()
 		sb.texture = tex
 		btn.add_theme_stylebox_override(state, sb)
+
+
+## UIUtils.addHintHand(parent, pos, rotate = 135, offsetPos): a "nodeHintHand" node (scales in, 0.15 s) at pos with
+## a touch bubble (circle_highlight.png: every 0.5 s grows 0 -> 1 while fading out) and hand_1.png (scale 0.5, anchor
+## 0.25 x 0.85, turned `rotate`) tapping 20 px towards it and back (0.5 s each way). pos / offsetPos: Godot local
+## position in the parent (y down). Takes no input.
+static func addHintHand(parent: Node, pos: Vector2, rotate: float = 135, offsetPos: Vector2 = Vector2.ZERO) -> Control:
+	var nodeHint := Control.new()
+	nodeHint.name = "nodeHintHand"
+	nodeHint.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	parent.add_child(nodeHint)
+	var timeTouch := 0.5
+	var touchBubble := _hintImage("circle_highlight.png")
+	nodeHint.add_child(touchBubble)
+	touchBubble.scale = Vector2.ZERO
+	touchBubble.modulate.a = 80 / 255.0
+	var tb := touchBubble.create_tween().set_loops()
+	tb.tween_interval(timeTouch)
+	tb.tween_callback(func():
+		touchBubble.scale = Vector2.ZERO
+		touchBubble.modulate.a = 1.0)  # fadeIn(0)
+	tb.tween_property(touchBubble, "scale", Vector2.ONE, timeTouch)
+	tb.parallel().tween_property(touchBubble, "modulate:a", 0.0, timeTouch)
+	var hand := _hintImage("hand_1.png")
+	hand.pivot_offset = Vector2(hand.size.x * 0.25, hand.size.y * 0.15)  # anchor (0.25, 0.85), y up
+	hand.scale = Vector2(0.5, 0.5)
+	rotate = fmod(rotate, 360.0)
+	hand.rotation_degrees = rotate
+	var move := 20.0
+	# the start (Cocos y up -> y down) and the tap direction: towards the point the hand points at
+	var start: Vector2
+	if rotate >= 0 and rotate < 90:
+		start = Vector2(-move, move)
+	elif rotate < 180:
+		start = Vector2(-move, -move)
+	elif rotate < 270:
+		start = Vector2(move, -move)
+	else:
+		start = Vector2(move, move)
+	var p0 := start - hand.pivot_offset
+	hand.position = p0
+	var th := hand.create_tween().set_loops()
+	th.tween_property(hand, "position", p0 - start, timeTouch)
+	th.tween_property(hand, "position", p0, timeTouch)
+	nodeHint.add_child(hand)
+	nodeHint.scale = Vector2.ZERO
+	nodeHint.create_tween().tween_property(nodeHint, "scale", Vector2.ONE, 0.15)
+	nodeHint.position = pos + offsetPos
+	return nodeHint
+
+
+## createImageView(frame, PLIST_TEXTURE): anchor centre at the node's origin
+static func _hintImage(frame: String) -> TextureRect:
+	var img := TextureRect.new()
+	img.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	img.texture = ResMgr.getTexture(frame)
+	img.size = img.texture.get_size() if img.texture else Vector2.ZERO
+	img.pivot_offset = img.size * 0.5
+	img.position = -img.size * 0.5
+	return img

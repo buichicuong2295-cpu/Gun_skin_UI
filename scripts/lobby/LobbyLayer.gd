@@ -104,6 +104,8 @@ func _ready() -> void:
 	EventBus.addListenerToNode(self, PersonalRecordNetworkHandler.EVENT_INFO_UPDATED, func(_v): refreshRedDotAvatar())
 	EventBus.addListenerToNode(self, PersonalRecordNetworkHandler.EVENT_INFO_UPDATED + "_SEEN", func(_v): refreshRedDotAvatar())
 	refreshRedDotAvatar()
+	# EndlessBossNetworkHandler general info -> LobbyScene.refreshRedDotMiniGame
+	EventBus.addListenerToNode(self, EndlessBossManager.EV_INFO, func(_v): refreshRedDotMiniGame())
 	_initEventMenu()  # event session: lobby event / feature menus (MenuLayer._initEventMenu / _initFeatureMenu)
 	_initFeatureMenu()
 	_initGuildButton()  # guild session: the bottom bar's guild button (re-tried when the guild connects)
@@ -141,6 +143,7 @@ func onTouchEndEvent(sender: Control) -> void:
 		checkBtnFriendClicked()
 	elif sender == ui("_btnMinigame"):
 		MiniGameManager.getInstance().onBtnMiniGameClicked()
+		refreshRedDotMiniGame()
 	elif sender == ui("_btnWheel"):
 		onBtnWheelClicked()
 	elif sender == ui("_btnEarnGold") or sender == ui("_btnEarnGoldHide"):
@@ -1084,11 +1087,10 @@ func onBtnMailboxClicked() -> void:
 	MailModule.showPopup()
 
 
-## refreshReddotInbox (MenuReddotBehavior)
-## TODO(GĐ3): || UnlockFeatureData.checkRedDotFeature(FEATURE_ID.INBOX)
+## refreshReddotInbox (MenuReddotBehavior): mail red dot || just unlocked
 func refreshReddotInbox() -> void:
 	if hasUi("_imgReddotMail"):
-		ui("_imgReddotMail").visible = MailData.getInstance().hasReddot()
+		ui("_imgReddotMail").visible = MailData.getInstance().hasReddot() 			or UnlockFeatureData.getInstance().checkRedDotFeature(UnlockFeatureData.FEATURE_ID.INBOX)
 
 
 ## onBtnInfoClicked: profile when achievements are on (on the achievement tab when it has a red dot), else the
@@ -1106,28 +1108,25 @@ func onBtnMedalShopClicked() -> void:
 	MedalShopModule.getInstance().showMedalShop()
 
 
-## refreshRedDotMedalShop (MenuReddotBehavior)
-## TODO(GĐ3): || UnlockFeatureData.checkRedDotFeature(FEATURE_ID.SHOP)
+## refreshRedDotMedalShop (MenuReddotBehavior): items / clam / free gift || just unlocked
 func refreshRedDotMedalShop() -> void:
 	if hasUi("_imgReddotMedalShop"):
 		var daily := DailyModuleData.getInstance()
 		var freeGift := daily.getDailyOnlineReward()
-		ui("_imgReddotMedalShop").visible = MedalShopData.getInstance().haveRedDot(int(LobbyModule.getInstance().getMyUserInfo().get("level", 0))) 			or daily.getClamReadyToClaim() != null or (freeGift != null and freeGift.canClaim())
+		ui("_imgReddotMedalShop").visible = MedalShopData.getInstance().haveRedDot(int(LobbyModule.getInstance().getMyUserInfo().get("level", 0))) 			or daily.getClamReadyToClaim() != null or (freeGift != null and freeGift.canClaim()) 			or UnlockFeatureData.getInstance().checkRedDotFeature(UnlockFeatureData.FEATURE_ID.SHOP)
 
 
 ## onBtnInventoryClicked: refresh the inventory, open it, clear the red dot
 func onBtnInventoryClicked() -> void:
 	LobbyModule.getInstance().sendUpdateInventory()
 	InventoryLayer.showInventoryUI()
-	UserData.setBoolFromKey("reddot_inventory", false)  # LobbyModule.hideReddotInventory
-	refreshReddotInventory()
+	LobbyModule.getInstance().hideReddotInventory()
 
 
-## refreshReddotInventory (MenuReddotBehavior)
-## TODO(GĐ3): || UnlockFeatureData.checkRedDotFeature(FEATURE_ID.INVENTORY)
+## refreshReddotInventory (MenuReddotBehavior): new items || just unlocked
 func refreshReddotInventory() -> void:
 	if hasUi("_imgReddotInventory"):
-		ui("_imgReddotInventory").visible = UserData.getBoolFromKey("reddot_inventory", false)
+		ui("_imgReddotInventory").visible = UserData.getBoolFromKey("reddot_inventory", false) 			or UnlockFeatureData.getInstance().checkRedDotFeature(UnlockFeatureData.FEATURE_ID.INVENTORY)
 
 
 func onBtnQuestClicked() -> void:
@@ -1261,6 +1260,28 @@ func getBtnRankingPos() -> Vector2:
 	return icon.get_global_transform_with_canvas() * (icon.size * 0.5) if icon else Vector2.ZERO
 
 
+## _initOffersFirstPay: the first pay offer's icon (OfferIconPaymentChannel of the shown channel, scale 0.9) first in
+## the offer column 2 (offer session)
+func _initOffersFirstPay() -> void:
+	if not OfferFistPayData.getInstance().hasOffer():
+		return
+	var col: Control = ui("_layoutOffer2")
+	for c in col.get_children():
+		if c is OfferIcon and c.getChannelInfo() and not c.is_queued_for_deletion():
+			return
+	var data = OfferFistPayData.getInstance().getShowingChannel()
+	if data == null or data["channel"] == null or data["remainTime"] <= 0:
+		return
+	var channel: PaymentChannelInfo = data["channel"]
+	var icon := OfferIcon.createPaymentChannel(channel, data["remainTime"])
+	icon.setEXP(TimeUtil.now() + data["remainTime"])
+	icon.setBaseScale(0.9)
+	col.add_child(icon)
+	col.move_child(icon, 0)
+	relayoutOffer2()
+	OfferFistPayData.getInstance().checkAndSendShowCntLog(channel.channel)
+
+
 ## _initSurveys: an icon per survey not expired (VIP, piggy bank voucher, world boss) in the offer column 2
 func _initSurveys() -> void:
 	for surveyId in [ProtoEnum.survey.SurveyID.VIP, ProtoEnum.survey.SurveyID.PIGGY_BANK_VOUCHER,
@@ -1389,24 +1410,44 @@ func checkSuggestClearFriend() -> void:
 	d.setSuggestClearFriendMessage("")
 
 
-## refreshReddotFriend: gifts from friends + friend requests (count on the dot)
-## TODO(GĐ3): || UnlockFeatureData.checkRedDotFeature(FEATURE_ID.COMMUNITY)
+## refreshReddotFriend: gifts from friends + friend requests (count on the dot) || just unlocked
 func refreshReddotFriend() -> void:
 	refreshRedDotFriendMenu()
 	if not hasUi("_imgReddotFriend"):
 		return
 	var d := FriendModule.getInstance().getData()
 	var value := d.getTotalGift() + d.getNumberOfRequests()
-	ui("_imgReddotFriend").visible = value > 0
+	ui("_imgReddotFriend").visible = value > 0 		or UnlockFeatureData.getInstance().checkRedDotFeature(UnlockFeatureData.FEATURE_ID.COMMUNITY)
 	if hasUi("_txtReddotFriend"):
+		# setReddotFriendValue: no count when there is none (the unlock dot alone)
+		(ui("_txtReddotFriend") as Label).visible = value > 0
 		(ui("_txtReddotFriend") as Label).text = "99+" if value > 99 else str(value)
 
 
-## refreshRedDotQuest (MenuReddotBehavior)
-## TODO(GĐ3): || UnlockFeatureData.checkRedDotFeature(FEATURE_ID.QUEST)
+## refreshRedDotQuest (MenuReddotBehavior): quest red dot || just unlocked
 func refreshRedDotQuest() -> void:
 	if hasUi("_imgReddotQuest"):
-		ui("_imgReddotQuest").visible = QuestModuleData.getInstance().hasRedDot()
+		ui("_imgReddotQuest").visible = QuestModuleData.getInstance().hasRedDot() 			or UnlockFeatureData.getInstance().checkRedDotFeature(UnlockFeatureData.FEATURE_ID.QUEST)
+
+
+## refreshRedDotMiniGame (MenuReddotBehavior): unlock red dot or a mini-game's own red dot
+func refreshRedDotMiniGame() -> void:
+	if MiniGameManager.getInstance().getMiniGameIds().is_empty() or not hasUi("_imgReddotMinigame"):
+		return
+	ui("_imgReddotMinigame").visible = MiniGameManager.getInstance().hasRedDotMiniGame()
+
+
+## refreshReddots (MenuReddotBehavior; the wheel dot is not shown in the JS either)
+func refreshReddots() -> void:
+	refreshRedDotMiniGame()
+	refreshReddotInbox()
+	refreshRedDotQuest()
+	refreshReddotFriend()
+	refreshRedDotMedalShop()
+	refreshReddotInventory()
+	refreshRedDotAvatar()
+	refreshRedDotFriendMenu()
+	refreshRedDotGuild()
 
 
 ## LobbyModule delegate (USER_INFO_REQ)
@@ -1437,7 +1478,8 @@ func setAvatar(url: String) -> void:
 
 
 func refresh() -> void:
-	refreshProfile()  # TODO(GĐ2): refreshReddots
+	refreshReddots()
+	refreshProfile()
 
 
 func refreshProfile() -> void:
@@ -1452,6 +1494,7 @@ func refreshProfile() -> void:
 	_initReborn()
 	_initRanking()  # MenuLayer._initRanking
 	_loadRankingCommonIcon()
+	_initOffersFirstPay()  # MenuLayer._initOffersFirstPay (offer session)
 	_initSurveys()  # MenuLayer._initSurveys
 	_initStreak()
 	_syncWheelX()
@@ -1495,6 +1538,35 @@ func setGold(gold: float) -> void:
 	Utility._settings(t).font_size = 24
 	t.remove_meta(&"_defaultFontSize")
 	TextUtils.fitTextWidth(t, 110)
+
+
+## effectUpdateGold(newGold, goldDelta): a gain counts up in 30 steps (0.03 s), then the text pulses (1.25)
+var _goldTween: Tween = null
+var _curGold := 0.0
+
+
+func effectUpdateGold(newGold: float, goldDelta: float) -> void:
+	if _goldTween and _goldTween.is_valid():
+		_goldTween.kill()
+	var t: Label = ui("_txtAmountGold")
+	if goldDelta <= 0:
+		setGold(newGold)
+		return
+	var stepGold := floorf(goldDelta / 30)
+	_curGold = newGold - goldDelta
+	t.pivot_offset = t.size * 0.5
+	t.scale = Vector2.ONE
+	setGold(_curGold)
+	_goldTween = t.create_tween()
+	for i in 30:
+		_goldTween.tween_callback(func():
+			_curGold = minf(_curGold + stepGold, float(LobbyModule.getInstance().getMyUserInfo()["gold"]))
+			setGold(_curGold))
+		_goldTween.tween_interval(0.03)
+	_goldTween.tween_callback(func(): setGold(LobbyModule.getInstance().getMyUserInfo()["gold"]))
+	_goldTween.tween_property(t, "scale", Vector2.ONE * 1.25, 0.4)
+	_goldTween.tween_interval(0.5)
+	_goldTween.tween_property(t, "scale", Vector2.ONE, 0.4)
 
 
 func setGem(gem: float) -> void:
@@ -2122,6 +2194,7 @@ var _offerIconContainer: OfferIconContainer = null
 
 ## the offer icons (main menu / ZLP / wheel offers) in the offer column 1, under the ranking icon
 func _initOffer() -> void:
+	OfferData.getInstance().setCurrType(OfferConstant.TYPE.MAIN_MENU)  # MenuLayer.onEnter (back from a mini-game)
 	if _offerIconContainer:
 		return
 	var col: Control = ui("_layoutOffer1")

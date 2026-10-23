@@ -1,6 +1,7 @@
 ## OfferNetworkManager — src/offer/network/OfferNetworkManager.js (+ OfferRequest.js, OfferResponse.js): OFFER_INFO
 ## (per type: the offers, the payment channel rates, the channels each offer group ignores) -> OfferData, then the
-## delegates' onOfferInfoResponse(response). TODO(GĐ3): the offer wheel (FlatCommand OFFER_WHEEL_INFO / SPIN).
+## delegates' onOfferInfoResponse(response). Not ported: the offer wheel (FlatCommand
+## OFFER_WHEEL_INFO / SPIN), off on the server (deferred 2026-10-24).
 class_name OfferNetworkManager
 extends RootNetworkHandler
 

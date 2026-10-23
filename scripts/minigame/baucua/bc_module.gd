@@ -1,7 +1,7 @@
 ## BCModule — ported from src/game/mini-game/menu/baucua/BCModule.js (+ cmd/BCRequests.js, cmd/BCResponses.js)
 ## Bầu Cua / "Máy Gắp Thú" (MINIGAME2, gem or gold mode): network, game flow and the chain of animation callbacks
 ## (shake -> đặt đế -> bet time -> khui nhà -> open box -> results -> pay out). BCScene is the screen (SCREEN_ID.BAUCUA).
-## TODO(GĐ3): OfferData MG02 offers, ShopModule (showShop), MedalShop
+## TODO(GĐ3): ShopModule (showShop), MedalShop
 ## TODO(GĐ4): InviteFriendToBoardModule (called to a freemode room)
 class_name BCModule
 extends RootNetworkHandler
@@ -117,7 +117,8 @@ func sendMG2ReadyRequest() -> void:
 
 
 func sendMG2EnterRequest(mode: int) -> void:
-	# TODO(GĐ3): OfferData.removeOffersByType(MG02_GOLD / MG02_GEM)
+	OfferData.getInstance().removeOffersByType(OfferConstant.TYPE.MG02_GOLD)
+	OfferData.getInstance().removeOffersByType(OfferConstant.TYPE.MG02_GEM)
 	data.reset()
 	data.mode = mode
 	var T: Dictionary = ProtoEnum.minigame02.Minigame02Type

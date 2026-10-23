@@ -121,7 +121,11 @@ func refreshContributeRedDot() -> void:
 func _onShowDone() -> void:
 	super()
 	if _isFromMainLayer and GuildManager.getInstance().isGuideToContribute():
-		# TODO(GĐ4): UIUtils.addHintHand on the contribute button (no hint hand helper ported yet)
+		# the hint hand at the contribute button, 20 px lower, the whole hint turned 190
+		var btn: Control = ui("_layoutBtnContribute")
+		var p := GameUtils.toLocal(self, GameUtils.getWorldPosition(btn))
+		_nodeHintHand = UIUtils.addHintHand(self, p, 135, Vector2(0, 20))
+		_nodeHintHand.rotation_degrees = 190
 		GuildManager.getInstance().resetGuideToContribute()
 
 

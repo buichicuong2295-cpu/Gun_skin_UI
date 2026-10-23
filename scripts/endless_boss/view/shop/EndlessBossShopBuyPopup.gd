@@ -88,7 +88,7 @@ func _updateNormalItem() -> void:
 	(ui("_txtItemName") as Label).text = EndlessBossUi.itemName(itemID)
 	var anchor := img.position + img.pivot_offset
 	if im.checkItemCategory(itemID, ItemConstants.CATEGORY.GUN_SKIN) and GunSkin.has(itemID):
-		var gunSkin := GunSkin.create(itemID, 0)
+		var gunSkin := GunSkin.createForShop(itemID)  # BaseGunSkin.create + setUpForShop
 		gunSkin.position = anchor
 		gunSkin.scale = Vector2.ONE * 0.55
 		img.get_parent().add_child(gunSkin)

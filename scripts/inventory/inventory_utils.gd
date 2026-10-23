@@ -141,8 +141,15 @@ static func getHtmlDescription(config: ItemConfigData) -> String:
 	if cat == CAT.OFFER_COUPON:  # ItemOfferCouponConfigData: the percent, the running coupons, the max count
 		return OfferCouponUtils.getHtmlDescription(id)
 	if id in [ID.VIP_COUPON, ID.VIP_COUPON_GOLD, ID.VIP_COUPON_BONUS_GOLD, ID.SUMMON_BOSS, ID.VIP_COUPON_BONUS, ID.PIGGY_BONUS] \
-			or cat in [CAT.BUFF_ITEM, CAT.OFFER_COUPON, CAT.CARD_CHEST, CAT.BB_GUN_PIECE]:
+			or cat in [CAT.BUFF_ITEM, CAT.OFFER_COUPON, CAT.CARD_CHEST]:
 		return config.getDescription().replace("{name}", config.getName())
+	if cat == CAT.BB_GUN_PIECE:  # ItemConfigData.getCommonDescription: the pieces a box needs, highlighted
+		var desc := config.getDescription()
+		var exchange = BlindBoxManager.getInstance().getBlindBoxExchangeItem(id)
+		if exchange:
+			desc = desc.replace("{number}", str(exchange["quantity"]))
+		desc = desc.replace("{name}", config.getName())
+		return desc.replace("<a>", "<font color=#FFF407 outline=none> ").replace("</a>", "</font>")
 	if id == ID.MEMBER_SHIP_TOKEN:
 		return Localization.text("txt_member_ship_token_des")
 	var att := getAttributesDescription(config)

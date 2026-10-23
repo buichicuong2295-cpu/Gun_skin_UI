@@ -1,6 +1,7 @@
 ## EffectGlowRect — ported from src/game/effect/EffectGlowRect.js, the highlight3 effect only (sparkles running
 ## around a width x height rectangle: 4 x POINT_NUMBER additive "wheel_eff_congrate.png" sprites whose scales shrink
-## and restart, so a wave travels along the border). Drawn in _draw instead of 800 sprites.
+## and restart, so a wave travels along the border). One MultiMesh: the shader shrinks each sparkle from its phase and
+## TIME, nothing runs on the CPU per frame (the per-frame loop + 800 draw_texture_rect made the lobby stutter).
 ## Node2D: origin = rectangle centre (Cocos position of the widget).
 ## highlight3 also shows the outer glow 9-slice (_glowOut4).
 ## TODO: highlight / highlight2 (inner glow 9-slices + moving highlights) — not used by the ported events.
@@ -14,7 +15,6 @@ const SCALE := 0.05
 var _width := 0.0
 var _height := 0.0
 var _points: PackedVector2Array = PackedVector2Array()  # Godot coords (y down)
-var _scales: PackedFloat32Array = PackedFloat32Array()
 var _tex: Texture2D = null
 var _running := false
 
@@ -85,45 +85,70 @@ func _initHighlight3() -> void:
 	_points = PackedVector2Array()
 	for p in pts:
 		_points.append(Vector2(p.x, -p.y))
-	_scales.resize(_points.size())
+	_initSparkles()
 
 
-func _resetHighlight3() -> void:
-	var deltaScale := SCALE / (POINT_NUMBER * 2)
-	for k in _scales.size():
-		_scales[k] = deltaScale * (k % (POINT_NUMBER * 2))
+const SPARKLE_SHADER := """
+shader_type canvas_item;
+render_mode blend_add;
+uniform vec4 region = vec4(0.0, 0.0, 1.0, 1.0);
+uniform float scale_max = 0.05;
+uniform float duration = 1.0;
+void vertex() {
+	// JS updateHighlight3: the scale drops SCALE -> 0 in DURATION then restarts at SCALE; INSTANCE_CUSTOM.r = the
+	// part of that cycle already gone at the start (resetHighlight3: k % 400 steps of SCALE / 400)
+	VERTEX *= scale_max * (1.0 - fract(INSTANCE_CUSTOM.r + TIME / duration));
+	UV = region.xy + UV * region.zw;
+}
+"""
+static var _shader: Shader = null
+var _sparkles: MultiMeshInstance2D = null
+
+
+## the 4 x POINT_NUMBER sparkles: one instance each at its point, its cycle phase in the custom data
+func _initSparkles() -> void:
+	if _tex == null or _points.is_empty():
+		return
+	var ts := _tex.get_size()
+	var quad := QuadMesh.new()
+	quad.size = Vector2(ts.x, -ts.y)  # y down: the texture upright
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_2D
+	mm.use_custom_data = true
+	mm.mesh = quad
+	mm.instance_count = _points.size()
+	for k in _points.size():
+		mm.set_instance_transform_2d(k, Transform2D(0.0, _points[k]))
+		var s0 := float(k % (POINT_NUMBER * 2)) / (POINT_NUMBER * 2)  # resetHighlight3: start scale / SCALE
+		mm.set_instance_custom_data(k, Color(1.0 - s0, 0, 0, 0))
+	if _shader == null:
+		_shader = Shader.new()
+		_shader.code = SPARKLE_SHADER
+	var mat := ShaderMaterial.new()
+	mat.shader = _shader
+	var region := Rect2(Vector2.ZERO, Vector2.ONE)
+	var tex: Texture2D = _tex
+	if _tex is AtlasTexture and (_tex as AtlasTexture).atlas:
+		var at := _tex as AtlasTexture
+		var full := at.atlas.get_size()
+		region = Rect2(at.region.position / full, at.region.size / full)
+		tex = at.atlas
+	mat.set_shader_parameter("region", Vector4(region.position.x, region.position.y, region.size.x, region.size.y))
+	mat.set_shader_parameter("scale_max", SCALE)
+	mat.set_shader_parameter("duration", DURATION)
+	_sparkles = MultiMeshInstance2D.new()
+	_sparkles.name = "_sparkles"
+	_sparkles.multimesh = mm
+	_sparkles.texture = tex
+	_sparkles.material = mat
+	add_child(_sparkles)
 
 
 func highlight3() -> void:
 	visible = true
-	_resetHighlight3()
 	_running = true
-	queue_redraw()
-
-
-## updateHighlight3, scheduled every 0.01 s in JS: each scale shrinks by dt / DURATION * SCALE, restarts at SCALE
-func _process(dt: float) -> void:
-	if not _running:
-		return
-	var deltaScale := dt / DURATION * SCALE
-	for k in _scales.size():
-		_scales[k] = SCALE if _scales[k] <= 0 else _scales[k] - deltaScale
-	queue_redraw()
-
-
-func _draw() -> void:
-	if not _running or _tex == null:
-		return
-	var ts := _tex.get_size()
-	for k in _points.size():
-		var s := _scales[k]
-		if s <= 0:
-			continue
-		var sz := ts * s
-		draw_texture_rect(_tex, Rect2(_points[k] - sz * 0.5, sz), false)
 
 
 func stopHighlight() -> void:
 	visible = false
 	_running = false
-	queue_redraw()

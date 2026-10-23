@@ -583,7 +583,10 @@ func requestClaimRankUserReward() -> void:
 func onQuestListResponse(response: Dictionary) -> void:
 	var quests: Array = response.get("quests", []).map(func(q): return GuildQuestItemData.parseFromFlatObj(q))
 	var current = response.get("currentQuest")
-	if current != null and not current.is_empty():
+	# JS: currentQuest && Object.keys(currentQuest).length > 0 — protobufjs keeps the defaults on the prototype, so
+	# a sub-message sent with no field (the server's "no current quest") has no own key and is skipped. Proto.decode
+	# fills every default: skip one whose fields are all defaults (it showed as a txt_guild_quest_action_0 row)
+	if current is Dictionary and _hasProtoField(current):
 		var currentQuest := GuildQuestItemData.parseFromFlatObj(current)
 		if currentQuest.isDoing():
 			_questData.setDoingQuest(currentQuest)
@@ -595,6 +598,27 @@ func onQuestListResponse(response: Dictionary) -> void:
 	_questData.setRefreshTime(float(response.get("refreshTime", 0)))
 	_questData.setRemainAvailableOfferCoupon(int(response.get("dailyRemainOfferCoupon", 0)))
 	_questData.setExtraRewards(response.get("extraRewards", []))
+
+
+## a decoded (Proto.decode) message has a field that is not its default (0 / "" / false / [] / {} / null): what an
+## own key of the protobufjs message tells (proto3 does not send default values)
+static func _hasProtoField(msg: Dictionary) -> bool:
+	for v in msg.values():
+		if v == null:
+			continue
+		match typeof(v):
+			TYPE_INT, TYPE_FLOAT:
+				if v != 0:
+					return true
+			TYPE_BOOL:
+				if v:
+					return true
+			TYPE_STRING, TYPE_ARRAY, TYPE_DICTIONARY, TYPE_PACKED_BYTE_ARRAY:
+				if not v.is_empty():
+					return true
+			_:
+				return true
+	return false
 
 
 func onGuildContributeConfigInfo(response: Dictionary) -> void:

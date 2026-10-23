@@ -28,7 +28,9 @@ func _init_() -> void:
 			_clickCallback.call(self)
 	GameUtils.initPressableWidget(ui("_root"), onClick)
 	GameUtils.initPressableWidget(ui("_imgLabel"), onClick)
-	UIUtils.loadTexture(ui("_imgBuilding"), getImgBuilding())
+	# JS UIUtils.loadTexture (withReloadSize defaults to true): the building takes its frame size (the layout is
+	# 282 x 348 Contribute_Button; the other frames were stretched into it)
+	Utility.reloadImageTexture(ui("_imgBuilding"), getImgBuilding())
 	GuildLobbyUtils.setText(ui("_txtLabel"), Localization.text(getTxtLabel()).to_upper())
 	TextUtils.fitTextWidth(ui("_txtLabel") as Label, (ui("_txtLabel") as Control).size.x)  # autoFitSingleLine
 	adjust()
@@ -129,7 +131,9 @@ func _addLeagueRank() -> void:
 
 func syncInfo() -> void:
 	_addLeagueRank()
-	UIUtils.loadTexture(ui("_imgBuilding"), getImgBuilding())
+	# JS UIUtils.loadTexture (withReloadSize defaults to true): the building takes its frame size (the layout is
+	# 282 x 348 Contribute_Button; the other frames were stretched into it)
+	Utility.reloadImageTexture(ui("_imgBuilding"), getImgBuilding())
 
 
 func getTxtRank() -> Label:

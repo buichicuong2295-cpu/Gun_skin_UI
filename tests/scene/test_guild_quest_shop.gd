@@ -106,7 +106,9 @@ func run() -> int:
 		{"questId": 13, "questType": QT.USE_ITEM, "targetValue": 10, "rewardPoints": 80, "duration": 20},
 		{"questId": 14, "questType": QT.WIN_MINIGAME, "targetValue": 3, "rewardPoints": 200, "duration": 90},
 	]
-	var listMsg := {"quests": quests, "limitPerDay": 5, "dailyCount": 1, "refreshTime": int(now + 3 * 3600),
+	# "currentQuest": {} -> an empty sub-message on the wire (no current quest): JS skips it (no own key), it is no
+	# 5th "txt_guild_quest_action_0" row
+	var listMsg := {"quests": quests, "currentQuest": {}, "limitPerDay": 5, "dailyCount": 1, "refreshTime": int(now + 3 * 3600),
 		"dailyRemainOfferCoupon": 1, "extraRewards": [{"itemId": coupon, "amount": 1}] if coupon > 0 else []}
 	_check("quest list handled", _feed(ProtoCmd.GUILD_QUEST_LIST, "guild.ResponseGuildQuestList", listMsg))
 	var qd := gm.getQuestData()

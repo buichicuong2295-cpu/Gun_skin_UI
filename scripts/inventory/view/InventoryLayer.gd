@@ -137,6 +137,11 @@ func _addTabs() -> void:
 	_voucherTab.visible = false
 	_voucherTab.z_index = 1
 	add_child(_voucherTab)
+	# the bottom bar (z 4) also takes the taps first: input follows the tree order, not z_index, and the full-screen
+	# aquarium tab (added after the layout) ate the tab buttons' taps (no way back from "Hồ cá")
+	bottom.owner = null
+	bottom.reparent(self)
+	move_child(bottom, -1)
 
 
 func _hideAllTabs() -> void:

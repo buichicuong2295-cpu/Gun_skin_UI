@@ -16,6 +16,12 @@ var _handlers: Array[RootNetworkHandler] = []
 var _isConnected := false
 var _loginSuccess := false
 var _connectCallback: Callable
+## NetworkConnector._hasPopupDisconnected: the next lost connection shows the reconnect popup (false after a
+## disconnectServer() the game asked for: logout, cheat / guild re-login); set back to true after each disconnect
+var _hasPopupDisconnected := true
+## NetworkConnector._timeShowGameFromBackground: a disconnect right after the app came back reconnects silently
+var _timeShowGameFromBackground := -100000
+const RESUME_RECONNECT_MS := 1000
 var log_packets := true
 var _packetLog: FileAccess = null  # GC.PACKET_LOG: "<ms> <in|out> <id> <name> <hex body>" per line
 
@@ -51,9 +57,25 @@ func connectServer(callback: Callable) -> void:
 	_client.connectTo(str(address["ip"]), int(address["port"]), ssl)
 
 
-func disconnectServer() -> void:
+## NetworkConnector.disconnect(popupDisconnect): popupDisconnect = show the reconnect popup for this disconnect
+func disconnectServer(popupDisconnect: bool = false) -> void:
 	_loginSuccess = false
+	_hasPopupDisconnected = popupDisconnect
 	_client.disconnectNow()
+
+
+## NetworkConnector.setTimeEventShow: the app came back from the background (main: NOTIFICATION_APPLICATION_RESUMED)
+func setTimeEventShow() -> void:
+	_timeShowGameFromBackground = Time.get_ticks_msec()
+
+
+## NetworkConnector.reconnect: login again with the same session (the server info reloaded first when expired)
+func reconnect() -> void:
+	GuildNetworkClient.getInstance().clearOnLogin()
+	if not GC.isLocal() and serverInfo.expired():
+		serverInfo.reloadData(func(): LoginManager.getInstance().connectAndLogin())
+	else:
+		LoginManager.getInstance().connectAndLogin()
 
 
 func isConnected() -> bool:
@@ -74,6 +96,7 @@ func sendPacket(request: OutPacket) -> void:
 		return
 	if not _isConnected:
 		push_warning("[Net] send while disconnected: %s" % PacketId.getMessageName(request.getCmdId()))
+		PopupManager.showPopupDisconnected()  # NetworkConnector.sendPacket
 		return
 	request.putData()
 	_logPacket("out", request.getCmdId(), request.getData())
@@ -125,12 +148,21 @@ func _on_connected(is_success: bool) -> void:
 		cb.call(is_success)
 
 
+## NetworkConnector.onDisconnected: the reconnect popup (PopupManager.showPopupDisconnected) unless the game asked for
+## this disconnect; right after the app came back from the background: reconnect without asking
 func _on_disconnected() -> void:
 	_isConnected = false
 	_loginSuccess = false
 	for handler in _handlers:
 		handler.onDisconnect()
 	disconnected.emit()
+	var showPopup := _hasPopupDisconnected
+	_hasPopupDisconnected = true
+	if Time.get_ticks_msec() - _timeShowGameFromBackground < RESUME_RECONNECT_MS:
+		reconnect()
+		return
+	if showPopup:
+		PopupManager.showPopupDisconnected()
 
 
 func _logPacket(dir: String, id: int, data: PackedByteArray) -> void:

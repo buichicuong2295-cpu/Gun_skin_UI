@@ -523,6 +523,10 @@ func _moveSinceLast(local: Vector2) -> float:
 func _updateDrag(local: Vector2) -> void:
 	if not _moved and _pressMoved(local) > _tapSlop():
 		_moved = true
+		# a drag the list got directly (a PASS row button: shop packs) cancels the buttons held too, as the pending path
+		# does, else the release over the moved row clicked it (a scroll bought the pack)
+		for b in _heldButtons():
+			_cancelPress(b)
 	var pos := _drag_last_pos + _moveSinceLast(local)
 	_drag_last_vp = _toVp(local)
 	_gatherMove(pos)

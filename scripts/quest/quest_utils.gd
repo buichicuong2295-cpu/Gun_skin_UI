@@ -80,19 +80,97 @@ static func getQuestIconByAction(actionId: int, extraId: int) -> String:
 ## GameUtils.goToByQuestAction(questAction, extraId)
 static func goToByQuestAction(questAction: int, extraId: int) -> void:
 	var isInRoom := ScreenMgr.isInFreemodeScreen()
+	var room := RoomModule.getInstance()
 	match questAction:
-		A.FREEMODE_PLAY, A.INGAME_RECORD, A.USE_ITEM_BUFF, A.FINISH_ALL, A.IMAGE_SHARE, A.FREEMODE_FIRE_SCORE, \
-				A.INGAME_TICKET_CATCH, A.INGAME_ITEM_USE:
+		A.INGAME_ITEM_USE:
+			if isInRoom:
+				showInteractPopupForQuestGift(extraId)
+			else:
+				checkAndJoinRoom()
+		A.FREEMODE_PLAY, A.INGAME_RECORD, A.USE_ITEM_BUFF, A.FINISH_ALL, A.IMAGE_SHARE, A.FREEMODE_FIRE_SCORE, 				A.INGAME_TICKET_CATCH:
 			if not isInRoom:
 				checkAndJoinRoom()
 		A.FISH_CATCH, A.FISH_COMBO:
 			if not isInRoom:
 				checkAndJoinRoom(MapSagaModule.getInstance().getSuitableMapFish(extraId))
 		A.GUN_CATCH:
+			room.setGunPowerSuggest(extraId)
 			if not isInRoom:
 				checkAndJoinRoom()
+			elif room.getCurrentGunPower() < extraId:  # a bigger gun already: nothing to do
+				room.checkAndChangeGun(room._myCurrGunId, true)
+		A.FRIEND_GIFT, A.FRIEND_MESSAGE, A.SNS_INVITE, A.SEND_GIFT_FRIEND:
+			FriendModule.getInstance().showFriendLayer(PopupManager.getParentForPopup(), 0, questAction)
+		A.WHEEL_TURN:
+			if isInRoom:
+				_popupAskLeaveRoomToDoQuest(func():
+					room.sendIngameLeaveZone(true)
+					WheelNetworkHandler.getInstance().sendWheelEnterRequest())
+			else:
+				WheelNetworkHandler.getInstance().sendWheelEnterRequest()
+		A.MG2_BET_SESSION, A.MG2_BET_TICKET, A.MG2_WIN, A.MG2_WIN_TOP, A.MINIGAME_PLAY, A.MINIGAME_WIN:
+			goToLobbyAndDoCallback(func(): MiniGameManager.getInstance().showMenu())
+		A.SLOT_3:
+			if SlotThreeData.getInstance().isEnable():
+				goToLobbyAndDoCallback(func(): SlotThreeManager.getInstance().goToSlot3())
+		A.BUY_ITEM:
+			if not isInRoom or not showMedalShopQuickBuy():
+				MedalShopModule.getInstance().showMedalShop(extraId)
+		A.MG3_BET:
+			if isInRoom:
+				room.sendIngameLeaveZone(true)
+			LatCaModule.getInstance().goToMinigame()
+		A.MG5_BET:
+			if isInRoom:
+				room.sendIngameLeaveZone(true)
+			BingoManager.getInstance().goToMinigame()
 		_:
+			# SNS_AUTHORIZE (Facebook authorize), MG6_BET (poker): not in this client
 			PopupManager.showPopupUnavailable()
+
+
+## RoomModule.showInteractPopupForQuestGift(itemId): a rose / heart / ring quest opens the interact popup of a random
+## other player in the room
+static func showInteractPopupForQuestGift(itemId: int) -> void:
+	var scene := RoomScene.instance
+	if scene == null or not is_instance_valid(scene):
+		return
+	if not [ItemConstants.ITEM_ID.ROSE, ItemConstants.ITEM_ID.HEART, ItemConstants.ITEM_ID.RING].has(itemId):
+		return
+	var myId := int(LobbyModule.getInstance().getMyUserInfo().get("userId", 0))
+	var users := []
+	for p in scene.listPlayers:
+		if is_instance_valid(p) and p.userInfo and int(p.userInfo.get("userId", 0)) != myId:
+			users.append(p.userInfo)
+	if not users.is_empty():
+		RoomModule.getInstance().showGuiUseItem(users.pick_random())
+
+
+## RoomModule.showMedalShopQuickBuy: the room's quick-buy medal shop (false outside a room)
+static func showMedalShopQuickBuy() -> bool:
+	var scene := RoomScene.instance
+	if scene == null or not is_instance_valid(scene):
+		return false
+	MedalShopModule.getInstance().sendMedalShopInfoRequest(MedalShopData.FROM_FREEMODE)
+	MedalShopQuickBuyPopup.showPopup(scene)
+	return true
+
+
+## GameUtils.goToLobbyAndDoCallback: in the lobby now, else ask to leave the room, then the callback 1.2 s after the lobby
+static func goToLobbyAndDoCallback(callback: Callable) -> void:
+	if ScreenMgr.getCurScreenId() == ScreenMgr.SCREEN_ID.LOBBY:
+		callback.call()
+		return
+	_popupAskLeaveRoomToDoQuest(func():
+		RoomModule.getInstance().sendIngameLeaveZone(true)
+		ScreenMgr.viewScreenById(ScreenMgr.SCREEN_ID.LOBBY, func():
+			(Engine.get_main_loop() as SceneTree).create_timer(1.2).timeout.connect(callback)))
+
+
+## GameUtils._popupAskLeaveRoomToDoQuest
+static func _popupAskLeaveRoomToDoQuest(yesCallback: Callable) -> void:
+	PopupManager.showPopupConfirm("PopupLeaveRoom", Localization.text("txt_leave_room_to_do_quest"),
+		Emoticon.random(Emoticon.GROUP_POSITIVE), yesCallback)
 
 
 ## RoomModule.checkAndJoinRoom(fishType): the map that has the fish (or the active one) when it can be joined now,

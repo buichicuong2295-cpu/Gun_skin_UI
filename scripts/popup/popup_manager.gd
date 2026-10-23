@@ -149,6 +149,27 @@ static func popupInform(message: String, emo: String = "") -> PopupInformWithEmo
 	return inform(message, emo)
 
 
+## showPopupDisconnected: "lost connection" + "reconnect" (no close button), once; the reconnect logs in again
+## with the same session (Net.reconnect)
+static func showPopupDisconnected() -> PopupInformWithEmo:
+	var parent := getParentForPopup()
+	if parent == null:
+		var tree := Engine.get_main_loop() as SceneTree
+		parent = tree.root if tree else null  # between two screens: on top of everything
+	if parent == null or parent.get_node_or_null("POPUP_DISCONNECTED") != null:
+		return null
+	SystemManager.hideProcessing()
+	var popup := PopupInformWithEmo.new()
+	_add(parent, popup, "POPUP_DISCONNECTED")
+	popup.setBtnCloseVisible(false)
+	popup.setEmo("emo_10.png")
+	popup.setMessage(Localization.text("TXT_DISCONNECTED"))
+	popup.setButtonText(Localization.text("reconnect_text"))
+	popup.setOkFunc(func(): Net.reconnect())
+	popup.runActionAppear()
+	return popup
+
+
 ## popupLoginFailed(strError, callback): "try again", the callback when the popup hides
 static func popupLoginFailed(strError: String, callback: Callable = Callable()) -> PopupInformWithEmo:
 	var popup := inform(Localization.text("TXT_LOGIN_FAILED") + "\n" + strError, "emo_2.png")  # JS popupInform always shows emo_2

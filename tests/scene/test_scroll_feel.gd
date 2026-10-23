@@ -154,6 +154,26 @@ func run() -> int:
 		_check("%s: a tap on a button clicks it once (presses %d, offset %.0f)" % [tag, _presses, _list._scroll_offset],
 			_presses == 1 and absf(_list._scroll_offset) < 5)
 		await _settle()
+		# 6. a PASS button (shop packs: the press reaches the list too, which drags it directly): no click after a drag
+		for row in _list.get_items():
+			for c in row.get_children():
+				if c is Button:
+					c.mouse_filter = Control.MOUSE_FILTER_PASS
+		_list.scroll_to(0, 0)
+		_presses = 0
+		await _drag(onButton, -300, 15, useTouch)
+		_check("%s: a drag from a PASS button scrolls (offset %.0f)" % [tag, _list._scroll_offset], _list._scroll_offset > 250)
+		_check("%s: ... and doesn't click it (presses %d)" % [tag, _presses], _presses == 0)
+		_list.scroll_to(0, 0)
+		_presses = 0
+		await _drag(onButton, -3, 1, useTouch)
+		await _frames(5)
+		_check("%s: a tap on a PASS button still clicks it (presses %d)" % [tag, _presses], _presses == 1)
+		for row in _list.get_items():
+			for c in row.get_children():
+				if c is Button:
+					c.mouse_filter = Control.MOUSE_FILTER_STOP
+		await _settle()
 		# 5. a popup over the list (its own button under the finger): the list stays
 		var popup := Control.new()
 		popup.position = Vector2(100, 300)

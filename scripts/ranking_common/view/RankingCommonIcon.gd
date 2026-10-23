@@ -169,6 +169,9 @@ func _syncLayoutVisible(v: bool) -> void:
 	visible = v
 	custom_minimum_size = ICON_SIZE if v else Vector2.ZERO
 	size = ICON_SIZE if v else Vector2.ZERO
+	# the anchor point in the middle (Cocos node anchor 0.5): GameUtils.getWorldPosition / collectItem fly the exp /
+	# ranking points to it, they went to the icon's top-left corner
+	pivot_offset = size * 0.5
 
 
 func _syncRank(data) -> void:

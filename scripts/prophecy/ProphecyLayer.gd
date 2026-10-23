@@ -310,6 +310,9 @@ func setData(data: ProphecyData) -> void:
 	_milestoneWidget.setData(data.getCurrentAccumulate(), data.getMilestones())
 	if data.getVariant() == 2:
 		onChangeBuff(data.getCurrentBuffSelected())
+	# the pay node was built in _ready (add_child) before the data: its tokens / currency selector again, with it
+	if _nodePay:
+		updateBonusToken()
 
 
 func resetUI() -> void:
@@ -808,6 +811,8 @@ func updateBonusToken() -> void:
 
 ## the roll currency the pack's gold / gems are worth (min pack of the channel for the price), as the selector icon
 func addCurrencyIcon() -> void:
+	if _data == null:  # _ready (initUI -> pay node) runs before setData
+		return
 	var realPrice := _nodePay.getPrice()
 	var shopInfo := _manager.getShopData()
 	var shopChannel := shopInfo.getChannelInfo(_nodePay.getChannel()) if shopInfo else null

@@ -74,9 +74,12 @@ func _ready() -> void:
 	CdnUpdate.run(func(): ScreenMgr.viewScreenById(ScreenMgr.SCREEN_ID.LOGIN))
 
 
-## lost connection after login: back to the login screen (full reconnect flow comes with NetworkConnector port)
+## lost connection: Net shows the reconnect popup on the current screen (NetworkConnector.onDisconnected)
 func _onDisconnected() -> void:
-	if ScreenMgr.getCurScreenId() != ScreenMgr.SCREEN_ID.LOGIN:
-		SystemManager.hideProcessing()
-		ScreenMgr.viewScreenById(ScreenMgr.SCREEN_ID.LOGIN, func():
-			PopupManager.inform(Localization.text("TXT_DISCONNECTED"), Emoticon.random(Emoticon.GROUP_NEGATIVE)))
+	SystemManager.hideProcessing()
+
+
+## the app came back from the background: a disconnect now reconnects without the popup (NetworkConnector)
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_RESUMED:
+		Net.setTimeEventShow()

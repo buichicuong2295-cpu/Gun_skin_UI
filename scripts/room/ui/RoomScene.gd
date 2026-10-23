@@ -381,6 +381,9 @@ func _initLayers() -> void:
 	# reward / exp labels: RoomUtil.getLocalZOrderByFishType(FISH_COC) - 1, above the fish, under the seats
 	_effectLayer = Node2D.new()
 	_effectLayer.name = "effectLayer"
+	# nets (NetUtil: imageInGame z 50, as the bullets) over every fish, also the one on target (z 2, zOrderFishOnTarget
+	# 49): at z 0 the net of the fish I shot was drawn under it
+	_effectLayer.z_index = Z_GAME_BULLETS
 	imageInGame.add_child(_effectLayer)
 
 

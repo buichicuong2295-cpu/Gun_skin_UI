@@ -85,6 +85,10 @@ static func loadTexture(node: Control, file_name: String, _tex_type: int = 0) ->
 		(node as NinePatchRect).texture = tex
 	elif node is TextureButton:
 		(node as TextureButton).texture_normal = tex
+	# a Cocos "Empty" image (no file in the layout: the converter hides it with self_modulate.a = 0) draws once it
+	# has a texture (the streak quest icon stayed invisible)
+	if node.self_modulate.a == 0.0 and str(node.get_meta(&"user_data", "")).contains("Empty"):
+		node.self_modulate.a = 1.0
 
 
 ## node.y (Cocos, y up, anchor point) for nodes converted with equal top/bottom anchors

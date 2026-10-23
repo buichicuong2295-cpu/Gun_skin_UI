@@ -180,7 +180,8 @@ static func initPressableWidget(widget: Control, onPressed: Callable, useSound: 
 				Sound.playSoundEffect(SoundEffects.button_click)
 		else:
 			widget.scale = base
-			if Rect2(Vector2.ZERO, widget.size).has_point(e.position):
+			# in a list that was dragged since the press: no tap (ccui.ScrollView cancels its children's touch)
+			if Rect2(Vector2.ZERO, widget.size).has_point(e.position) and not ScrollList.dragCancels(widget):
 				onPressed.call())
 
 

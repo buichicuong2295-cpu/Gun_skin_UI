@@ -34,6 +34,17 @@ func _waitFor(cond: Callable, timeout: float) -> bool:
 	return cond.call()
 
 
+## the files / spines of a group not in the cache (printed when a "cached" check fails)
+func _cachedCheck(label: String, info: ResourceInfo) -> void:
+	var mgr := ResourceManager.getInstance()
+	var ok := mgr.isLoaded(info)
+	_check(label, ok)
+	if not ok:
+		var files := Array(info.getFiles()).filter(func(p): return not mgr.isCached(p))
+		var spines := Array(info.getSpines()).filter(func(a): return not mgr._spineKeys.has(a))
+		print("  missing %d files %s, %d spines %s" % [files.size(), files.slice(0, 8), spines.size(), spines.slice(0, 8)])
+
+
 func _frames(n: int) -> void:
 	for i in n:
 		await get_tree().process_frame
@@ -131,7 +142,7 @@ func run() -> int:
 	var t0 := Time.get_ticks_msec()
 	var shown := await _switch(S.LOBBY, func(n): return n is LobbyLayer, "LOBBY", "3_lobby_loading")
 	_check("LOBBY behind the loading screen", shown)
-	_check("LOBBY group cached", mgr.isLoaded(lobby))
+	_cachedCheck("LOBBY group cached", lobby)
 	print("lobby in %d ms" % (Time.get_ticks_msec() - t0))
 	await get_tree().create_timer(0.5).timeout
 	await _shot("4_lobby")
@@ -140,7 +151,7 @@ func run() -> int:
 	t0 = Time.get_ticks_msec()
 	shown = await _switch(S.ROOM_NORMAL, func(n): return n is RoomScene, "ROOM_NORMAL", "5_room_loading")
 	_check("ROOM_NORMAL behind the loading screen", shown)
-	_check("ROOM_NORMAL group cached (sheets + spines)", mgr.isLoaded(room))
+	_cachedCheck("ROOM_NORMAL group cached (sheets + spines)", room)
 	print("room in %d ms" % (Time.get_ticks_msec() - t0))
 	var spine: String = room.getSpines()[0]
 	_check("room spine data shared with SpineUtils", SpineUtils._dataCache.has(spine + "|" + ResourceManager.spineSkeletonOf(spine)))
@@ -162,7 +173,7 @@ func run() -> int:
 	var bc := mgr.getResourcesForScene(S.BAUCUA)
 	shown = await _switch(S.BAUCUA, func(n): return n is Control and n.name == "BauCuaStub", "BAUCUA", "7_minigame_loading")
 	_check("BAUCUA behind the loading screen", shown)
-	_check("BAUCUA group cached", mgr.isLoaded(bc))
+	_cachedCheck("BAUCUA group cached", bc)
 	_check("room group left the cache (not current / next)", not mgr.isLoaded(room))
 	_check("first load still cached", mgr.isLoaded(login))
 	shown = await _switch(S.LOBBY, func(n): return n is LobbyLayer, "LOBBY from BAUCUA")

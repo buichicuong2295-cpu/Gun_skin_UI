@@ -423,7 +423,9 @@ func _loadAtlas(atlas: String) -> void:
 		_failed[atlas] = true
 
 
-## sum of the files' progress (0..files.size()); ended files are taken into the cache
+## sum of the files' progress (0..files.size()); ended files are taken into the cache. A file still loading counts
+## below 1: its progress is already 1.0 while the loader ends it (busy CPU: for frames), and the loading screen
+## ends at files.size() = every file cached
 func poll(files: PackedStringArray) -> float:
 	_pump()
 	var done := 0.0
@@ -432,7 +434,7 @@ func poll(files: PackedStringArray) -> float:
 		if isCached(p):
 			done += 1.0
 		elif _requested.has(p) and ResourceLoader.load_threaded_get_status(p, progress) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
-			done += float(progress[0]) if not progress.is_empty() else 0.0
+			done += minf(float(progress[0]), 0.99) if not progress.is_empty() else 0.0
 		elif not _requested.has(p) and not _queued.has(p) and not _atlasWaiting.has(p):
 			request(PackedStringArray([p]), true)
 	return done

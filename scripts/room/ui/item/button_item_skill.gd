@@ -356,7 +356,7 @@ func useItem(isActiveFromAuto: bool) -> void:
 				var s := Localization.text("notice_summon_boss_limit_using").replace("@num@", str(EffectSummonBoss.getLimitPerWave())) 					.replace("@fishName@", Event16Manager.getInstance().getConfig().getFishName())
 				room.toastNotifyMess(s, Vector2(RoomUtil.WIN_SIZE.x * 0.5, RoomUtil.WIN_SIZE.y * 0.87), 1.0)
 		ID.AUTO_SHOOT:
-			PopupManager.showPopupUnavailable()
+			pass  # the JS opened AutoShootPopup (the shop's auto shoot packs): dropped, not ported
 
 
 func sendUseItem(source: int, isActiveFromAuto: bool) -> void:

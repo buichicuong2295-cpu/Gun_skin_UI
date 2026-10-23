@@ -180,6 +180,7 @@ const LbyScene := "res://scenes/content/lobby/LobbyScene.tscn"
 const fm_item_collecter := "res://scenes/content/freemode/ItemCollecter.tscn"
 const DragonGachaCCS := "res://scenes/content/freemode/effect/DragonGacha.tscn"
 const DragonGachaChooseCCS := "res://scenes/content/freemode/effect/Effect_Choose.tscn"
+const dragon_gacha_aura_plist := "res://assets/common/content/freemode/effect/effectChoose.plist"  # DragonGacha _aura / _auraMove
 const DragonEarthSmallCCS := "res://scenes/content/freemode/dragonBoard/EarthSmallBoard.tscn"
 const DragonEarthMediumCCS := "res://scenes/content/freemode/dragonBoard/EarthMediumBoard.tscn"
 const DragonEarthBigCCS := "res://scenes/content/freemode/dragonBoard/EarthBigBoard.tscn"

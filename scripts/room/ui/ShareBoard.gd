@@ -76,6 +76,10 @@ static func createDragon5(boardType: int) -> ShareBoard:
 	b._board = b._roles.get("_imgPopup")
 	if b._board:
 		b._board.pivot_offset = b._board.size * 0.5
+	# _layoutForAvatar.setLocalZOrder(-1): the glow + avatar under the frame
+	var forAvatar := root.find_child("_layoutForAvatar", true, false) as CanvasItem
+	if forAvatar:
+		forAvatar.show_behind_parent = true
 	if b._roles.has("_nodeShare"):
 		b._roles["_nodeShare"].visible = false
 	b._lifeTime = 7.0

@@ -3,17 +3,22 @@
 ## (METAL..EARTH, dragon palace). The asia dragon spine (element skin) plays "start2", then an aura jumps between the
 ## 5 multipliers (2 slots a step, every 0.19 s, 10..15 steps ending on the drawn one), the last one pops (x2.25),
 ## then the callback (my gold) and the dragon board.
-## The moving aura trails a cc.ParticleSun (default sun colours, like the JS).
+## The moving aura trails a cc.ParticleSun in the element's colours (particleColorStart / End, 0..255).
 class_name DragonGachaLayer
 extends BaseNode
 
 const FAST := 0.19
 const CONFIG := {
-	65: {"aura_bg": "Metal_Aura.png", "aura_choose_bg": "Meta_Aura_Choose.png", "light1": "#D9D9D9", "light2": "#CBCBCB", "label": "#372E25", "skin": "metal"},
-	66: {"aura_bg": "Leaf_Aura.png", "aura_choose_bg": "Leaf_Aura_Choose.png", "light1": "#6AFFA2", "light2": "#69E51D", "label": "#004600", "skin": "leaf"},
-	67: {"aura_bg": "Water_Aura.png", "aura_choose_bg": "Water_Aura_Choose.png", "light1": "#2A8FFF", "light2": "#1DCEE5", "label": "#084159", "skin": "water"},
-	68: {"aura_bg": "Fire_Aura.png", "aura_choose_bg": "Fire_Aura_Choose.png", "light1": "#FFD66A", "light2": "#FF2A00", "label": "#651300", "skin": "fire"},
-	69: {"aura_bg": "Earth_Aura.png", "aura_choose_bg": "Earth_Aura_Choose.png", "light1": "#FFFF6A", "light2": "#FFFF00", "label": "#4D2C07", "skin": "earth"},
+	65: {"aura_bg": "Metal_Aura.png", "aura_choose_bg": "Meta_Aura_Choose.png", "light1": "#D9D9D9", "light2": "#CBCBCB", "label": "#372E25", "skin": "metal",
+		"p_start": Color(180, 180, 180, 15), "p_end": Color(255, 180, 0, 50)},
+	66: {"aura_bg": "Leaf_Aura.png", "aura_choose_bg": "Leaf_Aura_Choose.png", "light1": "#6AFFA2", "light2": "#69E51D", "label": "#004600", "skin": "leaf",
+		"p_start": Color(255, 180, 0, 100), "p_end": Color(180, 180, 180, 15)},
+	67: {"aura_bg": "Water_Aura.png", "aura_choose_bg": "Water_Aura_Choose.png", "light1": "#2A8FFF", "light2": "#1DCEE5", "label": "#084159", "skin": "water",
+		"p_start": Color(255, 180, 0, 100), "p_end": Color(180, 180, 180, 15)},
+	68: {"aura_bg": "Fire_Aura.png", "aura_choose_bg": "Fire_Aura_Choose.png", "light1": "#FFD66A", "light2": "#FF2A00", "label": "#651300", "skin": "fire",
+		"p_start": Color(255, 180, 0, 100), "p_end": Color(180, 180, 180, 15)},
+	69: {"aura_bg": "Earth_Aura.png", "aura_choose_bg": "Earth_Aura_Choose.png", "light1": "#FFFF6A", "light2": "#FFFF00", "label": "#4D2C07", "skin": "earth",
+		"p_start": Color(255, 180, 0, 100), "p_end": Color(180, 180, 180, 15)},
 }
 
 var _frame1: Sprite2D
@@ -33,6 +38,7 @@ var _curIndex := 0
 var _stepTimer := -1.0
 var _callback := Callable()
 var _bgr: ColorRect
+var _particle: CCParticleSystem
 
 
 static func isDragonGacha(fishType: int) -> bool:
@@ -56,6 +62,16 @@ func _init() -> void:
 	_auraMove = ui("_auraMove")
 	CCZOrder.setLocalZOrder(_aura, 1)
 	CCZOrder.setLocalZOrder(_auraMove, 1)
+	# _aura / _auraMove are ccs ParticleObjectData (effectChoose.plist, blend 775/1 ~ additive) at their node point
+	for a in [_aura, _auraMove]:
+		var p := CCParticleSystem.create(Res.dragon_gacha_aura_plist)
+		p.name = "aura"
+		a.add_child(p)
+		p.position = Vector2.ZERO
+	# _frame2 BlendFunc 770/1
+	var add := CanvasItemMaterial.new()
+	add.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	_frame2.material = add
 	# cc.ParticleSun at the moving aura's (0, 0): life 0.2 +- 0.15, speed 20 +- 5, size 150, fire.png
 	var sun := CCParticleSystem.createSun()
 	sun.name = "particle"
@@ -65,6 +81,7 @@ func _init() -> void:
 	sun.speedVar = 5
 	sun.startSize = 150
 	_auraMove.add_child(sun)
+	_particle = sun
 	sun.position = Vector2(0, _auraMove.size.y)  # Cocos (0, 0) = the bottom-left
 	for i in 5:
 		var t: Label = ui("_txtX%d" % i)
@@ -126,6 +143,8 @@ func setFishType(fishType: int) -> void:
 	var cfg: Dictionary = CONFIG.get(fishType, {})
 	if cfg.is_empty():
 		return
+	_particle.startColor = cfg["p_start"]
+	_particle.endColor = cfg["p_end"]
 	for f in [_frame1, _frame2]:
 		var tex := ResMgr.getFrame(cfg["aura_bg"])
 		if tex:
@@ -152,6 +171,7 @@ func showGacha(multiples: Array, multipleResult: int, boardType: int, fishType: 
 	var m := multiples.duplicate()
 	setMultiples(m)
 	_steps = [m.find(multipleResult)]
+	_aura.position = _center(_txtX[0])  # _initPosAura = _txtX0.getPosition()
 	_auraMove.position = _aura.position
 	_auraMove.visible = false
 	playAction("default")

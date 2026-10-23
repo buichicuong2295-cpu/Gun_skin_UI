@@ -119,10 +119,12 @@ func _initActionButtons() -> void:
 	if hasUi("_btnPay"):
 		(ui("_btnPay") as BaseButton).pressed.connect(func():
 			hide_popup()
-			PopupManager.showPopupUnavailable())  # ShopModule.openShop(SHOP_GOLD)
+			ShopModule.getInstance().openShop(ShopConstant.SHOP_TYPE.SHOP_GOLD))
 		var t: Label = ui("_txtPay")
 		t.text = Localization.text("TXT_BUY_ITEM").replace("{ITEM_NAME}", "\n" + cfg.getEventTokenName())
-		TextUtils.fitTextWidth(t, (ui("_btnPay") as Control).size.x - 10)
+		# meow.cc.adjustFontSize(_txtPay, _btnPay, 5): the two lines fit the button's width and height
+		var btnPay: Control = ui("_btnPay")
+		TextUtils.adjustFontSizeWithArea(t, btnPay.size * btnPay.scale - Vector2(10, 10))
 	if hasUi("_btnPlayNow"):
 		(ui("_btnPlayNow") as BaseButton).pressed.connect(func():
 			if not RoomModule.getInstance().checkGoToFreemode():

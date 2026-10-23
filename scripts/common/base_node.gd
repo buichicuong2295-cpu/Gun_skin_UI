@@ -224,6 +224,7 @@ static func fixTrimmedNinePatch(np: NinePatchRect) -> void:
 	var bm := float(np.patch_margin_bottom)
 	var child := NinePatchRect.new()
 	child.name = "_untrimmed"
+	child.set_meta(&"source", at)  # the frame it shows (Event16Manager.retheme)
 	child.texture = plain
 	child.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	child.self_modulate = np.self_modulate

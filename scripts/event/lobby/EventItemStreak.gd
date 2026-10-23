@@ -18,8 +18,7 @@ func _init() -> void:
 func adjust() -> void:
 	_setBtnScale(0.825)
 	_place(_reddot, 80, 72)
-	move_child(_reddot, -1)  # setLocalZOrder(1)
-	refreshSpine()
+	refreshSpine()  # the red dot goes over the spine there (setLocalZOrder(1))
 	_btn.modulate.a = 0  # setOpacity(0)
 
 
@@ -34,6 +33,8 @@ func refreshSpine() -> void:
 	_spine.name = "_spine"
 	add_child(_spine)
 	_spine.position = Vector2(size.x * 0.5, size.y * (1 - 0.3))  # setPositionByPercent(0.5, 0.3)
+	if is_instance_valid(_reddot):
+		move_child(_reddot, -1)  # the red dot (local z 1) stays over the spine (z 0)
 
 
 func _getStreakAtlas() -> String:

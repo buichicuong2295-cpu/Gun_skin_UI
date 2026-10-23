@@ -147,8 +147,17 @@ func _setPaperHeight(h: float) -> void:
 		pnl.set_meta(&"_pinned", true)
 		for c in pnl.get_children():
 			if c is Control:
-				(c as Control).set_anchor(SIDE_TOP, 1.0, false, false)
-				(c as Control).set_anchor(SIDE_BOTTOM, 1.0, false, false)
+				# both vertical anchors at the bottom, same rect (set_anchor one side at a time kept a centred
+				# top anchor and stretched _imgPaper to 1388 px: the map sat 450 px low after the unroll)
+				var ctl := c as Control
+				# from the anchors + offsets (this runs in _init, out of the tree: position is not laid out yet)
+				var ph := pnl.size.y
+				var top := ctl.anchor_top * ph + ctl.offset_top - ph
+				var height := (ctl.anchor_bottom - ctl.anchor_top) * ph + ctl.offset_bottom - ctl.offset_top
+				ctl.anchor_top = 1.0
+				ctl.anchor_bottom = 1.0
+				ctl.offset_top = top
+				ctl.offset_bottom = top + height
 	UIUtils.setCocosHeight(pnl, h)
 
 

@@ -101,7 +101,10 @@ static func getCocosY(node: Control) -> float:
 ## node.height = h: the anchor point (pivot) stays where it is, like Cocos setContentSize
 static func setCocosHeight(node: Control, h: float) -> void:
 	var old_h := node.size.y
-	var py := node.pivot_offset.y / old_h if old_h > 0 else 0.0
+	# the anchor ratio is kept in a meta: from a zero height (an unroll animation starting at 0) pivot / size gives
+	# nothing and the node grew from its top instead of its anchor (map saga paper)
+	var py: float = node.pivot_offset.y / old_h if old_h > 0 else float(node.get_meta(&"_anchorRatioY", 0.0))
+	node.set_meta(&"_anchorRatioY", py)
 	var anchor_y := node.position.y + node.pivot_offset.y
 	node.size.y = h
 	node.pivot_offset.y = py * h
@@ -111,7 +114,8 @@ static func setCocosHeight(node: Control, h: float) -> void:
 ## node.width = w (anchor point kept)
 static func setCocosWidth(node: Control, w: float) -> void:
 	var old_w := node.size.x
-	var px := node.pivot_offset.x / old_w if old_w > 0 else 0.0
+	var px: float = node.pivot_offset.x / old_w if old_w > 0 else float(node.get_meta(&"_anchorRatioX", 0.0))
+	node.set_meta(&"_anchorRatioX", px)
 	var anchor_x := node.position.x + node.pivot_offset.x
 	node.size.x = w
 	node.pivot_offset.x = px * w

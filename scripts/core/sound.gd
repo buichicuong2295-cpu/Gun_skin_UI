@@ -43,6 +43,8 @@ func _ready() -> void:
 	for i in SFX_POOL:
 		var p := AudioStreamPlayer.new()
 		add_child(p)
+		# a finished effect lets its stream go (ResourceManager.releaseStaticCaches can free the previous screen's sounds)
+		p.finished.connect(func(): p.stream = null)
 		_sfxPlayers.append(p)
 	loadSetting()
 
@@ -70,6 +72,7 @@ func stopEffect(id: int) -> void:
 func stopAllEffects() -> void:
 	for p in _sfxPlayers:
 		p.stop()
+		p.stream = null
 
 
 ## Sound.playMusic: remembers the previous track for playLastMusic

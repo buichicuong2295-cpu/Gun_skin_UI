@@ -257,7 +257,28 @@ func _fitScrollHeight() -> void:
 	_scrollView.anchor_top = _scrollView.anchor_bottom
 	_scrollView.position = r.position
 	_scrollView.size = r.size
+	# _imgBgrTop is placed in the full screen layer, the list in the 1000 px popup: on a screen taller than the
+	# layout's the list reaches up over the final milestone (Event30 at 1136: 119 px over it). Its top stays under it.
+	var finalBottom := _finalBottom()
+	if finalBottom > 0:
+		var listTop := _scrollView.get_global_rect().end.y - height * _scrollView.get_global_transform().get_scale().y
+		if listTop < finalBottom:
+			height -= (finalBottom - listTop) / _scrollView.get_global_transform().get_scale().y
 	UIUtils.setCocosHeight(_scrollView, height)
+
+
+## the bottom (global) of the final milestone's art: its visible textures / panels
+func _finalBottom() -> float:
+	if not is_instance_valid(_finalMilestone):
+		return 0.0
+	var bottom := 0.0
+	var arts := _finalMilestone.find_children("*", "TextureRect", true, false)
+	arts += _finalMilestone.find_children("*", "NinePatchRect", true, false)
+	for c in arts:
+		var ctl := c as Control
+		if ctl.is_visible_in_tree() and ctl.size.y > 0:
+			bottom = maxf(bottom, ctl.get_global_rect().end.y)
+	return bottom
 
 
 func showItemHintAtNode(itemId: int, node: CanvasItem, offsetY: float = 50) -> void:

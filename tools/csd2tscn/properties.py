@@ -176,7 +176,9 @@ def scale9_margins(node: CSDNode, tex_size: tuple[int, int] | None = None) -> di
     right = int(float(props.get("RightEage", 0)))
     top = int(float(props.get("TopEage", 0)))
     bottom = int(float(props.get("BottomEage", 0)))
-    if not any(k in props for k in eages) and "Scale9OriginX" in props and tex_size:
+    # an origin of 0 is left out of the JSON (black_friday Event16Layer _imgBg: only Scale9OriginY / Width / Height)
+    scale9_keys = ("Scale9OriginX", "Scale9OriginY", "Scale9Width", "Scale9Height")
+    if not any(k in props for k in eages) and any(k in props for k in scale9_keys) and tex_size:
         ox, oy = float(props.get("Scale9OriginX", 0)), float(props.get("Scale9OriginY", 0))
         sw, sh = float(props.get("Scale9Width", 0)), float(props.get("Scale9Height", 0))
         left, top = int(ox), int(oy)
@@ -197,6 +199,10 @@ def clamp_nine_patch_margins(margins: dict[str, int], width: float, height: floa
         total = a + b
         if total <= max_size or total == 0:
             return a, b
+        # Cocos scales both caps down to fit (Scale9Sprite xScale / yScale < 1): the frame drawn whole, squeezed. Godot
+        # keeps margins 1:1, so clamped caps dropped the middle of the frame (GuiChat tab buttons): no slicing instead.
+        if max_size > 0:
+            return 0, 0
         ratio = max_size / total
         a_new = int(round(a * ratio))
         b_new = int(round(max_size - a_new))

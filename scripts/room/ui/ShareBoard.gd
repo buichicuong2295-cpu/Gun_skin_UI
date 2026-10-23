@@ -133,8 +133,10 @@ func _buildNode(n: Dictionary, parent: Control, parent_h: float) -> Control:
 	if n.get("role", "") != "":
 		_roles[n["role"]] = c
 		c.name = n["role"]
-	# the json children are in the Cocos arrival order with their local z (glow -3, avatar -1, title 2...)
+	# the json children are in the Cocos arrival order with their local z (glow -3, avatar -1, title 2...); a child of
+	# negative z draws before its parent's own image in Cocos (the glow / avatar under the board frame)
 	CCZOrder.addChild(parent, c, int(n.get("z", 0)))
+	c.show_behind_parent = int(n.get("z", 0)) < 0
 	if kind == "avatar":
 		# new Avatar("", getAvatarType()) + setBorderVisible + adaptWithSize(w, h), centred on the node
 		c.size = Vector2.ZERO
@@ -207,6 +209,20 @@ func setUserName(user_name: String) -> void:
 		t.text = user_name  # a layout label keeps its box
 	elif t:
 		_setLabelText(t, user_name)
+		if boardClass == "FestivalFishBoard":
+			_fitTextBackground(t, 20)
+
+
+## FestivalFishBoard: the name / reward "background" (frame_time.png, z -1) = text width + pad (at least 50), centred
+## on the text (UIUtils.alignCenter)
+static func _fitTextBackground(t: Control, pad: float, w: float = -1.0) -> void:
+	for ch in t.get_children():
+		if ch is TextureRect and CCZOrder.getLocalZOrder(ch) < 0:
+			var bg := ch as TextureRect
+			bg.size.x = maxf((t.size.x if w < 0 else w) + pad, 50)
+			bg.position = (t.size - bg.size) * 0.5
+			bg.pivot_offset = bg.size * 0.5
+			return
 
 
 ## setMemberShipLevel(level): the Than Long / Con Bang name style (MemberShipNameEffect, as the broadcast bar and the
@@ -225,13 +241,7 @@ func setMemberShipLevel(level) -> Label:
 		_setLabelText(t, t.text)
 	var label := MemberShipNameEffect.applyToText(t, level)
 	if boardClass == "FestivalFishBoard":
-		for ch in t.get_children():
-			if ch is TextureRect:  # "background" (z -1): width = text width + 20 (at least 50), centred on the name
-				var bg := ch as TextureRect
-				bg.size.x = maxf(t.size.x + 20, 50)
-				bg.position = (t.size - bg.size) * 0.5
-				bg.pivot_offset = bg.size * 0.5
-				break
+		_fitTextBackground(t, 20)
 	return label
 
 
@@ -277,6 +287,8 @@ func setReward(reward: float) -> void:
 	text.position = Vector2(textX, 0) - text.size * 0.5
 	if icon:
 		icon.position = Vector2(textX + text.size.x * 0.5 + TextWithIcon.DEFAULT_DX + iconW * 0.5, 0) - icon.pivot_offset
+	if boardClass == "FestivalFishBoard":  # the background = text + icon width + 10, on the node (size 0: its centre)
+		_fitTextBackground(node, 10, text.size.x + dwidth)
 
 
 func setAvatar(url: String) -> void:
@@ -451,6 +463,18 @@ func _adjustFestival() -> void:
 	var cfg := mgr.getConfig()
 	var T := Event16Constants.THEME
 	var theme := mgr.getTheme()
+	# _boardFileName: room_catch_tiencalehoi.png of the theme sheet (its own size, centred where the captured one was)
+	var tex := mgr.getFrame("room_catch_tiencalehoi.png")
+	if tex and _board is TextureRect:
+		var center := _board.position + _board.pivot_offset
+		(_board as TextureRect).texture = tex
+		var old := _board.size
+		_board.size = tex.get_size()
+		_board.pivot_offset = _board.size * 0.5
+		_board.position = center - _board.pivot_offset
+		var glow: Control = _roles.get("glow")
+		if glow:
+			glow.position += (_board.size - old) * 0.5
 	var b := _board.size
 	var title: TextureRect = _roles.get("_title")
 	if title:

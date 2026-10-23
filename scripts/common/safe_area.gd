@@ -1,27 +1,18 @@
 class_name SafeArea
 extends RefCounted
-## SafeArea — the screen insets of the notch / Dynamic Island (top) and the home indicator (bottom), in canvas units
-## (the 640-wide design space), and the shift of the HUD groups that hug a screen edge out of them. Backgrounds keep
-## filling the whole screen; only the edge HUD (lobby top bar / bottom menu, room HUD...) moves.
-## The JS client has no safe-area handling (Cocos draws under the notch); on iPhones the lobby currencies and the
-## bottom menu were under the notch / home indicator.
-## Local test without a phone: env SAFE_AREA="<top>,<bottom>" (canvas px; an iPhone 14: 47 + 34 pt at 390 pt wide = about 77,56; Dynamic Island 59 pt = 97),
-## e.g. RUNNER_WINDOW=450x975 SAFE_AREA=77,56 godot --path . res://tests/runner.tscn -- res://tests/scene/visual_safe_area.gd <dir>
+## SafeArea — iPhone notch / Dynamic Island and home indicator, as the JS client shows them: the whole game is drawn in
+## the safe area and the notch / home bar are black bands (letterbox). The root window keeps its stretch (canvas_items,
+## 640 wide) with the aspect of the safe area and KEEP: Godot centres the game and fills the rest in black, a band of
+## (top + bottom) / 2 at each end, more than the notch / island itself (the safe inset also covers the status bar).
+## Every screen / popup is covered at once (nothing to move per layout).
+## Local test without a phone: env SAFE_AREA="<top>,<bottom>" in window pixels, e.g. an iPhone 15 Pro (59 + 34 pt,
+## 393 pt wide) in a 450x975 window: SAFE_AREA=68,39 godot --path . --resolution 450x975
 
-const META := &"_safeAreaShift"
-
-static var _forced := Vector2(-1, -1)
+const DESIGN_WIDTH := 640
 
 
-## tests: force the insets (top, bottom) in canvas px; Vector2(-1, -1) = back to the device / env value
-static func force(insets: Vector2) -> void:
-	_forced = insets
-
-
-## Vector2(top, bottom) in canvas px (0, 0 on a screen without notch / desktop)
-static func insets() -> Vector2:
-	if _forced.x >= 0:
-		return _forced
+## (top, bottom) insets in window pixels: env SAFE_AREA, else the device's safe area (0, 0 on desktop)
+static func windowInsets() -> Vector2:
 	var env := OS.get_environment("SAFE_AREA")
 	if env != "":
 		var p := env.split(",")
@@ -35,34 +26,24 @@ static func insets() -> Vector2:
 	var screen := DisplayServer.screen_get_size()
 	if safe.size.y <= 0 or screen.y <= 0:
 		return Vector2.ZERO
-	# screen pixels -> window pixels -> canvas units (stretch canvas_items: the root's final transform scales the canvas)
+	var toWin := float(tree.root.size.y) / float(screen.y) if tree.root.size.y > 0 else 1.0
+	return Vector2(maxf(safe.position.y * toWin, 0.0), maxf((screen.y - safe.end.y) * toWin, 0.0))
+
+
+## main._ready: the game in the safe area, black bands over the notch / home indicator (no-op without insets)
+static func applyLetterbox() -> void:
+	var tree := Engine.get_main_loop() as SceneTree
+	if tree == null or tree.root == null:
+		return
+	var ins := windowInsets()
+	if ins.x <= 0.0 and ins.y <= 0.0:
+		return
 	var win := Vector2(tree.root.size)
-	var toWin := win.y / float(screen.y) if win.y > 0 else 1.0
-	var scale: float = absf(tree.root.get_final_transform().get_scale().y)
-	if scale <= 0.0:
-		scale = 1.0
-	var top := float(safe.position.y) * toWin / scale
-	var bottom := float(screen.y - safe.end.y) * toWin / scale
-	return Vector2(maxf(top, 0.0), maxf(bottom, 0.0))
-
-
-## moves a top-edge HUD group down by the top inset (offsets: the anchors stay); idempotent
-static func applyTop(node: Control) -> void:
-	_shift(node, insets().x)
-
-
-## moves a bottom-edge HUD group up by the bottom inset; idempotent
-static func applyBottom(node: Control) -> void:
-	_shift(node, -insets().y)
-
-
-static func _shift(node: Control, dy: float) -> void:
-	if node == null:
+	var safeH := win.y - ins.x - ins.y
+	if win.x <= 0.0 or safeH <= 0.0:
 		return
-	var done: float = node.get_meta(META, 0.0)
-	var d := dy - done
-	if is_zero_approx(d):
-		return
-	node.offset_top += d
-	node.offset_bottom += d
-	node.set_meta(META, dy)
+	var root := tree.root
+	root.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_KEEP
+	root.content_scale_size = Vector2i(DESIGN_WIDTH, roundi(DESIGN_WIDTH * safeH / win.x))
+	print("[SafeArea] insets top %.0f bottom %.0f px: game %s in the safe area, black bands" % [ins.x, ins.y,
+		root.content_scale_size])

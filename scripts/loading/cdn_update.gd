@@ -35,7 +35,9 @@ static func getContentVersion() -> String:
 ## the update, then done() (nothing to apply / skipped); after a patch the engine restarts instead
 static func run(done: Callable) -> void:
 	if not isSupported():
-		done.call()
+		# deferred: run() is called from main._ready, while the tree is still adding the main scene; changing the scene
+		# there fails ("Parent node is busy adding/removing children") and the game closed on desktop
+		done.call_deferred()
 		return
 	var scene := LoaderScene.new()
 	scene.cdnMode = true

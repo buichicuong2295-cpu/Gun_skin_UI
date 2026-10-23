@@ -8,6 +8,8 @@ const ROOM_SCREENS := [ScreenMgr.SCREEN_ID.ROOM_NORMAL, ScreenMgr.SCREEN_ID.ROOM
 
 
 func _ready() -> void:
+	# iPhone notch / home indicator: the game in the safe area, black bands (as the JS client)
+	SafeArea.applyLetterbox()
 	# fr.Localization.init -> setOptionLanguage: the saved language (and its text sheets) before the first screen
 	Localization.setOptionLanguage()
 	for h in [LoginNetworkManager.getInstance(), SystemModule.getInstance(), LobbyModule.getInstance(), RoomModule.getInstance(),

@@ -21,6 +21,8 @@ static var DEFAULT_LANGUAGE: int = LangsConfig.VN
 static var MARKET: Dictionary = LangsConfig.CONFIG[LangsConfig.VN]
 
 static var SERVER_ID: int = SERVER_LOCAL
+## the server of the build (config_env.json at boot); SERVER_ID follows the cheat server change
+static var ENV_SERVER_ID: int = SERVER_LOCAL
 ## Login-with-ID for local server (IDLoginLayer)
 static var LOGIN_USER_ID: int = 0
 ## config_env.json "PacketLog": true -> Net writes every packet to user://packets.log (packet parity, plan §5)
@@ -34,6 +36,7 @@ static func loadEnv() -> void:
 	var data = JSON.parse_string(FileAccess.get_file_as_string(path))
 	if data is Dictionary and SERVER_NAMES.has(data.get("ServerConnect", "")):
 		SERVER_ID = SERVER_NAMES[data["ServerConnect"]]
+		ENV_SERVER_ID = SERVER_ID
 	if data is Dictionary:
 		LOGIN_USER_ID = int(data.get("UserId", 0))
 		PACKET_LOG = bool(data.get("PacketLog", false))
@@ -59,6 +62,13 @@ static func isLocal() -> bool:
 
 static func isLive() -> bool:
 	return SERVER_ID == SERVER_LIVE
+
+
+## a live release build: no id login (LoginRequest userID -1), no cheat. Not the editor on live (the Cocos win
+## simulator: config_env.json only picks the server there, gc.SERVER_ID stays local, the id is sent) and not a dev
+## build switched to live by the cheat
+static func isLiveBuild() -> bool:
+	return ENV_SERVER_ID == SERVER_LIVE and not OS.has_feature("editor")
 
 
 ## resPath "res_vn/" -> res://assets/markets/vn/<rel> (several markets share res_gl/)

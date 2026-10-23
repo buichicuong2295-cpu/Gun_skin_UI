@@ -290,8 +290,7 @@ class IosExportPlugin extends EditorExportPlugin:
 		# Bundle GoogleService-Info.plist alongside the app — Firebase SDK looks
 		# for it via [NSBundle mainBundle] pathForResource:@"GoogleService-Info" ofType:@"plist"]
 		if FileAccess.file_exists(_plist_path):
-			var bytes := FileAccess.get_file_as_bytes(_plist_path)
-			add_ios_bundle_file(_plist_path)
+			add_ios_bundle_file(_bundled_plist_path())
 		else:
 			push_warning("[zps_firebase] %s not found — Firebase will fail to configure on launch." % _plist_path)
 
@@ -836,6 +835,34 @@ end
 		if open_tag == -1 or close_tag == -1:
 			return ""
 		return rest.substr(open_tag + 8, close_tag - open_tag - 8).strip_edges()
+
+	# The native side signs in with [FIRApp defaultApp].options.clientID (the plist CLIENT_ID) when it is set and
+	# only falls back to Info.plist GIDClientID. With an explicit ios_client_id of another Google project (ICA: the
+	# plist is ica-zps 619092479776, the iOS app's client is 574641326671), GIDSignIn asked for the plist client's
+	# URL scheme, which Info.plist doesn't register: NSException, the app crashed on the Google button. So the
+	# bundled copy leaves out CLIENT_ID / REVERSED_CLIENT_ID (Analytics / Crashlytics don't use them) and the
+	# configured client wins.
+	const STRIPPED_PLIST_DIR: String = "res://.godot/zps_firebase"
+
+	func _bundled_plist_path() -> String:
+		if _ios_client_id.is_empty():
+			return _plist_path
+		var plist_client := _read_plist_string(_plist_path, "CLIENT_ID")
+		if plist_client.is_empty() or plist_client == _ios_client_id:
+			return _plist_path
+		var text := FileAccess.get_file_as_string(_plist_path)
+		var re := RegEx.create_from_string("\\s*<key>(CLIENT_ID|REVERSED_CLIENT_ID)</key>\\s*<string>[^<]*</string>")
+		text = re.sub(text, "", true)
+		DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(STRIPPED_PLIST_DIR))
+		var out := STRIPPED_PLIST_DIR.path_join("GoogleService-Info.plist")
+		var f := FileAccess.open(out, FileAccess.WRITE)
+		if f == null:
+			push_error("[zps_firebase] cannot write %s: Google Sign-In will ask for the plist client's URL scheme." % out)
+			return _plist_path
+		f.store_string(text)
+		f.close()
+		print_rich("[color=lime][zps_firebase] Bundled GoogleService-Info.plist without CLIENT_ID: Google Sign-In uses %s[/color]" % _ios_client_id)
+		return out
 
 	func _build_plist_content() -> String:
 		# Google Sign-In needs two Info.plist artifacts so the OAuth flow can

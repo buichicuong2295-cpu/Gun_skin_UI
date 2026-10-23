@@ -7,6 +7,7 @@ class_name UnlockGunPopup
 extends BaseNode
 
 const CCS := "res://scenes/ccs/game/freemode/popup/UnlockGunPopup.tscn"
+const GUN_CCS := "res://scenes/ccs/game/freemode/popup/UnlockGun.tscn"
 
 var _base: Control
 var _base1: Sprite2D
@@ -198,7 +199,7 @@ class UnlockGunUI extends BaseNode:
 	func _init(power: int) -> void:
 		super()
 		name = "gun"
-		syncAllChild("res://scenes/ccs/game/freemode/popup/UnlockGun.tscn")
+		syncAllChild(UnlockGunPopup.GUN_CCS)
 		gunPower = power
 		var sp: Sprite2D = ui("_spriteGun")
 		var tex := ResMgr.getFrame(RoomUtil.GUN_NAME + str(RoomModule.getInstance().getGunIdImage(power)) + ".png")

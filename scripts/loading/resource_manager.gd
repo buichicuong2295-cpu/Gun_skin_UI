@@ -148,16 +148,16 @@ func _createResources(screen_id: int) -> ResourceInfo:
 		lobby.addResource(ResourceInfo.CCS_JSON, [Ccs.MenuLayer])  # LobbyLayer's own layout (not in resMg.json)
 		return lobby
 	if screen_id == S.ROOM_NORMAL:
-		return _withResMg(ResourceInfo.new(ResourceLists.res_freemode(), ResourceLists.sound_freemode()), "22")
+		return _withRoomUi(_withResMg(ResourceInfo.new(ResourceLists.res_freemode(), ResourceLists.sound_freemode()), "22"))
 	if screen_id == S.ROOM_VIP:
-		return _withResMg(ResourceInfo.new(ResourceLists.res_room_vip(), ResourceLists.sound_freemode()), "23")
+		return _withRoomUi(_withResMg(ResourceInfo.new(ResourceLists.res_room_vip(), ResourceLists.sound_freemode()), "23"))
 	if screen_id == S.ROOM_VIP_ROYAL:
-		return _withResMg(ResourceInfo.new(ResourceLists.res_room_vip(), ResourceLists.sound_freemode()), "24")
+		return _withRoomUi(_withResMg(ResourceInfo.new(ResourceLists.res_room_vip(), ResourceLists.sound_freemode()), "24"))
 	if screen_id == S.ROOM_AQUARIUM:
-		return _withResMg(ResourceInfo.new(ResourceLists.res_room_aquarium(), ResourceLists.sound_aquarium()), "25")
+		return _withRoomUi(_withResMg(ResourceInfo.new(ResourceLists.res_room_aquarium(), ResourceLists.sound_aquarium()), "25"))
 	if screen_id == S.ROOM_DRAGON_PALACE:
-		return _withResMg(ResourceInfo.new(ResourceLists.res_room_dragon_palace(),
-			ResourceLists.sound_dragon_palace()), "26")
+		return _withRoomUi(_withResMg(ResourceInfo.new(ResourceLists.res_room_dragon_palace(),
+			ResourceLists.sound_dragon_palace()), "26"))
 	if screen_id == S.LATCA:
 		return _withResMg(ResourceInfo.new(ResourceLists.res_latca(), ResourceLists.sound_latca()), "5")
 	if screen_id == S.BINGO:  # ResourceManager ctor: VN adds the bingo number voices
@@ -188,6 +188,14 @@ func _event27Sheets() -> Array:
 		_:
 			sheets.append(Res.sheet_event27_galaxy)
 	return sheets
+
+
+## a room's level-up UI (GuiLevelUp, UnlockGunPopup + its gun, the popup's local pngs): loaded with the room, not on
+## the first level up in the middle of play (~30 ms on a PC, a visible hitch on a phone)
+func _withRoomUi(info: ResourceInfo) -> ResourceInfo:
+	info.addResource(ResourceInfo.CCS_JSON, [Res.GLevelUp, UnlockGunPopup.CCS, UnlockGunPopup.GUN_CCS])
+	info.addResource(ResourceInfo.IMAGE, [Res.popup_unlock_gun_1, Res.popup_unlock_gun_2])
+	return info
 
 
 func _withResMg(info: ResourceInfo, key: String) -> ResourceInfo:

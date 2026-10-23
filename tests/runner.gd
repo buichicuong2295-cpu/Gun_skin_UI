@@ -2,6 +2,7 @@
 ## autoloads exist, so classes using them fail to compile; here the test is loaded after autoloads are ready.
 ## Run: godot --headless --path . res://tests/runner.tscn -- res://tests/scene/test_core_ui.gd
 ## Env ERROR_LOG=<file>: every runtime error / warning is appended to <file> (tests/tools/error_logger.gd).
+## Sound is muted (Master bus); env TEST_SOUND=1 to hear it.
 ## The test script extends Node and implements `func run() -> int` (number of failures, may await).
 extends Node
 
@@ -12,6 +13,9 @@ func _ready() -> void:
 		push_error("runner: pass the test script path after --")
 		get_tree().quit(2)
 		return
+	# tests run silent (music + effects): the Master bus muted; env TEST_SOUND=1 keeps the sound
+	if OS.get_environment("TEST_SOUND") != "1":
+		AudioServer.set_bus_mute(0, true)
 	# env ERROR_LOG=<file>: errors as JSON lines
 	preload("res://tests/tools/error_logger.gd").install(args[0].get_file().get_basename())
 	var script := load(args[0]) as GDScript

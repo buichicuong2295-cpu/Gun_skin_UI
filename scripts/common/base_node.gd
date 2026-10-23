@@ -145,6 +145,8 @@ func runActionDisappear() -> void:
 func _collect(n: Node) -> void:
 	for c in n.get_children():
 		var nm := String(c.name)
+		if c is NinePatchRect:
+			fixTrimmedNinePatch(c as NinePatchRect)
 		# Godot clips a clip_text Label's children too; a Cocos Text never clips its children (e.g. a value label
 		# placed under its title label)
 		if c is Label and (c as Label).clip_text and c.get_child_count() > 0:
@@ -193,6 +195,72 @@ const _TEXTURE_PROPS := {"TextureRect": [&"texture"], "NinePatchRect": [&"textur
 
 ## images with text (text sheet frames) take the current language's frame (LanguageMgr.addTextSheet: the sheets are
 ## swapped before the layout loads its frames)
+## A 9-slice of a trimmed sheet frame (AtlasTexture margin): the native Scale9Sprite slices the untrimmed frame (the
+## trim stays transparent), the layout's insets are untrimmed too; Godot slices the trimmed region with them (more than
+## its size: event30 progress bar, 244 + 305 of 376 px -> a white arc) and shrinks the drawn rect by the trim. The node
+## keeps its rect but no texture; a child 9-slice of the trimmed region (its tint copied) sits where the visible part
+## of the untrimmed slices lands, with the insets less the trim. A texture set later replaces the child.
+static var _untrimmed: Dictionary = {}  # AtlasTexture -> the same region, no margin
+
+
+static func fixTrimmedNinePatch(np: NinePatchRect) -> void:
+	var at := np.texture as AtlasTexture
+	if at == null or at.margin.size == Vector2.ZERO:
+		return
+	var plain: AtlasTexture = _untrimmed.get(at)
+	if plain == null:
+		plain = AtlasTexture.new()
+		plain.atlas = at.atlas
+		plain.region = at.region
+		plain.filter_clip = at.filter_clip
+		_untrimmed[at] = plain
+	var tl := at.margin.position
+	var tr := at.margin.size - at.margin.position
+	var l := float(np.patch_margin_left)
+	var r := float(np.patch_margin_right)
+	var t := float(np.patch_margin_top)
+	var bm := float(np.patch_margin_bottom)
+	var child := NinePatchRect.new()
+	child.name = "_untrimmed"
+	child.texture = plain
+	child.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	child.self_modulate = np.self_modulate
+	child.draw_center = np.draw_center
+	child.axis_stretch_horizontal = np.axis_stretch_horizontal
+	child.axis_stretch_vertical = np.axis_stretch_vertical
+	child.patch_margin_left = int(maxf(l - tl.x, 0))
+	child.patch_margin_right = int(maxf(r - tr.x, 0))
+	child.patch_margin_top = int(maxf(t - tl.y, 0))
+	child.patch_margin_bottom = int(maxf(bm - tr.y, 0))
+	# the caps draw 1:1, so a trim inside a cap lands its own size from that edge (anchored: follows resizes)
+	child.anchor_right = 1
+	child.anchor_bottom = 1
+	child.offset_left = tl.x
+	child.offset_right = -tr.x
+	child.offset_top = tl.y
+	child.offset_bottom = -tr.y
+	var old := np.get_node_or_null(^"_untrimmed")
+	if old:
+		np.remove_child(old)
+		old.queue_free()
+	np.add_child(child)
+	np.move_child(child, 0)
+	np.texture = null
+	if not np.texture_changed.is_connected(_onNinePatchTexture.bind(np)):
+		np.texture_changed.connect(_onNinePatchTexture.bind(np))
+
+
+## a texture set on a fixed 9-slice: the child goes, the new texture is fixed again when trimmed
+static func _onNinePatchTexture(np: NinePatchRect) -> void:
+	if np.texture == null:
+		return
+	var child := np.get_node_or_null(^"_untrimmed")
+	if child:
+		np.remove_child(child)
+		child.queue_free()
+	fixTrimmedNinePatch(np)
+
+
 func _collectLocalizedImage(c: Node) -> void:
 	var props = _TEXTURE_PROPS.get(c.get_class())
 	if props == null:

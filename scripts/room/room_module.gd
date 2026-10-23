@@ -499,6 +499,12 @@ func onResponseFire(data: PackedByteArray) -> void:
 		res["accGold"] = r["accumulateGold"]["accGold"]
 		res["isAccReset"] = r["accumulateGold"]["isAccReset"]
 	callDelegates(&"onResponseFire", res)
+	# cmdReceiveIngameFire: my shots move the item collecter milestones (gems / event tokens) by the accumulated gold
+	if res["userId"] == myUserId and RoomScene.instance:
+		if res["isAccReset"]:
+			RoomScene.instance.resetMilestone(res["accGold"])
+		else:
+			RoomScene.instance.setMilestoneScore(res["accGold"])
 
 
 func cmdReceiveIngameZoneInfoNew(cmd: RoomPackets.CmdReceiveIngameZoneInfoNew) -> void:

@@ -3,8 +3,10 @@
 ## bonus items (3 per row), its bonus percent stamp and its buy button (the offer's price); one countdown, the name.
 ## The running magic wand (OfferCouponIcon on each panel's _nodeCoupon) adds its percent to the gold / gems of both
 ## offers; once shown, the wands fly to them (OfferLayer's _checkCouponAnim, per panel).
-## TODO(GĐ3): payment channel panel (OfferChannelPanel), the packs' price / tokens per channel (ShopModule),
-## gold <-> gem exchange. A buy pays the cheapest pack of the default channel for the offer's price.
+## The payment channels (OfferChannelPanel at the banner's bottom): the selected channel gives each panel its pack (the
+## cheapest of that channel for the offer's price: the buy button's channel logo and price, its token row, the channel's
+## offer rate on the bonus percent), a buy pays it.
+## TODO(GĐ3): gold <-> gem exchange on the token row.
 class_name OfferPremiumLayer
 extends PopupBehavior
 
@@ -27,6 +29,8 @@ var _isAuto := true
 var _hintDelegate: ItemHintDelegate = null
 var _popupIsShown := false
 var _updateTextValueAnimated := false
+var _channelPanel: OfferChannelPanel = null
+var _channelID := -1
 
 
 static func createTheme(theme: int) -> OfferPremiumLayer:
@@ -54,10 +58,15 @@ func _build() -> void:
 	(ui("_imgItemHint") as Control).visible = false
 	_panels = [banner.get_node("_panelOffer1"), banner.get_node("_panelOffer2")]
 	for p: Control in _panels:
-		(p.get_node("_btnBuy/_iconChannel") as Control).visible = false  # no payment channel yet
+		(p.get_node("_btnBuy/_iconChannel") as Control).visible = false  # shown once a channel gives the pack
 		var btn: BaseButton = p.get_node("_btnBuy")
 		btn.pressed.connect(_onBuy.bind(p))
 	_hintDelegate = ItemHintDelegate.new(self)
+	# _initPaymentChannel: at (0.5, 0.05) of the banner (Cocos y up), the default channel selected in the tree
+	_channelPanel = OfferChannelPanel.create()
+	_channelPanel.setDelegate(self)
+	banner.add_child(_channelPanel)
+	_channelPanel.position = Vector2(banner.size.x * 0.5, banner.size.y * (1 - 0.05))
 	initOfferCoupons()
 
 
@@ -122,6 +131,9 @@ func setData(offer: Offer) -> void:
 	for i in 2:
 		_fillPanel(_panels[i], _offers[i])
 		_applyCoupon(_panels[i])
+	_channelPanel.position = Vector2((ui("_imgBanner") as Control).size.x * 0.5, (ui("_imgBanner") as Control).size.y * (1 - 0.05))
+	if _channelID >= 0:
+		setPayChannel(_channelID)
 	_exp = _offers[0].getEXP()
 	(ui("_txtTime") as Label).visible = _exp >= 0
 	_updateRemainTime()
@@ -159,7 +171,7 @@ func _fillPanel(panel: Control, offer: Offer) -> void:
 		var c := i % 3
 		cells[i].position = center + Vector2((c - (inRow - 1) * 0.5) * 60, (r - (rows - 1) * 0.5) * 65)
 	_setBonusPercentage(box, offer.getBonusPercentage())
-	_setTokenBonus(box, offer)
+	_setTokenBonus(box, offer, (panel.get_meta(&"pack") if panel.has_meta(&"pack") else null))
 	var txtBuy: Label = panel.get_node("_btnBuy/_txtBuy")
 	var symbol := str(GC.MARKET.get("currencySymbol", Offer.getCurrencyCode()))
 	txtBuy.text = MeowUtils.formatNumber(offer.getPrice(), 9, true) + " " + symbol  # pack.getPriceText()
@@ -187,16 +199,15 @@ func _addMainItem(box: Control, item: Offer.Item) -> void:
 ## setTokenBonus(panelOffer): the gold / gems of the pack a buy pays (as _onBuy) and the event tokens of its price, by
 ## its channel's token rate, in the panel's _imgTokenBanner: 4 per row, cells fitting a quarter of its width / half its
 ## height, centred at (0.5, 0.45)
-func _setTokenBonus(box: Control, offer: Offer) -> void:
+func _setTokenBonus(box: Control, offer: Offer, pack: PaymentPackageInfo = null) -> void:
 	var banner := box.get_node_or_null("_imgTokenBanner") as Control
 	if banner == null:
 		return
 	for c in banner.get_children():
 		if c is ItemCell:
 			c.queue_free()
-	var main := offer.getMainItem()
-	var shopType: int = main.getID() if main and main.getID() == ShopConstant.SHOP_TYPE.SHOP_DIAMOND else ShopConstant.SHOP_TYPE.SHOP_GOLD
-	var pack := ShopModule.getInstance().getMinPackForPrice(shopType, offer.getPrice())
+	if pack == null:  # no channel yet: the pack a buy would pay
+		pack = ShopModule.getInstance().getMinPackForPrice(_shopTypeOf(offer), offer.getPrice())
 	var tokens: Array = []
 	if pack:
 		var v := pack.getValue()
@@ -245,16 +256,55 @@ func _setBonusPercentage(box: Control, percent: int) -> void:
 	TextUtils.fitTextWidth(pc, bg.size.x - 10)
 
 
-## the panel's offer paid on its shop's default channel (the cheapest pack for its price; the channel panel is not
-## ported); ZLP asks first (ShopModule.showPopupConfirmBuy). No shop data: the gold shop at the price.
+## setPayChannel(channel), from the channel panel: each panel's pack on that channel (mapOfferWithBtn), its channel logo,
+## price text (_updateTextPrice), token row and the channel's offer rate on its bonus percent (setOfferBuff)
+func setPayChannel(channel: int) -> void:
+	_channelID = channel
+	if _offers.size() < 2:
+		return
+	for i in 2:
+		var panel: Control = _panels[i]
+		var offer: Offer = _offers[i]
+		var shop := ShopModule.getInstance().getCacheShopData(_shopTypeOf(offer))
+		var info := shop.getChannelInfo(channel) if shop else null
+		if info == null:
+			continue
+		var pack := info.getMinPackForPrice(offer.getPrice())
+		panel.set_meta(&"pack", pack)
+		var icon: TextureRect = panel.get_node("_btnBuy/_iconChannel")
+		var logo := ResMgr.getFrame(ShopConstant.channelToLogo(channel))
+		if logo:
+			icon.texture = logo  # reloadImageTextureWithOldSize: the layout's rect stays
+			icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		icon.visible = logo != null
+		if pack:
+			var txtBuy: Label = panel.get_node("_btnBuy/_txtBuy")
+			txtBuy.text = pack.getPriceText()
+			TextUtils.fitTextWidth(txtBuy, (panel.get_node("_btnBuy") as Control).size.x * 0.8)
+		var box: Control = panel.get_node("_imgItemContainer")
+		_setTokenBonus(box, offer, pack)
+		_setBonusPercentage(box, ceili(offer.getBonusPercentage() * OfferData.getInstance().getChannelRate(channel)))
+
+
+## the shop of the offer's main item (gems -> the gem shop, else gold)
+static func _shopTypeOf(offer: Offer) -> int:
+	var main := offer.getMainItem()
+	return ShopConstant.SHOP_TYPE.SHOP_DIAMOND if main and main.getID() == ShopConstant.SHOP_TYPE.SHOP_DIAMOND \
+		else ShopConstant.SHOP_TYPE.SHOP_GOLD
+
+
+## the panel's pack (the selected channel's; without one the cheapest of the shop's default channel); ZLP asks first
+## (ShopModule.showPopupConfirmBuy). No shop data: the gold shop at the price.
 func _onBuy(panel: Control) -> void:
 	var i := _panels.find(panel)
 	var offer: Offer = _offers[i] if i >= 0 and i < _offers.size() else null
 	if offer == null:
 		return
-	var main := offer.getMainItem()
-	var shopType: int = main.getID() if main and main.getID() == ShopConstant.SHOP_TYPE.SHOP_DIAMOND else ShopConstant.SHOP_TYPE.SHOP_GOLD
-	var pack := ShopModule.getInstance().getMinPackForPrice(shopType, offer.getPrice())
+	var shopType := _shopTypeOf(offer)
+	var pack: PaymentPackageInfo = (panel.get_meta(&"pack") if panel.has_meta(&"pack") else null)
+	if pack == null:
+		pack = ShopModule.getInstance().getMinPackForPrice(shopType, offer.getPrice())
 	if pack == null:
 		ShopModule.getInstance().openShop(shopType, 0, offer.getPrice())
 		return

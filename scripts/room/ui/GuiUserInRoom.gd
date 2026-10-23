@@ -184,7 +184,8 @@ func resetNewGame() -> void:
 			_killTweens(a)
 			var fa: Node = a.get_node_or_null("FrameAnim")
 			if fa:
-				fa.free()
+				a.remove_child(fa)  # detach + queue_free: never free() a node that may be processing now (FrameAnim.play)
+				fa.queue_free()
 			a.visible = false
 	Utility.setOutline(labelLevel, Color.BLACK, 1)
 	if gun:
@@ -924,8 +925,9 @@ func showFoxAura() -> void:
 		p2.scale = Vector2.ONE * 0.4
 		CCZOrder.setLocalZOrder(p2, 1)
 	var old := imageGun.get_node_or_null("foxGunAura")
-	if old:
-		old.free()
+	if old:  # detach + queue_free (see FrameAnim.play)
+		imageGun.remove_child(old)
+		old.queue_free()
 	var aura := Sprite2D.new()
 	aura.name = "foxGunAura"
 	aura.texture = ResMgr.getFrame("fox_gun_aura.png")
@@ -1459,8 +1461,9 @@ func updateWing() -> void:
 		showWing()
 		return
 	var old := imageBg.get_node_or_null("wingEffectShow")
-	if old:
-		old.free()
+	if old:  # detach + queue_free (see FrameAnim.play)
+		imageBg.remove_child(old)
+		old.queue_free()
 	show.rotation_degrees = imageBgUserInRoom.rotation_degrees
 	show.position = UIUtils.cocosToLocal(imageBg, Vector2(23, 23))
 	CCZOrder.addChild(imageBg, show, -1)  # imageBg.addChild(wingEffectShow, -1): over the net (-2)
@@ -1729,7 +1732,8 @@ func updateSuperMode(newMode: int) -> void:
 		_killTweens(_anim_super)
 		var oldFrames := _anim_super.get_node_or_null("FrameAnim")
 		if oldFrames:
-			oldFrames.free()  # stopAllActions: the x25 frames
+			_anim_super.remove_child(oldFrames)  # stopAllActions: the x25 frames (detach + queue_free, see FrameAnim.play)
+			oldFrames.queue_free()
 		_anim_super.position = imageAvatar.size * 0.5
 		_anim_super.rotation_degrees = 0
 		if _superModeId == 1:

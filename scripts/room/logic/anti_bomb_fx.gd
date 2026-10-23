@@ -9,8 +9,9 @@ static func shieldUp(parent: Node, center: Vector2 = Vector2.ZERO) -> Node2D:
 	if parent == null:
 		return null
 	var old := parent.get_node_or_null("nodeShield")
-	if old:
-		old.free()
+	if old:  # detach + queue_free: never free() a node that may be processing now (see FrameAnim.play)
+		parent.remove_child(old)
+		old.queue_free()
 	var node := Node2D.new()
 	node.name = "nodeShield"
 	node.position = center

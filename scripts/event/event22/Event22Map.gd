@@ -39,8 +39,9 @@ func _stopLights() -> void:
 	_lightTweens = []
 	for l in _lights:
 		var a = l.get_node_or_null("FrameAnim")
-		if a:
-			a.free()
+		if a:  # detach + queue_free: never free() a node that may be processing now (see FrameAnim.play)
+			l.remove_child(a)
+			a.queue_free()
 
 
 ## lights alternate on / off every 0.4 s, neighbours out of phase

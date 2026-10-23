@@ -209,6 +209,12 @@ static func _clampedAxis(a: float, b: float, nodeSize: float, texSize: float) ->
 
 
 static func fixClampedNinePatch(np: NinePatchRect) -> void:
+	if np.has_meta(&"scale9_insets"):
+		fitScale9Insets(np, np.size)
+		if not np.has_meta(&"_scale9Watch"):
+			np.set_meta(&"_scale9Watch", true)
+			np.resized.connect(func() -> void: fitScale9Insets(np, np.size))
+		return
 	if np.texture == null:
 		return
 	var ts := np.texture.get_size()
@@ -218,6 +224,28 @@ static func fixClampedNinePatch(np: NinePatchRect) -> void:
 	if _clampedAxis(np.patch_margin_top, np.patch_margin_bottom, np.size.y, ts.y):
 		np.patch_margin_top = 0
 		np.patch_margin_bottom = 0
+
+
+## A 9-slice the converter left unsliced because its caps exceed the layout size keeps the frame's insets in the meta
+## scale9_insets (left, top, right, bottom): an axis is sliced with them once the node is big enough for both caps
+## (PopupMenu grows per button: 227 px in the layout, caps 150 + 125), not sliced below that. Called before a resize
+## too (UIUtils.setCocosWidth / Height): margins are the NinePatchRect's minimum size, a shrink would stop there.
+static func fitScale9Insets(np: NinePatchRect, size: Vector2) -> void:
+	if np.texture == null:  # a trimmed frame moved to its "_untrimmed" child: sliced once, at the layout size
+		return
+	var v: Vector4i = np.get_meta(&"scale9_insets")
+	var fitX := size.x >= v.x + v.z
+	var fitY := size.y >= v.y + v.w
+	var l := v.x if fitX else 0
+	var r := v.z if fitX else 0
+	var t := v.y if fitY else 0
+	var b := v.w if fitY else 0
+	if np.patch_margin_left != l or np.patch_margin_right != r:
+		np.patch_margin_left = l
+		np.patch_margin_right = r
+	if np.patch_margin_top != t or np.patch_margin_bottom != b:
+		np.patch_margin_top = t
+		np.patch_margin_bottom = b
 
 
 ## the same for a scale9 Button's state pictures (StyleBoxTexture overrides)

@@ -112,6 +112,8 @@ static func setCocosHeight(node: Control, h: float) -> void:
 	var py: float = node.pivot_offset.y / old_h if old_h > 0 else float(node.get_meta(&"_anchorRatioY", 0.0))
 	node.set_meta(&"_anchorRatioY", py)
 	var anchor_y := node.position.y + node.pivot_offset.y
+	if node is NinePatchRect and node.has_meta(&"scale9_insets"):
+		BaseNode.fitScale9Insets(node as NinePatchRect, Vector2(node.size.x, h))
 	node.size.y = h
 	node.pivot_offset.y = py * h
 	node.position.y = anchor_y - py * h
@@ -123,6 +125,8 @@ static func setCocosWidth(node: Control, w: float) -> void:
 	var px: float = node.pivot_offset.x / old_w if old_w > 0 else float(node.get_meta(&"_anchorRatioX", 0.0))
 	node.set_meta(&"_anchorRatioX", px)
 	var anchor_x := node.position.x + node.pivot_offset.x
+	if node is NinePatchRect and node.has_meta(&"scale9_insets"):
+		BaseNode.fitScale9Insets(node as NinePatchRect, Vector2(w, node.size.y))
 	node.size.x = w
 	node.pivot_offset.x = px * w
 	node.position.x = anchor_x - px * w

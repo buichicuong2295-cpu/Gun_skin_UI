@@ -679,10 +679,17 @@ class TSCNConverter:
                 lines.append(f'texture = {ref}')
                 has_texture = True
 
-        margins = clamp_nine_patch_margins(scale9_margins(node, self._tex_size(node)), node.size[0], node.size[1])
+        insets = scale9_margins(node, self._tex_size(node))
+        margins = clamp_nine_patch_margins(insets, node.size[0], node.size[1])
         for k, v in margins.items():
             if v > 0:
                 lines.append(f"{k} = {v}")
+        # caps larger than the node: no slicing at this size, the frame's insets kept for a later resize
+        # (BaseNode.fixClampedNinePatch slices with them once the node is big enough: PopupMenu grows per button)
+        if margins != insets:
+            lines.append("metadata/scale9_insets = Vector4i(%d, %d, %d, %d)" % (
+                insets["patch_margin_left"], insets["patch_margin_top"],
+                insets["patch_margin_right"], insets["patch_margin_bottom"]))
 
         # NinePatchRect without texture renders as solid black — make it transparent
         if not has_texture:

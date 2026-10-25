@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene load_steps=14 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/gun-n-bullet/new_gun_12.png.tres" id="87"]
@@ -609,6 +609,9 @@ _data = {
 "idle": SubResource("Anim_2")
 }
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_4"]
+blend_mode = 1
+
 [node name="Node" type="Control"]
 
 offset_right = 0
@@ -696,6 +699,7 @@ rotation = 0.8726646250000001
 texture = ExtResource("1950")
 modulate = Color(1, 1, 1, 0.66667)
 scale = Vector2(0.415, 0.415)
+material = SubResource("CanvasItemMaterial_4")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {

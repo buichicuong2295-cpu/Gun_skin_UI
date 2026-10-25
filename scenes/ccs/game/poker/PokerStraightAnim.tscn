@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=15 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/poker/card_12.png.tres" id="2806"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/minigames/frames/poker/poker_effect_flare.png.tres" id="2823"]
@@ -937,6 +937,9 @@ _data = {
 "animIdle": SubResource("Anim_2")
 }
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_1"]
+blend_mode = 1
+
 [node name="Layer" type="Control"]
 offset_right = 640
 offset_bottom = 1136
@@ -969,12 +972,14 @@ rotation = 3.4906585000000003
 texture = ExtResource("2823")
 modulate = Color(1, 0.8, 0.45882, 0.69804)
 scale = Vector2(2.5, 2.5)
+material = SubResource("CanvasItemMaterial_1")
 
 [node name="_imgFlare2" type="Sprite2D" parent="_nodeBack/_nodeFlare"]
 position = Vector2(0.3074, 0.8441)
 texture = ExtResource("2823")
 modulate = Color(1, 0.8, 0.45882, 0.69804)
 scale = Vector2(2.3, 2.3)
+material = SubResource("CanvasItemMaterial_1")
 
 [node name="_nodeCoin" type="Control" parent="_nodeBack"]
 anchor_left = 0

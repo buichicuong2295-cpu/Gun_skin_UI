@@ -98,6 +98,17 @@ class SubResourceRegistry:
         self._resources.append((sid, "StyleBoxTexture", props))
         return sid
 
+    def add_canvas_item_material(self, blend_mode: int) -> str:
+        """one CanvasItemMaterial per blend mode per scene (shared by the sprites with that Cocos BlendFunc)"""
+        key = f"blend_{blend_mode}"
+        if key in self._atlas_cache:
+            return self._atlas_cache[key]
+        sid = f"CanvasItemMaterial_{self._next_id}"
+        self._next_id += 1
+        self._resources.append((sid, "CanvasItemMaterial", {"blend_mode": str(blend_mode)}))
+        self._atlas_cache[key] = sid
+        return sid
+
     def get_all(self) -> list[tuple[str, str, dict]]:
         return self._resources
 
@@ -341,6 +352,12 @@ class TSCNConverter:
             a = a * node.opacity // 255
             lines.append(f"modulate = {color_to_godot(r, g, b, a)}")
 
+        # Common: Cocos BlendFunc (cc.Sprite.setBlendFunc) -> CanvasItemMaterial blend_mode, per node like Cocos (a
+        # Godot material is not inherited by the children unless they use_parent_material)
+        blend = self._blend_mode(node)
+        if blend is not None:
+            lines.append(f'material = SubResource("{self.sub_res.add_canvas_item_material(blend)}")')
+
         # Common: input. Cocos widgets only take touches when TouchEnable is on (buttons, touchable panels,
         # lists...); everything else lets touches through (RootPopup closes on a tap that reaches it).
         # Godot Controls default to STOP, so map explicitly: on -> STOP, off -> IGNORE.
@@ -475,6 +492,25 @@ class TSCNConverter:
         self._skew_ctx = prev_ctx
         self._parent_type = prev
         self._parent_shift = prev_shift
+
+    def _blend_mode(self, node: CSDNode) -> int | None:
+        """Cocos BlendFunc of a Sprite -> Godot CanvasItemMaterial.BlendMode, None = the default blend.
+        Only cc.Sprite reads it (ccs-parser CCSpriteParser.parseBlendFunc, timelineParser-2.x initSprite); particles
+        set their own blend by code (CCParticleSystem). Missing Src / Dst keep cc.BlendFunc.ALPHA_PREMULTIPLIED (1, 771).
+        The generated _ccs classes always call setBlendFunc; ccs.load (scenes/content) skips a func whose src is 1.
+        Cocos textures are premultiplied, Godot's are not: (1, 771) and (770, 771) both draw as Godot's MIX; any
+        dst ONE (770/1 or 1/1) is an additive glow (BLEND_MODE_ADD); dst-colour multiply (774/0, 0/768) is MUL."""
+        bf = node.properties.get("BlendFunc")
+        if node.ctype != "SpriteObjectData" or not isinstance(bf, dict):
+            return None
+        src, dst = _int_or(bf.get("Src"), 1), _int_or(bf.get("Dst"), 771)
+        if not self.ccs_codegen and src == 1:
+            return None
+        if dst == 1:
+            return 1  # BLEND_MODE_ADD
+        if (src, dst) in ((774, 0), (0, 768)):
+            return 3  # BLEND_MODE_MUL
+        return None
 
     def _apply_reset_size(self, node: CSDNode, user_data: str) -> None:
         """ccs-parser CCUIImageViewParser.parseCustomAttribute: UserData "ResetSize" (case-sensitive; "resetSize" is no
@@ -1112,6 +1148,13 @@ class TSCNConverter:
 def _is_layout(path: str) -> bool:
     """ProjectNode target: .csd source or published .json layout (ICA runtime uses the JSON)."""
     return path.lower().endswith((".csd", ".json"))
+
+
+def _int_or(value, default: int) -> int:
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        return default
 
 
 def _sanitize_name(name: str) -> str:

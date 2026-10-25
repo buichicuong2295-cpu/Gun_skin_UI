@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event33_wheel/wheel_frame.png.tres" id="2294"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event33_wheel/wheel_highlight_slot.png.tres" id="2296"]
@@ -40,6 +40,9 @@ tracks/1/keys = {
 _data = {
 "default": SubResource("Anim_0")
 }
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_1"]
+blend_mode = 1
 
 [node name="Layer" type="Control"]
 offset_right = 640
@@ -304,9 +307,11 @@ mouse_filter = 2
 [node name="_imgLight" type="Sprite2D" parent="_nodeWheel"]
 position = Vector2(1.5475, 9.2846)
 visible = false
+material = SubResource("CanvasItemMaterial_1")
 
 [node name="_imgLight2" type="Sprite2D" parent="_nodeWheel"]
 position = Vector2(1.5475, 9.2846)
+material = SubResource("CanvasItemMaterial_1")
 
 [node name="_imgNeedle" type="TextureRect" parent="_nodeWheel"]
 anchor_left = 0

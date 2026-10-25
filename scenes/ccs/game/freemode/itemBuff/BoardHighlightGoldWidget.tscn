@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/freemode/frames/board-1/glow_light_yellow.png.tres" id="1924"]
@@ -61,6 +61,9 @@ tracks/1/keys = {
 _data = {
 "default": SubResource("Anim_0")
 }
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_2"]
+blend_mode = 1
 
 [node name="Node" type="Control"]
 
@@ -127,6 +130,7 @@ position = Vector2(0, 3)
 texture = ExtResource("1924")
 modulate = Color(1, 0.86275, 0.019608, 0.58824)
 scale = Vector2(0.53, 0.07)
+material = SubResource("CanvasItemMaterial_2")
 
 [node name="_nodeNumber" type="Control" parent="_layoutRoot/_node"]
 anchor_left = 0

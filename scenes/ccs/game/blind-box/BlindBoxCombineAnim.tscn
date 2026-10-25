@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/blind-box/blind_box_black.png.tres" id="206"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/blind-box/blind_box_white_anim.png.tres" id="207"]
@@ -1058,6 +1058,9 @@ _data = {
 "Combine": SubResource("Anim_1")
 }
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_1"]
+blend_mode = 1
+
 [node name="Node" type="Control"]
 
 offset_right = 0
@@ -1082,17 +1085,20 @@ texture = ExtResource("208")
 texture = ExtResource("209")
 modulate = Color(1, 1, 1, 0.66667)
 scale = Vector2(1.5, 1.5)
+material = SubResource("CanvasItemMaterial_1")
 
 [node name="fx_glow_15" type="Sprite2D" parent="."]
 position = Vector2(5.0001, -51.001)
 texture = ExtResource("210")
 scale = Vector2(4.5, 4.5)
+material = SubResource("CanvasItemMaterial_1")
 
 [node name="fx_sparks_16" type="Sprite2D" parent="."]
 position = Vector2(3.2554, -1.3662)
 texture = ExtResource("211")
 modulate = Color(1, 1, 1, 0.66667)
 scale = Vector2(2.6667, 2.6667)
+material = SubResource("CanvasItemMaterial_1")
 
 [node name="fx_sparks_16_0" type="Sprite2D" parent="."]
 position = Vector2(3.26, -1.37)
@@ -1100,6 +1106,7 @@ texture = ExtResource("211")
 modulate = Color(1, 1, 1, 0.33333)
 scale = Vector2(1, -1)
 rotation = -0.6981317
+material = SubResource("CanvasItemMaterial_1")
 
 [node name="Manhtuimu_1" type="Sprite2D" parent="."]
 position = Vector2(4.5104, -16.735)

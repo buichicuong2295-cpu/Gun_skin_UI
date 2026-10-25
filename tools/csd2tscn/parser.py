@@ -96,7 +96,7 @@ def _parse_node(elem: ET.Element) -> CSDNode:
         "BackGroundDisabledFileData", "FrontCrossDisabledFileData",
         "ImageFileData", "FontResource", "TextColor", "OutlineColor",
         "ShadowColor", "SingleColor", "FirstColor", "EndColor",
-        "InnerNodeSize", "ColorVector", "Percent", "Direction", "Scale9Enable",
+        "InnerNodeSize", "ColorVector", "Percent", "Direction", "Scale9Enable", "BlendFunc",
     ]:
         sub = elem.find(sub_tag)
         if sub is not None:

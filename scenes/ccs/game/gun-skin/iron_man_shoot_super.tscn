@@ -1,4 +1,4 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=4 format=3]
 
 [sub_resource type="Animation" id="Anim_0"]
 resource_name = "default"
@@ -203,6 +203,9 @@ _data = {
 "default": SubResource("Anim_0")
 }
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_1"]
+blend_mode = 1
+
 [node name="Node" type="Control"]
 
 offset_right = 0
@@ -219,6 +222,7 @@ offset = Vector2(0, 108.5)
 position = Vector2(0.0001, -95)
 offset = Vector2(0, 108.5)
 modulate = Color(1, 1, 1, 0.17647)
+material = SubResource("CanvasItemMaterial_1")
 
 [node name="Head_2" type="Sprite2D" parent="."]
 position = Vector2(0.0008, 61.167)
@@ -230,6 +234,7 @@ position = Vector2(0.0008, 61.167)
 offset = Vector2(0, -137)
 modulate = Color(1, 1, 1, 0.47843)
 scale = Vector2(1.018, 0.982)
+material = SubResource("CanvasItemMaterial_1")
 
 [node name="Arm_3_0" type="Sprite2D" parent="."]
 position = Vector2(77.476, 18.357)

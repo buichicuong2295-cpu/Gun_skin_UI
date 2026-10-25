@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/blind-box/blind_box_step_1.png.tres" id="208"]
@@ -633,6 +633,9 @@ _data = {
 "open": SubResource("Anim_1")
 }
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_2"]
+blend_mode = 1
+
 [node name="Node" type="Control"]
 
 offset_right = 0
@@ -677,6 +680,7 @@ offset = Vector2(40, -54)
 texture = ExtResource("218")
 modulate = Color(1, 1, 1, 0)
 scale = Vector2(1.4, 1.4)
+material = SubResource("CanvasItemMaterial_2")
 
 [node name="step_3_4" type="Sprite2D" parent="."]
 position = Vector2(0.0002, 69.5)
@@ -687,6 +691,7 @@ texture = ExtResource("219")
 position = Vector2(10.84, -131.85)
 texture = ExtResource("220")
 scale = Vector2(1.3782, 1.3782)
+material = SubResource("CanvasItemMaterial_2")
 
 [node name="step_3_White_6" type="Sprite2D" parent="step_3_4"]
 position = Vector2(-0.36, -104.59)
@@ -697,12 +702,14 @@ modulate = Color(1, 1, 1, 0)
 position = Vector2(-110.2, -157.36)
 texture = ExtResource("222")
 rotation = -0.7999419911402501
+material = SubResource("CanvasItemMaterial_2")
 
 [node name="Star_7_0" type="Sprite2D" parent="."]
 position = Vector2(71.228, -198.28)
 texture = ExtResource("222")
 scale = Vector2(0.5, 0.5)
 rotation = -1.0284980924155003
+material = SubResource("CanvasItemMaterial_2")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {

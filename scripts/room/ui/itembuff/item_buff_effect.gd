@@ -20,9 +20,7 @@ func _init() -> void:
 	syncAllChild(Ccs.ItemBuffEffect)
 	_txtDesc = ui("_txtDesc")
 	_ap = getRootNode().get_node_or_null("AnimationPlayer") as AnimationPlayer
-	var m := CanvasItemMaterial.new()
-	m.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD  # blend (SRC_ALPHA, ONE)
-	(ui("_sprite2") as CanvasItem).material = m
+	# _sprite2 blend (SRC_ALPHA, ONE): the scene's additive CanvasItemMaterial (csd2tscn)
 
 
 ## setData(buff): the buff picture on both sprites, its description ({percent} = the server effect1)

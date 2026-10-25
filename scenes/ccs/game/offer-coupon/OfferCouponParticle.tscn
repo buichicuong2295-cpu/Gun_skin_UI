@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/offer-coupon/offer-coupon/fx/fx_glow.png.tres" id="2724"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/offer-coupon/offer-coupon/fx/fx_sparks.png.tres" id="2725"]
@@ -237,6 +237,9 @@ _data = {
 "idle": SubResource("Anim_1")
 }
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_1"]
+blend_mode = 1
+
 [node name="Node" type="Control"]
 
 offset_right = 0
@@ -261,34 +264,40 @@ position = Vector2(-6.5352, -31.72)
 texture = ExtResource("2724")
 modulate = Color(1, 1, 1, 0.49412)
 scale = Vector2(4.5, 4.5)
+material = SubResource("CanvasItemMaterial_1")
 
 [node name="fx_sparks_1" type="Sprite2D" parent="_root"]
 position = Vector2(-0.9277, -2.243)
 texture = ExtResource("2725")
 modulate = Color(1, 1, 1, 0)
+material = SubResource("CanvasItemMaterial_1")
 
 [node name="fx_sparks_2" type="Sprite2D" parent="_root"]
 position = Vector2(-0.93, -2.24)
 texture = ExtResource("2725")
 modulate = Color(1, 1, 1, 0)
+material = SubResource("CanvasItemMaterial_1")
 
 [node name="fx_sparks_3" type="Sprite2D" parent="_root"]
 position = Vector2(9.0723, 7.757)
 texture = ExtResource("2725")
 modulate = Color(1, 1, 1, 0)
 rotation = 1.0471975500000001
+material = SubResource("CanvasItemMaterial_1")
 
 [node name="fx_sparks_4" type="Sprite2D" parent="_root"]
 position = Vector2(9.0699, 7.76)
 texture = ExtResource("2725")
 modulate = Color(1, 1, 1, 0)
 rotation = 1.0471975500000001
+material = SubResource("CanvasItemMaterial_1")
 
 [node name="fx_glow_2_0" type="Sprite2D" parent="_root"]
 position = Vector2(3.4646, -21.72)
 texture = ExtResource("2724")
 modulate = Color(1, 1, 1, 0)
 scale = Vector2(4.5, 4.5)
+material = SubResource("CanvasItemMaterial_1")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {

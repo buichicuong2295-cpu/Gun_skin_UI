@@ -68,10 +68,7 @@ func _init() -> void:
 		p.name = "aura"
 		a.add_child(p)
 		p.position = Vector2.ZERO
-	# _frame2 BlendFunc 770/1
-	var add := CanvasItemMaterial.new()
-	add.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
-	_frame2.material = add
+	# _frame2 BlendFunc 770/1: the scene's additive CanvasItemMaterial (csd2tscn)
 	# cc.ParticleSun at the moving aura's (0, 0): life 0.2 +- 0.15, speed 20 +- 5, size 150, fire.png
 	var sun := CCParticleSystem.createSun()
 	sun.name = "particle"

@@ -1,4 +1,4 @@
-[gd_scene load_steps=37 format=3]
+[gd_scene load_steps=38 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_orange.png.tres" id="106"]
@@ -267,6 +267,9 @@ _data = {
 "IdleSecret": SubResource("Anim_2")
 }
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_3"]
+blend_mode = 1
+
 [node name="Layer" type="Control"]
 offset_right = 640
 offset_bottom = 1136
@@ -443,6 +446,7 @@ scale = Vector2(1.04, 1.04)
 position = Vector2(315, 407)
 texture = ExtResource("228")
 modulate = Color(1, 1, 1, 0.49804)
+material = SubResource("CanvasItemMaterial_3")
 
 [node name="_nodeParticleCardEternal" type="Control" parent="_nodeEternal"]
 anchor_left = 0
@@ -604,6 +608,7 @@ scale = Vector2(1.04, 1.04)
 [node name="_imgGlow1Additive" type="Sprite2D" parent="_nodeSecret/_imgGlow1"]
 position = Vector2(320.5, 412.5)
 texture = ExtResource("234")
+material = SubResource("CanvasItemMaterial_3")
 
 [node name="_nodeParticleCardSecret" type="Control" parent="_nodeSecret"]
 anchor_left = 0.5

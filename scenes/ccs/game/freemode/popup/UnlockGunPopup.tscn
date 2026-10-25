@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/dynamic-update/popup_gun_freemode_2.png" id="1951"]
@@ -310,6 +310,9 @@ _data = {
 "show": SubResource("Anim_1")
 }
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_3"]
+blend_mode = 1
+
 [node name="Layer" type="Control"]
 offset_right = 640
 offset_bottom = 1136
@@ -370,6 +373,7 @@ rotation = -0.052359877500000006
 position = Vector2(192, 403.17)
 modulate = Color(1, 1, 1, 0)
 scale = Vector2(3.5, 3.5)
+material = SubResource("CanvasItemMaterial_3")
 
 [node name="_txtUnlockGun2" type="Label" parent="_base/_sprite2"]
 anchor_left = 0

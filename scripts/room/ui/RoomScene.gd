@@ -1548,7 +1548,8 @@ func onUserChangeGunPower(userId: int, gunPower: int, onSuperModeEffectFinished:
 
 
 func mySuperModeChange() -> void:
-	guiSkillItemList.updateItemFactor()
+	if guiSkillItemList:
+		guiSkillItemList.updateItemFactor()
 
 
 ## EffectSuperMode (src/game/room/ui/effect/EffectSuperMode.js): the super mode background fades in, "Bản năng vô cực"
@@ -2158,6 +2159,12 @@ func onJoinZone(cmd: RoomPackets.CmdReceiveIngameJoinZone) -> void:
 
 
 func onUserChangeGun(cmd: RoomPackets.CmdReceiveIngameChangeGun) -> void:
+	if cmd.userId == myUserId:  # mine: the gun if it differs, then the item costs of the new gun (mySuperModeChange)
+		var gunId := _room.getGunClientID(cmd.gunPower)
+		if myGun and myGun.gunId != gunId:
+			myGun.changeGun(gunId)
+		mySuperModeChange()
+		return
 	var user := getUserById(cmd.userId)
 	if user:
 		user.userInfo["gunPower"] = cmd.gunPower

@@ -58,6 +58,8 @@ func onGameMessage(id: int, data: PackedByteArray) -> bool:
 				callDelegates(&"onUserChangeGun", gc)
 				if gc.userId == myUserId:
 					EventBus.dispatchCustomEvent(CustomEvent.ON_GUN_CHANGED)
+					if superModeIdWaitChangeGun != -1:
+						cmdSendSuperModeChange(superModeIdWaitChangeGun)
 			return true
 		PacketId.INGAME_JOIN_ZONE:
 			var jz := RoomPackets.CmdReceiveIngameJoinZone.new(data)

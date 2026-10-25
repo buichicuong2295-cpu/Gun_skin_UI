@@ -348,6 +348,33 @@ func run() -> int:
 		lm._inventoryItemsMap.erase(ID.FREEZE)
 	else:
 		lm._inventoryItemsMap[ID.FREEZE] = invFreeze
+	# my gun change (INGAME_GUN_CHANGE back from the gun list): the item cost of the new gun (mySuperModeChange)
+	var rm := RoomModule.getInstance()
+	var keepConfig = rm.superModeConfig
+	var keepRate = rm.superModeUseRate
+	var keepGuns := rm.gunList
+	rm.gunList = [{"gunID": 0, "gunPower": 10}, {"gunID": 1, "gunPower": 20}]
+	room.ReceiveSuperModeChange(1, 25)
+	var mode: int = room.myGun._superModeId
+	rm.superModeConfig = {"items": [ID.FREEZE], "configs": [{"gunUnlocked": rm.getGunPowerByClientID(0), "modesUnlocked": mode, "itemNeed": 2},
+		{"gunUnlocked": rm.getGunPowerByClientID(1), "modesUnlocked": mode, "itemNeed": 5}]}
+	rm.superModeUseRate = {}
+	room.mySuperModeChange()
+	await get_tree().create_timer(0.5).timeout
+	var freezeLabel: Label = bar.getSkillById(ID.FREEZE).item.labelQuantity
+	_check("freeze cost of gun 0 (%s)" % freezeLabel.text, freezeLabel.text.ends_with("/2"))
+	var gc := RoomPackets.CmdReceiveIngameChangeGun.new()
+	gc.userId = 1
+	gc.gunPower = rm.getGunPowerByClientID(1)
+	room.onUserChangeGun(gc)
+	await get_tree().create_timer(0.5).timeout
+	_check("my gun changed", room.myGun.gunId == 1)
+	_check("freeze cost follows the gun (%s)" % freezeLabel.text, freezeLabel.text.ends_with("/5"))
+	rm.superModeConfig = keepConfig
+	rm.superModeUseRate = keepRate
+	rm.gunList = keepGuns
+	room.myGun.changeGun(0, true)
+	room.ReceiveSuperModeChange(1, 1)
 	room.queue_free()
 	return _fail
 

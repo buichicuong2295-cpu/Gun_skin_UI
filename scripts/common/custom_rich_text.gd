@@ -29,6 +29,7 @@ static func create(text: String = "", sz: Vector2 = Vector2(500, 200), def_font:
 	label.bbcode_enabled = true
 	label.scroll_active = false
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	label.clip_contents = false  # a Cocos RichText never clips: the outline of right-aligned text passes its box
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	label.size = sz
 	label._autoHeight = sz.y <= 0

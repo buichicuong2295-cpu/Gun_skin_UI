@@ -747,7 +747,7 @@ func _layoutZLPOfferIcon() -> void:
 	if col.get_node_or_null("_iconRanking"):
 		top += RankingIcon.SIZE.y + 10
 	if _offerIconContainer:
-		top = _offerIconContainer.position.y + _offerIconContainer.getHeight() * _offerIconContainer.scale.y + 10
+		top = _offerIconContainer.position.y + _offerIconContainer.getHeight() * _offerIconContainer.scale.y + 20
 	var w := col.size.x if col.size.x > 0 else 100.0
 	for n in ["ZLPOfferFisrtPayIcon", "ZLPOfferRepayIcon"]:
 		var icon := col.get_node_or_null(n) as Control
@@ -1313,7 +1313,8 @@ func relayoutOffer2() -> void:
 		if not (c is Control) or c.is_queued_for_deletion() or not c.visible:
 			continue
 		var consts: Dictionary = c.get_script().get_script_constant_map() if c.get_script() else {}
-		var sz: Vector2 = consts.get("SIZE", Vector2(80, 80))
+		# the scaled box as the JS linear layout (an OfferIcon's base scale: it pops / pulses)
+		var sz: Vector2 = consts.get("SIZE", Vector2(80, 80)) * (c._baseScale() if c is OfferIcon else 1.0)
 		y += 10
 		c.position = Vector2(col.size.x * 0.5, y + sz.y * 0.5)
 		y += sz.y + 10
@@ -2168,7 +2169,17 @@ func _onEnterTransitionDidFinishEvents() -> void:
 	# isNewAccount / in the tutorial: no lobby popups, JS continues the tutorial instead (a room again)
 	if not TutorialManager.getInstance().checkContinueInLobby(self):
 		_processCheckPopups()
+	reqFeaturesInfo()
 	LobbyModule.getInstance().getData()["timesEnterMenu"] = int(LobbyModule.getInstance().getData().get("timesEnterMenu", 0)) + 1
+
+
+## MenuLayer.reqFeaturesInfo, each lobby enter (the login-only requests of it are in LoginManager.requestAfterLogin):
+## the EndlessBoss general info holds the tutorial state (ENDLESS_BOSS_ENTER doesn't), without it every enter replays
+## the tutorial; the purchase info is for the "Chế Tạo" red dot (ENDLESS_BOSS_INFO doesn't carry it)
+func reqFeaturesInfo() -> void:
+	if UnlockFeatureData.getInstance().isFeatureUnlocked(UnlockFeatureData.FEATURE_ID.ENDLESS_BOSS):
+		EndlessBossManager.getInstance().getNetwork().sendInfoRequest()
+		EndlessBossManager.getInstance().getNetwork().sendPaymentPurchaseInfoRequest(false)
 
 
 ## MenuLayer.loadEvents: menus from EventManager, the all-events drop-down shrinks to stay above the mini-game panel
@@ -2210,18 +2221,21 @@ func _syncOfferData() -> void:
 		return
 	_offerIconContainer.setIcons(OfferManager.getInstance().createIcons(OFFER_MENU_TYPES, false, 1.1, self))
 	var col: Control = ui("_layoutOffer1")
-	var top := 10.0
+	# LINEAR_VERTICAL (_setLayoutParam): each icon's scaled box centred, 10 above and below it (20 between two icons);
+	# `top` = the bottom of the icon above, its bottom margin included
+	var top := 0.0
 	var ranking := col.get_node_or_null("_iconRanking")
 	if ranking:
-		top += RankingIcon.SIZE.y + 10
+		top += 10 + RankingIcon.SIZE.y + 10
 	elif is_instance_valid(_iconRankingCommon) and _iconRankingCommon.visible:
-		top += _iconRankingCommon.size.y + 10
-	if is_instance_valid(_iconFishyBank):  # the piggy bank under the ranking icon, the offers under it
-		var h: float = _iconFishyBank.getDefaultSize().y * _iconFishyBank.scale.y
-		_iconFishyBank.position = Vector2((col.size.x if col.size.x > 0 else 100.0) * 0.5, top + h * 0.5)
-		top += h + 10
+		top += 10 + _iconRankingCommon.size.y + 10
 	var w := (col.size.x if col.size.x > 0 else 100.0)
-	_offerIconContainer.position = Vector2(w * 0.5 - OfferConstant.ICON_WIDTH * 0.9 * 0.5, top)
+	if is_instance_valid(_iconFishyBank):  # the piggy bank under the ranking icon, the offers under it
+		# (an EventItem: top-left origin, scaled around its centre pivot -> its centre is position + pivot)
+		var h: float = _iconFishyBank.size.y * _iconFishyBank.scale.y
+		_iconFishyBank.position = Vector2(w * 0.5, top + 10 + h * 0.5) - _iconFishyBank.pivot_offset
+		top += 10 + h + 10
+	_offerIconContainer.position = Vector2(w * 0.5 - OfferConstant.ICON_WIDTH * 0.9 * 0.5, top + 10)
 	_layoutZLPOfferIcon()  # (lobby session: the ZLP sale icon stays under the offers)
 
 

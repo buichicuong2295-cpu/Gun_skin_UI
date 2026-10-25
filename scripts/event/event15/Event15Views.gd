@@ -814,7 +814,8 @@ class Icon extends EventItem:
 		_iconView = BaseNode.new()
 		Event15Views._build(_iconView, Res.EVENT15_ICON_CCS)
 		add_child(_iconView)
-		_iconView.position = size * 0.5
+		_placeIconView()
+		resized.connect(_placeIconView)
 		_imgPlay = _iconView.ui("_imgPlay")
 		_imgReddot = _iconView.ui("_imgReddot")
 		_imgFrame = _iconView.ui("_imgFrame")
@@ -838,6 +839,13 @@ class Icon extends EventItem:
 		_txtAccum.visible = false
 		_imgFrame.add_child(_txtAccum)
 		_txtAccum.position = Vector2(_imgFrame.size.x * 0.5, _imgFrame.size.y * 0.4)
+
+	## _adjust: the layout at the default size's centre, Cocos y up: a bigger content size (the room column's
+	## setContentSize(120, 140)) keeps it at the bottom-left default rect, not the top (it drew 20 px above the row
+	## centre, its FULL label over the offer timer above)
+	func _placeIconView() -> void:
+		var d := getDefaultSize()
+		_iconView.position = Vector2(d.x * 0.5, size.y - d.y * 0.5)
 
 	func adjust() -> void:
 		if _timeText:

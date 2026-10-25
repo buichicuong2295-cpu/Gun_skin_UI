@@ -52,9 +52,14 @@ func run() -> int:
 	PersonalRecordData.getInstance().setUpdated(true)
 	gui.showChatType(GuiChat.TYPE.TITLE)
 	_check("title grid", not gui._labelNoTitle.visible and gui._gridView != null and gui._gridView.get_child_count() == 5)
+	_check("2 rows: no scroll (setTouchEnabled(nRow > 2))", not gui._listTitle.scroll_enabled)
 	if shots != "":
 		await RenderingServer.frame_post_draw
 		get_viewport().get_texture().get_image().save_png(shots.path_join("chat_titles.png"))
+	await _checkTitleDrag(gui, shots)
+	room.onTouchEndEvent(room.btnChat)  # the medal tap closed the board
+	await get_tree().create_timer(0.6).timeout
+	gui = rm.guiChat
 	if gui._listFish:
 		gui.showChatType(GuiChat.TYPE.CHEAT_FISH)
 		_check("fish cheat grid", gui._listFish.visible and gui._listFish.get_child_count() == GuiChat.getListFishCheat().size())
@@ -114,3 +119,116 @@ func run() -> int:
 	_check("clean text kept", BadWordConfig.filterBadWord("ban tot qua") == "ban tot qua")
 	room.queue_free()
 	return _fail
+
+
+func _win(p: Vector2) -> Vector2:
+	return get_tree().root.get_final_transform() * p
+
+
+func _mouse(p: Vector2, pressed: bool) -> void:
+	var e := InputEventMouseButton.new()
+	e.button_index = MOUSE_BUTTON_LEFT
+	e.pressed = pressed
+	e.button_mask = MOUSE_BUTTON_MASK_LEFT if pressed else 0
+	e.position = _win(p)
+	e.global_position = e.position
+	Input.parse_input_event(e)
+	Input.flush_buffered_events()
+
+
+func _mouseMove(from: Vector2, to: Vector2) -> void:
+	var e := InputEventMouseMotion.new()
+	e.button_mask = MOUSE_BUTTON_MASK_LEFT
+	e.position = _win(to)
+	e.global_position = e.position
+	e.relative = _win(to) - _win(from)
+	Input.parse_input_event(e)
+	Input.flush_buffered_events()
+
+
+func _touch(p: Vector2, pressed: bool) -> void:
+	var e := InputEventScreenTouch.new()
+	e.index = 0
+	e.pressed = pressed
+	e.position = _win(p)
+	Input.parse_input_event(e)
+	Input.flush_buffered_events()
+
+
+func _touchDrag(from: Vector2, to: Vector2) -> void:
+	var e := InputEventScreenDrag.new()
+	e.index = 0
+	e.position = _win(to)
+	e.relative = _win(to) - _win(from)
+	Input.parse_input_event(e)
+	Input.flush_buffered_events()
+
+
+## press at p (viewport), move up by dy in 8 frames, release
+func _drag(p: Vector2, dy: float, useTouch: bool) -> void:
+	if useTouch:
+		_touch(p, true)
+	else:
+		_mouse(p, true)
+	await get_tree().process_frame
+	var cur := p
+	for i in 8:
+		var nxt := p + Vector2(0, dy * (i + 1) / 8.0)
+		if useTouch:
+			_touchDrag(cur, nxt)
+		else:
+			_mouseMove(cur, nxt)
+		cur = nxt
+		await get_tree().process_frame
+	if useTouch:
+		_touch(cur, false)
+	else:
+		_mouse(cur, false)
+	await get_tree().create_timer(1.2).timeout
+
+
+func _medalCentre(icon: PersonalRecordIcon) -> Vector2:
+	var m: Control = icon._imgMedal
+	return m.get_global_transform_with_canvas() * (m.size * 0.5)
+
+
+## the title tab with 4 rows: a real drag from a medal (mouse, then touch) or from the gap between medals scrolls the
+## grid and doesn't show the title; a tap on a medal still sends INGAME_SHOW_TITLE and closes the board
+func _checkTitleDrag(gui: GuiChat, shots: String) -> void:
+	var ms := []
+	for i in 14:
+		var m := PersonalRecordData.Milestone.new()
+		m.setID(i % 8 + 1)
+		m.setLevel(1 + i % 3)
+		ms.append(m)
+	PersonalRecordData.getInstance().setMilestones(ms)
+	PersonalRecordData.getInstance().setUpdated(true)
+	gui.showChatType(GuiChat.TYPE.TITLE)
+	await get_tree().create_timer(0.3).timeout
+	var list: ScrollList = gui._listTitle
+	_check("14 titles: 4 rows scroll", list.scroll_enabled and list.has_overflow() and gui._gridView.get_child_count() == 14)
+	if shots != "":
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_png(shots.path_join("chat_titles_drag_before.png"))
+	var icon: PersonalRecordIcon = gui._gridView.get_child(4)  # 2nd row
+	await _drag(_medalCentre(icon), -150, false)
+	_check("mouse drag from a medal scrolls (to the end, a fling)", list._scroll_offset > 50)
+	_check("the drag shows no title (board open)", gui.isShowing())
+	if shots != "":
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_png(shots.path_join("chat_titles_drag_after.png"))
+	icon = gui._gridView.get_child(12)  # 4th row: the 2nd went out of the view
+	await _drag(_medalCentre(icon), 150, true)
+	_check("touch drag from a medal scrolls back", list._scroll_offset < 10 and gui.isShowing())
+	# the gap between two medals of a row (the grid node is not touch enabled)
+	var a := _medalCentre(gui._gridView.get_child(4))
+	var b := _medalCentre(gui._gridView.get_child(5))
+	await _drag((a + b) * 0.5 + Vector2(0, 30), -150, false)
+	_check("drag from the gap scrolls", list._scroll_offset > 50 and gui.isShowing())
+	icon = gui._gridView.get_child(9)
+	var p := _medalCentre(icon)
+	_mouse(p, true)
+	await get_tree().process_frame
+	_mouse(p, false)
+	await get_tree().process_frame
+	_check("tap on a medal shows the title (board closed)", not gui.isShowing())

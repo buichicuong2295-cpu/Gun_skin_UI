@@ -5,7 +5,7 @@
 class_name GC
 extends RefCounted
 
-const CLIENT_VERSION := 332
+const CLIENT_VERSION := 334  # gc.CLIENT_VERSION: >= 334 the server sends membership 4037 (VIP_CONFIG.CLIENT_VERSION_MEMBER_SHIP_6) and the proto broadcast
 const SERVER_INFO_EXP := 3  # minutes
 
 const SERVER_LOCAL := 0

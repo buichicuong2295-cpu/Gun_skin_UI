@@ -1,6 +1,7 @@
 ## Event16 (festival fruits) offline: the info reply (exchanges, fruits per gun power), enter (my fruits), drop rates
 ## (super mode guns with the same rates merged), a fruit drop (kept for the boss board), exchange checks, the theme
-## (frames / layouts / fish spine of the theme).
+## (frames / layouts / fish spine of the theme); "Đổi" tapped on a blind box row (eternal frame) -> the exchange, the
+## claim layer, the box open / quick open popups above it (lobby + room).
 ## Run: godot --path . res://tests/runner.tscn -- res://tests/scene/test_event16.gd [shot_dir]
 extends Node
 
@@ -55,8 +56,220 @@ func run() -> int:
 	await _layer(data)
 	await _basket(net, data)
 	await _room(net, data)
+	await _exchangeBlindBox(data)
 	data.clearLogin()
 	return _fail
+
+
+## captures the exchange requests (the reply is given by the test)
+class StubNet extends Event16NetworkHandler:
+	var sent: Array = []
+	func sendExchangeRequest(milestoneId: int, multiple: int) -> void:
+		sent.append([milestoneId, multiple])
+
+
+## captures the box open / quick open requests
+class StubBlindBoxNet extends BlindBoxManager.Network:
+	var opens: Array = []
+	var quickOpens: Array = []
+	func sendOpenBlindBox(boxId: int, boxAmount: int) -> void:
+		BlindBoxManager.getInstance().setPendingOpenBlindBox(true)
+		opens.append([boxId, boxAmount])
+	func sendQuickOpenBlindBox(boxes: Array) -> void:
+		quickOpens.append(boxes)
+
+
+## the control the GUI gives a press at p (Godot input goes by the tree order, not z_index)
+func _hoveredAt(p: Vector2) -> Control:
+	var m := InputEventMouseMotion.new()
+	m.position = p
+	m.global_position = p
+	get_viewport().push_input(m, true)
+	await get_tree().process_frame
+	return get_viewport().gui_get_hovered_control()
+
+
+func _tapAt(p: Vector2) -> void:
+	await _hoveredAt(p)
+	for down in [true, false]:
+		var e := InputEventMouseButton.new()
+		e.button_index = MOUSE_BUTTON_LEFT
+		e.pressed = down
+		e.position = p
+		e.global_position = p
+		get_viewport().push_input(e, true)
+		await get_tree().process_frame
+
+
+static func _centre(c: Control) -> Vector2:
+	return c.get_global_transform_with_canvas() * (c.size * 0.5)
+
+
+static func _within(c: Control, root: Node) -> bool:
+	return c != null and (c == root or root.is_ancestor_of(c))
+
+
+## "Đổi" on the rows giving a blind box (the first row, the eternal frame + glow over the row): a real tap on the
+## button sends the exchange (the frame, PASS once in the list, took the press), then the server's replies: the claim
+## layer, the gun / wings box opened at once (BLIND_BOX_OPEN -> the gacha popup), the normal box quick opened after
+## the inventory list (BLIND_BOX_QUICK_OPEN -> the reward popup), each above the Event16 layer, in the lobby and a room
+func _exchangeBlindBox(data: Event16Data) -> void:
+	var args := OS.get_cmdline_user_args()
+	var shots: String = args[1] if args.size() > 1 and DisplayServer.get_name() != "headless" else ""
+	var im := ItemsManager.getInstance()
+	var eternal = null
+	for c in im._configs.values():
+		if EndlessBossUtils.isEternalConfig(c) and not im.checkItemGroup(c.getId(), ItemConstants.GROUP.BLIND_BOX):
+			eternal = c.getId()
+			break
+	var skins := im.getItemsConfigByCategories([ItemConstants.CATEGORY.GUN_SKIN])
+	var gift := {"itemId": skins[0].getId() if skins.size() > 0 else -2, "amount": 1}
+	var net0 := Event16NetworkHandler._inst
+	var stub := StubNet.new()
+	Event16NetworkHandler._inst = stub
+	var bb := BlindBoxManager.getInstance()
+	var bbNet0 := bb._network
+	var bbStub := StubBlindBoxNet.new()
+	bb._network = bbStub
+	var tm := TutorialManager.getInstance()
+	var loggedIn0 := Net.getIsLoggedIn()
+	var firstLoad0 = tm._firstLoadResDone
+	var screen0 = ScreenMgr._current
+	var scene0 := get_tree().current_scene
+	Net.setIsLoggedIn(false)  # (offline: no packets) the quick open gate is ScreenMgr's screen + the lobby loaded
+	tm._firstLoadResDone = true
+	var cases := [[ItemConstants.ITEM_ID.BLIND_BOX_GUN, "lobby"], [ItemConstants.ITEM_ID.BLIND_BOX_WINGS, "lobby"],
+		[ItemConstants.ITEM_ID.BLIND_BOX_WHITE, "lobby"], [ItemConstants.ITEM_ID.BLIND_BOX_GUN, "room"],
+		[ItemConstants.ITEM_ID.BLIND_BOX_WHITE, "room"]]
+	for cs in cases:
+		var box: int = cs[0]
+		var where: String = cs[1]
+		var tag := "%d %s" % [box, where]
+		var screen: Control
+		if where == "room":
+			LobbyModule.getInstance().myUserInfo = {"userId": 1, "gold": 500000, "avatar": "", "level": 30}
+			RoomModule.getInstance().myUserId = 1
+			var room := RoomScene.new()
+			get_tree().root.add_child(room)
+			var z := RoomPackets.CmdReceiveIngameZoneInfoNew.new()
+			z.userList = [{"userId": 1, "seat": RoomUtil.CHAIR.BOTTOM_LEFT, "gold": 500000, "gunPower": 100, "level": 30}]
+			room.onZoneInfo(z)
+			screen = room
+		else:
+			screen = Control.new()
+			screen.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+			get_tree().root.add_child(screen)
+		get_tree().current_scene = screen
+		ScreenMgr._current = screen
+		stub.sent = []
+		var rewards := [{"itemId": box, "amount": 1}, {"itemId": ItemConstants.ITEM_ID.GEM, "amount": 59900},
+			{"itemId": ItemConstants.ITEM_ID.GOLD, "amount": 99900}]
+		var exchanges := [{"id": 9, "requires": [{"fruitId": F[0], "amount": 50}, {"fruitId": F[1], "amount": 26},
+			{"fruitId": F[2], "amount": 10}, {"fruitId": F[3], "amount": 4}, {"fruitId": F[4], "amount": 2}], "rewards": rewards}]
+		if eternal != null:
+			exchanges.append({"id": 8, "requires": [{"fruitId": F[0], "amount": 1}], "rewards": [{"itemId": eternal, "amount": 1}]})
+		stub.onEvent16Info({"endTime": Time.get_unix_time_from_system() + 3600, "tokenPrice": 1000, "tokenUnit": 1,
+			"exchanges": exchanges, "ingameDrops": [{"gunValue": 100, "fruitIds": F}]})
+		data.setCurrentFruit({F[0]: 60, F[1]: 30, F[2]: 20, F[3]: 10, F[4]: 5})
+		var layer := Event16Manager.getInstance().showEventLayer()
+		await get_tree().create_timer(1.0).timeout
+		var rows := {}
+		for w in layer._milestoneWidgets:
+			rows[w.getMilestoneId()] = w
+		var row: Event16Views.MilestoneWidget = rows.get(9)
+		var btn: Control = row.ui("_btnExchange") if row else null
+		_check("%s: box row affordable, eternal frame shown" % tag, row != null and row.canExchange() \
+			and (row.ui("_frameEternal1") as Control).visible)
+		var hov: Control = await _hoveredAt(_centre(btn))
+		_check("%s: the press at the exchange button reaches it (not the eternal frame)" % tag, _within(hov, btn))
+		if shots != "" and box == ItemConstants.ITEM_ID.BLIND_BOX_GUN and where == "lobby":
+			await RenderingServer.frame_post_draw
+			get_viewport().get_texture().get_image().save_png(shots.path_join("event16_exchange_box_row.png"))
+		await _tapAt(_centre(btn))
+		_check("%s: tap -> exchange sent" % tag, stub.sent == [[9, 1]])
+		# a tap on the box reward reaches the list's tap (through the IGNORE image), on the reward -> the box contents
+		# (Event16Layer hit-tests get_global_mouse_position: the real cursor, not the pushed press, so onTap here)
+		if where == "lobby":
+			var rw = row.getRewardWidgets()[0]
+			var rp: Vector2 = rw._img.get_global_rect().get_center()
+			var listTaps := [0]
+			var onListTap := func(_r): listTaps[0] += 1
+			layer._list.item_clicked.connect(onListTap)
+			await _tapAt(rp)
+			layer._list.item_clicked.disconnect(onListTap)
+			rw.onTap()
+			await get_tree().create_timer(0.5).timeout
+			var info := screen.get_node_or_null("BlindPopupInfoPopup")
+			_check("%s: tap on the box reward -> the list's tap on it, its info popup" % tag, listTaps[0] == 1 \
+				and rw.hitTip(rp) and info != null)
+			if info:
+				info.queue_free()
+				await get_tree().process_frame
+		if rows.has(8):
+			var b8: Control = rows[8].ui("_btnExchange")
+			await _tapAt(_centre(b8))
+			_check("%s: eternal row (glow): tap -> exchange sent" % tag, stub.sent == [[9, 1], [8, 1]])
+		# the server: the exchange reply, then the box comes into the inventory
+		stub.onEvent16Exchange({"resultCode": Event16Constants.EXCHANGE.SUCCESS, "rewards": rewards,
+			"fruits": [{"fruitId": F[0], "amount": 10}]})
+		await get_tree().process_frame
+		var claim: ClaimItemLayer = null
+		for c in screen.get_children():
+			if c is ClaimItemLayer:
+				claim = c
+		_check("%s: claim layer shown above the Event16 layer" % tag, claim != null and claim.get_index() > layer.get_index() \
+			and claim.z_index >= layer.z_index and data.getFruitAmount(F[0]) == 10)
+		var opensBefore := bbStub.opens.size()
+		Net.setIsLoggedIn(true)  # the quick open gate (offline: a packet sent shows the lost connection popup)
+		if im.checkItemCategory(box, ItemConstants.CATEGORY.BB_NORMAL):
+			LobbyModule.getInstance().cmdReceiveInventory({"simpleItems": [{"itemId": box, "quantity": 1}]})
+			await get_tree().create_timer(0.1).timeout
+			_check("%s: normal box: quick open sent" % tag, bbStub.quickOpens.size() == 1 \
+				and bbStub.quickOpens[0] == [{"boxId": box, "boxAmount": 1}])
+			bbStub.quickOpens = []
+			bbStub.onQuickOpenBlindBoxResponse({"boxes": [{"boxId": box, "boxAmount": 1}], "rewards": [gift]})
+		else:
+			im.addItemInventoryAmount(box, 1)
+			_check("%s: gun / wings box: opened at once" % tag, bbStub.opens.size() == opensBefore + 1 and bbStub.opens[-1] == [box, 1])
+			bbStub.onOpenBlindBoxResponse({"boxId": box, "rewards": [gift]})
+		await get_tree().create_timer(1.0).timeout
+		if shots != "" and where == "lobby":
+			await RenderingServer.frame_post_draw
+			get_viewport().get_texture().get_image().save_png(shots.path_join("event16_exchange_box_%d.png" % box))
+		var pop: Control = screen.get_node_or_null("BlindBoxRewardPopup" if im.checkItemCategory(box, ItemConstants.CATEGORY.BB_NORMAL) \
+			else "BlindBoxOpenPopup")
+		_check("%s: box popup shown, drawn and taken above the claim layer + Event16 layer" % tag, pop != null and pop.visible \
+			and pop.get_index() > layer.get_index() and pop.get_index() > claim.get_index() and pop.z_index >= claim.z_index)
+		hov = await _hoveredAt(get_viewport().get_visible_rect().get_center())
+		_check("%s: a press at the centre goes to the box popup" % tag, _within(hov, pop))
+		if pop is BlindBoxOpenPopup:
+			(pop as BlindBoxOpenPopup)._onSkipGachaPressed()
+			await get_tree().create_timer(2.5).timeout
+			(pop as BlindBoxOpenPopup).collectItems()
+		elif pop is BlindBoxRewardPopup:
+			var cb: Control = (pop as BlindBoxRewardPopup)._btnClaim
+			await get_tree().create_timer(1.0).timeout
+			await _tapAt(_centre(cb))
+		await get_tree().create_timer(3.0).timeout
+		_check("%s: box flow done, queue free" % tag, not is_instance_valid(pop) \
+			and not RewardOpeningQueueManager.getInstance().isBusy() and not bb.isPendingOpenBlindBox())
+		# the claim layer: its button, then closed
+		if is_instance_valid(claim):
+			hov = await _hoveredAt(_centre(claim._btnClaim))
+			_check("%s: claim button takes the press" % tag, _within(hov, claim._btnClaim))
+			await _tapAt(_centre(claim._btnClaim))
+			await get_tree().create_timer(2.5).timeout
+		Net.setIsLoggedIn(false)
+		layer.hide_popup()
+		await get_tree().create_timer(0.5).timeout
+		screen.queue_free()
+		await get_tree().process_frame
+	Net.setIsLoggedIn(loggedIn0)
+	tm._firstLoadResDone = firstLoad0
+	ScreenMgr._current = screen0
+	get_tree().current_scene = scene0
+	bb._network = bbNet0
+	Event16NetworkHandler._inst = net0
 
 
 func _room(net: Event16NetworkHandler, data: Event16Data) -> void:

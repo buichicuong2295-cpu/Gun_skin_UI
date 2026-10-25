@@ -44,7 +44,7 @@ static func attach(label: Label) -> CKText:
 	# a custom-size text anchored by percent has no width until its parent is laid out (out of the tree its size is
 	# its minimum): the first fit shrank the font to 1 (Prophecy roll button). The Cocos text has its size from the
 	# start; here the fits run again once the real size is known.
-	if t.get_meta(&"ck_custom_size", false):
+	if t.get_meta(&"ck_custom_size", false) and not t.resized.is_connected(t._onResized):  # attach runs twice on adopted layouts
 		t.resized.connect(t._onResized)
 	return t
 

@@ -6,6 +6,9 @@ extends EventItem
 
 var _spine: EventSpine = null
 var _currentSpineAtlas := ""
+## false for the copy inside the unlocked feature icon (IconFeature): in the JS it takes StreakManager's icon over
+## and clears it on exit, losing the lobby's (StreakUpPopup flies to it, the red dot / freeze spine refresh it)
+var registerIcon := true
 
 
 func _init() -> void:
@@ -63,7 +66,8 @@ func _ready() -> void:
 
 
 func _enter_tree() -> void:
-	StreakManager.getInstance().setIcon(self)
+	if registerIcon:
+		StreakManager.getInstance().setIcon(self)
 
 
 func _exit_tree() -> void:

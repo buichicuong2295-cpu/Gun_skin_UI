@@ -50,14 +50,16 @@ func _init() -> void:
 	add_child(_btnIconDaily)
 
 
-## mascot at 10 % / 10 % (Cocos), callout 130 above it, the icon over the lobby's shop button
+## mascot at (10 %, 10 %) of the _rootNode centred on the screen (Cocos (60 %, 60 %)), callout 130 above it,
+## the icon over the lobby's shop button
 func _place(lobby: Control) -> void:
 	var win := GameUtils.getWinSize(self)
-	var m := Vector2(win.x * 0.1, win.y * 0.9)
+	var m := Vector2(win.x * 0.6, win.y * 0.4)
 	_mascot.position = m - _mascot.size * 0.5
 	var callout := GuiCallOut.create(Localization.text("txt_open_clam_remind"))
+	callout.name = "_guiCallout"
 	add_child(callout)
-	callout.setPos(m + Vector2(-20, -130))  # the bubble turns away from the screen edges
+	callout.position = m + Vector2(-20, -130)  # setPosition: keeps TYPE_TOP_LEFT (setType commented out in the JS)
 	callout.show_callout()
 	var p := win * 0.5
 	if lobby and lobby.has_method(&"hasUi") and lobby.hasUi("_btnMedalShop"):

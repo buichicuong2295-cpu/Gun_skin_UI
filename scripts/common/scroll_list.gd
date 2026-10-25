@@ -743,10 +743,13 @@ func _emitItemClicked(local_pos: Vector2) -> void:
 ## Buttons keep their own filter so `pressed` signals work natively; drag
 ## events still bubble because Buttons don't stop them by default in PASS
 ## mode (handled internally by BaseButton).
+## IGNORE Controls stay IGNORE (a Cocos node that is not touch enabled): the press goes through them to the node
+## below and bubbles to the list anyway, while a PASS overlay drawn over a button (the Event16 row's eternal frame
+## over its exchange button) took the press and the button never got it.
 func _setItemMousePass(item: Control) -> void:
 	var stack: Array[Node] = [item]
 	while not stack.is_empty():
 		var n: Node = stack.pop_back()
-		if n is Control and not (n is BaseButton):
+		if n is Control and not (n is BaseButton) and (n as Control).mouse_filter != Control.MOUSE_FILTER_IGNORE:
 			(n as Control).mouse_filter = Control.MOUSE_FILTER_PASS
 		stack.append_array(n.get_children())

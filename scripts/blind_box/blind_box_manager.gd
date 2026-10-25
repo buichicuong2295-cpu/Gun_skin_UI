@@ -197,6 +197,9 @@ func _showOpenNow(boxId: int, rewards: Array, done: Callable, cancel: Dictionary
 	var popup := BlindBoxOpenPopup.new()
 	popup.setOnCloseDoneCallback(done)
 	PopupManager.showLayer(popup, "BlindBoxOpenPopup", parent)
+	# parent.addChild(popup, 1000): above the sub popup layer's claim layer (z 1000, an Event16 exchange giving the
+	# box shows both); at z 100 the claim layer hid it while the popup still took the presses
+	popup.z_index = RewardManager.SUB_POPUP_ZORDER
 	PopupManager.keepInputAbove(popup)
 	popup.setInfo(boxId, rewards)
 	popup.play()

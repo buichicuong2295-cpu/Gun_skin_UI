@@ -33,7 +33,7 @@ static func create(text: String = "", sz: Vector2 = Vector2(500, 200), def_font:
 	label.size = sz
 	label._autoHeight = sz.y <= 0
 	label.fit_content = label._autoHeight
-	label.setDefaultFont(def_font)
+	label.setDefaultFont(def_font if def_font else Utility.getDefaultFont())  # defFont: fonts/gc.DEFAULT_FONT
 	label.setDefaultColor(def_color)
 	label.setDefaultSize(def_size)
 	label.setDefaultAlignHorizontal(align_h)
@@ -42,13 +42,14 @@ static func create(text: String = "", sz: Vector2 = Vector2(500, 200), def_font:
 	return label
 
 
-## CustomRichText.createFromText(textNode, replaceOrigin): same rect, font, size, colour and alignment as the Label
+## CustomRichText.createFromText(textNode, replaceOrigin): same rect, size, colour and alignment as the Label, in
+## fr.ClientConfig.getFontDefault() (font_default_bold) whatever the Text's font: the layout Text has none, Godot's
+## fallback font drew the pegasus accumulated gold thin
 static func createFromText(text_node: Label, replace_origin: bool = true) -> CustomRichText:
 	var ls := text_node.label_settings
-	var font: Font = ls.font if ls else null
 	var fsize := ls.font_size if ls else 20
 	var color := ls.font_color if ls else Color.WHITE
-	var rt := create(text_node.text, text_node.size, font, fsize, color,
+	var rt := create(text_node.text, text_node.size, Utility.getDefaultFont(), fsize, color,
 		_alignFromLabelH(text_node.horizontal_alignment), _alignFromLabelV(text_node.vertical_alignment))
 	rt.name = text_node.name
 	rt.anchor_left = text_node.anchor_left

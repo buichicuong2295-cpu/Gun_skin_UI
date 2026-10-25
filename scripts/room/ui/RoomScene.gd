@@ -4438,6 +4438,28 @@ func stopUpdateHint() -> void:
 	_hintRunning = false
 
 
+## the version 1 tutorial's gold step arrow (NewTutorialLayer._createStep02Arrow): a Cocos point of the upright
+## tutorial layer (this.width: the game frame it covers) by my gold, pointing down, bobbing dy
+func getTutorialStep02Config() -> Dictionary:
+	var x := 0.0
+	var y := 0.0
+	var rotation_ := 90.0
+	var dy := 25.0
+	var _dx := 130.0
+	var _dy := 80.0
+	var width: float = imageInGame.size.x if imageInGame else size.x
+	match myGun._chair if myGun else -1:
+		CHAIR.BOTTOM_LEFT, CHAIR.TOP_RIGHT:
+			x = _dx
+			y = _dy
+			rotation_ = 90
+		CHAIR.BOTTOM_RIGHT, CHAIR.TOP_LEFT:
+			x = width - _dx
+			y = _dy
+			rotation_ = 90
+	return {"x": x, "y": y, "rotation": rotation_, "dy": dy}
+
+
 ## updateHint: a hint over a random fish every cooldown
 func _updateHint(dt: float) -> void:
 	if not _hintRunning:

@@ -3,9 +3,7 @@
 ## items) and the base of TutorialLayerVersion2 (mascot + callout, shoot hand, touch bubbles, fish talk hints).
 ## A Control the size of the game frame (RoomScene.imageInGame, turned upright by TutorialRoom); JS positions are
 ## Cocos points of the layer (y up), _cc() turns them into local ones.
-## TODO(v1): the gift item step shows the message only (SpriteListFistItem: the FREEMODE items as ButtonItemSkill with
-## their hint), the gold step arrow needs RoomScene.getTutorialStep02Config, showPanPan needs _addNewbieAssistant
-## (none ported in the room).
+## TODO(v1): showPanPan needs _addNewbieAssistant (not ported in the room).
 class_name NewTutorialLayer
 extends Control
 
@@ -153,7 +151,7 @@ func _runActionHintGold(stepTime: float) -> void:
 	_scheduleOnce(func(): reportAndNext(stepTime), stepTime)
 
 
-## the arrow toward my gold (RoomScene.getTutorialStep02Config: not ported, see the header)
+## the arrow toward my gold (RoomScene.getTutorialStep02Config), bobbing and pulsing for time
 func _createStep02Arrow(time: float) -> void:
 	var room := RoomScene.instance
 	if not is_instance_valid(room) or not room.has_method(&"getTutorialStep02Config"):
@@ -281,7 +279,8 @@ func _hintGun() -> void:
 	_showMascotCaNoc(CFG.HINT_TIME_GUN, size.x * 0.3, size.y * 0.4, hint)
 
 
-## step 9: "here are some items" (the item list: TODO(v1), see the header); OK / close -> next
+## step 9: "here are some items": my FREEMODE items (SpriteListFistItem) where the emoticon was; OK / close -> next
+## (the items are already in the room's item bar, nothing flies)
 func _runActionGiftItem() -> void:
 	var listItem: Array = ItemsManager.getInstance().getItemsInventoryByCategory(ItemConstants.CATEGORY.FREEMODE, true)
 	if listItem.size() < 1:
@@ -290,6 +289,10 @@ func _runActionGiftItem() -> void:
 	if popup == null:
 		return
 	popup.imageEmo.visible = false
+	var spriteListItem := SpriteListFistItem.new()
+	spriteListItem.setListItem(listItem)
+	spriteListItem.position = popup.imageEmo.position + UIUtils.pivotOf(popup.imageEmo)
+	popup.imagePannel.add_child(spriteListItem)
 	if popup.has_method(&"onClosed"):
 		popup.onClosed(func(): reportAndNext(0))
 

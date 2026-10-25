@@ -87,7 +87,7 @@ func getListIconFeature() -> Array:
 
 
 ## IconFeature: a feature's icon (fitted), its name under it, a rotating light while it flies to the lobby
-## TODO(GĐ4): the STREAK feature shows an EventItemStreak inside the icon in JS
+## (the STREAK feature shows an EventItemStreak inside the icon)
 class IconFeature extends BaseNode:
 	var _featureId := 0
 	var _imgIconSize := Vector2.ZERO
@@ -111,6 +111,15 @@ class IconFeature extends BaseNode:
 			img.pivot_offset = img.size * 0.5
 			img.scale = Vector2.ONE * minf(_imgIconSize.x / img.size.x, _imgIconSize.y / img.size.y)
 		(ui("_txtName") as Label).text = Localization.text(d.getFeatureNameById(featureId))
+		# the streak's icon is only the flame frame: the lobby streak icon (its spine) plays inside, at 0.65, its
+		# centre at (0.5, 0.58) of the icon
+		if _featureId == UnlockFeatureData.FEATURE_ID.STREAK:
+			var iconStreak := EventItemStreak.new()
+			iconStreak.registerIcon = false  # the lobby's streak icon stays StreakManager's
+			iconStreak.scale = Vector2.ONE * 0.65
+			iconStreak.position = Vector2(img.size.x * 0.5, img.size.y * (1 - 0.58)) - iconStreak.pivot_offset
+			img.add_child(iconStreak)
+			iconStreak.lockPresses()
 
 	## UIUtils.smallerTextWidth: the name shrinks to fit
 	func setMaxWidth(w: float) -> void:

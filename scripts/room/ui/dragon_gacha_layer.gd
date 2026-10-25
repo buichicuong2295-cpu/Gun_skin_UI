@@ -62,12 +62,9 @@ func _init() -> void:
 	_auraMove = ui("_auraMove")
 	CCZOrder.setLocalZOrder(_aura, 1)
 	CCZOrder.setLocalZOrder(_auraMove, 1)
-	# _aura / _auraMove are ccs ParticleObjectData (effectChoose.plist, blend 775/1 ~ additive) at their node point
-	for a in [_aura, _auraMove]:
-		var p := CCParticleSystem.create(Res.dragon_gacha_aura_plist)
-		p.name = "aura"
-		a.add_child(p)
-		p.position = Vector2.ZERO
+	# _aura / _auraMove are ccs ParticleObjectData (effectChoose.plist, blend 775/1 = screen) in the layout; drawn
+	# additive here (Godot has no screen blend) they became a big white swirl over the top slot, unlike the device
+	# build: left out (user check 2026-10-26), the sun trail and the choose lights carry the effect
 	# _frame2 BlendFunc 770/1: the scene's additive CanvasItemMaterial (csd2tscn)
 	# cc.ParticleSun at the moving aura's (0, 0): life 0.2 +- 0.15, speed 20 +- 5, size 150, fire.png
 	var sun := CCParticleSystem.createSun()

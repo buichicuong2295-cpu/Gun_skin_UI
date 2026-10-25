@@ -140,6 +140,9 @@ func syncItems(items: Array) -> void:
 	_cells = []
 	var cell := InventoryItemUI.SIZE
 	var w := _scroll.size.x
+	# CKTableViewDelegate.align: the 3 columns centred in the slot (the view's width); H_ALIGN.LEFT starts a short last
+	# row at the full rows' first column
+	var bx := (w - (cell.x * COLS + DX * (COLS - 1))) * 0.5 + cell.x * 0.5
 	var rows := ceili(float(items.size()) / COLS)
 	for r in rows:
 		var row := Control.new()
@@ -156,7 +159,7 @@ func syncItems(items: Array) -> void:
 			ui_.setInfo(items[i], i)
 			ui_.enableTxtEternal()
 			ui_.setIsNew(InventoryManager.getInstance().isNewSkin(items[i].getId()))  # customizeCell
-			ui_.position = Vector2(cell.x * 0.5 + c * (cell.x + DX), DY + cell.y * 0.5)  # left aligned
+			ui_.position = Vector2(bx + c * (cell.x + DX), DY + cell.y * 0.5)
 			_cells.append(ui_)
 
 

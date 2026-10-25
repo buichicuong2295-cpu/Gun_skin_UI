@@ -20,6 +20,26 @@ func _shot(name: String) -> void:
 	get_viewport().get_texture().get_image().save_png(_shots.path_join(name + ".png"))
 
 
+## a real tap: motion, press, release pushed into the viewport (GUI picks the control under it)
+func _click(p: Vector2) -> void:
+	var vp := get_viewport()
+	var m := InputEventMouseMotion.new()
+	m.position = p
+	m.global_position = p
+	vp.push_input(m, true)
+	var d := InputEventMouseButton.new()
+	d.button_index = MOUSE_BUTTON_LEFT
+	d.pressed = true
+	d.position = p
+	d.global_position = p
+	vp.push_input(d, true)
+	await get_tree().process_frame
+	var u := d.duplicate()
+	u.pressed = false
+	vp.push_input(u, true)
+	await get_tree().process_frame
+
+
 func run() -> int:
 	var args := OS.get_cmdline_user_args()
 	_shots = args[1] if args.size() > 1 else ""
@@ -41,6 +61,10 @@ func run() -> int:
 		"boxId": ItemConstants.ITEM_ID.BLIND_BOX_GUN})
 	im.addItemInventory(frag0, ItemData.create(frag0, 3, -1), true)
 	InventoryManager.getInstance().setNewSkinIds([1])
+	# the gun box contents (BLIND_BOX_INFO): the info popup grid on a tap of the box
+	var boxSkins := im.getItemsConfigByCategories([ItemConstants.CATEGORY.GUN_SKIN]).slice(0, 6)
+	BlindBoxManager.getInstance().getNetwork().onBlindBoxInfoResponse({"boxesInfo": [{"boxId": ItemConstants.ITEM_ID.BLIND_BOX_GUN,
+		"rewards": boxSkins.map(func(c): return {"itemId": c.getId(), "amount": 7})}]})
 	var items := InventoryUtils.getInventoryConsumableItems()
 	_check("consumable items listed", items.size() >= 6)
 
@@ -83,6 +107,38 @@ func run() -> int:
 			_check("box icon at its frame size, tag scale min(w, h) / 100", icon.size.is_equal_approx(tex) and icon.scale == Vector2.ONE
 				and is_equal_approx(prog._item._tagNewBlindBox.scale.x, minf(icon.size.x, icon.size.y) / 100.0))
 	await _shot("inventory_consumable")
+	if tab._itemId == frag and prog:
+		# JS ItemHintDelegate.showItemHint: a blind box opens BlindBoxInfoPopup (its contents); a real pushed tap at the box icon
+		var icon := prog._item.getImgItem()
+		var at: Vector2 = icon.get_global_transform_with_canvas() * (icon.size * 0.5)
+		await _click(at)
+		await get_tree().create_timer(0.5).timeout
+		var info := get_tree().current_scene.get_node_or_null("BlindPopupInfoPopup") as CanvasItem
+		_check("tap on the box icon opens its info popup", info is BlindBoxInfoPopup and info.visible and info.getCells().size() >= 1
+			and info.get_index() > inv.get_index() and info.z_index > inv.z_index + 10)  # the tabs / tip draw at inv + 1..10
+		await _shot("inventory_blind_box_info")
+		if info:
+			# the popup takes the taps: its close button (a real tap) closes it
+			var close: Control = info.ui("_btnClose")
+			await _click(close.get_global_transform_with_canvas() * (close.size * 0.5))
+			await get_tree().create_timer(0.5).timeout
+			_check("popup close button tap closes it", get_tree().current_scene.get_node_or_null("BlindPopupInfoPopup") == null)
+		# the same tap again (setItemID ran again: one callback, not one per call)
+		tab.showItemInfo(frag)
+		await get_tree().process_frame
+		await _click(at)
+		await get_tree().create_timer(0.3).timeout
+		info = get_tree().current_scene.get_node_or_null("BlindPopupInfoPopup") as CanvasItem
+		_check("second tap opens it again", info != null)
+		if info:
+			info.queue_free()
+			await get_tree().process_frame
+		# the "+" (find more, JS addClickEventListener) under a real tap: a piece has no source -> the tip
+		var plus: Control = tab.ui("_btnFindMore")
+		await _click(plus.get_global_transform_with_canvas() * (plus.size * 0.5))
+		await get_tree().create_timer(0.3).timeout
+		_check("real tap on + shows the find more tip", inv._tip.visible)
+		inv._tip.visible = false
 	cells[2].onClicked()
 	await get_tree().process_frame
 	_check("tap shows its info + selection", tab._itemId == cells[2].getId() and cells[2].ui("_imgSelected").visible)

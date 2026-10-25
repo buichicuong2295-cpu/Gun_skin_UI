@@ -1,13 +1,15 @@
 ## The offer columns with the piggy bank (Event15) icon: the room's left feature column (GuiRoomLayoutFeature: the
 ## freemode offers head it, the piggy under them, its 120 x 140 content keeping the Cocos bottom-left layout) and the
-## lobby's offer columns (MenuLayer LINEAR_VERTICAL: piggy, main menu offers in column 1, the first pay icon in
-## column 2), 0 / 1 / 2 offers, piggy full or not: nothing overlaps.
+## lobby's offer columns (MenuLayer LINEAR_VERTICAL: the ranking hub icon, piggy, main menu offers in column 1, the
+## first pay icon in column 2), ranking icon shown / hidden, 0 / 1 / 2 offers, piggy full or not: nothing overlaps
+## (labels and timers included).
 ## Run: godot --path . res://tests/runner.tscn -- res://tests/scene/test_offer_columns.gd [shot_dir]
 extends Node
 
 const E15 = preload("res://tests/scene/test_event15.gd")
 const OF = preload("res://tests/scene/test_offer_features.gd")
 const TO = preload("res://tests/scene/test_offer.gd")
+const RC = preload("res://tests/scene/test_ranking_common.gd")
 const OFFERS := [["A", 2, "1", [[-2, 1, 369000.0]], 22000.0, 16, 5001], ["B", 2, "2", [[-2, 1, 100000.0]], 50000.0, 64, 5002]]
 
 var _fail := 0
@@ -47,6 +49,25 @@ static func _piggyRect(icon: Event15Views.Icon) -> Rect2:
 		if n.visible:
 			r = r.merge(n.get_global_rect())
 	return r.grow(-2)
+
+
+## the ranking hub icon's drawn box (its button image, the time under it)
+static func _rankingRect(icon: RankingCommonIcon) -> Rect2:
+	var r: Rect2 = (icon.ui("_btnRanking") as Control).get_global_rect()
+	var t := icon.ui("_labelTimeRemain") as Label
+	if t.is_visible_in_tree() and t.text != "":
+		r = r.merge(t.get_global_rect())
+	return r.grow(-2)
+
+
+## RANKING_INFO + the royal RANKING_DETAIL_INFO (test_ranking_common): the royal icon heads the column
+static func _ranking() -> void:
+	var T := ProtoEnum.ranking.RankingType
+	var net := RankingCommonModule.getInstance().getNetwork()
+	net.onGameMessage(ProtoCmd.RANKING_INFO, RC._proto(ProtoCmd.RANKING_INFO, "ranking.ResponseRankingInfo",
+		{priorityType = T.Royal, types = [T.Royal]}))
+	net.onGameMessage(ProtoCmd.RANKING_DETAIL_INFO, RC._proto(ProtoCmd.RANKING_DETAIL_INFO,
+		"ranking.ResponseRankingDetailInfo", RC._detail(4)))
 
 
 ## an offer icon's box (zero-size node centred on its origin, SIZE scaled)
@@ -98,6 +119,7 @@ func _testRoom(full: bool, nOffer: int) -> void:
 func _testLobby() -> void:
 	_event15(true)
 	_offers(OfferConstant.TYPE.MAIN_MENU, 2)
+	_ranking()
 	TO.new()._seedShop()
 	for k in ["TIME", "CHANNEL_IDS", "CHANNEL", "DAY"]:
 		UserData.setStringFromKey(OfferFistPayData.KEY + "_" + k + "_990001", "")
@@ -118,20 +140,50 @@ func _testLobby() -> void:
 	if lobbies.is_empty():
 		return
 	var lobby: LobbyLayer = lobbies[0]
-	var piggy := lobby._iconFishyBank as Event15Views.Icon
 	var firstPay := lobby.ui("_layoutOffer2").get_node_or_null("_iconOfferFirstPay") as Control
 	if firstPay == null:
 		for c in lobby.ui("_layoutOffer2").get_children():
 			if c is OfferIcon:
 				firstPay = c
-	var offers: Array = lobby._offerIconContainer.getIcons()
-	_check("lobby: piggy, 2 offers, first pay icon", piggy != null and offers.size() == 2 and firstPay != null)
-	if piggy and firstPay:
-		var pr := _piggyRect(piggy)
-		var col1: Rect2 = (lobby.ui("_layoutOffer1") as Control).get_global_rect()
-		_check("lobby: the piggy centred in column 1", absf(pr.get_center().x - col1.get_center().x) < 6)
-		_check("lobby: the piggy overlaps no offer / the first pay icon",
-			(offers + [firstPay]).all(func(i): return not _iconRect(i).intersects(pr)))
-		_check("lobby: the offers under the piggy", offers.all(func(i): return _iconRect(i).position.y >= pr.end.y))
-	await _shot("offer_col_lobby")
+	_check("lobby: the first pay icon", firstPay != null)
+	# [piggy full, offers, ranking icon shown]
+	for c in [[true, 2, true], [false, 2, true], [true, 1, true], [true, 0, true], [true, 2, false], [false, 1, false]]:
+		await _checkLobbyColumn(lobby, firstPay, c[0], c[1], c[2])
 	OfferFistPayData.getInstance().clearOnLogin()
+
+
+func _checkLobbyColumn(lobby: LobbyLayer, firstPay: Control, full: bool, nOffer: int, ranking: bool) -> void:
+	var tag := "lobby piggy %s, %d offers, ranking %s: " % ["full" if full else "60%", nOffer, "on" if ranking else "off"]
+	_event15(full)
+	_offers(OfferConstant.TYPE.MAIN_MENU, nOffer)
+	if ranking:
+		_ranking()
+	else:
+		RankingCommonModule.getInstance().clearLogin()
+	lobby._refreshRankingCommonIcon()
+	lobby._syncOfferData()  # (an OFFER_INFO response; removing the offers sends none)
+	await get_tree().create_timer(0.3).timeout
+	var piggy := lobby._iconFishyBank as Event15Views.Icon
+	var icon := lobby._iconRankingCommon as RankingCommonIcon
+	var offers: Array = lobby._offerIconContainer.getIcons()
+	_check(tag + "piggy, offers, ranking icon", piggy != null and offers.size() == nOffer
+		and (is_instance_valid(icon) and icon.visible) == ranking)
+	if piggy == null:
+		return
+	var pr := _piggyRect(piggy)
+	_check(tag + "piggy label: " + piggy._txtFull.text, piggy._txtFull.visible
+		and (piggy._txtFull.text.ends_with("%") != full))
+	var col1: Rect2 = (lobby.ui("_layoutOffer1") as Control).get_global_rect()
+	_check(tag + "the piggy centred in column 1", absf(pr.get_center().x - col1.get_center().x) < 6)
+	if ranking and is_instance_valid(icon):
+		var rr := _rankingRect(icon)
+		_check(tag + "the ranking time shown", (icon.ui("_labelTimeRemain") as Label).text != "")
+		_check(tag + "the piggy (its label) under the ranking icon (its time) %s / %s" % [rr, pr], rr.end.y <= pr.position.y)
+	else:
+		_check(tag + "the piggy (its label) at the column top, inside it",
+			pr.position.y >= col1.position.y and pr.position.y - col1.position.y < 40)
+	if firstPay:
+		_check(tag + "the piggy overlaps no offer / the first pay icon",
+			(offers + [firstPay]).all(func(i): return not _iconRect(i).intersects(pr)))
+	_check(tag + "the offers under the piggy", offers.all(func(i): return _iconRect(i).position.y >= pr.end.y))
+	await _shot("offer_col_lobby_%s_%d_%s" % ["full" if full else "60", nOffer, "rank" if ranking else "norank"])

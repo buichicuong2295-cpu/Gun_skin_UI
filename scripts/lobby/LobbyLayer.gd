@@ -1231,7 +1231,10 @@ func _refreshRankingCommonIcon() -> void:
 	var ccsClassName = iconClass.call(&"getCCSClassName", priorityType, eventT1Id)
 	if _iconRankingCommon and is_instance_valid(_iconRankingCommon):
 		if _iconRankingCommon.get("_ccsClassName") == ccsClassName:
+			var wasVisible := _iconRankingCommon.visible
 			_iconRankingCommon.call("updateInfo")
+			if _iconRankingCommon.visible != wasVisible:  # _setIconVisible: parent.forceDoLayout()
+				_syncOfferData()
 			return
 		_iconRankingCommon.queue_free()
 		_iconRankingCommon.name = "_iconRankingCommon_old"
@@ -2232,11 +2235,23 @@ func _syncOfferData() -> void:
 	var w := (col.size.x if col.size.x > 0 else 100.0)
 	if is_instance_valid(_iconFishyBank):  # the piggy bank under the ranking icon, the offers under it
 		# (an EventItem: top-left origin, scaled around its centre pivot -> its centre is position + pivot)
+		# its FULL / % frame sits on the button's top edge, 21 px (scaled) above its 100 x 75 box: with the JS box
+		# alone it touched the ranking icon's time (that pokes under its own box); the frame counts in the slot here
 		var h: float = _iconFishyBank.size.y * _iconFishyBank.scale.y
-		_iconFishyBank.position = Vector2(w * 0.5, top + 10 + h * 0.5) - _iconFishyBank.pivot_offset
-		top += 10 + h + 10
+		var above: float = maxf(h * 0.5, _fishyBankTopOverhang())
+		_iconFishyBank.position = Vector2(w * 0.5, top + 10 + above) - _iconFishyBank.pivot_offset
+		top += 10 + above + h * 0.5 + 10
 	_offerIconContainer.position = Vector2(w * 0.5 - OfferConstant.ICON_WIDTH * 0.9 * 0.5, top + 10)
 	_layoutZLPOfferIcon()  # (lobby session: the ZLP sale icon stays under the offers)
+
+
+## the piggy's drawn top (its FULL / % frame) above its centre, scaled; 0 when the frame is hidden
+func _fishyBankTopOverhang() -> float:
+	var icon := _iconFishyBank as Event15Views.Icon
+	if icon == null or icon._imgFrame == null or not icon._imgFrame.visible:
+		return 0.0
+	var frameTop: Vector2 = icon.get_global_transform().affine_inverse() * icon._imgFrame.get_global_rect().position
+	return (icon.pivot_offset.y - frameTop.y) * icon.scale.y
 
 
 func onOfferInfoResponse(r) -> void:

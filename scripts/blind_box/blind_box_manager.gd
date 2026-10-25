@@ -130,13 +130,16 @@ func finishBlindBoxOpeningFlow(done := Callable(), boxId: int = -1) -> void:
 		done.call()
 
 
-## the box contents (BlindBoxInfoPopup)
-func showBlindBoxInfoPopup(boxId: int, parent: Node = null) -> Node:
+## the box contents (BlindBoxInfoPopup), JS ItemsManager.showBlindPopupInfoPopup: zOrder 1000 (SUB_POPUP), above the
+## inventory (z 100, its tabs / tip +1..+10) and the popups it is opened from
+func showBlindBoxInfoPopup(boxId: int, parent: Node = null, zOrder: int = RewardManager.SUB_POPUP_ZORDER) -> Node:
 	parent = parent if parent else PopupManager.getParentForPopup()
 	if parent == null or parent.get_node_or_null("BlindPopupInfoPopup"):
 		return null
 	var popup := BlindBoxInfoPopup.new()
 	PopupManager.showLayer(popup, "BlindPopupInfoPopup", parent)
+	popup.z_index = zOrder
+	PopupManager.keepInputAbove(popup)
 	popup.setBoxId(boxId)
 	return popup
 

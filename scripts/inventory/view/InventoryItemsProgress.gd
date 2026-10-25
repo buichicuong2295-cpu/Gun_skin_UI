@@ -1,7 +1,7 @@
 extends BaseNode
 ## InventoryItemsProgress — ported from InventoryItemsProgress.js
 ## The blind box piece progress of the inventory item info: "<have>/<needed>" on a bar, and the box the pieces make
-## (tap: its hint).
+## (tap: its contents, BlindBoxInfoPopup).
 class_name InventoryItemsProgress
 
 var _progressBarWidth := 0.0
@@ -31,6 +31,8 @@ func _init() -> void:
 	_item.position = Vector2(containers.size.x * holder.anchor_left, containers.size.y * holder.anchor_top)
 	containers.remove_child(holder)
 	holder.queue_free()
+	# JS sets it on each setItemID (it replaces); a Godot connection adds up, so once here
+	_item.setItemClickedCallback(_onItemPressed)
 	setPercent(0)
 	(ui("_txtProgress") as Label).text = ""
 
@@ -46,15 +48,15 @@ func setItemID(itemID: int) -> void:
 		setPercent(minf(itemInfo.getAmount() / quantity, 1.0))
 		_item.setID(int(exchange["boxId"]))
 		_item.setAmount(0)
-		_item.setItemTouchCallback(true, func(sender: Control, _type: int): _onItemPressed(sender))
 	else:
 		visible = false
 
 
-func _onItemPressed(sender: Control) -> void:
+## a blind box: ItemHintDelegate opens its BlindBoxInfoPopup
+func _onItemPressed(widget: ItemCell) -> void:
 	if _hint == null:
 		_hint = ItemHintDelegate.new(get_tree().current_scene if is_inside_tree() else self)
-	_hint.showItemHintAtNode(_item.getID(), 0, sender, 50)
+	_hint.showItemHintAtNode(widget.getID(), 0, widget, 50)
 
 
 func setPercent(percent: float) -> void:

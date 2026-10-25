@@ -88,7 +88,7 @@ func enableTxtEternal() -> void:
 	if _buttonConfig == InventoryUtils.BUTTON_TYPE.Eternal:
 		_exp = 0
 		ui("_frameExp").visible = true
-		_setText(ui("_textExp"), Localization.text("txt_eternal"))
+		_setTextExp(Localization.text("txt_eternal"))
 
 
 ## setIcon(icon): frame size (loadTexture resizes), scaled to fit the item's target size
@@ -116,8 +116,18 @@ func setAmount(amount: float) -> void:
 func setExp(seconds: float) -> void:
 	_exp = seconds
 	if seconds > 0:
-		_setText(ui("_textExp"), InventoryUtils.second2Exp(seconds))
+		_setTextExp(InventoryUtils.second2Exp(seconds))
 	_checkAvailable()
+
+
+## _textExp is a ck.Text autoFitSingleLine (77 × 30): one line, shrunk to its width (BaseNode made it a CustomRichText,
+## which wrapped "Vĩnh viễn" under the card)
+func _setTextExp(t: String) -> void:
+	var n: Control = ui("_textExp")
+	if n is RichTextLabel:
+		(n as RichTextLabel).autowrap_mode = TextServer.AUTOWRAP_OFF
+	_setText(n, t)
+	_fitWidth(n, 77)
 
 
 func setButtonType(config: ItemConfigData) -> void:
@@ -327,12 +337,17 @@ static func _textWidth(n: Control) -> float:
 	return n.get_minimum_size().x
 
 
-## meow.cc.fixTextWidth: shrink the font to fit
+## meow.cc.fixTextWidth: shrink the font to fit (from the default size: a text set again grows back)
 static func _fitWidth(n: Control, w: float) -> void:
 	if n is Label:
 		TextUtils.fitTextWidth(n, w)
 	elif n is CustomRichText:
 		var rt := n as CustomRichText
+		if not rt.has_meta(&"_defaultFontSize"):
+			rt.set_meta(&"_defaultFontSize", rt.getFontSize())
+		if rt.getFontSize() != rt.get_meta(&"_defaultFontSize"):
+			rt.setDefaultSize(rt.get_meta(&"_defaultFontSize"))
+			rt.reformat()
 		var cur := _textWidth(rt)
 		if cur > w and cur > 0:
 			rt.setDefaultSize(floori(rt.getFontSize() * w / cur))

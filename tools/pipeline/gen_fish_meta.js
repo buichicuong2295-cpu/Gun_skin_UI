@@ -57,7 +57,10 @@ function info(name, seen = new Set()) {
 	const base = info(c.parent, seen);
 	const br = defaultBranch(c.body);
 	const anim = pick(br, /ANIMATION_FISH_NAME\s*=\s*"([^"]+)"/) || pick(c.body, /ANIMATION_FISH_NAME\s*[:=]\s*"([^"]+)"/);
-	const scale = pick(br, /spriteScale\s*=\s*([\d.]+)/) || pick(c.body, /spriteScale\s*[:=]\s*([\d.]+)/);
+	// "1 / 0.7" (Dragon, CaThanTai, Ga): the whole quotient, not the 1 in front of it
+	const scaleExpr = pick(br, /spriteScale\s*=\s*([\d.]+(?:\s*\/\s*[\d.]+)?)/)
+		|| pick(c.body, /spriteScale\s*[:=]\s*([\d.]+(?:\s*\/\s*[\d.]+)?)/);
+	const scale = scaleExpr === undefined ? undefined : scaleExpr.split("/").map(Number).reduce((x, y) => x / y);
 	const digits = pick(c.body, /this\._super\([^,()]+,\s*\d+,\s*(\d+)\)/);
 	const sc = (k, dflt) => { const v = pick(c.body, new RegExp(`this\\.${k}\\s*=\\s*([\\d.]+)`)); return v !== undefined ? +v : base[k] ?? dflt; };
 	return {

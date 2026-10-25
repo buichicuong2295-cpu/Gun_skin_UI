@@ -21,6 +21,7 @@ const Z_GUI_PLAYER := 5
 const Z_HIGHLIGHT := 6
 const Z_RESULT_LAYER := 7
 const RATING_MARGIN := Vector2(12, 8)
+const Z_POPUP_OFFER := 200  # the offer popup over every z of the content (HUD, interact menu), under the reward layers
 const BLACK_LAYER_COLOR := Color(0, 0, 0, 100.0 / 255)
 const DELTA_Y_PLAYER_POS := 3.0
 const PLAYERS_POS := [
@@ -335,12 +336,14 @@ func _layoutWinSize() -> void:
 var _offerIconContainer: OfferIconContainer = null
 
 
-## _initOffer: the container (scale 0.8) anchored (0.5, 0) 10 above the bottom, 15 from the right edge
+## _initOffer: the container (scale 0.8) anchored (0.5, 0) 10 above the bottom, 15 from the right edge; the offer
+## popup (OfferIcon: setOfferLayerParent(this)) drawn and touched above the whole scene (Z_POPUP_OFFER)
 func _initOffer() -> void:
 	_offerIconContainer = OfferIconContainer.new()
 	_offerIconContainer.scale = Vector2.ONE * 0.8
 	_offerIconContainer.z_index = Z_HUD
 	add_child(_offerIconContainer)
+	OfferManager.keepOfferLayersAbove(self, Z_POPUP_OFFER)
 	_syncOfferData()
 	OfferNetworkManager.getInstance().addDelegate(self)
 
@@ -356,14 +359,12 @@ func _syncOfferData() -> void:
 	_layoutOffer()
 
 
-## x = width - the container's half width * scale - 15 (centre), its bottom 10 above the screen's (Cocos y up)
+## x = width - the container's half width * scale - 15 (centre), its bottom 10 above the screen's (Cocos y up);
+## (port, asked for) above the age rating badge (imgRating, bottom right) when shown, not over it
 func _layoutOffer() -> void:
 	if _offerIconContainer == null:
 		return
-	var win := GameUtils.getWinSize(self)
-	var s := _offerIconContainer.scale.x
-	_offerIconContainer.position = Vector2(win.x - OfferConstant.ICON_WIDTH * s - 15,
-		win.y - 10 - _offerIconContainer.getHeight() * s)
+	_offerIconContainer.layoutBottomRight(GameUtils.getWinSize(self), 15, 10, imgRating)
 
 
 func onOfferInfoResponse(r) -> void:

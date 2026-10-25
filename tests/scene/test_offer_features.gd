@@ -1,5 +1,6 @@
-## Offer features (offline): the Bầu Cua MG02 gold offers (bottom-right icon container, synced on OFFER_INFO, removed on
-## enter), the Lật Cá MG03 offers, the churn icon themes, the lobby's first pay icon (OfferIconPaymentChannel: channel
+## Offer features (offline): the Bầu Cua MG02 gold offers (bottom-right icon container above the age rating badge,
+## synced on OFFER_INFO, removed on enter), the Lật Cá MG03 offers, the mini-games' offer popup over the whole scene
+## (draw z, a pushed tap), the churn icon themes, the lobby's first pay icon (OfferIconPaymentChannel: channel
 ## logo, opens the channel popup, leaves on a purchase on its channel), the offer popup's nerf arrow (channel rate 0.5)
 ## and gun skin main item + tooltip, the premium popup's gold <-> gem exchange on the token row.
 ## Run: godot --path . res://tests/runner.tscn -- res://tests/scene/test_offer_features.gd [shot_dir]
@@ -110,6 +111,83 @@ func _click() -> InputEventMouseButton:
 	return e
 
 
+## a real tap (press + release pushed through the viewport) at a viewport point
+func _tap(p: Vector2) -> void:
+	var vp := get_viewport()
+	var m := InputEventMouseMotion.new()
+	m.position = p
+	vp.push_input(m, true)
+	var press := InputEventMouseButton.new()
+	press.button_index = MOUSE_BUTTON_LEFT
+	press.pressed = true
+	press.position = p
+	vp.push_input(press, true)
+	await get_tree().process_frame
+	var release := press.duplicate() as InputEventMouseButton
+	release.pressed = false
+	vp.push_input(release, true)
+	await get_tree().process_frame
+
+
+## the global rect of the icons' pictures + countdowns (the container's rect too)
+func _iconsRect(c: OfferIconContainer) -> Rect2:
+	var r := Rect2(c.global_position, c.size * c.scale)
+	for icon: OfferIcon in c.getIcons():
+		for n in [icon._btnOffer, icon._txtTime]:
+			if n and (n as Control).is_visible_in_tree():
+				r = r.merge((n as Control).get_global_rect())
+	return r
+
+
+## the z_index a canvas item is drawn with (its relative parents' added)
+func _drawZ(n: CanvasItem) -> int:
+	var z := 0
+	var cur: Node = n
+	while cur is CanvasItem:
+		z += (cur as CanvasItem).z_index
+		if not (cur as CanvasItem).z_as_relative:
+			break
+		cur = cur.get_parent()
+	return z
+
+
+func _maxDrawZ(n: Node, skip: Node) -> int:
+	var z := -RenderingServer.CANVAS_ITEM_Z_MAX
+	for ch in n.get_children():
+		if ch == skip:
+			continue
+		if ch is CanvasItem and (ch as CanvasItem).is_visible_in_tree():
+			z = maxi(z, _drawZ(ch))
+		z = maxi(z, _maxDrawZ(ch, skip))
+	return z
+
+
+## tap the offer's icon (pushed click): its popup over the whole mini-game (drawn above every z of the scene, the
+## machine / table under it takes no touch); a tap over the exit button closes the popup (its black layer)
+func _checkOfferPopup(tag: String, scene: Control, c: OfferIconContainer, machine: Control, btnExit: Control) -> void:
+	var icon: OfferIcon = c.getIcons()[0]
+	await _tap(icon._btnOffer.get_global_rect().get_center())
+	await _wait(0.6)
+	var layer := scene.get_node_or_null(OfferManager.POPUP_OFFER + str(icon.getID())) as OfferLayer
+	_check(tag + ": the icon's tap opens the offer popup on the scene", layer != null)
+	if layer == null:
+		return
+	_check(tag + ": the offer popup drawn above every z of the scene (" + str(_drawZ(layer)) + " > " + str(_maxDrawZ(scene, layer)) + ")",
+		_drawZ(layer) > _maxDrawZ(scene, layer))
+	var vp := get_viewport()
+	var m := InputEventMouseMotion.new()
+	m.position = machine.get_global_rect().get_center() if machine.size != Vector2.ZERO else machine.global_position
+	vp.push_input(m, true)
+	await get_tree().process_frame
+	var h := vp.gui_get_hovered_control()
+	_check(tag + ": over the machine the popup takes the touch", h != null and (h == layer or layer.is_ancestor_of(h)))
+	await _shot("offer_" + tag.to_lower() + "_popup.png")
+	await _tap(btnExit.get_global_rect().get_center())
+	await _wait(0.6)
+	_check(tag + ": a tap over the exit button closes the popup", not is_instance_valid(layer) or not layer.is_inside_tree()
+		or layer._isHiding)
+
+
 func _offerInfo(type: int, offers: Array) -> void:
 	OfferNetworkManager.getInstance().onGameMessage(PacketId.OFFER_INFO, _packet(type, offers))
 
@@ -161,22 +239,71 @@ func _testBauCua() -> void:
 	_check("BC: curr type MG02_GOLD", OfferData.getInstance().getCurrType() == OfferConstant.TYPE.MG02_GOLD)
 	var win := GameUtils.getWinSize(scene)
 	var r := Rect2(c.global_position, c.size * c.scale)
-	_check("BC: bottom right (15 from the right, 10 from the bottom)", absf(r.end.x - (win.x - 15)) < 1 and absf(r.end.y - (win.y - 10)) < 1)
+	var rating := scene.imgRating.get_global_rect()
+	_check("BC: bottom right (15 from the right), 6 above the age rating badge", absf(r.end.x - (win.x - 15)) < 1
+		and absf(r.end.y - (rating.position.y - 6)) < 1 and rating.size.y > 0)
+	_check("BC: the icons clear of the rating badge", not _iconsRect(c).intersects(rating))
 	await _shot("offer_bc_gold.png")
 	_offerInfo(OfferConstant.TYPE.MG02_GOLD, [GOLD_OFFER, ["Bầu Cua 2", 2, "1", [[-2, 1, 100000.0]], 50000.0, 64, 2003]])
 	await _wait(0.4)
-	_check("BC: OFFER_INFO MG02_GOLD -> 2 icons, still bottom right", c.getNIcons() == 2
-		and absf((c.global_position.y + c.size.y * c.scale.y) - (win.y - 10)) < 1)
+	var gap := rating.position.y - _iconsRect(c).end.y
+	_check("BC: OFFER_INFO MG02_GOLD -> 2 icons, still just above the rating badge (" + str(gap) + ")", c.getNIcons() == 2
+		and gap > 0 and gap < 6)
 	_offerInfo(OfferConstant.TYPE.MG02_GEM, [GEM_OFFER, GEM_OFFER])
 	await _wait(0.1)
 	_check("BC: OFFER_INFO of the gem type: not shown in gold mode", c.getNIcons() == 2)
 	await _shot("offer_bc_gold_2.png")
+	scene.imgRating.visible = false
+	scene._layoutOffer()
+	_check("BC: rating hidden -> 10 from the bottom", absf((c.global_position.y + c.size.y * c.scale.y) - (win.y - 10)) < 1)
+	scene.imgRating.visible = true
+	scene._layoutOffer()
+	await _checkOfferPopup("BC", scene, c, scene.guiBCDealer, scene.btnExit)
+	_check("BC: the tap over the exit button did not reach it", not scene.has_node("popup_quit"))
+	await _shot("offer_bc_popup_closed.png")
 	scene.queue_free()
 	await _wait(0.2)
 	_check("BC: delegate removed", not OfferNetworkManager.getInstance()._delegates.has(scene))
 	BCModule.getInstance().sendMG2EnterRequest(BCUtils.BC_MODE.GOLD)
 	_check("BC: enter removes the MG02 offers", OfferData.getInstance().getOffersByType(OfferConstant.TYPE.MG02_GOLD).is_empty()
 		and OfferData.getInstance().getOffersByType(OfferConstant.TYPE.MG02_GEM).is_empty())
+	await _testBauCuaSandboxGold()
+
+
+## the OFFER_INFO MG02_GOLD the sandbox sent (user 137, gold 3000) right after MINIGAME2_ENTER_NEW, before BCScene
+## exists: "Siêu Hải Tặc" (icon 6, 500k, group 16) + "Trùm Gắp Thú" (offer 8104, icon 3, 50k, group 2). The server
+## only sends it while gold < 5,000 (dataOffer cond 60081), the gem one (8103) while gems < 5 (60061)
+const SANDBOX_GOLD_OFFER_INFO := "01051500000341dab7842ee29fbe0200115369c3aa752048e1baa3692054e1bab76341dab78769739581040001" \
+	+ "3606fffffffe000000014164ca4400000000000027120000000140340000000000000000271100000001403e000000000000000027100000" \
+	+ "0001403e00000000000000002759000000013ff0000000000000fffffffc0000000140c3560000000000411e84800000000000000000001000" \
+	+ "0003ef00043933303500105472c3b96d2047e1baaf70205468c3ba41dab785f0e2b0210200013302fffffffe00000001413b773f00000000" \
+	+ "0000000300000001405900000000000040e86a00000000000000000000020000041a00043831303401010000003201000000200100000001"
+
+
+func _testBauCuaSandboxGold() -> void:
+	BCModule.getInstance().getData().setMode(BCUtils.BC_MODE.GOLD)
+	OfferNetworkManager.getInstance().onGameMessage(PacketId.OFFER_INFO, SANDBOX_GOLD_OFFER_INFO.hex_decode())
+	var offers := OfferData.getInstance().getOffersByType(OfferConstant.TYPE.MG02_GOLD)
+	_check("BC sandbox: OFFER_INFO MG02_GOLD -> offers 3000 / 3001", offers.map(func(o): return o.getID()) == [3000, 3001]
+		and offers[1].getName() == "Trùm Gắp Thú" and offers[1].getPrice() == 50000.0 and not offers[1].isExpired())
+	var scene := BCScene.new()
+	_screen.add_child(scene)
+	await _wait(0.6)
+	var c: OfferIconContainer = scene._offerIconContainer
+	_check("BC sandbox: gold mode shows both icons (themes 6, 3)", c.getNIcons() == 2
+		and c.getIcons().map(func(i): return i._theme) == [6, 3])
+	await _shot("offer_bc_sandbox_gold.png")
+	scene.queue_free()
+	await _wait(0.2)
+	BCModule.getInstance().getData().setMode(BCUtils.BC_MODE.GEM)
+	scene = BCScene.new()
+	_screen.add_child(scene)
+	await _wait(0.3)
+	_check("BC sandbox: gem mode does not show the gold offers", scene._offerIconContainer.getNIcons() == 0)
+	scene.queue_free()
+	await _wait(0.2)
+	OfferData.getInstance().removeOffersByType(OfferConstant.TYPE.MG02_GOLD)
+	BCModule.getInstance().getData().setMode(BCUtils.BC_MODE.GOLD)
 
 
 func _testLatCa() -> void:
@@ -189,7 +316,13 @@ func _testLatCa() -> void:
 	_check("LatCa: curr type MG03", OfferData.getInstance().getCurrType() == OfferConstant.TYPE.MG03)
 	var win := GameUtils.getWinSize(scene)
 	_check("LatCa: bottom right", c != null and absf(c.global_position.x + c.size.x * c.scale.x - (win.x - 15)) < 1)
+	var rating := (scene.ui("imgRating") as Control).get_global_rect()
+	_check("LatCa: the rating badge top right: the icons 10 from the bottom, clear of it", rating.size.y > 0
+		and absf(c.global_position.y + c.size.y * c.scale.y - (win.y - 10)) < 1 and not _iconsRect(c).intersects(rating))
 	await _shot("offer_latca.png")
+	await _checkOfferPopup("LatCa", scene, c, scene._root(), scene.btnExit)
+	_check("LatCa: the tap over the exit button did not reach it", not scene.has_node("popup_quit")
+		and not get_tree().current_scene.has_node("popup_quit"))
 	scene.queue_free()
 	await _wait(0.2)
 	LatCaModule.getInstance().sendMG3EnterRequest()

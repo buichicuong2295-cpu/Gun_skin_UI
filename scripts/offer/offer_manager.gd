@@ -110,6 +110,18 @@ func showOffer(id: int, parent: Node = null, closeCallback: Callable = Callable(
 	return opened[0]
 
 
+## (port) a Cocos layer added last is drawn and touched above every child of its parent (zOrder 0 among zOrder 0
+## content); Godot draws by z_index first, so a screen whose content uses z_index (the mini-games' HUD / tutorial /
+## interact menu) would cover the offer popup. keepOfferLayersAbove: the offer layers (OfferLayer, also the first pay
+## OfferLayerPaymentChannel) added to `parent` get z_index `z` at least and keep the input above their later siblings.
+static func keepOfferLayersAbove(parent: Node, z: int) -> void:
+	parent.child_entered_tree.connect(func(child: Node):
+		if child is OfferLayer:
+			if (child as CanvasItem).z_index < z:
+				(child as CanvasItem).z_index = z
+			PopupManager.keepInputAbove(child as CanvasItem))
+
+
 ## ShopModule.cmdSendShopInfo(shopType, callback), then callback once: when SHOP_INFO comes, at once when not logged
 ## in / a shop request is pending, or after SHOP_INFO_WAIT (the answer lost: ShopModule keeps one callback)
 func requestShopInfo(shopType: int, callback: Callable) -> void:

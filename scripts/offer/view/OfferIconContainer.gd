@@ -42,6 +42,21 @@ func getHeight() -> float:
 	return _iconHeight * _icons.size()
 
 
+## the stack's bottom right `right` from the right of win and `bottom` above its bottom (in the parent, the stack
+## scaled); (port, asked for) when `avoid` is shown and the stack would overlap it (the mini-games' age rating badge
+## bottom right), the stack's last icon (the dy between the icons is not in the height) goes up to `gap` above its top
+func layoutBottomRight(win: Vector2, right: float, bottom: float, avoid: Control = null, gap: float = 6.0) -> void:
+	var sz := Vector2(_iconWidth, getHeight()) * scale
+	var r := Rect2(Vector2(win.x - right - sz.x, win.y - bottom - sz.y), sz)
+	var parent := get_parent() as CanvasItem
+	if parent and is_instance_valid(avoid) and avoid.is_visible_in_tree():
+		var a := parent.get_global_transform().affine_inverse() * avoid.get_global_transform() * Rect2(Vector2.ZERO, avoid.size)
+		var stackH := sz.y + _dy * maxi(_icons.size() - 1, 0) * scale.y
+		if a.intersects(Rect2(r.position, Vector2(sz.x, stackH))):
+			r.position.y = a.position.y - gap - stackH
+	position = r.position
+
+
 func _layout() -> void:
 	size = Vector2(_iconWidth, getHeight())
 	var y := _iconHeight * 0.5 + 1

@@ -215,7 +215,9 @@ static func fixClampedNinePatch(np: NinePatchRect) -> void:
 			np.set_meta(&"_scale9Watch", true)
 			np.resized.connect(func() -> void: fitScale9Insets(np, np.size))
 		return
-	if np.texture == null:
+	# the _untrimmed child of a trimmed frame (fixTrimmedNinePatch) has its own insets; out of the tree its size is its
+	# minimum (left + right), which reads as a clamp and dropped them (Event30 bar: the circle stretched to an oval)
+	if np.texture == null or np.has_meta(&"source"):
 		return
 	var ts := np.texture.get_size()
 	if _clampedAxis(np.patch_margin_left, np.patch_margin_right, np.size.x, ts.x):

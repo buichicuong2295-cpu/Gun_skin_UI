@@ -1,6 +1,7 @@
 ## Blind box offline: BLIND_BOX_INFO (box contents) -> info popup grid; BLIND_BOX_OPEN -> queued gacha popup (skip ->
 ## the gift shown, claim, flow done); exchange info + pieces -> exchange sent, BLINK_BOX_EXCHANGE -> combine popup;
-## BLIND_BOX_QUICK_OPEN -> reward popup; normal boxes in the inventory list -> quick open sent once the lobby is up.
+## BLIND_BOX_QUICK_OPEN -> reward popup, its claim tap above the lobby popups added later; normal boxes in the inventory
+## list -> quick open sent once logged in and the lobby is up, at once in a room after that.
 ## Run: godot --path . res://tests/runner.tscn -- res://tests/scene/test_blind_box.gd [shot_dir]
 extends Node
 
@@ -105,24 +106,85 @@ func run() -> int:
 	var rp := scene.get_node_or_null("BlindBoxRewardPopup") as BlindBoxRewardPopup
 	_check("reward popup: 3 items", rp != null and rp.getItems().size() == 3)
 	await _shot("blind_box_reward")
+	# login: the lobby's popups (check-in, offers: PopupManager z 100, a full-screen bgr) come after the reward popup
+	# (z 1000, drawn above them): Godot input goes by the tree order, the claim tap must still reach the popup
+	var blocker := Control.new()
+	blocker.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	blocker.mouse_filter = Control.MOUSE_FILTER_STOP
+	var blocked := [0]
+	blocker.gui_input.connect(func(e): if e is InputEventMouseButton and e.pressed: blocked[0] += 1)
+	PopupManager.showLayer(blocker, "LobbyPopupAfter")
+	var lobbyIcon := Control.new()  # a lobby widget added later (z 0)
+	lobbyIcon.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	scene.add_child(lobbyIcon)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	_check("reward popup input above the later popups", rp.get_index() > blocker.get_index() 		and rp.get_index() > lobbyIcon.get_index())
+	var btn := rp._btnClaim
+	_check("claim button shown", btn.is_visible_in_tree() and btn.scale.x > 0.5)
+	var p := btn.get_global_transform_with_canvas() * (btn.size * 0.5)
+	await _tap(p)
+	_check("claim tap reaches the popup (not the lobby popup under it)", blocked[0] == 0 and rp._isReadyForCollect)
+	await get_tree().create_timer(3.0).timeout
+	_check("reward popup closed, queue free", not is_instance_valid(rp) and not RewardOpeningQueueManager.getInstance().isBusy())
+	blocker.queue_free()
+	lobbyIcon.queue_free()
 	# normal boxes (BB_NORMAL) hold unknown gifts: the inventory list asks the server to open them, after the lobby
 	var stub := StubNetwork.new()
 	var realNet := m._network
 	m._network = stub
-	m._lobbyLoaded = false
 	var white := ItemConstants.ITEM_ID.BLIND_BOX_WHITE
 	var green := ItemConstants.ITEM_ID.BLIND_BOX_GREEN
+	var tm := TutorialManager.getInstance()
+	var wasLoggedIn := Net.getIsLoggedIn()
+	var prevScreen = ScreenMgr._current
+	# login: the inventory list comes before the lobby's first load (no user info yet, the login screen up)
+	Net.setIsLoggedIn(true)
+	tm._firstLoadResDone = false
+	ScreenMgr._current = scene
 	LobbyModule.getInstance().cmdReceiveInventory({"simpleItems": [{"itemId": white, "quantity": 3},
 		{"itemId": green, "quantity": 1}]})
 	await get_tree().create_timer(0.2).timeout
-	_check("quick open waits for the lobby", stub.quickOpens.is_empty())
-	m._lobbyLoaded = true  # the lobby scene showed up (current_scene is LobbyLayer)
+	_check("quick open waits for the lobby's first load", stub.quickOpens.is_empty())
+	tm._firstLoadResDone = true  # user info -> the lobby; its scene is not the current one yet (change_scene deferred)
+	ScreenMgr._current = Control.new()
+	await get_tree().create_timer(0.6).timeout
+	_check("quick open waits for the lobby scene", stub.quickOpens.is_empty())
+	ScreenMgr._current.free()
+	ScreenMgr._current = scene  # the lobby scene is up
 	await get_tree().create_timer(0.7).timeout
 	var sent: Array = stub.quickOpens[0] if stub.quickOpens.size() == 1 else []
 	_check("quick open sent: 3 white + 1 green", sent.size() == 2 and sent.has({"boxId": white, "boxAmount": 3}) 		and sent.has({"boxId": green, "boxAmount": 1}))
+	# later, in a free-mode room (not the lobby): an Event16 exchange gives a box -> opened at once, the popup in the room
+	stub.quickOpens = []
+	LobbyModule.getInstance().cmdReceiveInventory({"simpleItems": [{"itemId": white, "quantity": 1}]})
+	_check("in a room: quick open sent at once", stub.quickOpens.size() == 1 and stub.quickOpens[0] == [{"boxId": white, "boxAmount": 1}])
+	_send(ProtoCmd.BLIND_BOX_QUICK_OPEN, "ResponseQuickOpenBlindBox", {"boxes": [{"boxId": white, "boxAmount": 1}],
+		"rewards": [gifts[4]]})
+	await get_tree().create_timer(0.8).timeout
+	var roomRp := scene.get_node_or_null("BlindBoxRewardPopup") as BlindBoxRewardPopup
+	_check("in a room: the reward popup shows", roomRp != null and roomRp.getItems().size() == 1)
+	Net.setIsLoggedIn(wasLoggedIn)  # (offline: no packets on close)
+	if roomRp:
+		roomRp.queue_free()
+	await get_tree().process_frame
+	stub.quickOpens = []
 	m.setPendingOpenBlindBox(true)
 	m.checkAndQuickOpenBlindBox()
-	_check("pending open: no quick open", stub.quickOpens.size() == 1)
+	_check("pending open: no quick open", stub.quickOpens.is_empty())
 	m.setPendingOpenBlindBox(false)
 	m._network = realNet
+	ScreenMgr._current = prevScreen
 	return _fail
+
+
+## a tap (press + release) at p, as the GUI gets it
+func _tap(p: Vector2) -> void:
+	for down in [true, false]:
+		var e := InputEventMouseButton.new()
+		e.button_index = MOUSE_BUTTON_LEFT
+		e.pressed = down
+		e.position = p
+		e.global_position = p
+		get_viewport().push_input(e, true)
+		await get_tree().process_frame

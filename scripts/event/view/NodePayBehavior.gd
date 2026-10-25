@@ -13,6 +13,7 @@ var _layout: Control
 var _node: Control
 var _btnPrev: BaseButton
 var _btnNext: BaseButton
+var _moveTweens: Array[Tween] = []
 
 
 func _bindNodePay() -> void:
@@ -46,6 +47,7 @@ func _clearBtns() -> void:
 		if is_instance_valid(btn):
 			btn.queue_free()
 	_btns = []
+	_stopMoves()
 	EventUiUtils.setX(_node, _layout.size.x * 0.5)
 
 
@@ -71,11 +73,22 @@ func _onBtnPrevClicked(isAuto: bool = false) -> void:
 		_onAutoSweep()
 
 
+## runAction(sequence(moveBy(...).easing(easeSineInOut), callFunc(_onSwitchButton))): quick taps add up the moves
 func _moveNodeBy(dx: float) -> void:
 	var t := _node.create_tween()
-	t.tween_property(_node, "position:x", _node.position.x + dx, _pageTurnActionTime) \
+	ActionUtils.tweenMoveBy(t, _node, Vector2(dx, 0), _pageTurnActionTime) \
 		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	t.tween_callback(_onSwitchButton)
+	_moveTweens = _moveTweens.filter(func(m: Tween): return m.is_valid())
+	_moveTweens.append(t)
+
+
+## a relayout / selectIndex during a slide: the running moves would keep adding to the new position
+func _stopMoves() -> void:
+	for t in _moveTweens:
+		if t.is_valid():
+			t.kill()
+	_moveTweens = []
 
 
 func _updateBtnState() -> void:
@@ -93,6 +106,7 @@ func selectIndex(index: int) -> void:
 		_index = -1
 		_updateBtnState()
 		return
+	_stopMoves()
 	EventUiUtils.setX(_node, _layout.size.x * 0.5 - EventUiUtils.getPos(_btns[index]).x)
 	_updateBtnState()
 

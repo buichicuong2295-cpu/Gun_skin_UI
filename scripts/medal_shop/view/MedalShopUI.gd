@@ -1,15 +1,17 @@
 ## MedalShopUI — ported from src/game/medal-shop/ui/MedalShopUI.js (game.MedalShopUI, built in code like the JS)
 ## Full-screen shop: background, back button, gold / gem / medal frames (+ -> shop / quest), falling title, tip bar
-## for equipment / fish tabs, 3 tabs (MedalShopTab) switched by a TripleButtonTab, call-out tip, inventory shortcut
-## after a purchase. game.medalShopUI = MedalShopUI.getCurrent().
+## for equipment / fish tabs, 3 tabs (MedalShopTab) switched by a TripleButtonTab, call-out tip, the bought-item effect
+## (EffectTakeItemLayer: into the inventory icon). game.medalShopUI = MedalShopUI.getCurrent().
 ## Positions follow the JS (Cocos, y up, on the 640 × visible-height layer) converted with _cc().
-## TODO(GĐ3): payment shop (gold / gem "+"), EffectTakeItemLayer fly-to-inventory effect, online reward
-##            (DailyHUD), out of gold / gem popups opening the shop.
+## TODO(GĐ3): payment shop (gold / gem "+"), online reward (DailyHUD), out of gold / gem popups opening the shop.
 class_name MedalShopUI
 extends Control
 
 const DY := 10.0
 const DISTANCE_FROM_BOTTOM := 130.0
+## zOrder of the effect layer / the flying gold: the JS zOrder 2 is above the tabs (1), but a Godot z_index adds the
+## tab's to its items' (1 + up to 2), so the gold flies at the effect layer's 10, above the items
+const ZORDER_EFFECT := 10
 
 static var _current: MedalShopUI = null
 
@@ -21,6 +23,7 @@ var _expTipLayout: ColorRect
 var _txtExpTip: Label
 var _btnExit: TextureButton
 var _btnInventory: TextureButton
+var _effectTakeItemLayer: EffectTakeItemLayer
 var _btnTab: TripleButtonTab
 var _itemsTab: MedalShopTab
 var _equipmentsTab: MedalShopTab
@@ -121,6 +124,7 @@ func _build() -> void:
 	_btnInventory.visible = false
 	_btnInventory.pressed.connect(func():
 		InventoryLayer.showInventoryUI())
+	_addEffectTakeItemLayer()
 	# tabs: top centre under the title (items) / under the tip bar (others), down to 130 px above the bottom
 	var itemsTop := titleY - _title.size.y * 0.5 - DY
 	var otherTop := tipY - tipH * 0.5 - DY
@@ -149,6 +153,16 @@ func _build() -> void:
 	_tip.visible = false
 	_tip.z_index = 10
 	add_child(_tip)
+
+
+func _addEffectTakeItemLayer() -> void:
+	_effectTakeItemLayer = EffectTakeItemLayer.new()
+	_effectTakeItemLayer.z_index = ZORDER_EFFECT
+	add_child(_effectTakeItemLayer)
+	_effectTakeItemLayer.fitParent()
+	_effectTakeItemLayer.setContainer("btn_inventory.png")
+	_effectTakeItemLayer.setContainerPosition(size.x * 0.1, size.y * 0.96)  # the inventory button's
+	_effectTakeItemLayer.visible = false
 
 
 func _button(file: String) -> TextureButton:
@@ -298,6 +312,12 @@ func getItemById(id: int) -> MedalShopItemUI:
 	return t.getItemById(id) if t else null
 
 
+## getItemPosition(id): the item's icon in the active tab (Cocos world), null when not shown
+func getItemPosition(id: int) -> Variant:
+	var t := _activeTabNode()
+	return t.getItemPosition(id) if t else null
+
+
 func scrollToItem(itemId: int) -> void:
 	get_tree().create_timer(0.4).timeout.connect(func():
 		var t := _activeTabNode()
@@ -357,7 +377,10 @@ func spawnGold(goldAmount: int) -> void:
 	var n := goldAmount if goldAmount < 10 else 10 + floori(sqrt(sqrt(minf(goldAmount, 100000))))
 	ActionUtils.collectItems(self, "", GameUtils.getAnimFrames(ItemConstants.ITEM_ID.GOLD), n, win * 0.5, toPos,
 		Callable(), 1.0, null, Vector2(75, 75), func():
-			setGold(LobbyModule.getInstance().getMyUserInfo().get("gold", 0)))
+			GameUtils.animEarnItem(ItemConstants.ITEM_ID.GOLD, goldAmount, self, Vector2(toPos.x + 20, toPos.y - 30), 0,
+				ZORDER_EFFECT)
+			setGold(LobbyModule.getInstance().getMyUserInfo().get("gold", 0)), Callable(), 0.0, ZORDER_EFFECT,
+		ItemConstants.ITEM_ID.GOLD)
 
 
 ## CLAIM_CLAM with gifts: the clam opens over the shop (DailyHUD.openClam), the gifts fly to the counters
@@ -383,9 +406,22 @@ func getItemDesPosition(itemId: int) -> Vector2:
 
 # ──────────────────────── Buy results ────────────────────────
 
-func onBuyItemSuccess(id: int, _amount: int) -> void:
+## runEffectBuyItemSuccess(id, amount): one item flies from its icon into the inventory icon, more burst from the screen
+func runEffectBuyItemSuccess(id: int, amount: int) -> void:
+	var itemPosition = getItemPosition(id)
+	var itemId := MedalShopData.getInstance().shopId2ItemId(id)
+	var icon := ItemUtils.getItemImage(itemId)
+	if icon == "" or itemPosition == null:
+		return
+	if amount == 1:
+		_effectTakeItemLayer.setItem(icon)
+	_effectTakeItemLayer.visible = true
+	_effectTakeItemLayer.play(itemPosition, itemId, amount)
+
+
+func onBuyItemSuccess(id: int, amount: int) -> void:
 	showNotifyBuySuccess(id)
-	showBtnInventory()
+	runEffectBuyItemSuccess(id, amount)
 
 
 ## SystemModule.notifyBot(message): a toast

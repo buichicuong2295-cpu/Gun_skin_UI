@@ -35,6 +35,12 @@ func run() -> int:
 	if buffs.size() > 0:
 		im.addItemInventory(buffs[0].getId(), ItemData.create(buffs[0].getId(), 2, -1), true)
 	im.addItemInventory(ItemConstants.ITEM_ID.VIP_COUPON, ItemData.create(ItemConstants.ITEM_ID.VIP_COUPON, 1, -1), true)
+	# blind box pieces 3/33 -> the progress bar + the gun box with its "new" tag (a new skin pending)
+	var frag0 := ItemConstants.ITEM_ID.BLIND_BOX_GUN_SKIN_FRAGMENT
+	BlindBoxManager.getInstance().addBlindBoxExchangeItems({"fragmentId": frag0, "quantity": 33,
+		"boxId": ItemConstants.ITEM_ID.BLIND_BOX_GUN})
+	im.addItemInventory(frag0, ItemData.create(frag0, 3, -1), true)
+	InventoryManager.getInstance().setNewSkinIds([1])
 	var items := InventoryUtils.getInventoryConsumableItems()
 	_check("consumable items listed", items.size() >= 6)
 
@@ -58,6 +64,24 @@ func run() -> int:
 	var zero := cells.filter(func(c): return not c._isAvailable)
 	_check("zero amount cells show not available", zero.size() >= 1 and zero.all(func(c): return c.ui("_frameNotAvailable").visible))
 	_check("item info of the first item", tab._itemId == cells[0].getId() and (tab.ui("_txtName") as Label).text != "")
+	var prog: InventoryItemsProgress = tab._progressBar
+	if tab._itemId == frag:
+		_check("blind box piece progress 3/33", prog != null and prog.visible
+			and (prog.ui("_txtProgress") as Label).text == "3/33" and prog._item.getID() == ItemConstants.ITEM_ID.BLIND_BOX_GUN)
+		if prog:
+			# Cocos: the cell centre at _containers (0.895, 0.57) (y up) of the 347 x 50 panel, scale 0.7
+			var cont: Control = prog.ui("_containers")
+			var c0 := prog._item.get_global_transform().origin - cont.get_global_transform().origin
+			_check("box cell centre at (0.895, 0.43) of the panel", c0.distance_to(Vector2(347 * 0.895, 50 * 0.43)) < 1.5)
+			_check("box cell scale 0.7", is_equal_approx(prog._item.get_global_transform().get_scale().x, 0.7))
+			_check("new tag on the box", is_instance_valid(prog._item._tagNewBlindBox))
+			_check("no layout placeholder cell (slot frame / sample icon) under the box",
+				cont.get_children().filter(func(n): return n is Control and n != prog._item and n.has_node("_pnlBackground")).is_empty())
+			var icon := prog._item.getImgItem()
+			var tex := icon.texture.get_size() if icon.texture else Vector2.ZERO
+			# UIUtils.loadTexture: the icon takes its frame size; the tag (71 x 71) scaled by min(w, h) / 100
+			_check("box icon at its frame size, tag scale min(w, h) / 100", icon.size.is_equal_approx(tex) and icon.scale == Vector2.ONE
+				and is_equal_approx(prog._item._tagNewBlindBox.scale.x, minf(icon.size.x, icon.size.y) / 100.0))
 	await _shot("inventory_consumable")
 	cells[2].onClicked()
 	await get_tree().process_frame

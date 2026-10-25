@@ -591,11 +591,11 @@ func _onLayoutLogPressed() -> void:
 	GuiSystemToast.showSystemToast("Log layer: see the Godot output (user://logs)")
 
 
-## FPS.setDisplayStats: the DebugOverlay autoload (F3)
+## FPS.setDisplayStats(!cc.director.isDisplayStats()): the DebugOverlay autoload, saved
 func _onLayoutShowFPSPressed() -> void:
 	var layer := get_node_or_null("/root/DebugOverlay")
 	if layer:
-		layer.visible = not layer.visible
+		layer.setDisplayStats(not layer.isDisplayStats())
 	_updateTextFPS()
 
 

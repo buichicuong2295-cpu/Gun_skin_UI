@@ -34,6 +34,14 @@ static func getInstance() -> UnlockFeatureData:
 	return _inst
 
 
+## LoginManager.clearDataBeforeLogin: the red dots and the saved level are the last account's (its level-up unlock
+## popups); the feature levels come again after the login
+func clearOnLogin() -> void:
+	_redDotFeature = {}
+	_currentFeature = null
+	_lastestLevel = null
+
+
 static func _myLevel() -> int:
 	return int(LobbyModule.getInstance().getMyUserInfo().get("level", 0))
 

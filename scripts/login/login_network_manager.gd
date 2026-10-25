@@ -70,6 +70,7 @@ func onHandshakeResponse(_response: InPacket) -> void:
 
 
 func sendLoginRequest() -> void:
+	LoginManager.getInstance().clearDataBeforeLogin()
 	sendPacket(buildLoginRequest())
 	addTimeout(PacketId.LOGIN, func(): callDelegates(&"onLoginFailed", "Login request timeout"))
 

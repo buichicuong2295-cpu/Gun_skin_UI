@@ -46,6 +46,7 @@ func _init() -> void:
 	(ui("imageNumberFrame") as Control).visible = false
 	setMode(DataBCModule.getInstance().getMode())
 	Utility._settings(ui("labelDiamond")).font = Utility.getNumberFont()
+	_getBaseIconSize()  # the atlas load (gold mode) while the scene opens, not on the first bet
 
 
 ## JS initGUI btnx / btny: read once in the tree (the anchors need the parent's size, zero before add_child)
@@ -196,14 +197,27 @@ func cutOffListUserDiamonds(mx: int) -> void:
 ## icon of the mode (gem / gold) at the given Cocos scale, keeping the displayed size like BCUtils.reloadTextureByMode
 static func createIcon(mode: int, baseScale: float) -> Sprite2D:
 	var s := Sprite2D.new()
-	var base := ResMgr.getFrame("common_small_diamond.png")
 	var tex := ResMgr.getFrame(BCUtils.getIconNameByMode(mode))
+	var base := _getBaseIconSize()
 	s.texture = tex
 	var k := baseScale
-	if base and tex and tex.get_size().x > 0:
-		k = maxf(base.get_size().x * baseScale / tex.get_size().x, base.get_size().y * baseScale / tex.get_size().y)
+	if base.x > 0 and tex and tex.get_size().x > 0:
+		k = maxf(base.x * baseScale / tex.get_size().x, base.y * baseScale / tex.get_size().y)
 	s.scale = Vector2.ONE * k
 	return s
+
+
+## size of common_small_diamond.png, read once: in gold mode nothing keeps that frame loaded, so each getFrame
+## reloaded its whole atlas (item-0, ~150 ms an icon: a bet of 10..25 icons froze the game for 1.5..4 s)
+static var _baseIconSize := Vector2.ZERO
+
+
+static func _getBaseIconSize() -> Vector2:
+	if _baseIconSize == Vector2.ZERO:
+		var base := ResMgr.getFrame("common_small_diamond.png")
+		if base:
+			_baseIconSize = base.get_size()
+	return _baseIconSize
 
 
 ## a random point of the bet button (20 %..80 %) in imageBgr space

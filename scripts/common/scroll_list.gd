@@ -319,9 +319,11 @@ func scroll_to_bottom() -> void:
 
 
 ## Smoothly scroll by `delta` along the main axis. Used by external arrow
-## buttons; clamps to [0, _max_scroll].
+## buttons; clamps to [0, _max_scroll]. During a scroll the step adds to its target (quick taps add up, not
+## a step from the mid-way offset).
 func scroll_by(delta: float, duration: float = 0.25) -> void:
-	scroll_to(_scroll_offset + delta, duration)
+	var animating := _anim_tween != null and _anim_tween.is_valid()
+	scroll_to((_wheel_target if animating else _scroll_offset) + delta, duration)
 
 
 ## Smoothly scroll to absolute offset along the main axis.

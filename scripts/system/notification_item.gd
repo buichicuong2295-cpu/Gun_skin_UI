@@ -181,6 +181,7 @@ func enableUseCustomRichText() -> void:
 	if rt == null:
 		_message.visible = true
 		return
+	rt.setDefaultAlignHorizontal(CustomRichText.Align.LEFT)  # setDefaultAlignHorizontal(LEFT) + the message's anchor
 	rt.name = "_messageRichText"
 	add_child(rt)
 	rt.position = _message.position
@@ -307,7 +308,9 @@ func setOneSpriteCenter(sprite: Node) -> void:
 	sprite.name = "_leftSprite"
 	add_child(sprite)
 	_setNodeCentre(sprite, Vector2(size.x * 0.45, _y(size.y * 0.35)))
-	_message.position = Vector2(size.x * 0.08, _y(size.y * 0.85)) - Vector2(0, _message.size.y * 0.5)
+	# the layout's message box (_messageSize): a pooled card's label may still be grown to its last (long) text
+	fixMessageSize()
+	_message.position = Vector2(size.x * 0.08, _y(size.y * 0.85)) - Vector2(0, _messageSize.y * 0.5)
 	_message.label_settings.font_color = Color("#FCCE00")
 	_message.label_settings.outline_color = Color("#562F1F")
 	setMessageFontSize(20)
@@ -331,7 +334,10 @@ static func _centredOrigin(n: Node) -> bool:
 
 
 func _setNodeCentre(n: Node, p: Vector2) -> void:
-	if _centredOrigin(n):
+	if n is Sprite2D and not (n as Sprite2D).centered:
+		# a Cocos sprite built with its origin at the top-left (EventActionUtils.getSpriteNotify): anchor (0.5, 0.5)
+		n.position = p - _nodeSize(n) * (n as Sprite2D).scale * 0.5
+	elif _centredOrigin(n):
 		n.position = p
 	elif n is Control:
 		var c := n as Control

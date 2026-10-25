@@ -122,6 +122,10 @@ func run() -> int:
 	oc.putInt(now + 3600)
 	DailyModule.getInstance().onGameMessage(PacketId.DAILY_ONLINE_CLAIM, oc.getData())
 	await get_tree().create_timer(0.3).timeout
+	# the gold flies above the items (Godot z_index: tab 1 + item parts up to 2)
+	var coins := shop.find_children("*", "Sprite2D", false, false)  # collect_item (siblings get @Sprite2D@ names)
+	_check("online gold flies above the items", coins.size() > 0 and coins.all(func(c): return c.z_index > 3))
+	await _shot("medal_shop_online_gold")
 	_check("free gift claimed: countdown, no red dot", not gift.hasRedDot() and gift.ui("_textCountdown").visible and info["gold"] == 1002000)
 	var speed := tab.getItemById(30003)
 	_check("level 50 item locked", speed and speed.isLocked() and speed.ui("_nodeLock").visible)
@@ -159,10 +163,35 @@ func run() -> int:
 	b.putInt(3)
 	var before := im.getItemAmount(ID.FREEZE)
 	_send(b)
+	var fx := shop._effectTakeItemLayer
+	_check("buy 3: effect layer shown above the tabs", fx.visible and fx.z_index > shop._itemsTab.z_index + 2)
 	await get_tree().create_timer(0.6).timeout
 	_check("bought amount in inventory", im.getItemAmount(ID.FREEZE) == before + 3)
 	_check("buy popup closed", not is_instance_valid(popup) or popup._isHiding)
-	_check("inventory shortcut shown", shop._btnInventory.visible)
+	_check("buy 3: icons fly into the inventory icon", fx.find_children("*", "Sprite2D", false, false).size() == 2 + 3)
+	await _shot("medal_shop_buy_many_0.6s")
+	await get_tree().create_timer(0.55).timeout
+	await _shot("medal_shop_buy_many_1.15s")
+	await get_tree().create_timer(1.5).timeout
+	_check("buy 3: dim gone", fx._blackLayer.modulate.a < 0.01)
+	# buy one (tracker): its icon grows at the item, then flies into the inventory icon
+	b = _packet(PacketId.MEDAL_SHOP_BUY_ITEM)
+	b.putByte(MedalShopData.BUY_SUCCESS)
+	b.putDouble(280)
+	b.putInt(30002)
+	b.putDouble(50)
+	b.putDouble(985000)
+	b.putInt(1)
+	_send(b)
+	_check("buy 1: item icon at the item", fx.visible and fx._iconItem.visible
+		and fx._iconItem.position.distance_to(GameUtils.toLocal(fx, shop.getItemPosition(30002))) < 1)
+	await get_tree().create_timer(0.5).timeout
+	await _shot("medal_shop_buy_one_0.5s")
+	await get_tree().create_timer(0.6).timeout
+	await _shot("medal_shop_buy_one_1.1s")
+	_check("buy 1: flying to the inventory icon", fx._iconItem.position.distance_to(fx._iconContainer.position) < 150)
+	await get_tree().create_timer(1.2).timeout
+	_check("buy 1: effect hidden at the end", not fx.visible)
 	# failure: not enough medal on a medal item -> result popup
 	b = _packet(PacketId.MEDAL_SHOP_BUY_ITEM)
 	b.putByte(MedalShopData.BUY_FAILED_NOT_ENOUGH_MEDAL)

@@ -1188,12 +1188,13 @@ func _addPegasusParticle() -> void:
 	var T := RoomConstants.FishType
 	if pegasusParticle or not type in [T.PEGASUS_SKY, T.PEGASUS_DIVINE]:
 		return
-	pegasusParticle = CCParticleSystem.create(Res.particle_pegasus_yellow if type == T.PEGASUS_SKY else Res.particle_pegasus_blue)
+	# addParticleEffect sets the position to cc.p(0, 0): create() alone leaves the plist sourcePosition (361, 521)
+	pegasusParticle = UIUtils.addParticleEffect(self, Res.particle_pegasus_yellow if type == T.PEGASUS_SKY else Res.particle_pegasus_blue,
+		Vector2.ZERO, false)
 	if pegasusParticle == null:
 		return
 	pegasusParticle.name = "pegasusParticle"
 	pegasusParticle.rotation_degrees = 180
-	add_child(pegasusParticle)
 
 
 # ──────────────────────── Shadow (loadSprite / haveShadow / updateShadow, native only in the JS) ────────────────────────

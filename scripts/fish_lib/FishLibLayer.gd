@@ -282,11 +282,11 @@ class TutorialTab extends BaseNode:
 
 	func onBtnLeftClicked() -> void:
 		if _onActivePage(_indexPage - 1):
-			_nodePage.create_tween().tween_property(_nodePage, "position:x", _nodePage.position.x + _pageStep, 0.5)
+			ActionUtils.tweenMoveBy(_nodePage.create_tween(), _nodePage, Vector2(_pageStep, 0), 0.5)  # moveBy: taps add up
 
 	func onBtnRightClicked() -> void:
 		if _onActivePage(_indexPage + 1):
-			_nodePage.create_tween().tween_property(_nodePage, "position:x", _nodePage.position.x - _pageStep, 0.5)
+			ActionUtils.tweenMoveBy(_nodePage.create_tween(), _nodePage, Vector2(-_pageStep, 0), 0.5)
 			var b: Control = ui("_btnRight")
 			if b.has_meta(&"_remind"):
 				(b.get_meta(&"_remind") as Tween).kill()

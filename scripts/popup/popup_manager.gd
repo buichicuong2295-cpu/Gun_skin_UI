@@ -238,3 +238,36 @@ static func _add(parent: Node, popup: Node, popup_name: String) -> void:
 	if popup is CanvasItem:
 		(popup as CanvasItem).z_index = POPUP_ZORDER
 	parent.add_child(popup)
+
+
+## Cocos touches go to the node drawn on top (zOrder, then arrival); Godot GUI input follows the tree order whatever
+## the z_index: a popup drawn above (z_index) but added before a sibling of a lower z (a lobby popup at POPUP_ZORDER
+## under a SUB_POPUP_ZORDER reward layer) gets no tap where that sibling covers it, it looks stuck. keepInputAbove:
+## the siblings of a lower z_index added after the popup (while it is in the tree) are moved before it; the draw
+## order does not change (z_index first), only the input follows it.
+static func keepInputAbove(popup: CanvasItem) -> void:
+	var parent := popup.get_parent() if is_instance_valid(popup) else null
+	if parent == null:
+		return
+	var onChild := func(_child: Node):
+		(func():
+			if is_instance_valid(popup) and popup.get_parent() == parent:
+				_moveLowerSiblingsBefore(popup)).call_deferred()
+	parent.child_entered_tree.connect(onChild)
+	popup.tree_exiting.connect(func():
+		if is_instance_valid(parent) and parent.child_entered_tree.is_connected(onChild):
+			parent.child_entered_tree.disconnect(onChild), CONNECT_ONE_SHOT)
+	_moveLowerSiblingsBefore(popup)
+
+
+static func _moveLowerSiblingsBefore(popup: CanvasItem) -> void:
+	var parent := popup.get_parent()
+	if parent == null or popup.is_queued_for_deletion():
+		return
+	var lower := []
+	for i in range(popup.get_index() + 1, parent.get_child_count()):
+		var c := parent.get_child(i)
+		if c is CanvasItem and (c as CanvasItem).z_index < popup.z_index:
+			lower.append(c)
+	for c in lower:
+		parent.move_child(c, popup.get_index())

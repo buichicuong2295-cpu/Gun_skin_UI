@@ -322,7 +322,7 @@ class NodeGift extends BaseNode:
 		EventUiUtils.setX(last, EventUiUtils.getPos(first).x - DX)
 		_gifts.push_front(last)
 		var t := _node.create_tween()
-		t.tween_property(_node, "position:x", _node.position.x + DX, moveTime)
+		ActionUtils.tweenMoveBy(t, _node, Vector2(DX, 0), moveTime)  # moveBy: quick taps add up
 		t.tween_callback(_onCallbackSwitchGift)
 
 	func moveLeftOnce(moveTime: float) -> void:
@@ -340,7 +340,7 @@ class NodeGift extends BaseNode:
 		EventUiUtils.setX(first, EventUiUtils.getPos(last).x + DX)
 		_gifts.append(first)
 		var t := _node.create_tween()
-		t.tween_property(_node, "position:x", _node.position.x - DX, moveTime)
+		ActionUtils.tweenMoveBy(t, _node, Vector2(-DX, 0), moveTime)
 		t.tween_callback(_onCallbackSwitchGift)
 
 	## the gift in the middle is the selected one (server + icon + voucher)

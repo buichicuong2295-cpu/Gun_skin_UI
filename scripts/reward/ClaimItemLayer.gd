@@ -44,6 +44,8 @@ func _init() -> void:
 	_initGrid()
 	_initEvents()
 	_hintDelegate = ItemHintDelegate.new(_getHintParent(), Z_ORDER_HINT)
+	# drawn above the popups added after it (z_index): it takes their taps too, as the Cocos zOrder
+	tree_entered.connect(func(): PopupManager.keepInputAbove(self))
 
 
 ## the grid goes to (width * 0.5, height * 0.4) once the stretched layout has a size (out of the tree it has none)

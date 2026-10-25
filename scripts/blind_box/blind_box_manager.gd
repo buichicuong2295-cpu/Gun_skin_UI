@@ -13,7 +13,6 @@ var _data := Data.new()
 var _exchangeItems := {}  # fragment id -> {fragmentId, quantity, boxId}
 var _pendingOpen := false
 var _network: Network = null
-var _lobbyLoaded := false  # LobbyModule.isFinishedFirstLoadRes
 
 
 static func getInstance() -> BlindBoxManager:
@@ -89,16 +88,26 @@ func checkAndQuickOpenBlindBox() -> void:
 		_sendQuickOpenWhenLobbyLoaded(boxes)
 
 
-## ItemsNetworkHandler.sendQuickOpenBlindBox: before the lobby's first load (LobbyModule.addLazyFunc) the request
-## waits, so the reward popup does not open on the loading screen
+## ItemsNetworkHandler.sendQuickOpenBlindBox: before login and the lobby's first load (LobbyModule.addLazyFunc) the
+## request waits, so the reward popup does not open on the login / loading screen. Only the first load: later the
+## popup opens on the screen it comes in (a free-mode room: an Event16 exchange giving a box)
 func _sendQuickOpenWhenLobbyLoaded(boxes: Array) -> void:
 	var tree := Engine.get_main_loop() as SceneTree
-	if not _lobbyLoaded and tree and tree.current_scene is LobbyLayer:
-		_lobbyLoaded = true
-	if _lobbyLoaded or tree == null:
+	if tree == null or isReadyForQuickOpen():
 		_network.sendQuickOpenBlindBox(boxes)
 		return
 	tree.create_timer(0.5).timeout.connect(_sendQuickOpenWhenLobbyLoaded.bind(boxes))
+
+
+## NetworkConnector.getIsLoggedIn and LobbyModule.isFinishedFirstLoadRes, with a game screen up: change_scene is
+## deferred and the loading screen (LoaderScene) is not a ScreenMgr screen, so current_scene must be ScreenMgr's
+## screen (else the popup goes on the scene being freed)
+static func isReadyForQuickOpen() -> bool:
+	var tree := Engine.get_main_loop() as SceneTree
+	if not Net.getIsLoggedIn() or not TutorialManager.getInstance().isFinishedFirstLoadRes() or tree == null:
+		return false
+	var screen := ScreenMgr.getCurrScreen()
+	return screen != null and tree.current_scene == screen and not (screen is LoginScene)
 
 
 func refreshBlindBoxInfoIfRewardQueueEmpty() -> void:
@@ -161,6 +170,7 @@ func _showCombineNow(boxId: int, done: Callable, cancel: Dictionary) -> void:
 	var popup := BlindBoxCombinePopup.new()
 	popup.setOnCloseDoneCallback(done)
 	PopupManager.showLayer(popup, "BlindBoxCombinePopup", parent)
+	PopupManager.keepInputAbove(popup)
 
 
 ## a box opened: the gacha popup (queued)
@@ -187,6 +197,7 @@ func _showOpenNow(boxId: int, rewards: Array, done: Callable, cancel: Dictionary
 	var popup := BlindBoxOpenPopup.new()
 	popup.setOnCloseDoneCallback(done)
 	PopupManager.showLayer(popup, "BlindBoxOpenPopup", parent)
+	PopupManager.keepInputAbove(popup)
 	popup.setInfo(boxId, rewards)
 	popup.play()
 

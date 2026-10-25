@@ -88,6 +88,9 @@ class HighlightGold extends BaseNode:
 		super()
 		name = "_nodeHighlightGold"
 		syncAllChild(CCS)
+		# the ccs labels are 175 px wide: a Cocos Text draws past its size, a clip_text Label cut a big reward
+		for n in ["_txtGold1", "_txtGold2", "_txtGold3"]:
+			(ui(n) as Label).clip_text = false
 		_oriWidth = maxf(1, (ui("_txtGold1") as Label).get_minimum_size().x)
 		if _action and _action.has_animation("default"):
 			playAction("default", true)

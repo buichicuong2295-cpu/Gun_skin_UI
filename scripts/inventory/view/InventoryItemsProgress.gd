@@ -20,10 +20,17 @@ func _init() -> void:
 	var bar: Control = ui("_progressBar")
 	_progressBarWidth = bar.size.x
 	_progressBarWidthMin = _progressBarWidth * 0.05
-	# the layout's _item is the ItemCell's place
+	# the layout's _item is a bare ItemCell scene (its own slot frame + sample icon): an ItemCell (script) takes its
+	# place, same spot (_containers (0.895, 0.57), y up) and scale (0.7)
 	var holder: Control = ui("_item")
+	var containers: Control = ui("_containers")
 	_item = ItemCell.create()
-	holder.add_child(_item)
+	_item.name = "_item"
+	_item.scale = holder.scale
+	containers.add_child(_item)
+	_item.position = Vector2(containers.size.x * holder.anchor_left, containers.size.y * holder.anchor_top)
+	containers.remove_child(holder)
+	holder.queue_free()
 	setPercent(0)
 	(ui("_txtProgress") as Label).text = ""
 

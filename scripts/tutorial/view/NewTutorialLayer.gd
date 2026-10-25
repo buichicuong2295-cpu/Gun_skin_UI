@@ -29,6 +29,7 @@ var nocCallout: GuiCallOut = null
 var currHint := ""
 var timeFishHint := 0.0
 var _mascotHideTimer: SceneTreeTimer = null
+var _bobTween: Tween = null
 
 
 func _init() -> void:
@@ -360,8 +361,13 @@ func _createMascot() -> void:
 	_bob(nodeMascot)
 
 
+## the idle moveBy bob; a looped relative tween replays from the y it first started at (Cocos moveBy follows a
+## setPosition), so _showMascotCaNoc restarts it from the new place (else the mascot stays at the layer's top left)
 func _bob(n: Control) -> void:
+	if _bobTween:
+		_bobTween.kill()
 	var t := n.create_tween().set_loops()
+	_bobTween = t
 	t.tween_property(n, "position:y", -10.0, 0.6).as_relative()
 	t.tween_property(n, "position:y", 10.0, 0.6).as_relative()
 
@@ -371,6 +377,8 @@ func _showMascotCaNoc(time: float, x: float, y: float, hint: String, _highlight 
 	if FIXED_POSITION:
 		pos = Vector2(size.x * 0.5, size.y * 0.5)
 	nodeMascot.position = _cc(pos.x, pos.y)
+	if _bobTween:  # version 1 only (the version 2 spine does not bob)
+		_bob(nodeMascot)
 	nocCallout.setString(hint)
 	nocCallout.setType(GuiCallOut.TYPE_TOP_LEFT if pos.x > size.x / 2 else GuiCallOut.TYPE_TOP_RIGHT)
 	nodeMascot.visible = true

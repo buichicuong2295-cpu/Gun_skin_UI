@@ -112,11 +112,23 @@ static func setCocosHeight(node: Control, h: float) -> void:
 	var py: float = node.pivot_offset.y / old_h if old_h > 0 else float(node.get_meta(&"_anchorRatioY", 0.0))
 	node.set_meta(&"_anchorRatioY", py)
 	var anchor_y := node.position.y + node.pivot_offset.y
-	if node is NinePatchRect and node.has_meta(&"scale9_insets"):
-		BaseNode.fitScale9Insets(node as NinePatchRect, Vector2(node.size.x, h))
+	if node is NinePatchRect:
+		_fitScale9(node as NinePatchRect, Vector2(node.size.x, h))
 	node.size.y = h
 	node.pivot_offset.y = py * h
 	node.position.y = anchor_y - py * h
+
+
+## A 9-slice resized below its caps (left + right or top + bottom): a Cocos Scale9 squeezes the caps, a NinePatchRect
+## stops at its margins (its minimum size): the Event30 grand prize fill (caps 55 + 55) stayed 110 px wide at 3/10 or
+## 2640/3654 and ran under the next milestone. The insets go to the meta scale9_insets (BaseNode.fitScale9Insets):
+## that axis is not sliced while too small (the whole frame squeezed), sliced again once big enough.
+static func _fitScale9(np: NinePatchRect, s: Vector2) -> void:
+	if not np.has_meta(&"scale9_insets") and np.texture != null 			and (s.x < np.patch_margin_left + np.patch_margin_right or s.y < np.patch_margin_top + np.patch_margin_bottom):
+		np.set_meta(&"scale9_insets", Vector4i(np.patch_margin_left, np.patch_margin_top, np.patch_margin_right,
+			np.patch_margin_bottom))
+	if np.has_meta(&"scale9_insets"):
+		BaseNode.fitScale9Insets(np, s)
 
 
 ## node.width = w (anchor point kept)
@@ -125,8 +137,8 @@ static func setCocosWidth(node: Control, w: float) -> void:
 	var px: float = node.pivot_offset.x / old_w if old_w > 0 else float(node.get_meta(&"_anchorRatioX", 0.0))
 	node.set_meta(&"_anchorRatioX", px)
 	var anchor_x := node.position.x + node.pivot_offset.x
-	if node is NinePatchRect and node.has_meta(&"scale9_insets"):
-		BaseNode.fitScale9Insets(node as NinePatchRect, Vector2(w, node.size.y))
+	if node is NinePatchRect:
+		_fitScale9(node as NinePatchRect, Vector2(w, node.size.y))
 	node.size.x = w
 	node.pivot_offset.x = px * w
 	node.position.x = anchor_x - px * w

@@ -141,6 +141,31 @@ class Item extends RefCounted:
 	func getFinishedAccumulate() -> float:
 		return getFinishedMilestone().requiredAccumulate
 
+	## getSprite: the achievement icon on quest_n_icon_base.png (fit in 95 % of it); the notification card's left
+	## picture (NotificationLayer.notifyAchievementComplete). null without the base frame.
+	func getSprite() -> Control:
+		var baseTex := ResMgr.getFrame("quest_n_icon_base.png")
+		if baseTex == null:
+			return null
+		var sprite := TextureRect.new()
+		sprite.name = "AchievementSprite"
+		sprite.texture = baseTex
+		sprite.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		sprite.size = baseTex.get_size()
+		var iconTex := ResMgr.getFrame(getIcon())
+		if iconTex:
+			var icon := TextureRect.new()
+			icon.name = "icon"
+			icon.texture = iconTex
+			icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			var isz := iconTex.get_size()
+			icon.size = isz
+			icon.pivot_offset = isz * 0.5
+			icon.position = (sprite.size - isz) * 0.5
+			icon.scale = Vector2.ONE * minf(sprite.size.x * 0.95 / isz.x, sprite.size.y * 0.95 / isz.y)
+			sprite.add_child(icon)
+		return sprite
+
 	func _describe(requiredAccumulate: float) -> String:
 		var required := _numberWithDot(requiredAccumulate)
 		match achievementType:

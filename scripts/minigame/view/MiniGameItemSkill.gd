@@ -186,7 +186,8 @@ func createCountdownProgressTimer() -> void:
 	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	if c.texture_progress:
 		c.size = c.texture_progress.get_size()
-	c.z_index = 10
+	# JS addChild(_imgCountDown, 10): a local z order inside _imgCountDownBgr, so the ring stays under the
+	# _imgQuantityBgr sibling. A Godot z_index would lift it over the badge; the child order is enough
 	bgr.add_child(c)
 	c.position = bgr.size * 0.5 - c.size * 0.5
 	_imgCountDown = c

@@ -198,6 +198,11 @@ func _testReborn(scene: Control, info: Dictionary) -> void:
 	await get_tree().create_timer(1.5).timeout
 	var res := scene.get_node_or_null("popup_reborn_success") as RebornResultLayer
 	_check("result layer", res != null and res._imgRank._level == 8 and res._imgRank.visible)
+	# scaleBgrToFull(cc.winSize) in ctor, before the tree: the background covers the whole visible rect (tall phones)
+	var win := get_tree().root.get_visible_rect().size
+	var bg: Rect2 = (res.ui("_imgPopup") as Control).get_global_rect() if res else Rect2()
+	_check("result background full screen %s in %s" % [bg, win], bg.position.y <= 0.5 and bg.end.y >= win.y - 0.5 \
+		and bg.position.x <= 0.5 and bg.end.x >= win.x - 0.5)
 	await _shot("reborn_result")
 	if res:
 		res._onBtnCloseClicked()

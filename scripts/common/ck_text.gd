@@ -16,6 +16,7 @@ var _maxTextWidth := -1.0  # autoFitTextWidth: > 0 when on
 var _ellipsis := false
 var _ellipsisStr := "..."
 var _originalText := ""
+var _fitWidthDone := -1.0  # the width the fits last ran for (_onResized)
 
 
 ## the Label from the layout gets this script (its properties and metadata stay) and its first fit
@@ -40,6 +41,11 @@ static func attach(label: Label) -> CKText:
 				if kv.size() > 1 and kv[1] != "" and kv[1] != "undefined":
 					t._ellipsisStr = kv[1]
 	t.setString(t.text)
+	# a custom-size text anchored by percent has no width until its parent is laid out (out of the tree its size is
+	# its minimum): the first fit shrank the font to 1 (Prophecy roll button). The Cocos text has its size from the
+	# start; here the fits run again once the real size is known.
+	if t.get_meta(&"ck_custom_size", false):
+		t.resized.connect(t._onResized)
 	return t
 
 
@@ -58,6 +64,12 @@ func setString(t: String) -> void:
 	_fitMultiple()
 	_fitWidth()
 	_fitEllipsis()
+
+
+func _onResized() -> void:
+	if size.x > 0 and not is_equal_approx(size.x, _fitWidthDone):
+		_fitWidthDone = size.x
+		setString(_originalText)
 
 
 ## ck.Text.getOriginalText: the string before the ellipsis

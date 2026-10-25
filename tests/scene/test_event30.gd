@@ -58,6 +58,16 @@ static func _exchangeGifts(x: int) -> Array:
 	]
 
 
+## EventGrandPrizeBehavior.updateProgress: _imgProgress.width = current / next * (_nodeGift1.x - _imgProgress.x)
+## (Event30GrandPrize.getCurrentSize, the first gift node shown); the drawn fill (a 9-slice, caps 55 + 55) as wide
+func _checkGrandPrizeFill(gp: Event30GrandPrize, current: float, next: float) -> void:
+	var fill := gp._imgProgress as Control
+	var want := current / next * (UIUtils.getCocosX(gp._nodeGift1) - UIUtils.getCocosX(fill))
+	_check("grand prize fill %d/%d: %.1f px (JS %.1f), drawn %.1f" % [current, next, fill.size.x, want,
+		fill.get_global_rect().size.x / fill.get_global_transform().get_scale().x],
+		absf(fill.size.x - want) < 0.5 and absf(fill.get_global_rect().size.x / fill.get_global_transform().get_scale().x - want) < 0.5)
+
+
 static func _content() -> Dictionary:
 	var modes := []
 	for i in range(1, 5):
@@ -143,7 +153,26 @@ func run() -> int:
 	_check("milestones of mode 1", popup._milestoneContainer._milestones.size() == 10)
 	_check("mode buttons", popup._nodeMode._btns.size() == 4 and popup._nodeMode.getCurrentModeId() == 1)
 	_check("token text", (popup._txtTokenAmount as Label).text == "11")
+	_checkGrandPrizeFill(popup._grandPrize, 3, 10)
 	await _shot("event30_popup")
+	# the bug report (bugs/assets/loi_milestone_pho.png): 2640 / 3654, shell x880K, bag x2, gold x2,800,000,000
+	var gpBug := EventGrandPrizeData.fromProtobuf({"currentAccumulate": 2640, "milestones": [
+		{"id": 1, "accumulate": 1000, "rewards": [_gift(IID.MEDAL, 100000)]},
+		{"id": 2, "accumulate": 2000, "rewards": [_gift(IID.MEDAL, 300000)]},
+		{"id": 3, "accumulate": 3654, "rewards": [_gift(IID.MEDAL, 880000)]},
+		{"id": 4, "accumulate": 6000, "rewards": [_gift(IID.GEM, 2)]},
+		{"id": 5, "accumulate": 9000, "rewards": [_gift(IID.GOLD, 2800000000)]}]})
+	popup._grandPrize.setInfo(gpBug)
+	await get_tree().process_frame
+	_checkGrandPrizeFill(popup._grandPrize, 2640, 3654)
+	await _shot("event30_grand_prize_2640")
+	# past the caps (55 + 55): sliced again
+	gpBug.setCurrentAccumulate(3500)
+	popup._grandPrize.updateProgress()
+	await get_tree().process_frame
+	_checkGrandPrizeFill(popup._grandPrize, 3500, 3654)
+	await _shot("event30_grand_prize_3500")
+	popup._grandPrize.setInfo(data.getGrandPrize())
 
 	# ── ranking info ──
 	var me := int(LobbyModule.getInstance().getMyUserInfo().get("userId", 0))

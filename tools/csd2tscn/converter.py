@@ -12,6 +12,11 @@ from properties import (
 )
 from animation import build_animation_section
 
+# Cocos outline size -> Godot LabelSettings.outline_size (scripts/common/utility.gd OUTLINE_FACTOR)
+OUTLINE_FACTOR = 3
+# the outline size Cocos Studio leaves out of a layout (the loaders' default)
+COCOS_DEFAULT_OUTLINE_SIZE = 1
+
 
 class SubResourceRegistry:
     """Track sub-resources (LabelSettings, StyleBoxFlat, AtlasTexture, etc.)."""
@@ -824,7 +829,10 @@ class TSCNConverter:
         outline_enabled = props.get("OutlineEnabled", "False") == "True"
         # Cocos OutlineSize renders visibly thicker than Godot's outline_size.
         # Scale up to match the original Cocos look.
-        outline_size = int(props.get("OutlineSize", 0)) * 3 if outline_enabled else 0
+        # Cocos Studio omits OutlineSize when it is the default 1: the loaders read a missing one as 1
+        # (timelineParser getParam(json["OutlineSize"], 1), ccs-parser `json["OutlineSize"] || 1`)
+        outline_size = int(float(props.get("OutlineSize", COCOS_DEFAULT_OUTLINE_SIZE))) * OUTLINE_FACTOR \
+            if outline_enabled else 0
         outline_color_data = props.get("OutlineColor")
         outline_color = ""
         if outline_enabled and outline_color_data and isinstance(outline_color_data, dict):
@@ -846,9 +854,14 @@ class TSCNConverter:
         shadow_enabled = props.get("ShadowEnabled", "False") == "True"
         # Cocos is Y-up (negative Y = below); Godot is Y-down (positive Y = below).
         # Flip Y so shadow stays on the same visual side.
+        # (the layouts always carry both offsets; ccs-parser CCUITextParser reads `ShadowOffsetY || -2`, so an explicit
+        # 0 is -2 in the generated _ccs classes, e.g. event36 _txtNote1)
+        shadow_y = float(props.get("ShadowOffsetY", 0))
+        if self.ccs_codegen and shadow_y == 0:
+            shadow_y = -2.0
         shadow_offset = (
             float(props.get("ShadowOffsetX", 0)),
-            -float(props.get("ShadowOffsetY", 0)),
+            -shadow_y,
         )
         shadow_color_data = props.get("ShadowColor")
         shadow_color = ""

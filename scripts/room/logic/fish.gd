@@ -121,7 +121,8 @@ func setup(fish_data: Dictionary, room_scale: float, current_time: float) -> voi
 	mover.setPath(OrbitConfig.getOrbitById(fish_data["orbitId"]), current_time - fish_data["appearSecond"], current_time)
 	_syncBody()
 	_initSprite()
-	_setHalfRate(halfRateSmallSpines and get_script() == Fish and spineSkin != null and type in HALF_RATE_TYPES)
+	_setHalfRate(halfRateSmallSpines and get_script() == Fish and spineSkin != null \
+		and (type in HALF_RATE_TYPES or GC.isLowEndDevice()))
 	_initCulling()
 
 

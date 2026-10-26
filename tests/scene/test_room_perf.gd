@@ -13,6 +13,7 @@
 ##      PERF_SHOT=<name> (screenshot file name, default perf_room.png),
 ##      PERF_FREEZE_SPINE=1 (the fish spines stop updating: drawn, no animation / mesh rebuild: the cost of drawing),
 ##      PERF_OUTLINE=1 (every fish has the buffed outline, Fish.setIsBuffedEnabled),
+##      PERF_LOW_END=1 (GC.isLowEndDevice: every plain fish spine at half rate, as on a weak phone),
 ##      PERF_NO_CULL=1 (Fish.cullOffscreen off: the offscreen spines update too),
 ##      PERF_FULL_RATE=1 (Fish.halfRateSmallSpines off: the small fish spines pose every frame),
 ##      PERF_SPLIT=1 (also the time of RoomScene._process alone: the room runs at process_priority -1, a stamp after it).
@@ -62,6 +63,7 @@ func run() -> int:
 	_rng.seed = seed
 	Fish.cullOffscreen = OS.get_environment("PERF_NO_CULL") != "1"
 	Fish.halfRateSmallSpines = OS.get_environment("PERF_FULL_RATE") != "1"
+	GC.lowEndOverride = 1 if OS.get_environment("PERF_LOW_END") == "1" else -1
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	Engine.max_fps = 0
 	LobbyModule.getInstance().myUserInfo = {"userId": 1, "gold": 900000000, "avatar": "", "level": 12}

@@ -1,0 +1,252 @@
+diff --git a/spine-godot/spine_godot/SpineSprite.cpp b/spine-godot/spine_godot/SpineSprite.cpp
+index 59fa4d9..62742c5 100644
+--- a/spine-godot/spine_godot/SpineSprite.cpp
++++ b/spine-godot/spine_godot/SpineSprite.cpp
+@@ -201,17 +201,8 @@ static void add_triangles(SpineMesh2D *mesh_instance,
+ 
+ void SpineMesh2D::_notification(int what) {
+ 	switch (what) {
+-		case NOTIFICATION_READY: {
+-			set_process_internal(true);
+-			break;
+-		}
+-		case NOTIFICATION_INTERNAL_PROCESS:
+-#if VERSION_MAJOR > 3
+-			queue_redraw();
+-#else
+-			update();
+-#endif
+-			break;
++		// ICA: no per-mesh redraw every frame (hundreds of slot meshes in a room, most of them empty once the slots
++		// are merged): SpineSprite::update_meshes redraws the meshes that have triangles or just lost them
+ 		case NOTIFICATION_DRAW:
+ 			clear_triangles(this);
+ 			if (renderer_object)
+@@ -257,11 +248,7 @@ void SpineMesh2D::update_mesh(const PackedVector2Array &vertices,
+ 		indices_changed = false;
+ 	} else {
+ 		AABB aabb_new;
+-		uint8_t color[4] = {
+-				uint8_t(CLAMP(colors[0].r * 255.0, 0.0, 255.0)),
+-				uint8_t(CLAMP(colors[0].g * 255.0, 0.0, 255.0)),
+-				uint8_t(CLAMP(colors[0].b * 255.0, 0.0, 255.0)),
+-				uint8_t(CLAMP(colors[0].a * 255.0, 0.0, 255.0))};
++		// ICA: a merged run holds slots of different tints, so the color is per vertex (it was colors[0] for all)
+ 
+ 		uint8_t *vertex_write_buffer = vertex_buffer.ptrw();
+ 		uint8_t *attribute_write_buffer = attribute_buffer.ptrw();
+@@ -275,6 +262,11 @@ void SpineMesh2D::update_mesh(const PackedVector2Array &vertices,
+ 			}
+ 
+ 			float uv[2] = {(float) uvs[i].x, (float) uvs[i].y};
++			uint8_t color[4] = {
++					uint8_t(CLAMP(colors[i].r * 255.0, 0.0, 255.0)),
++					uint8_t(CLAMP(colors[i].g * 255.0, 0.0, 255.0)),
++					uint8_t(CLAMP(colors[i].b * 255.0, 0.0, 255.0)),
++					uint8_t(CLAMP(colors[i].a * 255.0, 0.0, 255.0))};
+ 			memcpy(&vertex_write_buffer[i * vertex_stride + surface_offsets[RS::ARRAY_VERTEX]], &vertex, sizeof(float) * 2);
+ 			memcpy(&attribute_write_buffer[i * attribute_stride + surface_offsets[RS::ARRAY_COLOR]], color, 4);
+ 			memcpy(&attribute_write_buffer[i * attribute_stride + surface_offsets[RS::ARRAY_TEX_UV]], uv, 8);
+@@ -342,6 +334,11 @@ void SpineMesh2D::update_mesh(const Vector<Point2> &vertices,
+ 			}
+ 
+ 			float uv[2] = {(float) uvs[i].x, (float) uvs[i].y};
++			uint8_t color[4] = {
++					uint8_t(CLAMP(colors[i].r * 255.0, 0.0, 255.0)),
++					uint8_t(CLAMP(colors[i].g * 255.0, 0.0, 255.0)),
++					uint8_t(CLAMP(colors[i].b * 255.0, 0.0, 255.0)),
++					uint8_t(CLAMP(colors[i].a * 255.0, 0.0, 255.0))};
+ 			memcpy(&vertex_write_buffer[i * vertex_stride + surface_offsets[RS::ARRAY_VERTEX]], &vertex, sizeof(float) * 2);
+ 			memcpy(&attribute_write_buffer[i * attribute_stride + surface_offsets[RS::ARRAY_COLOR]], color, 4);
+ 			memcpy(&attribute_write_buffer[i * attribute_stride + surface_offsets[RS::ARRAY_TEX_UV]], uv, 8);
+@@ -825,16 +822,22 @@ void SpineSprite::update_skeleton(float delta) {
+ 		!animation_state->get_spine_object())
+ 		return;
+ 
+-	emit_signal(SNAME("before_animation_state_update"), this);
++	// ICA: the per-frame signals only when connected (4 emits per sprite per frame, nobody listens in the game)
++#ifdef SPINE_GODOT_EXTENSION
++#define SPINE_EMIT_IF_CONNECTED(name) 	if (has_connections(SNAME(name))) emit_signal(SNAME(name), this)
++#else
++#define SPINE_EMIT_IF_CONNECTED(name) emit_signal(SNAME(name), this)
++#endif
++	SPINE_EMIT_IF_CONNECTED("before_animation_state_update");
+ 	animation_state->update(delta * time_scale);
+ 	if (!is_visible_in_tree()) return;
+-	emit_signal(SNAME("before_animation_state_apply"), this);
++	SPINE_EMIT_IF_CONNECTED("before_animation_state_apply");
+ 	animation_state->apply(skeleton);
+-	emit_signal(SNAME("before_world_transforms_change"), this);
++	SPINE_EMIT_IF_CONNECTED("before_world_transforms_change");
+ 	skeleton->update(delta * time_scale);
+ 	skeleton->update_world_transform(SpineConstant::Physics_Update);
+ 	modified_bones = false;
+-	emit_signal(SNAME("world_transforms_changed"), this);
++	SPINE_EMIT_IF_CONNECTED("world_transforms_changed");
+ 	if (modified_bones) skeleton->update_world_transform(SpineConstant::Physics_Update);
+ 	sort_slot_nodes();
+ 	update_meshes(skeleton);
+@@ -846,8 +849,18 @@ void SpineSprite::update_skeleton(float delta) {
+ }
+ 
+ void SpineSprite::update_meshes(Ref<SpineSkeleton> skeleton_ref) {
+-	auto statics = SpineSpriteStatics::instance();
++	// ICA: a reference (the copy allocated the scratch vectors every update), and consecutive slots with the same
++	// texture and material are merged into the mesh of the first one: one draw call per run instead of one per slot
++	// (the Compatibility renderer draws every canvas mesh on its own; a fish spine was 7-8 draw calls)
++	auto &statics = SpineSpriteStatics::instance();
+ 	spine::Skeleton *skeleton = skeleton_ref->get_spine_object();
++	SpineMesh2D *batch_mesh = nullptr;
++	Ref<Material> batch_material;
++#ifdef SPINE_GODOT_EXTENSION
++	PackedInt32Array batch_indices;
++#else
++	Vector<int> batch_indices;
++#endif
+ 	for (int i = 0, n = (int) skeleton->getSlots().size(); i < n; ++i) {
+ 		spine::Slot *slot = skeleton->getDrawOrder()[i];
+ 		spine::Attachment *attachment = slot->getAttachment();
+@@ -921,41 +934,6 @@ void SpineSprite::update_meshes(Ref<SpineSkeleton> skeleton_ref) {
+ 		}
+ 
+ 		if (indices->size() > 0) {
+-			mesh_instance->set_light_mask(get_light_mask());
+-			size_t num_vertices = vertices->size() / 2;
+-			mesh_instance->vertices.resize((int) num_vertices);
+-			memcpy(mesh_instance->vertices.ptrw(), vertices->buffer(), num_vertices * 2 * sizeof(float));
+-			mesh_instance->uvs.resize((int) num_vertices);
+-			memcpy(mesh_instance->uvs.ptrw(), uvs->buffer(), num_vertices * 2 * sizeof(float));
+-			mesh_instance->colors.resize((int) num_vertices);
+-			for (int j = 0; j < (int) num_vertices; j++) {
+-				mesh_instance->colors.set(j, Color(tint.r, tint.g, tint.b, tint.a));
+-			}
+-
+-			auto indices_changed = false;
+-			if (mesh_instance->indices.size() == indices->size()) {
+-				auto old_indices = mesh_instance->indices.ptr();
+-				auto new_indices = indices->buffer();
+-				for (int j = 0; j < (int) indices->size(); j++) {
+-					if (old_indices[j] != new_indices[j]) {
+-						indices_changed = true;
+-						break;
+-					}
+-				}
+-			} else {
+-				indices_changed = true;
+-			}
+-
+-			if (indices_changed) {
+-				mesh_instance->indices.resize((int) indices->size());
+-				for (int j = 0; j < (int) indices->size(); ++j) {
+-					mesh_instance->indices.set(j, indices->buffer()[j]);
+-				}
+-				mesh_instance->indices_changed = true;
+-			}
+-
+-			mesh_instance->renderer_object = renderer_object;
+-
+ 			spine::BlendMode blend_mode = slot->getData().getBlendMode();
+ 			Ref<Material> custom_material;
+ 
+@@ -998,15 +976,73 @@ void SpineSprite::update_meshes(Ref<SpineSkeleton> skeleton_ref) {
+ 						break;
+ 				}
+ 			}
++			// The custom material, or the default material
++			Ref<Material> material = custom_material;
++			if (!material.is_valid()) material = statics.default_materials[blend_mode];
++
++			// ICA: same texture + material as the run so far (and no slot node here, it draws between the meshes):
++			// append to the run's mesh, else this slot's mesh starts a new run
++			if (!batch_mesh || batch_mesh->renderer_object != renderer_object || batch_material != material || nodes.size() > 0) {
++				finish_batch(batch_mesh, batch_indices);
++				batch_mesh = mesh_instance;
++				batch_material = material;
++				batch_mesh->set_light_mask(get_light_mask());
++				if (batch_mesh->get_material() != material) batch_mesh->set_material(material);
++				batch_mesh->renderer_object = renderer_object;
++				batch_mesh->vertices.resize(0);
++				batch_mesh->uvs.resize(0);
++				batch_mesh->colors.resize(0);
++				batch_indices.resize(0);
++			}
+ 
+-			// Set the custom material, or the default material
+-			if (custom_material.is_valid()) mesh_instance->set_material(custom_material);
+-			else
+-				mesh_instance->set_material(statics.default_materials[slot->getData().getBlendMode()]);
++			int base = (int) batch_mesh->vertices.size();
++			int num_vertices = (int) (vertices->size() / 2);
++			batch_mesh->vertices.resize(base + num_vertices);
++			memcpy(batch_mesh->vertices.ptrw() + base, vertices->buffer(), num_vertices * 2 * sizeof(float));
++			batch_mesh->uvs.resize(base + num_vertices);
++			memcpy(batch_mesh->uvs.ptrw() + base, uvs->buffer(), num_vertices * 2 * sizeof(float));
++			batch_mesh->colors.resize(base + num_vertices);
++			Color color(tint.r, tint.g, tint.b, tint.a);
++			Color *colors = batch_mesh->colors.ptrw();
++			for (int j = 0; j < num_vertices; j++) colors[base + j] = color;
++			int index_base = (int) batch_indices.size();
++			batch_indices.resize(index_base + (int) indices->size());
++			int *out_indices = batch_indices.ptrw();
++			for (int j = 0; j < (int) indices->size(); j++) out_indices[index_base + j] = base + indices->buffer()[j];
+ 		}
+ 		skeleton_clipper->clipEnd(*slot);
+ 	}
++	finish_batch(batch_mesh, batch_indices);
+ 	skeleton_clipper->clipEnd();
++	for (int i = 0; i < (int) mesh_instances.size(); ++i) {
++		SpineMesh2D *mesh_instance = mesh_instances[i];
++		bool has_triangles = mesh_instance->renderer_object != nullptr;
++		if (has_triangles || mesh_instance->drawn) mesh_instance->queue_redraw();
++		mesh_instance->drawn = has_triangles;
++	}
++}
++
++#ifdef SPINE_GODOT_EXTENSION
++void SpineSprite::finish_batch(SpineMesh2D *mesh_instance, const PackedInt32Array &batch_indices) {
++#else
++void SpineSprite::finish_batch(SpineMesh2D *mesh_instance, const Vector<int> &batch_indices) {
++#endif
++	if (!mesh_instance) return;
++	auto indices_changed = mesh_instance->indices.size() != batch_indices.size();
++	if (!indices_changed) {
++		auto old_indices = mesh_instance->indices.ptr();
++		auto new_indices = batch_indices.ptr();
++		for (int j = 0; j < (int) batch_indices.size(); j++) {
++			if (old_indices[j] != new_indices[j]) {
++				indices_changed = true;
++				break;
++			}
++		}
++	}
++	if (indices_changed) {
++		mesh_instance->indices = batch_indices;
++		mesh_instance->indices_changed = true;
++	}
+ }
+ 
+ #ifdef SPINE_GODOT_EXTENSION
+diff --git a/spine-godot/spine_godot/SpineSprite.h b/spine-godot/spine_godot/SpineSprite.h
+index 151ec47..a52b9e9 100644
+--- a/spine-godot/spine_godot/SpineSprite.h
++++ b/spine-godot/spine_godot/SpineSprite.h
+@@ -72,6 +72,7 @@ protected:
+ 	SpineRendererObject *renderer_object;
+ 
+ 	bool indices_changed;
++	bool drawn = false; // ICA: had triangles at the last redraw
+ 
+ #if VERSION_MAJOR > 3
+ 	RID mesh;
+@@ -183,6 +184,11 @@ protected:
+ 	void remove_meshes();
+ 	void sort_slot_nodes();
+ 	void update_meshes(Ref<SpineSkeleton> skeleton_ref);
++#ifdef SPINE_GODOT_EXTENSION
++	void finish_batch(SpineMesh2D *mesh_instance, const PackedInt32Array &batch_indices);
++#else
++	void finish_batch(SpineMesh2D *mesh_instance, const Vector<int> &batch_indices);
++#endif
+ 	void set_modified_bones() { modified_bones = true; }
+ 	void draw();
+ 	void draw_bone(spine::Bone *bone, const Color &color);

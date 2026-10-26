@@ -39,9 +39,19 @@
 3. **Giảm draw call trong room xuống < 400** (đang 780–920). Renderer compatibility chỉ gộp các item liền nhau cùng texture
    và material: gom bóng cá vào lớp riêng dưới tất cả cá, tắt material riêng của cá (outline, shader) khi không dùng, gộp
    ảnh cá nhỏ / đạn / lưới vào chung atlas.
+   **Nguyên nhân chính (2026-10-26):** spine-godot tạo một `SpineMesh2D` cho mỗi slot và renderer vẽ mỗi canvas mesh một
+   draw call → cá spine 7–8 draw call (room PC: 553 draw call, ẩn spine còn 92). Đã sửa spine-godot
+   (`tools/spine/spine_godot_4.2_batch_slots.patch`, nhánh low-ram-android): gộp các slot liền nhau cùng texture + material
+   vào mesh của slot đầu (màu theo từng đỉnh), mesh chỉ vẽ lại khi có / vừa mất tam giác, 4 signal mỗi frame chỉ phát khi
+   có người nghe. A10 room đông cá: 450–600 → 175–195 draw call, 37–44 → 22–23 ms. **Mới có trong `bin/android/*.arm32.so`**:
+   arm64 / iOS / Windows vẫn là bản spine chính thức (build arm64 như arm32 với `arch=arm64`; iOS / Windows cần Mac / MSVC).
 4. **Giảm script trong room** (7–8.7 ms / frame trên PC, hơn nửa là tween + xử lý trễ: 68 tween, 60 `Fish._process`): bớt
    tween / timer riêng từng con cá, gom di chuyển cá vào một vòng lặp quản lý; giữ `Fish.cullOffscreen` và
    `halfRateSmallSpines`, cân nhắc nửa tần suất cho cá vừa ở máy yếu.
+   **Đã làm:** `GC.isLowEndDevice()` (Android 32-bit hoặc RAM < 3.5 GB) → mọi cá thường (không phải Lion / Megalot /
+   ThunderCat) spine nửa tần suất (`test_room_perf` `PERF_LOW_END=1`: PC 3.31 → 3.16 ms). Di chuyển cá đã gom trong
+   `RoomScene._process`. Còn lại trên A10 là GDScript (chậm hơn JS JIT của bản Cocos nhiều lần): bước tiếp theo nếu cần là
+   đưa di chuyển / va chạm / updateView sang GDExtension C++.
 5. **Overdraw Event30** (11–14 lớp, 7–8 lớp toàn màn hình): ẩn lobby / room phía dưới khi popup toàn màn hình mở, không chồng
    nhiều lớp làm tối, cắt bớt vùng trong suốt của sprite lớn.
 6. **Giật lần đầu mở** (140–509 ms trên PC, ~1–3 s máy yếu: room pool, gacha rồng, Endless Boss, Event16/30): tải trước theo

@@ -119,13 +119,24 @@ func _initSelectGiftTip() -> void:
 	var btnNext := _ctl("_btnNext")
 	_tipSelectGift = GuiCallOut.create(Localization.text("txt_e04_choose_gift_paris"), GuiCallOut.TYPE_TOP_RIGHT)
 	_tipSelectGift.setFontSize(20)
+	_tipSelectGift.setFrameOpacity(255)
 	_tipSelectGift.visible = false
 	btnNext.get_parent().add_child(_tipSelectGift)
-	_tipSelectGift.setPos(btnNext.position + btnNext.size * 0.5 + Vector2(-5, 0))
+	_placeSelectGiftTip()
 	_isIdle = true
 	get_tree_timer(1.0, func():
 		if _isIdle and is_instance_valid(_tipSelectGift):
+			_placeSelectGiftTip()
 			_tipSelectGift.show_callout(3.5))
+	if GC.MARKET == LangsConfig.CONFIG[LangsConfig.TH]:
+		_tipSelectGift.setFontSize(15)
+
+
+## setPosition(pos.x - 5, pos.y) at the next arrow's anchor point (JS setPosition, not setPos: TYPE_TOP_RIGHT kept);
+## again once the popup is laid out (the arrow is anchored at 89 % of its row: off the tree it sat at x 0)
+func _placeSelectGiftTip() -> void:
+	var btnNext := _ctl("_btnNext")
+	_tipSelectGift.position = btnNext.position + UIUtils.pivotOf(btnNext) + Vector2(-5, 0)
 
 
 ## a timer once the popup is in the tree

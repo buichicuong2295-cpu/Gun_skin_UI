@@ -174,4 +174,19 @@ func run() -> int:
 	layer.onBtnCloseClicked()
 	await get_tree().create_timer(0.5).timeout
 	_check("layer closed", not is_instance_valid(layer) or not layer.is_inside_tree())
+
+	# all done with the VIP box (checkAndVipPanel): the texts move down, their fonts keep the JS sizes
+	# (the 2-line reborn note fits 433 by its widest line, not both lines added up)
+	var pack := VipData.Info.new()
+	pack.setType(VipConstants.TYPE_GOLD)
+	VipData.getInstance().setPacks([pack])
+	layer = QuestModule.getInstance().showQuestLayer()
+	await get_tree().create_timer(0.6).timeout
+	_check("VIP box + empty state", layer._pnlVip != null and layer.ui("imageFinishAll").visible)
+	_check("reborn note keeps font 20", Utility._settings(layer.ui("labelLevelReward")).font_size == 20)
+	_check("finish all keeps font 25", Utility._settings(layer.ui("labelFinishAll")).font_size == 25)
+	await _shot("quest_empty_vip")
+	layer.onBtnCloseClicked()
+	await get_tree().create_timer(0.5).timeout
+	VipData.getInstance().setPacks([])
 	return _fail

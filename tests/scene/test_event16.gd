@@ -253,13 +253,20 @@ func _exchangeBlindBox(data: Event16Data) -> void:
 		await get_tree().create_timer(3.0).timeout
 		_check("%s: box flow done, queue free" % tag, not is_instance_valid(pop) \
 			and not RewardOpeningQueueManager.getInstance().isBusy() and not bb.isPendingOpenBlindBox())
-		# the claim layer: its button, then closed
+		# the claim layer: its button, then closed (the offline lost connection popup, on the system popup layer above
+		# everything, out of the way)
+		var lost := PopupManager.getPopupLayer().get_node_or_null("POPUP_DISCONNECTED")
+		if lost:
+			lost.free()
 		if is_instance_valid(claim):
 			hov = await _hoveredAt(_centre(claim._btnClaim))
 			_check("%s: claim button takes the press" % tag, _within(hov, claim._btnClaim))
 			await _tapAt(_centre(claim._btnClaim))
 			await get_tree().create_timer(2.5).timeout
 		Net.setIsLoggedIn(false)
+		lost = PopupManager.getPopupLayer().get_node_or_null("POPUP_DISCONNECTED")
+		if lost:
+			lost.free()  # it outlives the screen now
 		layer.hide_popup()
 		await get_tree().create_timer(0.5).timeout
 		screen.queue_free()

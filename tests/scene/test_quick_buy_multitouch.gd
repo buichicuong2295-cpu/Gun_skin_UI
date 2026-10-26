@@ -1,7 +1,8 @@
 ## In-room quick shop with two fingers: each cell takes its own touch like a ccui.Button, a press buys at once and a
 ## held finger keeps buying (MedalShopQuickBuyItemUI._scheduleBuyItem every 0.2 s) on both cells at the same time.
-## Finger 0 is the emulated mouse (BaseButton), finger 1 a real InputEventScreenTouch (GameUtils.isRealTouch).
-## The network is a stub client counting MEDAL_SHOP_BUY_ITEM requests per shop id. Godot 4.7's BaseButton takes the
+## Events go through Input.parse_input_event like the iOS / Android display servers (emulate_mouse_from_touch on: the
+## first finger also makes the mouse events, the others only InputEventScreenTouch / Drag), fingers jitter and slide.
+## The network is a stub client counting MEDAL_SHOP_BUY_ITEM requests per shop id; it answers BUY_SUCCESS a frame later. Godot 4.7's BaseButton takes the
 ## other fingers' InputEventScreenTouch itself: nothing in the popup / room / ScrollList may swallow them.
 ## Run: godot --path . res://tests/runner.tscn -- res://tests/scene/test_quick_buy_multitouch.gd [shot_dir]
 extends Node
@@ -12,9 +13,26 @@ var _shots := ""
 
 class StubClient extends GsnClient:
 	var sent: Array = []  # OutPacket
+	var answer := true  # the server answers each buy (BUY_SUCCESS) a frame later, like the device
 
 	func send(packet: OutPacket) -> void:
 		sent.append(packet)
+		if answer and packet is MedalShopModule.BuyMedalShopItemRequest:
+			_answer.call_deferred(packet.id, packet.amount)
+
+	func _answer(id: int, amount: int) -> void:
+		var p := OutPacket.new(PacketId.MEDAL_SHOP_BUY_ITEM)
+		p.putByte(1)
+		p.putShort(PacketId.MEDAL_SHOP_BUY_ITEM)
+		p.putByte(0)
+		p.putByte(MedalShopData.BUY_SUCCESS)
+		p.putDouble(90000)
+		p.putInt(id)
+		p.putDouble(0)
+		p.putDouble(50000)
+		p.putInt(amount)
+		var data := p.getData()
+		MedalShopModule.getInstance().onGameMessage(InPacket.new(data).getCmdId(), data)
 
 
 func _check(name: String, ok: bool) -> void:
@@ -40,6 +58,21 @@ static func _packet(cmd: int) -> OutPacket:
 
 func _win(p: Vector2) -> Vector2:
 	return get_tree().root.get_final_transform() * p
+
+
+## a finger moving (a real finger never stays still: a few px on the phone, more when it slides)
+func _drag(index: int, from: Vector2, to: Vector2, steps: int = 4) -> void:
+	for i in steps:
+		var e := InputEventScreenDrag.new()
+		e.index = index
+		var a := from.lerp(to, float(i) / steps)
+		var b := from.lerp(to, float(i + 1) / steps)
+		e.position = _win(b)
+		e.relative = _win(b) - _win(a)
+		e.velocity = e.relative * 60.0
+		Input.parse_input_event(e)
+		Input.flush_buffered_events()
+		await get_tree().process_frame
 
 
 func _touch(index: int, p: Vector2, pressed: bool) -> void:
@@ -122,6 +155,7 @@ func run() -> int:
 	print("  held 0.5 s: A %d B %d requests" % [heldA, heldB])
 	_check("A keeps buying while held", heldA >= 3)
 	_check("B keeps buying while held", heldB >= 3)
+	_check("the answers came back (BUY_SUCCESS handled)", quick._medal == 90000)
 	# lift finger 1: B stops, A goes on
 	_touch(1, pb, false)
 	await get_tree().process_frame
@@ -134,6 +168,35 @@ func run() -> int:
 	var stopA := _buys(stub, idA)
 	await get_tree().create_timer(0.45).timeout
 	_check("A stops when finger 0 is lifted", _buys(stub, idA) == stopA and not a._holding and not b._holding)
+	# finger 0 slides while finger 1 holds B (the list scrolls under finger 0 like a ccui.ScrollView): only finger 0's
+	# cell loses its press, B keeps buying (the ScrollView intercepts one touch, not the other fingers')
+	stub.sent.clear()
+	_touch(0, pa, true)
+	await get_tree().process_frame
+	_touch(1, pb, true)
+	await get_tree().process_frame
+	await _drag(0, pa, pa + Vector2(0, -60))
+	var afterSlideB := _buys(stub, idB)
+	await get_tree().create_timer(0.5).timeout
+	print("  finger 0 slid: A %d (holding %s) B %d -> %d (holding %s)" % [_buys(stub, idA), a._holding, afterSlideB,
+		_buys(stub, idB), b._holding])
+	_check("finger 0 slides: B (finger 1) keeps buying", b._holding and _buys(stub, idB) > afterSlideB)
+	_touch(0, pa + Vector2(0, -60), false)
+	_touch(1, pb, false)
+	await get_tree().create_timer(0.3).timeout
+	# finger 1 jitters on B while finger 0 holds A: both keep buying
+	stub.sent.clear()
+	_touch(0, pa, true)
+	await get_tree().process_frame
+	_touch(1, pb, true)
+	await _drag(1, pb, pb + Vector2(3, 4))
+	await _drag(0, pa, pa + Vector2(-2, 3))
+	await get_tree().create_timer(0.5).timeout
+	print("  jitter: A %d B %d" % [_buys(stub, idA), _buys(stub, idB)])
+	_check("jittering fingers: both keep buying", a._holding and b._holding and _buys(stub, idA) >= 3 and _buys(stub, idB) >= 3)
+	_touch(0, pa, false)
+	_touch(1, pb, false)
+	await get_tree().create_timer(0.3).timeout
 	# both fingers down in the same frame (one input flush)
 	stub.sent.clear()
 	for t in [[0, pa], [1, pb]]:

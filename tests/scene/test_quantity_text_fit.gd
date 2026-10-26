@@ -189,7 +189,12 @@ func _roomBar() -> void:
 	if x2:
 		bar._removeSkillWidget(x2)
 	await get_tree().create_timer(0.3).timeout
+	ItemsManager.getInstance().addItemInventoryAmount(ID.TRACKER, -ItemsManager.getInstance().getItemAmount(ID.TRACKER), -1, true)
+	ItemsManager.getInstance().addItemInventoryAmount(ID.X2EXP, -ItemsManager.getInstance().getItemAmount(ID.X2EXP), -1, true)
 	for k in 3:
+		# MEDAL_SHOP_BUY_ITEM put them in the inventory; the flight end shows the inventory's count
+		ItemsManager.getInstance().addItemInventoryAmount(ID.TRACKER, 1700 + k * 100, -1, true)
+		ItemsManager.getInstance().addItemInventoryAmount(ID.X2EXP, 40 + k, -1, true)
 		room.onQuickBuyItemArrived(ID.TRACKER, 1700 + k * 100)
 		room.onQuickBuyItemArrived(ID.X2EXP, 40 + k)
 		await get_tree().create_timer(0.6).timeout

@@ -209,7 +209,7 @@ func runEffectBuyItemSuccess(id: int, amount: int) -> void:
 	var from := widget.getIconPosition()
 	var win := GameUtils.getWinSize(self)
 	var to := Vector2(win.x * 0.5, 80)
-	var room := get_tree().current_scene
+	var room := RoomScene.instance
 	if room and room.has_method(&"getQuickBuyTargetPosition"):
 		to = room.getQuickBuyTargetPosition(itemId)
 	var img := TextureRect.new()
@@ -239,7 +239,7 @@ func runEffectBuyItemSuccess(id: int, amount: int) -> void:
 	t.tween_property(img, "position", local.call(to), 0.6)
 	t.parallel().tween_property(img, "scale", Vector2(0.5, 0.5), 0.6)
 	t.tween_callback(func():
-		var r := get_tree().current_scene if is_inside_tree() else null
+		var r := RoomScene.instance if is_inside_tree() else null  # RoomScene.instance (the JS)
 		if r and r.has_method(&"onQuickBuyItemArrived") and ItemsManager.getInstance().checkItemCategory(itemId, ItemConstants.CATEGORY.FREEMODE):
 			r.onQuickBuyItemArrived(itemId, amount))
 	t.tween_property(img, "modulate:a", 0.0, 0.5)

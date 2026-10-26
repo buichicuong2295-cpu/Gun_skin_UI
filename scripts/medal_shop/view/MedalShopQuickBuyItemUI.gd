@@ -105,10 +105,15 @@ func addTextDiscountPrice(price: int) -> void:
 	Utility._settings(_textPrice._text).font_size = 22
 	_textPrice.position.x = btn.size.x * 0.72
 	_textPrice.setIconScale(0.325)
+	# the base sized the label to its text at 30 (anchor 0, 0.5 at x 10): a ccui.Text shrinks with its font, a Label
+	# keeps the box and centres the smaller text in it, the strike line (placed on the text size) sat up left of the
+	# price (PIS-2586). Resize to the new text, same left and centre y
+	var centerY := _txtOldPrice.position.y + _txtOldPrice.size.y * 0.5 - 1  # y += 1
 	Utility._settings(_txtOldPrice).font_size = 18
 	_txtOldPrice.remove_meta(&"_defaultFontSize")
-	_txtOldPrice.position.y -= 1
 	TextUtils.fitTextWidth(_txtOldPrice, 50)
+	_txtOldPrice.size = _txtOldPrice.get_minimum_size()
+	_txtOldPrice.position.y = centerY - _txtOldPrice.size.y * 0.5
 	if _txtLine:
 		_txtLine.rotation_degrees = -30
 		_txtLine.scale = Vector2(0.75, 0.75)

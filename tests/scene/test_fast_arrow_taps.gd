@@ -216,6 +216,38 @@ func run() -> int:
 	_checkRest("resync mid-slide", nm, cur)
 	await _shot("fast_taps_4_end")
 
+	# PIS-2590: the cost under "Nấu thường" (chef hat + number) is part of the cook button (_imgNormalPlay: the mode
+	# buttons are not touchable, JS setTouchEnabled(false)); the popup's _layout is its own, not the picker's clip panel
+	await get_tree().create_timer(0.7).timeout
+	_check("popup _layout is the popup's", popup._layout.get_parent() == popup.getRootNode())
+	var cook := popup._imgNormalPlay
+	var hat: Control = popup.ui("_imgTokenNormal")
+	var costText: Control = nm._btns[nm._index]._txtMode
+	for c: Control in [hat, costText]:
+		var at := c.get_global_transform_with_canvas() * (c.size * 0.5)
+		var m := InputEventMouseMotion.new()
+		m.position = at
+		m.global_position = at
+		get_viewport().push_input(m, true)
+		await _frames(2)
+		var h := get_viewport().gui_get_hovered_control()
+		_check("cost %s: the touch goes to the cook button (%s)" % [c.name, h.name if h else "none"], h == cook)
+	var base := cook.scale
+	var press := InputEventMouseButton.new()
+	press.button_index = MOUSE_BUTTON_LEFT
+	press.pressed = true
+	press.position = costText.get_global_transform_with_canvas() * (costText.size * 0.5)
+	press.global_position = press.position
+	get_viewport().push_input(press, true)
+	await _frames(2)
+	_check("cost pressed: the cook button shrinks", cook.scale.x < base.x)
+	await _shot("PIS-2590_cost_pressed")
+	var release := press.duplicate() as InputEventMouseButton
+	release.pressed = false
+	get_viewport().push_input(release, true)
+	await _frames(2)
+	_check("cost tapped: a turn is sent", not mgr.getNetwork().canSendCmd(ProtoCmd.EVENT_30_TURN))
+
 	popup.queue_free()
 	await get_tree().process_frame
 	print("RESULT " + ("OK" if _fail == 0 else "FAIL %d" % _fail))

@@ -1006,6 +1006,8 @@ func cmdReceiveIngameUseItem(cmd: RoomPackets.CmdReceiveIngameUseItem) -> void:
 		_:
 			if isMe:
 				NotificationLayer.getInstance().notifyBot(Localization.text("notice_use_item_fail"))
+	if isMe and cmd.result == R.FAIL_NO_ITEM:
+		LobbyModule.getInstance().sendUpdateInventory()  # the bar had more than the server: its list resyncs the bar
 	if cmd.result != R.SUCCESS and room.guiSkillItemList:
 		var skill: ButtonItemSkill = room.guiSkillItemList.getSkillById(cmd.itemId)
 		if skill and skill.isAutoUse and not skill.isUsing():
@@ -1039,6 +1041,7 @@ func cmdReceiveIngameOpenBomb(cmd: RoomPackets.CmdReceiveIngameOpenBomb) -> void
 				PopupManager.showPopupInform("notice_use_item_fail_no_item")
 				room.updateItemSkillAfterUsed(cmd.itemId)
 				room.guiSkillItemList.blockAllSkillBomb(true)
+				LobbyModule.getInstance().sendUpdateInventory()  # the server's count back to the bar (syncItemsFromInventory)
 		R.FAIL_BLOCKED:
 			if isMe:
 				PopupManager.showPopupInform("notice_use_item_fail_blocked")

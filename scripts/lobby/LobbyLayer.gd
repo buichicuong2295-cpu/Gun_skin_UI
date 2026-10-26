@@ -2178,11 +2178,14 @@ func _onEnterTransitionDidFinishEvents() -> void:
 
 ## MenuLayer.reqFeaturesInfo, each lobby enter (the login-only requests of it are in LoginManager.requestAfterLogin):
 ## the EndlessBoss general info holds the tutorial state (ENDLESS_BOSS_ENTER doesn't), without it every enter replays
-## the tutorial; the purchase info is for the "Chế Tạo" red dot (ENDLESS_BOSS_INFO doesn't carry it)
+## the tutorial; the purchase info is for the "Chế Tạo" red dot (ENDLESS_BOSS_INFO doesn't carry it); not the first
+## enter: the inventory again (back from a room: the items used / bought there, so the next room's bar is the server's)
 func reqFeaturesInfo() -> void:
 	if UnlockFeatureData.getInstance().isFeatureUnlocked(UnlockFeatureData.FEATURE_ID.ENDLESS_BOSS):
 		EndlessBossManager.getInstance().getNetwork().sendInfoRequest()
 		EndlessBossManager.getInstance().getNetwork().sendPaymentPurchaseInfoRequest(false)
+	if int(LobbyModule.getInstance().getData().get("timesEnterMenu", 0)) > 0:  # not isFirstTimeEnterMenu
+		LobbyModule.getInstance().sendUpdateInventory()
 
 
 ## MenuLayer.loadEvents: menus from EventManager, the all-events drop-down shrinks to stay above the mini-game panel

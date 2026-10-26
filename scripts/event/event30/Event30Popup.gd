@@ -52,7 +52,9 @@ func _init() -> void:
 
 
 func _bind() -> void:
-	_layout = ui("_layout")
+	# the mode picker (_nodeMode) has a _layout too, collected later: ui("_layout") gave the picker's clip panel,
+	# made touchable below, so it swallowed the taps on the "Nấu thường" cost (PIS-2590)
+	_layout = _rootNode.get_node("_layout")
 	_layoutUI = ui("_layoutUI")
 	_layoutFeature = ui("_layoutFeature")
 	_highLightLayer = ui("_highLightLayer")

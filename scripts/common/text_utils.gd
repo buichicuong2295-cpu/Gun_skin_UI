@@ -5,7 +5,7 @@ extends RefCounted
 const FONT_SIZE_MAX := 200
 
 
-## Shrink the font so the single-line text fits targetWidth (isFitMax: also grow up to it)
+## Shrink the font so the text's widest line fits targetWidth (isFitMax: also grow up to it)
 static func fitTextWidth(text: Label, targetWidth: float, isFitMax: bool = false) -> void:
 	if not is_instance_valid(text) or targetWidth <= 0:
 		return
@@ -15,7 +15,8 @@ static func fitTextWidth(text: Label, targetWidth: float, isFitMax: bool = false
 	var curFontSize: int = text.get_meta(&"_defaultFontSize")
 	s.font_size = curFontSize
 	var font: Font = s.font if s.font else text.get_theme_font(&"font")
-	var currentWidth := font.get_string_size(text.text, HORIZONTAL_ALIGNMENT_LEFT, -1, curFontSize).x
+	# getVirtualRendererSize().width: the widest line (get_string_size adds up the lines of a multi-line text)
+	var currentWidth := font.get_multiline_string_size(text.text, HORIZONTAL_ALIGNMENT_LEFT, -1, curFontSize).x
 	if currentWidth <= 0 or (not isFitMax and targetWidth >= currentWidth):
 		return
 	var fontSize := curFontSize * (targetWidth / currentWidth)

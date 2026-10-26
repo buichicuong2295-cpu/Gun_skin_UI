@@ -10,7 +10,7 @@ extends RefCounted
 static var _instance: BlindBoxManager = null
 
 var _data := Data.new()
-var _exchangeItems := {}  # fragment id -> {fragmentId, quantity, boxId}
+var _exchangeItems := {}  # fragment id -> {fragmentId, quantity, boxId}; server config, kept across logins (JS)
 var _pendingOpen := false
 var _network: Network = null
 
@@ -25,9 +25,11 @@ func _init() -> void:
 	_network = Network.new()
 
 
+## the exchange list is not cleared: the same for every account, only BLINK_BOX_EXCHANGE_INFO replaces it (the JS
+## ItemsManager keeps it). Cleared here, a login whose list did not come (Session.respondLogin stops at an exception
+## before it, the disconnect of a resume) left the pieces' info "{number}" and no progress / box icon (PIS-2594)
 func clearOnLogin() -> void:
 	_data.reset()
-	_exchangeItems = {}
 	_pendingOpen = false
 
 
@@ -265,6 +267,8 @@ class Network extends RootNetworkHandler:
 				m.clearBlindBoxExchange()
 				for e in _decode("ResponseBlindBoxExchangeInfo", data).get("blindBoxExchanges", []):
 					m.addBlindBoxExchangeItems(e)
+				# not in the JS: an inventory open across a reconnect shows the piece's number / progress again
+				EventBus.dispatchCustomEvent(CustomEvent.BLIND_BOX_EXCHANGE_INFO_UPDATE)
 			_:
 				return false
 		return true

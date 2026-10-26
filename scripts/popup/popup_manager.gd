@@ -5,8 +5,10 @@ class_name PopupManager
 extends RefCounted
 
 const POPUP_ZORDER := 100  # GameTuning.POPUP_ZODER (above screen content)
+const SYSTEM_POPUP_CANVAS_LAYER := 110  # getPopupLayer: above ProcessingLayer (100) / NotificationLayer (90)
 
 static var _showedPopups: Array = []
+static var _popupLayer: CanvasLayer = null
 
 
 static func clearOnLogin() -> void:
@@ -149,18 +151,40 @@ static func popupInform(message: String, emo: String = "") -> PopupInformWithEmo
 	return inform(message, emo)
 
 
+## getPopupLayer: the JS PopupLayer (RootScene ZORDER.POPUP, above the root layer and every sub popup / reward layer)
+## for the system popups (lost connection). A CanvasLayer on the root above every screen, the notification layer
+## (90) and the processing layer (100), so it draws and takes the input above everything and survives a scene
+## change (between two screens too); created on first use.
+static func getPopupLayer() -> CanvasLayer:
+	if is_instance_valid(_popupLayer):
+		return _popupLayer
+	var tree := Engine.get_main_loop() as SceneTree
+	if tree == null:
+		return null
+	_popupLayer = CanvasLayer.new()
+	_popupLayer.name = "SystemPopupLayer"
+	_popupLayer.layer = SYSTEM_POPUP_CANVAS_LAYER
+	tree.root.add_child(_popupLayer)
+	return _popupLayer
+
+
 ## showPopupDisconnected: "lost connection" + "reconnect" (no close button), once; the reconnect logs in again
-## with the same session (Net.reconnect)
+## with the same session (Net.reconnect). On the popup layer (getPopupLayer), above every popup / layer of any
+## screen; a connection made again without it (the app back from the background) removes it.
 static func showPopupDisconnected() -> PopupInformWithEmo:
-	var parent := getParentForPopup()
-	if parent == null:
-		var tree := Engine.get_main_loop() as SceneTree
-		parent = tree.root if tree else null  # between two screens: on top of everything
+	var parent := getPopupLayer()
 	if parent == null or parent.get_node_or_null("POPUP_DISCONNECTED") != null:
 		return null
 	SystemManager.hideProcessing()
 	var popup := PopupInformWithEmo.new()
 	_add(parent, popup, "POPUP_DISCONNECTED")
+	var onConnected := func(isSuccess: bool):
+		if isSuccess and is_instance_valid(popup) and not popup.is_queued_for_deletion():
+			popup.runActionDisappear()
+	Net.connected.connect(onConnected)
+	popup.tree_exiting.connect(func():
+		if Net.connected.is_connected(onConnected):
+			Net.connected.disconnect(onConnected), CONNECT_ONE_SHOT)
 	popup.setBtnCloseVisible(false)
 	popup.setEmo("emo_10.png")
 	popup.setMessage(Localization.text("TXT_DISCONNECTED"))

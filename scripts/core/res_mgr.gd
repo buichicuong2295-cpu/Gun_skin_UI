@@ -32,6 +32,12 @@ static func getFrame(name: String) -> Texture2D:
 	return load(Localization.localizeTexturePath(p)) if p != "" else null
 
 
+## the build sheet path of a sprite frame (not localized: Localization.localizeTexturePath maps it), fallback if unknown
+static func getFrameSourcePath(name: String, fallback: String = "") -> String:
+	_load()
+	return _frames.get(name, fallback)
+
+
 static func hasFrame(name: String) -> bool:
 	_load()
 	return _frames.has(name)

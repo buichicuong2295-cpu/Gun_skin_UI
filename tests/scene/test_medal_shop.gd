@@ -216,6 +216,16 @@ func run() -> int:
 	_check("quick shop cells = freemode items", quick._cells.size() == freemodeCount and freemodeCount >= 2)
 	_check("medal shown", InventoryItemUI._textWidth(quick.ui("_txtMedal")) > 0 or (quick.ui("_txtMedal") is Label and (quick.ui("_txtMedal") as Label).text == "300"))
 	await _shot("medal_shop_quick")
+	# PIS-2586: the hot deal's old price fits its smaller text (anchor 0, 0.5 at x 10) and the strike line crosses it
+	# at (0.35, 0.45) of the text like JS, not up left of it
+	for cell in quick._cells:
+		if cell._hotDeal and is_instance_valid(cell._txtOldPrice):
+			var old: Label = cell._txtOldPrice
+			var lineAt: Vector2 = cell._txtLine.position + cell._txtLine.pivot_offset
+			var want := Vector2(old.size.x * 0.35, old.size.y * (1 - 0.45))
+			_check("quick hot deal: old price box = its text %s (%s)" % [old.size, old.get_minimum_size()],
+				old.size.is_equal_approx(old.get_minimum_size()) and is_equal_approx(old.position.x, 10))
+			_check("quick hot deal: strike line at %s on the text (%s)" % [lineAt, want], lineAt.distance_to(want) < 0.5)
 	b = _packet(PacketId.MEDAL_SHOP_BUY_ITEM)
 	b.putByte(MedalShopData.BUY_SUCCESS)
 	b.putDouble(280)

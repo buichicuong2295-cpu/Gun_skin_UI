@@ -20,6 +20,17 @@ func _init(width: float = 640, height: float = 1000) -> void:
 	_adjustWithSize(width, height)
 
 
+func _ready() -> void:
+	EventBus.addListenerToNode(self, CustomEvent.BLIND_BOX_EXCHANGE_INFO_UPDATE, _onBlindBoxExchangeInfoUpdate)
+
+
+## the exchange list came (again, after a reconnect): a piece's info reads it ({number}, the progress)
+func _onBlindBoxExchangeInfoUpdate(_v = null) -> void:
+	var config := ItemsManager.getInstance().getItemConfig(_itemId)
+	if config and config.getCategory() == ItemConstants.CATEGORY.BB_GUN_PIECE:
+		setItemInfo(config)
+
+
 func onTouchEndEvent(sender: Control) -> void:
 	if sender == ui("_btnTry"):
 		tryItem()

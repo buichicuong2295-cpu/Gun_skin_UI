@@ -3440,10 +3440,12 @@ func getQuickBuyTargetPosition(itemId: int) -> Vector2:
 	return Vector2(g.x, get_viewport_rect().size.y - g.y)
 
 
-## onQuickBuyItemArrived(itemId, amount): the item bar gets the quantity; in super mode the mode is re-checked
-func onQuickBuyItemArrived(itemId: int, amount: int) -> void:
+## onQuickBuyItemArrived(itemId, amount): the item bar gets the quantity; in super mode the mode is re-checked.
+## The JS adds amount; the button takes the inventory's count instead (it got amount at MEDAL_SHOP_BUY_ITEM), so an
+## inventory list synced during the flight (GuiSkillItemList.syncItemsFromInventory) is not counted twice
+func onQuickBuyItemArrived(itemId: int, _amount: int) -> void:
 	if guiSkillItemList:
-		guiSkillItemList.addItemQuantity(itemId, amount)
+		guiSkillItemList.setItemQuantityFromInventory(itemId)
 	if myGun and myGun.getSuperModeId() >= 1:
 		mySuperModeChange()
 

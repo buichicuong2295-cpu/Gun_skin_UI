@@ -106,10 +106,25 @@ func setAmount(amount: float) -> void:
 	_amount = amount
 	if amount > 0:
 		var t: Control = ui("_textAmount")
+		# the Cocos text sizes itself on one line, anchor (1, 0.5) at the badge's right edge: the CustomRichText
+		# (63 px) wrapped "x2,684,664" under the card (PIS-2593)
+		if t is RichTextLabel:
+			(t as RichTextLabel).autowrap_mode = TextServer.AUTOWRAP_OFF
 		_setText(t, "x" + MeowUtils.formatNumber(amount, 9, true))
-		# _frameAmount.width = text width + 10, right edge kept
-		var frame: Control = ui("_frameAmount")
-		frame.offset_left = frame.offset_right - (_textWidth(t) + 10)
+		var w := _textWidth(t)
+		t.offset_left = t.offset_right - w
+		t.pivot_offset.x = w
+		# _frameAmount.width = text width + 10, anchor (1, 0.5) at x 130 of the cell (its right edge kept). Narrower
+		# than its caps (33 + 35) the Cocos scale9 shrinks them; the NinePatchRect can't (min size, it grew to the
+		# right and pushed "x3" past the cell): a 68 px badge scaled down from its right edge, the text scaled back
+		var frame := ui("_frameAmount") as NinePatchRect
+		var caps := float(frame.patch_margin_left + frame.patch_margin_right)
+		var fw := w + 10
+		frame.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+		frame.offset_left = frame.offset_right - maxf(fw, caps)
+		frame.pivot_offset.x = maxf(fw, caps)
+		frame.scale.x = minf(fw / caps, 1.0)
+		t.scale.x = 1.0 / frame.scale.x
 	_checkAvailable()
 
 

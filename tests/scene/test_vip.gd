@@ -105,6 +105,14 @@ func run() -> int:
 	_check("next arrow on its button (%.1f..%.1f)" % [drawnL, drawnL + w], imgNext.scale.x < 0 and drawnL > -0.01 \
 		and drawnL < 10.01 and is_equal_approx(w, 40))
 	await _shot("vip_popup")
+	# _initSelectGiftTip: after 1 s idle, the tail on the next gift arrow (x - 5), bubble up-right (TYPE_TOP_RIGHT kept)
+	await get_tree().create_timer(0.9).timeout
+	var tip: GuiCallOut = popup._tipSelectGift
+	var btnNext := popup._ctl("_btnNext")
+	var tail := btnNext.get_global_rect().get_center() + Vector2(-5, 0)
+	_check("select gift tip on the next arrow (%s vs %s)" % [tip.global_position, tail], tip.visible \
+		and tip.type == GuiCallOut.TYPE_TOP_RIGHT and tip.global_position.distance_to(tail) < 2)
+	await _shot("vip_popup_select_gift_tip")
 	popup._onBtnNextClicked()
 	await get_tree().create_timer(0.5).timeout
 	_check("next gift type: diamonds", d.getSelectedGiftType() == VipConstants.GIFT_DIAMOND)

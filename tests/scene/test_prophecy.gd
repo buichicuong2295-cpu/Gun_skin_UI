@@ -69,6 +69,12 @@ static func _shopInfo() -> PackedByteArray:
 	return b.data_array
 
 
+## the Cocos y of a label's centre in the gifts hint row (_layoutGiftsHint)
+static func _hintY(layer: ProphecyLayer, lb: Control) -> float:
+	var hint: Control = layer._layoutGiftsHint
+	return hint.size.y - (hint.get_global_transform().affine_inverse() * lb.get_global_rect().get_center()).y
+
+
 func _showView() -> void:
 	ProphecyManager.getInstance().showView()
 	ShopModule.getInstance().onGameMessage(PacketId.SHOP_INFO, _shopInfo())
@@ -161,6 +167,41 @@ func run() -> int:
 	_check("milestones", layer._milestoneWidget.getCurrent() == 12 and layer._milestoneWidget._txtProgress.text == "12/20")
 	_check("gacha hint items", layer._gachaStaticHint._itemsBuff.size() == 4)
 	await _shot("prophecy_layer")
+	# PIS-2587: the gifts row (the "?" box, the lamp, the tokens, the currency selector) centred on its panel for
+	# every count, the visible centres (Utility.getWorldPosition, the anchor of each) half way of the first / last
+	var ids := [IID.BUFF_DRAGON_PRIZE, IID.BUFF_FISH_PRIZE, IID.BUFF_TURTLE_PRIZE]
+	for n in 5:
+		var cells: Array = []
+		for k in n:
+			var cell: ItemCell
+			if k == n - 1:
+				cell = layer._createBtnItemExchange([Event33Data.RewardOption.create3(IID.GOLD, 900000, true)], IID.GOLD)
+				cell.setID(IID.GOLD)
+			else:
+				cell = ItemCell.create()
+				cell.setID(ids[k])
+			cell.setAmount(252)
+			cell.scale = Vector2(0.82, 0.82)
+			cell.setAlignVerticalCenter()
+			layer._layoutGiftsHint.add_child(cell)
+			cells.append(cell)
+		var row: Array = [layer._layoutGachaGift, layer._layoutProphecyPoint] + cells
+		layer._relayoutBonusItem(row)
+		await get_tree().process_frame
+		var bg: Control = layer._imgGiftsHintBg
+		var panelX := bg.get_global_rect().get_center().x
+		var firstX: float = GameUtils.getWorldPosition(row[0]).x
+		var lastX: float = GameUtils.getWorldPosition(row[row.size() - 1]).x
+		var rowX := (firstX + lastX) * 0.5
+		var hint: Control = layer._layoutGiftsHint
+		_check("gifts row of %d: centre %.1f on the panel %.1f (hint %.1f)" % [row.size(), rowX, panelX,
+			hint.get_global_rect().get_center().x], absf(rowX - panelX) <= 1)
+		if n == 3:
+			await _shot("prophecy_gifts_hint")
+		for c in cells:
+			c.get_parent().remove_child(c)
+			c.free()
+	layer.updateBonusToken()
 
 	# ── the gem pack: pay ──
 	layer._nodePay.selectIndex(0)
@@ -209,6 +250,10 @@ func run() -> int:
 	_check("buff chosen", data.getCurrentBuffSelected() == IID.BUFF_TURTLE_PRIZE and selected.size() == 1
 		and selected[0].getItemID() == IID.BUFF_TURTLE_PRIZE)
 	await _shot("prophecy_variant2")
+	# onChangeBuff: the amount on the buff and the lamp's points 10 under the layout's "?" (y 21 in the 60 box)
+	_check("variant 2: amount / points at y 11 (%.1f, %.1f)" % [EventUiUtils.getPos(layer._txtQuestionMark).y,
+		EventUiUtils.getPos(layer._txtPointPerRoll).y], is_equal_approx(EventUiUtils.getPos(layer._txtQuestionMark).y, 11)
+		and is_equal_approx(EventUiUtils.getPos(layer._txtPointPerRoll).y, 11))
 
 	# ── the max of the day ──
 	_send(ProtoCmd.PROPHECY_INFO, "ResponseProphecyInfo", _info(1, 3, 23, 0))

@@ -171,7 +171,6 @@ func _build() -> void:
 	_initPopup(PopupBehavior.BGR_ALPHA)
 	_bgr.visible = false  # (a cc.Layer: no black layer of its own)
 	_hintDelegate = ItemHintDelegate.new(self)
-	_txtQuestionMarkY = EventUiUtils.getPos(_txtQuestionMark).y
 
 
 func ovr_rootNode() -> Control:
@@ -180,6 +179,9 @@ func ovr_rootNode() -> Control:
 
 func _ready() -> void:
 	super()
+	# ctor: _txtQuestionMarkY = _txtQuestionMark.y; read in the tree (out of it the percent-anchored label had no
+	# position yet: 60, the variant 2 onChangeBuff put the "?" / "x<points>" at the top, not 10 lower, PIS-2587)
+	_txtQuestionMarkY = EventUiUtils.getPos(_txtQuestionMark).y
 	initUI()
 	EventBus.addListenerToNode(self, CustomEvent.INVENTORY_UPDATED, func(_d = null): onProfileUpdated())
 	EventBus.addListenerToNode(self, CustomEvent.PROFILE_UPDATED, func(_d = null): onProfileUpdated())
@@ -973,6 +975,10 @@ func _relayoutBonusItem(items: Array) -> void:
 	_layoutGiftsHint.pivot_offset.x = width * oldPivotRatio
 	EventUiUtils.setX(_layoutGiftsHint, cx)
 	ProphecyWidgets.setWidth(_imgGiftsHintBg, width)
+	# anchor 0.5 (JS): the bg stretched with _layoutGiftsHint above and kept the layout's pivot (128), setWidth then
+	# kept that pivot ratio, so x = width / 2 put the panel off the centre of the items (PIS-2587)
+	_imgGiftsHintBg.pivot_offset.x = width * 0.5
+	_imgGiftsHintBg.set_meta(&"_anchorRatioX", 0.5)
 	EventUiUtils.setX(_imgGiftsHintBg, width / 2)
 	EventUiUtils.layoutHorizontal(items, Vector2(width * 0.5, _layoutGiftsHint.size.y * 0.65), dx)
 

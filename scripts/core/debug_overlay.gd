@@ -13,12 +13,20 @@ extends CanvasLayer
 const DISPLAY_STATS_KEY := "DISPLAY_STATS_SETTING"
 const STATS_INTERVAL := 0.5
 const MPF_FILTER := 0.1
+const LOG_INTERVAL := 2.0
 
 var _panel: PanelContainer
 var _label: Label
 var _frames := 0
 var _accumDt := 0.0
 var _secondsPerFrame := 0.0
+var _logAccum := 0.0
+var _logSum := 0.0
+var _logN := 0
+var _logMax := 0.0
+var _logOver33 := 0
+var _logOver50 := 0
+var _logProcMax := 0.0
 
 
 func _ready() -> void:
@@ -72,6 +80,38 @@ func _process(delta: float) -> void:
 			_frames / _accumDt, _secondsPerFrame]
 		_frames = 0
 		_accumDt = 0.0
+	_logFrame(delta)
+
+
+## While the stats show (dev builds, phones): every LOG_INTERVAL s one "[FrameLog]" line in the log (logcat) with the
+## frame times (avg / max ms, frames over 33 / 50 ms), the worst script process time and the draw calls, to find the
+## hitches on a device without a profiler
+func _logFrame(delta: float) -> void:
+	var ms := delta * 1000.0
+	_logSum += ms
+	_logN += 1
+	_logMax = maxf(_logMax, ms)
+	if ms > 33.4:
+		_logOver33 += 1
+	if ms > 50.0:
+		_logOver50 += 1
+	_logProcMax = maxf(_logProcMax, Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0)
+	_logAccum += delta
+	if _logAccum < LOG_INTERVAL:
+		return
+	var scene := get_tree().current_scene
+	print("[FrameLog] %s avg %.1f max %.1f ms >33 %d >50 %d / %d | proc max %.1f ms | draws %d objs %d nodes %d" % [
+		scene.name if scene else "-", _logSum / _logN, _logMax, _logOver33, _logOver50, _logN, _logProcMax,
+		RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME),
+		RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_OBJECTS_IN_FRAME),
+		Performance.get_monitor(Performance.OBJECT_NODE_COUNT)])
+	_logSum = 0.0
+	_logN = 0
+	_logMax = 0.0
+	_logOver33 = 0
+	_logOver50 = 0
+	_logProcMax = 0.0
+	_logAccum = 0.0
 
 
 ## the stats lines (tests)

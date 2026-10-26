@@ -47,6 +47,11 @@
     `INSTALL_FAILED_NO_MATCHING_ABIS`. APK giờ có `armeabi-v7a` + `arm64-v8a` (export_presets.cfg, `app_abi` trong
     .build/*/android/config.json). Spine không phát hành bản arm32: `bin/android/*.arm32.so` tự build từ spine-runtimes
     nhánh 4.2 + godot-cpp 4.5, NDK 28.1 (`scons platform=android arch=arm32 target=template_debug|template_release`).
+    Phải áp `tools/spine/godot_cpp_4.5_arm32_alignas.patch` vào godot-cpp trước (backport từ godot-cpp master): không có
+    nó thì các kiểu builtin (RID…) là `uint8_t opaque[]` căn lề 1 byte, Godot đọc RID ở địa chỉ lẻ bằng `ldrd` → SIGBUS
+    BUS_ADRALN khi vào room trên ARM 32-bit (arm64 chịu được đọc lệch nên không lỗi).
+    Engine: image zunner trên CI (Godot 4.6.2 ZPS) chưa có `libgodot_android.so` armeabi-v7a → APK từ CI vẫn crash trên
+    máy 32-bit (UnsatisfiedLinkError) tới khi image có engine 32-bit; export bằng template chính thức 4.7.2 thì chạy.
 
 ## Kiểm tra trên máy thật
 

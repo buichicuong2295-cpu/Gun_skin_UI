@@ -82,6 +82,9 @@ static func isLowEndDevice() -> bool:
 		return lowEndOverride == 1
 	if _lowEnd < 0:
 		var ram: int = OS.get_memory_info().get("physical", 0)
+		if ram <= 0 and FileAccess.file_exists("/proc/meminfo"):  # Android: get_memory_info has no "physical"
+			var m := RegEx.create_from_string("MemTotal:\\s+(\\d+) kB").search(FileAccess.get_file_as_string("/proc/meminfo"))
+			ram = int(m.get_string(1)) * 1024 if m else 0
 		_lowEnd = 1 if OS.get_name() == "Android" and (Engine.get_architecture_name() == "arm32" \
 			or (ram > 0 and ram < 3584 * 1024 * 1024)) else 0
 		print("[GC] low-end device: ", _lowEnd == 1, " (", Engine.get_architecture_name(), ", RAM ", ram / 1048576, " MB)")

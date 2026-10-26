@@ -37,7 +37,7 @@ static func poolPut(net: EndlessBossNet) -> void:
 static func poolClear() -> void:
 	for n in _pool:
 		if is_instance_valid(n):
-			n.queue_free()
+			PoolIngame.freeOrphan(n)  # pooled = out of the tree: freed now (an app kill flushes the queue too late)
 	_pool = []
 
 

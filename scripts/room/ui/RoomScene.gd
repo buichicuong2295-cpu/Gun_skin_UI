@@ -115,7 +115,8 @@ func _exit_tree() -> void:
 	if screenId == ScreenMgr.SCREEN_ID.ROOM_DRAGON_PALACE:
 		PersonalRecordNetworkHandler.getInstance().sendPersonalRecordInfoRequest()  # DragonPalaceRoomLayer.onExit
 	for c in _touchCirclePool:
-		c.queue_free()
+		if is_instance_valid(c):
+			PoolIngame.freeOrphan(c)  # out of the tree: now, not after the tree on an app kill
 	_touchCirclePool.clear()
 	PoolIngame.clearAll()  # the pooled fish / bullets / nets / labels... go with the room (the JS kept them app-long)
 	# the bots' leave packets still reach this room: no "X vừa rời phòng" card for them (the JS notify layer went with

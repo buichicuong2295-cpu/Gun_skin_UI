@@ -70,6 +70,32 @@
     Engine: image zunner trên CI (Godot 4.6.2 ZPS) chưa có `libgodot_android.so` armeabi-v7a → APK từ CI vẫn crash trên
     máy 32-bit (UnsatisfiedLinkError) tới khi image có engine 32-bit; export bằng template chính thức 4.7.2 thì chạy.
 
+## Trạng thái trên Galaxy A10 và việc chưa thử (2026-10-26, nhánh low-ram-android)
+
+Bản release (bản debug chậm hơn nhiều, đừng đo bằng bản debug): mở game PSS ~470 MB (trước bị tắt app); login / lobby 60 fps;
+lobby + popup khuyến mãi lớn 50–60 fps (GPU ~90%); room ít cá 60 fps; room đông cá 37–44 fps (23–27 ms, bản JS gần 60).
+Room đông cá giờ nghẽn ở CPU (GDScript), không còn ở draw call. Đo bằng `[FrameLog]` (bật bảng FPS, `adb logcat | grep FrameLog`).
+
+Đã thử, không giữ: render 2D 640x1136 (`window/stretch/mode="viewport"`): lobby đỡ chút nhưng hình mờ trên máy màn 1080p;
+spine nửa tần suất cho mọi cá thường ở máy yếu: không đo được khác biệt trên A10.
+
+Chưa thử (theo thứ tự nên làm):
+1. Render trên thread riêng (`rendering/driver/threads/thread_model`): script và vẽ đang chung một thread, A10 có 8 nhân.
+   Rẻ nhất, có thể lợi nhiều; Godot còn đánh dấu thử nghiệm → test kỹ crash / lỗi hình.
+2. Đo từng phần trên máy (RoomScene._process, Fish._process, đạn, tween, spine) trong `[FrameLog]` trước khi tối ưu tiếp.
+3. Đưa phần nóng sang GDExtension C++ (di chuyển cá theo orbit, va chạm đạn–cá, updateView cá / đạn): chắc chắn nhất để
+   room đông lên gần 60 fps, việc lớn (vài ngày), giữ khớp logic server.
+4. Bớt GDScript mỗi frame: chỉ updateView cá trên màn hình, bớt tween riêng từng cá (~68 tween), cache `meta.get` /
+   `has_node` trong `Fish.updateView`.
+5. Khựng khi chuyển màn hình / cá lớn, hiệu ứng xuất hiện lần đầu (130–750 ms): tải trước, tạo sẵn node, làm nóng shader (mục 6).
+6. Build spine arm64 với `tools/spine/spine_godot_4.2_batch_slots.patch` (máy 64-bit cũng được gộp mesh).
+7. Render 640x1136 chỉ khi `GC.isLowEndDevice()` (đã thử: lợi ít, hình mềm hơn).
+8. Ẩn lobby khi popup toàn màn hình mở (mục 5) — đỡ GPU ở lobby.
+9. Tải spritesheet theo tính năng (mục 2, ~580 MB tải sẵn) — giảm RAM, không tăng fps.
+
+Ngoài code: image zunner (CI) cần thêm engine Godot 32-bit (`libgodot_android.so` armeabi-v7a) thì APK từ CI mới chạy trên
+máy 32-bit.
+
 ## Kiểm tra trên máy thật
 
 Máy gợi ý: Redmi 9A / 10A, Galaxy A12 / A13, Helio G35 / G85, 3–4 GB RAM, Android 10–12.

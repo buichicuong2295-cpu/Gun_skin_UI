@@ -72,7 +72,8 @@ static func isLiveBuild() -> bool:
 
 
 ## Godot only: a weak phone (docs/low_end_android.md): Android on a 32-bit build (Galaxy A10...) or under 3.5 GB of RAM.
-## Cheaper visuals there (every plain fish spine poses at half rate). lowEndOverride 0 / 1 forces it (tests).
+## For cheaper visuals there (nothing uses it yet: half-rate spines for every plain fish did not help on the A10).
+## lowEndOverride 0 / 1 forces it (tests).
 static var lowEndOverride := -1
 static var _lowEnd := -1
 

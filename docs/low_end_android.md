@@ -48,8 +48,8 @@
 4. **Giảm script trong room** (7–8.7 ms / frame trên PC, hơn nửa là tween + xử lý trễ: 68 tween, 60 `Fish._process`): bớt
    tween / timer riêng từng con cá, gom di chuyển cá vào một vòng lặp quản lý; giữ `Fish.cullOffscreen` và
    `halfRateSmallSpines`, cân nhắc nửa tần suất cho cá vừa ở máy yếu.
-   **Đã làm:** `GC.isLowEndDevice()` (Android 32-bit hoặc RAM < 3.5 GB) → mọi cá thường (không phải Lion / Megalot /
-   ThunderCat) spine nửa tần suất (`test_room_perf` `PERF_LOW_END=1`: PC 3.31 → 3.16 ms). Di chuyển cá đã gom trong
+   **Đã thử, bỏ:** spine nửa tần suất cho mọi cá thường ở máy yếu (`GC.isLowEndDevice()`: Android 32-bit hoặc RAM < 3.5 GB,
+   giữ lại để dùng sau): PC 3.31 → 3.16 ms, A10 không đo được khác biệt (room đông vẫn 23–27 ms). Di chuyển cá đã gom trong
    `RoomScene._process`. Còn lại trên A10 là GDScript (chậm hơn JS JIT của bản Cocos nhiều lần): bước tiếp theo nếu cần là
    đưa di chuyển / va chạm / updateView sang GDExtension C++.
 5. **Overdraw Event30** (11–14 lớp, 7–8 lớp toàn màn hình): ẩn lobby / room phía dưới khi popup toàn màn hình mở, không chồng

@@ -26,6 +26,13 @@
    tổng app ~1.8–2 GB (máy 3 GB bị tắt app). Chuyển atlas sang VRAM Compressed (`compress/mode=2`, ETC2 / ASTC — project đã
    bật `import_etc2_astc`): ~4 lần nhỏ hơn (1.04 GB → ~260 MB), APK nhỏ theo. Soát các sheet có chữ / UI xem có nhoè
    (client_master `docs/astc-sprite-sheet-evaluation.md` gợi ý ASTC 5x5 / 6x6 cho sheet hình lớn).
+   **Đã làm (nhánh low-ram-android, 2026-10-26):** 822 ảnh (trừ icon app) → `compress/mode=2`, `high_quality=true`
+   (Android ASTC 4x4, PC BPTC; Godot import không chọn được block 5x5 / 6x6). Ảnh lẻ kích thước được đệm tới bội số 4,
+   không co giãn (vùng AtlasTexture không lệch); sai số trung bình 0.2/255 (ETC2 ~1.9/255). PC (`test_hw_budget`):
+   texture lobby 938 → 242 MB, room 1038 → 275 MB, frame time như cũ. Galaxy A10 (1.7 GB RAM, Android 9 32-bit): trước bị
+   tắt app ở màn login (PSS 935 MB, GL 480 MB), sau vào room hướng dẫn 55 fps, PSS ~470 MB. APK 512 → 520 MB (ASTC nén zip
+   632 → 277 MB). Lần import đầu trong một bản clone / worktree mới: chạy `--import` hai lần (lần đầu extension Spine chưa
+   đăng ký nên .atlas / .spine-json không import → spine null).
 2. **Tải sheet theo tính năng.** `res_firstload` giữ sẵn ~580 MB sheet (guild-1/2, reborn-0, map-saga, endless-boss2,
    container…) mà lobby chưa cần (JS tải nhóm này ở RGBA4444, nửa bộ nhớ). Tải khi mở tính năng, giải phóng khi đóng
    (`unloadUnusedResource`). Cân nhắc nửa độ phân giải cho nền lớn ở máy yếu.

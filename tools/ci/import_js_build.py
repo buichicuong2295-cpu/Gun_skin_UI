@@ -101,8 +101,8 @@ def import_android(name):
             "use_fcm": False,
             "use_crashlytics": False,
             "use_firebase_analytics": False,
-            # the Spine GDExtension ships arm64 (+ x86_64) Android libraries only
-            "app_abi": ["arm64-v8a"],
+            # armeabi-v7a for 32-bit Android builds (Galaxy A10 ...): bin/android has our arm32 Spine build
+            "app_abi": ["armeabi-v7a", "arm64-v8a"],
         },
         "tracker": cfg.get("tracker", {}),
         "social": cfg.get("social", {}),

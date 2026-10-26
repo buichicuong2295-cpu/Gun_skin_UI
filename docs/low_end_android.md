@@ -43,6 +43,10 @@
    máy 1080p, đổi lại hình kém sắc nét.
 8. **APK 340–400 MB** > giới hạn 150 MB của Google Play: chuyển sang AAB + asset pack (mục 1 cũng giúp giảm dung lượng).
 9. Cấu hình export: `min_sdk` / `target_sdk` đang để trống (mặc định API 24) — đặt rõ theo cấu hình tối thiểu chọn.
+10. ABI 32-bit (đã làm 2026-10-26): Galaxy A10 và nhiều máy rẻ chip 64-bit nhưng chạy Android 32-bit, APK chỉ có arm64 báo
+    `INSTALL_FAILED_NO_MATCHING_ABIS`. APK giờ có `armeabi-v7a` + `arm64-v8a` (export_presets.cfg, `app_abi` trong
+    .build/*/android/config.json). Spine không phát hành bản arm32: `bin/android/*.arm32.so` tự build từ spine-runtimes
+    nhánh 4.2 + godot-cpp 4.5, NDK 28.1 (`scons platform=android arch=arm32 target=template_debug|template_release`).
 
 ## Kiểm tra trên máy thật
 

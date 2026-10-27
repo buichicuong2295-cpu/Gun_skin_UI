@@ -1856,8 +1856,10 @@ func fire(target: Vector2) -> void:
 
 ## genBullet(gun, target, isMine, hordeId): another player's shot at a fish locks it on their seat too
 func genBullet(gun: GuiUserInRoom, target: Vector2, is_mine: bool, hordeId: int = -1) -> Bullet:
+	var t := Time.get_ticks_usec()  # DebugOverlay.addPart: the [FrameLog] parts of a shot
 	var b := PoolIngame.getBullet(gun.gunId)  # BulletManager.getBullet: bulletPool.get
 	_bulletLayer.add_child(b)
+	t = DebugOverlay.addPart(&"gbPool", t)
 	var lockFish = null  # a fish or the jackpot
 	if is_mine:
 		if gun.useHongTam:
@@ -1882,16 +1884,20 @@ func genBullet(gun: GuiUserInRoom, target: Vector2, is_mine: bool, hordeId: int 
 				deactiveHongTam(gun.userInfo["userId"])
 		elif not gun.useHongTam:
 			deactiveHongTam(gun.userInfo["userId"])
+		t = DebugOverlay.addPart(&"gbTarget", t)
 		gun.runEffectFire(target)
+		t = DebugOverlay.addPart(&"gbGunEffect", t)
 	b.setup(gun.gunId, gun.userInfo["userId"], gun.getHeadPoint(target), target, getMapElementScale())
 	b.setFishTarget(lockFish)
 	b.botId = gun.getBotId()
 	b.power = int(gun.userInfo.get("gunPower", 0))
 	b.trailParent = _trailLayer
 	b.toView = toView
+	t = DebugOverlay.addPart(&"gbSetup", t)
 	b.powerUp(gun._superModeId)
 	b.updateTypeTrail(gun.bulletVIPType)
 	b.createTrail()
+	t = DebugOverlay.addPart(&"gbTrail", t)
 	if gun.hasSkill(RoomConstants.BuffId.PIRANHA):
 		b.activeSkillPiranha()
 	elif gun.hasSkill(RoomConstants.BuffId.ELECTRIC_EEL):
@@ -1910,11 +1916,13 @@ func genBullet(gun: GuiUserInRoom, target: Vector2, is_mine: bool, hordeId: int 
 	b.updateView(toView)  # a pooled bullet is not drawn one frame where its last life ended
 	bullets.append(b)
 	_bulletsAdded += 1
+	DebugOverlay.addPart(&"gbRest", t)
 	return b
 
 
 ## RoomScene.update: freeze / wave clock -> fish paths + collisions + aim lines -> bullets -> auto fire -> views
 func _process(dt: float) -> void:
+	var t := Time.get_ticks_usec()  # DebugOverlay.addPart: the [FrameLog] parts
 	if _hint and _hint.visible:  # update: the call-out follows its fish (_getHintPosition)
 		_hint.global_position = _getHintPosition()
 	# freeze: the fish clock stops; when it ends the overshoot is added back (dtimeFreeze)
@@ -1934,6 +1942,7 @@ func _process(dt: float) -> void:
 	_updateBots(dt)
 	if _room.megalotInfoTicking:
 		_room.checkAndRequestBossInfoInterval()
+	t = DebugOverlay.addPart(&"misc", t)
 	_bulletSnapAt = -1  # checkCollision: this frame's bullets
 	var i := fishManager.liveFish.size() - 1
 	while i >= 0:
@@ -1943,6 +1952,7 @@ func _process(dt: float) -> void:
 		else:
 			checkCollision(fish)
 		i -= 1
+	t = DebugOverlay.addPart(&"fishClockHit", t)
 	_updateLineTargets()
 	i = bullets.size() - 1
 	while i >= 0:
@@ -1953,15 +1963,19 @@ func _process(dt: float) -> void:
 		else:
 			b.updateTrails()
 		i -= 1
+	t = DebugOverlay.addPart(&"bulletMove", t)
 	if _selectFishTimer:
 		_updateSelectFish()
 	autoFire(dt)
+	t = DebugOverlay.addPart(&"autoFire", t)
 	var viewRect := _fishViewRect()
 	for fish in fishManager.liveFish:
 		fish.updateView(fishManager.currentTime, toView)
 		fish.updateCulling(viewRect)
+	t = DebugOverlay.addPart(&"fishView", t)
 	for b in bullets:
 		b.updateView(toView)
+	DebugOverlay.addPart(&"bulletView", t)
 
 
 ## the dotted line from each tracking seat to its fish
@@ -2005,8 +2019,20 @@ func checkCollision(fish: Fish) -> void:
 	if _bulletSnapAt != _bulletsAdded:
 		_bulletSnap.assign(bullets)
 		_bulletSnapAt = _bulletsAdded
+	# the broad test of PhysBody.collision2Circle / collision3Circle inline: most bullet / fish pairs are far apart
+	var body := fish.body
+	var bx := body.position.x
+	var by := body.position.y
+	var br := body.radius * body.scale
 	for b in _bulletSnap:
-		if not b.isValid or (b.haveTarget() and b.getFishTarget() == _jackpot):
+		if not b.isValid:
+			continue
+		var dx := b.posX - bx
+		var dy := b.posY - by
+		var rr := br + b.radius
+		if dx * dx + dy * dy > rr * rr:
+			continue
+		if b.fishTarget != null and b.fishTarget == _jackpot:
 			continue
 		var bp := Vector2(b.posX, b.posY)
 		var hit := false
@@ -2253,7 +2279,9 @@ func onOpenFire(cmd: RoomPackets.CmdReceiveIngameOpenFire) -> void:
 	var user := getUserById(cmd.userId)
 	if user == null:
 		return
+	var t0 := Time.get_ticks_usec()
 	user.accumulateExpPoint(cmd.exp)
+	DebugOverlay.addPart(&"ofExp", t0)
 	if cmd.userId == myUserId:
 		# receiveOpenFireByMe: the server's gun / mode win (a refused change)
 		user.updateSuperMode(cmd.gunMode)
@@ -2266,9 +2294,11 @@ func onOpenFire(cmd: RoomPackets.CmdReceiveIngameOpenFire) -> void:
 	if user.inEffectShowWing or not user.isReady:
 		return
 	genBullet(user, cmd.target, false, cmd.hordeId)
+	var t := Time.get_ticks_usec()
 	if not user.havePhoenixBuff():
 		var lion := getLionActiveByUserId(cmd.userId) if user.haveLionBuff() else null
 		user.setGoldTotal(cmd.gold - (lion.getGold() if lion else 0.0))
+	DebugOverlay.addPart(&"ofGold", t)
 
 
 ## receiveFireMsg (core): reward / exp labels, the fish flies to the shooter's cannon, gold

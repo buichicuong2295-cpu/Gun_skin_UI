@@ -71,6 +71,27 @@ static func isLiveBuild() -> bool:
 	return ENV_SERVER_ID == SERVER_LIVE and not OS.has_feature("editor")
 
 
+## Godot only: a weak phone (docs/low_end_android.md): Android on a 32-bit build (Galaxy A10...) or under 3.5 GB of RAM.
+## For cheaper visuals there (nothing uses it yet: half-rate spines for every plain fish did not help on the A10).
+## lowEndOverride 0 / 1 forces it (tests).
+static var lowEndOverride := -1
+static var _lowEnd := -1
+
+
+static func isLowEndDevice() -> bool:
+	if lowEndOverride >= 0:
+		return lowEndOverride == 1
+	if _lowEnd < 0:
+		var ram: int = OS.get_memory_info().get("physical", 0)
+		if ram <= 0 and FileAccess.file_exists("/proc/meminfo"):  # Android: get_memory_info has no "physical"
+			var m := RegEx.create_from_string("MemTotal:\\s+(\\d+) kB").search(FileAccess.get_file_as_string("/proc/meminfo"))
+			ram = int(m.get_string(1)) * 1024 if m else 0
+		_lowEnd = 1 if OS.get_name() == "Android" and (Engine.get_architecture_name() == "arm32" \
+			or (ram > 0 and ram < 3584 * 1024 * 1024)) else 0
+		print("[GC] low-end device: ", _lowEnd == 1, " (", Engine.get_architecture_name(), ", RAM ", ram / 1048576, " MB)")
+	return _lowEnd == 1
+
+
 ## resPath "res_vn/" -> res://assets/markets/vn/<rel> (several markets share res_gl/)
 static func marketPath(rel: String, lang_config: Dictionary = MARKET) -> String:
 	return "res://assets/markets/%s/%s" % [lang_config["resPath"].trim_prefix("res_").trim_suffix("/"), rel]

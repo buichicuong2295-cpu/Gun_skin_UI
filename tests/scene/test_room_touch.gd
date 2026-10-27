@@ -140,7 +140,7 @@ func run() -> int:
 	# EVENT_SUN bullets: a ParticleSun trail, a star_net particle where they hit
 	room.myGun.bulletVIPType = ItemConstants.ITEM_ID.EVENT_SUN
 	var sb := room.genBullet(room.myGun, Vector2(320, 700), true)
-	_check("sun trail", sb.trailList.size() == 1 and sb.trailList[0] is CCParticleSystem)
+	_check("sun trail", sb.trailList.size() == 1 and sb.trailList[0] is CPUParticles2D)
 	await get_tree().create_timer(0.3).timeout
 	if shots != "":
 		await RenderingServer.frame_post_draw

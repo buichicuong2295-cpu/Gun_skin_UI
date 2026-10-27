@@ -25,11 +25,8 @@ func _particleCenter(p: CCParticleSystem) -> Vector2:
 	var sum := Vector2.ZERO
 	var n := 0
 	for i in p.particleCount:
-		var d: Dictionary = p._particles[i]
-		if d.has("drawPos"):
-			var dp: Vector2 = d["drawPos"]
-			sum += p.get_global_transform() * Vector2(dp.x, -dp.y)
-			n += 1
+		sum += p.get_global_transform() * p.getParticlePosition(i)
+		n += 1
 	return sum / n if n else Vector2.INF
 
 

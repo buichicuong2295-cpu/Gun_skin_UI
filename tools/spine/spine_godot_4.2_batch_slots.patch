@@ -1,0 +1,874 @@
+diff --git a/spine-godot/SConstruct b/spine-godot/SConstruct
+index d57f5aa..8d79a13 100644
+--- a/spine-godot/SConstruct
++++ b/spine-godot/SConstruct
+@@ -110,6 +110,7 @@ sources.append("spine_godot/SpineTrackEntry.cpp")
+ sources.append("spine_godot/SpineTransformConstraint.cpp")
+ sources.append("spine_godot/SpineTransformConstraintData.cpp")
+ sources.append("spine_godot/register_types.cpp")
++sources.append("spine_godot/CCParticleCore.cpp")  # ICA
+ 
+ if env["target"] in ["editor", "template_debug"]:
+     try:
+diff --git a/spine-godot/spine_godot/CCParticleCore.cpp b/spine-godot/spine_godot/CCParticleCore.cpp
+new file mode 100644
+index 0000000..f9ed49e
+--- /dev/null
++++ b/spine-godot/spine_godot/CCParticleCore.cpp
+@@ -0,0 +1,166 @@
++// ICA: see CCParticleCore.h
++#ifdef SPINE_GODOT_EXTENSION
++#include "CCParticleCore.h"
++
++#include <godot_cpp/core/class_db.hpp>
++#include <godot_cpp/core/math.hpp>
++#include <godot_cpp/variant/utility_functions.hpp>
++#include <algorithm>
++#include <cmath>
++
++static const int MODE_GRAVITY = 0;
++static const int TYPE_FREE = 0;
++static const int TYPE_RELATIVE = 1;
++static const float START_SIZE_EQUAL_TO_END_SIZE = -1.0f;
++static const float START_RADIUS_EQUAL_TO_END_RADIUS = -1.0f;
++static const int STRIDE = 12;
++
++void CCParticleCore::_bind_methods() {
++	ClassDB::bind_method(D_METHOD("set_total", "n"), &CCParticleCore::set_total);
++	ClassDB::bind_method(D_METHOD("get_count"), &CCParticleCore::get_count);
++	ClassDB::bind_method(D_METHOD("set_count", "n"), &CCParticleCore::set_count);
++	ClassDB::bind_method(D_METHOD("kill_all"), &CCParticleCore::kill_all);
++	ClassDB::bind_method(D_METHOD("emit", "n", "params", "start_pos"), &CCParticleCore::emit);
++	ClassDB::bind_method(D_METHOD("step", "dt", "emitter_mode", "gravity", "position_type", "current"), &CCParticleCore::step);
++	ClassDB::bind_method(D_METHOD("get_buffer"), &CCParticleCore::get_buffer);
++	ClassDB::bind_method(D_METHOD("get_particle_position", "i"), &CCParticleCore::get_particle_position);
++}
++
++CCParticleCore::CCParticleCore() {
++	rng = (uint32_t)UtilityFunctions::randi() | 1u;
++}
++
++float CCParticleCore::rnd() {
++	// xorshift32 -> [0, 1) -> [-1, 1)
++	rng ^= rng << 13;
++	rng ^= rng >> 17;
++	rng ^= rng << 5;
++	return (rng >> 8) * (1.0f / 16777216.0f) * 2.0f - 1.0f;
++}
++
++void CCParticleCore::set_total(int n) {
++	if (n < 0) n = 0;
++	if ((int)particles.size() >= n) return;
++	particles.resize(n);
++	buffer.resize(n * STRIDE);
++}
++
++int CCParticleCore::get_count() const {
++	return count;
++}
++
++void CCParticleCore::set_count(int n) {
++	count = std::max(0, std::min(n, (int)particles.size()));
++}
++
++void CCParticleCore::kill_all() {
++	for (int i = 0; i < count; i++) particles[i].ttl = 0.0f;
++}
++
++int CCParticleCore::emit(int n, const PackedFloat32Array &params, const Vector2 &start_pos) {
++	if (params.size() < PARAM_COUNT) return count;
++	const float *p = params.ptr();
++	const int total = (int)particles.size();
++	for (int k = 0; k < n && count < total; k++) {
++		Particle &q = particles[count++];
++		float ttl = std::max(0.0f, p[LIFE] + p[LIFE_VAR] * rnd());
++		q.ttl = ttl;
++		q.pos = Vector2(p[SOURCE_X], p[SOURCE_Y]) + Vector2(p[POS_VAR_X] * rnd(), p[POS_VAR_Y] * rnd());
++		float s[4], e[4];
++		for (int c = 0; c < 4; c++) s[c] = Math::clamp(p[START_R + c] + p[START_VAR_R + c] * rnd(), 0.0f, 255.0f);
++		for (int c = 0; c < 4; c++) e[c] = Math::clamp(p[END_R + c] + p[END_VAR_R + c] * rnd(), 0.0f, 255.0f);
++		for (int c = 0; c < 4; c++) {
++			q.color[c] = s[c];
++			q.deltaColor[c] = ttl > 0 ? (e[c] - s[c]) / ttl : 0.0f;
++		}
++		float startS = std::max(0.0f, p[START_SIZE] + p[START_SIZE_VAR] * rnd());
++		q.size = startS;
++		if (p[END_SIZE] == START_SIZE_EQUAL_TO_END_SIZE) {
++			q.deltaSize = 0.0f;
++		} else {
++			float endS = std::max(0.0f, p[END_SIZE] + p[END_SIZE_VAR] * rnd());
++			q.deltaSize = ttl > 0 ? (endS - startS) / ttl : 0.0f;
++		}
++		float startA = p[START_SPIN] + p[START_SPIN_VAR] * rnd();
++		float endA = p[END_SPIN] + p[END_SPIN_VAR] * rnd();
++		q.rot = startA;
++		q.deltaRot = ttl > 0 ? (endA - startA) / ttl : 0.0f;
++		q.startPos = start_pos;
++		float a = Math::deg_to_rad(p[ANGLE] + p[ANGLE_VAR] * rnd());
++		if ((int)p[EMITTER_MODE] == MODE_GRAVITY) {
++			float sp = p[SPEED] + p[SPEED_VAR] * rnd();
++			q.dir = Vector2(std::cos(a), std::sin(a)) * sp;
++			q.radialAccel = p[RADIAL_ACCEL] + p[RADIAL_ACCEL_VAR] * rnd();
++			q.tangentialAccel = p[TANGENTIAL_ACCEL] + p[TANGENTIAL_ACCEL_VAR] * rnd();
++			if (p[ROTATION_IS_DIR] != 0.0f) q.rot = -Math::rad_to_deg(q.dir.angle());
++		} else {
++			float sr = p[START_RADIUS] + p[START_RADIUS_VAR] * rnd();
++			float er = p[END_RADIUS] + p[END_RADIUS_VAR] * rnd();
++			q.radius = sr;
++			q.deltaRadius = (p[END_RADIUS] == START_RADIUS_EQUAL_TO_END_RADIUS || ttl <= 0) ? 0.0f : (er - sr) / ttl;
++			q.angle = a;
++			q.degreesPerSecond = Math::deg_to_rad(p[ROTATE_PER_SECOND] + p[ROTATE_PER_SECOND_VAR] * rnd());
++		}
++	}
++	return count;
++}
++
++int CCParticleCore::step(float dt, int emitter_mode, const Vector2 &gravity, int position_type, const Vector2 &current) {
++	float *b = buffer.ptrw();
++	int i = 0;
++	while (i < count) {
++		Particle &q = particles[i];
++		q.ttl -= dt;
++		if (q.ttl > 0) {
++			Vector2 pos;
++			if (emitter_mode == MODE_GRAVITY) {
++				pos = q.pos;
++				Vector2 radial = pos != Vector2() ? pos.normalized() : Vector2();
++				Vector2 tangential = Vector2(-radial.y, radial.x) * q.tangentialAccel;
++				radial *= q.radialAccel;
++				q.dir += (radial + tangential + gravity) * dt;
++				pos += q.dir * dt;
++			} else {
++				q.angle += q.degreesPerSecond * dt;
++				q.radius += q.deltaRadius * dt;
++				pos = Vector2(-std::cos(q.angle) * q.radius, -std::sin(q.angle) * q.radius);
++			}
++			q.pos = pos;
++			for (int c = 0; c < 4; c++) q.color[c] += q.deltaColor[c] * dt;
++			q.size = std::max(0.0f, q.size + q.deltaSize * dt);
++			q.rot += q.deltaRot * dt;
++			if (position_type == TYPE_FREE || position_type == TYPE_RELATIVE) pos -= current - q.startPos;
++			// the quad: size px, turned clockwise by rot degrees, at (pos.x, -pos.y); y scale -1 so the QuadMesh's
++			// texture is upright in the y-down canvas
++			float r = Math::deg_to_rad(q.rot);
++			float cs = std::cos(r) * q.size;
++			float sn = std::sin(r) * q.size;
++			float *o = b + i * STRIDE;
++			o[0] = cs;
++			o[1] = sn;
++			o[2] = 0.0f;
++			o[3] = pos.x;
++			o[4] = sn;
++			o[5] = -cs;
++			o[6] = 0.0f;
++			o[7] = -pos.y;
++			for (int c = 0; c < 4; c++) o[8 + c] = Math::clamp(q.color[c], 0.0f, 255.0f) / 255.0f;
++			i++;
++		} else {
++			// the dying particle takes the last one's place; its buffer entry is written in this same step
++			if (i != count - 1) q = particles[count - 1];
++			count--;
++		}
++	}
++	return count;
++}
++
++PackedFloat32Array CCParticleCore::get_buffer() const {
++	return buffer;
++}
++
++Vector2 CCParticleCore::get_particle_position(int i) const {
++	if (i < 0 || i * STRIDE + 7 >= buffer.size()) return Vector2();
++	return Vector2(buffer[i * STRIDE + 3], buffer[i * STRIDE + 7]);
++}
++#endif
+diff --git a/spine-godot/spine_godot/CCParticleCore.h b/spine-godot/spine_godot/CCParticleCore.h
+new file mode 100644
+index 0000000..b269f84
+--- /dev/null
++++ b/spine-godot/spine_godot/CCParticleCore.h
+@@ -0,0 +1,63 @@
++// ICA: the particle step of CCParticleSystem (res://scripts/common/cc_particle_system.gd, a port of Cocos
++// CCParticleSystem.js) in C++. The GDScript loop cost ~11 us a particle a frame on a Galaxy A10 (a star_net hit bursts
++// 200 particles, a big reward 809). Same maths, Cocos space (y up); the GDScript keeps the emitter (rate, duration)
++// and falls back to its own loop when this class is missing.
++#pragma once
++
++#ifdef SPINE_GODOT_EXTENSION
++#include <godot_cpp/classes/ref_counted.hpp>
++#include <godot_cpp/variant/packed_float32_array.hpp>
++#include <godot_cpp/variant/vector2.hpp>
++#include <vector>
++
++using namespace godot;
++
++class CCParticleCore : public RefCounted {
++	GDCLASS(CCParticleCore, RefCounted);
++
++public:
++	// emit() params, in this order (cc_particle_system.gd _params)
++	enum Param {
++		LIFE, LIFE_VAR,
++		START_R, START_G, START_B, START_A, START_VAR_R, START_VAR_G, START_VAR_B, START_VAR_A,
++		END_R, END_G, END_B, END_A, END_VAR_R, END_VAR_G, END_VAR_B, END_VAR_A,
++		START_SIZE, START_SIZE_VAR, END_SIZE, END_SIZE_VAR,
++		START_SPIN, START_SPIN_VAR, END_SPIN, END_SPIN_VAR,
++		SOURCE_X, SOURCE_Y, POS_VAR_X, POS_VAR_Y, ANGLE, ANGLE_VAR, EMITTER_MODE,
++		SPEED, SPEED_VAR, RADIAL_ACCEL, RADIAL_ACCEL_VAR, TANGENTIAL_ACCEL, TANGENTIAL_ACCEL_VAR, ROTATION_IS_DIR,
++		START_RADIUS, START_RADIUS_VAR, END_RADIUS, END_RADIUS_VAR, ROTATE_PER_SECOND, ROTATE_PER_SECOND_VAR,
++		PARAM_COUNT
++	};
++
++private:
++	struct Particle {
++		float ttl;
++		Vector2 pos;
++		float color[4];
++		float deltaColor[4];
++		float size, deltaSize, rot, deltaRot;
++		Vector2 startPos, dir;
++		float radialAccel, tangentialAccel, radius, deltaRadius, angle, degreesPerSecond;
++	};
++	std::vector<Particle> particles;
++	int count = 0;
++	PackedFloat32Array buffer;  // 8 floats of Transform2D + 4 of colour per particle (the MultiMesh buffer)
++	uint32_t rng;
++
++	float rnd();  // cc.randomMinus1To1
++
++protected:
++	static void _bind_methods();
++
++public:
++	CCParticleCore();
++	void set_total(int n);
++	int get_count() const;
++	void set_count(int n);
++	void kill_all();
++	int emit(int n, const PackedFloat32Array &params, const Vector2 &start_pos);
++	int step(float dt, int emitter_mode, const Vector2 &gravity, int position_type, const Vector2 &current);
++	PackedFloat32Array get_buffer() const;
++	Vector2 get_particle_position(int i) const;
++};
++#endif
+diff --git a/spine-godot/spine_godot/SpineSprite.cpp b/spine-godot/spine_godot/SpineSprite.cpp
+index 59fa4d9..a6d6f09 100644
+--- a/spine-godot/spine_godot/SpineSprite.cpp
++++ b/spine-godot/spine_godot/SpineSprite.cpp
+@@ -41,6 +41,8 @@
+ #include <godot_cpp/variant/array.hpp>
+ #include <godot_cpp/classes/mesh.hpp>
+ #include <godot_cpp/classes/rendering_server.hpp>
++#include <godot_cpp/classes/shader.hpp>
++#include <godot_cpp/classes/shader_material.hpp>
+ #ifdef TOOLS_ENABLED
+ #include <godot_cpp/classes/editor_interface.hpp>
+ #endif
+@@ -152,6 +154,65 @@ public:
+ 
+ SpineSpriteStatics *SpineSpriteStatics::_instance = nullptr;
+ 
++// ICA: per-step timing of the updates (SpineSprite::get_profile), and the sort_slot_nodes skip (set_fast_sort)
++#include <chrono>
++// off unless the stats overlay shows (set_profile_enabled): on a 32-bit app on the Galaxy A10 (arm64 kernel, no compat
++// vDSO) every clock read is a syscall, the 6 reads per spine update were ~1.6% of the frame
++static bool ica_profile_on = false;
++static inline int64_t ica_usec() {
++	if (!ica_profile_on) return 0;
++	return std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::steady_clock::now().time_since_epoch()).count();
++}
++enum { ICA_ANIM_UPDATE, ICA_APPLY, ICA_WORLD, ICA_SORT, ICA_MESHES, ICA_DRAW, ICA_UPDATES, ICA_DRAWS, ICA_SLOTS, ICA_COUNT };
++static int64_t ica_profile[ICA_COUNT] = {};
++static bool ica_fast_sort = true;
++static int ica_half_rate_min_slots = 0;  // 0: every spine poses each frame
++// a slot mesh without triangles is hidden: the canvas renderer still walks every visible item each frame (cull,
++// transform), and once the slots are merged most of the ~30 meshes of a spine are empty
++static bool ica_hide_empty_meshes = true;
++static bool ica_update_in_place = true;  // SpineMesh2D::update_in_place (set_update_in_place, an A/B on the phone)
++// the normal and additive slots of the default materials drawn by one material, so a run of slots no longer breaks
++// at every blend change (a fish's glow slots between its body slots: ~25 of a room's ~95 spine draw calls). Blend
++// premultiplied: a normal slot is (rgb * a, a), an additive one (rgb * a, 0), i.e. src + dst and src * a + dst *
++// (1 - a), the same as BLEND_MODE_ADD and BLEND_MODE_MIX. An additive vertex has its u + 2 (no extra attribute)
++static bool ica_merge_additive = true;
++#ifdef SPINE_GODOT_EXTENSION
++static const char *ICA_MERGED_SHADER = R"(shader_type canvas_item;
++render_mode blend_premul_alpha;
++varying vec4 v_color;
++varying float v_add;
++void vertex() {
++	v_add = UV.x > 1.5 ? 1.0 : 0.0;
++	UV.x -= 2.0 * v_add;
++	v_color = COLOR;
++}
++void fragment() {
++	vec4 c = texture(TEXTURE, UV) * v_color;
++	COLOR = vec4(c.rgb * c.a, c.a * (1.0 - v_add));
++}
++)";
++// never freed: a static Ref would unreference it after the engine shut down
++static Ref<Material> ica_merged_material() {
++	static Ref<ShaderMaterial> *material = nullptr;
++	if (!material) {
++		Ref<Shader> shader;
++		shader.instantiate();
++		shader->set_code(ICA_MERGED_SHADER);
++		material = new Ref<ShaderMaterial>();
++		material->instantiate();
++		(*material)->set_shader(shader);
++	}
++	return *material;
++}
++#endif
++// the run of slots being merged into one mesh (update_meshes), copied to the mesh once in finish_batch: appending to
++// the Packed arrays slot by slot was 8 extension API calls (resize / ptrw) per slot
++#include <vector>
++static std::vector<Vector2> ica_batch_vertices;
++static std::vector<Vector2> ica_batch_uvs;
++static std::vector<Color> ica_batch_colors;
++static std::vector<int> ica_batch_indices;
++
+ static void
+ clear_triangles(SpineMesh2D *mesh_instance) {
+ #if VERSION_MAJOR > 3
+@@ -201,22 +262,18 @@ static void add_triangles(SpineMesh2D *mesh_instance,
+ 
+ void SpineMesh2D::_notification(int what) {
+ 	switch (what) {
+-		case NOTIFICATION_READY: {
+-			set_process_internal(true);
+-			break;
+-		}
+-		case NOTIFICATION_INTERNAL_PROCESS:
+-#if VERSION_MAJOR > 3
+-			queue_redraw();
+-#else
+-			update();
+-#endif
+-			break;
+-		case NOTIFICATION_DRAW:
++		// ICA: no per-mesh redraw every frame (hundreds of slot meshes in a room, most of them empty once the slots
++		// are merged): SpineSprite::update_meshes redraws the meshes that have triangles or just lost them
++		case NOTIFICATION_DRAW: {
++			int64_t t0 = ica_usec();
+ 			clear_triangles(this);
+ 			if (renderer_object)
+ 				add_triangles(this, vertices, uvs, colors, indices, renderer_object);
++			ica_drawn_object = renderer_object;
++			ica_profile[ICA_DRAW] += ica_usec() - t0;
++			ica_profile[ICA_DRAWS]++;
+ 			break;
++		}
+ 		default:
+ 			break;
+ 	}
+@@ -255,37 +312,76 @@ void SpineMesh2D::update_mesh(const PackedVector2Array &vertices,
+ 		num_vertices = vertices.size();
+ 		num_indices = indices.size();
+ 		indices_changed = false;
++		// the mesh AABB is the culling rect again (update_in_place set a custom one)
++		RS::get_singleton()->canvas_item_set_custom_rect(get_canvas_item(), false, Rect2());
+ 	} else {
++		bool attributes_changed;
+ 		AABB aabb_new;
+-		uint8_t color[4] = {
+-				uint8_t(CLAMP(colors[0].r * 255.0, 0.0, 255.0)),
+-				uint8_t(CLAMP(colors[0].g * 255.0, 0.0, 255.0)),
+-				uint8_t(CLAMP(colors[0].b * 255.0, 0.0, 255.0)),
+-				uint8_t(CLAMP(colors[0].a * 255.0, 0.0, 255.0))};
+-
+-		uint8_t *vertex_write_buffer = vertex_buffer.ptrw();
+-		uint8_t *attribute_write_buffer = attribute_buffer.ptrw();
+-		for (int i = 0; i < vertices.size(); i++) {
+-			Vector2 vertex(vertices[i]);
+-			if (i == 0) {
+-				aabb_new.position = Vector3(vertex.x, vertex.y, 0);
+-				aabb_new.size = Vector3();
+-			} else {
+-				aabb_new.expand_to(Vector3(vertex.x, vertex.y, 0));
+-			}
+-
+-			float uv[2] = {(float) uvs[i].x, (float) uvs[i].y};
+-			memcpy(&vertex_write_buffer[i * vertex_stride + surface_offsets[RS::ARRAY_VERTEX]], &vertex, sizeof(float) * 2);
+-			memcpy(&attribute_write_buffer[i * attribute_stride + surface_offsets[RS::ARRAY_COLOR]], color, 4);
+-			memcpy(&attribute_write_buffer[i * attribute_stride + surface_offsets[RS::ARRAY_TEX_UV]], uv, 8);
+-		}
++		write_buffers(attributes_changed, aabb_new);
+ 		RS::get_singleton()->mesh_surface_update_vertex_region(mesh, 0, 0, vertex_buffer);
+-		RS::get_singleton()->mesh_surface_update_attribute_region(mesh, 0, 0, attribute_buffer);
++		if (attributes_changed) RS::get_singleton()->mesh_surface_update_attribute_region(mesh, 0, 0, attribute_buffer);
+ 		RS::get_singleton()->mesh_set_custom_aabb(mesh, aabb_new);
++		RS::get_singleton()->canvas_item_set_custom_rect(get_canvas_item(), false, Rect2());
+ 	}
+ 
+ 	RenderingServer::get_singleton()->canvas_item_add_mesh(this->get_canvas_item(), mesh, Transform2D(), Color(1, 1, 1, 1), renderer_object->canvas_texture->get_rid());
+ }
++
++// ICA: the new vertices, uvs and colours into the surface buffers; the attributes (uv, colour) only change when an
++// attachment or a tint does, attributes_changed tells whether they need the upload
++void SpineMesh2D::write_buffers(bool &attributes_changed, AABB &aabb) {
++	attributes_changed = false;
++	uint8_t *vertex_write_buffer = vertex_buffer.ptrw();
++	uint8_t *attribute_write_buffer = attribute_buffer.ptrw();
++	const Vector2 *vp = vertices.ptr();
++	const Vector2 *up = uvs.ptr();
++	const Color *cp = colors.ptr();
++	float minx = 0, miny = 0, maxx = 0, maxy = 0;
++	for (int i = 0, n = (int) vertices.size(); i < n; i++) {
++		float v[2] = {(float) vp[i].x, (float) vp[i].y};
++		if (i == 0) {
++			minx = maxx = v[0];
++			miny = maxy = v[1];
++		} else {
++			minx = MIN(minx, v[0]);
++			maxx = MAX(maxx, v[0]);
++			miny = MIN(miny, v[1]);
++			maxy = MAX(maxy, v[1]);
++		}
++		float uv[2] = {(float) up[i].x, (float) up[i].y};
++		uint8_t color[4] = {
++				uint8_t(CLAMP(cp[i].r * 255.0f, 0.0f, 255.0f)),
++				uint8_t(CLAMP(cp[i].g * 255.0f, 0.0f, 255.0f)),
++				uint8_t(CLAMP(cp[i].b * 255.0f, 0.0f, 255.0f)),
++				uint8_t(CLAMP(cp[i].a * 255.0f, 0.0f, 255.0f))};
++		memcpy(&vertex_write_buffer[i * vertex_stride + surface_offsets[RS::ARRAY_VERTEX]], v, 8);
++		uint8_t *ca = &attribute_write_buffer[i * attribute_stride + surface_offsets[RS::ARRAY_COLOR]];
++		uint8_t *ua = &attribute_write_buffer[i * attribute_stride + surface_offsets[RS::ARRAY_TEX_UV]];
++		if (!attributes_changed && (memcmp(ca, color, 4) != 0 || memcmp(ua, uv, 8) != 0)) attributes_changed = true;
++		memcpy(ca, color, 4);
++		memcpy(ua, uv, 8);
++	}
++	aabb = AABB(Vector3(minx, miny, 0), Vector3(maxx - minx, maxy - miny, 0));
++}
++
++// ICA: the mesh of the last redraw updated where it is, no redraw: its canvas command (the mesh RID + texture) still
++// draws it, only the buffers change. A redraw was a queue_redraw (a deferred call), then canvas_item_clear and
++// canvas_item_add_mesh, for each of the ~70 meshes of a room a frame. The culling rect follows the new bounds
++// (canvas_item_set_custom_rect: the mesh rect is read only when the commands change). False: needs a redraw (new
++// vertex / index count, another texture)
++bool SpineMesh2D::update_in_place() {
++	if (!mesh.is_valid() || ica_drawn_object == nullptr || renderer_object != ica_drawn_object || indices_changed ||
++		vertices.size() != num_vertices || indices.size() != num_indices)
++		return false;
++	bool attributes_changed;
++	AABB aabb;
++	write_buffers(attributes_changed, aabb);
++	RS::get_singleton()->mesh_surface_update_vertex_region(mesh, 0, 0, vertex_buffer);
++	if (attributes_changed) RS::get_singleton()->mesh_surface_update_attribute_region(mesh, 0, 0, attribute_buffer);
++	RS::get_singleton()->mesh_set_custom_aabb(mesh, aabb);
++	RS::get_singleton()->canvas_item_set_custom_rect(get_canvas_item(), true, Rect2(aabb.position.x, aabb.position.y, aabb.size.x, aabb.size.y));
++	return true;
++}
+ #else
+ void SpineMesh2D::update_mesh(const Vector<Point2> &vertices,
+ 							  const Vector<Point2> &uvs,
+@@ -342,6 +438,11 @@ void SpineMesh2D::update_mesh(const Vector<Point2> &vertices,
+ 			}
+ 
+ 			float uv[2] = {(float) uvs[i].x, (float) uvs[i].y};
++			uint8_t color[4] = {
++					uint8_t(CLAMP(colors[i].r * 255.0, 0.0, 255.0)),
++					uint8_t(CLAMP(colors[i].g * 255.0, 0.0, 255.0)),
++					uint8_t(CLAMP(colors[i].b * 255.0, 0.0, 255.0)),
++					uint8_t(CLAMP(colors[i].a * 255.0, 0.0, 255.0))};
+ 			memcpy(&vertex_write_buffer[i * vertex_stride + surface_offsets[RS::ARRAY_VERTEX]], &vertex, sizeof(float) * 2);
+ 			memcpy(&attribute_write_buffer[i * attribute_stride + surface_offsets[RS::ARRAY_COLOR]], color, 4);
+ 			memcpy(&attribute_write_buffer[i * attribute_stride + surface_offsets[RS::ARRAY_TEX_UV]], uv, 8);
+@@ -475,6 +576,14 @@ void SpineSprite::_bind_methods() {
+ 	ClassDB::bind_method(D_METHOD("get_debug_clipping_color"), &SpineSprite::get_debug_clipping_color);
+ 
+ 	ClassDB::bind_method(D_METHOD("update_skeleton", "delta"), &SpineSprite::update_skeleton);
++	ClassDB::bind_static_method("SpineSprite", D_METHOD("get_profile"), &SpineSprite::get_profile);
++	ClassDB::bind_static_method("SpineSprite", D_METHOD("thread_cpu_usec"), &SpineSprite::thread_cpu_usec);
++	ClassDB::bind_static_method("SpineSprite", D_METHOD("set_profile_enabled", "on"), &SpineSprite::set_profile_enabled);
++	ClassDB::bind_static_method("SpineSprite", D_METHOD("set_fast_sort", "on"), &SpineSprite::set_fast_sort);
++	ClassDB::bind_static_method("SpineSprite", D_METHOD("set_half_rate_min_slots", "slots"), &SpineSprite::set_half_rate_min_slots);
++	ClassDB::bind_static_method("SpineSprite", D_METHOD("set_hide_empty_meshes", "on"), &SpineSprite::set_hide_empty_meshes);
++	ClassDB::bind_static_method("SpineSprite", D_METHOD("set_update_in_place", "on"), &SpineSprite::set_update_in_place);
++	ClassDB::bind_static_method("SpineSprite", D_METHOD("set_merge_additive", "on"), &SpineSprite::set_merge_additive);
+ 	ClassDB::bind_method(D_METHOD("new_skin", "name"), &SpineSprite::new_skin);
+ 
+ 	ADD_SIGNAL(MethodInfo("animation_started", PropertyInfo(Variant::OBJECT, "spine_sprite", PROPERTY_HINT_TYPE_STRING, "SpineSprite"), PropertyInfo(Variant::OBJECT, "animation_state", PROPERTY_HINT_TYPE_STRING, "SpineAnimationState"), PropertyInfo(Variant::OBJECT, "track_entry", PROPERTY_HINT_TYPE_STRING, "SpineTrackEntry")));
+@@ -624,6 +733,11 @@ void SpineSprite::remove_meshes() {
+ }
+ 
+ void SpineSprite::sort_slot_nodes() {
++	// ICA: nothing to sort without slot nodes until the children change (it walked every child through the
++	// extension API each frame: ~30 slot meshes per spine)
++	if (ica_fast_sort && !children_dirty && !has_slot_nodes) return;
++	children_dirty = false;
++	has_slot_nodes = false;
+ 	for (int i = 0; i < (int) slot_nodes.size(); i++) {
+ 		slot_nodes[i].setSize(0, nullptr);
+ 	}
+@@ -640,6 +754,7 @@ void SpineSprite::sort_slot_nodes() {
+ 			continue;
+ 		}
+ 		slot_nodes[slot_node->get_slot_index()].add(slot_node);
++		has_slot_nodes = true;
+ 	}
+ 
+ 	for (int i = 0; i < (int) draw_order.size(); i++) {
+@@ -682,11 +797,63 @@ void SpineSprite::_notification(int what) {
+ 			draw();
+ 			break;
+ 		}
++		case NOTIFICATION_CHILD_ORDER_CHANGED: {
++			children_dirty = true;
++			break;
++		}
+ 		default:
+ 			break;
+ 	}
+ }
+ 
++// ICA: CPU time of the calling thread (DebugOverlay: a frame part's CPU time against its wall time tells running from
++// waiting on the GL driver / GPU)
++#include <time.h>
++int64_t SpineSprite::thread_cpu_usec() {
++	struct timespec ts;
++	clock_gettime(CLOCK_THREAD_CPUTIME_ID, &ts);
++	return (int64_t)ts.tv_sec * 1000000 + ts.tv_nsec / 1000;
++}
++
++Dictionary SpineSprite::get_profile() {
++	static const char *names[ICA_COUNT] = { "anim_update", "apply", "world", "sort", "meshes", "draw", "updates", "draws", "slots" };
++	Dictionary d;
++	for (int i = 0; i < ICA_COUNT; i++) {
++		d[names[i]] = ica_profile[i];
++		ica_profile[i] = 0;
++	}
++	d["fast_sort"] = ica_fast_sort;
++	d["half_rate_min_slots"] = ica_half_rate_min_slots;
++	d["hide_empty_meshes"] = ica_hide_empty_meshes;
++	d["update_in_place"] = ica_update_in_place;
++	d["merge_additive"] = ica_merge_additive;
++	return d;
++}
++
++void SpineSprite::set_profile_enabled(bool on) {
++	ica_profile_on = on;
++}
++
++void SpineSprite::set_fast_sort(bool on) {
++	ica_fast_sort = on;
++}
++
++void SpineSprite::set_half_rate_min_slots(int slots) {
++	ica_half_rate_min_slots = slots;
++}
++
++void SpineSprite::set_hide_empty_meshes(bool on) {
++	ica_hide_empty_meshes = on;
++}
++
++void SpineSprite::set_update_in_place(bool on) {
++	ica_update_in_place = on;
++}
++
++void SpineSprite::set_merge_additive(bool on) {
++	ica_merge_additive = on;
++}
++
+ void SpineSprite::_get_property_list(List<PropertyInfo> *list) const {
+ 	if (!skeleton_data_res.is_valid() || !skeleton_data_res->is_skeleton_data_loaded()) return;
+ #ifdef SPINE_GODOT_EXTENSION
+@@ -825,29 +992,70 @@ void SpineSprite::update_skeleton(float delta) {
+ 		!animation_state->get_spine_object())
+ 		return;
+ 
+-	emit_signal(SNAME("before_animation_state_update"), this);
++	// ICA: the per-frame signals only when connected (4 emits per sprite per frame, nobody listens in the game)
++#ifdef SPINE_GODOT_EXTENSION
++#define SPINE_EMIT_IF_CONNECTED(name) 	if (has_connections(SNAME(name))) emit_signal(SNAME(name), this)
++#else
++#define SPINE_EMIT_IF_CONNECTED(name) emit_signal(SNAME(name), this)
++#endif
++	int64_t t0 = ica_usec();
++	SPINE_EMIT_IF_CONNECTED("before_animation_state_update");
+ 	animation_state->update(delta * time_scale);
++	int64_t t1 = ica_usec();
++	ica_profile[ICA_ANIM_UPDATE] += t1 - t0;
++	ica_profile[ICA_UPDATES]++;
+ 	if (!is_visible_in_tree()) return;
+-	emit_signal(SNAME("before_animation_state_apply"), this);
++	// ICA: a big spine (set_half_rate_min_slots) poses every other frame on a weak phone; its animation clock (and
++	// the events, fired by the next apply) still runs every frame, the node moves at the full rate
++	float pose_delta = delta;
++	if (ica_half_rate_min_slots > 0 && update_mode == SpineConstant::UpdateMode_Process &&
++		(int) mesh_instances.size() >= ica_half_rate_min_slots && ica_posed) {
++		if ((++ica_frame & 1) == 0) {
++			ica_skipped_delta += delta;
++			return;
++		}
++		pose_delta += ica_skipped_delta;
++		ica_skipped_delta = 0;
++	}
++	ica_posed = true;
++	SPINE_EMIT_IF_CONNECTED("before_animation_state_apply");
+ 	animation_state->apply(skeleton);
+-	emit_signal(SNAME("before_world_transforms_change"), this);
+-	skeleton->update(delta * time_scale);
++	int64_t t2 = ica_usec();
++	SPINE_EMIT_IF_CONNECTED("before_world_transforms_change");
++	skeleton->update(pose_delta * time_scale);
+ 	skeleton->update_world_transform(SpineConstant::Physics_Update);
+ 	modified_bones = false;
+-	emit_signal(SNAME("world_transforms_changed"), this);
++	SPINE_EMIT_IF_CONNECTED("world_transforms_changed");
+ 	if (modified_bones) skeleton->update_world_transform(SpineConstant::Physics_Update);
++	int64_t t3 = ica_usec();
+ 	sort_slot_nodes();
++	int64_t t4 = ica_usec();
+ 	update_meshes(skeleton);
++	int64_t t5 = ica_usec();
++	ica_profile[ICA_APPLY] += t2 - t1;
++	ica_profile[ICA_WORLD] += t3 - t2;
++	ica_profile[ICA_SORT] += t4 - t3;
++	ica_profile[ICA_MESHES] += t5 - t4;
++	ica_profile[ICA_SLOTS] += (int64_t) mesh_instances.size();
++	// ICA: draw() only draws in the editor or with the collision debug (the bones, the regions), a redraw is a deferred
++	// call a sprite a frame
++	if (Engine::get_singleton()->is_editor_hint() || get_tree()->is_debugging_collisions_hint()) {
+ #if VERSION_MAJOR > 3
+-	queue_redraw();
++		queue_redraw();
+ #else
+-	update();
++		update();
+ #endif
++	}
+ }
+ 
+ void SpineSprite::update_meshes(Ref<SpineSkeleton> skeleton_ref) {
+-	auto statics = SpineSpriteStatics::instance();
++	// ICA: a reference (the copy allocated the scratch vectors every update), and consecutive slots with the same
++	// texture and material are merged into the mesh of the first one: one draw call per run instead of one per slot
++	// (the Compatibility renderer draws every canvas mesh on its own; a fish spine was 7-8 draw calls)
++	auto &statics = SpineSpriteStatics::instance();
+ 	spine::Skeleton *skeleton = skeleton_ref->get_spine_object();
++	SpineMesh2D *batch_mesh = nullptr;
++	Ref<Material> batch_material;
+ 	for (int i = 0, n = (int) skeleton->getSlots().size(); i < n; ++i) {
+ 		spine::Slot *slot = skeleton->getDrawOrder()[i];
+ 		spine::Attachment *attachment = slot->getAttachment();
+@@ -921,41 +1129,6 @@ void SpineSprite::update_meshes(Ref<SpineSkeleton> skeleton_ref) {
+ 		}
+ 
+ 		if (indices->size() > 0) {
+-			mesh_instance->set_light_mask(get_light_mask());
+-			size_t num_vertices = vertices->size() / 2;
+-			mesh_instance->vertices.resize((int) num_vertices);
+-			memcpy(mesh_instance->vertices.ptrw(), vertices->buffer(), num_vertices * 2 * sizeof(float));
+-			mesh_instance->uvs.resize((int) num_vertices);
+-			memcpy(mesh_instance->uvs.ptrw(), uvs->buffer(), num_vertices * 2 * sizeof(float));
+-			mesh_instance->colors.resize((int) num_vertices);
+-			for (int j = 0; j < (int) num_vertices; j++) {
+-				mesh_instance->colors.set(j, Color(tint.r, tint.g, tint.b, tint.a));
+-			}
+-
+-			auto indices_changed = false;
+-			if (mesh_instance->indices.size() == indices->size()) {
+-				auto old_indices = mesh_instance->indices.ptr();
+-				auto new_indices = indices->buffer();
+-				for (int j = 0; j < (int) indices->size(); j++) {
+-					if (old_indices[j] != new_indices[j]) {
+-						indices_changed = true;
+-						break;
+-					}
+-				}
+-			} else {
+-				indices_changed = true;
+-			}
+-
+-			if (indices_changed) {
+-				mesh_instance->indices.resize((int) indices->size());
+-				for (int j = 0; j < (int) indices->size(); ++j) {
+-					mesh_instance->indices.set(j, indices->buffer()[j]);
+-				}
+-				mesh_instance->indices_changed = true;
+-			}
+-
+-			mesh_instance->renderer_object = renderer_object;
+-
+ 			spine::BlendMode blend_mode = slot->getData().getBlendMode();
+ 			Ref<Material> custom_material;
+ 
+@@ -998,15 +1171,86 @@ void SpineSprite::update_meshes(Ref<SpineSkeleton> skeleton_ref) {
+ 						break;
+ 				}
+ 			}
++			// The custom material, or the default material
++			Ref<Material> material = custom_material;
++			bool additive_flag = false;
++#ifdef SPINE_GODOT_EXTENSION
++			if (!material.is_valid() && ica_merge_additive && (blend_mode == spine::BlendMode_Normal || blend_mode == spine::BlendMode_Additive)) {
++				material = ica_merged_material();
++				additive_flag = blend_mode == spine::BlendMode_Additive;
++			}
++#endif
++			if (!material.is_valid()) material = statics.default_materials[blend_mode];
++
++			// ICA: same texture + material as the run so far (and no slot node here, it draws between the meshes):
++			// append to the run's mesh, else this slot's mesh starts a new run
++			if (!batch_mesh || batch_mesh->renderer_object != renderer_object || batch_material != material || nodes.size() > 0) {
++				finish_batch(batch_mesh);
++				batch_mesh = mesh_instance;
++				batch_material = material;
++				batch_mesh->set_light_mask(get_light_mask());
++				if (batch_mesh->get_material() != material) batch_mesh->set_material(material);
++				batch_mesh->renderer_object = renderer_object;
++				ica_batch_vertices.clear();
++				ica_batch_uvs.clear();
++				ica_batch_colors.clear();
++				ica_batch_indices.clear();
++			}
+ 
+-			// Set the custom material, or the default material
+-			if (custom_material.is_valid()) mesh_instance->set_material(custom_material);
+-			else
+-				mesh_instance->set_material(statics.default_materials[slot->getData().getBlendMode()]);
++			int base = (int) ica_batch_vertices.size();
++			int num_vertices = (int) (vertices->size() / 2);
++			const float *vb = vertices->buffer();
++			const float *ub = uvs->buffer();
++			for (int j = 0; j < num_vertices; j++) {
++				ica_batch_vertices.emplace_back(vb[j * 2], vb[j * 2 + 1]);
++				ica_batch_uvs.emplace_back(ub[j * 2] + (additive_flag ? 2.0f : 0.0f), ub[j * 2 + 1]);
++			}
++			ica_batch_colors.insert(ica_batch_colors.end(), num_vertices, Color(tint.r, tint.g, tint.b, tint.a));
++			const unsigned short *ib = indices->buffer();
++			for (int j = 0, n = (int) indices->size(); j < n; j++) ica_batch_indices.push_back(base + ib[j]);
+ 		}
+ 		skeleton_clipper->clipEnd(*slot);
+ 	}
++	finish_batch(batch_mesh);
+ 	skeleton_clipper->clipEnd();
++	for (int i = 0; i < (int) mesh_instances.size(); ++i) {
++		SpineMesh2D *mesh_instance = mesh_instances[i];
++		bool has_triangles = mesh_instance->renderer_object != nullptr;
++		bool shown = has_triangles || !ica_hide_empty_meshes;
++		if (shown != mesh_instance->ica_shown) {
++			mesh_instance->ica_shown = shown;
++			mesh_instance->set_visible(shown);
++		}
++#ifdef SPINE_GODOT_EXTENSION
++		if (ica_update_in_place && has_triangles && mesh_instance->drawn && mesh_instance->update_in_place()) {
++			ica_profile[ICA_DRAWS]++;
++		} else
++#endif
++		if (has_triangles || mesh_instance->drawn) mesh_instance->queue_redraw();
++		mesh_instance->drawn = has_triangles;
++	}
++}
++
++void SpineSprite::finish_batch(SpineMesh2D *mesh_instance) {
++	if (!mesh_instance) return;
++	int nv = (int) ica_batch_vertices.size();
++	mesh_instance->vertices.resize(nv);
++	mesh_instance->uvs.resize(nv);
++	mesh_instance->colors.resize(nv);
++	if (nv > 0) {
++		memcpy(mesh_instance->vertices.ptrw(), ica_batch_vertices.data(), nv * sizeof(Vector2));
++		memcpy(mesh_instance->uvs.ptrw(), ica_batch_uvs.data(), nv * sizeof(Vector2));
++		memcpy(mesh_instance->colors.ptrw(), ica_batch_colors.data(), nv * sizeof(Color));
++	}
++	int ni = (int) ica_batch_indices.size();
++	bool indices_changed = mesh_instance->indices.size() != ni;
++	if (!indices_changed && ni > 0)
++		indices_changed = memcmp(mesh_instance->indices.ptr(), ica_batch_indices.data(), ni * sizeof(int)) != 0;
++	if (indices_changed) {
++		mesh_instance->indices.resize(ni);
++		if (ni > 0) memcpy(mesh_instance->indices.ptrw(), ica_batch_indices.data(), ni * sizeof(int));
++		mesh_instance->indices_changed = true;
++	}
+ }
+ 
+ #ifdef SPINE_GODOT_EXTENSION
+diff --git a/spine-godot/spine_godot/SpineSprite.h b/spine-godot/spine_godot/SpineSprite.h
+index 151ec47..1bee4ee 100644
+--- a/spine-godot/spine_godot/SpineSprite.h
++++ b/spine-godot/spine_godot/SpineSprite.h
+@@ -72,6 +72,10 @@ protected:
+ 	SpineRendererObject *renderer_object;
+ 
+ 	bool indices_changed;
++	bool drawn = false; // ICA: had triangles at the last redraw
++	bool ica_shown = true; // ICA: visible (set_hide_empty_meshes hides the slot meshes without triangles)
++	// ICA: the texture of the mesh command added at the last redraw (null: none), see update_in_place
++	SpineRendererObject *ica_drawn_object = nullptr;
+ 
+ #if VERSION_MAJOR > 3
+ 	RID mesh;
+@@ -121,6 +125,8 @@ public:
+ 					 const PackedColorArray &colors,
+ 					 const PackedInt32Array &indices,
+ 					 SpineRendererObject *renderer_object);
++	bool update_in_place();
++	void write_buffers(bool &attributes_changed, AABB &aabb);
+ #else
+ 	void update_mesh(const Vector<Point2> &vertices,
+ 					 const Vector<Point2> &uvs,
+@@ -172,6 +178,9 @@ protected:
+ 	Ref<Material> screen_material;
+ 	spine::SkeletonClipping *skeleton_clipper;
+ 	bool modified_bones;
++	// ICA: sort_slot_nodes only when a child was added / moved / removed or there are slot nodes
++	bool children_dirty = true;
++	bool has_slot_nodes = false;
+ 
+ 	static void _bind_methods();
+ 	void _notification(int what);
+@@ -183,6 +192,14 @@ protected:
+ 	void remove_meshes();
+ 	void sort_slot_nodes();
+ 	void update_meshes(Ref<SpineSkeleton> skeleton_ref);
++	void finish_batch(SpineMesh2D *mesh_instance);
++	static int ica_next_phase() {
++		static int phase = 0;
++		return phase++;
++	}
++	int ica_frame = ica_next_phase();  // ICA: the half-rate pose (set_half_rate_min_slots)
++	float ica_skipped_delta = 0;
++	bool ica_posed = false;
+ 	void set_modified_bones() { modified_bones = true; }
+ 	void draw();
+ 	void draw_bone(spine::Bone *bone, const Color &color);
+@@ -304,4 +321,14 @@ public:
+ #endif
+ 
+ 	static void clear_statics();
++
++	// ICA: time spent in the spine updates since the last call (usec per step, counts), for the [FrameLog] on a phone
++	static Dictionary get_profile();
++	static int64_t thread_cpu_usec();
++	static void set_profile_enabled(bool on);
++	static void set_fast_sort(bool on);
++	static void set_half_rate_min_slots(int slots);
++	static void set_update_in_place(bool on);
++	static void set_merge_additive(bool on);
++	static void set_hide_empty_meshes(bool on);
+ };
+diff --git a/spine-godot/spine_godot/register_types.cpp b/spine-godot/spine_godot/register_types.cpp
+index c3eebd6..c916dfd 100644
+--- a/spine-godot/spine_godot/register_types.cpp
++++ b/spine-godot/spine_godot/register_types.cpp
+@@ -37,6 +37,9 @@
+ #include "SpineSkeletonFileResource.h"
+ #include "SpineSkeletonDataResource.h"
+ #include "SpineSprite.h"
++#ifdef SPINE_GODOT_EXTENSION
++#include "CCParticleCore.h"
++#endif
+ #include "SpineSkeleton.h"
+ #include "SpineAnimationState.h"
+ #include "SpineAnimationTrack.h"
+@@ -129,6 +132,9 @@ void register_spine_godot_types() {
+ 	GDREGISTER_CLASS(SpineSkeletonDataResource);
+ 	GDREGISTER_CLASS(SpineAnimationMix);
+ 	GDREGISTER_CLASS(SpineSprite);
++#ifdef SPINE_GODOT_EXTENSION
++	GDREGISTER_CLASS(CCParticleCore);  // ICA
++#endif
+ 	GDREGISTER_CLASS(SpineMesh2D);
+ 	GDREGISTER_CLASS(SpineSkeleton);
+ 	GDREGISTER_CLASS(SpineAnimationState);

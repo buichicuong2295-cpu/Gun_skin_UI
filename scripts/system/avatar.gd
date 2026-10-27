@@ -15,7 +15,7 @@ const AVATAR_TYPE_SQUARE := 2
 const SQUARE_BORDER_THICKNESS := 8.0
 const BoxSizing := {"BorderBox": 1, "ContentBox": 2, "NonBorder": 3}
 
-static var _circleMask: Texture2D = null
+const CircleClipShader := preload("res://shaders/circle_clip.gdshader")
 
 var type := AVATAR_TYPE_CIRCLE
 var borderName := ""
@@ -24,7 +24,7 @@ var userID := -1
 var border: TextureRect
 var defaultAvatar: TextureRect
 var avatar: AsyncSprite
-var _clipper: TextureRect = null
+var _clipper: Control = null
 var _boxSizing: int = BoxSizing.BorderBox
 var _borderSize := Vector2.ZERO
 var _holder: Control = null
@@ -55,13 +55,11 @@ func _init_ui() -> void:
 		shift = Vector2(padding["left"] - padding["right"], padding["top"] - padding["bottom"]) * 0.5
 	else:
 		inner = defTex.get_size() if defTex else _borderSize
-	# picture holder: circle -> clipped by a round mask (cc.ClippingNode + drawSolidCircle)
+	# picture holder: circle -> each picture clipped round by circle_clip.gdshader (cc.ClippingNode + drawSolidCircle;
+	# not clip_children: a canvas group copies the back buffer every frame on GLES3)
 	var holder: Control
 	if type == AVATAR_TYPE_CIRCLE:
-		_clipper = TextureRect.new()
-		_clipper.texture = _getCircleMask()
-		_clipper.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		_clipper.clip_children = CanvasItem.CLIP_CHILDREN_ONLY
+		_clipper = Control.new()
 		_clipper.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_clipper.size = inner
 		_clipper.position = -inner * 0.5
@@ -82,6 +80,7 @@ func _init_ui() -> void:
 	_defaultBg.size = inner
 	_defaultBg.visible = false
 	holder.add_child(_defaultBg)
+	_clipCircle(_defaultBg)
 	defaultAvatar = TextureRect.new()
 	defaultAvatar.texture = defTex
 	defaultAvatar.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -89,9 +88,11 @@ func _init_ui() -> void:
 	defaultAvatar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	defaultAvatar.size = inner
 	holder.add_child(defaultAvatar)
+	_clipCircle(defaultAvatar)
 	avatar = AsyncSprite.create(inner, onFinishLoad)
 	avatar.visible = false
 	holder.add_child(avatar)
+	_clipCircle(avatar)
 	add_child(border)  # border above the picture
 	border.position = -_borderSize * 0.5
 	_initSpineAvatar()
@@ -149,22 +150,15 @@ func _image(frame: String) -> TextureRect:
 	return img
 
 
-static func _getCircleMask() -> Texture2D:
-	if _circleMask == null:
-		var g := Gradient.new()
-		g.set_color(0, Color.WHITE)
-		g.set_color(1, Color(1, 1, 1, 0))
-		g.set_offset(0, 0.985)
-		g.set_offset(1, 1.0)
-		var t := GradientTexture2D.new()
-		t.gradient = g
-		t.fill = GradientTexture2D.FILL_RADIAL
-		t.fill_from = Vector2(0.5, 0.5)
-		t.fill_to = Vector2(1.0, 0.5)
-		t.width = 256
-		t.height = 256
-		_circleMask = t
-	return _circleMask
+## a picture in the circle holder (positioned in it, not scaled): the holder's inscribed ellipse in its local space
+func _clipCircle(item: Control) -> void:
+	if _clipper == null:
+		return
+	var m := ShaderMaterial.new()
+	m.shader = CircleClipShader
+	m.set_shader_parameter(&"center", _clipper.size * 0.5 - item.position)
+	m.set_shader_parameter(&"radius", _clipper.size * 0.5)
+	item.material = m
 
 
 func updateAvatar(p_url: String) -> void:
@@ -212,6 +206,7 @@ func _setRecordAvatar(avatarId: int) -> void:
 	_objectAvatar.size = tex.get_size() * s
 	_objectAvatar.position = (_holder.size - _objectAvatar.size) * 0.5
 	_holder.add_child(_objectAvatar)
+	_clipCircle(_objectAvatar)
 
 
 func getUrl() -> String:

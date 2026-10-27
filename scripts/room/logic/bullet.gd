@@ -423,16 +423,7 @@ func createTrail() -> void:
 	elif typeTrail == ItemConstants.ITEM_ID.EVENT_SUN:
 		if not trailList.is_empty():
 			return
-		var sun := CCParticleSystem.createSun()
-		sun.name = "particle"
-		sun.life = 0.2
-		sun.lifeVar = 0.15
-		sun.startColor = Color(255, 180, 0, 100)
-		sun.endColor = Color(180, 180, 180, 15)
-		sun.speed = 20
-		sun.speedVar = 5
-		sun.startSize = SIZE_TRAIL_BY_BULLETS[gunId] if gunId >= 0 and gunId < SIZE_TRAIL_BY_BULLETS.size() else 100.0
-		sun.scale = Vector2.ONE * scale_
+		var sun := _createSunTrail(SIZE_TRAIL_BY_BULLETS[gunId] if gunId >= 0 and gunId < SIZE_TRAIL_BY_BULLETS.size() else 100.0, scale_)
 		trailParent.add_child(sun)
 		sun.position = toView.call(Vector2(posX - 10, posY))
 		trailList.append(sun)
@@ -463,6 +454,38 @@ func createTrail() -> void:
 
 func _byGun(table: Array, d: float) -> float:
 	return table[gunId] if gunId >= 0 and gunId < table.size() else d
+
+
+## the EVENT_SUN trail: Bullet.js's cc.ParticleSun (createSun: 350 particles a second, speed 20 +- 5 all around, size
+## +- 10) with life 0.2 +- 0.15, (255, 180, 0, 100) -> (180, 180, 180, 15), additive, left behind in the world
+## (positionType FREE). On CPUParticles2D: its C++ step, not CCParticleSystem's GDScript one (~11 us a particle a
+## frame on a Galaxy A10: 10..12 sun bullets were 500..600 particles, 5..9 ms a frame).
+## `s`: the map element scale (the Cocos node scale; world particles do not take the node's, so size and speed carry it)
+static func _createSunTrail(size: float, s: float) -> CPUParticles2D:
+	const LIFE_MAX := 0.35  # 0.2 + 0.15; lifetime_randomness takes it down to 0.05
+	var p := CPUParticles2D.new()
+	p.name = "particle"
+	p.texture = load(Res.bullet_trail_fire_png)
+	p.local_coords = false
+	p.lifetime = LIFE_MAX
+	p.lifetime_randomness = 0.3 / LIFE_MAX
+	p.amount = int(350 * LIFE_MAX)  # the rate: amount / lifetime
+	p.direction = Vector2.RIGHT
+	p.spread = 180.0
+	p.gravity = Vector2.ZERO
+	p.initial_velocity_min = 15.0 * s
+	p.initial_velocity_max = 25.0 * s
+	var w := p.texture.get_width() if p.texture else 32
+	p.scale_amount_min = maxf(size - 10.0, 0.0) / w * s
+	p.scale_amount_max = (size + 10.0) / w * s
+	var ramp := Gradient.new()
+	ramp.set_color(0, Color8(255, 180, 0, 100))
+	ramp.set_color(1, Color8(180, 180, 180, 15))
+	p.color_ramp = ramp
+	var m := CanvasItemMaterial.new()
+	m.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	p.material = m
+	return p
 
 
 ## Bullet.setPos part: the trail head follows the bullet (frame trails turn with the movement)
@@ -526,6 +549,9 @@ func powerUp(p_superModeId: int) -> void:
 		glow = Sprite2D.new()
 		glow.name = "imagePowerup"
 		glow.show_behind_parent = true
+		# z -1 (bulletLayer z 3 -> 2, still over the fish on target): every glow is drawn before every bullet, one
+		# draw call for all of them; behind its own bullet only, a glow then a bullet per bullet was 2 draw calls each
+		glow.z_index = -1
 		imageBullet.add_child(glow)
 	glow.visible = true
 	var pos: Vector2 = SUPER_MODE_POS[clampi(gunId - 7, 0, SUPER_MODE_POS.size() - 1)][1 if superModeId == 2 else 0]

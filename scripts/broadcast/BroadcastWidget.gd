@@ -105,6 +105,15 @@ func showBroadcast(data: BroadcastData, onDone: Callable = Callable()) -> void:
 	_moveTween.tween_callback(_onBroadcastDone)
 
 
+## BroadcastLayer._prewarm: text laid out and drawn inside the bar, all but invisible (alpha 1/255, an alpha 0 item is
+## not drawn), until hideBroadcast
+func prewarmText(text: String) -> void:
+	_txtBroadcast.setString(text)
+	_txtBroadcast.position.x = 0.0
+	modulate.a = 1.0 / 255.0
+	visible = true
+
+
 ## the real width of the running message
 func getMessageWidth() -> float:
 	return _txtBroadcast.getRealContentSize().x

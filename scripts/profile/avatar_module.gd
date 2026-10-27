@@ -18,6 +18,11 @@ static var _instance: AvatarModule = null
 
 var _avatars: Array = []  # Option
 var _avatarsReq := {}
+# the parsed AVATAR_LIST_KEY pool and the string it came from: the jelly boss picks a random url every 0.5 s and
+# parsing the 200 entries each time cost ~0.45 ms on PC
+var _listSrc := ""
+var _list: Array = []
+var _urls: Array = []
 
 
 static func getInstance() -> AvatarModule:
@@ -81,18 +86,29 @@ func cacheAvatarUrl(userId: int, url: String) -> void:
 	UserData.setStringFromKey(AVATAR_LIST_KEY, JSON.stringify(list))
 
 
+## a copy: the callers filter it
 func _readList() -> Array:
-	var v = JSON.parse_string(UserData.getStringFromKey(AVATAR_LIST_KEY, "[]"))
-	return v if v is Array else []
+	_parseList()
+	return _list.duplicate()
+
+
+func _parseList() -> void:
+	var src := UserData.getStringFromKey(AVATAR_LIST_KEY, "[]")
+	if src == _listSrc:
+		return
+	_listSrc = src
+	var v = JSON.parse_string(src)
+	_list = v if v is Array else []
+	_urls = []
+	for it in _list:
+		var u = it.get("url") if it is Dictionary else it
+		if u is String and u != "":
+			_urls.append(u)
 
 
 func getListStorageAvatar() -> Array:
-	var res := []
-	for it in _readList():
-		var u = it.get("url") if it is Dictionary else it
-		if u is String and u != "":
-			res.append(u)
-	return res
+	_parseList()
+	return _urls.duplicate()
 
 
 func getRandomAvatarFromStorage() -> String:

@@ -156,15 +156,33 @@ static func _lineIntersect(a: Vector2, b: Vector2, c: Vector2, d: Vector2) -> Ar
 	return [true, t]
 
 
+## one triangle array for the whole streak (as the Cocos GL_TRIANGLE_STRIP): a draw_polygon per segment was a
+## polygon (its own GL buffers) per segment per frame
 func _draw() -> void:
 	if texture == null or _nuPoints < 2:
 		return
-	var texDelta := 1.0 / _nuPoints
-	for i in _nuPoints - 1:
-		var a0 := color
-		a0.a = clampf(_pointState[i], 0, 1) * color.a
-		var a1 := color
-		a1.a = clampf(_pointState[i + 1], 0, 1) * color.a
-		var pts := PackedVector2Array([_vertices[i * 2], _vertices[i * 2 + 1], _vertices[i * 2 + 3], _vertices[i * 2 + 2]])
-		var uvs := PackedVector2Array([Vector2(0, texDelta * i), Vector2(1, texDelta * i), Vector2(1, texDelta * (i + 1)), Vector2(0, texDelta * (i + 1))])
-		draw_polygon(pts, PackedColorArray([a0, a0, a1, a1]), uvs, texture)
+	var n := _nuPoints
+	var texDelta := 1.0 / n
+	var pts := PackedVector2Array()
+	var cols := PackedColorArray()
+	var uvs := PackedVector2Array()
+	pts.resize(n * 2)
+	cols.resize(n * 2)
+	uvs.resize(n * 2)
+	for i in n:
+		var c := color
+		c.a = clampf(_pointState[i], 0, 1) * color.a
+		pts[i * 2] = _vertices[i * 2]
+		pts[i * 2 + 1] = _vertices[i * 2 + 1]
+		cols[i * 2] = c
+		cols[i * 2 + 1] = c
+		uvs[i * 2] = Vector2(0, texDelta * i)
+		uvs[i * 2 + 1] = Vector2(1, texDelta * i)
+	var idx := PackedInt32Array()
+	idx.resize((n * 2 - 2) * 3)
+	for k in n * 2 - 2:  # strip triangle k = (k, k + 1, k + 2)
+		idx[k * 3] = k
+		idx[k * 3 + 1] = k + 1
+		idx[k * 3 + 2] = k + 2
+	RenderingServer.canvas_item_add_triangle_array(get_canvas_item(), idx, pts, cols, uvs, PackedInt32Array(),
+		PackedFloat32Array(), texture.get_rid())

@@ -117,7 +117,9 @@ func _process(_delta: float) -> void:
 	while n < q.size():
 		var item: Array = q[n]
 		n += 1
+		var t := Time.get_ticks_usec()
 		_dispatch(item[0], item[1])
+		DebugOverlay.addPacket(item[0], t)  # the [FrameLog] packet times
 		if Time.get_ticks_usec() - start > DISPATCH_BUDGET_USEC:
 			break
 	q = q.slice(n)

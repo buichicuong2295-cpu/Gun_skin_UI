@@ -1149,6 +1149,12 @@ func removeAllCountDown() -> void:
 
 ## updateSkillTimer: skills count down every frame, finished ones are removed
 func _process(dt: float) -> void:
+	var t0 := Time.get_ticks_usec()
+	_processSkills(dt)
+	DebugOverlay.addPart(&"seatProc", t0)
+
+
+func _processSkills(dt: float) -> void:
 	for s in _mapSkills.values():  # values() is already a copy (deleteSkill erases from the map)
 		if s:
 			s.updateTime(dt)

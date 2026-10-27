@@ -297,6 +297,21 @@ func getSkinHasSecretIds() -> Array:
 	return _skinHasSecretIds
 
 
+## getItemsBuffWithAttributeType, worked out again at most every BUFF_CACHE_MSEC: the shoot animation of every seat
+## asks it on every shot (the whole inventory walked: ~0.5 ms a shot on a Galaxy A10 with a full bag)
+const BUFF_CACHE_MSEC := 1000
+var _buffCache: Dictionary = {}  # attribute type -> [value, msec]
+
+
+func getItemsBuffWithAttributeTypeCached(type: int) -> float:
+	var now := Time.get_ticks_msec()
+	var e: Array = _buffCache.get(type, [])
+	if e.is_empty() or now - int(e[1]) > BUFF_CACHE_MSEC:
+		e = [getItemsBuffWithAttributeType(type), now]
+		_buffCache[type] = e
+	return e[0]
+
+
 func getItemsBuffWithAttributeType(type: int) -> float:
 	var value := 0.0
 	for itemId in _inventoryItems:

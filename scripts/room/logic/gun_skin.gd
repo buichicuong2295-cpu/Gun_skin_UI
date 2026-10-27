@@ -141,7 +141,7 @@ func playAnimIdle() -> void:
 func playAnimShoot() -> void:
 	if _spine == null:
 		return
-	var bonus := ItemsManager.getInstance().getItemsBuffWithAttributeType(ItemConstants.ATTRIBUTE_TYPE.BONUS_ATTACKS_SPEED) / 100.0
+	var bonus := ItemsManager.getInstance().getItemsBuffWithAttributeTypeCached(ItemConstants.ATTRIBUTE_TYPE.BONUS_ATTACKS_SPEED) / 100.0
 	var pegasus := SkillInfo.getPegasusInfo(_userId)
 	if pegasus and _userId == LobbyModule.getInstance().getMyUserInfo().get("userId", -2):
 		bonus += pegasus.bonusAttackSpeed * 0.01

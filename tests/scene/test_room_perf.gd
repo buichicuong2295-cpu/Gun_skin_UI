@@ -15,6 +15,12 @@
 ##      PERF_OUTLINE=1 (every fish has the buffed outline, Fish.setIsBuffedEnabled),
 ##      PERF_NO_CULL=1 (Fish.cullOffscreen off: the offscreen spines update too),
 ##      PERF_FULL_RATE=1 (Fish.halfRateSmallSpines off: the small fish spines pose every frame),
+##      PERF_PARTS=1 (the DebugOverlay stats on: its [FrameLog] lines with the parts of the frame and of a shot),
+##      PERF_BATCHES=1 (at frame SHOT_FRAME: the visible canvas items in draw order, the texture / material changes
+##      between neighbours (each one a new batch, a draw call in the Compatibility renderer) and the most frequent ones),
+##      PERF_GROUPS=1 (at frame SHOT_FRAME: the draw calls of the frame with each visible canvas branch of the room,
+##      three levels down from PERF_GROUPS_ROOT (a path from the room, default the room), hidden in turn: what each part of the screen costs in draw calls),
+##      PERF_DUMP_PROCESS=1 (lists the nodes that process each frame, by script / class, at frame SHOT_FRAME),
 ##      PERF_SPLIT=1 (also the time of RoomScene._process alone: the room runs at process_priority -1, a stamp after it).
 ## Run: godot --fixed-fps 60 --path . res://tests/runner.tscn -- res://tests/scene/test_room_perf.gd [shot_dir]
 extends Node
@@ -58,6 +64,8 @@ func run() -> int:
 	var seed := int(OS.get_environment("PERF_SEED")) if OS.get_environment("PERF_SEED").is_valid_int() else 1
 	var hideSpine := OS.get_environment("PERF_HIDE_SPINE") == "1"
 	_freezeSpine = OS.get_environment("PERF_FREEZE_SPINE") == "1"
+	if OS.get_environment("PERF_PARTS") == "1":
+		DebugOverlay.setDisplayStats(true, false)
 	var shotName := OS.get_environment("PERF_SHOT") if OS.get_environment("PERF_SHOT") != "" else "perf_room.png"
 	_rng.seed = seed
 	Fish.cullOffscreen = OS.get_environment("PERF_NO_CULL") != "1"
@@ -130,6 +138,12 @@ func run() -> int:
 			culledWrong += r[1]
 			last = Time.get_ticks_usec()
 			continue
+		if f == SHOT_FRAME and OS.get_environment("PERF_DUMP_PROCESS") == "1":
+			_dumpProcessing()
+		if f == SHOT_FRAME and OS.get_environment("PERF_BATCHES") == "1":
+			_dumpBatches()
+		if f == SHOT_FRAME and OS.get_environment("PERF_GROUPS") == "1":
+			await _dumpGroups()
 		if f == SHOT_FRAME and shots != "":
 			await RenderingServer.frame_post_draw
 			get_viewport().get_texture().get_image().save_png(shots.path_join(shotName))
@@ -238,6 +252,163 @@ func _spawn(type: int, along: float) -> void:
 	_room.addFishToWave({"hordeId": _horde, "fishId": type, "orbitId": orbitId,
 		"appearSecond": now - n / FishMover.LOOP_PER_SECOND * along,
 		"transform": {"transformType": 0, "angle": 0.0, "translate": Vector2.ZERO, "center": 0, "params": []}})
+
+
+func _dumpGroups() -> void:
+	var dc := func() -> int:
+		await RenderingServer.frame_post_draw
+		await RenderingServer.frame_post_draw
+		return RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME)
+	_room.process_mode = Node.PROCESS_MODE_DISABLED  # a still table: the same frame each time
+	var base: int = await dc.call()
+	print("groups: base %d draw calls" % base)
+	var rows: Array = []
+	var branches: Array[CanvasItem] = []
+	var root: Node = _room.get_node_or_null(OS.get_environment("PERF_GROUPS_ROOT")) if OS.get_environment("PERF_GROUPS_ROOT") != "" else _room
+	var stack: Array = [[root, 0]]
+	while not stack.is_empty():
+		var e: Array = stack.pop_back()
+		for c in (e[0] as Node).get_children():
+			if c is CanvasItem and (c as CanvasItem).visible:
+				branches.append(c)
+				if e[1] < 2:
+					stack.append([c, e[1] + 1])
+	for b in branches:
+		var before: int = await dc.call()
+		b.visible = false
+		var n: int = await dc.call()
+		b.visible = true
+		rows.append([before - n, "%s (%s)" % [_room.get_path_to(b), b.get_class()]])
+	_room.process_mode = Node.PROCESS_MODE_INHERIT
+	rows.sort_custom(func(x, y): return x[0] > y[0])
+	for r in rows.slice(0, 30):
+		print("  group %4d  %s" % r)
+
+
+## the draw order of the root canvas, roughly as the renderer walks it: canvas layers by layer, then by z (absolute),
+## then tree order (a parent before its children, show_behind_parent children before it). Each item: its batch key
+## (texture + material); a change of key between neighbours starts a new batch
+func _dumpBatches() -> void:
+	var items: Array = []  # [layer, z, seq, key, label]
+	var seq := [0]
+	_collectItems(get_tree().root, 0, 0, items, seq)
+	items.sort_custom(func(a, b):
+		if a[0] != b[0]:
+			return a[0] < b[0]
+		if a[1] != b[1]:
+			return a[1] < b[1]
+		return a[2] < b[2])
+	var changes := {}
+	var batches := 0
+	var last := ""
+	var lastLabel := ""
+	for it in items:
+		if it[3] == "":
+			continue  # draws nothing (a plain Control / Node2D)
+		if it[3] != last:
+			batches += 1
+			var k := "%s -> %s" % [lastLabel, it[4]]
+			changes[k] = changes.get(k, 0) + 1
+		last = it[3]
+		lastLabel = it[4]
+	print("batches: %d over %d items (renderer draw calls %d)" % [batches, items.size(),
+		RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME)])
+	var keys := changes.keys()
+	keys.sort_custom(func(x, y): return changes[x] > changes[y])
+	for k in keys.slice(0, 40):
+		print("  change %4d  %s" % [changes[k], k])
+
+
+func _collectItems(n: Node, layer: int, z: int, items: Array, seq: Array) -> void:
+	if n is CanvasLayer:
+		if not (n as CanvasLayer).visible:
+			return
+		layer = (n as CanvasLayer).layer
+		z = 0
+	var ci := n as CanvasItem
+	if ci:
+		if not ci.visible:
+			return
+		z = ci.z_index + (z if ci.z_as_relative else 0)
+		seq[0] += 1
+		items.append([layer, z, seq[0], _batchKey(ci), _itemLabel(ci)])
+	for c in n.get_children():
+		_collectItems(c, layer, z, items, seq)
+
+
+## what the item draws with: its texture (an AtlasTexture's atlas) or font, and its material
+func _batchKey(ci: CanvasItem) -> String:
+	var tex: Texture2D = null
+	if ci is Sprite2D:
+		tex = (ci as Sprite2D).texture
+	elif ci is TextureRect:
+		tex = (ci as TextureRect).texture
+	elif ci is NinePatchRect:
+		tex = (ci as NinePatchRect).texture
+	elif ci is TextureButton:
+		tex = (ci as TextureButton).texture_normal
+	elif ci is TextureProgressBar:
+		tex = (ci as TextureProgressBar).texture_progress
+	elif ci is Label:
+		var f := (ci as Label).get_theme_font(&"font")
+		return "font:%d:%s" % [f.get_instance_id() if f else 0, _matKey(ci)]
+	elif ci.get_class() == "SpineMesh2D":
+		return "spine:%s:%s" % [str(ci.get_parent().get_meta(&"atlas", ci.get_parent().name)), _matKey(ci)]
+	elif ci is CCParticleSystem:
+		tex = (ci as CCParticleSystem).texture
+	if tex == null:
+		return ""
+	while tex is AtlasTexture and (tex as AtlasTexture).atlas:
+		tex = (tex as AtlasTexture).atlas
+	return "tex:%s:%s" % [tex.resource_path if tex.resource_path != "" else str(tex.get_instance_id()), _matKey(ci)]
+
+
+func _matKey(ci: CanvasItem) -> String:
+	var m: Material = ci.material
+	var p := ci
+	while m == null and p and p.use_parent_material:
+		p = p.get_parent() as CanvasItem
+		m = p.material if p else null
+	return str(m.get_instance_id()) if m else ""
+
+
+## a short name for the report: script or class, and the texture file
+func _itemLabel(ci: CanvasItem) -> String:
+	var sc: Script = ci.get_script()
+	var who: String = sc.resource_path.get_file().get_basename() if sc else ci.get_class()
+	var parent := ci.get_parent()
+	var ps: Script = parent.get_script() if parent else null
+	if ps:
+		who = "%s/%s" % [ps.resource_path.get_file().get_basename(), who]
+	var key := _batchKey(ci)
+	if key.begins_with("tex:"):
+		who += "[" + key.split(":")[1].get_file() + "]"
+	elif key.begins_with("spine:"):
+		who += "[" + key.split(":")[1].get_file() + "]"
+	elif key.begins_with("font:"):
+		who += "[font]"
+	if ci.material or ci.use_parent_material:
+		who += "{mat}"
+	return who
+
+
+## the nodes with _process / internal process on, counted by script (or class) and by the room / not
+func _dumpProcessing() -> void:
+	var counts := {}
+	var stack: Array[Node] = [get_tree().root]
+	while not stack.is_empty():
+		var n: Node = stack.pop_back()
+		stack.append_array(n.get_children())
+		if not n.can_process() or not (n.is_processing() or n.is_processing_internal()):
+			continue
+		var sc: Script = n.get_script()
+		var key := "%s%s%s" % [sc.resource_path.get_file() if sc else n.get_class(),
+			" proc" if n.is_processing() else "", " internal" if n.is_processing_internal() else ""]
+		counts[key] = counts.get(key, 0) + 1
+	var keys := counts.keys()
+	keys.sort_custom(func(x, y): return counts[x] > counts[y])
+	for k in keys:
+		print("  processing %4d  %s" % [counts[k], k])
 
 
 func _avg(a: PackedFloat64Array) -> float:

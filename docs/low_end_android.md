@@ -43,8 +43,8 @@
    draw call → cá spine 7–8 draw call (room PC: 553 draw call, ẩn spine còn 92). Đã sửa spine-godot
    (`tools/spine/spine_godot_4.2_batch_slots.patch`, nhánh low-ram-android): gộp các slot liền nhau cùng texture + material
    vào mesh của slot đầu (màu theo từng đỉnh), mesh chỉ vẽ lại khi có / vừa mất tam giác, 4 signal mỗi frame chỉ phát khi
-   có người nghe. A10 room đông cá: 450–600 → 175–195 draw call, 37–44 → 22–23 ms. **Mới có trong `bin/android/*.arm32.so`**:
-   arm64 / iOS / Windows vẫn là bản spine chính thức (build arm64 như arm32 với `arch=arm64`; iOS / Windows cần Mac / MSVC).
+   có người nghe. A10 room đông cá: 450–600 → 175–195 draw call, 37–44 → 22–23 ms. Có trong `bin/android/*.{arm32,arm64}.so`
+   (2026-10-27); iOS / Windows vẫn là bản spine chính thức (cần Mac / MSVC).
 4. **Giảm script trong room** (7–8.7 ms / frame trên PC, hơn nửa là tween + xử lý trễ: 68 tween, 60 `Fish._process`): bớt
    tween / timer riêng từng con cá, gom di chuyển cá vào một vòng lặp quản lý; giữ `Fish.cullOffscreen` và
    `halfRateSmallSpines`, cân nhắc nửa tần suất cho cá vừa ở máy yếu.
@@ -70,135 +70,128 @@
     Engine: image zunner trên CI (Godot 4.6.2 ZPS) chưa có `libgodot_android.so` armeabi-v7a → APK từ CI vẫn crash trên
     máy 32-bit (UnsatisfiedLinkError) tới khi image có engine 32-bit; export bằng template chính thức 4.7.2 thì chạy.
 
-## Trạng thái trên Galaxy A10 và việc chưa thử (2026-10-27, nhánh low-ram-android, chưa commit)
+## Trạng thái trên Galaxy A10 (2026-10-27, đã merge vào main)
 
-Đo bằng bản release trên A10, room Long Cung server live 4 người bắn (bản debug chậm hơn nhiều, đừng đo bằng bản debug).
-Đầu ngày 2026-10-26: room đông 23–30 ms, lúc nặng 40–60 ms. Sau các việc dưới: room đông chủ yếu **17–22 ms**
-(45–58 fps), lúc nặng nhất (~1500 node, ~40 spine, 700 hạt particle) ~25 ms. Chưa giữ được 60 fps (16.7 ms).
+Máy đo: Samsung Galaxy A10 (SM-A105G, Exynos 7884, Mali-G71 MP2, 1.7 GB RAM, Android 9 chỉ chạy app 32-bit). Đo bằng
+bản **release** (bản debug chậm hơn nhiều), room server live, người chơi tự bắn. Khoảng 10% máy Android đang cài game là
+32-bit (Play Console, 2026-10-27: 58 nghìn trên ~584 nghìn).
 
-### Đo trên máy: `[FrameLog]`
+### Tóm tắt
 
-Bật bảng FPS (cheat menu → FPS, hoặc F3 / chạm 3 ngón ở bản không phải live), đọc `adb logcat | grep FrameLog`.
-Mỗi 2 giây (`scripts/core/debug_overlay.gd`):
-- dòng 1: frame avg / max ms, số frame > 33 / 50 ms, draw call, object, node;
-- dòng 2: `nodes` (process của mọi node, đo bằng hai node mốc process_priority thấp nhất / cao nhất), `after`
-  (tween, timer, lệnh deferred, gồm vẽ mesh spine), `draw` (render trên main thread, từ `frame_pre_draw` tới
-  `frame_post_draw`), `wait` (chờ swap / vsync / GPU), số tween; các phần `DebugOverlay.addPart` (RoomScene:
-  `fishClockHit`, `fishView`, `bulletMove`, `autoFire`...; `fishProc`, `seatProc`, `particleProc` / `particleDraw` /
-  `particles`; một phát bắn: `gb*` trong `genBullet`, `ofGold` / `ofExp` trong `onOpenFire`); `net`: thời gian xử lý
-  gói tin theo id (ms mỗi frame / số gói);
-- dòng `spine` (chỉ spine arm32 đã vá): ms mỗi frame của `anim_update`, `apply`, `world`, `sort`, `meshes`, `draw`
-  (`SpineSprite.get_profile()`, gọi bằng `ClassDB.class_call_static` nên spine chính thức trên PC không lỗi);
-- dòng `census` (khi frame trung bình > 18 ms, tối đa 10 s một lần): node đang process theo script / class, canvas
-  item đang hiện theo loại.
-
-Trên PC: `tests/scene/test_room_perf.gd` với `PERF_PARTS=1` (in các dòng trên), `PERF_DUMP_PROCESS=1`,
-`PERF_BATCHES=1`, `PERF_GROUPS=1` (+ `PERF_GROUPS_ROOT=`: draw call của từng nhánh UI, room dừng lúc đo).
-PC nhanh hơn A10 ~10–15 lần nhưng tỉ lệ giữa các phần giống nhau, nên thử trên PC trước rồi mới đưa lên máy.
-
-### Đã làm và hiệu quả (A10)
-
-| Việc | File | Hiệu quả |
+| | Trước (2026-10-25) | Sau (2026-10-27) |
 |---|---|---|
-| `Fish._process` chỉ bật cho cá có việc mỗi frame (spine nửa tần suất, frame anim, hiệu ứng rồng / lễ hội) | `scripts/room/logic/fish.gd` (`_refreshProcess`) | `fishProc` 1.3–2.7 → 0.05–0.25 ms |
-| Va chạm đạn–cá: loại sớm cặp ở xa ngay trong vòng lặp | `RoomScene.checkCollision` | nhỏ, chưa đo riêng |
-| Spine: bỏ `sort_slot_nodes` khi không có SpineSlotNode và con không đổi | `SpineSprite.cpp` | 0.6–0.76 → 0.01–0.03 ms |
-| Spine: gom dữ liệu mesh vào vector C++, chép một lần mỗi mesh (trước: ~8 lượt gọi engine mỗi slot) | `SpineSprite.cpp` (`finish_batch`) | ~8 → ~5 µs mỗi slot (~40%) |
-| Particle Cocos: mỗi thuộc tính một `Packed*Array` (trước: Dictionary mỗi hạt), vẽ bằng một `MultiMesh` | `scripts/common/cc_particle_system.gd` | ~18 → ~7 µs mỗi hạt; vẽ 0.5–1.2 → ~0 ms; 175 hạt 4.4 → 1.4 ms |
-| Cache 1 s cho buff tốc độ bắn (`playAnimShoot` duyệt cả túi đồ mỗi phát bắn của mỗi ghế) | `ItemsManager.getItemsBuffWithAttributeTypeCached`, `gun_skin.gd` | hiệu ứng súng ~0.9 → ~0.17 ms mỗi phát; `INGAME_OPEN_FIRE` ~1.8 → ~1.2 ms mỗi gói |
+| Mở game | bị tắt app ở màn login (PSS 935 MB) | chạy, PSS ~470 MB |
+| Draw call room đông | 450–600 | ~200 |
+| Room đông (Long Cung, 4 người bắn) | 37–44 ms (23–27 fps) | 17–22 ms (45–58 fps) |
+| Room nặng (~30 spine, ~1500 node) | 40–60 ms | 22–28 ms (36–45 fps) |
+| Đạn mặt trời / nổ thưởng lớn (700–970 hạt particle) | +5–7 ms mỗi frame | +0.5–0.7 ms |
+| Boss sứa xuất hiện | khựng 146 ms, nodes 22–24 ms | khựng 40 ms, nodes 13–17 ms |
 
-| Boss sứa (Megalot): icon vàng của bộ đếm load lại từ đĩa mỗi frame → cache texture trong `ResMgr`; danh sách avatar parse JSON mỗi lần chọn → parse khi đổi; ảnh avatar trong cache đĩa giải mã trên worker thread; tải trước CCS / spine Megalot | `res_mgr.gd`, `avatar_module.gd`, `async_sprite.gd`, `resource_manager.gd` | nodes 22–24 → 13–17 ms lúc sứa; khựng lúc sứa xuất hiện 146 → 40 ms (`tests/scene/test_megalot_perf.gd`) |
-| Particle Cocos: phần tính hạt trong C++ (`CCParticleCore` trong bản vá spine), GDScript chỉ còn bộ phát; không có class này (spine chính thức) thì chạy vòng lặp GDScript cũ | `cc_particle_system.gd`, `CCParticleCore.cpp` | 969 hạt 6.8 → ~0.7 ms (đạn mặt trời trúng cá 200 hạt, nổ thưởng lớn 809 hạt) |
-| Vệt đạn mặt trời: `CPUParticles2D` của Godot thay cho particle Cocos | `bullet.gd` (`_createSunTrail`) | PC 12 vệt 0.51 → 0.03 ms |
-| Vệt cầu vồng (`CCMotionStreak`): cả dải một lần vẽ (`canvas_item_add_triangle_array`) thay vì mỗi đoạn một polygon | `cc_motion_streak.gd` | ít draw call, hết lỗi "triangulation failed" mất đoạn |
-| Spine: mesh không đổi số đỉnh / texture thì cập nhật buffer tại chỗ, không `queue_redraw` + `canvas_item_clear` + `add_mesh` mỗi frame; SpineSprite không tự redraw (chỉ editor / debug) | `SpineSprite.cpp` (`update_in_place`) | A/B cùng lượt chơi: `after` 3.3 → 1.7 ms, frame −0.3 ms |
-| Spine: slot thường và slot cộng sáng (material mặc định) vẽ chung một shader premultiplied alpha (vertex cộng sáng có u + 2) → không tách run ở mỗi lần đổi blend | `SpineSprite.cpp` (`ICA_MERGED_SHADER`), test `tests/scene/test_spine_merged_blend.gd` | A/B: draw call spine 63 → 31, cả frame 228 → 198, frame −0.8 ms |
-| Vầng sáng đạn super mode `z_index -1`: mọi vầng sáng vẽ trước mọi viên đạn (trước: xen kẽ, 2 draw call mỗi viên). Khác Cocos khi hai viên đè nhau: vầng sáng viên sau không còn phủ viên trước | `bullet.gd` (`powerUp`) | chưa đo trên máy |
+Chưa giữ được 60 fps (cần cả frame < 16.7 ms). Mục tiêu thực tế cho A10: 45–50 fps ổn định (20–22 ms).
 
-Spine vá có trong `bin/android/libspine_godot.android.template_release.{arm32,arm64}.so`, build từ spine-runtimes 4.2.120
-(`e7dc143`) + `tools/spine/spine_godot_4.2_batch_slots.patch` (+ `godot_cpp_4.5_arm32_alignas.patch` cho arm32) bằng
-NDK 28.1 (`python -m SCons platform=android arch=arm32|arm64 target=template_release`). Bản debug Android, iOS, Windows
-vẫn là spine chính thức: không có `CCParticleCore` / `get_profile`, game tự chạy đường GDScript.
+### Đã làm và hiệu quả
 
-Đo draw call trên máy: dòng `[FrameLog] batches` (cùng lúc với `census`) đi theo thứ tự vẽ (canvas layer, z, cây), in
-các khoá (texture / font / mesh spine / material / vùng cắt) mở nhiều run nhất; ước tính khớp draw call thật ±5%.
-Room ~250 draw call: spine ~95 (trước khi gộp blend), chữ font mặc định 22–30, `super_mode` 12–20 + `gun-n-bullet`
-10–17 (vầng sáng / đạn xen kẽ), bảng freemode trong `PanelContainer` cắt 21 (7 ô × khung / icon / chữ), đuôi cáo
-`fox-1` 11–16 (2 đuôi trên mỗi viên đạn).
+| Việc | File | Hiệu quả (A10) |
+|---|---|---|
+| Texture VRAM compressed (ASTC 4x4 Android, BPTC PC), 822 ảnh | `*.png.import` | texture lobby 938 → 242 MB; A10 hết bị tắt app |
+| APK có `armeabi-v7a` + `arm64-v8a`; spine arm32 tự build, vá căn lề godot-cpp (SIGBUS) | `export_presets.cfg`, `bin/android/*.arm32.so` | cài và chạy được trên máy 32-bit |
+| Spine: gộp các slot liền nhau cùng texture + material vào một mesh; 4 signal mỗi frame chỉ phát khi có người nghe | `SpineSprite.cpp` | room 450–600 → 175–195 draw call, 37–44 → 22–23 ms |
+| Spine: bỏ `sort_slot_nodes` khi không cần; gom mesh vào vector C++, chép một lần mỗi mesh | `SpineSprite.cpp` | sort 0.6–0.76 → 0.01 ms; ~8 → ~5 µs mỗi slot |
+| Spine: mesh không đổi số đỉnh / texture thì cập nhật buffer tại chỗ (không `queue_redraw` + clear + `add_mesh` mỗi frame) | `SpineSprite.cpp` (`update_in_place`) | A/B: `after` 3.3 → 1.7 ms, frame −0.3 ms |
+| Spine: slot thường và slot cộng sáng (material mặc định) chung một shader premultiplied alpha (vertex cộng sáng có u + 2) | `SpineSprite.cpp` (`ICA_MERGED_SHADER`), `tests/scene/test_spine_merged_blend.gd` | A/B: draw call spine 63 → 31, cả frame 228 → 198, frame −0.8 ms |
+| Particle Cocos: thuộc tính theo `Packed*Array`, vẽ bằng một `MultiMesh`; phần tính hạt trong C++ (`CCParticleCore`) | `cc_particle_system.gd`, `CCParticleCore.cpp` | 969 hạt 6.8 → ~0.7 ms |
+| Vệt đạn mặt trời bằng `CPUParticles2D`; vệt cầu vồng vẽ cả dải một lần | `bullet.gd`, `cc_motion_streak.gd` | PC 12 vệt 0.51 → 0.03 ms; hết mất đoạn vệt |
+| Vầng sáng đạn super mode `z_index -1` (mọi vầng sáng vẽ trước mọi viên đạn; trước: 2 draw call mỗi viên) | `bullet.gd` (`powerUp`) | bớt ~1 draw call mỗi viên đạn super; chưa đo riêng |
+| Boss sứa: cache texture trong `ResMgr` (icon vàng của bộ đếm load lại mỗi frame), danh sách avatar chỉ parse khi đổi, avatar trong cache đĩa giải mã trên worker thread, tải trước CCS / spine Megalot | `res_mgr.gd`, `avatar_module.gd`, `async_sprite.gd`, `resource_manager.gd` | xem bảng tóm tắt (`tests/scene/test_megalot_perf.gd`) |
+| `Fish._process` chỉ bật cho cá có việc mỗi frame | `fish.gd` (`_refreshProcess`) | `fishProc` 1.3–2.7 → 0.05–0.25 ms |
+| Cache 1 s cho buff tốc độ bắn (mỗi phát bắn duyệt cả túi đồ) | `items_manager.gd`, `gun_skin.gd` | ~0.9 → ~0.17 ms mỗi phát |
+| Va chạm đạn–cá loại sớm cặp ở xa | `RoomScene.checkCollision` | nhỏ |
 
-### Đã thử, không giữ
+Spine vá có trong `bin/android/libspine_godot.android.template_release.{arm32,arm64}.so`: spine-runtimes 4.2.120
+(`e7dc143`) + `tools/spine/spine_godot_4.2_batch_slots.patch` (+ `godot_cpp_4.5_arm32_alignas.patch` cho arm32), NDK
+28.1, `python -m SCons platform=android arch=arm32|arm64 target=template_release`. **Bản arm64 chưa chạy thử trên máy
+thật.** Bản debug Android, iOS, Windows vẫn là spine chính thức: không có `CCParticleCore` / `get_profile`, game tự
+chạy đường GDScript (đúng nhưng không nhanh hơn).
 
-- Render trên thread riêng (`rendering/driver/threads/thread_model=2`, thử bằng `assets/override.cfg` trong APK): màn
-  hình đen, lỗi `texture_allocs_cache` liên tục rồi tắt app. Android không chuyển GL context sang thread render
-  (`DisplayServerAndroid` không có `gl_window_make_current`).
-- Spine nửa tần suất cho spine ≥ 12 slot (`SpineSprite.set_half_rate_min_slots`, còn trong bản vá, mặc định tắt): chỉ
-  bớt ~1 ms (3.4–3.8 so với 4.3–4.9 ms) mà animation boss giật hơn.
-- Ẩn mesh slot spine rỗng (`set_hide_empty_meshes`, A/B trên máy): `SpineMesh2D` đang hiện 206–331 → 36 nhưng render
-  không đổi (7.5–7.9 ms). Số canvas item không phải chỗ tốn. Vẫn bật (không hại).
-- Bóng cá: chỉ có ở cá frame trong `Fish.haveShadow` (cá nhỏ), dùng cùng texture với cá nên không làm vỡ batch; phòng
-  Long Cung không có bóng nào.
-- Xếp lại z_index để gộp draw call (đo, chưa sửa): render trên A10 ~20 µs mỗi draw call + ~3 ms cố định (login 19 draw
-  call ~3 ms, room ~180 ~7.5 ms). Room PC khi ẩn spine 94 draw call: 4 ghế 40 (ghế mình 16, ghế khác 8; mỗi Label ~2
-  vì nằm xen giữa ảnh atlas; avatar tải về là texture riêng), `fishLayer` 14, `effectLayer` 11, item skill 8, icon sự
-  kiện 7. Gộp label 4 ghế bớt ~12–15 draw call (~0.3 ms), làm hết ước tính ~0.6–0.8 ms, dễ làm chữ đè lên hiệu ứng.
+### Frame room còn lại (A10, 2026-10-27, ~30 spine)
 
-### Frame room đông còn lại (A10, ms)
+Mọi phần chạy nối tiếp trên một luồng (`GLThread`), nên frame = tổng các phần.
 
 | Phần | ms | Gồm |
 |---|---|---|
-| `draw` (render main thread) | 7.5–8.5 | gần như cố định, theo số draw call |
-| `nodes` | 6–8 (nặng 10–16) | spine ~4 (`apply` 0.8–1.4, `meshes` 0.8–1.5), RoomScene 2–3, particle 0–1.5, mạng 0.5–2 |
-| `after` | 2–3 | tween (~100–150 cái), vẽ mesh spine 1–2 |
-| `wait` | 2.5–3 | swap / GPU |
+| `nodes` (mọi `_process`) | 10–13.5 | spine ~6 (`apply` + `world` ~2–2.5, `meshes` ~3 gồm đẩy vertex buffer); cá 2.5 (va chạm 1.1–1.4, hiển thị 0.9); mạng 1.5; đạn / súng 1.2; ghế, vàng, particle ~1; chưa rõ ~1 |
+| `draw` | 7–7.5 | ~200 draw call, ~20–35 µs mỗi cái + ~3 ms cố định |
+| `after` | 1.7–2.5 | tween (~100–170 cái), lệnh deferred |
+| `wait` | 2.5–3.2 | swap / vsync / GPU |
+| **Tổng** | **22–28** | 36–45 fps |
 
-### Phương án mới (2026-10-27)
+Draw call theo `[FrameLog] batches` (sau khi gộp blend spine): spine ~31, chữ font mặc định 22–30, bảng freemode
+trong `PanelContainer` cắt 21 (7 ô × khung / icon / chữ xen kẽ), đuôi cáo `fox-1` 11–16 (2 đuôi trên mỗi viên đạn),
+ảnh UI các atlas (`item-1`, `hud`, `freemode`, `bubble`, `net`…) 25–35.
 
-Mục tiêu là tăng fps thật (60 fps), không khoá fps thấp hơn.
+### Việc còn có thể làm (theo thứ tự nên làm, ước tính trên A10)
 
-- A. **Đã thử, bỏ: khoá room 30 fps mặc định cho máy yếu** (setting "tiết kiệm pin"): người chơi không thích 30 fps.
-  Ghi lại kết quả đo: `Engine.max_fps = 30` trên A10 chạy trung bình đúng 30 fps nhưng 13% frame 16.7 ms, 13% 50 ms
-  (Godot giới hạn bằng sleep, lệch pha với vsync; bản GL không có Swappy). Bộ điều nhịp bằng plugin Java
-  (`GodotActivity.getHostPlugins` + `GodotPlugin.onGLDrawFrame` chạy sau `GodotLib.step`, trước swap →
-  `eglPresentationTimeANDROID`) build được nhưng bỏ cùng mục A, chưa đo.
-- B. **Đã đo: không phải lỗi nhân CPU.** Exynos 7884 = 6 nhân A53 1.35 GHz (cpu0–5) + 2 nhân A73 1.56 GHz (cpu6–7).
-  Ở màn login luồng game (`GLThread`) chạy nhân nhỏ, vào room scheduler tự đưa lên cpu6–7, xung 1.56 GHz. Nhiệt pin
-  34 → 35 °C sau 6 phút. Đo: `top -H -b -n 2 -d 2 -p <pid> -s 3 -o TID,CPU,%CPU,CMD` (dòng TID = PID là tổng cả app,
-  không phải luồng Java), fps thật không cần bảng FPS: `dumpsys SurfaceFlinger --latency '<lớp SurfaceView - ...>'`.
-- C. **Chất lượng thấp cho máy yếu (bớt việc, không cần nhanh hơn):** particle Cocos `totalParticles` × 0.5 (lúc nặng
-  700 hạt ≈ 5 ms), bớt số xu / chữ bay khi bắt cá (mỗi xu một node + tween), tắt hiệu ứng nền / ánh sáng phụ trong room,
-  ghế người khác không chạy hiệu ứng bắn (chỉ xoay súng). Mỗi thứ một cờ đọc `GC.isLowEndDevice()`.
-- D. **Giải mã gói tin trong C++** (mạng 0.5–2 ms mỗi frame, `INGAME_OPEN_FIRE` ~1.2 ms mỗi gói): gói tin đọc từng
-  field bằng GDScript (`scripts/network/in_packet.gd`, `flat_buf.gd`); cần đo trước phần đọc gói so với phần xử lý
-  (hiệu ứng bắn) — nếu đọc gói chiếm phần lớn thì một hàm GDExtension đọc cả gói theo mô tả field.
-- E. **Render ở độ phân giải thấp** (`window/stretch/mode="viewport"` chỉ trên máy yếu, đặt lúc chạy bằng
-  `get_tree().root.content_scale_mode`): A10 720x1520 → 640x1136, bớt phần `wait` (GPU) ~25%, chữ hơi mờ. Lợi nhỏ, thử
-  sau A.
-- F. **Typed GDScript ở vòng lặp nóng:** phần lớn đã có kiểu (RoomScene 509 biến có kiểu / 30 không, fish.gd 128 / 3),
-  còn lại là `Array` / Dictionary không kiểu trong vòng lặp. Lợi nhỏ, chỉ làm khi đang sửa đúng chỗ đó.
-
-### Chưa thử (theo thứ tự nên làm)
-
-1. Bớt tween khi bắn: `GuiUserInRoom.runEffectFire` + `actionRotate` tạo 3–4 tween mỗi phát (giật súng, chớp lửa, xoay
-   súng, xoay cánh) → tính theo thời gian trong `GuiUserInRoom._process`. Chữ "+vàng" / exp bay lên: 2–3 tween mỗi
-   label → một vòng lặp chung hoặc một tween mỗi label.
-2. Label vàng 4 ghế (`updateGoldText`, ~0.3 ms mỗi phát): gán chữ + đo độ rộng (shape font) mỗi phát → cập nhật tối đa
-   ~10 lần / giây, hoặc node vẽ số từ atlas bitmap font (không shape).
-3. `INGAME_FIRE` (bắt được cá, 1–2 ms mỗi gói): thêm mốc đo trong `onResponseFire` (`showRewardEff`, `showExpEff`,
-   particle thưởng lớn, `catchFish`) rồi sửa phần tốn nhất.
-4. Spine còn ~5–6 ms trong `nodes` (`apply` + `world` ~2–2.5, `meshes` ~3 gồm đẩy vertex buffer): bỏ qua spine ngoài
-   màn hình (đo trước xem bao nhiêu con), cá nhỏ ở xa nửa tần suất.
-5. Spine vá cho iOS / Windows (cần Mac / MSVC).
-6. Gộp draw call UI: bảng freemode (xếp khung / icon / chữ của 7 ô cho cùng loại liền nhau), chữ xen giữa ảnh, đuôi cáo
-   (z +1: đuôi lên trên lưới, khác hình cũ, chờ quyết định).
-7. Đưa phần nóng của room sang GDExtension C++ (di chuyển cá, va chạm, updateView): việc lớn, nếu các mục trên chưa đủ.
-8. Khựng khi chuyển màn hình / cá lớn / hiệu ứng lần đầu (130–750 ms): tải trước, tạo sẵn node, làm nóng shader.
-9. Ẩn lobby khi popup toàn màn hình mở (lobby nghẽn GPU: render CPU 6.5 ms, frame 18 ms).
-10. Tải spritesheet theo tính năng (~580 MB tải sẵn): giảm RAM, không tăng fps.
-11. Lỗi thấy khi đo: tài khoản 0 vàng bấm vào room thì màn hình tối, 15 fps, Shop không hiện (log: thiếu frame
+1. **Spine ngoài màn hình không tính** (không đổi hình): cá bơi vào từ ngoài màn hình nên luôn có vài con ở ngoài. Đo
+   trước số spine ngoài màn hình, rồi bỏ `apply` / `world` / `meshes` của chúng (vẫn chạy `animation_state.update`,
+   event dồn vào lần apply sau). Ước tính 0.5–1.5 ms.
+2. **Gộp draw call UI:** bảng freemode (xếp cho khung / icon / chữ của 7 ô vẽ liền nhau, 21 → ~4), chữ xen giữa ảnh
+   trong ghế / HUD, đuôi cáo (`z_index +1`: đuôi lên trên lưới, khác hình cũ, cần đồng ý). Ước tính bớt 60–80 draw
+   call, 1.5–2.5 ms. Cẩn thận z trong dải HUD (`RoomScene.Z_*`), xem `[FrameLog] batches` trước / sau.
+3. **Va chạm + hiển thị cá sang C++** (GDExtension như `CCParticleCore`): `fishClockHit` + `fishView` ~2–2.5 ms →
+   ước tính bớt 1.5–2 ms. Việc vừa, phải giữ khớp logic server.
+4. **Bớt tween khi bắn và khi bắt cá:** `GuiUserInRoom.runEffectFire` + `actionRotate` tạo 3–4 tween mỗi phát; chữ
+   "+vàng" / exp 2–3 tween mỗi label → tính trong `_process` hoặc một vòng lặp chung. Ước tính 0.5–1 ms.
+5. **Mạng ~1.5 ms:** đo phần đọc gói (`in_packet.gd`, `flat_buf.gd`) so với phần xử lý (`INGAME_OPEN_FIRE` ~1.2 ms mỗi
+   gói, `INGAME_FIRE` 1–2 ms); label vàng 4 ghế (`updateGoldText` ~0.3 ms mỗi phát, shape font mỗi lần) → cập nhật tối
+   đa ~10 lần / giây hoặc vẽ số từ bitmap font.
+6. **Engine Godot arm32 tự build:** bản chính thức chia số nguyên bằng phần mềm (`__udivmodsi4` ~4% CPU trên A10).
+   Build lại cho ARMv7 có lệnh chia phần cứng (`-mcpu=cortex-a53` / `armv7ve`) bớt ~1 ms; việc lớn (build engine +
+   template), làm cùng lúc với việc thêm engine 32-bit cho image CI.
+7. **Cá nhỏ ở xa nửa tần suất** (`SpineSprite.set_half_rate_min_slots` đã có, đang tắt): lợi ~1 ms nhưng chuyển động
+   kém mượt; chỉ bật cho máy yếu nếu các mục trên chưa đủ.
+8. **Spine vá cho iOS / Windows** (cần Mac / MSVC) để iOS cũng có particle C++ và gộp blend.
+9. **Khựng lần đầu** (chuyển màn hình, cá lớn, hiệu ứng mới: 130–750 ms): tải trước, tạo sẵn node, làm nóng shader.
+10. Lobby: ẩn lobby khi popup toàn màn hình mở (lobby nghẽn GPU); tải spritesheet theo tính năng (~580 MB tải sẵn,
+    giảm RAM, không tăng fps).
+11. Lỗi thấy khi đo: tài khoản 0 vàng bấm vào room thì màn hình tối, 15 fps, Shop không hiện (thiếu frame
     `e15_token.png`, 3 lần `SHOP_INFO`).
 
-Ngoài code: image zunner (CI) cần thêm engine Godot 32-bit (`libgodot_android.so` armeabi-v7a) thì APK từ CI mới chạy trên
-máy 32-bit.
+Ngoài code:
+- Image zunner (CI) cần engine Godot 32-bit (`libgodot_android.so` armeabi-v7a), không thì APK từ CI crash trên máy
+  32-bit; export local bằng template chính thức 4.7.2 thì chạy.
+- Chạy thử bản arm64 (spine vá) trên một máy 64-bit: vào room, đạn mặt trời, cá phát sáng, không crash.
+
+### Đã thử, không giữ
+
+- Khoá room 30 fps cho máy yếu ("tiết kiệm pin"): người chơi không thích 30 fps. `Engine.max_fps = 30` trên A10 trung
+  bình đúng 30 fps nhưng 13% frame 16.7 ms, 13% frame 50 ms (giới hạn bằng sleep, lệch pha vsync; bản GL không có Swappy).
+- Render trên thread riêng (`rendering/driver/threads/thread_model=2`): màn hình đen, lỗi `texture_allocs_cache` rồi tắt
+  app (Android không chuyển GL context sang thread render).
+- Spine nửa tần suất cho mọi cá thường / spine ≥ 12 slot: bớt ~1 ms mà animation giật hơn.
+- Ẩn mesh slot spine rỗng (`set_hide_empty_meshes`): số canvas item 206–331 → 36 nhưng render không đổi. Vẫn bật.
+- Render 640x1136 (`stretch/mode="viewport"`): lợi ít, chữ mờ trên màn 1080p.
+- Không phải lỗi nhân CPU: vào room, scheduler tự đưa luồng game lên nhân lớn A73 1.56 GHz; nhiệt ổn.
+
+### Cách đo
+
+- **Trên máy: `[FrameLog]`.** Bật bảng FPS (cheat menu → FPS, F3 / chạm 3 ngón ở bản không phải live), đọc
+  `adb logcat -v time godot:I '*:S' | grep FrameLog`. Mỗi 2 giây (`scripts/core/debug_overlay.gd`):
+  - dòng 1: frame avg / max ms, số frame > 33 / 50 ms, draw call, object, node;
+  - dòng 2: `nodes` / `after` / `draw` / `wait`, số tween, các phần `DebugOverlay.addPart` (`fishClockHit`, `fishView`,
+    `bulletMove`, `autoFire`, `seatProc`, `particleProc`, `particles`, `gb*`, `ofGold`…), `net` theo id gói tin;
+  - dòng `spine` (spine vá): ms mỗi frame của `anim_update`, `apply`, `world`, `sort`, `meshes`, `draw`;
+  - khi frame trung bình > 18 ms (tối đa 10 s một lần): `census` (node đang process / canvas item đang hiện theo loại)
+    và `batches` (ước tính draw call theo thứ tự vẽ: texture / font / mesh / material / vùng cắt mở nhiều run nhất,
+    khớp draw call thật ±5%).
+- **A/B trên cùng lượt chơi** (so công bằng, tải giống nhau): thêm một công tắc static vào thư viện (như
+  `SpineSprite.set_update_in_place`, `set_merge_additive`), cho `DebugOverlay._logSpine` đổi công tắc mỗi cửa sổ 2 giây
+  và in trạng thái, rồi tách log theo trạng thái. So hai lượt chơi khác nhau thì tải chênh quá nhiều.
+- **simpleperf** (cần `debuggable true` tạm trong `android/build/build.gradle`): `simpleperf record --app
+  com.twincorp.bancaonline -e cpu-clock -f 2000 --duration 30 -g`, report bằng simpleperf trong NDK với
+  `--comms "GLThread <tid>"`.
+- **Trên PC:** `tests/scene/test_room_perf.gd` (`PERF_PARTS=1`, `PERF_DUMP_PROCESS=1`, `PERF_BATCHES=1`,
+  `PERF_GROUPS=1`). PC nhanh hơn A10 ~10–15 lần nhưng tỉ lệ giữa các phần giống nhau.
+- Fps thật không cần bảng FPS: `adb shell dumpsys SurfaceFlinger --latency '<lớp SurfaceView - ...>'`.
 
 ## Kiểm tra trên máy thật
 

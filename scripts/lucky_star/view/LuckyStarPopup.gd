@@ -95,8 +95,7 @@ func _onBtnPlayClicked() -> void:
 		var cur: int = room.myGun.getPower() if room and room.myGun else 0
 		if cur < gunPower:
 			var gi := LuckyStarConstants.gunPowerToGunInfo(gunPower)
-			rm.doChangeGun(gi["gunId"])
-			rm.cmdSendSuperModeChange(gi["gunModeId"])
+			rm.changeSuperMode(gi["gunModeId"], gi["gunId"])
 	else:
 		if rm.has_method(&"setGunPowerSuggest"):
 			rm.setGunPowerSuggest(gunPower)

@@ -135,7 +135,7 @@ func run() -> int:
 	for i in rm.listSuperMode.size():
 		if int(rm.listSuperMode[i]) == int(pick["modesUnlocked"]) or i == int(pick["modesUnlocked"]):
 			modeIdx = i
-	rm.cmdSendSuperModeChange(int(pick["modesUnlocked"]))
+	rm.changeSuperMode(int(pick["modesUnlocked"]))
 	await _waitFor(func(): return room.myGun._superModeId > 0, 5.0)
 	await get_tree().create_timer(1.0).timeout
 	print("  super mode id ", room.myGun._superModeId, " gun ", room.myGun.gunId, " power ", room.myGun.getPower())
@@ -190,7 +190,7 @@ func run() -> int:
 	await get_tree().create_timer(0.5).timeout
 	print("  bar after the INVENTORY_LIST: ", _bar(room, buyId))
 	_dumpLog()
-	rm.cmdSendSuperModeChange(0)
+	rm.changeSuperMode(RoomConstants.GunModeId.NORMAL)
 	await get_tree().create_timer(1.0).timeout
 	room._room.sendIngameLeaveZone(true)
 	await _waitFor(func(): return get_tree().current_scene is LobbyLayer, 10.0)

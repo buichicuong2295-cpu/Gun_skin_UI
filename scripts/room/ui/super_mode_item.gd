@@ -90,14 +90,15 @@ func updateInfo(chair: int, value: int, id: int, myRotation: int) -> void:
 	Utility._settings(labelType).font_color = textColor
 
 
-## onTouchEndEvent: x1 also switches back to the biggest gun of the zone after the change
+## onTouchEndEvent: x1 also goes up to the biggest gun of the zone, in the same request as the mode
 func onTouchEndEvent(sender: Control) -> void:
 	if sender != btnBg:
 		return
 	var rm := RoomModule.getInstance()
-	var callback := Callable()
-	if _id == 0:
-		callback = func(): rm.doChangeGun(rm.gunPowerToGunId(rm.getGunMaxCurChannel()))
 	rm.hideSelectGun()
-	rm.playEffectChangMode(_value, get_global_transform_with_canvas().origin)
-	rm.cmdSendSuperModeChange(_id, callback)
+	var room := RoomScene.instance
+	if room == null or room.myGun == null or room.myGun.getSuperModeId() == _id:
+		return
+	var gunId := rm.gunPowerToGunId(rm.getGunMaxCurChannel()) if _id == RoomConstants.GunModeId.NORMAL else -1
+	if rm.changeSuperMode(_id, gunId):
+		rm.playEffectChangMode(_value, get_global_transform_with_canvas().origin)

@@ -13,8 +13,9 @@ var _title: Control
 var _imgDontAskAgain: Control
 
 
+## the open popup, null once it hides or left the tree without hiding (disconnect, screen change)
 static func getCurrent() -> SuperModeConfirmPopup:
-	return _inst if is_instance_valid(_inst) else null
+	return _inst if is_instance_valid(_inst) and _inst.is_inside_tree() else null
 
 
 func _init() -> void:
@@ -57,6 +58,12 @@ func showGui(message: String, onOk: Callable = Callable(), onCancel: Callable = 
 	parent.add_child(self)
 	setMessage(message)
 	ActionGame.showPopup(_rootNode)
+
+
+## a newer request while the popup is open: its OK / Cancel now run the newest one
+func setCallbacks(onOk: Callable, onCancel: Callable) -> void:
+	_onOk = onOk
+	_onCancel = onCancel
 
 
 func setMessage(message: String) -> void:

@@ -58,8 +58,6 @@ func onGameMessage(id: int, data: PackedByteArray) -> bool:
 				callDelegates(&"onUserChangeGun", gc)
 				if gc.userId == myUserId:
 					EventBus.dispatchCustomEvent(CustomEvent.ON_GUN_CHANGED)
-					if superModeIdWaitChangeGun != -1:
-						cmdSendSuperModeChange(superModeIdWaitChangeGun)
 			return true
 		PacketId.INGAME_JOIN_ZONE:
 			var jz := RoomPackets.CmdReceiveIngameJoinZone.new(data)
@@ -162,15 +160,11 @@ func onGameMessage(id: int, data: PackedByteArray) -> bool:
 				RoomScene.instance.receiveShowTitle(st.userId, st.id, st.level)
 			return true
 		PacketId.INGAME_INACTIVE_ALL_ITEM:
-			# the items are off: the mode (or gun) that waited for it now
-			if superModeIdWaitChangeGun >= 0:
-				var m := superModeIdWaitChangeGun
-				superModeIdWaitChangeGun = -1
-				cmdSendSuperModeChange(m)
-			elif gunIdWating >= 0:
-				var gid := gunIdWating
-				gunIdWating = -1
-				doChangeGun(gid)
+			# the items are off: the gun / mode change that waited for it now
+			var pending = _pendingGunTransition
+			_pendingGunTransition = null
+			if pending:
+				_sendGunTransition(pending)
 			return true
 		PacketId.INGAME_THUNDER_CAT_SKILL:
 			var tc := RoomPackets.IngameThunderCatSkillResponse.new(data)
@@ -454,6 +448,7 @@ func cmdReceiveIngameJoinRoom(cmd: RoomPackets.CmdReceiveIngameJoinRoom) -> void
 		zoneID = cmd.zoneID
 		zoneType = cmd.zoneType
 		clearChat()
+		_pendingGunTransition = null  # reset / resetNewGame: no change carried into a new room
 		JackpotInfo.getInstance().setInterval(cmd.jackpotInterval)
 		JackpotInfo.getInstance().setSkin(JackpotInfo.getJackpotSkin(cmd.zoneType))
 		MapSagaModule.getInstance().activeMap(cmd.zoneType)
@@ -587,9 +582,14 @@ func checkAutoActiveSuperMode() -> bool:
 
 # ──────────────────────── Client bots (bot-freemode) ────────────────────────
 
+## the gun list of the current zone came (INGAME_ZONE_INFO_NEW)
+func hasGunChannel() -> bool:
+	return not curGunChannel.is_empty()
+
+
 ## a bot's gold: 100 .. 300 x the biggest gun of the zone
 func getRandomGoldForBot() -> int:
-	if curGunChannel.is_empty():
+	if not hasGunChannel():
 		return 100
 	return roundi(int(curGunChannel[-1]["gunPower"]) * BotConstants.random(100, 300, true))
 
@@ -694,49 +694,105 @@ func checkAndChangeGun(gunId: int, isZone: bool) -> void:
 	doChangeGun(gunId)
 
 
-## doChangeGun(gunId): my gun changes at once, the server confirms with INGAME_GUN_CHANGE
-## not while a boss skill runs; in super mode an item in use asks first (SuperModeConfirmPopup) and a gun the mode
-## gold does not cover drops the mode (the gun follows the mode reply, gunIdWating). false = not sent now
+## doChangeGun(gunId): the player picks a gun, the mode is kept; a gun the mode gold does not cover goes back to x1
+## true = the request went out or waits for the confirm popup
 func doChangeGun(gun_id: int) -> bool:
 	var room := RoomScene.instance
-	if room == null:
+	if room == null or room.myGun == null:
 		return false
 	var g := room.myGun
-	if g and g.haveBuff():
-		return false
-	if g and g._superModeId >= 1 and room.guiSkillItemList and not room.guiSkillItemList.canChangSuperMode():
-		showSuperModeChangeConfirmPopup(func(): gunIdWating = gun_id)
-		return false
-	_myCurrGunId = gun_id
-	if g:
-		clearAutoUseForGunTransition(myUserId, getGunPowerByClientID(gun_id) * getSuperModeValue(g._superModeId))
-	room.changeGun(gun_id)
-	if g == null:
-		return true
-	g.setShowSelectGun(false)
-	gunIdWating = -1
-	if g._superModeId >= 1:
+	var modeId := maxi(g._superModeId, RoomConstants.GunModeId.NORMAL)
+	var toast := ""
+	if modeId >= 1:
 		var power := getGunPowerByClientID(gun_id)
-		var curGold: float = g.userInfo["gold"] if g.userInfo else 0.0
-		var minGold := getSuperModeMinGold(power, g._superModeId)
-		if curGold < minGold:
-			gunIdWating = gun_id
-			cmdSendSuperModeChange(0)
-			var str_ := ""
-			if minGold == SUPER_MODE_UNAVAILABLE_VALUE:
-				str_ = Localization.text("TXT_SUPERMODE_UNSUPPORT_GUN").replace("@mode@", "x" + RoomUtil.numberToStr(getSuperModeValue(g._superModeId))) 					.replace("@gun@", RoomUtil.numberToStr(power))
-			else:
-				str_ = Localization.text("TXT_SUPERMODE_NOT_ENOUGHT_GOLD").replace("@gold@", RoomUtil.numberToStr(minGold)) 					.replace("@gun@", RoomUtil.numberToStr(power))
-			room.toastNotifyMess(str_, Vector2(RoomUtil.WIN_SIZE.x * 0.5, RoomUtil.WIN_SIZE.y * 0.3), 1.5)
-			return false
-	cmdSendIngameChangeGun(getGunIdByClientID(gun_id))
+		var minGold := getSuperModeMinGold(power, modeId)
+		if _myGold(g) < minGold:
+			toast = _getSuperModeUnsupportedText(modeId, power, minGold)
+			modeId = RoomConstants.GunModeId.NORMAL
+	return _requestGunTransition(gun_id, modeId, toast)
+
+
+## changeSuperMode(modeId, gunId): the player picks a mode; a gun the new mode gold does not cover drops to the
+## biggest gun it still allows. gunId < 0 = keep the current gun. true = sent or waits for the confirm popup
+func changeSuperMode(modeId: int, gun_id: int = -1) -> bool:
+	var room := RoomScene.instance
+	if room == null or room.myGun == null:
+		return false
+	var g := room.myGun
+	if gun_id < 0:
+		gun_id = g.gunId
+	var toast := ""
+	if modeId >= 1:
+		var power := getGunPowerByClientID(gun_id)
+		var gold := _myGold(g)
+		var minGold := getSuperModeMinGold(power, modeId)
+		if gold < minGold:
+			var supportedGunId := getGunClientID(getSuperModeGunInvalid(gold, modeId))
+			if supportedGunId <= 0:
+				_toastSuperMode(Localization.text("txt_out_of_gold"))
+				return false
+			toast = _getSuperModeUnsupportedText(modeId, power, minGold)
+			gun_id = supportedGunId
+	return _requestGunTransition(gun_id, modeId, toast)
+
+
+static func _myGold(g) -> float:
+	return g.userInfo["gold"] if g.userInfo else 0.0
+
+
+## gun + mode in one INGAME_CHANGE_GUN. Changing the power while in (or going into) super mode with items running
+## asks to turn them off first (the items per use follow gun x mode). The toast (gun / mode adjusted) only shows
+## when the request really goes out (after the popup)
+func _requestGunTransition(gun_id: int, modeId: int, toast: String) -> bool:
+	var room := RoomScene.instance
+	var g := room.myGun
+	var curModeId := maxi(g._superModeId, RoomConstants.GunModeId.NORMAL)
+	if gun_id == g.gunId and modeId == curModeId:
+		return false
+	if g.haveBuff():
+		if modeId != curModeId:
+			if room.guiSkillItemList:
+				room.guiSkillItemList.turnOffAllAutoUse()
+			_toastSuperMode(Localization.text("TXT_SUPERMODE_IN_SKILL"))
+		return false
+	var target := {"gunId": gun_id, "modeId": modeId, "toast": toast}
+	if (curModeId >= 1 or modeId >= 1) and room.guiSkillItemList and not room.guiSkillItemList.canChangSuperMode():
+		# wait for the server to turn the items off (INGAME_INACTIVE_ALL_ITEM), then send
+		showSuperModeChangeConfirmPopup(func(): _pendingGunTransition = target)
+		return true
+	_sendGunTransition(target)
 	return true
 
 
-func cmdSendIngameChangeGun(gunId: int) -> void:
-	var cmd := RoomPackets.CmdSendIngameChangeGun.new()
-	cmd.gunId = gunId
-	sendPacket(cmd)
+func _sendGunTransition(target: Dictionary) -> void:
+	var room := RoomScene.instance
+	if room == null or room.myGun == null:
+		return
+	if target["toast"] != "":
+		_toastSuperMode(target["toast"])
+	_myCurrGunId = target["gunId"]
+	# before the HUD gun changes: it compares the current gun with the trial gun (the JS 3dd4314f42 calls it only in
+	# requestChangeToGunPower, after changeGun, so leaving the trial gun no longer turned its items' auto use off)
+	clearAutoUseForGunTransition(myUserId, getGunPowerByClientID(target["gunId"]) * getSuperModeValue(target["modeId"]))
+	# a gun change alone shows on the HUD at once; with a mode change wait for the server, else the HUD shows the
+	# new gun times the old mode (a wrong power) meanwhile
+	if target["modeId"] == maxi(room.myGun._superModeId, RoomConstants.GunModeId.NORMAL):
+		room.changeGun(target["gunId"])
+	room.myGun.setShowSelectGun(false)
+	requestChangeGun2(getGunPowerByClientID(target["gunId"]), target["modeId"])
+
+
+func _getSuperModeUnsupportedText(modeId: int, gunPower: int, minGold: float) -> String:
+	if minGold == SUPER_MODE_UNAVAILABLE_VALUE:
+		return Localization.text("TXT_SUPERMODE_UNSUPPORT_GUN").replace("@mode@", "x" + RoomUtil.numberToStr(getSuperModeValue(modeId))) \
+			.replace("@gun@", RoomUtil.numberToStr(gunPower))
+	return Localization.text("TXT_SUPERMODE_NOT_ENOUGHT_GOLD").replace("@gold@", RoomUtil.numberToStr(minGold)) \
+		.replace("@gun@", RoomUtil.numberToStr(gunPower))
+
+
+func _toastSuperMode(str_: String) -> void:
+	if RoomScene.instance:
+		RoomScene.instance.toastNotifyMess(str_, Vector2(RoomUtil.WIN_SIZE.x * 0.5, RoomUtil.WIN_SIZE.y * 0.3), 1.5)
 
 
 ## requestChangeToGunPower(gunPower): one INGAME_CHANGE_GUN request with the gun power x mode value (the reply is
@@ -746,6 +802,11 @@ func requestChangeToGunPower(gunPower: int) -> void:
 	if room and room.myGun:
 		clearAutoUseForGunTransition(myUserId, gunPower)
 	sendProtobuf(ProtoCmd.INGAME_CHANGE_GUN, Proto.encode("ingame.RequestChangeGun", {"gunPower": gunPower}))
+
+
+## requestChangeGun2(normalGunPower, gunModeId): the normal gun power x the mode value
+func requestChangeGun2(normalGunPower: int, gunModeId: int) -> void:
+	requestChangeToGunPower(normalGunPower * getSuperModeValue(gunModeId))
 
 
 func hideSelectGun() -> void:
@@ -1138,9 +1199,9 @@ const SUPER_MODE_MIN_GUN_POWER := 200
 var listSuperMode: Array = []  # zone info modeList: mode values (negative = locked)
 var superModeConfig = null  # {items: [itemId], configs: [{goldMin, modesUnlocked, gunUnlocked, gunMin, itemNeed}]}
 var superModeUseRate: Dictionary = {}  # itemId -> rate
-var superModeIdWaitChangeGun := -1
-var gunIdWating := -1
-var _cbChangeSuperMode := Callable()
+## the gun / mode change waiting for the server to turn the items off, after the super mode popup was confirmed
+## {gunId, modeId, toast}
+var _pendingGunTransition = null
 
 
 ## RoomUtil.gunPowerToGunInfo(gunPower): the first super mode whose value brings the power under 10000 ->
@@ -1252,71 +1313,11 @@ func playEffectChangMode(value: int, pos: Vector2) -> void:
 		room.myGun.effectChangMode(value, pos)
 
 
-## cmdSendSuperModeChange(gunModeId, callback): not while a boss skill runs or an item blocks it
-## an item in use that blocks the change (canChangSuperMode): SuperModeConfirmPopup first
-func cmdSendSuperModeChange(gunModeId: int, callback: Callable = Callable()) -> void:
-	var room := RoomScene.instance
-	if room == null or room.myGun == null:
-		return
-	var g := room.myGun
-	if g._superModeId == gunModeId:
-		return
-	if room.guiSkillItemList and not room.guiSkillItemList.canChangSuperMode():
-		showSuperModeChangeConfirmPopup(func(): superModeIdWaitChangeGun = gunModeId)
-		return
-	if g.haveBuff():
-		room.guiSkillItemList.turnOffAllAutoUse()
-		room.toastNotifyMess(Localization.text("TXT_SUPERMODE_IN_SKILL"), Vector2(RoomUtil.WIN_SIZE.x * 0.5, RoomUtil.WIN_SIZE.y * 0.3), 1.5)
-		return
-	sendChangeSuperModeAfterChecked(gunModeId, callback)
-
-
-## a mode needs enough gold for this gun: else a cheaper gun is picked first (the mode follows) or a notice shows
-func sendChangeSuperModeAfterChecked(gunModeId: int, callback: Callable = Callable()) -> void:
-	var room := RoomScene.instance
-	if room == null or room.myGun == null:
-		return
-	var g := room.myGun
-	if g._superModeId == gunModeId:
-		return
-	var power := getGunPowerByClientID(g.gunId)
-	if gunModeId >= 1:
-		var curGold: float = g.userInfo["gold"] if g.userInfo else 0.0
-		var minGold := getSuperModeMinGold(power, gunModeId)
-		if curGold < minGold:
-			var str_ := ""
-			var minGunId := getGunClientID(getSuperModeGunInvalid(curGold, gunModeId))
-			if minGunId > 0:
-				doChangeGun(minGunId)
-				superModeIdWaitChangeGun = gunModeId
-				if minGold == SUPER_MODE_UNAVAILABLE_VALUE:
-					str_ = Localization.text("TXT_SUPERMODE_UNSUPPORT_GUN").replace("@mode@", "x" + RoomUtil.numberToStr(getSuperModeValue(gunModeId))).replace("@gun@", RoomUtil.numberToStr(power))
-				else:
-					str_ = Localization.text("TXT_SUPERMODE_NOT_ENOUGHT_GOLD").replace("@gold@", RoomUtil.numberToStr(minGold)).replace("@gun@", RoomUtil.numberToStr(power))
-			else:
-				str_ = Localization.text("txt_out_of_gold")
-			room.toastNotifyMess(str_, Vector2(RoomUtil.WIN_SIZE.x * 0.5, RoomUtil.WIN_SIZE.y * 0.3), 1.5)
-			return
-	superModeIdWaitChangeGun = -1
-	_cbChangeSuperMode = callback
-	var cmd := RoomPackets.CmdSendSuperModeChange.new()
-	cmd.gunMode = getSuperModeValue(gunModeId)
-	sendPacket(cmd)
-
-
 func onSuperModeChangeResponse(cmd: RoomPackets.CmdReceiveSuperModeChange) -> void:
 	var room := RoomScene.instance
 	if room == null:
 		return
 	room.ReceiveSuperModeChange(cmd.userID, cmd.gunMode)
-	if cmd.userID == myUserId and gunIdWating != -1:
-		var gid := gunIdWating
-		gunIdWating = -1
-		doChangeGun(gid)
-	if _cbChangeSuperMode.is_valid():
-		var cb := _cbChangeSuperMode
-		_cbChangeSuperMode = Callable()
-		cb.call()
 
 
 ## INGAME_ACCUMULATION: the gem milestones of the accumulated gold
@@ -1780,28 +1781,24 @@ func checkBeingCallToAnotherFreemodeRoom() -> void:
 ## showSuperModeChangeConfirmPopup(onConfirm, onCancel): OK turns the items off (INGAME_INACTIVE_ALL_ITEM, the change
 ## follows the reply); "don't ask again" lasts the day
 func showSuperModeChangeConfirmPopup(onConfirm: Callable = Callable(), onCancel: Callable = Callable()) -> void:
-	var room := RoomScene.instance
-	if didSuperModeConfirmPopupDontAskToday():
-		if onConfirm.is_valid():
-			onConfirm.call()
-		if room and room.guiSkillItemList:
-			room.guiSkillItemList.turnOffAllAutoUse()
-		sendPacket(RoomPackets.CmdSendInactiveAllItem.new())
-		return
-	if SuperModeConfirmPopup.getCurrent() != null:
-		return
-	var popup := SuperModeConfirmPopup.new()
-	var message := Localization.text("txt_super_mode_confirm_message").replace("@color@", "#FFA300")
-	var yes := func():
+	var confirm := func():
 		if onConfirm.is_valid():
 			onConfirm.call()
 		var r := RoomScene.instance
-		if r:
-			r.autoFireAndNotEnoughGold = 0
-			if r.guiSkillItemList:
-				r.guiSkillItemList.turnOffAllAutoUse()
+		if r == null:
+			return
+		r.autoFireAndNotEnoughGold = 0
+		if r.guiSkillItemList:
+			r.guiSkillItemList.turnOffAllAutoUse()
 		sendPacket(RoomPackets.CmdSendInactiveAllItem.new())
-		if popup.dontAskAgain:
+	if didSuperModeConfirmPopupDontAskToday():
+		confirm.call()
+		return
+	var popup := SuperModeConfirmPopup.getCurrent()
+	var yes := func():
+		confirm.call()
+		var p := SuperModeConfirmPopup.getCurrent()  # still the popup while its OK callback runs
+		if p and p.dontAskAgain:
 			markSuperModeConfirmPopupDontAskAgain()
 	var no := func():
 		if onCancel.is_valid():
@@ -1809,6 +1806,12 @@ func showSuperModeChangeConfirmPopup(onConfirm: Callable = Callable(), onCancel:
 		var r := RoomScene.instance
 		if r and r.autoFireAndNotEnoughGold == 1:
 			r.autoFireAndNotEnoughGold = 2
+	# a popup already open (not hiding) takes the newest request
+	if popup != null:
+		popup.setCallbacks(yes, no)
+		return
+	popup = SuperModeConfirmPopup.new()
+	var message := Localization.text("txt_super_mode_confirm_message").replace("@color@", "#FFA300")
 	popup.showGui(message, yes, no)
 
 

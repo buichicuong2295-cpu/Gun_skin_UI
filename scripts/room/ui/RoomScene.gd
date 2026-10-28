@@ -1519,6 +1519,9 @@ func ReceiveSuperModeChange(userID: int, gunMode: int) -> void:
 		mySuperModeChange()
 		if gunMode > 1 and g and previousGunModeId != g._superModeId:  # the effect only when the mode changes
 			playEffectChangSuperMode()
+		if g and previousGunModeId != g._superModeId:
+			autoFireAndNotEnoughGold = 0
+		EventBus.dispatchCustomEvent(CustomEvent.ON_INGAME_ZONE_INFO)
 
 
 ## onUserChangeGunPower(userId, gunPower, onSuperModeEffectFinished) (INGAME_CHANGE_GUN): the server's gun + super
@@ -1544,6 +1547,9 @@ func onUserChangeGunPower(userId: int, gunPower: int, onSuperModeEffectFinished:
 			guiSkillItemList.refreshFreeItemTrialUI()
 		EventBus.dispatchCustomEvent(CustomEvent.ON_SUPER_MODE_CHANGED)
 		EventBus.dispatchCustomEvent(CustomEvent.ON_GUN_CHANGED)
+		if previousGunModeId != info["gunModeId"]:
+			autoFireAndNotEnoughGold = 0  # the next out-of-gold in super mode can drop the mode by itself again
+			EventBus.dispatchCustomEvent(CustomEvent.ON_INGAME_ZONE_INFO)
 		if not shouldPlaySuperModeEffect and onSuperModeEffectFinished.is_valid():
 			onSuperModeEffectFinished.call()
 
@@ -2844,7 +2850,7 @@ func _checkGoldBeforeFire(fromTouch: bool) -> bool:
 		if fromTouch or autoFireAndNotEnoughGold == 0:
 			if not fromTouch:
 				autoFireAndNotEnoughGold = 1
-			_room.cmdSendSuperModeChange(0)
+			_room.changeSuperMode(RoomConstants.GunModeId.NORMAL)
 		return false
 	var tempGunId := getGunIdEnoughCurrGold(x)
 	if tempGunId >= 0:

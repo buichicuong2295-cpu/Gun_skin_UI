@@ -38,16 +38,18 @@ func getID() -> int:
 	return _id
 
 
+## res.ccs.member_ship.* (content/member-ship, the ccs-parser toJsonConfigs output of tools/studiox/member-ship/icon):
+## the JS loads these; the old export JSON (Ccs.MemberShipIcon*) was deleted with the StudioX move
 func _getCCSFile() -> String:
 	match _id:
-		CB.Cost: return Ccs.MemberShipIconTut1
-		CB.RefreshQuest, CB.BuyEnergy: return Ccs.MemberShipIconTut3
-		CB.GuildContrib: return Ccs.MemberShipIconGuildAttribute
-		CB.Freeze: return Ccs.MemberShipIconFreeze
-		CB.GuildImmutable: return Ccs.MemberShipIconGuildImmutale
-		CB.GuildScore: return Ccs.MemberShipIconGuildScore
-		CB.Energy: return Ccs.MemberShipIconAttribute
-		CB.StreakKeep: return Ccs.MemberShipIconStreakFreezeDays
+		CB.Cost: return Res.ccs_member_ship_IconBenefit1
+		CB.RefreshQuest, CB.BuyEnergy: return Res.ccs_member_ship_IconBenefit3
+		CB.GuildContrib: return Res.ccs_member_ship_IconGuildAttribute
+		CB.Freeze: return Res.ccs_member_ship_IconFreeze
+		CB.GuildImmutable: return Res.ccs_member_ship_IconGuildImmutale
+		CB.GuildScore: return Res.ccs_member_ship_IconGuildScore
+		CB.Energy: return Res.ccs_member_ship_IconAttribute
+		CB.StreakKeep: return Res.ccs_member_ship_IconStreakFreezeDays
 	return ""
 
 

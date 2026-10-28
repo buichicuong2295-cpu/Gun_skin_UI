@@ -263,7 +263,7 @@ func showMemberShip(level: int) -> void:
 		match level:
 			1: UIUtils.setCocosY(_imgFrameMemberShip, layoutRootHeight * 0.54)
 			2: UIUtils.setCocosY(_imgFrameMemberShip, layoutRootHeight * 0.55)
-			3: UIUtils.setCocosY(_imgFrameMemberShip, layoutRootHeight * 0.56)
+			3, 8: UIUtils.setCocosY(_imgFrameMemberShip, layoutRootHeight * 0.56)
 			4, 5, 6: UIUtils.setCocosY(_imgFrameMemberShip, layoutRootHeight * 0.57)
 			7:
 				UIUtils.setCocosY(_imgFrameMemberShip, 328)

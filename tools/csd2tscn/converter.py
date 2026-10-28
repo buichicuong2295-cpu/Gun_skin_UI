@@ -18,6 +18,18 @@ OUTLINE_FACTOR = 3
 COCOS_DEFAULT_OUTLINE_SIZE = 1
 
 
+def _has_bg_color_type(node) -> bool:
+    """ccui.Layout setBackGroundColorType(ComboBoxIndex): 0 = BG_COLOR_NONE (timelineParser-2.x getParam(json, 0)).
+    The old JSON / .csd omit a 0; StudioX writes it ("ComboBoxIndex": 0 with BackColorAlpha 102 = no fill)."""
+    v = node.properties.get("ComboBoxIndex")
+    if v is None:
+        return False
+    try:
+        return int(v) != 0
+    except (TypeError, ValueError):
+        return True
+
+
 class SubResourceRegistry:
     """Track sub-resources (LabelSettings, StyleBoxFlat, AtlasTexture, etc.)."""
 
@@ -1041,7 +1053,7 @@ class TSCNConverter:
             lines.append("vertical_scroll_mode = 3")
 
     def _panel_has_background(self, node: CSDNode) -> bool:
-        has_combo = node.properties.get("ComboBoxIndex") is not None
+        has_combo = _has_bg_color_type(node)
         bg_alpha = int(node.properties.get("BackColorAlpha", 255 if has_combo else 0))
         if bg_alpha > 0 and has_combo:
             return True
@@ -1058,7 +1070,7 @@ class TSCNConverter:
 
         # Background color via StyleBox
         # Cocos defaults BackColorAlpha to 255 when omitted and ComboBoxIndex is set
-        has_combo = node.properties.get("ComboBoxIndex") is not None
+        has_combo = _has_bg_color_type(node)
         bg_alpha = int(node.properties.get("BackColorAlpha", 255 if has_combo else 0))
         single_color = node.properties.get("SingleColor")
         color_info = None

@@ -66,6 +66,7 @@ func setCardID(id: int) -> void:
 	var imgCard := ui("_imgCard") as Control
 	Utility.reloadImageTexture(imgCard, MemberShipUtils.getCardFile(id))
 	Utility.reloadImageTexture(ui("_imgIcon"), MemberShipUtils.getCardIconFile(id))
+	MemberShipUtils.alignCardIcon(ui("_imgIcon"), imgCard, id)
 	GameUtils.setGrayScaleEnabled(imgCard, id <= 0)
 	MemberShipUtils.applyCardEffect(imgCard, id)
 	# the spine AFTER the grayscale (it walks the children of the card)

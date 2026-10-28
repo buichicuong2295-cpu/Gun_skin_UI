@@ -142,7 +142,13 @@ func setCardInfo(memberId: int) -> void:
 	MemberShipUtils.applyCardEffect(imgCard, memberId)
 	Utility.reloadImageTexture(ui("_imgIcon"), cardIcon)
 	UIUtils.loadTexture(ui("_imgPopupHeader"), MemberShipUtils.getPopupFile(memberId))
-	UIUtils.setCocosY(ui("_imgIcon"), imgCard.size.y * (0.5 if memberId == 4 else 0.5628))
+	match memberId:
+		MemberShipConstants.MEMBER_ID.CA_HO:
+			MemberShipUtils.alignCardIcon(ui("_imgIcon"), imgCard, memberId)
+		4:
+			UIUtils.setCocosPosition(ui("_imgIcon"), Vector2(imgCard.size.x * 0.5, imgCard.size.y * 0.5))
+		_:
+			UIUtils.setCocosPosition(ui("_imgIcon"), Vector2(imgCard.size.x * 0.5, imgCard.size.y * 0.5628))
 	# the icon follows the current rank (getCurrentCardIcon), the spine too
 	MemberShipUtils.applyIconSpine(ui("_imgIcon"), MemberShipData.getInstance().getCurrentMemberId())
 

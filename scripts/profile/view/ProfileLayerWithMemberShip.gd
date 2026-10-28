@@ -2,7 +2,7 @@
 ## The profile popup of a player with an active membership card (ProfileLayer.showLayer picks it): the card's popup
 ## background (MemberShipUtils.getPopupProfile), card name image, tab bar in a frame (inactive tabs transparent, the
 ## active one shown, white texts), tap on the membership info: the membership popup.
-## The JS subclasses ProfileLayerWithMemberShip_1.._7 (one layout per member id, Res.PROFILE_LAYER_N_CCS, their panel
+## The JS subclasses ProfileLayerWithMemberShip_1.._8 (one layout per member id, Res.PROFILE_LAYER_N_CCS, their panel
 ## positions / sizes; 6 Than Long / 7 Con Bang add the animated card icon spine on _nodeSpine) are the match blocks on
 ## _cardId below.
 class_name ProfileLayerWithMemberShip
@@ -19,7 +19,7 @@ static func create() -> ProfileLayerWithMemberShip:
 ## ProfileLayerWithMemberShip.create: the layout of the current member id (1 for unknown ids)
 static func _layoutCardId() -> int:
 	var cardId := _currentMemberId()
-	return cardId if cardId >= 1 and cardId <= 7 else 1
+	return cardId if cardId >= 1 and cardId <= 8 else 1
 
 
 static func _currentMemberId() -> int:
@@ -41,6 +41,7 @@ func _getCCSFile() -> String:
 		5: return Res.PROFILE_LAYER_5_CCS
 		6: return Res.PROFILE_LAYER_6_CCS
 		7: return _profileLayer7()
+		8: return Res.PROFILE_LAYER_8_CCS  # ca ho
 	return Res.PROFILE_LAYER_1_CCS
 
 
@@ -66,7 +67,7 @@ func _localize() -> void:
 			["_labelPersonalRecord", "_btnPersonalRecord"]]:
 		var btn: Control = ui(pair[1])
 		InventoryItemUI._fitWidth(ui(pair[0]), btn.size.x * btn.scale.x - 10)
-	# ProfileLayerWithMemberShip_4 / _5 / _6 / _7._localize
+	# ProfileLayerWithMemberShip_4 / _5 / _6 / _7 / _8._localize
 	var popup: Control = ui("_imgPopup")
 	match _cardId:
 		4:
@@ -101,6 +102,14 @@ func _localize() -> void:
 			_setPanelPos(_personalRecordPanel, 0.50, 0.37)
 			_setPanelContentSize(_rebornPanel, "_panel", Vector2(530, 633), "_imgBgr")
 			_initSpine("ConBang")
+		8:
+			# the StudioX layout and its texture are 595 x 1136 like _7: no forced width
+			UIUtils.setCocosX(ui("_imgFrame"), popup.size.x * 0.50)
+			_setPanelPos(_rankingPanel, 0.50, 0.38)
+			_setPanelPos(_rebornPanel, 0.50, 0.38)
+			_setPanelPos(_achievementPanel, 0.50, 0.38)
+			_setPanelPos(_personalRecordPanel, 0.50, 0.37)
+			_setPanelContentSize(_rebornPanel, "_panel", Vector2(530, 633), "_imgBgr")
 	# (rebornPanel.adjustBtnReborn(dy) is empty in the JS)
 
 

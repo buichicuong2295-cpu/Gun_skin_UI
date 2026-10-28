@@ -57,6 +57,7 @@ func setCardID(id: int) -> void:
 	_cardId = id
 	Utility.reloadImageTexture(ui("_imgCard"), MemberShipUtils.getCardFile(id))
 	Utility.reloadImageTexture(ui("_imgIcon"), MemberShipUtils.getCardIconFile(id))
+	MemberShipUtils.alignCardIcon(ui("_imgIcon"), ui("_imgCard"), id)
 	MemberShipUtils.applyCardEffect(ui("_imgCard"), id)
 	MemberShipUtils.applyIconSpine(ui("_imgIcon"), id)
 	syncBenefits(id)

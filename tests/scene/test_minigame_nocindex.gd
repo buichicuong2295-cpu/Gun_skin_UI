@@ -129,6 +129,16 @@ func run() -> int:
 	_check("market tab shown", is_instance_valid(scene._market) and scene._market.visible)
 	_check("3 market slots", scene._market._slots().size() == 3)
 	await _shot("noc_1_market")
+	# the free candle badge (gift) bounces on the "Gọi vốn" tab's top corner, not above the tab bar
+	data._freeCandleNextTime = 0
+	scene._tabBar._syncBadgeFunding(data.isFreeCandleReady())
+	await _wait(0.6)
+	var fBadge: Control = scene._tabBar.ui("_badgeFunding")
+	var fBtn: Control = scene._tabBar.ui("_btnFunding")
+	var br := fBadge.get_global_rect()
+	print("  badge ", br, " button ", fBtn.get_global_rect())
+	_check("funding badge on its tab's corner", fBadge.visible and br.intersects(fBtn.get_global_rect())
+		and br.get_center().y < fBtn.get_global_rect().get_center().y)
 
 	# ── price tick
 	var t := _now()
@@ -226,12 +236,19 @@ func run() -> int:
 	var item: NocIndexData.Item = data.getItems()[0]
 	_check("sandbox at the bottom", is_equal_approx(item.getCurrentPrice(), 10.0))
 	_check("body lit", layer._highlights.size() == 1 and layer._highlights[0].node == scene.ui("_layoutBody"))
+	for i in 60:  # the hand comes after the tooltip typing
+		if is_instance_valid(layer._hand):
+			break
+		await _wait(0.1)
+	await _wait(0.3)
 	await _shot("noc_12_tut_market")
+	_check("hand on Tất tay", _handOn(layer, scene._marketTab.getFirstTradeButton(NocIndexConstants.TradeSide.BUY)))
 	tm.handleTradeButton(item, NocIndexConstants.TradeSide.BUY)
 	_check("sandbox buy", item.getOwnedQty() >= 1 and tm._step == NocIndexConstants.TutorialStep.PRICE_UP)
 	await _wait(3.0)
 	_check("price at the top", is_equal_approx(item.getCurrentPrice(), 15.0))
 	await _shot("noc_13_tut_price_up")
+	_check("hand on Bán sạch", _handOn(layer, scene._marketTab.getFirstTradeButton(NocIndexConstants.TradeSide.SELL)))
 	tm.handleTradeButton(item, NocIndexConstants.TradeSide.SELL)
 	await _wait(0.5)
 	var sell = scene.get_node_or_null(NocIndexSellSucessPopup.SCENE_NAME)
@@ -258,6 +275,22 @@ func run() -> int:
 	await _wait(0.3)
 	_check("tutorial torn down", not tm.isRunning() and not is_instance_valid(layer) or layer.is_queued_for_deletion())
 	_check("body back in the scene", (scene.ui("_layoutBody") as Node).get_parent() != layer)
+
+	# ── tutorial resumed (the candles already given): start() swaps the list for the sandbox one, then MARKET at once;
+	# the hand must point at the rebuilt "Tất tay", not at the old list's place
+	net.onInfoResponse(_info({seen = true, started = true, candleGranted = true, startCandle = 10}))
+	tm.start(scene)
+	var rlayer: NocIndexTutorialLayer = tm._layer
+	_check("resume: MARKET", tm._step == NocIndexConstants.TutorialStep.MARKET)
+	for i in 80:
+		if is_instance_valid(rlayer) and is_instance_valid(rlayer._hand):
+			break
+		await _wait(0.1)
+	await _wait(0.3)
+	await _shot("noc_17_tut_resume_market")
+	_check("resume: hand on Tất tay", _handOn(rlayer, scene._marketTab.getFirstTradeButton(NocIndexConstants.TradeSide.BUY)))
+	tm.finish(false)
+	await _wait(0.3)
 	scene.queue_free()
 	await _wait(0.3)
 	return _fail
@@ -483,3 +516,12 @@ func _findByClass(n: Node, cls: String) -> Node:
 			return r
 	return null
 
+
+## the hand's point (its glow centre) inside the button, near its centre
+func _handOn(layer: NocIndexTutorialLayer, btn: Control) -> bool:
+	if not is_instance_valid(layer._hand) or not is_instance_valid(btn):
+		return false
+	var p := layer._hand.get_global_transform().origin
+	var r := btn.get_global_rect()
+	print("  hand ", p, " button centre ", r.get_center(), " size ", r.size)
+	return p.distance_to(r.get_center()) < minf(r.size.x, r.size.y) * 0.35

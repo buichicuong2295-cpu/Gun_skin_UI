@@ -206,6 +206,8 @@ func onMG3EnterResponse(cmd: MG3EnterResponse) -> void:
 		updateListBetAmounts(cmd.buttonsList)
 		if _scene():
 			_scene().updateListPlayers(data.listPlayers)
+			if getStatus() == STATUS_STARTED:
+				_scene().syncBetPlayersCards()
 		activeBetButton(1)
 		sendMG3ReadyRequest()
 		updateMaxGiftCnt(int(LobbyModule.getInstance()._data.get("MINIGAME3_DAILY_GIFT_SEND", 0)))
@@ -268,6 +270,9 @@ func onMG3BetResponse(cmd: MG3BetResponse, id: int) -> void:
 		return
 	var layer := _scene()
 	if not layer:
+		# scene still loading: keep the bet in data so the ball is lit on entering (updateListPlayers / updateBetStatus)
+		if cmd.result == RESULT_CODE_SUCCESS and not data.isMe(cmd.userId):
+			data.playerBetLatCa(cmd.userId, cmd.amount, cmd.gold)
 		return
 	if layer.isDealing():
 		cmd.cmdID = id

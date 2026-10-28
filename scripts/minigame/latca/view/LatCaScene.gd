@@ -589,6 +589,7 @@ func updateListPlayers(listPlayers: Array) -> bool:
 		else:
 			p.visible = false
 			p.reset()
+			p.updatePlayerId(-1)  # getPlayer() must not return a hidden seat still holding the id of who left
 	return true
 
 
@@ -970,8 +971,21 @@ func updateBetStatus() -> void:
 		if not d:
 			continue
 		var p := getPlayer(d.getUserId())
-		if p and not p.hasBet() and d.isBet():
+		# not hasBet: updateListPlayers may have set it (a join / leave while dealing) without lighting the ball
+		if p and d.isBet() and not p.isCardActive():
 			doActionPlayerBetLatCa(d.getUserId())
+
+
+## entered mid-round (bet phase nearly over, no startNewGame): whoever bet shows a lit ball at once
+func syncBetPlayersCards() -> void:
+	if isDealing():
+		return
+	for d in LatCaModule.getInstance().getData().listPlayers:
+		if not d or d.userId <= 0 or not d.isBet():
+			continue
+		var p := getPlayer(d.userId)
+		if p and p.visible and not p.isCardActive():
+			p.forceActiveCard(getNextColorIndex())
 
 
 func doActionResult() -> void:
@@ -1071,9 +1085,9 @@ func result() -> void:
 	if cmdResult.winID != UserData.currentUserId and _labelGoldWinValue:
 		numGoldWin = _labelGoldWinValue
 	for r in cmdResult.usersList:
-		if r.card >= 0:
-			numPlayer += 1
 		if isMe(r.userId):
+			if r.card >= 0:
+				numPlayer += 1
 			guiLatCaUser.waitingOpenCard(2.0, r.card)
 			guiLatCaUser.curGold = cmdResult.gold
 			if r.card >= 0:
@@ -1081,6 +1095,12 @@ func result() -> void:
 		else:
 			var p := getPlayer(r.userId)
 			if p:
+				# the result is the truth: a ball in it is shown and lit before opening, even when the client
+				# missed the bet packet / the deal (entered while loading, mid-round...)
+				if r.card >= 0:
+					numPlayer += 1
+					if not p.isCardActive():
+						p.forceActiveCard(getNextColorIndex())
 				p.toOpenCard(randf_range(0.3, 1.3), r.card)
 	if numPlayer == 0:
 		for p in listGuiLatCaPlayers:

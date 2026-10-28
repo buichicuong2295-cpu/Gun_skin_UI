@@ -82,6 +82,8 @@ func onBingoEnterResponse(response: BingoEnterResponse) -> void:
 	var manager := BingoManager.getInstance()
 	var data := BingoData.getInstance()
 	manager.resetFreeModeRoomInfoBeingCall()
+	# ENTER starts a new session: drop callbacks left from the previous one (packets after leaving the scene)
+	BingoScene.queueCallback = []
 	BingoScene.enteredCallback = func():
 		manager._updateUserInfo()
 		manager._updateIndexBetButton(1)
@@ -127,6 +129,8 @@ func onBingoBetResponse(response: BingoBetResponse) -> void:
 	var data := BingoData.getInstance()
 	var layer := _scene()
 	if not layer:
+		# scene loading: queue it, replayed on entering (the JS dropped these bets before 3128e48230)
+		_queue(onBingoBetResponse.bind(response))
 		return
 	var isMe := data.isMe(response.userId)
 	match response.result:
@@ -250,7 +254,7 @@ func _onStarted(response: BingoStatusResponse, manager: BingoManager, layer: Bin
 		# came back while the bet countdown was running
 		if manager.getFlagInterruptInWaitingStatus():
 			manager.setFlagInterruptInWaitingStatus(false)
-			var timeSpent := Time.get_unix_time_from_system() - response.beginTime - 0.5
+			var timeSpent := BingoUtils.getServerNowSec() - response.beginTime - 0.5
 			if timeSpent > 0 and timeSpent <= response.betTime:
 				manager.updateFlagCanBet(true)
 				manager.updateRemainingBetTime(response.betTime - timeSpent)
@@ -306,6 +310,7 @@ func onBingoResultResponse(response: BingoResultResponse) -> void:
 			_checkAndLogNoWinner(response)
 		return
 	manager.setCmdResult(response)
+	layer.showMissingPlayerTickets(response.playersResult)
 	_checkAndLogNoWinner(response)
 	layer.doActionResult()
 	layer.eventCallback(BingoScene.RESULT_EVENT_ID.SHOW_USER_NUMBER, 0)

@@ -203,6 +203,14 @@ func playerBetLatCa(playerId: int, amount: float, nGold: float) -> void:
 
 
 func onPlayerJoinRoom(playerData: Player) -> void:
+	# the server may send JOIN for someone already in the ENTER list (joined while I entered): update that seat
+	for i in listPlayers.size():
+		var old = listPlayers[i]
+		if old and old.userId == playerData.userId:
+			playerData.setIsBet(old.isBet())
+			listPlayers[i] = playerData
+			playerData.nDiamondsBeforeWin = playerData.nDiamonds
+			return
 	var seat := getEmptySeatIndex()
 	if seat < 0 or seat >= listPlayers.size():
 		return

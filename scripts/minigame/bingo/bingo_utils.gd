@@ -48,6 +48,25 @@ static func createEmptyBingoBox() -> Dictionary:
 	return {}
 
 
+## the two tickets hold the same numbers (order does not matter: BingoTicket.setValue shuffles them on every set)
+static func isSameTicketNumbers(a: Array, b: Array) -> bool:
+	if a.size() != b.size():
+		return false
+	var x := a.duplicate()
+	var y := b.duplicate()
+	x.sort()
+	y.sort()
+	return x == y
+
+
+## server now (s): the round times (BINGO_STATUS beginTime) are server time, the device clock can be off by minutes
+static func getServerNowSec() -> float:
+	var system := SystemModule.getInstance()
+	if system.timeServer > 0:
+		return system.getTimeServer() / 1000.0
+	return Time.get_unix_time_from_system()
+
+
 ## ArrayUtil.shuffle (in place)
 static func sortListNumberBingo(list: Array) -> void:
 	list.shuffle()

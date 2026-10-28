@@ -1268,6 +1268,18 @@ func doActionUserJoinWhenResulting(cmd) -> void:
 		(ui("_imgWaiting") as Control).visible = true
 
 
+## a viewer who entered near the end of the bet phase may miss the TOKEN of earlier bettors: show tickets from the result
+func showMissingPlayerTickets(playersResult: Array) -> void:
+	for r in playersResult:
+		var tokens: Array = r.ticket.getValue() if r.ticket else []
+		var gui := getGUIPlayer(r.userId)
+		if not gui or tokens.size() <= 0 or gui._isShowedNumber:
+			continue
+		gui.setIsBet()
+		gui._initListIndex(tokens.size())
+		gui.fastShowAllNumber(tokens)
+
+
 func showImageWhenJoinResultingStatus(cmd) -> void:
 	addFakeGoldOnTable()
 	for r in cmd.playersResult:
@@ -1326,7 +1338,8 @@ func onGamePaused() -> void:
 	_isResumed = false
 	_isPaused = true
 	_pausedTimeReal = Time.get_unix_time_from_system() * 1000.0
-	_pausedTimeBingo = _pausedTimeReal / 1000.0 - BingoManager.getInstance().getStartTime()
+	# startTime is server time: subtract server now, not the device clock (a skewed clock made resume think the round was over)
+	_pausedTimeBingo = BingoUtils.getServerNowSec() - BingoManager.getInstance().getStartTime()
 	_statusOnPaused = BingoManager.getInstance().getStatus()
 	if is_instance_valid(calloutRemainTimeFinish):
 		calloutRemainTimeFinish.queue_free()

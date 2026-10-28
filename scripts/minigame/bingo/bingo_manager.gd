@@ -275,6 +275,7 @@ func resetGame() -> void:
 	var layer := _scene()
 	if not layer:
 		return
+	_showPendingWinGold(layer)
 	layer._reset()
 	if layer.guiUser:
 		layer.guiUser._newGame()
@@ -323,9 +324,9 @@ func setBetTime(time: float) -> void:
 	_betTime = time
 
 
-## server time (s) the round started; now (ms, like the JS Date.getTime fallback) when unknown
+## server time (s) the round started; server now when unknown
 func getStartTime() -> float:
-	return _startTime if _startTime >= 0 else Time.get_unix_time_from_system() * 1000.0
+	return _startTime if _startTime >= 0 else BingoUtils.getServerNowSec()
 
 
 func setStartTime(time: float) -> void:
@@ -353,6 +354,7 @@ func onResumed(timeResume: float) -> void:
 	if not response:
 		return
 	if statusCached == STATUS.RESULT:
+		timeResume = _clampResumeTimeIfBetting(timeResume, response.nResult)
 		if timeResume < getTimeOneGame(response.nResult):
 			layer._clearListBingoNumber()
 			response.time = timeResume
@@ -365,6 +367,7 @@ func onResumed(timeResume: float) -> void:
 
 
 func onResumedResult(timeResumed: float, response) -> void:
+	timeResumed = _clampResumeTimeIfBetting(timeResumed, response.nResult)
 	if timeResumed < getTimeOneGame(response.nResult):
 		response.time = timeResumed
 		if _scene():
@@ -381,6 +384,35 @@ func leaveRoom(nextScreen: int) -> void:
 		_cmdResultCache = null
 		setTimeCacheAfterResumed(-1)
 		ScreenMgr.viewScreenById(nextScreen)
+
+
+## I bet and the server is still in RESULT but the resume lands after the last number: rewind to the last number so
+## the replay plays it and the win / lose effect. Otherwise, in [last number, end of round) doActionUserJoinWhenResulting
+## takes the "wait" branch (ticket lit, no win effect, gold not added), and past the end the room is left before
+## FINISH pays the win (MG5Data.reset loses goldWin).
+func _clampResumeTimeIfBetting(timeResume: float, countNums: int) -> float:
+	var lastNumberTime: float = BingoScene.TOTAL_TIME_SHOW_NUMBER + maxi(0, countNums - 1) * BingoScene.TIME_EACH_NUMBER
+	if timeResume <= lastNumberTime:
+		return timeResume
+	if not _data.user.haveBet() or getStatus() != STATUS.RESULT:
+		return timeResume
+	return lastNumberTime
+
+
+## FINISHED came before my win effect added the gold (resumed near the end of RESULT, the replay cut off):
+## still show "+gold" and update the gold label so a win is never left unpaid on screen
+func _showPendingWinGold(layer: BingoScene) -> void:
+	var result := _cmdResult
+	if not result or not _data.isMe(result.myWinId) or not (result.myGoldWin > 0):
+		return
+	var guiUser = layer.guiUser
+	if not is_instance_valid(guiUser):
+		return
+	var goldAfterWin: float = result.myGold + result.myGoldWin
+	# showWin done (_currGold set) or running (_winGoldShown set when called): nothing to do
+	if guiUser._currGold >= goldAfterWin or guiUser._winGoldShown >= goldAfterWin:
+		return
+	guiUser.showWin(0, result.myGoldWin, goldAfterWin)
 
 
 func getTimeOneGame(countNums: int) -> float:

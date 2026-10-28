@@ -59,8 +59,10 @@ func _onClicked() -> void:
 	var popup := ProphecyOfferPopup.create(_offer, ProphecyManager.FROM_FLOW.MANUAL)
 	if popup == null:
 		return
+	# POPUP_ZORDER (showLayer), not the JS addChild(popup, 1000): Godot sorts z over the whole canvas, so 1000 put the
+	# offer above every popup it opens (the ZLP pay confirm, informs at POPUP_ZORDER) - the JS b4df9a7cfd bug class.
+	# The last child of ProphecyLayer at its children's top z already draws above them.
 	PopupManager.showLayer(popup, ProphecyOfferPopup.POPUP_NAME, parent)
-	popup.z_index = 1000
 
 
 func _tickCountdown() -> void:

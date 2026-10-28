@@ -107,7 +107,7 @@ func _showNameLines(isGear: bool) -> void:
 
 func setCost(cost: float) -> void:
 	var txt: Label = ui("_txtCost")
-	txt.text = MeowUtils.formatNumber(cost, 13)
+	txt.text = StrUtils.formatNumber(cost, 13)
 	txt.size = txt.get_combined_minimum_size()
 	_alignCost.call_deferred()
 
@@ -128,7 +128,7 @@ func setRemainBuy(remain: int, limit: int) -> void:
 	if limit >= 9007199254740991:
 		txt.visible = false
 		return
-	txt.text = Localization.text("txt_remain_buy").replace("{amount}", MeowUtils.formatNumber(remain, 13) + "/" + MeowUtils.formatNumber(limit, 13))
+	txt.text = Localization.text("txt_remain_buy").replace("{amount}", StrUtils.formatNumber(remain, 13) + "/" + StrUtils.formatNumber(limit, 13))
 	txt.visible = true
 
 

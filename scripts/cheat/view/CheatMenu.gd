@@ -215,7 +215,7 @@ func _updateEditBoxCustomValueString() -> void:
 	if _customValue == null:
 		return
 	var propertyName: String = _propertyNames[_selectedPropertyIdx] if _selectedPropertyIdx < _propertyNames.size() else ""
-	_editBoxCustomValue.text = MeowUtils.formatNumber(_customValue, 18) + " " + propertyName
+	_editBoxCustomValue.text = StrUtils.formatNumber(_customValue, 18) + " " + propertyName
 
 
 ## the user typed in the custom value box: the quick value is dropped

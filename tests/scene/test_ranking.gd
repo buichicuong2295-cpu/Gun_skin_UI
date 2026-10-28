@@ -69,7 +69,9 @@ func run() -> int:
 	lst.putShort(30)
 	for i in 30:
 		var uid := 777000 + i
-		lst.putInt(uid); lst.putString("Player %d" % i); lst.putDouble((30 - i) * 1000.0 + (5 if uid == 777012 else 0))
+		lst.putInt(uid); lst.putString("Player %d" % i if i % 3 else "ThuyKulathuy%d" % i)
+		# scores of a real table (14 digits with commas: they ran under the gifts before meow.cc.fixTextWidth)
+		lst.putDouble((30 - i) * 563097071.0 + (5 if uid == 777012 else 0))
 		lst.putDouble(now); lst.putDouble(1000000.0 * i); lst.putShort(0)
 	lst.putShort(2)
 	lst.putShort(0); lst.putShort(2); lst.putByte(2)
@@ -94,6 +96,12 @@ func run() -> int:
 	await get_tree().create_timer(1.0).timeout
 	_check("table: 30 rows, my row", layer != null and layer.getRows().size() == 30 and layer.getMyRankItem() != null)
 	await _shot("ranking_table")
+	var wide := 0.0
+	for r in layer.getRows():
+		var lp := (r.get_meta(&"item").ui("_labelPoint") as Label)
+		var f: Font = lp.label_settings.font if lp.label_settings.font else lp.get_theme_font(&"font")
+		wide = maxf(wide, f.get_string_size(lp.text, HORIZONTAL_ALIGNMENT_LEFT, -1, lp.label_settings.font_size).x)
+	_check("scores fit 165 px (%.0f)" % wide, wide <= 166)
 	var row: Control = layer.getRows()[2]
 	layer.showUserDetails(m.getListRank()[2], row.get_meta(&"item"))
 	await get_tree().create_timer(0.4).timeout

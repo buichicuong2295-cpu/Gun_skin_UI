@@ -453,7 +453,7 @@ func getGearHintStr(itemID: int) -> String:
 	if not gearData:
 		return ""
 	var strMaxLevel := Localization.text("txt_max_level_2").replace("@color@", "#ffffff") \
-		.replace("{level}", MeowUtils.formatNumber(gearData.getMaxLevel(), 13))
+		.replace("{level}", StrUtils.formatNumber(gearData.getMaxLevel(), 13))
 	var desc := HtmlText.richTextStrToHtmlStr(strMaxLevel)
 	desc += "\n" + EndlessBossUtils.getStrStatMaxBuffs(getPreviewedGearMaxBuffs(gearType, rarityType), "#FFFFFF")
 	return desc

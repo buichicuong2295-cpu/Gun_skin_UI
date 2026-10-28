@@ -33,7 +33,7 @@ func _initEmpty() -> void:
 ## the cost text with the energy icon: the label has its place once in the tree
 func _initCost(energyCost: float) -> void:
 	var lbl: Label = ui("_txtBtnPlayCost")
-	lbl.text = MeowUtils.formatNumber(energyCost, 13)
+	lbl.text = StrUtils.formatNumber(energyCost, 13)
 	var t := EndlessBossUi.textWithIconFromLabel(lbl, EndlessBossUtils.getEnergyImgPath())
 	EndlessBossUi.fitIconHeight(t)
 	_txtBtnPlayCost = t

@@ -51,7 +51,7 @@ static func checkItemUseTime(itemID: int) -> bool:
 
 ## createTextItem(itemID, amount, sign, num): "+1,000" + item icon, default font 30, black outline 2
 static func createTextItem(itemID: int, itemAmount: float, sign: String, num: int = 13) -> TextWithIcon:
-	var text := sign + MeowUtils.formatNumber(itemAmount, num)
+	var text := sign + StrUtils.formatNumber(itemAmount, num)
 	var txt := TextWithIcon.create(text, Utility.getDefaultFont(), 30, ItemUtils.getItemImage(itemID))
 	txt.enableOutline(Color.BLACK, 2)
 	_fitIconHeight(txt)

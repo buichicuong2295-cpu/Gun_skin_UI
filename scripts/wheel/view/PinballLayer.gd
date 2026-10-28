@@ -196,7 +196,7 @@ func _setShell(v: float) -> void:
 
 
 func _setCost(cost: float) -> void:
-	_label("_txtTokenCost").text = MeowUtils.formatNumber(cost, 7, false)
+	_label("_txtTokenCost").text = StrUtils.formatNumber(cost, 7)
 
 
 func _setCurrentBetIndex(index: int) -> void:
@@ -892,7 +892,7 @@ class MilestoneLayout extends RefCounted:
 		_current = floorf(current)
 		_required = required
 		var txt := n("_txtProgress") as Label
-		txt.text = "%s/%s" % [MeowUtils.formatNumber(_current, 15, false), MeowUtils.formatNumber(required, 15, false)]
+		txt.text = "%s/%s" % [StrUtils.formatNumber(_current), StrUtils.formatNumber(required)]
 		var visibleCnt := _nodeGifts.filter(func(g): return g.visible).size()
 		var nextGift: Control = _nodeGifts[visibleCnt - 1] if visibleCnt > 0 else _nodeGifts[0]
 		var fullWidth := nextGift.position.x + nextGift.pivot_offset.x

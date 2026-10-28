@@ -169,7 +169,7 @@ func setOnSpinDoneCallback(cb: Callable) -> void:
 
 
 func _setTxtReward(v: float) -> void:
-	_txtReward.setString(MeowUtils.formatNumber(v, 15, true))
+	_txtReward.setString(StrUtils.formatNumber(v))
 
 
 func getRewardText() -> String:
@@ -256,7 +256,7 @@ func getCurrentIndex() -> int:
 func onChangeIndex(index: int) -> void:
 	if not _started or index < 0:
 		return
-	_setTxtReward(_multiples[index] * _originReward)
+	_txtReward.setString(StrUtils.formatNumber(_multiples[index] * _originReward, 15))  # setReward(reward): 15 characters
 
 
 func _onSpinningDone() -> void:

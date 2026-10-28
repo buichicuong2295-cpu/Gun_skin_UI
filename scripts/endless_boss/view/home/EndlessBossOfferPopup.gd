@@ -202,7 +202,7 @@ func _onSelectChannel(channel: int) -> void:
 func _updatePayButton() -> void:
 	# price 0: the server says the user can't buy this offer (VN only for now)
 	(ui("_layoutPay") as Control).visible = _price > 0
-	(ui("_txtPrice") as Label).text = _pack.getPriceText() if _pack else MeowUtils.formatNumber(_price, 13)
+	(ui("_txtPrice") as Label).text = _pack.getPriceText() if _pack else StrUtils.formatNumber(_price, 13)
 	var bonusPercent := float(_offer.get("bonusPercent", 0))
 	(ui("_imgBonus") as Control).visible = bonusPercent > 0
 	(ui("_txtBonusPercent") as Label).text = "+" + _num(bonusPercent) + "%"

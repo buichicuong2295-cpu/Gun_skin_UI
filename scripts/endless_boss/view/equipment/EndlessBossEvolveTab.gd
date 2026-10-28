@@ -250,9 +250,9 @@ func _updateMergeProgress() -> void:
 		s = Localization.text("txt_endless_boss_evolve_need_2" if not hasEnoughPearl else "txt_endless_boss_evolve_need_3")
 	elif not hasEnoughPearl:
 		s = Localization.text("txt_endless_boss_evolve_need_4")
-	s = s.replace("@color@", "#E9781C").replace("{gearAmount}", MeowUtils.formatNumber(remainGears, 13))
+	s = s.replace("@color@", "#E9781C").replace("{gearAmount}", StrUtils.formatNumber(remainGears, 13))
 	if not hasEnoughPearl:
-		var pearlCost := "<stroke = 1;#000000><shadow = 0;-1;#000000>%s</shadow></stroke>" % MeowUtils.formatNumber(remainPearl, 4) \
+		var pearlCost := "<stroke = 1;#000000><shadow = 0;-1;#000000>%s</shadow></stroke>" % StrUtils.formatNumber(remainPearl, 4) \
 			+ EndlessBossUtils.richImage(EndlessBossUtils.getPearlImgPath(), 0.3)
 		s = s.replace("{pearlCost}", pearlCost)
 	EndlessBossUi._setText(ui("_txtMergeTooltip"), HtmlText.richTextStrToHtmlStr(s))

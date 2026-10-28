@@ -71,7 +71,7 @@ func _updateGearItem() -> void:
 	(ui("_txtDescriptionGear") as Control).visible = true
 	(ui("_txtDescription") as Control).visible = false
 	var strMaxLevel := Localization.text("txt_max_level_2").replace("@color@", "#FFFFFF") \
-		.replace("{level}", MeowUtils.formatNumber(gearData.getMaxLevel(), 13))
+		.replace("{level}", StrUtils.formatNumber(gearData.getMaxLevel(), 13))
 	var desc := HtmlText.richTextStrToHtmlStr(strMaxLevel)
 	desc += "\n" + EndlessBossUtils.getStrStatMaxBuffs(gearData.getMaxBuffs() if gearData.getMaxBuffs() else [], "#FFFFFF")
 	EndlessBossUi._setText(ui("_txtDescriptionGear"), desc)

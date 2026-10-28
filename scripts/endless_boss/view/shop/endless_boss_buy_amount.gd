@@ -71,7 +71,7 @@ func updateNumbers() -> void:
 		return
 	_value = getValue()
 	_edit.text = str(_value)
-	(_popup.ui("_txtEditBoxTextDisplay") as Label).text = MeowUtils.formatNumber(_value, 13)
+	(_popup.ui("_txtEditBoxTextDisplay") as Label).text = StrUtils.formatNumber(_value, 13)
 	_calcTotalPrice()
 	_updateLimit()
 	if onChanged.is_valid():
@@ -82,7 +82,7 @@ func updateNumbers() -> void:
 
 func _calcTotalPrice() -> void:
 	var txt: Label = _popup.ui("_txtCost")
-	txt.text = MeowUtils.formatNumber(getTotalCost(_value), 13)
+	txt.text = StrUtils.formatNumber(getTotalCost(_value), 13)
 	txt.size = txt.get_combined_minimum_size()
 	EndlessBossUi.alignCenterNodes([txt, _popup.ui("_imgCostIcon")], 5)
 	_setButtonEnabled(_popup.ui("_imgBtnBuy"), canBuy(), false)
@@ -120,7 +120,7 @@ func _updateLimit() -> void:
 		return
 	var remain := maxi(0, _data.getRemainBuyCount() - getValue())
 	txt.text = Localization.text("txt_remain_2").replace("{amount}",
-		MeowUtils.formatNumber(remain, 13) + "/" + MeowUtils.formatNumber(limit, 13))
+		StrUtils.formatNumber(remain, 13) + "/" + StrUtils.formatNumber(limit, 13))
 	txt.visible = true
 
 

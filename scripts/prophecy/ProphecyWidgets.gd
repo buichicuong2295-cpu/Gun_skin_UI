@@ -474,7 +474,7 @@ class MilestoneWidget extends BaseNode:
 	func _setProgress(current: float, required: int) -> void:
 		_current = floori(current)
 		_required = required
-		_txtProgress.text = MeowUtils.formatNumber(_current) + "/" + MeowUtils.formatNumber(required)
+		_txtProgress.text = StrUtils.formatNumber(_current) + "/" + StrUtils.formatNumber(required)
 		var visibleCnt := _nodeGifts.filter(func(n): return n.visible).size()
 		var nextGift: Control = _nodeGifts[visibleCnt - 1] if visibleCnt > 0 else _nodeGifts[0]
 		var fullWidth := EventUiUtils.getPos(nextGift).x

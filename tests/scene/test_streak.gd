@@ -123,7 +123,12 @@ func run() -> int:
 	await _shot("streak_milestone_reward")
 	if rp:
 		rp._close()
-		await get_tree().create_timer(2.5).timeout
+		await get_tree().create_timer(0.7).timeout
+		# the flying icons draw above the streak popup (they flew under it)
+		var fx := scene.get_node_or_null("StreakCollectFx") as Control
+		_check("collect icons above the popups", fx != null and fx.z_index > view.z_index 			and not fx.find_children("collect_item", "Sprite2D", true, false).is_empty())
+		await _shot("streak_milestone_collect")
+		await get_tree().create_timer(1.4).timeout
 	for c in scene.get_children():
 		if c is ClaimItemLayer or c is StreakRewardPopup:
 			c.queue_free()

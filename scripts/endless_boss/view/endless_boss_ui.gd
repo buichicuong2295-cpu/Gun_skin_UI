@@ -109,7 +109,7 @@ static func updateTextAmount(text: Control, from: float, to: float, duration: fl
 		var value := roundf(v)
 		var s: String = formatFunc.call(value) if formatFunc.is_valid() else ""
 		if s == "":
-			s = MeowUtils.formatNumber(value, 13)
+			s = StrUtils.formatNumber(value, 13)
 		_setText(text, s), from, to, duration)
 	if callback.is_valid():
 		t.tween_callback(callback)

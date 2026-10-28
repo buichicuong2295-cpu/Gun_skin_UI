@@ -2,7 +2,8 @@
 ## 3 lines as the native (JSB) director: "GL verts", "GL calls", "<fps> / <seconds per frame>", refreshed every 0.5 s
 ## (CC_DIRECTOR_STATS_INTERVAL). Shown as the JS build: project.json "showFPS" is true on every build but live
 ## (build-tool build.js), FPS.loadDisplayStatsSetting keeps the saved DISPLAY_STATS_SETTING over it, the cheat menu
-## FPS button toggles and saves it. Dev builds also toggle with F3 / a 3-finger tap.
+## FPS button toggles and saves it. Dev builds also toggle with F3 / a 3-finger tap. Once a finger touched, a 4th line
+## lists the touch indexes down and the most at once (multi-touch check on the phones).
 ## Godot counts primitives (triangles / lines / points), not vertices: the "GL verts" line is the
 ## RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME of every viewport (a Cocos quad = 4 verts = 2 primitives here).
 ## Seconds per frame as Director::calculateMPF: start of drawScene to after swapBuffers, so the whole frame (vsync
@@ -47,6 +48,8 @@ var _cpuAt := 0
 var _cpuParts := PackedInt64Array([0, 0, 0, 0])  # nodes, after, draw, wait
 var _packets: Dictionary[int, PackedInt64Array] = {}  # addPacket: packet id -> [usec, count]
 var _parts: Dictionary[StringName, int] = {}  # addPart: usec per part since the last [FrameLog] line
+var _touches: Dictionary[int, bool] = {}  # InputEventScreenTouch index -> down (multi-touch check on the phones)
+var _touchMax := 0  # the most fingers down at once since the stats were shown
 
 
 func _ready() -> void:
@@ -78,7 +81,7 @@ func _ready() -> void:
 	_panel.name = "Stats"
 	_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var bg := StyleBoxFlat.new()
-	bg.bg_color = Color(0, 0, 34 / 255.0, 0.7)  # cc.profiler's rgb(0, 0, 34), see-through
+	bg.bg_color = Color(0, 0, 34 / 255.0, 0.35)  # cc.profiler's rgb(0, 0, 34), see-through (0.7 hid the game)
 	bg.set_content_margin_all(4)
 	_panel.add_theme_stylebox_override("panel", bg)
 	add_child(_panel)
@@ -123,6 +126,9 @@ func _process(delta: float) -> void:
 			RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME),
 			RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME),
 			_frames / _accumDt, _secondsPerFrame]
+		if _touchMax > 0:
+			_label.text += "
+touch: %s (max %d)" % [str(_touches.keys()), _touchMax]
 		_frames = 0
 		_accumDt = 0.0
 	_logFrame(delta)
@@ -405,6 +411,13 @@ func getStatsText() -> String:
 func _input(event: InputEvent) -> void:
 	if GC.isLiveBuild():  # live: the cheat menu only (as the JS)
 		return
+	if event is InputEventScreenTouch and visible:
+		var st := event as InputEventScreenTouch
+		if st.pressed:
+			_touches[st.index] = true
+		else:
+			_touches.erase(st.index)
+		_touchMax = maxi(_touchMax, _touches.size())
 	if (event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F3) \
 		or (GameUtils.isRealTouch(event) and event.pressed and event.index == 2):
 		setDisplayStats(not visible)

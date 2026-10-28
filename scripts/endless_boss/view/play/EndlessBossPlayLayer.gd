@@ -1471,7 +1471,7 @@ func updateBossHP(hp: float, maxHP: float) -> void:
 		_bossHpTween.kill()
 	_bossHpTween = bar.create_tween()
 	_bossHpTween.tween_property(bar, "value", percent * bar.max_value, 0.15)
-	(ui("_txtBossHP") as Label).text = MeowUtils.formatNumber(roundf(hp), 13)
+	(ui("_txtBossHP") as Label).text = StrUtils.formatNumber(roundf(hp), 13)
 
 
 ## endless_boss.Orb

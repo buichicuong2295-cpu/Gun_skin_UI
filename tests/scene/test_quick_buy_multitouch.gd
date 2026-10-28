@@ -224,6 +224,33 @@ func run() -> int:
 	_touch(1, pb, false)
 	await get_tree().process_frame
 	_check("both released", not a._holding and not b._holding)
+	# in the room: finger 0 holds on the sea to fire, finger 1 taps an item icon
+	quick.hide_popup()
+	await get_tree().create_timer(0.6).timeout
+	var icon: ButtonItemSkill = null
+	for s in scene.guiSkillItemList.listSkills:
+		if is_instance_valid(s) and s.itemId == ID.FREEZE:
+			icon = s
+	_check("freeze icon in the item bar", icon != null and icon.is_visible_in_tree())
+	if icon:
+		var taps := [0]
+		icon.pressed.connect(func(): taps[0] += 1)
+		var sea := Vector2(get_viewport().get_visible_rect().size.x * 0.5, get_viewport().get_visible_rect().size.y * 0.4)
+		var pi := icon.get_global_rect().get_center()
+		_touch(0, sea, true)
+		await get_tree().process_frame
+		await _drag(0, sea, sea + Vector2(20, 10))
+		_check("finger 0 on the sea: firing", scene._touching)
+		_touch(1, pi, true)
+		await get_tree().process_frame
+		_touch(1, pi, false)
+		await get_tree().process_frame
+		await _shot("room_fire_and_tap_icon")
+		print("  fire + icon tap: taps %d touching %s" % [taps[0], scene._touching])
+		_check("finger 1 taps the item icon while finger 0 fires", taps[0] == 1)
+		_check("finger 0 still firing", scene._touching)
+		_touch(0, sea + Vector2(20, 10), false)
+		await get_tree().process_frame
 	Net._client = keepClient
 	Net._loginSuccess = keepLogin
 	Net._isConnected = keepConn

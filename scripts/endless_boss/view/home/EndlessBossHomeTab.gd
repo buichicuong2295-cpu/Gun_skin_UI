@@ -219,7 +219,7 @@ func _runSequence(spine: EventSpine, names: Array) -> void:
 
 
 func _initEnergyCost() -> void:
-	var strEnergyCost := MeowUtils.formatNumber(_inventory.getEnergyData().getEnergyCostToPlay(), 13)
+	var strEnergyCost := StrUtils.formatNumber(_inventory.getEnergyData().getEnergyCostToPlay(), 13)
 	(ui("_txtBtnPlayCost") as Label).text = strEnergyCost
 	(ui("_txtBtnQuickPlayCost") as Label).text = strEnergyCost
 	_txtBtnPlayCost = EndlessBossUi.textWithIconFromLabel(ui("_txtBtnPlayCost"), EndlessBossUtils.getEnergyImgPath())
@@ -485,7 +485,7 @@ func _reloadScenario() -> void:
 
 
 func _reloadPower() -> void:
-	(ui("_txtUserPower") as Label).text = MeowUtils.formatNumber(_inventory.getTotalPower(), 13)
+	(ui("_txtUserPower") as Label).text = StrUtils.formatNumber(_inventory.getTotalPower(), 13)
 
 
 func _reloadStreak() -> void:

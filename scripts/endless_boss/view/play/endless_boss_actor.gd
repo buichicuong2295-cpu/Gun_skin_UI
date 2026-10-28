@@ -136,7 +136,7 @@ func onSkillCooldownDone(_skillID: int) -> void: pass
 # ──────────────────────── floating texts ────────────────────────
 
 func _showTxtDamage(damage: float, isCritical: bool) -> void:
-	var txt := _showTxtFloatUp("-" + MeowUtils.formatNumber(damage, 13))
+	var txt := _showTxtFloatUp("-" + StrUtils.formatNumber(damage, 13))
 	Utility.setTextColor(txt, Color("#FF0000"))
 	Utility.setOutline(txt, Color.BLACK, 2)
 	if isCritical:
@@ -153,7 +153,7 @@ func _showTxtDamage(damage: float, isCritical: bool) -> void:
 
 
 func _showTxtHeal(hpAdd: float) -> void:
-	var txt := _showTxtFloatUp("+" + MeowUtils.formatNumber(hpAdd, 13))
+	var txt := _showTxtFloatUp("+" + StrUtils.formatNumber(hpAdd, 13))
 	Utility.setTextColor(txt, Color("#00FF00"))
 	Utility.setOutline(txt, Color.BLACK, 2)
 

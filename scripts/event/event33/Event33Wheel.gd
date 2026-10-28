@@ -21,6 +21,9 @@ const MULTI_COLOR_DEFAULT := ["#FFFFFF", "#1352be"]
 ## label anchored at `anchor` (Cocos, y up) placed at the Cocos point p of its parent
 static func placeLabel(lbl: Label, p: Vector2, anchor: Vector2) -> void:
 	lbl.size = lbl.get_minimum_size()
+	# the converter's pivot_offset_ratio adds to pivot_offset (UIUtils.pivotOf): the anchor counted twice, a wider amount
+	# ("1000", "500K") ended further off its item
+	lbl.pivot_offset_ratio = Vector2.ZERO
 	lbl.pivot_offset = Vector2(lbl.size.x * anchor.x, lbl.size.y * (1 - anchor.y))
 	EventUiUtils.setPos(lbl, p)
 
@@ -425,7 +428,7 @@ class GiftItem extends BaseNode:
 
 	func setItemAmount(itemAmount: float) -> void:
 		_itemAmount = itemAmount
-		_txtAmount.text = MeowUtils.formatNumber(itemAmount, 4)
+		_txtAmount.text = StrUtils.formatNumber(itemAmount, 4)
 		_adjustTextPos()
 
 	## gifts: ica.proto.common.DataGift[]
@@ -439,7 +442,7 @@ class GiftItem extends BaseNode:
 		_btnChange.visible = options.size() > 0
 
 	func setXItemAmount(x: float) -> void:
-		_txtAmount.text = MeowUtils.formatNumber(_itemAmount * x, 4)
+		_txtAmount.text = StrUtils.formatNumber(_itemAmount * x, 4)
 		_adjustTextPos()
 
 	func getWheelItemID() -> int: return _id
@@ -586,7 +589,7 @@ class MultipleItem extends BaseNode:
 
 	func setX(value: float) -> void:
 		_value = value
-		_txtX.text = "x" + MeowUtils.formatNumber(value, 5)
+		_txtX.text = "x" + StrUtils.formatNumber(value, 5)
 		Event33Wheel.placeLabel(_txtX, Vector2.ZERO, Vector2(0.5, 0.5))
 
 	func setMultiColor(textColor: Color, outlineColor: Color) -> void:

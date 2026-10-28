@@ -105,6 +105,8 @@ func _updateNormalItem() -> void:
 	(ui("_txtDescriptionGear") as Control).visible = false
 	(ui("_txtDescription") as Control).visible = false
 	_statItem.visible = false
+	var rootH: float = (ui("_root") as Control).size.y
+	EventUiUtils.setY(ui("_txtDescriptionGear"), 0.5 * rootH)
 	var isBBGunPiece := im.checkItemCategory(itemID, ItemConstants.CATEGORY.BB_GUN_PIECE)
 	var config := im.getItemConfig(itemID)
 	if not EndlessBossUtils.isSkin(itemID) and not isBBGunPiece:
@@ -113,6 +115,7 @@ func _updateNormalItem() -> void:
 	elif isBBGunPiece:
 		var d: Control = ui("_txtDescriptionGear")
 		d.visible = true
+		EventUiUtils.setY(d, 0.48 * rootH)
 		EndlessBossUi._setText(d, config.getDescription() if config else "")
 	else:
 		var skinStat = _inventory.getSkinStatByItemID(itemID)

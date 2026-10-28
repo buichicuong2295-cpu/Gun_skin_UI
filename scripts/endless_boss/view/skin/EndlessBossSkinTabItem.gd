@@ -49,6 +49,11 @@ func setInfo(info: ItemData, idx: int = 0, delegate = null) -> void:
 func getData() -> ItemData: return _data
 
 
+## _useTxtATT: false — no attribute line ("+1% vàng" under the name): the boss mode stats take its place
+func setAttDescription(_att: String) -> void:
+	(ui("_txtATT") as Control).visible = false
+
+
 func updateEquippedState() -> void:
 	var isSelected := _inventory.isSelectedSkin(getId())
 	select(isSelected)

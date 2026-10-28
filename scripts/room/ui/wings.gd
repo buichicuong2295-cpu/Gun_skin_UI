@@ -61,6 +61,33 @@ static func createShow(type: int) -> Node2D:
 	return n
 
 
+## SpineWings (wings/SpineWings.js): its wings are under a "node" child (the other wings are children of the root)
+static func isSpineWings(type: int) -> bool:
+	_load()
+	var kids: Array = _layouts.get(str(type), {}).get("wings", {}).get("children", [])
+	return kids.size() == 1 and str(kids[0].get("name", "")) == "node"
+
+
+## Wings.setWingRotation(r): rotation r - 90; SpineWings: 90 - r
+static func setWingRotation(wing: Node2D, type: int, rotation: float) -> void:
+	wing.rotation_degrees = 90 - rotation if isSpineWings(type) else rotation - 90
+
+
+## Wings.adjustPosEndlessBoss: nothing; SpineWings: wingLeft 200 px lower, wingRight at its y
+static func adjustPosEndlessBoss(wing: Node2D, type: int) -> void:
+	if not isSpineWings(type):
+		return
+	var node := wing.get_node_or_null("node") as Node2D
+	var wingLeft := node.get_node_or_null("wingLeft") as Node2D if node else null
+	if wingLeft == null:
+		return
+	var y := CCNodeTree.toCocos(wingLeft, wingLeft.position).y - 200
+	wingLeft.position = CCNodeTree.toLocal(wingLeft, Vector2(CCNodeTree.toCocos(wingLeft, wingLeft.position).x, y))
+	var wingRight := node.get_node_or_null("wingRight") as Node2D
+	if wingRight:
+		wingRight.position = CCNodeTree.toLocal(wingRight, Vector2(CCNodeTree.toCocos(wingRight, wingRight.position).x, y))
+
+
 ## the scale showWing gives each wing
 static func scaleFor(type: int) -> float:
 	match type:

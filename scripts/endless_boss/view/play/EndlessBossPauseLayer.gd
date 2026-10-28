@@ -29,8 +29,10 @@ func _initUI() -> void:
 		t.enableOutline(Color.BLACK, 1)
 		t.enableShadow(Color.BLACK, Vector2(0, 2))
 		t.setDx(10)
-		lbl.get_parent().add_child(t)
-		t.position = lbl.position + lbl.size * 0.5 - t.size * 0.5
+		var btn := lbl.get_parent() as Control
+		btn.add_child(t)
+		# at the text's anchor point (not in the tree yet: lbl.position is not laid out, use its anchors / offsets)
+		t.position = Vector2(lbl.anchor_left * btn.size.x + lbl.offset_left, lbl.anchor_top * btn.size.y + lbl.offset_top) 			+ UIUtils.pivotOf(lbl)
 		lbl.visible = false
 	_alignTitle.call_deferred()
 	_gridViewOrbs = GridView.create(6)

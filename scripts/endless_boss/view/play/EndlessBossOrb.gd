@@ -28,6 +28,9 @@ func _build() -> void:
 	var root: Control = ui("_layoutRoot")
 	size = root.size
 	pivot_offset = size * 0.5  # the orb's anchor is its centre
+	# alignCenter(_layoutRoot): the layout fills the orb (the converter left it around the zero-size root's origin)
+	root.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	root.position = Vector2.ZERO
 	_spineLevelUp = _attachSpine("_spineLevelUp", "fx_orb", 0.8)
 	_spineLevelMax = _attachSpine("_spineLevelMax", "fx_max", 0.6)
 	(ui("_imgFrame") as Control).visible = false

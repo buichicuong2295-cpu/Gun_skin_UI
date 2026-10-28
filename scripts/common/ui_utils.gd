@@ -114,6 +114,12 @@ static func setCocosHeight(node: Control, h: float) -> void:
 	var anchor_y := node.position.y + node.pivot_offset.y
 	if node is NinePatchRect:
 		_fitScale9(node as NinePatchRect, Vector2(node.size.x, h))
+	if _outOfTreeAnchored(node, node.anchor_top, node.anchor_bottom):
+		var offY := node.offset_top + node.pivot_offset.y
+		node.pivot_offset.y = py * h
+		node.offset_top = offY - py * h
+		node.offset_bottom = node.offset_top + h
+		return
 	node.size.y = h
 	node.pivot_offset.y = py * h
 	node.position.y = anchor_y - py * h
@@ -139,9 +145,23 @@ static func setCocosWidth(node: Control, w: float) -> void:
 	var anchor_x := node.position.x + node.pivot_offset.x
 	if node is NinePatchRect:
 		_fitScale9(node as NinePatchRect, Vector2(w, node.size.y))
+	if _outOfTreeAnchored(node, node.anchor_left, node.anchor_right):
+		var offX := node.offset_left + node.pivot_offset.x
+		node.pivot_offset.x = px * w
+		node.offset_left = offX - px * w
+		node.offset_right = node.offset_left + w
+		return
 	node.size.x = w
 	node.pivot_offset.x = px * w
 	node.position.x = anchor_x - px * w
+
+
+## Out of the tree a Control's size / position setters write the offsets of BOTH axes from its last in-tree position
+## against a zero parent rect (Control.get_parent_anchorable_rect): a percent-anchored node moved by anchor x parent
+## size once added back (the Endless Boss skin cells recycled by the grid: icons drawn half a cell lower and to the
+## right). Out of the tree the offsets are set directly.
+static func _outOfTreeAnchored(node: Control, a0: float, a1: float) -> bool:
+	return not node.is_inside_tree() and is_equal_approx(a0, a1)
 
 
 ## node.x (Cocos, anchor point) for nodes converted with equal left/right anchors

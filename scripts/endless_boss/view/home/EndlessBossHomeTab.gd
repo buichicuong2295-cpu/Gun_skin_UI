@@ -90,7 +90,7 @@ func _ready() -> void:
 	_adjust()
 	_initEnergyCost()  # the labels have their layout now
 	_updatePlayInProgress()
-	_gridViewLeft.position = Vector2(10 - _gridViewLeft.getMargin(), (ui("_root") as Control).size.y * (1 - 0.67))
+	_placeGridViewLeft()
 	_updateMapInfo()
 	_reloadMapRewards()
 	_mapProgress.reload()
@@ -253,8 +253,14 @@ func _initGridViewRight() -> void:
 	_gridViewLeft = GridView.create(1)
 	_gridViewLeft.setMargin(margin)
 	root.add_child(_gridViewLeft)
-	_gridViewLeft.position = Vector2(10 - margin, root.size.y * (1 - 0.67))
 	_reloadOfferIcon()
+
+
+## anchor (0, 1) at (10 - margin, root.height * 0.67) (Cocos). GridView keeps its centre when its cells change: placed
+## again after each setCells (an offer coming / expiring moved the icon by half its size)
+func _placeGridViewLeft() -> void:
+	var root: Control = ui("_root")
+	_gridViewLeft.position = Vector2(10 - _gridViewLeft.getMargin(), root.size.y * (1 - 0.67))
 
 
 ## the offer icon only while an offer is valid; expired -> out of the grid
@@ -264,10 +270,12 @@ func _reloadOfferIcon(_d = null) -> void:
 	var offer = _manager.getOffer()
 	if offer == null:
 		_gridViewLeft.setCells([], true)
+		_placeGridViewLeft()
 		return
 	var offerIcon := EndlessBossOfferIcon.create(offer)
 	offerIcon.setExpiredCallback(func(_icon = null): _reloadOfferIcon())
 	EndlessBossUi.setGridCells(_gridViewLeft, [offerIcon])
+	_placeGridViewLeft()
 
 
 func getOfferIcon() -> EndlessBossOfferIcon:

@@ -55,6 +55,7 @@ var _touchMax := 0  # the most fingers down at once since the stats were shown
 func _ready() -> void:
 	layer = 128
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	_addTouchRouter()
 	_hasCpu = ClassDB.class_has_method(&"SpineSprite", &"thread_cpu_usec")
 	_addMark(-0x7fffffff, func():
 		_cpuPart(3)
@@ -401,6 +402,19 @@ func addPacket(id: int, from: int) -> void:
 	e[0] += Time.get_ticks_usec() - from
 	e[1] += 1
 	_packets[id] = e
+
+
+## TouchRouter (the 2nd finger presses the UI) as the root's first child: _input runs from the last node to the first,
+## so the scene and this overlay see a touch before the router takes it. Added from here rather than listed in
+## [autoload]: a CDN update (script files only) brings it to builds already installed.
+func _addTouchRouter() -> void:
+	var root := get_tree().root
+	if root.has_node(^"TouchRouter"):
+		return
+	var router: Node = preload("res://scripts/core/touch_router.gd").new()
+	router.name = "TouchRouter"
+	root.add_child.call_deferred(router)
+	root.move_child.call_deferred(router, 0)
 
 
 ## the stats lines (tests)

@@ -40,6 +40,8 @@ static func getListTokenEvent(price: float, channel: int = 0, options: Dictionar
 	add.call(ItemConstants.ITEM_ID.EVENT_27_TOKEN, e27, e27.getUnitPrice())
 	var e28 := Event28Manager.getInstance().getData()
 	add.call(ItemConstants.ITEM_ID.EVENT_28_TOKEN, e28, e28.getTokenPrice(), e28.isRanking())
+	var e37 := Event37Manager.getInstance().getData()
+	add.call(ItemConstants.ITEM_ID.EVENT_37_TOKEN, e37, e37.getTokenPrice(), e37.isRanking())
 	var e35 := Event35Manager.getInstance().getData()
 	add.call(ItemConstants.ITEM_ID.EVENT_35_TOKEN, e35, e35.getUnitPrice())
 	var e30 := Event30Manager.getInstance().getData()

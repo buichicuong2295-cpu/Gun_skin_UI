@@ -190,7 +190,7 @@ class Banner extends BaseNode:
 		match _eventID:
 			EID.EVENT_16:
 				_syncEvent16()
-			EID.EVENT_28:
+			EID.EVENT_28, EID.EVENT_37:  # (Event37Banner extends Event28Banner)
 				_imgTitle.visible = false
 				_addRibbonTitle("TXT_EVENT28", 30, Color("#FFFF00"), null, Color("#8F0500"))
 			EID.EVENT_30:
@@ -231,7 +231,7 @@ class Banner extends BaseNode:
 			EID.EVENT_16: return "event_16_banner.png"
 			EID.EVENT_22: return Res.event_22_banner
 			EID.EVENT_24, EID.EVENT_27, EID.PROPHECY: return Res.event_24_banner
-			EID.EVENT_28: return Res.event_28_banner
+			EID.EVENT_28, EID.EVENT_37: return Res.event_28_banner
 			EID.EVENT_30: return Res.event_30_banner
 			EID.EVENT_31: return Res.event_31_banner
 			EID.EVENT_33: return Res.event_33_banner
@@ -245,7 +245,7 @@ class Banner extends BaseNode:
 			EID.EVENT_15: return "event_15_title.png"
 			EID.EVENT_16: return Event16Manager.getInstance().getConfig().getEventBannerTitle()
 			EID.EVENT_22: return "event_22_title.png"
-			EID.EVENT_24, EID.EVENT_28, EID.EVENT_30: return "event_24_title.png"
+			EID.EVENT_24, EID.EVENT_28, EID.EVENT_37, EID.EVENT_30: return "event_24_title.png"
 			EID.EVENT_27, EID.PROPHECY: return "event_06_title.png"
 			EID.EVENT_31: return "e31_title.png"
 			EID.EVENT_33: return "event_03_title.png"
@@ -253,7 +253,7 @@ class Banner extends BaseNode:
 
 	func getRibbonFile() -> String:
 		match _eventID:
-			EID.EVENT_15, EID.EVENT_22, EID.EVENT_24, EID.EVENT_28, EID.EVENT_31, EID.EVENT_33, EID.EVENT_36:
+			EID.EVENT_15, EID.EVENT_22, EID.EVENT_24, EID.EVENT_28, EID.EVENT_37, EID.EVENT_31, EID.EVENT_33, EID.EVENT_36:
 				return "ribbon_blue.png"
 			EID.EVENT_16: return Event16Manager.getInstance().getConfig().getEventBannerRibbon()
 			EID.EVENT_27, EID.PROPHECY: return "ribbon_orange.png"
@@ -410,6 +410,8 @@ class Banner extends BaseNode:
 				Event27Manager.getInstance().getNetwork().sendEnterRequest()
 			EID.EVENT_28:
 				Event28Manager.getInstance().play()
+			EID.EVENT_37:
+				Event37Manager.getInstance().play()
 			EID.EVENT_30:
 				Event30Manager.getInstance().getNetwork().sendEnterRequest()
 			EID.EVENT_31:

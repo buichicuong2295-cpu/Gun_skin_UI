@@ -1,0 +1,270 @@
+[gd_scene load_steps=18 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event28/e28-train/button_select_gif.png.tres" id="10"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event28/e28-train/banner_event.png.tres" id="14"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event28/e28-train/building/MuiCaMau.png.tres" id="15"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_close.png.tres" id="16"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font = ExtResource("9")
+font_size = 50
+font_color = Color(0.7098, 0.89804, 0.76078, 1)
+outline_size = 15
+outline_color = Color(0.1451, 0.29412, 0.23137, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3"]
+font = ExtResource("9")
+font_size = 50
+font_color = Color(0.99608, 0.77255, 0.27059, 1)
+outline_size = 12
+outline_color = Color(0.11373, 0.18824, 0.32941, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_4"]
+font = ExtResource("9")
+font_size = 24
+font_color = Color(0.98039, 0.97647, 0.46275, 1)
+outline_size = 6
+outline_color = Color(0.11373, 0.18824, 0.32941, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_7"]
+font = ExtResource("9")
+font_size = 40
+outline_size = 9
+outline_color = Color(0.27843, 0.53333, 0.098039, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8"]
+texture = ExtResource("16")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_9"]
+texture = ExtResource("16")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_10"]
+texture = ExtResource("16")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_11"]
+texture = ExtResource("16")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_12"]
+
+[node name="Layer" type="Control"]
+offset_right = 640
+offset_bottom = 1136
+mouse_filter = 2
+
+[node name="_pnlMainScreen" type="Panel" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -320
+offset_right = 320
+offset_top = -568
+offset_bottom = 568
+pivot_offset = Vector2(320.0, 568.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 2
+
+[node name="_imgTitleBanner" type="NinePatchRect" parent="_pnlMainScreen"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0
+anchor_bottom = 0
+offset_left = -227.5
+offset_right = 227.5
+offset_top = -0
+offset_bottom = 138
+pivot_offset = Vector2(227.5, 0.0)
+texture = ExtResource("14")
+patch_margin_left = 81
+patch_margin_right = 60
+mouse_filter = 2
+
+[node name="_txtHeaderTitle" type="Label" parent="_pnlMainScreen/_imgTitleBanner"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.55
+anchor_bottom = 0.55
+offset_left = -212
+offset_right = 212
+offset_top = -44
+offset_bottom = 44
+pivot_offset = Vector2(212.0, 44.0)
+text = "txt_event28_adventure_gift"
+metadata/localize_key = true
+metadata/upper_case = true
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_2")
+mouse_filter = 2
+metadata/user_data = "localize2:event28,UpperCase,fitSingleLine"
+
+[node name="_txtMainTitle" type="Label" parent="_pnlMainScreen"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.23
+anchor_bottom = 0.23
+offset_left = -183
+offset_right = 183
+offset_top = -39
+offset_bottom = 39
+pivot_offset = Vector2(183.0, 39.0)
+text = "CHỢ BẾN THÀNH"
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_3")
+mouse_filter = 2
+visible = false
+
+[node name="_imgBuilding" type="TextureRect" parent="_pnlMainScreen"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.2343
+anchor_bottom = 0.2343
+offset_left = -161.5
+offset_right = 161.5
+offset_top = -148
+offset_bottom = 148
+pivot_offset = Vector2(161.5, 148.0)
+texture = ExtResource("15")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.7, 0.7)
+
+[node name="_txtSubTitle" type="Label" parent="_pnlMainScreen"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.34
+anchor_bottom = 0.34
+offset_left = -294.5
+offset_right = 294.5
+offset_top = -18.5
+offset_bottom = 18.5
+pivot_offset = Vector2(294.5, 18.5)
+text = "txt_e04_choose_gift_paris"
+metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_4")
+mouse_filter = 2
+metadata/user_data = "localize2,fitSingleLine"
+
+[node name="_layoutGifts" type="Panel" parent="_pnlMainScreen"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0.6
+anchor_bottom = 0.6
+offset_left = 0
+offset_right = 0
+offset_top = -237.5
+offset_bottom = 237.5
+pivot_offset = Vector2(320.0, 237.5)
+theme_override_styles/panel = SubResource("StyleBoxFlat_5")
+mouse_filter = 2
+
+[node name="_btnConfirm" type="Panel" parent="_pnlMainScreen"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.85
+anchor_bottom = 0.85
+offset_left = -125
+offset_right = 125
+offset_top = -48.5
+offset_bottom = 48.5
+pivot_offset = Vector2(125.0, 48.5)
+theme_override_styles/panel = SubResource("StyleBoxFlat_6")
+mouse_filter = 0
+
+[node name="_imgButtonBg" type="NinePatchRect" parent="_pnlMainScreen/_btnConfirm"]
+anchor_left = 0
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 1
+offset_left = 0
+offset_right = 0
+offset_top = -0
+offset_bottom = -0
+pivot_offset = Vector2(125.0, 48.5)
+texture = ExtResource("10")
+patch_margin_left = 40
+patch_margin_right = 42
+mouse_filter = 2
+
+[node name="_txtButtonLabel" type="Label" parent="_pnlMainScreen/_btnConfirm"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.43
+anchor_bottom = 0.43
+offset_left = -97
+offset_right = 97
+offset_top = -31
+offset_bottom = 31
+pivot_offset = Vector2(97.0, 31.0)
+text = "txt_ok"
+metadata/localize_key = true
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_7")
+mouse_filter = 2
+metadata/user_data = "localize2,fitSingleLine"
+
+[node name="_btnClose" type="Button" parent="_pnlMainScreen"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 552
+offset_right = 628
+offset_top = -1105.5
+offset_bottom = -1026.5
+pivot_offset = Vector2(38.0, 39.5)
+theme_override_styles/normal = SubResource("StyleBoxTexture_8")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_9")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_10")
+theme_override_styles/hover = SubResource("StyleBoxTexture_11")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_12")
+mouse_filter = 0
+visible = false

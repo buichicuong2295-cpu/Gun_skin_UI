@@ -39,6 +39,7 @@ func _ready() -> void:
 	for h in [EventActiveListNetworkHandler.getInstance(), AccumulatePayModule.getInstance(),
 			Event22NetworkHandler.getInstance(), Event30Manager.getInstance().getNetwork(),
 			Event31NetworkHandler.getInstance(), Event28Manager.getInstance().getNetwork(),
+			Event37Manager.getInstance().getNetwork(),
 			Event24Manager.getInstance().getNetworkHandler(), Event25Manager.getInstance().getNetworkHandler(),
 			Event27Manager.getInstance().getNetwork(), Event33Manager.getInstance().getNetwork(),
 			Event35Manager.getInstance().getNetwork(), Event23Manager.getInstance().getNetworkHandler(),
@@ -47,6 +48,7 @@ func _ready() -> void:
 		Net.addHandler(h)
 	ScreenMgr.registerScreen(ScreenMgr.SCREEN_ID.EVENT_27, func(): return Event27Layer.new())
 	ScreenMgr.registerScreen(ScreenMgr.SCREEN_ID.EVENT_28, func(): return Event28Layer.new())
+	ScreenMgr.registerScreen(ScreenMgr.SCREEN_ID.EVENT_37, func(): return Event37Layer.new())
 	ScreenMgr.registerScreen(ScreenMgr.SCREEN_ID.WHEEL, func(): return PinballLayer.new())
 	# room session: the tutorial state (TUTORIAL_INFO / TUTORIAL_INFO_NEW), the item attributes (ITEMS_ACTION_CONSTANT)
 	Net.addHandler(TutorialData.getInstance())

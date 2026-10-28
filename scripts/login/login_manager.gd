@@ -293,6 +293,7 @@ func clearDataBeforeLogin() -> void:
 	ReplaceItemsManager.getInstance().clearLogin()
 	Event27Manager.getInstance().clearLogin()
 	Event28Manager.getInstance().clearLogin()
+	Event37Manager.getInstance().clearLogin()
 	Event30Manager.getInstance().clearLogin()
 	Event31Module.getInstance().clearOnLogin()
 	Event33Manager.getInstance().clearLogin()

@@ -171,7 +171,7 @@ func _createResources(screen_id: int) -> ResourceInfo:
 		return _withResMg(ResourceInfo.new(ResourceLists.res_evt14(), ResourceLists.sound_e14()), "20")
 	if screen_id == S.POKER:
 		return _withResMg(ResourceInfo.new(ResourceLists.res_poker(), ResourceLists.sound_poker()), "21")
-	if screen_id == S.EVENT_28:
+	if screen_id == S.EVENT_28 or screen_id == S.EVENT_37:
 		return ResourceInfo.new(ResourceLists.res_evt28(), ResourceLists.sound_bubble_shark())
 	if screen_id == S.ENDLESS_BOSS:
 		return ResourceInfo.new(ResourceLists.res_endless_boss(), ResourceLists.sound_endless_boss())

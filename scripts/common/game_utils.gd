@@ -185,6 +185,25 @@ static func initPressableWidget(widget: Control, onPressed: Callable, useSound: 
 				onPressed.call())
 
 
+## UIUtils.initPressableWithScaleAttachedNode(widget, onPressed, attachedNode): attachedNode at 0.97 of its scale while
+## the widget is held, the callback on release inside it (no sound)
+static func initPressableWithScaleAttachedNode(widget: Control, onPressed: Callable, attachedNode: CanvasItem) -> void:
+	if not is_instance_valid(widget) or not is_instance_valid(attachedNode):
+		return
+	widget.mouse_filter = Control.MOUSE_FILTER_STOP
+	var current := [attachedNode.get("scale")]
+	widget.gui_input.connect(func(e: InputEvent):
+		if not (e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT) or not is_instance_valid(attachedNode):
+			return
+		if e.pressed:
+			current[0] = attachedNode.get("scale")
+			attachedNode.set("scale", current[0] * 0.97)
+		else:
+			attachedNode.set("scale", current[0])
+			if Rect2(Vector2.ZERO, widget.size).has_point(e.position) and not ScrollList.dragCancels(widget):
+				onPressed.call())
+
+
 ## Cocos point in parent space -> Cocos world point
 static func toWorld(parent: Node, p: Vector2) -> Vector2:
 	var local := UIUtils.cocosToLocal(parent, p)

@@ -3,8 +3,8 @@ class_name AppleIap extends Node
 
 # Products
 signal products_received(products: Array)        # Array of Dictionary with keys:
-												  # product_id, title, description, price,
-												  # currency_code, currency_symbol, local_price
+                                                  # product_id, title, description, price,
+                                                  # currency_code, currency_symbol, local_price
 signal products_request_failed(error: String)
 
 # Purchase

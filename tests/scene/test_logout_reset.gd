@@ -39,6 +39,7 @@ const NO_ACCOUNT_DATA := {
 	"GuiSystemToast": "UI", "NotificationLayer": "UI cards (a few seconds)",
 	"SystemModule": "server time / game functions after every login", "UnlockFeatureNetworkHandler": "no data",
 	"WheelManager": "layer ref", "Event16NetworkHandler": "onDisconnect", "Event22NetworkHandler": "no data",
+	"IapPayment": "store purchases of the device, kept to be validated again (products reload after every login)",
 }
 
 var _fail := 0

@@ -1,9 +1,10 @@
 ## IapPayment — native in-app purchase. Ports the Google flow of src/game/shop/logic/GoogleIAP.js,
 ## GoogleIAPTransistion.js and PaymentInfo.js, plus the IAP parts of ShopModule.js; the Apple flow, which the JS left
 ## as a TODO, goes the same way.
-## The store plugins come from the m3 client:
-##   - addons/zps_iap (Play Billing 7, wrapped by IapManager)
-##   - addons/AppleIapPlugin (StoreKit, wrapped by AppleIapManager)
+## The store plugins are the ZPS Godot plugins (ZTask wiki "Godot Plugins"), as released:
+##   - addons/zps_iap (Play Billing), used through its wrapper ZpsIap
+##   - addons/AppleIapPlugin (StoreKit), used through its wrapper AppleIap behind AppleStore below, which gives it
+##     the ZpsIap shape
 ## Flow, one native channel per platform (android: IAP_GOOGLE, ios: IAP_APPLE):
 ##   1. At login SHOP_GOOGLE_IAP_PACKAGES (key "1A" <-> pack id) arrives, then PAYMENT_IAP_INFO [packageName]. Its JSON
 ##      {package_name, packages: key -> store product id} gives the product ids, and the plugin loads them.
@@ -30,7 +31,7 @@ static var _instance: IapPayment = null
 ## tests: the channel of a native build on desktop (-1: by the platform)
 static var testChannel := -1
 
-var _native: Node = null  # IapManager / AppleIapManager (or a test fake with the same API)
+var _native: Node = null  # ZpsIap / AppleStore (or a test fake with the same API)
 var _products: Dictionary = {}  # pack key ("1A") -> store product id
 var _transactions: Array = []  # {id, productId, receipt, sign, token, shopType}: waiting for SHOP_IAP_VALIDATE
 var _intents: Dictionary = {}  # store product id -> shop type of a purchase started here
@@ -74,7 +75,7 @@ static func isChannelAvailable(channel: int) -> bool:
 		else Engine.has_singleton("AppleIapPlugin")
 
 
-## tests: a fake store with the IapManager API (init_iap / buy / consume / finish_transaction / query_purchases /
+## tests: a fake store with the ZpsIap API (init_iap / buy / consume / finish_transaction / query_purchases /
 ## verify_incomplete_purchase / get_local_price + signals purchased / purchase_failed / products_ready)
 func setNative(native: Node) -> void:
 	_native = native
@@ -86,9 +87,9 @@ func _createNative() -> void:
 		return
 	var channel := nativeChannel()
 	if channel == ShopConstant.CHANNEL.IAP_GOOGLE:
-		_native = IapManager.new()
+		_native = ZpsIap.new()
 	elif channel == ShopConstant.CHANNEL.IAP_APPLE:
-		_native = AppleIapManager.new()
+		_native = AppleStore.new()
 	else:
 		return
 	_native.name = "store"
@@ -285,3 +286,46 @@ func _load() -> void:
 	if d.get("intents") is Dictionary:
 		for k in d["intents"]:
 			_intents[str(k)] = int(d["intents"][k])
+
+
+## AppleIap (the plugin's wrapper: pay / finish_transaction by product id, signals pay_succeeded / pay_failed /
+## products_received) with the ZpsIap calls and signals IapPayment uses
+class AppleStore extends Node:
+	signal purchased(purchase: Dictionary)
+	signal purchase_failed(code: int, message: String)
+	signal products_ready(ids: Array)
+
+	var _iap := AppleIap.new()
+
+	func _init() -> void:
+		_iap.name = "AppleIap"
+		_iap.products_received.connect(func(products: Array):
+			products_ready.emit(products.map(func(p): return str(p.get("product_id", "")))))
+		_iap.products_request_failed.connect(func(error: String):
+			print(LOGTAG, " apple products failed: ", error))
+		_iap.pay_succeeded.connect(func(productId: String, transactionId: String, receipt: String):
+			purchased.emit({"product_id": productId, "transaction_id": transactionId, "receipt_base64": receipt}))
+		_iap.pay_failed.connect(func(productId: String, error: String):
+			purchase_failed.emit(-1, "%s %s" % [productId, error]))
+		# a consumable is never restored; finish one so it does not come back on every launch
+		_iap.pay_restored.connect(func(productId: String): _iap.finish_transaction(productId))
+		add_child(_iap)
+
+	func init_iap(productIds: Array) -> bool:
+		_iap.request_products(productIds)
+		return _iap.is_platform_supported()
+
+	func buy(productId: String) -> Dictionary:
+		if not _iap.is_platform_supported():
+			return {"status": 1, "message": "AppleIapPlugin not loaded"}
+		_iap.pay(productId)
+		return {"status": 0}
+
+	func finish_transaction(productId: String) -> void:
+		_iap.finish_transaction(productId)
+
+	func verify_incomplete_purchase() -> void:
+		_iap.verify_incomplete_purchase()
+
+	func get_local_price(productId: String) -> String:
+		return _iap.get_product_price(productId)

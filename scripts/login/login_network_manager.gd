@@ -91,7 +91,9 @@ func buildLoginRequest() -> LoginPackets.LoginRequest:
 	request.connectionType = "WIFI"
 	request.languageCode = GC.DEFAULT_LANGUAGE
 	request.osPlatform = "android" if GC.isLocal() else OS.get_name().to_lower()
-	request.packageName = GC.MARKET["packageName"]
+	# the build's app id (ios com.mpt.ica): the server charges an Apple purchase only when the receipt's bundle_id is
+	# the session's package (IAPProcessing.charge); both ids are VN in its dataGamePackage
+	request.packageName = GC.getPackageName()
 	request.xorDecodeSS = 382 if OS.has_feature("web") else 0
 	request.gameVersion = GC.getClientVersion()
 	request.isGuest = data.isGuest()

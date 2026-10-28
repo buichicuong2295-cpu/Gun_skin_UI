@@ -24,7 +24,7 @@
 ## ║      iap.consume(purchase.purchase_token)                              ║
 ## ╚════════════════════════════════════════════════════════════════════════╝
 
-class_name IapManager
+class_name ZpsIap
 extends Node
 
 const PLUGIN_NAME := "zps_iap"

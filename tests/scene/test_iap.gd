@@ -139,6 +139,20 @@ func run() -> int:
 	_receive(PacketId.SHOP_IAP_VALIDATE, PackedByteArray([1]))
 	_check("ios ok: the transaction finished", apple.finished == ["com.mpt.ica.pack1"])
 
+	# AppleStore: the plugin wrapper AppleIap's signals in the ZpsIap shape
+	var appleStore := IapPayment.AppleStore.new()
+	add_child(appleStore)
+	var got := []
+	appleStore.purchased.connect(func(p: Dictionary): got.append(p))
+	appleStore.products_ready.connect(func(ids: Array): got.append(ids))
+	appleStore._iap.products_received.emit([{"product_id": "com.mpt.ica.pack1", "local_price": "25.000 ₫"}])
+	appleStore._iap.pay_succeeded.emit("com.mpt.ica.pack1", "1001", "QUJD")
+	_check("AppleStore: products_received -> products_ready ids, pay_succeeded -> purchased",
+		got.size() == 2 and got[0] == ["com.mpt.ica.pack1"] and got[1].get("receipt_base64") == "QUJD"
+		and got[1].get("transaction_id") == "1001")
+	_check("AppleStore without the plugin (desktop): buy does not start", int(appleStore.buy("x").get("status")) != 0)
+	appleStore.queue_free()
+
 	IapPayment.testChannel = -1
 	CheatModule.getInstance().setCheatPay(cheatPay)
 	Net._client = oldClient
@@ -148,7 +162,7 @@ func run() -> int:
 	return _fail
 
 
-## the IapManager / AppleIapManager API
+## the ZpsIap API (IapPayment.AppleStore gives AppleIap the same)
 class _FakeStore extends Node:
 	signal purchased(purchase: Dictionary)
 	signal purchase_failed(code: int, message: String)

@@ -45,7 +45,12 @@ func isLocalPaymentPack() -> bool: return not isIapPack()
 
 
 ## "<price> <currency>" (IAP: the store's price text when known; not ported)
+## an IAP pack: the store's local price once the products load (IAP packs are priced in USD on the server)
 func getPriceText(_country = null) -> String:
+	if isIapPack():
+		var storePrice := IapPayment.localPriceOf(idIAP)
+		if storePrice != "":
+			return storePrice
 	return MeowUtils.formatNumber(price, 10, true) + " " + ShopConstant.getCurrencyCode()
 
 

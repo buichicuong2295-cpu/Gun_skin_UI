@@ -1,8 +1,8 @@
 ## PaymentQuickPayAPI — ported from src/game/shop/logic/PaymentQuickPayAPI.js (VN market)
 ## Pay one pack on its channel from anywhere (shop packs, offers, events): ATM / VISA / VietQR / mobile money open
 ## the pay page, ZLP asks the ZLP link, Zing card asks the card, SMS asks the carrier. Other channels open
-## the shop on that channel.
-## TODO(GĐ4): Google / Apple IAP (native) and the other markets' channels.
+## the shop on that channel; Google / Apple IAP open the store sheet (IapPayment).
+## TODO(GĐ4): the other markets' channels.
 class_name PaymentQuickPayAPI
 extends RefCounted
 
@@ -37,16 +37,22 @@ static func onPay(parent: Node, packData: PaymentPackageInfo, channel: int = -1,
 			payCC_VN(parent, packData, shopType)
 		CHANNEL.BANK_TRANSFER:
 			ShopModule.getInstance().cmdSendVietQRBuyInfo(shopType, price)
-		CHANNEL.IAP_GOOGLE:
-			# payGoogleIAP: non-live cheat pay fakes the purchase ("iappay;<product key>;<shop type>")
-			if CheatModule.getInstance().getCheatPay():
-				CheatModule.getInstance().sendCheatBuy(ShopModuleData.getInstance().packId2ProductKey(packData.idIAP), shopType)
-			else:
-				PopupManager.showPopupUnavailable()  # TODO(GĐ4): IAP
-		CHANNEL.IAP_APPLE:
-			PopupManager.showPopupUnavailable()  # TODO(GĐ4): IAP (the JS has no Apple flow here yet)
+		CHANNEL.IAP_GOOGLE, CHANNEL.IAP_APPLE:
+			payIAP(packData, channel, shopType)
 		_:
 			ShopModule.getInstance().showShop(channel, price, shopType)
+
+
+## payGoogleIAP (the Apple channel the same way): non-live cheat pay fakes the purchase
+## ("iappay;<product key>;<shop type>"), else the store of this build; a channel this build has no store for: unavailable
+static func payIAP(packData: PaymentPackageInfo, channel: int, shopType: int) -> void:
+	var productKey := ShopModuleData.getInstance().packId2ProductKey(packData.idIAP)
+	if CheatModule.getInstance().getCheatPay():
+		CheatModule.getInstance().sendCheatBuy(productKey, shopType)
+	elif IapPayment.isChannelAvailable(channel):
+		IapPayment.getInstance().buyPackage(productKey, shopType)
+	else:
+		PopupManager.showPopupUnavailable()
 
 
 static func payZLP(packData: PaymentPackageInfo, shopType: int) -> void:

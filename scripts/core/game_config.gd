@@ -27,6 +27,9 @@ static var ENV_SERVER_ID: int = SERVER_LOCAL
 static var LOGIN_USER_ID: int = 0
 ## config_env.json "PacketLog": true -> Net writes every packet to user://packets.log (packet parity, plan §5)
 static var PACKET_LOG := false
+## config_env.json "PackageName": the app id of the build (android package_name / ios bundle_id, written by the CI),
+## "" = the market's langs_config packageName (getPackageName)
+static var PACKAGE_NAME := ""
 
 
 static func loadEnv() -> void:
@@ -40,6 +43,7 @@ static func loadEnv() -> void:
 	if data is Dictionary:
 		LOGIN_USER_ID = int(data.get("UserId", 0))
 		PACKET_LOG = bool(data.get("PacketLog", false))
+		PACKAGE_NAME = str(data.get("PackageName", ""))
 		setMarket(str(data.get("Market", "")))
 
 
@@ -54,6 +58,11 @@ static func setMarket(countryCode: String) -> void:
 			MARKET = LangsConfig.CONFIG[lang]
 			return
 	push_warning("[GC] unknown market %s, keeping %s" % [countryCode, MARKET.get("countryCode", "")])
+
+
+## fr.platformWrapper.getPackageName: the build's app id (the IAP config / validate of the server go by it)
+static func getPackageName() -> String:
+	return PACKAGE_NAME if PACKAGE_NAME != "" else str(MARKET.get("packageName", ""))
 
 
 static func isLocal() -> bool:

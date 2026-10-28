@@ -345,13 +345,10 @@ func onTouchEndEvent() -> void:
 		CHANNEL.MOBILE_MONEY:
 			ShopMobileMoneyLayer.show_(price)
 		CHANNEL.IAP_GOOGLE, CHANNEL.IAP_APPLE:
-			# non-live cheat pay: the server fakes the IAP purchase ("iappay;<product key>;<shop type>")
-			if CheatModule.getInstance().getCheatPay():
-				CheatModule.getInstance().sendCheatBuy(d.packId2ProductKey(_packInfo.idIAP), type)
-			elif channel == CHANNEL.IAP_GOOGLE:
-				PopupManager.showPopupUnavailable()  # TODO(GĐ4): IAP
+			# cheat pay (non-live: the server fakes it) or the store
+			PaymentQuickPayAPI.payIAP(_packInfo, channel, type)
 		_:
-			PopupManager.showPopupUnavailable()  # TODO(GĐ4): IAP / other markets
+			PopupManager.showPopupUnavailable()  # TODO(GĐ4): other markets
 
 
 ## "pay <price> for <gold / gems> with ZLP?" (above the min price), then the ZLP link

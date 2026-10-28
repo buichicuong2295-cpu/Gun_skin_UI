@@ -1,8 +1,9 @@
 #!/bin/sh
 # set_server_env.sh <live|sandbox|dev> <build_folder> [android|ios]
 # Port of client_master/scripts/set_server_id.sh for the Godot client: the server and the market of a build go into
-# res://config_env.json (gitignored, read by GC.loadEnv): {"ServerConnect": "<env>", "Market": "<country>"}.
-# The market is the build folder's config.json "country" (see tools/ci/import_js_build.py).
+# res://config_env.json (gitignored, read by GC.loadEnv): {"ServerConnect": "<env>", "Market": "<country>",
+# "PackageName": "<id>"}. The market is the build folder's config.json "country" (see tools/ci/import_js_build.py);
+# the package name its "package_name" (android) / "bundle_id" (ios): the IAP config of the server is per app id.
 set -e
 
 if [ $# -lt 2 ]; then
@@ -30,11 +31,13 @@ fi
 
 if command -v jq >/dev/null 2>&1; then
   MARKET=$(jq -r '.market // .country // "vn"' "$CONFIG_FILE")
+  PACKAGE_NAME=$(jq -r '.package_name // .bundle_id // ""' "$CONFIG_FILE")
 else
   MARKET=$(python3 -c "import json,sys; c=json.load(open(sys.argv[1], encoding='utf-8')); print(c.get('market') or c.get('country') or 'vn')" "$CONFIG_FILE")
+  PACKAGE_NAME=$(python3 -c "import json,sys; c=json.load(open(sys.argv[1], encoding='utf-8')); print(c.get('package_name') or c.get('bundle_id') or '')" "$CONFIG_FILE")
 fi
 
-printf '{\n    "ServerConnect": "%s",\n    "Market": "%s"\n}\n' "$ENVIRONMENT" "$MARKET" > config_env.json
+printf '{\n    "ServerConnect": "%s",\n    "Market": "%s",\n    "PackageName": "%s"\n}\n' "$ENVIRONMENT" "$MARKET" "$PACKAGE_NAME" > config_env.json
 echo "config_env.json ($BUILD_FOLDER_NAME/$OS_NAME):"
 cat config_env.json
 

@@ -161,4 +161,21 @@ func run() -> int:
 	_status(BingoNetworkHandler.STATUS.FINISHED, 0, 15)
 	await _wait(0.3)
 	_check("reset", scene._listNumber.is_empty() and scene._listBetGold.is_empty() and not data.user.haveBet())
+
+	# ── the popups over the table: interact menu (rings) on Bob, the tutorial (help), the chat panel
+	scene._showInteractMenu(77, "Bob", "")
+	await _wait(0.6)
+	_check("interact menu", scene.getInteractMenu() != null)
+	await _shot("bingo_7_interact")
+	scene._hideInteractMenu()
+	await _wait(0.6)
+	scene._showTutorial()
+	await _wait(0.6)
+	await _shot("bingo_8_tutorial")
+	scene._hideTutorial()
+	await _wait(0.4)
+	scene._guiChat.setChatPanelVisible(true)
+	await _wait(0.6)
+	await _shot("bingo_9_chat")
+	scene._guiChat.setChatPanelVisible(false)
 	return _fail

@@ -268,6 +268,19 @@ func run() -> int:
 	await _shot("inbox_reward_layer")
 	if inbox:
 		inbox.queue_free()
+	# the milestone reward layer: its own ribbon + "txt_congrat", "TXT_TITLE_REWARD" once under it (not the base
+	# ChucMung.png ribbon with a second "TXT_TITLE_REWARD" on it)
+	# (one is already open from the milestone claims above: that one, else a new one)
+	var msLayer = PopupManager.getParentForPopup().get_node_or_null("Event30RewardLayer")
+	if msLayer == null:
+		msLayer = Event30RewardLayer.showLayer(items, popup)
+	await get_tree().create_timer(1.0).timeout
+	_check("milestone reward layer: congrat title, one 'you got'", msLayer != null
+		and msLayer._txtTitle.text == Localization.text("txt_congrat")
+		and msLayer._txtGot.text == Localization.text("TXT_TITLE_REWARD"))
+	await _shot("event30_reward_milestone")
+	if msLayer:
+		msLayer.queue_free()
 
 	popup.queue_free()
 	await get_tree().process_frame

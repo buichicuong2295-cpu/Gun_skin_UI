@@ -2174,8 +2174,7 @@ func onZoneInfo(cmd: RoomPackets.CmdReceiveIngameZoneInfoNew) -> void:
 	users.clear()
 	for u in cmd.userList:
 		users[u["userId"]] = u
-		if u["userId"] != myUserId:
-			_room.sendGetPlayerProfile(u["userId"])
+		_room.sendGetPlayerProfile(u["userId"])  # sendGetPlayersProfile(cmd.userIds): me too (my interact profile tab)
 	updateZoneInfo(cmd.userList)
 
 

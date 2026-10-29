@@ -493,6 +493,7 @@ func _testEmbeddedRankingClaim(scene) -> void:
 	await _wait(0.3)
 	_check("confirm popup in the scene at z 1030", is_instance_valid(confirm) and confirm.get_parent() == scene
 		and confirm.z_index == NocIndexConfirmPopup.Z_ORDER and NocIndexConfirmPopup.Z_ORDER > NocIndexOfferPopup.Z_ORDER)
+	await _shot("noc_offer_3b_confirm")
 	NocIndexNetworkHandler.getInstance()._showFail(-1, "test")
 	await _wait(0.3)
 	var box := _findByClass(scene, "PopupInformWithEmo") as CanvasItem

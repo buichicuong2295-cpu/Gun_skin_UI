@@ -43,9 +43,20 @@ func run() -> int:
 	_check("lion board", lion._imgBoard != null and lion._txtCoin != null and lion.getBoardText().contains("7"))
 	await get_tree().create_timer(3.5).timeout  # flight (1 s) + EffectActiveLion (~2.6 s)
 	_check("roar + AOE loop", lion._aoeTimer >= 0 and lion._animFrames.size() == Lion.ROAR_FRAMES)
+	# the caught lion (and its board) draws over the seats: a board next to a big gold panel is not hidden under it
+	var order := preload("res://tests/scene/test_room_overlay_order.gd")
+	var goldPanel: CanvasItem = room.myGun.ui("imageBgUserInRoom")
+	_check("lion board over my gold panel (z %d / %d)" % [order.effectiveZ(lion._imgBoard), order.effectiveZ(goldPanel)],
+		order.drawnOver(lion._imgBoard, goldPanel))
 	if shots != "":
 		await RenderingServer.frame_post_draw
 		get_viewport().get_texture().get_image().save_png(shots.path_join("lion.png"))
+		# the board moved onto the gold panel for a moment: the overlap the order above decides
+		var boardPos: Vector2 = lion._imgBoard.global_position
+		lion._imgBoard.global_position = room.myGun.labelGold.get_global_rect().get_center()
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_png(shots.path_join("lion_over_gold.png"))
+		lion._imgBoard.global_position = boardPos
 	# a fish the lion kills
 	room.onResponseFire({"userId": 1, "hordeId": 2510, "amountDead": 1, "reward": 300, "goldBonus": 0, "gold": gold0 + 7300,
 		"exp": 10, "prize": 0, "hitRate": 0, "jackpotReward": 0, "lionHordeId": 2500})

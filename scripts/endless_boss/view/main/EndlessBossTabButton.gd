@@ -93,10 +93,11 @@ func setImgUpgradeVisible(v: bool) -> void:
 	if not hasUi("_imgUpgrade"):
 		return
 	var img: Control = ui("_imgUpgrade")
-	if _imgUpgradeOriginPos == null:
-		_imgUpgradeOriginPos = img.position
+	if _imgUpgradeOriginPos == null:  # the offsets: the button may not be in the tree yet (position not laid out)
+		_imgUpgradeOriginPos = Vector2(img.offset_top, img.offset_bottom)
 	EndlessBossUi.stopMoveUpDown(img)
-	img.position = _imgUpgradeOriginPos
+	img.offset_top = _imgUpgradeOriginPos.x
+	img.offset_bottom = _imgUpgradeOriginPos.y
 	img.visible = v
 	if v:
 		EndlessBossUi.moveUpDownForever(img, 1.0, 5)

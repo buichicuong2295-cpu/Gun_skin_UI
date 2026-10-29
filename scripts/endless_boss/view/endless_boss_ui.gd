@@ -221,9 +221,21 @@ static func moveUpDownForever(node: CanvasItem, duration: float, deltaY: float) 
 	if not is_instance_valid(node):
 		return
 	_killTween(node, &"_ebUpDownTween")
-	var y0: float = node.position.y
 	var t := node.create_tween().set_loops()
 	node.set_meta(&"_ebUpDownTween", t)
+	if node is Control:
+		# a Control moves by its offsets (anchor-relative): its position is not laid out before it enters the tree,
+		# a position:y caught then pins it to the top-left of its parent
+		var c := node as Control
+		var top0 := c.offset_top
+		var bottom0 := c.offset_bottom
+		var shift := func(dy: float) -> void:
+			c.offset_top = top0 + dy
+			c.offset_bottom = bottom0 + dy
+		t.tween_method(shift, 0.0, -deltaY, duration * 0.5).set_ease(Tween.EASE_OUT)
+		t.tween_method(shift, -deltaY, 0.0, duration * 0.5).set_ease(Tween.EASE_IN)
+		return
+	var y0: float = node.position.y
 	t.tween_property(node, "position:y", y0 - deltaY, duration * 0.5).set_ease(Tween.EASE_OUT)
 	t.tween_property(node, "position:y", y0, duration * 0.5).set_ease(Tween.EASE_IN)
 

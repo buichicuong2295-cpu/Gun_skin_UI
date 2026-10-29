@@ -79,13 +79,15 @@ func onCollectVipDailyGifts(gifts: Array) -> void:
 	if not VipData.getInstance().canClaimDailyGifts() or vipDailyGift == null:
 		return
 	var lobby := StreakRewardPopup._lobbyLayer()
+	# over the popups: the screen (the default parent) is drawn under the streak popup
+	var fxParent := StreakRewardPopup.collectFxHolder(gifts.size() * 0.3 + 4.0)
 	var i := 0
 	for g in gifts:
 		var from := vipDailyGift.getItemPosition(g.getID())
 		var des: CanvasItem = StreakRewardPopup._lobbyItemDesNode(lobby, g.getID()) if lobby else null
 		if des == null:
 			des = ui("_btnClose")
-		GameUtils.collectItem(g.getID(), g.getAmount(), from, des, null, i * 0.3, func():
+		GameUtils.collectItem(g.getID(), g.getAmount(), from, des, fxParent, i * 0.3, func():
 			LobbyModule.getInstance().sendUpdateProfileUserInfo())
 		i += 1
 

@@ -15,7 +15,7 @@ func _init() -> void:
 		_spine = SpineSprite.new()
 	_spine.position = Vector2(0, 120)
 	add_child(_spine)
-	_spine.get_animation_state().set_animation("active", true, 0)
+	_setAnimation("active", true)
 	_spine.animation_completed.connect(_onComplete)
 	_dish = BingoNumber.create(1)
 	_dish.visible = false
@@ -25,6 +25,13 @@ func _init() -> void:
 
 func _ready() -> void:
 	updateDishPos()
+
+
+## a SpineSprite without data (the atlas failed to load) has no animation state: no animation, the dish still works
+func _setAnimation(anim: String, loop: bool) -> void:
+	var state = _spine.get_animation_state()
+	if state:
+		state.set_animation(anim, loop, 0)
 
 
 func updateDishPos() -> void:
@@ -48,24 +55,24 @@ func _reset() -> void:
 
 func playActionWin() -> void:
 	_dish.visible = false
-	_spine.get_animation_state().set_animation("win", false, 0)
+	_setAnimation("win", false)
 	_followPlate = false
 
 
 func playActionLose() -> void:
 	_dish.visible = false
-	_spine.get_animation_state().set_animation("lose", false, 0)
+	_setAnimation("lose", false)
 	_followPlate = false
 
 
 func playActionNormal() -> void:
 	_dish.visible = false
-	_spine.get_animation_state().set_animation("idle", true, 0)
+	_setAnimation("idle", true)
 	_followPlate = false
 
 
 func playActionCall(number: int = 1) -> void:
-	_spine.get_animation_state().set_animation("active", false, 0)
+	_setAnimation("active", false)
 	_dish.visible = true
 	_dish.setStringValue(number)
 	_followPlate = true

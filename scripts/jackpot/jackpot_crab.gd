@@ -75,7 +75,10 @@ func _addSprite() -> void:
 
 
 func _addTxtCoin() -> void:
-	_txtCoin = CustomRichText.create("", _imgBoard.size, Utility.getNumberFont(), 45)
+	# one line (number + gold icon) centred on the board: a big reward is wider than the board, a wrap would drop the
+	# icon to a second line; the wider box keeps the centred line from overflowing to the right
+	_txtCoin = CustomRichText.create("", Vector2(_imgBoard.size.x * 2, _imgBoard.size.y), Utility.getNumberFont(), 45)
+	_txtCoin.autowrap_mode = TextServer.AUTOWRAP_OFF
 	_imgBoard.add_child(_txtCoin)
 	_txtCoin.pivot_offset = _txtCoin.size * 0.5
 	_txtCoin.position = Vector2(_imgBoard.size.x * 0.54, _imgBoard.size.y * (1 - 0.53)) - _txtCoin.pivot_offset

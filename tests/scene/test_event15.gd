@@ -119,6 +119,21 @@ func run() -> int:
 	popup._nodeChosingReward.moveLeftOnce(0.1)
 	await get_tree().create_timer(0.4).timeout
 	_check("swipe", data.getSelectedGift().id != IID.GOLD)
+	# back and forth: the amount stays centred under each gift (the selected one is bigger, font 50)
+	for move in ["right", "right", "left", "right"]:
+		if move == "left":
+			popup._nodeChosingReward.moveLeftOnce(0.1)
+		else:
+			popup._nodeChosingReward.moveRightOnce(0.1)
+		await get_tree().create_timer(0.4).timeout
+	var centred := true
+	for r in popup._nodeChosingReward._gifts:
+		var txtX: float = (r._txtAmount.get_global_transform() * (r._txtAmount.size * 0.5)).x
+		var boxX: float = (r._imgContainer.get_global_transform() * (r._imgContainer.size * 0.5)).x
+		if absf(txtX - boxX) > 2.0:
+			centred = false
+	_check("amounts centred after swiping back and forth", centred)
+	await _shot("event15_swipe_back")
 
 	# ── accumulate ──
 	_send(PacketId.EVENT15_ACCUM, func(b): b.put_32(1000))

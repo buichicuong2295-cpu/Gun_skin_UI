@@ -41,11 +41,17 @@ func run() -> int:
 	var lu := RoomPackets.CmdReceiveIngameLevelUp.new()
 	lu.isIngame = true
 	lu.userId = 1
-	lu.newLevel = 13
+	lu.newLevel = 13391  # wider than the badge's number box: still centred on the star
 	RoomModule.getInstance().cmdReceiveIngameLevelUp(lu)
 	_check("level up badge", room.get_node_or_null("GuiLevelUp") != null)  # RoomLayer child (getCurrScreen)
-	_check("my level 13", room.myGun.labelLevel.text.contains("13"))
-	await get_tree().create_timer(0.8).timeout
+	_check("my level 13391", room.myGun.labelLevel.text.replace(",", "").contains("13391"))
+	var luLabel: Label = (room.get_node("GuiLevelUp") as GuiLevelUp).labelLevelUp
+	await get_tree().create_timer(0.6).timeout
+	var luBox: Control = luLabel.get_parent()
+	_check("level up number centred on its box (%.1f / %.1f)" % [luLabel.size.x, luBox.size.x],
+		absf(luLabel.get_global_rect().get_center().x - luBox.get_global_rect().get_center().x) < 1.0)
+	await _shot(shots, "level_up.png")
+	await get_tree().create_timer(0.2).timeout
 	await _shot(shots, "items_bar.png")
 	# a shield in my equipments: the bankrupt shield icon by my avatar; greyed once the support is used
 	room.equipments(1, [ID.SHIELD])

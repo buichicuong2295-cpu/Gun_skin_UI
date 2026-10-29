@@ -306,7 +306,9 @@ func _setJackpotReward(reward: float) -> void:
 	var img: Control = _roles["_imgRewardBoard"]
 	var txt: CustomRichText = _roles.get("_txtReward")
 	if txt == null:
-		txt = CustomRichText.create("", img.size, Utility.getNumberFont(), 45)
+		# one line, twice the board width (centred): a big reward would wrap the gold icon to a second line
+		txt = CustomRichText.create("", Vector2(img.size.x * 2, img.size.y), Utility.getNumberFont(), 45)
+		txt.autowrap_mode = TextServer.AUTOWRAP_OFF
 		txt.name = "_txtReward"
 		img.add_child(txt)
 		txt.position = (img.size - txt.size) * 0.5

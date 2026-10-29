@@ -58,6 +58,12 @@ func _onHide() -> void:
 ## the running scene draws the icons last; here the screen is under the popups (z_index POPUP_ZORDER): a full-screen
 ## holder above them (the icons flew under the streak popup), freed once the icons and the "+N" are done
 func _collectParent() -> Node:
+	return collectFxHolder(_rewardWidgets.size() * 0.2 + 4.0)
+
+
+## collectFxHolder(lifetime): the holder over the popups for collect icons, freed after lifetime s (StreakPopup's
+## VIP daily gifts too)
+static func collectFxHolder(lifetime: float) -> Node:
 	var screen := PopupManager.getParentForPopup()
 	if not is_instance_valid(screen):
 		return null
@@ -67,7 +73,7 @@ func _collectParent() -> Node:
 	holder.z_index = PopupManager.POPUP_ZORDER + 1
 	holder.size = GameUtils.getWinSize(screen)
 	screen.add_child(holder)
-	get_tree().create_timer(_rewardWidgets.size() * 0.2 + 4.0).timeout.connect(holder.queue_free)
+	screen.get_tree().create_timer(lifetime).timeout.connect(holder.queue_free)
 	return holder
 
 

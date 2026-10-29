@@ -84,4 +84,6 @@ func _syncPrize() -> void:
 	(ui("_txtTutJackpot") as Label).text = Localization.text("txt_slot3_tut_jackpot")
 	for i in PRIZE_LINES:
 		if i - 1 < listPrize.size() and hasUi("_txtPrizeIcon_%d" % i):
-			(ui("_txtPrizeIcon_%d" % i) as Label).text = "x" + MeowUtils._numStr(listPrize[i - 1].getPrize())
+			var lb: Label = ui("_txtPrizeIcon_%d" % i)
+			lb.text = "x" + MeowUtils._numStr(listPrize[i - 1].getPrize())
+			lb.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT  # Cocos anchor (1, 0.5): the right edges line up

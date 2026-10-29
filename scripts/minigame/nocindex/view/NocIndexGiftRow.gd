@@ -112,6 +112,11 @@ func refresh(pack: PaymentPackageInfo, paymentPackage = null) -> void:
 		selector.setID(selected.getID())
 		selector.setAmount(selected.getAmount())
 		selector.setItemSize(GIFT_CELL_SIZE)
+		# Cocos keeps the arrow at its distance from the panel's bottom-left through the resize; here it kept the
+		# top-left one (it fell over the amount): placed again on the new size
+		var arrow := selector._pnlBackground.get_node_or_null("_exchangeBtn") as Control
+		if arrow:
+			EventUiUtils.setPos(arrow, GIFT_CELL_SIZE * 0.7)
 		_applyGiftAmountStyle(selector)
 		_paymentRewardCell = selector
 		_layoutGiftsHint.add_child(selector)

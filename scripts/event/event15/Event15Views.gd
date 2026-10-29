@@ -409,7 +409,16 @@ class Reward extends BaseNode:
 		Utility.reloadImageTexture(_imgIcon, ItemUtils.getItemImage(info.getID()))
 		_fit(80)
 		_txtAmount.text = MeowUtils.formatNumber(info.getAmount(), 4, true)
-		EventUiUtils.setY(_txtAmount, _imgContainer.size.y * 0.04)
+		_placeAmount(_imgContainer.size.y * 0.04)
+
+	## the amount (anchor 0.5, 0) at (centre, y): a wider text / font (active: 50) grows the label past its design
+	## width and kept its old x (pivot fixed at the design half width), off centre; shrink to the text, keep the
+	## anchor in ratio
+	func _placeAmount(y: float) -> void:
+		_txtAmount.size = Vector2.ZERO
+		_txtAmount.pivot_offset = Vector2.ZERO
+		_txtAmount.pivot_offset_ratio = Vector2(0.5, 1)
+		EventUiUtils.setPos(_txtAmount, Vector2(_imgContainer.size.x * 0.5, y))
 
 	## UIUtils.fitSize(icon, s, s)
 	func _fit(s: float) -> void:
@@ -426,7 +435,7 @@ class Reward extends BaseNode:
 		LabelStyle.setTextColor(_txtAmount, Color.WHITE)
 		LabelStyle.enableOutline(_txtAmount, Color("#6A200F"), 2)
 		LabelStyle.enableShadow(_txtAmount, Color.BLACK, Vector2(0, -1), 0)
-		EventUiUtils.setY(_txtAmount, _imgContainer.size.y * 0.14)
+		_placeAmount(_imgContainer.size.y * 0.14)
 		_imgContainer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		EventUiUtils.setY(_imgIcon, _imgContainer.size.y * 0.75)
 		_fit(100 if _isBuffGold() else 80)
@@ -437,7 +446,7 @@ class Reward extends BaseNode:
 		LabelStyle.setTextColor(_txtAmount, Color("#9ADBFE"))
 		LabelStyle.enableOutline(_txtAmount, Color("#121F60"), 2)
 		LabelStyle.enableShadow(_txtAmount, Color("#121F60"), Vector2(0, -1), 0)
-		EventUiUtils.setY(_txtAmount, _imgContainer.size.y * 0.04)
+		_placeAmount(_imgContainer.size.y * 0.04)
 		_imgContainer.mouse_filter = Control.MOUSE_FILTER_STOP
 		EventUiUtils.setY(_imgIcon, _imgContainer.size.y * 0.65)
 		_fit(90 if _isBuffGold() else 60)

@@ -25,6 +25,9 @@ func _init() -> void:
 	labelLevelUp.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	holder.add_child(labelLevelUp)
 	labelLevelUp.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	# a number wider than the box grows both ways (Cocos anchor 0.5), not only to the right
+	labelLevelUp.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	labelLevelUp.grow_vertical = Control.GROW_DIRECTION_BOTH
 
 
 ## showGui(newLevel, onFinish): `parent` = the current screen; pos = the layer's bottom-left (Cocos, in parent)

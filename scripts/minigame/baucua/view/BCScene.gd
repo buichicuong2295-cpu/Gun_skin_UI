@@ -254,6 +254,7 @@ func addCallOutTutorial(content: String, worldPos: Vector2, type: int) -> void:
 
 func _addChatBox() -> void:
 	chatBox = MiniGameChatBox.new()
+	chatBox.z_index = Z_HUD  # JS: a scene child over imageBgr, so over the machine (Z_GUI_DEALER inside imageBgr)
 	add_child(chatBox)
 	chatBox.setBoxSize(Vector2(155, 120))
 	chatBox.position = Vector2(10, 150)  # centre (10 + w / 2, H - 150 - h / 2)

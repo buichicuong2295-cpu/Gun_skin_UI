@@ -132,6 +132,19 @@ func run() -> int:
 	for c in scene.get_children():
 		if c is ClaimItemLayer or c is StreakRewardPopup:
 			c.queue_free()
+	# VIP daily gifts (VIP_CLAIM_DAILY_GIFT): the icons fly from the gift box above the streak popup
+	await get_tree().create_timer(0.6).timeout
+	VipData.getInstance().setCanClaimDailyGifts(true)
+	view.onCollectVipDailyGifts([ItemGiftData.create(ItemConstants.ITEM_ID.GOLD, 5000),
+		ItemGiftData.create(ItemConstants.ITEM_ID.GEM, 20)])
+	VipData.getInstance().setCanClaimDailyGifts(false)
+	await get_tree().create_timer(0.5).timeout
+	# (a second holder gets an auto name next to the milestone one still alive)
+	var vipFx: Array = PopupManager.getParentForPopup().get_children().filter(func(c): return c is Control \
+		and not c.find_children("collect_item", "Sprite2D", true, false).is_empty())
+	_check("VIP gift icons above the streak popup", vipFx.size() == 1 and vipFx[0].z_index > view.z_index)
+	await _shot("streak_vip_collect")
+	await get_tree().create_timer(2.0).timeout
 	view._onBtnCloseClicked()
 	await get_tree().create_timer(0.6).timeout
 	# missed 2 days -> restore box

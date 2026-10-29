@@ -65,6 +65,7 @@ func onCatch(reward: float, userId: int, userName: String, userAvatar: String) -
 	scale = Vector2.ONE * 0.7
 	_isActivedSkill = true
 	canTargeting = false
+	z_index = RoomScene.Z_GAME_CAUGHT  # over the seats: its gold board is not hidden under the owner's gold panel
 	var user := room.getUserById(userId)
 	if user:
 		user.addExtraGunLion(self, func():

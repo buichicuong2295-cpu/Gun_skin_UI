@@ -25,7 +25,7 @@ func run() -> int:
 	info.setSkin(JackpotInfo.SKIN.CRAB)
 	info.setId(888)
 	info.setTime(30)
-	info.setReward(1000000)
+	info.setReward(106540556640)  # a big reward: number + gold icon stay on one line
 	info.setAppearTime(JackpotInfo.now() - 1)
 	room.updateShowJackpot()
 	await get_tree().create_timer(2.5).timeout

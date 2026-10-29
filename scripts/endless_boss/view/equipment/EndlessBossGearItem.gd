@@ -118,9 +118,10 @@ func updateUpgradeState() -> void:
 	var img: Control = ui("_imgUpgrade")
 	EndlessBossUi.stopMoveUpDown(img)
 	if _useUpgradeState:
-		if _imgUpgradeOriginPos == null:
-			_imgUpgradeOriginPos = img.position
-		img.position = _imgUpgradeOriginPos
+		if _imgUpgradeOriginPos == null:  # the offsets: the cell may not be in the tree yet (position not laid out)
+			_imgUpgradeOriginPos = Vector2(img.offset_top, img.offset_bottom)
+		img.offset_top = _imgUpgradeOriginPos.x
+		img.offset_bottom = _imgUpgradeOriginPos.y
 		img.visible = _data.getInventory().shouldShowUpgradeArrow(_data)
 		EndlessBossUi.moveUpDownForever(img, 1.0, 3)
 	else:

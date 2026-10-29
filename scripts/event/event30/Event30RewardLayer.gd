@@ -39,6 +39,15 @@ func _initCCS() -> void:
 	TextUtils.fitTextWidth(_txtClaim, _btnClaim.size.x * 0.9)
 
 
+## the layout's own ribbon (event30_ribbon_congratulation_1) + "txt_congrat" stay: the base ChucMung.png has the
+## title drawn in and "TXT_TITLE_REWARD" is already _txtGot under it
+func _localize() -> void:
+	if _txtClaim:
+		_txtClaim.text = Localization.text("TXT_CLAIM")
+	if _txtTitle:
+		_txtTitle.text = Localization.text("txt_congrat")
+
+
 func show_layer() -> void:
 	super()
 	Sound.playSoundEffect(SoundEffects.victory_1)

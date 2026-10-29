@@ -51,6 +51,22 @@ func run() -> int:
 	_check("disk picture in the memory cache", AsyncSprite._memory.get(url) == a.texture and not AsyncSprite._diskPending.has(url))
 	DirAccess.remove_absolute(AsyncSprite._cachePath(url))
 	AsyncSprite._memory.erase(url)
+	# a stale download (url B finished after the sprite moved on to A): cached under B only, not shown, A untouched
+	var urlA := "http://127.0.0.1:9/a_%d.png" % Time.get_ticks_usec()
+	var urlB := "http://127.0.0.1:9/b_%d.png" % Time.get_ticks_usec()
+	a.updatePath(urlB)
+	_check("new url drops the old picture", a.texture == null)
+	a._reqUrl = urlB
+	a.updatePath(urlA)
+	_check("new url cancels the old request", a._reqUrl == "" or a._reqUrl == urlA)
+	a._reqUrl = urlB  # as if B's response came anyway
+	results.clear()
+	a._onCompleted(HTTPRequest.RESULT_SUCCESS, 200, PackedStringArray(), img.save_png_to_buffer())
+	_check("stale picture not shown", a.texture == null and results.is_empty())
+	_check("stale picture cached under its own url", AsyncSprite._memory.has(urlB) and not AsyncSprite._memory.has(urlA)
+		and not FileAccess.file_exists(AsyncSprite._cachePath(urlA)))
+	DirAccess.remove_absolute(AsyncSprite._cachePath(urlB))
+	AsyncSprite._memory.erase(urlB)
 	a.queue_free()
 	b.queue_free()
 	await get_tree().process_frame

@@ -170,17 +170,47 @@ func updateAvatar(p_url: String) -> void:
 		var avatarType := parts[1].to_int() if parts.size() > 1 else 1
 		var avatarId := parts[2].to_int() if parts.size() > 2 else 0
 		if avatarType == TYPE_RECORD:
+			avatar.updatePath("")  # cancels the previous user's picture still loading
 			_setRecordAvatar(avatarId)
 			return
+	# the default avatar until the new picture is loaded (a memory cache hit shows it at once via onFinishLoad)
+	defaultAvatar.visible = true
+	avatar.visible = false
 	if url == "" or url.contains("custom"):
-		defaultAvatar.visible = true
-		avatar.visible = false
+		avatar.updatePath("")  # cancels the previous user's picture still loading
 		return
 	avatar.updatePath(url)
 
 
 const TYPE_URL := 1
 const TYPE_RECORD := 2
+
+
+## Avatar.upgradeUrlResolution: a social avatar (Google / Facebook Graph) url asking for a size x size picture (the
+## server's urls embed a small one, blurry when shown big); other urls unchanged
+static func upgradeUrlResolution(p_url: String, size: int = 480) -> String:
+	if not p_url.begins_with("http"):
+		return p_url  # custom_x_y, local path...
+	var re := RegEx.new()
+	# Google (lh3.googleusercontent.com / ggpht.com): =s96-c / =s96 / =w96-h96 suffix
+	if p_url.contains("googleusercontent.com") or p_url.contains("ggpht.com"):
+		re.compile("(?i)=s\\d+(-c)?$")
+		if re.search(p_url):
+			return re.sub(p_url, "=s%d$1" % size)
+		re.compile("(?i)=w\\d+-h\\d+(-c)?$")
+		if re.search(p_url):
+			return re.sub(p_url, "=s%d$1" % size)
+		return p_url + "=s%d-c" % size if not p_url.contains("?") else p_url  # .../a/<id>: no size suffix
+	# Facebook Graph picture endpoint (signed fbcdn urls cannot be changed)
+	if p_url.contains("graph.facebook.com") and p_url.contains("/picture"):
+		re.compile("(?i)[?&](width|height|type)=")
+		if re.search(p_url):
+			re.compile("(?i)([?&])(width|height)=\\d+")
+			var out := re.sub(p_url, "$1$2=%d" % size, true)
+			re.compile("(?i)([?&])type=[^&]*")
+			return re.sub(out, "$1width=%d&height=%d" % [size, size], true)
+		return p_url + ("&" if p_url.contains("?") else "?") + "width=%d&height=%d" % [size, size]
+	return p_url
 
 
 ## Avatar.TYPE.RECORD: personal_record_icon_<id>.png on avatar_bg, 80 % of the border
@@ -201,7 +231,8 @@ func _setRecordAvatar(avatarId: int) -> void:
 	_objectAvatar.texture = tex
 	_objectAvatar.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_objectAvatar.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var target := _borderSize * 0.8
+	# NonBorder: half the adapted size (Avatar.js _checkAndCreateRecordAvatar), i.e. half the picture
+	var target := _holder.size * 0.5 if _boxSizing == BoxSizing.NonBorder else _borderSize * 0.8
 	var s := minf(target.x / tex.get_size().x, target.y / tex.get_size().y)
 	_objectAvatar.size = tex.get_size() * s
 	_objectAvatar.position = (_holder.size - _objectAvatar.size) * 0.5
@@ -244,11 +275,23 @@ func setBoxSizing(t: int) -> void:
 	_boxSizing = t
 
 
-## adaptWithSize(w, h): scale so the border (or only the picture, ContentBox) fits w x h
+## adaptWithSize(w, h): scale so the border (ContentBox: the border minus its padding) fits w x h. NonBorder: no
+## border, the picture at the default avatar's size fills all of w x h (Avatar.js: widgetSize = _defaultSize)
 func adaptWithSize(w: float, h: float) -> void:
 	var widget := _borderSize
-	if _boxSizing == BoxSizing.NonBorder:
+	if _boxSizing == BoxSizing.ContentBox:
+		widget -= Vector2(padding["left"] + padding["right"], padding["top"] + padding["bottom"])
+	elif _boxSizing == BoxSizing.NonBorder:
 		border.visible = false
+		var def := defaultAvatar.texture.get_size() if defaultAvatar.texture else _holder.size
+		_holder.size = def
+		_holder.position = -def * 0.5
+		for c: Control in [_defaultBg, defaultAvatar, avatar]:
+			c.position = Vector2.ZERO
+			c.size = def
+			_clipCircle(c)
+		avatar.pivot_offset = def * 0.5
+		widget = def
 	var s := minf(w / widget.x, h / widget.y) if widget.x > 0 and widget.y > 0 else 1.0
 	scale = Vector2(s, s)
 

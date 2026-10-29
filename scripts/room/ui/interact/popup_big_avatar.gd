@@ -1,10 +1,11 @@
 ## PopupBigAvatar — ported from src/game/room/ui/interact/PopupBigAvatar.js (layout PopupBigAvatar.tscn): a big avatar
 ## in its membership frame (frame_big_avatar_member_ship_<0..6>). Members browse the room's players (left / right or
 ## the avatars row); others see the lock panel and "pay" opens the membership popup.
-## TODO(GĐ3): Avatar.upgradeUrlResolution (social avatars at 512 px), BI log popup_zoom_avatar
+## TODO(GĐ3): BI log popup_zoom_avatar
 class_name PopupBigAvatar
 extends BaseNode
 
+const AVATAR_HIGH_RES := 512  # _imgAvatar is 462 px: the ~512 px social avatar, not the small one blown up
 const MAX_LEVEL := 6
 const MAX_USERS := 4
 const FRAME_PREFIX := "frame_big_avatar_member_ship_"
@@ -184,7 +185,7 @@ func _showUserInfo(info) -> void:
 	var url := str(info.get("avatar", ""))
 	if url == "" and uid != 0:
 		url = AvatarModule.getInstance().checkAndSendAvatarReq(uid)
-	_avatar.updateAvatar(url)
+	_avatar.updateAvatar(Avatar.upgradeUrlResolution(url, AVATAR_HIGH_RES))
 	var level := int(info.get("memberShipLevel", info.get("membershipLevel", 0)))
 	_updateMemberShipFrame(level)
 

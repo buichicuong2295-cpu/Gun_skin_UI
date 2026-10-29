@@ -14,6 +14,7 @@ static var _diskPending: Dictionary = {}
 var _onFinish: Callable = Callable()
 var _url := ""
 var _http: HTTPRequest = null
+var _reqUrl := ""  # the url of the request in flight ("" none): _url may have changed since
 
 
 static func create(sz: Vector2, on_finish: Callable = Callable()) -> AsyncSprite:
@@ -27,9 +28,15 @@ static func create(sz: Vector2, on_finish: Callable = Callable()) -> AsyncSprite
 	return s
 
 
-## updatePath(url): memory cache -> disk cache -> download
+## updatePath(url): memory cache -> disk cache -> download. A new url drops the old picture and cancels its download
+## (on every branch: a late old picture would show over the new one)
 func updatePath(url: String) -> void:
+	if url != _url:
+		texture = null
 	_url = url
+	if _http and _reqUrl != "" and _reqUrl != url:
+		_http.cancel_request()
+		_reqUrl = ""
 	if url == "":
 		_finish(false)
 		return
@@ -89,24 +96,35 @@ func _download(url: String) -> void:
 		_http.timeout = 25
 		add_child(_http)
 		_http.request_completed.connect(_onCompleted)
+	if _reqUrl == url:  # already downloading it
+		return
 	_http.cancel_request()
+	_reqUrl = url
 	if _http.request(url) != OK:
+		_reqUrl = ""
 		_finish(false)
 
 
 func _onCompleted(result: int, code: int, _headers: PackedStringArray, body: PackedByteArray) -> void:
+	var url := _reqUrl  # cached and shown under the request's url, not _url
+	_reqUrl = ""
+	var stale := url != _url
 	if result != HTTPRequest.RESULT_SUCCESS or code < 200 or code >= 300:
-		_finish(false)
+		if not stale:
+			_finish(false)
 		return
 	var tex := _decode(body)
 	if tex == null:
-		_finish(false)
+		if not stale:
+			_finish(false)
 		return
 	DirAccess.make_dir_recursive_absolute(CACHE_DIR)
-	var f := FileAccess.open(_cachePath(_url), FileAccess.WRITE)
+	var f := FileAccess.open(_cachePath(url), FileAccess.WRITE)
 	if f:
 		f.store_buffer(body)
-	_memory[_url] = tex
+	_memory[url] = tex
+	if stale:
+		return
 	texture = tex
 	_finish(true)
 

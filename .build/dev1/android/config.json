@@ -13,6 +13,7 @@
     "use_fcm": false,
     "use_crashlytics": false,
     "use_firebase_analytics": false,
+	"environment": "dev"
     "app_abi": [
       "armeabi-v7a",
       "arm64-v8a"
@@ -35,7 +36,11 @@
   "is_landscape": false,
   "country": "vn",
   "portal": {
-        "game_id": "ica",
-        "portal_dev": true
-    }
+	  "game_id": "ica",
+	  "portal_dev": true
+  },
+  "godot": {
+	  "project_path": ".",
+	  "preset": "Android"
+	}
 }

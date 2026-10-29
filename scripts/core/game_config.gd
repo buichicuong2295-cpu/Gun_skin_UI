@@ -5,7 +5,7 @@
 class_name GC
 extends RefCounted
 
-const CLIENT_VERSION := 336  # 336: the server sends the rank table with Ca Ho (id 8); gc.CLIENT_VERSION: >= 334 the server sends membership 4037 (VIP_CONFIG.CLIENT_VERSION_MEMBER_SHIP_6) and the proto broadcast
+const CLIENT_VERSION := 335  # 336: the server sends the rank table with Ca Ho (id 8); gc.CLIENT_VERSION: >= 334 the server sends membership 4037 (VIP_CONFIG.CLIENT_VERSION_MEMBER_SHIP_6) and the proto broadcast
 const SERVER_INFO_EXP := 3  # minutes
 
 const SERVER_LOCAL := 0

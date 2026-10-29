@@ -270,6 +270,17 @@ func run() -> int:
 		var r := bg.get_global_rect() if bg else Rect2()
 		var w := get_viewport().get_visible_rect().size.x
 		_check("reward popup inside the screen (%s, screen %d)" % [r, w], bg != null and r.position.x >= -1 and r.end.x <= w + 1)
+		# real taps (pushed into the viewport): Gold where the hand points, then "Đổi" -> CLAIM (the popup's own
+		# black layer was top_level: drawn over the popup and took these taps, the step could not go on)
+		var popup: NocIndexChangeRewardPopup = bar._chooseRewards
+		var gold = tm._rewardOption(popup, NocIndexConstants.RewardItemId.GOLD)
+		await _tap(_center(gold.ui("_panelContainer")))
+		await _wait(0.5)
+		_check("real tap: Gold picked", popup._selectedItemId == NocIndexConstants.RewardItemId.GOLD)
+		await _tap(_center(popup.ui("_btnDone")))
+		await _wait(1.0)
+		_check("real tap: Đổi -> CLAIM", tm._step == NocIndexConstants.TutorialStep.CLAIM)
+		await _shot("noc_16b_tut_claim")
 
 	tm.finish(false)
 	await _wait(0.3)
@@ -525,3 +536,20 @@ func _handOn(layer: NocIndexTutorialLayer, btn: Control) -> bool:
 	var r := btn.get_global_rect()
 	print("  hand ", p, " button centre ", r.get_center(), " size ", r.size)
 	return p.distance_to(r.get_center()) < minf(r.size.x, r.size.y) * 0.35
+
+
+func _center(c: Control) -> Vector2:
+	return c.get_global_rect().get_center()
+
+
+## a press + release pushed into the viewport (the input path a finger takes)
+func _tap(p: Vector2) -> void:
+	for pressed in [true, false]:
+		var e := InputEventMouseButton.new()
+		e.button_index = MOUSE_BUTTON_LEFT
+		e.pressed = pressed
+		e.position = p
+		e.global_position = p
+		get_viewport().push_input(e, true)  # viewport (canvas) coordinates, not the scaled window's
+		await get_tree().process_frame
+

@@ -116,6 +116,7 @@ func appear() -> void:
 	super()  # Fish.appear: visible, the buff outline
 	blockMove = true
 	RoomModule.getInstance().requestMegalotBossInfo()
+	z_index = getBaseZIndex()
 	setReward(0)
 	_imgBoard.modulate.a = 0
 	_imgUserBubble.visible = true
@@ -125,6 +126,11 @@ func appear() -> void:
 		spine.get_animation_state().set_animation("intro", false, 0)
 	else:
 		_onIntroDone()
+
+
+## getLocalZOrderByFishType(MEGALOT) = 48: over every plain fish, under the one on target (49)
+func getBaseZIndex() -> int:
+	return 1
 
 
 func _onSpineCompleted(_s, _state, entry) -> void:

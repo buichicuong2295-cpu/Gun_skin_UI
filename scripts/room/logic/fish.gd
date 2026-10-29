@@ -959,6 +959,11 @@ func _circleLocal(i: int) -> Vector2:
 	return Vector2(p.x, -p.y)
 
 
+## the fish layer z when not on target (RoomUtil.getLocalZOrderByFishType; 0 = a plain fish)
+func getBaseZIndex() -> int:
+	return 0
+
+
 ## showSpriteHongTam(value, touchPoint): the spinning target marker on the touched circle (else the first one)
 func showSpriteHongTam(value: bool, touchPoint = null, s: float = 1.0) -> void:
 	_targetCircleBodyId = 0

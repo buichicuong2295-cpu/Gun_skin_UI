@@ -2138,7 +2138,7 @@ func showFishSpriteHongTam(fish, b: bool, location = null) -> void:
 	if fish == null or not is_instance_valid(fish):
 		return
 	fish.showSpriteHongTam(b, location)
-	fish.z_index = 2 if b else 0  # zOrderFishOnTarget: over the other fish, under the bullets (Z_GAME_BULLETS)
+	fish.z_index = 2 if b else fish.getBaseZIndex()  # zOrderFishOnTarget: over the other fish, under the bullets (Z_GAME_BULLETS)
 
 
 ## showSpriteHongTam(gun, pos, show): the free crosshair of a seat (no fish locked), spinning and pulsing

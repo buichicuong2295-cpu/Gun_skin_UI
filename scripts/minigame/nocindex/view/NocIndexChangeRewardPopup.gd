@@ -77,7 +77,10 @@ func _buildFormulaGifts() -> void:
 	(ui("_txtCandle") as Label).text = MeowUtils.formatNumber(FORMULA_CANDLE, 7, true)
 	_fillFormulaGift(ui("_gift1"), rates[0] if rates.size() > 0 else null)
 	_fillFormulaGift(ui("_gift2"), rates[1] if rates.size() > 1 else null)
-	(ui("_txtOr") as Control).visible = rates.size() > 1
+	var txtOr: Label = ui("_txtOr")
+	txtOr.visible = rates.size() > 1
+	# the layout box fits "or" (21 px): "hoặc" was cut; a Cocos Text never clips
+	txtOr.clip_text = false
 
 
 func _fillFormulaGift(node: Control, rate) -> void:
@@ -272,15 +275,18 @@ func _showBlackLayer() -> void:
 		_blackLayer = ColorRect.new()
 		_blackLayer.name = "blackLayer"
 		_blackLayer.color = Color.BLACK
-		_blackLayer.top_level = true
+		# not top_level: a top level item draws and takes input apart from its siblings, so it covered the popup
+		# itself (dimmed it and ate the option taps); the first child is drawn under the popup and picked last
 		_blackLayer.mouse_filter = Control.MOUSE_FILTER_STOP
 		_blackLayer.gui_input.connect(func(e: InputEvent):
 			if e is InputEventMouseButton and not e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
 				_onBtnCloseClicked())
 		add_child(_blackLayer)
 		move_child(_blackLayer, 0)
-	_blackLayer.position = Vector2.ZERO
-	_blackLayer.size = get_viewport_rect().size
+	# the whole screen in this popup's space (it sits in the header, maybe scaled)
+	var inv := get_global_transform().affine_inverse()
+	_blackLayer.position = inv * Vector2.ZERO
+	_blackLayer.size = inv.basis_xform(get_viewport_rect().size)
 	_blackLayer.visible = true
 	_blackLayer.mouse_filter = Control.MOUSE_FILTER_STOP
 	_blackLayer.modulate.a = 0

@@ -33,6 +33,14 @@ func run() -> int:
 	rm.onMegalotCheckJellyResponse({"hasJelly": true})
 	var boss := rm.getCurrentMegalotBoss()
 	_check("megalot spawned", boss != null and boss.spine != null and boss.blockMove)
+	# getLocalZOrderByFishType(MEGALOT) 48: a fish that comes later is drawn under it
+	room.spawnFish({"hordeId": 7401, "fishId": 1, "orbitId": orbitId, "appearSecond": fd["appearSecond"],
+		"transform": fd["transform"]})
+	var later: Fish = room._fishLayer.get_child(room._fishLayer.get_child_count() - 1)
+	_check("megalot over a later plain fish", later != boss and boss.z_index > later.z_index)
+	room.showFishSpriteHongTam(boss, true)
+	room.showFishSpriteHongTam(boss, false)
+	_check("megalot back to its z after the target", boss.z_index == 1)
 	# setPath puts it on the orbit point of its moved time (Fish.js:478-480) and the intro plays there (blockMove)
 	var path := OrbitConfig.getOrbitById(orbitId)
 	var movedTime: float = -fd["appearSecond"]  # currentTime 0
@@ -87,6 +95,16 @@ func run() -> int:
 	await get_tree().create_timer(2.5).timeout
 	var gb := boss.getGachaBoard()
 	_check("slot machine running", gb.root.visible and gb.isRunning() and gb._avatars.size() == 26)
+	# a real tap on the avatar strip in the middle of the screen reaches the room (it shoots on)
+	var strip: Control = gb._pnlAvatar
+	var tapAt := strip.get_global_transform_with_canvas() * (strip.size * 0.5)
+	var m := InputEventMouseMotion.new()
+	m.position = tapAt
+	m.global_position = tapAt
+	get_viewport().push_input(m, true)
+	var hovered := get_viewport().gui_get_hovered_control()
+	_check("the gacha strip lets the tap through", hovered == null or hovered.mouse_filter == Control.MOUSE_FILTER_IGNORE
+		or not (hovered == strip or strip.is_ancestor_of(hovered)))
 	if shots != "":
 		await RenderingServer.frame_post_draw
 		get_viewport().get_texture().get_image().save_png(shots.path_join("megalot_gacha.png"))

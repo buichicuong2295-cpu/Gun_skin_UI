@@ -71,15 +71,16 @@ func run() -> int:
 		var uid := 777000 + i
 		lst.putInt(uid); lst.putString("Player %d" % i if i % 3 else "ThuyKulathuy%d" % i)
 		# scores of a real table (14 digits with commas: they ran under the gifts before meow.cc.fixTextWidth)
-		lst.putDouble((30 - i) * 563097071.0 + (5 if uid == 777012 else 0))
+		lst.putDouble((60.46e12 if i == 0 else (30 - i) * 24120972383.0) + (5 if uid == 777012 else 0))
 		lst.putDouble(now); lst.putDouble(1000000.0 * i); lst.putShort(0)
 	lst.putShort(2)
-	lst.putShort(0); lst.putShort(2); lst.putByte(2)
+	lst.putShort(0); lst.putShort(2); lst.putByte(3)
+	lst.putInt(10201); lst.putInt(1)
 	lst.putInt(ItemConstants.ITEM_ID.GOLD); lst.putInt(500000); lst.putInt(ItemConstants.ITEM_ID.GEM); lst.putInt(50)
 	lst.putShort(3); lst.putShort(19); lst.putByte(1); lst.putInt(ItemConstants.ITEM_ID.GOLD); lst.putInt(100000)
 	net.onGameMessage(PacketId.RANKING_LIST_NEW, lst.getData())
 	_check("list sorted, my rank 13", m.getListRank().size() == 30 and m.getMyRank() == 13 and m.getListRank()[0].userID == 777000)
-	_check("gifts by rank", m.getListRank()[0].rewards.size() == 2 and m.getListRank()[10].rewards.size() == 1 \
+	_check("gifts by rank", m.getListRank()[0].rewards.size() == 3 and m.getListRank()[10].rewards.size() == 1 \
 		and m.getListRank()[25].rewards.is_empty())
 	var icon := RankingIcon.new()
 	scene.add_child(icon)
@@ -102,11 +103,41 @@ func run() -> int:
 		var f: Font = lp.label_settings.font if lp.label_settings.font else lp.get_theme_font(&"font")
 		wide = maxf(wide, f.get_string_size(lp.text, HORIZONTAL_ALIGNMENT_LEFT, -1, lp.label_settings.font_size).x)
 	_check("scores fit 165 px (%.0f)" % wide, wide <= 166)
+	var lp1 := (layer.getRows()[1].get_meta(&"item").ui("_labelPoint") as Label)
+	# 3 gifts (rank medal + 2): the leftmost one right of the score's 165 px
+	var it1 = layer.getRows()[1].get_meta(&"item")
+	var leftGift: Control = it1._gifts[2].ui("imageBgr")
+	var f1: Font = lp1.label_settings.font if lp1.label_settings.font else lp1.get_theme_font(&"font")
+	var scoreEnd: float = lp1.get_global_rect().position.x + f1.get_string_size(lp1.text, HORIZONTAL_ALIGNMENT_LEFT, -1,
+		lp1.label_settings.font_size).x * lp1.get_global_transform().get_scale().x
+	_check("3 gifts clear of the score (%.0f >= %.0f)" % [leftGift.get_global_rect().position.x, scoreEnd],
+		leftGift.get_global_rect().position.x >= scoreEnd)
+	_check("a 15 char score shrinks (%d)" % lp1.label_settings.font_size, lp1.text.length() == 15 and lp1.label_settings.font_size < 35)
+	layer._scroll.scroll_to(0)
+	await get_tree().create_timer(0.6).timeout
+	await _shot("ranking_table_top")
 	var row: Control = layer.getRows()[2]
 	layer.showUserDetails(m.getListRank()[2], row.get_meta(&"item"))
 	await get_tree().create_timer(0.4).timeout
 	_check("player card", layer._userDetails != null and layer._userDetails.visible)
 	await _shot("ranking_detail")
+	# RootPopup closes on a touch outside the panel, not inside it
+	var card := layer._userDetails
+	var tap := func(p: Vector2):
+		for down in [true, false]:
+			var e := InputEventMouseButton.new()
+			e.button_index = MOUSE_BUTTON_LEFT
+			e.pressed = down
+			e.position = get_tree().root.get_final_transform() * p
+			Input.parse_input_event(e)
+			Input.flush_buffered_events()
+			await get_tree().process_frame
+	await tap.call((card.ui("_imgPanel") as Control).get_global_rect().get_center())
+	await get_tree().create_timer(0.3).timeout
+	_check("tap on the card: stays", card.visible)
+	await tap.call(Vector2(20, 1100))
+	await get_tree().create_timer(0.3).timeout
+	_check("tap outside the card: closed", not card.visible)
 	layer.hide_popup()
 	await get_tree().create_timer(0.6).timeout
 	var rw := _pk(PacketId.RANKING_REWARDS)

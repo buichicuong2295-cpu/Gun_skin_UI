@@ -276,6 +276,26 @@ func run() -> int:
 	_check("milestone popup: 4 rows + final", ms != null and ms._milestones.size() == 4 and ms._finalMilestone.visible)
 	await _shot("event36_milestones")
 	if ms:
+		# the token badge is mirrored (scale.x < 0): its number is turned back
+		var badge: Control = ms._imgCurrentToken
+		var txt: Control = ms._nodes.get("_txtCurrentToken")
+		_check("milestone popup: token number not mirrored", badge.get_global_transform().get_scale().x
+			* txt.get_global_transform().x.x / absf(badge.get_global_transform().x.x) > 0)
+		# a real drag that starts on a row scrolls the list and does not count as a tap on the row's gift
+		var row: Control = ms._milestones[1]._nodes.get("_imgMilestone")
+		var from := row.get_global_transform_with_canvas() * (row.size * 0.5)
+		var hints := [0]
+		ms._hintDelegate = _HintCounter.new(hints)
+		var off0: float = ms._scrollList._scroll_offset
+		await _drag(from, from + Vector2(0, -120))
+		await _wait(0.1)
+		_check("milestone popup: drag on a row scrolls (%.0f -> %.0f)" % [off0, ms._scrollList._scroll_offset],
+			absf(ms._scrollList._scroll_offset - off0) > 40)
+		_check("milestone popup: the drag is no tap (%d hints)" % hints[0], hints[0] == 0)
+		await _wait(1.5)
+		from = row.get_global_transform_with_canvas() * (row.size * 0.5)
+		await _tapAt(from)
+		_check("milestone popup: a tap on a row still shows its gift", hints[0] == 1)
 		ms._onBtnCloseClicked()
 	await _wait(0.7)
 	popup.showTutorialPopup()
@@ -335,3 +355,48 @@ func run() -> int:
 	scene.queue_free()
 	print("DONE fails=%d" % _fail)
 	return _fail
+
+
+## mouse drag through the viewport (positions in viewport space), a move every frame
+func _drag(from: Vector2, to: Vector2) -> void:
+	var vp := get_viewport()
+	var press := InputEventMouseButton.new()
+	press.button_index = MOUSE_BUTTON_LEFT
+	press.pressed = true
+	press.position = from
+	vp.push_input(press, true)
+	for i in range(1, 11):
+		await get_tree().process_frame
+		var m := InputEventMouseMotion.new()
+		m.position = from.lerp(to, i / 10.0)
+		m.button_mask = MOUSE_BUTTON_MASK_LEFT
+		vp.push_input(m, true)
+	var release := press.duplicate() as InputEventMouseButton
+	release.pressed = false
+	release.position = to
+	vp.push_input(release, true)
+
+
+func _tapAt(p: Vector2) -> void:
+	var press := InputEventMouseButton.new()
+	press.button_index = MOUSE_BUTTON_LEFT
+	press.pressed = true
+	press.position = p
+	get_viewport().push_input(press, true)
+	await get_tree().process_frame
+	var release := press.duplicate() as InputEventMouseButton
+	release.pressed = false
+	get_viewport().push_input(release, true)
+	await get_tree().process_frame
+
+
+## counts the gift hints a milestone popup shows
+class _HintCounter extends ItemHintDelegate:
+	var _count: Array
+
+	func _init(count: Array) -> void:
+		_count = count
+
+	func showItemHintAtNode(_itemId: int, _autoHideSeconds: float, _node: CanvasItem, _offsetY: float = 0) -> void:
+		_count[0] += 1
+

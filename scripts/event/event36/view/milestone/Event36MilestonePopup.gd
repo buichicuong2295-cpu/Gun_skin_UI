@@ -15,8 +15,11 @@ func _init() -> void:
 	var imgPopup: Control = _nodes.get("_imgPopup")
 	if imgPopup:
 		imgPopup.mouse_filter = Control.MOUSE_FILTER_STOP  # enableTouched(_imgPopup, true, true)
-	# JS _txtCurrentToken.setScaleX(-1) undoes the mirrored (scaleX -1) badge; the converter made that a flip_h of
-	# the badge texture only, the text is not mirrored here
+	# the badge is mirrored (scale.x -1.5) and its text with it: _txtCurrentToken.setScaleX(-1) turns the text back
+	var txt: Control = _nodes.get("_txtCurrentToken")
+	if txt:
+		txt.scale.x = -1
+		txt.resized.connect(func(): txt.pivot_offset = txt.size * 0.5)  # a longer number flips about its own centre
 	EventUiUtils.setLocalZOrder(_imgCurrentToken, 100)
 
 

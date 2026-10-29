@@ -41,6 +41,12 @@ class GiftSmall extends BaseNode:
 		bgr.scale = Vector2.ONE * scle
 		_rootNode.position = -_rootNode.size * 0.5
 
+	## convertPos(p) = p - imageBgr.size * 0.5 * scle is the layer's bottom-left (anchor (0, 0)): its centre (our origin)
+	## is (layer - imageBgr * scle) / 2 right of and above p (11 px at 0.7: a third gift ran over the score)
+	func convertPosOffset() -> Vector2:
+		var d := (_rootNode.size - (ui("imageBgr") as Control).size * scle) * 0.5
+		return Vector2(d.x, -d.y)
+
 	func setInfo(id: int, amount: float, maxCharacter: int = 4) -> void:
 		var l := ui("labelAmount") as Label
 		l.text = GameUtils.formatTextAmountItem(id, amount, maxCharacter)
@@ -186,7 +192,7 @@ class Item extends BaseNode:
 			var g := GiftSmall.new(0.7)
 			bgr.add_child(g)
 			g.setInfo(r["itemId"], r["itemAmount"])
-			g.position = Vector2(bx - i * 58, y)
+			g.position = Vector2(bx - i * 58, y) + g.convertPosOffset()
 			_gifts.append(g)
 
 	func popup() -> void:
@@ -263,6 +269,31 @@ class UserDetail extends BaseNode:
 		visible = true
 		modulate.a = 0
 		create_tween().tween_property(self, "modulate:a", 1.0, 0.15)
+
+	## RootPopup._closeOnTouch (EventUtils.onTouched(this, true, close)): a touch outside the panel (it swallows its own)
+	## closes the card and is swallowed (no row / button under it)
+	var _closing := false
+
+	func _input(event: InputEvent) -> void:
+		if not visible or _closing:
+			return
+		var isPress: bool = (event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT) 			or GameUtils.isRealTouch(event)
+		if not isPress:
+			return
+		var panel: Control = ui("_imgPanel")
+		if panel.get_global_rect().has_point(panel.get_canvas_transform().affine_inverse() * event.position):
+			return
+		get_viewport().set_input_as_handled()
+		if not event.pressed:
+			hide_()
+
+	func hide_() -> void:
+		_closing = true
+		var t := create_tween()
+		t.tween_property(self, "modulate:a", 0.0, 0.15)
+		t.tween_callback(func():
+			visible = false
+			_closing = false)
 
 
 ## before the first table: how to play, play now (join a room), the guide

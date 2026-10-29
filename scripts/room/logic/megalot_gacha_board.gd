@@ -38,6 +38,10 @@ func _init(layout: Control) -> void:
 	name = "MegalotGachaBoard"
 	root = layout
 	_pnlAvatar = _find(layout, "_pnlAvatar")
+	# TouchEnable (the Cocos Studio panel default) only clips the avatar strip: it ate the room taps in the middle of
+	# the screen for the whole gacha
+	if _pnlAvatar:
+		(_pnlAvatar as Control).mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_nodePlayerAvatar = _find(layout, "_nodePlayerAvatar")
 	_txtCoin = _find(layout, "_txtCoin")
 	layout.add_child(self)

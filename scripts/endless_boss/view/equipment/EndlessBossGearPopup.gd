@@ -79,8 +79,8 @@ func setData(data: EndlessBossGearData) -> void:
 	Utility.setTextColor(txtRarity, Color(rarityConfig.colorTxtRarity))
 	var strLevel := "<color=#FFFFFF><stroke = 1;#000000><shadow = 0;-1;#000000>" + Localization.text("txt_level") \
 		+ ": {level}</shadow></stroke></color><color=#145D1D>/{maxLevel}</color>"
-	strLevel = strLevel.replace("{level}", MeowUtils.formatNumber(data.getLevel(), 13)) \
-		.replace("{maxLevel}", MeowUtils.formatNumber(data.getMaxLevel(), 13))
+	strLevel = strLevel.replace("{level}", StrUtils.formatNumber(data.getLevel(), 13)) \
+		.replace("{maxLevel}", StrUtils.formatNumber(data.getMaxLevel(), 13))
 	EndlessBossUi._setText(ui("_txtLevel"), HtmlText.richTextStrToHtmlStr(strLevel))
 	# stats
 	var cells := []
@@ -165,11 +165,11 @@ func _updateUpgradeState() -> void:
 	var pearlText: String
 	if canWithReset and not canUpgrade and _cachedUpgradePreview:
 		pearlText = Localization.text("txt_endless_boss_upgrade_reset_cost") \
-			.replace("{currentPearl}", MeowUtils.formatNumber(_inventory.getPearl(), 13)) \
-			.replace("{resetSum}", MeowUtils.formatNumber(float(_cachedUpgradePreview.pearlReceived), 13))
+			.replace("{currentPearl}", StrUtils.formatNumber(_inventory.getPearl(), 13)) \
+			.replace("{resetSum}", StrUtils.formatNumber(float(_cachedUpgradePreview.pearlReceived), 13))
 	else:
-		pearlText = MeowUtils.formatNumber(_inventory.getPearl(), 13)
-	strCost = strCost.replace("{pearlText}", pearlText).replace("{pearlCost}", MeowUtils.formatNumber(_data.getUpgradeCostPearl(), 13))
+		pearlText = StrUtils.formatNumber(_inventory.getPearl(), 13)
+	strCost = strCost.replace("{pearlText}", pearlText).replace("{pearlCost}", StrUtils.formatNumber(_data.getUpgradeCostPearl(), 13))
 	var imgUpgrade: String
 	var imgUpgradeMax: String
 	if canUpgrade or canWithReset:
@@ -236,7 +236,7 @@ func _requestUpgradeWithResetPreview(isMax: bool) -> void:
 
 
 func _showUpgradeWithResetConfirm(preview) -> void:
-	var pearlWithIcon := MeowUtils.formatNumber(float(preview.pearlReceived), 13) \
+	var pearlWithIcon := StrUtils.formatNumber(float(preview.pearlReceived), 13) \
 		+ EndlessBossUtils.richImage(EndlessBossUtils.getPearlImgPath(), 0.3)
 	var message := Localization.text("txt_endless_boss_upgrade_reset_confirm") \
 		.replace("{count}", str(preview.resetGearIDs.size())).replace("{pearl}", pearlWithIcon)

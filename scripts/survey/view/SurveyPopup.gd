@@ -256,7 +256,7 @@ func _onBtnPrevClicked() -> void:
 
 func _moveQuestions(dx: float) -> void:
 	var n: Control = ui("_nodeQuestions")
-	n.create_tween().tween_property(n, "position:x", n.position.x + dx, 0.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	ActionUtils.tweenMoveBy(n.create_tween(), n, Vector2(dx, 0), 0.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)  # moveBy: taps add up
 
 
 func _doActionFade(isNext: bool) -> void:

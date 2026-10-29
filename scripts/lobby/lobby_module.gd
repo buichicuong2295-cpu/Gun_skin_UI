@@ -1,5 +1,5 @@
 ## LobbyModule — ported subset of src/game/lobby/LobbyModule.js: user info (USER_INFO_REQ) and gun list (CONSTANTS)
-## On the first user info after login the lobby screen opens (cmdReceiveUserInfo -> _checkNewAccount -> LOBBY).
+## On every user info after a login (a reconnect too) the lobby screen opens (cmdReceiveUserInfo -> _checkNewAccount -> LOBBY).
 class_name LobbyModule
 extends RootNetworkHandler
 
@@ -102,8 +102,7 @@ func onConstantsResponse2(r: Dictionary) -> void:
 		_data["serverCommitHash"] = str(r["serverBuildVersion"])
 
 
-## onExpiredItemsInfo: the items that ran out (MenuLayer's expired items popup reads them once)
-## TODO(GĐ3): PopupNotiExpiredItems on the lobby queue
+## onExpiredItemsInfo: the items that ran out (LobbyLayer's queue: PopupNotiExpiredItems.checkAndShow reads them)
 func onExpiredItemsInfo(p: InPacket) -> void:
 	var ids := []
 	var n := p.getByte()
@@ -141,11 +140,14 @@ func sendItemInfoRequest() -> void:
 	sendProtobuf(ProtoCmd.ITEM_CONSTANT_INFO)
 
 
-## cmdReceiveInventory(ResponseInventoryList): consumables (quantity) and timed items (remain seconds)
-## TODO(GĐ3): red dot on new items, skin state, bullet reset / room refresh while in a room
+## cmdReceiveInventory(ResponseInventoryList): consumables (quantity) and timed items (remain seconds); after the
+## first list, new items (ItemsManager.hasNewItem) show the inventory red dot; skin state (InventoryManager)
+## TODO(GĐ3): bullet reset / room refresh while in a room, ItemsManager.syncSecretSkinAttributes
 func cmdReceiveInventory(r: Dictionary) -> void:
 	_data["levelUnlockInventory"] = r.get("levelUnlockFt", 0)
 	var im := ItemsManager.getInstance()
+	if _receivedInventory and im.hasNewItem(r.get("simpleItems", []), r.get("expiredItems", [])):
+		showReddotInventory()
 	im.clear()
 	for item in r.get("simpleItems", []):
 		im.addItemInventory(item["itemId"], ItemData.create(item["itemId"], item.get("quantity", 0), -1), true)
@@ -155,12 +157,35 @@ func cmdReceiveInventory(r: Dictionary) -> void:
 	# vip coupons
 	if r.get("vipCouponsNew") is Array:
 		ItemVipCoupon.getInstance().setCouponNew(ItemVipCoupon.Coupon.createFromArrayObject(r["vipCouponsNew"]))
+	# inventory skin state
+	var skinState = r.get("skinState")
+	if skinState is Dictionary:
+		InventoryManager.getInstance().setNewSkinIds(Array(skinState.get("newSkinIds", [])))
+		InventoryManager.getInstance().setShowSkinIds(Array(skinState.get("showSkinIds", [])))
 	# set (_updateItemSet)
 	if r.get("equipIds") is Array:
 		ItemSet.getMine().updateFromIds(r["equipIds"])
 	OfferManager.getInstance().setOfferCouponsFromProto(r.get("offerCoupons", []))  # OfferCouponData
 	_receivedInventory = true
 	EventBus.dispatchCustomEvent(CustomEvent.INVENTORY_UPDATED, -1)
+	BlindBoxManager.getInstance().checkAndQuickOpenBlindBox()
+	EndlessBossManager.getInstance().onNormalInventoryResponse()
+
+
+## setReddotInventoryVisible: kept in UserData ("reddot_inventory"), LobbyScene.setReddotInventoryVisible
+func setReddotInventoryVisible(v: bool) -> void:
+	UserData.setBoolFromKey("reddot_inventory", v)
+	var lobby := ScreenMgr.getCurrScreen()
+	if lobby is LobbyLayer:
+		(lobby as LobbyLayer).refreshReddotInventory()
+
+
+func showReddotInventory() -> void:
+	setReddotInventoryVisible(true)
+
+
+func hideReddotInventory() -> void:
+	setReddotInventoryVisible(false)
 
 
 var _receivedInventory := false
@@ -214,27 +239,80 @@ func cmdReceiveUserInfo(cmd: CmdLobbyGetUserInfo) -> void:
 	SystemManager.hideProcessing()
 	callDelegates(&"onUserInfo", myUserInfo)
 	EventBus.dispatchCustomEvent(CustomEvent.PROFILE_UPDATED, myUserInfo)
-	if ScreenMgr.getCurScreenId() == ScreenMgr.SCREEN_ID.LOGIN:
-		if not TutorialManager.getInstance().checkNewAccount():  # _checkNewAccount: a new account -> the tutorial room
-			ScreenMgr.viewScreenById(ScreenMgr.SCREEN_ID.LOBBY)
+	# _checkNewAccount after every login, a reconnect too: the lobby (a room / mini-game the disconnect left is gone on
+	# the server: no fish, nobody shooting); a new account -> the tutorial room
+	if not TutorialManager.getInstance().checkNewAccount():
+		ScreenMgr.viewScreenById(ScreenMgr.SCREEN_ID.LOBBY)
 
 
 func sendUpdateProfileUserInfo() -> void:
 	sendPacketId(PacketId.PROFILE_USERINFO)
 
 
-## cmdReceiveUpdateUserInfo (PROFILE_USERINFO, same layout as USER_INFO_REQ): refresh the lobby / my gold in the room
-## TODO(GĐ2): lobby effectUpdateGold(gold, goldDelta), checkName, refreshRedDotAvatar, MiniGameManager.refreshMenu
+## cmdReceiveUpdateUserInfo (PROFILE_USERINFO, same layout as USER_INFO_REQ): refresh the lobby (gold counts up by
+## the delta, name / avatar red dots) or my gold in the free-mode room; the mini-game menu
 func cmdReceiveUpdateUserInfo(cmd: CmdLobbyGetUserInfo) -> void:
+	var goldDelta := float(cmd.userInfo["gold"]) - float(myUserInfo.get("gold", 0))
 	for k in ["userId", "userName", "level", "exp", "gold", "ticket", "medal", "accountdate", "snsName",
 			"levelReborn", "expBuff", "convertGross"]:
 		myUserInfo[k] = cmd.userInfo[k]
-	callDelegates(&"onUserInfo", myUserInfo)
+	if goldDelta != 0:
+		EventBus.dispatchCustomEvent(CustomEvent.INVENTORY_UPDATED, ItemConstants.ITEM_ID.GOLD)  # UserInfo.setGold
+	callDelegates(&"onUserInfo", myUserInfo)  # LobbyScene.updateUserInfo
+	var screen := ScreenMgr.getCurrScreen()
+	if screen is LobbyLayer:
+		var lobby := screen as LobbyLayer
+		lobby.effectUpdateGold(myUserInfo["gold"], goldDelta)
+		lobby.checkName()
+		lobby.refreshRedDotAvatar()
+	elif ScreenMgr.isInFreemodeScreen() and screen is RoomScene:
+		var room := screen as RoomScene
+		if room.getUserById(int(myUserInfo["userId"])):
+			room.updateGoldFromServer(myUserInfo["gold"])
+	MiniGameManager.getInstance().refreshMenu()
 	EventBus.dispatchCustomEvent(CustomEvent.PROFILE_UPDATED, myUserInfo)
 
 
 func getMyUserInfo() -> Dictionary:
 	return myUserInfo
+
+
+## UserInfo.isShownNewbieGift / cacheShowNewbieGift: UserData "NewbieGiftShown_<userId>"
+func isShownNewbieGift() -> bool:
+	return UserData.getBoolFromKey("NewbieGiftShown_" + str(myUserInfo.get("userId", 0)), false)
+
+
+func cacheShowNewbieGift() -> void:
+	UserData.setBoolFromKey("NewbieGiftShown_" + str(myUserInfo.get("userId", 0)), true)
+
+
+## game.userData.addItemsToInventory(items) (UserInfo.js): RewardItemData / ItemGiftData (getID, getAmount)
+func addItemsToInventory(items: Array) -> void:
+	for itemData in items:
+		if itemData:
+			addItemToInventory(itemData.getID(), itemData.getAmount())
+
+
+## game.userData.addItemToInventory(id, amount): gold / gem (ticket) / medal on my user info, the rest in ItemsManager
+func addItemToInventory(id: int, amount: float, _exp: float = -1) -> void:
+	var key := ""
+	match id:
+		ItemConstants.ITEM_ID.GOLD:
+			key = "gold"
+		ItemConstants.ITEM_ID.GEM:
+			key = "ticket"
+		ItemConstants.ITEM_ID.MEDAL:
+			key = "medal"
+	if key != "":
+		myUserInfo[key] = myUserInfo.get(key, 0) + amount
+		EventBus.dispatchCustomEvent(CustomEvent.INVENTORY_UPDATED, id)
+		return
+	ItemsManager.getInstance().addItemInventoryAmount(id, amount)
+
+
+## game.userData.removeItemFromInventory(id, amount)
+func removeItemFromInventory(id: int, amount: float) -> void:
+	ItemsManager.getInstance().addItemInventoryAmount(id, -amount)
 
 
 ## game.userData.checkResource(itemId, value): gem is `ticket`
@@ -249,8 +327,9 @@ func checkResource(item_id: int, value: float) -> bool:
 	return false
 
 
-## onConstantsResponse: the ConstantsResponse fields are kept in _data (DataLobbyModule subset)
-## TODO(GĐ2): gunByLevel, daily support, slot three, event16 theme, pegasus broadcast, minigame menu
+## onConstantsResponse: the ConstantsResponse fields are kept in _data (DataLobbyModule subset; tutorialLimitedLevel
+## is read from there), the gun list / gun by level, daily support, slot three, event16 theme, trial map, Pegasus
+## broadcast, mini-game menu
 func onConstantsResponse(response: ConstantsResponse) -> void:
 	_data.merge(response.values, true)
 	_data["namingCnt"] = response.namingCnt
@@ -258,12 +337,16 @@ func onConstantsResponse(response: ConstantsResponse) -> void:
 	_data["dailySupportRemain"] = response.dailySupportRemain
 	RoomModule.getInstance().updateGunList(response.gunList)
 	RoomModule.getInstance().updateGunByLevel(response.gunByLevel)
+	DailyModule.getInstance().setDailySupportRemain(response.dailySupportRemain)
+	SlotThreeData.getInstance().setIsEnable(bool(response.values.get("SLOT_THREE_AVAILABLE", false)))
 	var nb: int = response.values.get("NUM_BOUNCING_PIRANHA", -1)
 	if nb >= 0 and nb <= 3:
 		Bullet.BULLET_PIRANHA_MAX_BOUNCING = nb  # PhysicConstant.BULLET_PIRANHA_MAX_BOUNCING
 	Event16Manager.getInstance().setTheme(int(response.values.get("EVENT16_THEME", 0)))
 	MapSagaModule.getInstance().setTrialMapId(response.values["TRIAL_MAP_ID"])
 	MapSagaModule.getInstance().setTrialMapCount(response.values["TRIAL_MAP_COUNT"])
+	PegasusBroadcast.broadcast()
+	MiniGameManager.getInstance().refreshMenu()
 
 
 ## LobbyReceivePacket.js CmdLobbyGetUserInfo

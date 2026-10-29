@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=3]
+[gd_scene load_steps=24 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/freemode/frames/pegasus-effect/pegasus3_base1.png.tres" id="1805"]
@@ -886,6 +886,9 @@ _data = {
 "animation": SubResource("Anim_1")
 }
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_2"]
+blend_mode = 1
+
 [node name="Layer" type="Control"]
 offset_right = 640
 offset_bottom = 1136
@@ -939,6 +942,7 @@ position = Vector2(320, 565.96)
 texture = ExtResource("1805")
 modulate = Color(1, 1, 1, 0.49804)
 rotation = 3.14159265
+material = SubResource("CanvasItemMaterial_2")
 
 [node name="point_1" type="Sprite2D" parent="root"]
 position = Vector2(301.2, 559)
@@ -1014,6 +1018,7 @@ texture = ExtResource("1821")
 position = Vector2(-128, 551)
 texture = ExtResource("1811")
 modulate = Color(1, 1, 1, 0)
+material = SubResource("CanvasItemMaterial_2")
 
 [node name="point_5" type="Sprite2D" parent="."]
 position = Vector2(301.2, 550)
@@ -1024,6 +1029,7 @@ scale = Vector2(1.1, 1.1)
 [node name="point_6" type="Sprite2D" parent="."]
 position = Vector2(316.2, 551)
 texture = ExtResource("1811")
+material = SubResource("CanvasItemMaterial_2")
 
 [node name="node_particle_1" type="Control" parent="."]
 anchor_left = 0

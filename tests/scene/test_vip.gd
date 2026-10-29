@@ -3,6 +3,8 @@
 ## the streak popup's VipDailyGiftBox; the pay buttons (VipNodePay on a seeded gold shop: one per channel, SMS first,
 ## the channel kept across tabs), the payment tokens per channel (the first pay gift bundle on ATM only), a tap on a
 ## token -> its hint, a pay tap -> PaymentQuickPayAPI.onPay(pack, channel) (VipButtonPay.payHook), ZLP asks first.
+## showPopup asks SHOP_INFO SHOP_VIP and opens on the answer; the ATM / ZLP pay requests (a fake connection keeps the
+## packets, nothing is sent) carry SHOP_VIP. The flipped next arrow, the token amounts' place.
 ## Run: godot --path . res://tests/runner.tscn -- res://tests/scene/test_vip.gd [shot_dir]
 extends Node
 
@@ -77,12 +79,40 @@ func run() -> int:
 		and d.getPack(1).getCurrentDailyGiftsNumber() == 50000.0)
 	_check("total gifts", d.getPack(1).getCurrentTotalGifts() == 50000.0 * 30 + 1000000.0)
 	_seedShop()
-	# popup
-	var popup := VipManager.getInstance().showPopup(VipConstants.TYPE_PLATINUM) as VipPopup
+	# popup: the VIP shop info first (SHOP_INFO SHOP_VIP), the popup on its answer (fake connection: packets captured)
+	_net = _FakeClient.new()
+	var oldClient = Net._client
+	var oldNet := [Net._isConnected, Net._loginSuccess]
+	Net._client = _net
+	Net._isConnected = true
+	Net._loginSuccess = true
+	VipManager.getInstance().showPopup(VipConstants.TYPE_PLATINUM)
+	await get_tree().process_frame
+	var shopInfo := _net.find(PacketId.SHOP_INFO)
+	_check("showPopup asks the VIP shop info, no popup yet", shopInfo != null and shopInfo.shopType == ShopConstant.SHOP_TYPE.SHOP_VIP \
+		and shopInfo.getData()[shopInfo.getData().size() - 1] == (ShopConstant.SHOP_TYPE.SHOP_VIP & 0xFF) \
+		and VipManager.getInstance().getPopup() == null)
+	_answerVipShop()
 	await get_tree().create_timer(0.8).timeout
+	var popup := VipManager.getInstance().getPopup() as VipPopup
 	_check("popup, 3 tabs, platinum", popup != null and popup.getButtons().size() == 3 and popup._currentType == VipConstants.TYPE_PLATINUM)
 	_check("benefits without daily / rooms", popup.getBenefitIcons().size() == 5)
+	# the flipped next arrow mirrors around its anchor (the button's left edge): on the button's left 40 px (+ wiggle)
+	# (FlipX = a negative scale around the pivot: the drawn span is [left + 2 pivot - w, left + 2 pivot])
+	var imgNext: Control = popup.ui("_imgNext")
+	var w := imgNext.offset_right - imgNext.offset_left
+	var drawnL := imgNext.offset_left + 2 * UIUtils.pivotOf(imgNext).x - w
+	_check("next arrow on its button (%.1f..%.1f)" % [drawnL, drawnL + w], imgNext.scale.x < 0 and drawnL > -0.01 \
+		and drawnL < 10.01 and is_equal_approx(w, 40))
 	await _shot("vip_popup")
+	# _initSelectGiftTip: after 1 s idle, the tail on the next gift arrow (x - 5), bubble up-right (TYPE_TOP_RIGHT kept)
+	await get_tree().create_timer(0.9).timeout
+	var tip: GuiCallOut = popup._tipSelectGift
+	var btnNext := popup._ctl("_btnNext")
+	var tail := btnNext.get_global_rect().get_center() + Vector2(-5, 0)
+	_check("select gift tip on the next arrow (%s vs %s)" % [tip.global_position, tail], tip.visible \
+		and tip.type == GuiCallOut.TYPE_TOP_RIGHT and tip.global_position.distance_to(tail) < 2)
+	await _shot("vip_popup_select_gift_tip")
 	popup._onBtnNextClicked()
 	await get_tree().create_timer(0.5).timeout
 	_check("next gift type: diamonds", d.getSelectedGiftType() == VipConstants.GIFT_DIAMOND)
@@ -132,22 +162,57 @@ func run() -> int:
 	var msgText: String = msg.text if msg is Label else str(msg.get("_innerString"))
 	_check("buy popup: kick countdown", bp.is_processing() and not bp.ui("_imgVip_1").visible 		and msgText.find(VipBuyPopup.getTimeLeftString(125)) >= 0)
 	await _shot("vip_buy_kick")
+	Net._client = oldClient
+	Net._isConnected = oldNet[0]
+	Net._loginSuccess = oldNet[1]
+	SystemManager.hideProcessing()
 	return _fail
+
+
+var _net: _FakeClient = null
+
+
+## the connection: keeps the packets sent (never on the wire)
+class _FakeClient extends GsnClient:
+	var sent: Array = []  # OutPacket (putData done)
+
+	func send(packet: OutPacket) -> void:
+		sent.append(packet)
+
+	func poll() -> void:
+		pass
+
+	func find(cmdId: int) -> OutPacket:
+		for i in range(sent.size() - 1, -1, -1):
+			if sent[i].getCmdId() == cmdId:
+				return sent[i]
+		return null
+
+
+## the server's SHOP_INFO answer for SHOP_VIP: the VIP shop (same channels / prices as the gold shop, packs typed VIP)
+func _answerVipShop() -> void:
+	var r := ShopModule.ShopInfoResponse.new()
+	r.paymentType = ShopConstant.SHOP_TYPE.SHOP_VIP
+	r.defaultChannel = CH.ZLP
+	var prices := [50000.0, 100000.0, 200000.0]
+	r.listPaymentChannelsInfo = [_channel(CH.ZLP, prices, false, r.paymentType), _channel(CH.ATM, prices, false, r.paymentType),
+		_channel(CH.SMS, [50000.0, 100000.0], false, r.paymentType)]
+	ShopModule.getInstance().cmdReceiveShopInfo(r)
 
 
 const CH := ShopConstant.CHANNEL
 
 
-func _channel(ch: int, prices: Array, gift: bool = false) -> PaymentChannelInfo:
+func _channel(ch: int, prices: Array, gift: bool = false, shopType: int = ShopConstant.SHOP_TYPE.SHOP_GOLD) -> PaymentChannelInfo:
 	var c := PaymentChannelInfo.new()
 	c.channel = ch
-	c.setShopType(ShopConstant.SHOP_TYPE.SHOP_GOLD)
+	c.setShopType(shopType)
 	for price in prices:
 		var p := PaymentPackageInfo.new()
 		p.channel = ch
 		p.price = price
 		p.amount = price * 10
-		p.shopType = ShopConstant.SHOP_TYPE.SHOP_GOLD
+		p.shopType = shopType
 		if gift:
 			var g := ShopModuleData.Gift.new()
 			g.itemId = ItemConstants.ITEM_ID.FREEZE
@@ -206,6 +271,13 @@ func _testPay(popup: VipPopup) -> void:
 		and popup._pack.channel == CH.ATM)
 	_check("ATM: the first pay gift token", _hasMarker(popup) and popup.ui("_layoutItemFromShop").visible)
 	await _shot("vip_popup_pay_atm")
+	# the token amount 12 (x 0.8) above the icon's bottom (Cocos y += 12), inside the bar
+	var bar: Rect2 = popup.ui("_layoutItemFromShop").get_global_rect()
+	var tk0 = popup.getTokens()[0]
+	var amountRect: Rect2 = tk0.getTxtAmount().get_global_rect()
+	var iconBottom: float = tk0.getImgItem().get_global_rect().end.y
+	_check("token amount inside the bar, 9.6 above the icon bottom", bar.encloses(amountRect) \
+		and absf(iconBottom - amountRect.get_center().y - 9.6) < 0.5)
 	# a tap on the token: its hint (the gift bundle)
 	var tok = popup.getTokens()[0]
 	popup._onTokenTouched(tok.getImgItem(), 2)
@@ -220,6 +292,18 @@ func _testPay(popup: VipPopup) -> void:
 	btn.onTouchEndEvent(btn._btnPay)
 	_check("pay tap: onPay(popup, ATM 50000 pack, ATM)", calls.size() == 1 and calls[0][0] == popup \
 		and calls[0][1] == btn.getPackData() and is_equal_approx(calls[0][1].price, 50000) and calls[0][2] == CH.ATM)
+	_check("the paid pack is the VIP shop's (SHOP_VIP)", calls.size() == 1 and calls[0][1].shopType == ShopConstant.SHOP_TYPE.SHOP_VIP)
+	# the real PaymentQuickPayAPI.onPay: the ATM pay request (captured by the fake connection, never sent)
+	var hook := VipButtonPay.payHook
+	VipButtonPay.payHook = Callable()
+	btn.onTouchEndEvent(btn._btnPay)
+	var atm = _net.find(PacketId.SHOP_ATM_INFO)
+	_check("ATM pay request: SHOP_VIP, 50000, ACB, ATM", atm != null and atm.shopType == ShopConstant.SHOP_TYPE.SHOP_VIP \
+		and atm.amount == 50000 and atm.bankCode == "ACB" and atm.channel == CH.ATM)
+	if atm:
+		print("  SHOP_ATM_INFO bytes ", atm.getData().hex_encode())
+	SystemManager.hideProcessing()
+	VipButtonPay.payHook = hook
 	# the platinum tab (100000) keeps the ATM channel
 	popup._onBtnVipClicked(VipConstants.TYPE_PLATINUM)
 	await get_tree().create_timer(0.3).timeout
@@ -240,6 +324,14 @@ func _testPay(popup: VipPopup) -> void:
 	var confirm := SystemModule.isOn("USE_ZLP_CONFIRM")
 	_check("ZLP tap: " + ("confirm first" if confirm else "paid on ZLP"), calls.is_empty() if confirm 		else (calls.size() == 1 and calls[0][2] == CH.ZLP and is_equal_approx(calls[0][1].price, 200000)))
 	VipButtonPay.payHook = Callable()
+	# the ZLP pay request (what the confirm's yes runs): SHOP_VIP, the diamond VIP price
+	PaymentQuickPayAPI.onPay(popup, np.getCurrentPack(), CH.ZLP)
+	var zlp = _net.find(PacketId.ZLP_BANNER_BUY)
+	_check("ZLP pay request: SHOP_VIP, 200000", zlp != null and zlp.shopType == ShopConstant.SHOP_TYPE.SHOP_VIP \
+		and zlp.amount == 200000 and not zlp.isByBanner)
+	if zlp:
+		print("  ZLP_BANNER_BUY bytes ", zlp.getData().hex_encode())
+	SystemManager.hideProcessing()
 	popup._onBtnVipClicked(VipConstants.TYPE_GOLD)
 	await get_tree().create_timer(0.3).timeout
 

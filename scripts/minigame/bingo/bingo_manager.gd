@@ -1,8 +1,7 @@
 ## BingoManager — ported from src/game/mini-game/menu/bingo/BingoManager.js
 ## Game flow of Bingo between BingoNetworkHandler and BingoScene: user info, bets (auto bet), join / leave queues
 ## while a result plays, chat, the resume-in-the-middle-of-a-result timing, x2 exp item.
-## TODO(GĐ4): InviteFriendToBoardModule (called to a freemode room: subscribeOnAnswerAccept / joinRoom),
-## notification layer (join / leave toasts)
+## TODO(GĐ4): InviteFriendToBoardModule (called to a freemode room: subscribeOnAnswerAccept / joinRoom)
 ## TODO(GĐ6): ResourceDownloader group BINGO
 class_name BingoManager
 extends RefCounted
@@ -112,7 +111,7 @@ func _onPlayerJoinRoom(playerData: BingoData.Player) -> void:
 	if _scene():
 		_scene().updateListPlayers(_data.listPlayers)
 	playerSayHi(playerData.userId)
-	# TODO(GĐ4): notifyLayer.notifyJoinRoom(name, avatar)
+	NotificationLayer.getInstance().notifyJoinRoom(playerData.getDisplayName(), playerData.getAvatar())
 
 
 func _onUserBet() -> void:
@@ -199,7 +198,8 @@ func onPlayerLeaveRoom(playerId: int) -> void:
 			_pushQueuePlayerLeave(playerId)
 			return
 	layer.onPlayerLeaveRoom(playerId)
-	# TODO(GĐ4): notifyLayer.notifyLeaveRoom(name, avatar)
+	if playerData:
+		NotificationLayer.getInstance().notifyLeaveRoom(playerData.getDisplayName(), playerData.getAvatar())
 	_data.onPlayerLeaveRoom(playerId)
 	layer.updateListPlayers(_data.listPlayers)
 	var menu := layer.getInteractMenu()
@@ -275,6 +275,7 @@ func resetGame() -> void:
 	var layer := _scene()
 	if not layer:
 		return
+	_showPendingWinGold(layer)
 	layer._reset()
 	if layer.guiUser:
 		layer.guiUser._newGame()
@@ -323,9 +324,9 @@ func setBetTime(time: float) -> void:
 	_betTime = time
 
 
-## server time (s) the round started; now (ms, like the JS Date.getTime fallback) when unknown
+## server time (s) the round started; server now when unknown
 func getStartTime() -> float:
-	return _startTime if _startTime >= 0 else Time.get_unix_time_from_system() * 1000.0
+	return _startTime if _startTime >= 0 else BingoUtils.getServerNowSec()
 
 
 func setStartTime(time: float) -> void:
@@ -353,6 +354,7 @@ func onResumed(timeResume: float) -> void:
 	if not response:
 		return
 	if statusCached == STATUS.RESULT:
+		timeResume = _clampResumeTimeIfBetting(timeResume, response.nResult)
 		if timeResume < getTimeOneGame(response.nResult):
 			layer._clearListBingoNumber()
 			response.time = timeResume
@@ -365,6 +367,7 @@ func onResumed(timeResume: float) -> void:
 
 
 func onResumedResult(timeResumed: float, response) -> void:
+	timeResumed = _clampResumeTimeIfBetting(timeResumed, response.nResult)
 	if timeResumed < getTimeOneGame(response.nResult):
 		response.time = timeResumed
 		if _scene():
@@ -381,6 +384,35 @@ func leaveRoom(nextScreen: int) -> void:
 		_cmdResultCache = null
 		setTimeCacheAfterResumed(-1)
 		ScreenMgr.viewScreenById(nextScreen)
+
+
+## I bet and the server is still in RESULT but the resume lands after the last number: rewind to the last number so
+## the replay plays it and the win / lose effect. Otherwise, in [last number, end of round) doActionUserJoinWhenResulting
+## takes the "wait" branch (ticket lit, no win effect, gold not added), and past the end the room is left before
+## FINISH pays the win (MG5Data.reset loses goldWin).
+func _clampResumeTimeIfBetting(timeResume: float, countNums: int) -> float:
+	var lastNumberTime: float = BingoScene.TOTAL_TIME_SHOW_NUMBER + maxi(0, countNums - 1) * BingoScene.TIME_EACH_NUMBER
+	if timeResume <= lastNumberTime:
+		return timeResume
+	if not _data.user.haveBet() or getStatus() != STATUS.RESULT:
+		return timeResume
+	return lastNumberTime
+
+
+## FINISHED came before my win effect added the gold (resumed near the end of RESULT, the replay cut off):
+## still show "+gold" and update the gold label so a win is never left unpaid on screen
+func _showPendingWinGold(layer: BingoScene) -> void:
+	var result := _cmdResult
+	if not result or not _data.isMe(result.myWinId) or not (result.myGoldWin > 0):
+		return
+	var guiUser = layer.guiUser
+	if not is_instance_valid(guiUser):
+		return
+	var goldAfterWin: float = result.myGold + result.myGoldWin
+	# showWin done (_currGold set) or running (_winGoldShown set when called): nothing to do
+	if guiUser._currGold >= goldAfterWin or guiUser._winGoldShown >= goldAfterWin:
+		return
+	guiUser.showWin(0, result.myGoldWin, goldAfterWin)
 
 
 func getTimeOneGame(countNums: int) -> float:

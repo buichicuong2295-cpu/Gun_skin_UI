@@ -106,14 +106,16 @@ func getCollectedItem(id: int) -> Variant:
 	return null
 
 
-## collectItem(id, amount)
-## TODO(GĐ3): EVENT_27_TOKEN / EVENT_32_TOKEN -> Event27Manager earnToken
+## collectItem(id, amount); EVENT_27_TOKEN / EVENT_32_TOKEN (event 32 = event 27's Samurai theme) -> Event27Data.earnToken
 func collectItem(id: int, amount: float = 1) -> void:
 	var it = getCollectedItem(id)
 	if it:
 		it["amount"] += amount
 	else:
 		_collectedItems.append({"id": id, "amount": amount})
+	match id:
+		ItemConstants.ITEM_ID.EVENT_27_TOKEN, ItemConstants.ITEM_ID.EVENT_32_TOKEN:
+			Event27Manager.getInstance().getData().earnToken(amount)
 
 
 func getCollectedItems() -> Array: return _collectedItems

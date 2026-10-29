@@ -77,6 +77,13 @@ func run() -> int:
 	# ── settings from the lobby menu ──
 	var menu := await _openMenu(lobby)
 	_check("lobby menu open", menu != null)
+	# the frame's caps (150 + 125) fit once the menu grows past them, sliced with the frame insets (not the layout's
+	# clamped 124 + 103), unsliced below
+	var imgPopup := menu.ui("_imgPopup") as NinePatchRect
+	var fits := imgPopup.size.y >= 275
+	_check("menu frame insets (%d px)" % imgPopup.size.y, imgPopup.patch_margin_top == (150 if fits else 0)
+		and imgPopup.patch_margin_bottom == (125 if fits else 0) and imgPopup.patch_margin_left == 99)
+	await _shot("menu_open")
 	var btnSetting := _menuButton(menu, "_btnSetting")
 	_check("menu setting reddot (no name yet)", btnSetting != null and (btnSetting.get_node("reddot") as CanvasItem).visible)
 	btnSetting.pressed.emit()

@@ -361,26 +361,20 @@ func updateStageConfig(stageConfig) -> void:
 	_syncHudOrbs()
 
 
-## one column, 32 px apart, its bottom at the bottom-centre of _layoutHudOrbs (anchor (0.5, 0) at (0.5, 0))
+## the grid (one column, 32 px margins) at anchor (0.5, 0), normalized position (0.5, 0) of _layoutHudOrbs: its
+## bottom-centre at the bottom-centre of the layout (the cells stay where GridView put them)
 func _placeHudOrbs() -> void:
 	var host: Control = ui("_layoutHudOrbs")
-	var cells: Array = _gridViewHudOrbs.getCells()
-	_gridViewHudOrbs.position = Vector2.ZERO
-	var total := 0.0
-	for c in cells:
-		total += c.size.y
-	total += 32 * maxi(0, cells.size() - 1)
-	var y := host.size.y - total
-	for c in cells:
-		c.position = Vector2(host.size.x * 0.5 - c.size.x * 0.5, y)
-		y += c.size.y + 32
+	var g := _gridViewHudOrbs
+	g.position = Vector2(host.size.x * 0.5 - g.size.x * 0.5, host.size.y - g.size.y)
 
 
 ## the tooltip beside the orb
 func onOrbTooltipShow(fromOrb) -> void:
 	var world := GameUtils.getWorldPosition(fromOrb)
 	world.x += _orbTooltip.size.x * 0.5 * _orbTooltip.getBaseScale() + fromOrb.size.x * 0.5 * fromOrb.scale.x + 10
-	EventUiUtils.setPos(_orbTooltip, GameUtils.toLocal(_orbTooltip.get_parent(), world))
+	# toLocal gives a Godot position already (EventUiUtils.setPos would flip it as a Cocos one)
+	_orbTooltip.position = GameUtils.toLocal(_orbTooltip.get_parent(), world) - UIUtils.pivotOf(_orbTooltip)
 
 
 ## endless_boss.CurrentStageInfo
@@ -614,6 +608,8 @@ func _appearMonster(appearConfig, monsterConfig) -> void:
 func _spawnMonster(type: int) -> EndlessBossMonster:
 	var monster := EndlessBossMonster.create(type)
 	(ui("_layoutMonsters") as Control).add_child(monster)
+	# addChild(monster, type): the bosses (100xx) over the monsters (1xx) whatever their spawn order
+	EventUiUtils.setLocalZOrder(monster, type)
 	_monsters.append(monster)
 	return monster
 
@@ -1364,8 +1360,9 @@ func _playFragmentFlyingAnim(fromPos: Vector2, amount: int) -> void:
 	sprite.z_index = 100
 	hud.add_child(sprite)
 	var t := sprite.create_tween()
+	# cc.bezierTo(0.6, [from, control, to]): a cubic from the start, its first control point the start itself
 	t.tween_method(func(k: float):
-		sprite.position = from.lerp(control, k).lerp(control.lerp(to, k), k), 0.0, 1.0, 0.6)
+		sprite.position = from.bezier_interpolate(from, control, to, k), 0.0, 1.0, 0.6)
 	t.tween_callback(func():
 		sprite.queue_free()
 		_animEarnToken(imgToken, amount, hud, to))
@@ -1474,7 +1471,7 @@ func updateBossHP(hp: float, maxHP: float) -> void:
 		_bossHpTween.kill()
 	_bossHpTween = bar.create_tween()
 	_bossHpTween.tween_property(bar, "value", percent * bar.max_value, 0.15)
-	(ui("_txtBossHP") as Label).text = MeowUtils.formatNumber(roundf(hp), 13)
+	(ui("_txtBossHP") as Label).text = StrUtils.formatNumber(roundf(hp), 13)
 
 
 ## endless_boss.Orb

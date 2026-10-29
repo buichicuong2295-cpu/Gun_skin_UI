@@ -264,9 +264,9 @@ static func getStrLevelHint(level: int, maxLevel: int, highlightColor: String) -
 	var s := Localization.text("txt_stat_hint_value_with_max" if withMax else "txt_stat_hint_value")
 	s = s.replace("@color@", highlightColor)
 	s = s.replace("{statName}", "Lv")
-	s = s.replace("{statValue}", MeowUtils.formatNumber(level, 13))
+	s = s.replace("{statValue}", StrUtils.formatNumber(level, 13))
 	if withMax:
-		s = s.replace("{statMaxValue}", MeowUtils.formatNumber(maxLevel, 13))
+		s = s.replace("{statMaxValue}", StrUtils.formatNumber(maxLevel, 13))
 	return HtmlText.richTextStrToHtmlStr(s)
 
 

@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3]
+[gd_scene load_steps=16 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/glow/wheel_eff_congrate2.png.tres" id="135"]
@@ -926,6 +926,9 @@ _data = {
 "idle": SubResource("Anim_1")
 }
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_2"]
+blend_mode = 1
+
 [node name="Node" type="Control"]
 
 offset_right = 0
@@ -1012,6 +1015,7 @@ position = Vector2(0, 38)
 offset = Vector2(0, -41)
 texture = ExtResource("645")
 modulate = Color(1, 1, 1, 0.6)
+material = SubResource("CanvasItemMaterial_2")
 
 [node name="_imgHammer" type="TextureRect" parent="_root/_btn/_nodeFire"]
 anchor_left = 0

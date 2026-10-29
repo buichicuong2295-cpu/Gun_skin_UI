@@ -2,8 +2,8 @@
 ## One inventory cell: frame by item type (normal / bonus gold / time / buff / eternal / secret), name, icon fitted to
 ## the item's target size, amount ("x12") or time left, "not available" + find-more (+) button, equipped tick,
 ## selection, trial frame, new red dot. The node's origin is the cell centre (the layout root has no size).
-## TODO(GĐ3): equipable trial / fitting room (INVENTORY_TRIAL_SKIN), endless boss stats, "new" items
-##            (InventoryManager.isNewItem), find-more targets other than the quest.
+## TODO(GĐ3): equipable trial / fitting room (INVENTORY_TRIAL_SKIN), endless boss stats,
+##            find-more targets other than the quest.
 class_name InventoryItemUI
 extends BaseNode
 
@@ -67,9 +67,9 @@ func setId(id: int) -> void:
 	setStateNew()
 
 
-## TODO(GĐ3): InventoryManager.isNewItem(id)
+## the red dot of an item received this session (InventoryManager.isNewItem)
 func setStateNew() -> void:
-	ui("_imgReddot").visible = false
+	ui("_imgReddot").visible = InventoryManager.getInstance().isNewItem(_id) > 0
 
 
 ## setItemName: one line (the Cocos text sizes itself), shrunk to 130 px, centred where the layout put it
@@ -88,7 +88,7 @@ func enableTxtEternal() -> void:
 	if _buttonConfig == InventoryUtils.BUTTON_TYPE.Eternal:
 		_exp = 0
 		ui("_frameExp").visible = true
-		_setText(ui("_textExp"), Localization.text("txt_eternal"))
+		_setTextExp(Localization.text("txt_eternal"))
 
 
 ## setIcon(icon): frame size (loadTexture resizes), scaled to fit the item's target size
@@ -106,18 +106,43 @@ func setAmount(amount: float) -> void:
 	_amount = amount
 	if amount > 0:
 		var t: Control = ui("_textAmount")
+		# the Cocos text sizes itself on one line, anchor (1, 0.5) at the badge's right edge: the CustomRichText
+		# (63 px) wrapped "x2,684,664" under the card (PIS-2593)
+		if t is RichTextLabel:
+			(t as RichTextLabel).autowrap_mode = TextServer.AUTOWRAP_OFF
 		_setText(t, "x" + MeowUtils.formatNumber(amount, 9, true))
-		# _frameAmount.width = text width + 10, right edge kept
-		var frame: Control = ui("_frameAmount")
-		frame.offset_left = frame.offset_right - (_textWidth(t) + 10)
+		var w := _textWidth(t)
+		t.offset_left = t.offset_right - w
+		t.pivot_offset.x = w
+		# _frameAmount.width = text width + 10, anchor (1, 0.5) at x 130 of the cell (its right edge kept). Narrower
+		# than its caps (33 + 35) the Cocos scale9 shrinks them; the NinePatchRect can't (min size, it grew to the
+		# right and pushed "x3" past the cell): a 68 px badge scaled down from its right edge, the text scaled back
+		var frame := ui("_frameAmount") as NinePatchRect
+		var caps := float(frame.patch_margin_left + frame.patch_margin_right)
+		var fw := w + 10
+		frame.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+		frame.offset_left = frame.offset_right - maxf(fw, caps)
+		frame.pivot_offset.x = maxf(fw, caps)
+		frame.scale.x = minf(fw / caps, 1.0)
+		t.scale.x = 1.0 / frame.scale.x
 	_checkAvailable()
 
 
 func setExp(seconds: float) -> void:
 	_exp = seconds
 	if seconds > 0:
-		_setText(ui("_textExp"), InventoryUtils.second2Exp(seconds))
+		_setTextExp(InventoryUtils.second2Exp(seconds))
 	_checkAvailable()
+
+
+## _textExp is a ck.Text autoFitSingleLine (77 × 30): one line, shrunk to its width (BaseNode made it a CustomRichText,
+## which wrapped "Vĩnh viễn" under the card)
+func _setTextExp(t: String) -> void:
+	var n: Control = ui("_textExp")
+	if n is RichTextLabel:
+		(n as RichTextLabel).autowrap_mode = TextServer.AUTOWRAP_OFF
+	_setText(n, t)
+	_fitWidth(n, 77)
 
 
 func setButtonType(config: ItemConfigData) -> void:
@@ -327,12 +352,17 @@ static func _textWidth(n: Control) -> float:
 	return n.get_minimum_size().x
 
 
-## meow.cc.fixTextWidth: shrink the font to fit
+## meow.cc.fixTextWidth: shrink the font to fit (from the default size: a text set again grows back)
 static func _fitWidth(n: Control, w: float) -> void:
 	if n is Label:
 		TextUtils.fitTextWidth(n, w)
 	elif n is CustomRichText:
 		var rt := n as CustomRichText
+		if not rt.has_meta(&"_defaultFontSize"):
+			rt.set_meta(&"_defaultFontSize", rt.getFontSize())
+		if rt.getFontSize() != rt.get_meta(&"_defaultFontSize"):
+			rt.setDefaultSize(rt.get_meta(&"_defaultFontSize"))
+			rt.reformat()
 		var cur := _textWidth(rt)
 		if cur > w and cur > 0:
 			rt.setDefaultSize(floori(rt.getFontSize() * w / cur))

@@ -15,6 +15,7 @@ static func getPopupFile(cardId: int) -> String:
 		5: return Res.background_member_ship_popup_4  # than tai
 		6: return Res.background_member_ship_popup_5  # than long
 		7: return Res.background_member_ship_popup_7  # con bang
+		8: return Res.background_member_ship_popup_2  # ca ho: the blue header art of ca noc
 	return Res.background_member_ship_popup_5
 
 
@@ -27,6 +28,7 @@ static func getPopupProfile(cardId: int) -> String:
 		5: return Res.background_profile_popup_member_5
 		6: return Res.background_profile_popup_member_6  # than long
 		7: return Res.background_profile_popup_member_7  # con bang
+		8: return Res.background_profile_popup_member_8  # ca ho
 	return Res.background_profile_popup_member_1  # (JS: res.background.member_ship.popup_member_1, undefined)
 
 
@@ -50,6 +52,22 @@ static func getCardIconFile(memberId: int) -> String:
 
 static func getCardIconSmallFile(memberId: int) -> String:
 	return "member_icon_small_%d.png" % memberId
+
+
+## the Ca Ho icon centre as a fraction of the card (the art is off centre; measured on the MemberShipPopup card)
+const CA_HO_ICON_ANCHOR := Vector2(0.553, 0.511)
+
+
+## alignCardIcon(imgIcon, imgCard, memberId): the icon (a child of the card image) of the rank: Ca Ho at
+## CA_HO_ICON_ANCHOR, the other ranks back at the layout position (the card is reused for another rank: extend popup,
+## card list). Call it AFTER the card texture loaded (the new card size).
+static func alignCardIcon(imgIcon: Control, imgCard: Control, memberId: int) -> void:
+	if not imgIcon.has_meta(&"layoutPos"):
+		imgIcon.set_meta(&"layoutPos", Vector2(UIUtils.getCocosX(imgIcon), UIUtils.getCocosY(imgIcon)))
+	if memberId == MemberShipConstants.MEMBER_ID.CA_HO:
+		UIUtils.setCocosPosition(imgIcon, imgCard.size * CA_HO_ICON_ANCHOR)
+	else:
+		UIUtils.setCocosPosition(imgIcon, imgIcon.get_meta(&"layoutPos"))
 
 
 static func getBtnCloseFile(cardId: int) -> String:

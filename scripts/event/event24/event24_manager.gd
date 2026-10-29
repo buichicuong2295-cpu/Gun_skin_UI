@@ -1,7 +1,6 @@
 ## Event24Manager — ported from src/game/event/event24/Event24Manager.js (+ network/Event24NetworkHandler.js as the
 ## inner Network, FlatBuffers ica.protocol.event24).
-## TODO(GĐ3): game.userData.addItemsToInventory,
-## MemberShip refresh after a membership card reward.
+## TODO(GĐ3): MemberShip refresh after a membership card reward.
 class_name Event24Manager
 extends RefCounted
 
@@ -80,6 +79,7 @@ func claimMilestone(r: Dictionary) -> void:
 	var milestoneType := int(r.get("msType", 0))
 	var claimedMilestoneId := int(r.get("msReceivedId", 0))
 	var rewards := EventRewardUtils.collapseGifts(RewardItemData.createFromProtoObjectArr(r.get("rewards", [])))
+	LobbyModule.getInstance().addItemsToInventory(rewards)
 	_data.claimMilestone(milestoneType, claimedMilestoneId)
 	var layer = getLayer()
 	if layer:
@@ -100,6 +100,7 @@ func claimQuest(r: Dictionary, questId: int) -> void:
 		gifts.append(RewardItemData.createWithData(ItemConstants.ITEM_ID.GOLD, float(m.get("gold", 0))))
 		gifts.append(RewardItemData.createWithData(ItemConstants.ITEM_ID.EVENT24_ACTION_POINT, float(m.get("actionPoint", 0))))
 	var finalGifts := EventRewardUtils.collapseGifts(gifts)
+	LobbyModule.getInstance().addItemsToInventory(finalGifts)
 	if questId > 0:
 		if int(questMilestones[0].get("status", 0)) != Event24Data.STATUS.Done:
 			onClaimFail()

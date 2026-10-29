@@ -1,5 +1,6 @@
 ## ItemsManager — ported core of src/game/item/ItemsManager.js: item configs (items_config.json) + the inventory.
-## TODO(GĐ3): blind box / card chest auto-open, buff map per fish, near-expired items, guild medal, exchange
+## Blind boxes (exchange, auto-open, quick open) live in BlindBoxManager. TODO(GĐ4): card chest auto-open (card
+## collection not ported), guild medal
 class_name ItemsManager
 extends RefCounted
 
@@ -61,7 +62,7 @@ func getItemsConfigByCategories(categories: Array) -> Array:
 	return _configs.values().filter(func(c): return categories.has(c.getCategory()))
 
 
-## TODO(GĐ3): blind box pieces exchange / blind box open / card chest queue before storing
+## TODO(GĐ4): the card chest queue before storing (CardCollectionManager.enqueueOpenChest, not ported)
 func addItemInventory(id: int, data: ItemData, silent: bool = false) -> void:
 	# a blind box gun piece completes an exchange / a gun or wings box opens at once (BlindBoxManager): nothing kept
 	if data and BlindBoxManager.getInstance().interceptAddItem(id, data.getAmount()):
@@ -107,6 +108,24 @@ func _dispatchInventoryUpdated(id: int, amountDelta: float, exp: float) -> void:
 
 func getItemInventory(id: int) -> ItemData:
 	return _inventoryItems.get(id)
+
+
+## hasNewItem(simpleItems, expiredItems): an item not owned yet, more of it, or a longer time left
+func hasNewItem(itemList: Array, expiredList: Array) -> bool:
+	for newItem in itemList:
+		if newItem:
+			var item := getItemInventory(newItem["itemId"])
+			if item == null or item.getAmount() < float(newItem.get("quantity", 0)):
+				return true
+	var now := SystemModule.getInstance().getTimeServer() / 1000.0
+	for newItem in expiredList:
+		if newItem:
+			var item := getItemInventory(newItem["itemId"])
+			if item == null:
+				return true
+			if item.getExp() < float(newItem.get("expiredSec", 0)) - now:
+				return true
+	return false
 
 
 ## getItemFromFeature(id): where more of the item can be found (medal shop, VIP, quest, events), NONE when nowhere
@@ -276,6 +295,21 @@ func setSkinHasSecretIds(ids: Array) -> void:
 
 func getSkinHasSecretIds() -> Array:
 	return _skinHasSecretIds
+
+
+## getItemsBuffWithAttributeType, worked out again at most every BUFF_CACHE_MSEC: the shoot animation of every seat
+## asks it on every shot (the whole inventory walked: ~0.5 ms a shot on a Galaxy A10 with a full bag)
+const BUFF_CACHE_MSEC := 1000
+var _buffCache: Dictionary = {}  # attribute type -> [value, msec]
+
+
+func getItemsBuffWithAttributeTypeCached(type: int) -> float:
+	var now := Time.get_ticks_msec()
+	var e: Array = _buffCache.get(type, [])
+	if e.is_empty() or now - int(e[1]) > BUFF_CACHE_MSEC:
+		e = [getItemsBuffWithAttributeType(type), now]
+		_buffCache[type] = e
+	return e[0]
 
 
 func getItemsBuffWithAttributeType(type: int) -> float:

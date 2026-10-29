@@ -170,10 +170,14 @@ func _createTextSlot(text: String, sz: Vector2) -> Button:
 	bg.texture = ResMgr.getFrame("common_toast_bg.png")
 	if bg.texture:
 		var ts := bg.texture.get_size()
-		bg.patch_margin_left = int(ts.x / 3)
-		bg.patch_margin_right = int(ts.x / 3)
-		bg.patch_margin_top = int(ts.y / 3)
-		bg.patch_margin_bottom = int(ts.y / 3)
+		# Scale9Sprite default insets (a third), scaled down by Cocos when the slot is smaller: here not sliced on that
+		# axis (the margins' minimum size grew the fish slots past the board)
+		if ts.x / 3 * 2 <= sz.x:
+			bg.patch_margin_left = int(ts.x / 3)
+			bg.patch_margin_right = int(ts.x / 3)
+		if ts.y / 3 * 2 <= sz.y:
+			bg.patch_margin_top = int(ts.y / 3)
+			bg.patch_margin_bottom = int(ts.y / 3)
 	bg.size = sz
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.add_child(bg)
@@ -342,13 +346,29 @@ func showTitle(v: bool) -> void:
 
 
 var _gridView: Control = null
+var _listTitle: ScrollList = null
+
+
+## the layout's ScrollContainer keeps its node (native scroll off: it drags only on a touch screen and the medals
+## swallowed the press); the grid is the one item of a ScrollList inside it
+func _initListTitle() -> void:
+	var sv := _scrollViewTitle as ScrollContainer
+	sv.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
+	sv.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
+	sv.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_listTitle = ScrollList.new()
+	_listTitle.name = "_listTitle"
+	_listTitle.size = sv.size
+	_listTitle.custom_minimum_size = sv.size  # (the ScrollContainer sizes its children)
+	sv.add_child(_listTitle)
 
 
 func _initMapPersonalRecord() -> void:
 	var milestones := PersonalRecordData.getInstance().getListUserMilestones()
-	if _gridView:
-		_gridView.queue_free()
-		_gridView = null
+	if _listTitle == null:
+		_initListTitle()
+	_listTitle.clear_items()
+	_gridView = null
 	if milestones.is_empty():
 		return
 	var dx := 115.0
@@ -358,8 +378,7 @@ func _initMapPersonalRecord() -> void:
 	_gridView = Control.new()
 	_gridView.name = "_gridView"
 	_gridView.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_gridView.custom_minimum_size = Vector2(_scrollViewTitle.size.x, maxf(nRow * dy, _scrollViewTitle.size.y))
-	_scrollViewTitle.add_child(_gridView)
+	_gridView.size = Vector2(_scrollViewTitle.size.x, maxf(nRow * dy, _scrollViewTitle.size.y))
 	var cx := _scrollViewTitle.size.x * 0.5
 	var top := dy * 0.5 if nRow > 1 else _scrollViewTitle.size.y - 190.0  # one row: gridY = dy * 1.5 - 20 from the bottom
 	for i in milestones.size():
@@ -378,6 +397,8 @@ func _initMapPersonalRecord() -> void:
 		var rowN := mini(nCol, milestones.size() - r * nCol)
 		icon.position = Vector2(cx + (c - (rowN - 1) / 2.0) * dx, top + r * dy)
 		_gridView.add_child(icon)
+	_listTitle.add_item(_gridView)
+	_listTitle.scroll_enabled = nRow > 2  # setTouchEnabled(nRow > 2)
 
 
 func _hideAllTabs() -> void:

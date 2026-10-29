@@ -1,5 +1,6 @@
-## Profile with a membership card (ProfileLayerWithMemberShip): member id 6 (Than Long) / 7 (Con Bang) layouts, popup
-## width, the icon spine on _nodeSpine with its plate, the card name image.
+## Profile with a membership card (ProfileLayerWithMemberShip): member id 6 (Than Long) / 7 (Con Bang) / 8 (Ca Ho)
+## layouts, popup width, the icon spine on _nodeSpine with its plate, the card name image, the profile background, the
+## membership info panel without fill (StudioX "ComboBoxIndex": 0).
 ## Run: godot --path . res://tests/runner.tscn -- res://tests/scene/test_profile_member.gd [shot_dir]
 extends Node
 
@@ -30,7 +31,8 @@ func run() -> int:
 	get_tree().current_scene = scene
 	var md := MemberShipData.getInstance()
 	md.setExpireTime(TimeUtil.now() + 86400)
-	for c in [[6, "ThanLong", 610.0], [7, "ConBang", 620.0], [2, "", 0.0]]:
+	for c in [[6, "ThanLong", 610.0], [7, "ConBang", 620.0], [8, "", 0.0], [2, "", 0.0], [1, "", 0.0], [3, "", 0.0],
+			[4, "", 0.0], [5, "", 0.0]]:
 		md.setCurrentMemberId(c[0])
 		var layer := ProfileLayer.showLayer()
 		await get_tree().create_timer(0.6).timeout
@@ -51,7 +53,17 @@ func run() -> int:
 				and pl._spine.getCurrentAnimationName(0) == c[1])
 		else:
 			_check("member %d: no spine" % c[0], pl._spine == null)
-		_check("member %d: card name image" % c[0], (pl.ui("_imgMember") as TextureRect).texture != null)
+		# the rank name image of this member id (txt_member_ship_<id>.png), not the layout's default 1 (Ca He)
+		var nameTex := (pl.ui("_imgMember") as TextureRect).texture
+		var want := ResMgr.getTexture(MemberShipUtils.getCardNameFile(c[0]))
+		_check("member %d: card name image %s" % [c[0], nameTex.resource_path.get_file() if nameTex else "null"],
+			want != null and nameTex == want)
+		var bg := (popup as TextureRect).texture if popup is TextureRect else null
+		_check("member %d: profile background %s" % [c[0], MemberShipUtils.getPopupProfile(c[0]).get_file()],
+			bg != null and bg == ResMgr.getTexture(MemberShipUtils.getPopupProfile(c[0])))
+		var info := pl.ui("_layoutMembershipInfo") as Control
+		var st := info.get_theme_stylebox("panel") as StyleBoxFlat if info is PanelContainer or info is Panel else null
+		_check("member %d: membership info panel not filled" % c[0], st == null or st.bg_color.a == 0.0)
 		await _shot("profile_member_%d" % c[0])
 		pl.name = "ProfileLayer_old"
 		pl.queue_free()

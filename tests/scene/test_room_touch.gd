@@ -46,7 +46,22 @@ func run() -> int:
 	_check("auto aim cancels super mode once", room.autoFireAndNotEnoughGold == 1)
 	room._checkGoldBeforeFire(true)
 	_check("touch still refused", not room._checkGoldBeforeFire(true))
+	# the x1 drop is one INGAME_CHANGE_GUN (gun x mode), the HUD gun waits for the server when the mode changes
+	var fake := _FakeClient.new()
+	var oldNet := [Net._client, Net._isConnected, Net._loginSuccess]
+	Net._client = fake
+	Net._isConnected = true
+	Net._loginSuccess = true
+	var gunBefore := me.gunId
+	room._checkGoldBeforeFire(true)
+	_check("out of gold in super mode: one INGAME_CHANGE_GUN, HUD gun kept", fake.count(ProtoCmd.INGAME_CHANGE_GUN) == 1
+		and me.gunId == gunBefore)
 	me._superModeId = 0
+	_check("same gun + mode: nothing sent", not RoomModule.getInstance().doChangeGun(me.gunId)
+		and fake.count(ProtoCmd.INGAME_CHANGE_GUN) == 1)
+	Net._client = oldNet[0]
+	Net._isConnected = oldNet[1]
+	Net._loginSuccess = oldNet[2]
 	# bob's bomb was blocked by anti-bomb shields
 	room.onReceiveBombExploreBlocked(2)
 	var fx := room.imageBgr.get_node_or_null("effectLayer") as EffectAntiBombLayer
@@ -140,7 +155,7 @@ func run() -> int:
 	# EVENT_SUN bullets: a ParticleSun trail, a star_net particle where they hit
 	room.myGun.bulletVIPType = ItemConstants.ITEM_ID.EVENT_SUN
 	var sb := room.genBullet(room.myGun, Vector2(320, 700), true)
-	_check("sun trail", sb.trailList.size() == 1 and sb.trailList[0] is CCParticleSystem)
+	_check("sun trail", sb.trailList.size() == 1 and sb.trailList[0] is CPUParticles2D)
 	await get_tree().create_timer(0.3).timeout
 	if shots != "":
 		await RenderingServer.frame_post_draw
@@ -179,23 +194,27 @@ func run() -> int:
 	_check("called room waits for the buff", rmod._freeModeRoomInfoBeingCall != null and room.myGun.haveBuffToWaitWhenBeingCallToAnotherRoom())
 	rmod._freeModeRoomInfoBeingCall = null
 	room.myGun.haveBuffGold = false
-	# an item in use blocks the super mode: the confirm popup, OK turns the items off, the mode follows the reply
+	# an item in use blocks the super mode: the confirm popup, OK turns the items off, the gun / mode change follows
+	# the reply; a newer request while the popup is open replaces the older one
 	if get_tree().current_scene == null:
 		get_tree().current_scene = get_tree().root.get_child(get_tree().root.get_child_count() - 1)
 	UserData.setBoolFromKey(RoomModule._dontAskKey(), false)
-	rmod.showSuperModeChangeConfirmPopup(func(): rmod.superModeIdWaitChangeGun = 1)
+	var older := {"gunId": room.myGun.gunId, "modeId": 2, "toast": ""}
+	var newer := {"gunId": room.myGun.gunId, "modeId": 1, "toast": ""}
+	rmod.showSuperModeChangeConfirmPopup(func(): rmod._pendingGunTransition = older)
 	await get_tree().create_timer(0.5).timeout
 	var smp := SuperModeConfirmPopup.getCurrent()
 	_check("super mode confirm popup", smp != null and smp.is_inside_tree())
+	rmod.showSuperModeChangeConfirmPopup(func(): rmod._pendingGunTransition = newer)
+	_check("one popup for both requests", SuperModeConfirmPopup.getCurrent() == smp)
 	if shots != "":
 		await RenderingServer.frame_post_draw
 		get_viewport().get_texture().get_image().save_png(shots.path_join("super_mode_confirm.png"))
 	if smp:
 		smp.onTouchEndEvent(smp.ui("btnOk"))
-	_check("mode waits for the items off", rmod.superModeIdWaitChangeGun == 1)
+	_check("the newest change waits for the items off", rmod._pendingGunTransition == newer)
 	rmod.onGameMessage(PacketId.INGAME_INACTIVE_ALL_ITEM, PackedByteArray())
-	_check("mode sent after the reply", rmod.superModeIdWaitChangeGun != 1)
-	rmod.superModeIdWaitChangeGun = -1
+	_check("change sent after the reply", rmod._pendingGunTransition == null)
 	await get_tree().create_timer(0.5).timeout
 	# the seat's info button: the super mode tutorial, closed by a tap once "tap to close" shows
 	room.myGun.onTouchEndEvent(room.myGun.ui("btnInfo"))
@@ -248,3 +267,17 @@ func _fishData(hordeId: int, fishId: int, orbitId: int, along: float) -> Diction
 	var now: float = RoomScene.instance.fishManager.currentTime if RoomScene.instance else 0.0
 	return {"hordeId": hordeId, "fishId": fishId, "orbitId": orbitId, "appearSecond": now - n / 60.0 * along,
 		"transform": {"transformType": 0, "angle": 0.0, "translate": Vector2.ZERO, "center": 0, "params": []}}
+
+
+## the connection: keeps the packets sent (never on the wire)
+class _FakeClient extends GsnClient:
+	var sent: Array = []
+
+	func send(packet: OutPacket) -> void:
+		sent.append(packet)
+
+	func poll() -> void:
+		pass
+
+	func count(cmdId: int) -> int:
+		return sent.filter(func(p): return p.getCmdId() == cmdId).size()

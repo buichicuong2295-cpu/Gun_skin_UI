@@ -5,8 +5,10 @@ class_name PopupManager
 extends RefCounted
 
 const POPUP_ZORDER := 100  # GameTuning.POPUP_ZODER (above screen content)
+const SYSTEM_POPUP_CANVAS_LAYER := 110  # getPopupLayer: above ProcessingLayer (100) / NotificationLayer (90)
 
 static var _showedPopups: Array = []
+static var _popupLayer: CanvasLayer = null
 
 
 static func clearOnLogin() -> void:
@@ -149,6 +151,49 @@ static func popupInform(message: String, emo: String = "") -> PopupInformWithEmo
 	return inform(message, emo)
 
 
+## getPopupLayer: the JS PopupLayer (RootScene ZORDER.POPUP, above the root layer and every sub popup / reward layer)
+## for the system popups (lost connection). A CanvasLayer on the root above every screen, the notification layer
+## (90) and the processing layer (100), so it draws and takes the input above everything and survives a scene
+## change (between two screens too); created on first use.
+static func getPopupLayer() -> CanvasLayer:
+	if is_instance_valid(_popupLayer):
+		return _popupLayer
+	var tree := Engine.get_main_loop() as SceneTree
+	if tree == null:
+		return null
+	_popupLayer = CanvasLayer.new()
+	_popupLayer.name = "SystemPopupLayer"
+	_popupLayer.layer = SYSTEM_POPUP_CANVAS_LAYER
+	tree.root.add_child(_popupLayer)
+	return _popupLayer
+
+
+## showPopupDisconnected: "lost connection" + "reconnect" (no close button), once; the reconnect logs in again
+## with the same session (Net.reconnect). On the popup layer (getPopupLayer), above every popup / layer of any
+## screen; a connection made again without it (the app back from the background) removes it.
+static func showPopupDisconnected() -> PopupInformWithEmo:
+	var parent := getPopupLayer()
+	if parent == null or parent.get_node_or_null("POPUP_DISCONNECTED") != null:
+		return null
+	SystemManager.hideProcessing()
+	var popup := PopupInformWithEmo.new()
+	_add(parent, popup, "POPUP_DISCONNECTED")
+	var onConnected := func(isSuccess: bool):
+		if isSuccess and is_instance_valid(popup) and not popup.is_queued_for_deletion():
+			popup.runActionDisappear()
+	Net.connected.connect(onConnected)
+	popup.tree_exiting.connect(func():
+		if Net.connected.is_connected(onConnected):
+			Net.connected.disconnect(onConnected), CONNECT_ONE_SHOT)
+	popup.setBtnCloseVisible(false)
+	popup.setEmo("emo_10.png")
+	popup.setMessage(Localization.text("TXT_DISCONNECTED"))
+	popup.setButtonText(Localization.text("reconnect_text"))
+	popup.setOkFunc(func(): Net.reconnect())
+	popup.runActionAppear()
+	return popup
+
+
 ## popupLoginFailed(strError, callback): "try again", the callback when the popup hides
 static func popupLoginFailed(strError: String, callback: Callable = Callable()) -> PopupInformWithEmo:
 	var popup := inform(Localization.text("TXT_LOGIN_FAILED") + "\n" + strError, "emo_2.png")  # JS popupInform always shows emo_2
@@ -217,3 +262,36 @@ static func _add(parent: Node, popup: Node, popup_name: String) -> void:
 	if popup is CanvasItem:
 		(popup as CanvasItem).z_index = POPUP_ZORDER
 	parent.add_child(popup)
+
+
+## Cocos touches go to the node drawn on top (zOrder, then arrival); Godot GUI input follows the tree order whatever
+## the z_index: a popup drawn above (z_index) but added before a sibling of a lower z (a lobby popup at POPUP_ZORDER
+## under a SUB_POPUP_ZORDER reward layer) gets no tap where that sibling covers it, it looks stuck. keepInputAbove:
+## the siblings of a lower z_index added after the popup (while it is in the tree) are moved before it; the draw
+## order does not change (z_index first), only the input follows it.
+static func keepInputAbove(popup: CanvasItem) -> void:
+	var parent := popup.get_parent() if is_instance_valid(popup) else null
+	if parent == null:
+		return
+	var onChild := func(_child: Node):
+		(func():
+			if is_instance_valid(popup) and popup.get_parent() == parent:
+				_moveLowerSiblingsBefore(popup)).call_deferred()
+	parent.child_entered_tree.connect(onChild)
+	popup.tree_exiting.connect(func():
+		if is_instance_valid(parent) and parent.child_entered_tree.is_connected(onChild):
+			parent.child_entered_tree.disconnect(onChild), CONNECT_ONE_SHOT)
+	_moveLowerSiblingsBefore(popup)
+
+
+static func _moveLowerSiblingsBefore(popup: CanvasItem) -> void:
+	var parent := popup.get_parent()
+	if parent == null or popup.is_queued_for_deletion():
+		return
+	var lower := []
+	for i in range(popup.get_index() + 1, parent.get_child_count()):
+		var c := parent.get_child(i)
+		if c is CanvasItem and (c as CanvasItem).z_index < popup.z_index:
+			lower.append(c)
+	for c in lower:
+		parent.move_child(c, popup.get_index())

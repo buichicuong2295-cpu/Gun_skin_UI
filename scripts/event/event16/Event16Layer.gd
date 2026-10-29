@@ -58,6 +58,7 @@ func _init() -> void:
 	var note: Label = ui("_txtRemainToReceiveBestToken")
 	LabelStyle.setFontSize(note, 22)
 	_txtNote = CustomRichText.createFromText(note)
+	ready.connect(_fitNote, CONNECT_ONE_SHOT)
 	if hasUi("_btnHelp"):
 		var help: Control = ui("_btnHelp")
 		if help is BaseButton:
@@ -119,10 +120,12 @@ func _initActionButtons() -> void:
 	if hasUi("_btnPay"):
 		(ui("_btnPay") as BaseButton).pressed.connect(func():
 			hide_popup()
-			PopupManager.showPopupUnavailable())  # ShopModule.openShop(SHOP_GOLD)
+			ShopModule.getInstance().openShop(ShopConstant.SHOP_TYPE.SHOP_GOLD))
 		var t: Label = ui("_txtPay")
 		t.text = Localization.text("TXT_BUY_ITEM").replace("{ITEM_NAME}", "\n" + cfg.getEventTokenName())
-		TextUtils.fitTextWidth(t, (ui("_btnPay") as Control).size.x - 10)
+		# meow.cc.adjustFontSize(_txtPay, _btnPay, 5): the two lines fit the button's width and height
+		var btnPay: Control = ui("_btnPay")
+		TextUtils.adjustFontSizeWithArea(t, btnPay.size * btnPay.scale - Vector2(10, 10))
 	if hasUi("_btnPlayNow"):
 		(ui("_btnPlayNow") as BaseButton).pressed.connect(func():
 			if not RoomModule.getInstance().checkGoToFreemode():
@@ -210,6 +213,21 @@ func _updateBasketMode() -> void:
 		.replace("{icon}", icon))
 
 
+## setTextContentSize(_imgPopup.width, 70) around its centre: the layout's 546 px cut the line's last icon. In the tree:
+## a stretched _imgPopup (Black Friday) has no width before.
+func _fitNote() -> void:
+	var popupW := (ui("_imgPopup") as Control).size.x
+	if _txtNote == null or popupW <= 0:
+		return
+	var c := Vector2(_txtNote.offset_left + _txtNote.offset_right, _txtNote.offset_top + _txtNote.offset_bottom) * 0.5
+	_txtNote.offset_left = c.x - popupW * 0.5
+	_txtNote.offset_right = c.x + popupW * 0.5
+	_txtNote.offset_top = c.y - 35
+	_txtNote.offset_bottom = c.y + 35
+	_txtNote.pivot_offset = Vector2(popupW, 70) * 0.5
+	_txtNote.reformat()
+
+
 ## txt_event16_note: "{num} more baskets to the rarest fruit"
 func updateTextGacha() -> void:
 	if _txtNote == null:
@@ -249,12 +267,14 @@ func _syncData() -> void:
 	_updateTime()
 
 
-## a list row the size of the widget, the widget's layout (top-left origin) inside
+## a list row as wide as the list, the widget in its middle (the ListView's Align_HorizontalCenter: the Black Friday
+## list is 631 wide for 585 rows, they sat on its left)
 func _wrap(w: Control) -> Control:
 	var row := Control.new()
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	row.custom_minimum_size = w.custom_minimum_size
-	row.size = w.custom_minimum_size
+	row.custom_minimum_size = Vector2(maxf(w.custom_minimum_size.x, (ui("_listViewMilestone") as Control).size.x),
+		w.custom_minimum_size.y)
+	row.size = row.custom_minimum_size
 	row.add_child(w)
 	w.position = row.size * 0.5  # alignCenter: the layout is laid around the widget origin
 	return row

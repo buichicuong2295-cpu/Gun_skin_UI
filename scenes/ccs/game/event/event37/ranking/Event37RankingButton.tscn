@@ -1,0 +1,160 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event28/e28-train/ranking/battery_item_01.png.tres" id="60"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/ui/common_reddot.png.tres" id="61"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/event/frames/event28/e28-train/ranking/light_behind_number.png.tres" id="62"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/icon/icon_rank_up_1.png.tres" id="63"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2"]
+texture = ExtResource("60")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
+texture = ExtResource("60")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
+texture = ExtResource("60")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5"]
+texture = ExtResource("60")
+texture_margin_left = 15.0
+texture_margin_right = 15.0
+texture_margin_top = 11.0
+texture_margin_bottom = 11.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_7"]
+font = ExtResource("9")
+font_size = 45
+font_color = Color(1, 0.96078, 0.20392, 1)
+outline_size = 6
+outline_color = Color(0.53725, 0.23922, 0.082353, 1)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+mouse_filter = 2
+
+[node name="_layoutRoot" type="Panel" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -70
+offset_right = 70
+offset_top = -70
+offset_bottom = 70
+pivot_offset = Vector2(70.0, 70.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 0
+
+[node name="_btnRanking" type="Button" parent="_layoutRoot"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -103.5
+offset_right = 103.5
+offset_top = -106
+offset_bottom = 106
+pivot_offset = Vector2(103.5, 106.0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_2")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_3")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_4")
+theme_override_styles/hover = SubResource("StyleBoxTexture_5")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_6")
+mouse_filter = 0
+scale = Vector2(0.85, 0.85)
+
+[node name="_imgReddotRanking" type="TextureRect" parent="_layoutRoot"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 96.0836
+offset_right = 127.084
+offset_top = -129.684
+offset_bottom = -98.6835
+pivot_offset = Vector2(15.5, 15.5)
+texture = ExtResource("61")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="_nodeRank" type="Control" parent="_layoutRoot"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 67.86
+offset_right = 67.86
+offset_top = -35.07
+offset_bottom = -35.07
+mouse_filter = 2
+
+[node name="_imgRankBg" type="TextureRect" parent="_layoutRoot/_nodeRank"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -50
+offset_right = 50
+offset_top = -41.5
+offset_bottom = 41.5
+pivot_offset = Vector2(50.0, 41.5)
+texture = ExtResource("62")
+expand_mode = 1
+modulate = Color(1, 1, 1, 0.69804)
+mouse_filter = 2
+scale = Vector2(0.95, 0.95)
+
+[node name="_txtRankIndex" type="Label" parent="_layoutRoot/_nodeRank"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -13
+offset_right = 13
+offset_top = -33.5
+offset_bottom = 33.5
+pivot_offset = Vector2(13.0, 33.5)
+horizontal_alignment = 1
+vertical_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_7")
+mouse_filter = 2
+metadata/user_data = "Empty"
+
+[node name="_imgRankStatus" type="TextureRect" parent="_layoutRoot/_nodeRank"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 6.631
+offset_right = 40.631
+offset_top = -35.3762
+offset_bottom = 4.6238
+pivot_offset = Vector2(17.0, 20.0)
+texture = ExtResource("63")
+expand_mode = 1
+mouse_filter = 2
+scale = Vector2(0.75, 0.75)

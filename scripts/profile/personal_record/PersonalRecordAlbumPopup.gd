@@ -3,7 +3,8 @@
 ## images sliding left / right), open button (first time: tutorial callouts). Book: the year's medals in a grid of 3
 ## (ScrollList inside the converted _layoutTitle, tap a medal: its goal in a callout that follows it for 3 s), and
 ## the year's summary (total buffs, medal counts). Back returns to the cover; hiding resets to the cover.
-## TODO(GĐ3): hint hands of the tutorial (UIUtils.addHintHand), light sweep on the open button.
+## The tutorial's hint hands (UIUtils.addHintHand) on the year picker and the open button; ShaderUtils.lightSweep on
+## the open button.
 class_name PersonalRecordAlbumPopup
 extends PopupBehavior
 
@@ -20,6 +21,7 @@ var _currentInfoTitle = null
 var _currentInfoTitleWidget: PersonalRecordIcon = null
 var _descTween: Tween = null
 var _yearTweens: Array = []
+var _nodeHints: Array = []
 
 
 func _init() -> void:
@@ -55,8 +57,25 @@ func _init() -> void:
 	var open: Control = ui("_btnOpen")
 	open.mouse_filter = Control.MOUSE_FILTER_STOP
 	open.gui_input.connect(_onBtnOpenInput)
+	ShaderUtils.lightSweep(open)
 	_initState()
+	if not UserData.getBoolFromKey("TUTORIAL_ALBUM_RECORD", false):
+		_initHints.call_deferred()
 	_initData()
+
+
+## hint1 at the prev year button (45), hint2 at the open button (315), in the cover (positions are real in the tree)
+func _initHints() -> void:
+	if not is_inside_tree():
+		await ready
+	if UserData.getBoolFromKey("TUTORIAL_ALBUM_RECORD", false) or not _nodeHints.is_empty():
+		return
+	var cover: Control = ui("_layoutCover")
+	var prev: Control = ui("_btnPrevYear")
+	var open: Control = ui("_btnOpen")
+	var p1 := cover.get_global_transform().affine_inverse() * (prev.get_global_transform() * UIUtils.pivotOf(prev))
+	var p2 := cover.get_global_transform().affine_inverse() * (open.get_global_transform() * UIUtils.pivotOf(open))
+	_nodeHints = [UIUtils.addHintHand(cover, p1, 45), UIUtils.addHintHand(cover, p2, 315)]
 
 
 ## a converted image used as a button: pressed scale (addPressActionButton), callback on release
@@ -150,6 +169,10 @@ func _onBtnOpenInput(e: InputEvent) -> void:
 func _onChangeToLayoutTitle() -> void:
 	UserData.setBoolFromKey("TUTORIAL_ALBUM_RECORD", true)
 	ui("_layoutTutorial").visible = false
+	for h in _nodeHints:
+		if is_instance_valid(h):
+			h.queue_free()
+	_nodeHints = []
 	_showAllTitle()
 	var cover: Control = ui("_layoutCover")
 	var t := cover.create_tween()

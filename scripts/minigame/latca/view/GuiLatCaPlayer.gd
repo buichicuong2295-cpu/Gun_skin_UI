@@ -49,9 +49,12 @@ func initAvatar(reInit: bool, border: String) -> void:
 		userAvatar.updateAvatar(avatar)
 
 
-## TODO(GĐ3): HUD frames (getMinigameOtherAvatarFrame)
+## updateHud(itemId): the HUD's getMinigameOtherAvatarFrame rebuilds the avatar (url kept)
 func updateHud(itemId: int) -> void:
 	_hud = ItemsManager.getInstance().getItemConfig(itemId)
+	var border := Avatar.getMinigameOtherAvatarFrame(itemId)
+	if border != "":
+		initAvatar(true, border)
 
 
 func reset() -> void:
@@ -210,6 +213,24 @@ func hasBet() -> bool:
 
 func setHasBet(v: bool) -> void:
 	_hasBet = v
+
+
+func isCardActive() -> bool:
+	return hasBall() and _ballIsActived
+
+
+## the ball shown and lit (when the result opens): not dealt yet = put it on its spot, no deal animation
+func forceActiveCard(colorId: int) -> void:
+	if not hasBall():
+		setColorId(colorId)
+		if _ballTween:
+			_ballTween.kill()
+		var des := getPosCard()
+		_ball.position = Vector2(des.x, -des.y)
+		_ball.scale = Vector2.ONE * _ballScale
+		_ballIsActived = false
+	_hasBet = true
+	activeCard()
 
 
 func activeCard() -> void:

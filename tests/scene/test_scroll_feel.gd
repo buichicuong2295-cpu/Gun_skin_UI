@@ -1,6 +1,7 @@
 ## ScrollList feel with real input events (Input.parse_input_event, touch with the emulated mouse + plain mouse):
 ## a drag that starts on a button inside a row scrolls and doesn't click it, a drag from a row's background scrolls,
 ## a fling keeps going (inertia), a drag held still before the release stops there, a tap on a row's button clicks it.
+## Cocos rows (IGNORE root / images / a frame over the button): a drag from any point scrolls, the button still clicks.
 ## Run: godot --path . res://tests/runner.tscn -- res://tests/scene/test_scroll_feel.gd
 extends Node
 
@@ -154,6 +155,26 @@ func run() -> int:
 		_check("%s: a tap on a button clicks it once (presses %d, offset %.0f)" % [tag, _presses, _list._scroll_offset],
 			_presses == 1 and absf(_list._scroll_offset) < 5)
 		await _settle()
+		# 6. a PASS button (shop packs: the press reaches the list too, which drags it directly): no click after a drag
+		for row in _list.get_items():
+			for c in row.get_children():
+				if c is Button:
+					c.mouse_filter = Control.MOUSE_FILTER_PASS
+		_list.scroll_to(0, 0)
+		_presses = 0
+		await _drag(onButton, -300, 15, useTouch)
+		_check("%s: a drag from a PASS button scrolls (offset %.0f)" % [tag, _list._scroll_offset], _list._scroll_offset > 250)
+		_check("%s: ... and doesn't click it (presses %d)" % [tag, _presses], _presses == 0)
+		_list.scroll_to(0, 0)
+		_presses = 0
+		await _drag(onButton, -3, 1, useTouch)
+		await _frames(5)
+		_check("%s: a tap on a PASS button still clicks it (presses %d)" % [tag, _presses], _presses == 1)
+		for row in _list.get_items():
+			for c in row.get_children():
+				if c is Button:
+					c.mouse_filter = Control.MOUSE_FILTER_STOP
+		await _settle()
 		# 5. a popup over the list (its own button under the finger): the list stays
 		var popup := Control.new()
 		popup.position = Vector2(100, 300)
@@ -170,5 +191,64 @@ func run() -> int:
 			absf(_list._scroll_offset) < 1)
 		popup.queue_free()
 		await _settle()
+	_list.queue_free()
+	await _checkCocosRows(host)
 	host.queue_free()
 	return _fail
+
+
+## a Cocos row (the Event16 exchange row, the chat title grid): the root and its images are not touch enabled (IGNORE,
+## left so by add_item), a full-row frame drawn over the button too. A drag from any point of the row or of the gap
+## between rows reaches the list (ccui.ScrollView takes the touches of its non-touch-enabled children); a tap on the
+## button through the frame still clicks it
+func _checkCocosRows(host: Control) -> void:
+	var list := ScrollList.new()
+	list.position = Vector2(40, 150)
+	list.size = Vector2(560, 800)
+	list.separation = 20
+	host.add_child(list)
+	var btnRect := Rect2(380, 50, 140, 60)
+	for i in 20:
+		var row := Control.new()
+		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		row.size = Vector2(540, 160)
+		for r in [Rect2(Vector2.ZERO, row.size), Rect2(10, 10, 120, 140)]:  # background, icon
+			var img := ColorRect.new()
+			img.color = Color(0.25, 0.3, 0.4) if r.position == Vector2.ZERO else Color(0.6, 0.5, 0.2)
+			img.position = r.position
+			img.size = r.size
+			img.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			row.add_child(img)
+		var b := Button.new()
+		b.position = btnRect.position
+		b.size = btnRect.size
+		b.pressed.connect(func(): _presses += 1)
+		row.add_child(b)
+		var frame := ReferenceRect.new()  # over the button
+		frame.size = row.size
+		frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		row.add_child(frame)
+		list.add_item(row)
+	await _frames(3)
+	var rowPos := Vector2(40, 150 + 180)  # the 2nd row
+	var pts := [Vector2(5, 5), Vector2(70, 80), Vector2(250, 20), Vector2(250, 140), Vector2(535, 155), Vector2(450, 20),
+		Vector2(300, 170)]  # ... the last one in the gap under the row
+	var bad := []
+	for useTouch in [true, false]:
+		for p in pts:
+			list.scroll_to(0, 0)
+			await _frames(2)
+			_presses = 0
+			await _drag(rowPos + p, -200, 8, useTouch)
+			if list._scroll_offset < 100 or _presses != 0:
+				bad.append("%s %s: %.0f" % ["touch" if useTouch else "mouse", p, list._scroll_offset])
+		list.scroll_to(0, 0)
+		await _frames(2)
+		_presses = 0
+		await _drag(rowPos + btnRect.get_center(), -3, 1, useTouch)
+		await _frames(5)
+		_check("%s: a tap on a button under an IGNORE frame clicks it (presses %d)" % ["touch" if useTouch else "mouse",
+			_presses], _presses == 1)
+	_check("a drag from any point of an IGNORE row scrolls %s" % [bad], bad.is_empty())
+	list.queue_free()
+	await _settle()

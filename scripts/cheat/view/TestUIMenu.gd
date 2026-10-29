@@ -246,13 +246,13 @@ func _testBroadcast() -> void:
 	BroadcastNetworkManager.getInstance().onBroadcastResponse(response)
 
 
-## _testPopupInteract: the interact popup with the membership level going 0 -> 7 (Con Bang), a fake user from my
+## _testPopupInteract: the interact popup with the membership level going 0 -> 8 (Ca Ho, by id), a fake user from my
 ## info in the room (only the name / level / gold / memberShipLevel changed)
 func _testPopupInteract() -> void:
 	var room := _room()
 	if room == null:
 		return
-	var maxLevel: int = MemberShipConstants.MEMBER_ID.CON_BANG
+	var maxLevel: int = MemberShipConstants.MEMBER_ID.CA_HO
 	_interactMemberLevel = 0 if _interactMemberLevel < 0 or _interactMemberLevel >= maxLevel else _interactMemberLevel + 1
 	var userInfo := _createFakeUserInRoom(room, _interactMemberLevel)
 	print("[TestUIMenu] InteractPopup member level ", _interactMemberLevel, " ", userInfo["userName"])

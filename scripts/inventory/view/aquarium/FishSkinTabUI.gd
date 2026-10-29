@@ -74,6 +74,11 @@ static func _textWidth(label: Label) -> float:
 
 ## _imgTableBg.y = _imgTableBg.height = winH - _imgRoomBg.width (anchor top): from under the room to the bottom
 func _initState() -> void:
+	# _imgRoomBg turns about its anchor point (0, 0.5), a ratio of its size: the layout's pivot_offset is the 1136 px
+	# design's (320.92), its height follows the screen (56.5 %), so on a taller screen it turned about a point above its
+	# middle and setCocosHeight kept that wrong ratio (room shifted 30 px left, 33 px up on a 640x1254 phone)
+	var roomBg: Control = ui("_imgRoomBg")
+	roomBg.pivot_offset = Vector2(0.0, roomBg.size.y * 0.5)
 	var tableBg: Control = ui("_imgTableBg")
 	tableBg.anchor_top = 0
 	tableBg.anchor_bottom = 1

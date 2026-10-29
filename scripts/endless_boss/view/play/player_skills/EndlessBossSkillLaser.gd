@@ -313,16 +313,30 @@ func syncBuff() -> void:
 
 func _initNetPool() -> void:
 	_netPool = []
-	var layout: Control = _playLayer.ui("_layoutPlayerBullets")
+	var layout := _getNetLayout()
 	for i in NET_POOL_SIZE:
 		var net := EndlessBossSpine.make(Res.spine_endless_boss_fx_laser)
 		net.setSkin("red")
 		net.visible = false
 		net.setTimeScale(0)
 		net.set_meta(&"inUse", false)
-		net.z_index = 10
 		layout.add_child(net)
 		_netPool.append(net)
+
+
+## _layoutPlayerBullets.addChild(net, 10): over the player's bullets (added later too), under the player. A
+## z_index would add up with the play layer's and draw them over the HUD: a full-screen layout right after
+## _layoutPlayerBullets instead (same origin, so the same play-space positions)
+func _getNetLayout() -> Control:
+	var bullets: Control = _playLayer.ui("_layoutPlayerBullets")
+	var layout := bullets.get_parent().get_node_or_null("_layoutLaserNets") as Control
+	if layout == null:
+		layout = Control.new()
+		layout.name = "_layoutLaserNets"
+		layout.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		bullets.add_sibling(layout)
+		layout.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	return layout
 
 
 static func _angleDeg(bullet) -> float:

@@ -3,8 +3,8 @@
 ## remaining refreshes), quick finish, weekly progress bar + chest (hint of the random gifts, weekly gift effect).
 ## Black layer (150) / tap outside / back key close it.
 ## Membership box (MemberShipBenefitContainer, REFRESH_QUEST) shown with the "all done" state.
-## TODO(GĐ3): VipFeatureBox panel, TipUI of btnLevelReward,
-##            VIP / reborn bonus in amounts, item hints, event 13 refresh on exit, unlock-feature red dot.
+## VipFeatureBox (QUEST_BONUS) above the list when VIP is available; TipUI of btnLevelReward (txt_quest_gift_hint).
+## Weekly gift amounts split into basic / VIP / reborn. Entering clears the QUEST unlock-feature red dot.
 class_name QuestLayer
 extends PopupBehavior
 
@@ -24,6 +24,9 @@ var nodeGifts: Array = []
 var _effectWeeklyGiftFinished := false
 var allowSkip := false
 var _pnlMemberShip: MemberShipBenefitContainer = null
+var _pnlVip: VipFeatureBox = null
+var Tips: TipUI = null
+var _isShowingTip := false
 
 
 func _init() -> void:
@@ -38,6 +41,7 @@ func _init() -> void:
 	alignTitle()
 	alignShowGift()
 	checkAndMemberShipPanel()
+	checkAndVipPanel()
 	# the layout root (a cc.Node in the CCS, no mouse_filter in the scene: Godot's STOP) covers the black layer and
 	# ate the "tap outside" closes
 	_rootNode.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -65,6 +69,8 @@ func showCouponHint(couponWidget: Control) -> void:
 func _ready() -> void:
 	super()
 	QuestModule.getInstance().setQuestLayer(self)
+	UnlockFeatureData.getInstance().setRedDotFeature(UnlockFeatureData.FEATURE_ID.QUEST, false)
+	# LobbyScene.refreshRedDotQuest: LobbyLayer listens to QUEST_UPDATE_REDDOT
 	EventBus.dispatchCustomEvent(QuestConstants.EVENT_UPDATE_REDDOT)
 
 
@@ -203,16 +209,41 @@ func checkAndMemberShipPanel() -> void:
 	imagePannel.add_child(_pnlMemberShip)
 
 
+## checkAndVipPanel: VipFeatureBox (QUEST_BONUS) at 77 % of the panel; the list (top-anchored) shrinks to 530 and
+## the "all done" texts move down
+func checkAndVipPanel() -> void:
+	if not VipData.getInstance().isAvailable():
+		return
+	var imagePannel: Control = ui("imagePannel")
+	_pnlVip = VipFeatureBox.create()
+	_pnlVip.setType(VipConstants.BENEFIT_QUEST_BONUS)
+	_pnlVip.position = Vector2(imagePannel.size.x * 0.5, imagePannel.size.y * (1 - 0.77))  # cocos y up
+	imagePannel.add_child(_pnlVip)
+	# adjust list view (cocos y -= dy with the top anchor: the top moves down, the bottom stays)
+	var height := 530.0
+	var area: Control = ui("listViewItems")
+	var dy := area.size.y - height
+	area.position.y += dy
+	area.size.y = height
+	_tableViewItems.size.y = height
+	# adjust no quest (cocos y -= n: down)
+	(ui("btnRenew") as Control).position.y += 20
+	(ui("labelFinishAll") as Control).position.y += 120
+	(ui("imageEmoFinishAll") as Control).position.y += 125
+	(ui("labelRemain") as Control).position.y += 20
+
+
 func setEmpty(empty: bool) -> void:
 	ui("imageFinishAll").visible = empty
 	_tableViewItems.visible = not empty
 	updateMemberShip(empty)
 
 
-## TODO(GĐ3): _pnlVip.y (0.68 / 0.77 of the panel height) once VipFeatureBox is ported
 func updateMemberShip(empty: bool) -> void:
 	if _pnlMemberShip:
 		_pnlMemberShip.visible = empty
+	if _pnlVip:
+		_pnlVip.position.y = (ui("imagePannel") as Control).size.y * (1 - (0.68 if empty else 0.77))
 
 
 func updatePrice(price: int) -> void:
@@ -234,8 +265,37 @@ func onTouchEndEvent(sender: Control) -> void:
 		onBtnRenew()
 	elif sender == ui("btnGift2"):
 		showHintGift()
+		hideTips()
+	elif sender == ui("btnTips"):
+		hideTips()
 	elif sender == ui("btnQuickFinish"):
 		onQuickFinishQuest()
+	elif sender == ui("btnLevelReward"):
+		if _isShowingTip:
+			hideTips()
+		else:
+			var pos := GameUtils.getWorldPosition(ui("btnLevelReward"))
+			pos.x -= 250
+			pos.y += 45
+			showTips(pos)
+
+
+## showTips(worldPos): the TipUI (z 1000) on imagePannel
+func showTips(pos: Vector2) -> void:
+	var imagePannel: Control = ui("imagePannel")
+	if Tips == null:
+		Tips = TipUI.new()
+		Tips.z_index = 1000
+		imagePannel.add_child(Tips)
+	Tips.position = GameUtils.toLocal(imagePannel, pos)
+	Tips.runActionShow()
+	_isShowingTip = true
+
+
+func hideTips() -> void:
+	_isShowingTip = false
+	if Tips:
+		Tips.runActionHide()
 
 
 func onBtnCloseClicked() -> void:
@@ -257,12 +317,11 @@ func onQuickFinishQuest() -> void:
 	QuestModule.getInstance().sendQuestQuickFinishRequest(data.getQuickFinishCost(), data.getQuickFinishUnit())
 
 
-## out of gems: shoot fish (join a room) or buy more (shop)
-## TODO(GĐ3): "buy more" opens the gem shop (ShopModule)
+## out of gems: shoot fish (join a room) or buy more (the gem shop)
 func showSuggestChargeDiamon() -> void:
 	# TODO(GĐ3): SystemModule.showSystemAlertConfirm button texts TXT_SHOOT_FISH / TXT_BUY_MORE
 	PopupManager.showPopupConfirm("quest_out_of_ticket", Localization.text("txt_bc_out_of_tickets"),
-		"emo_9.png", func(): QuestUtils.checkAndJoinRoom(), func(): PopupManager.showPopupUnavailable())
+		"emo_9.png", func(): QuestUtils.checkAndJoinRoom(), func(): ShopModule.getInstance().openShop(ShopConstant.SHOP_TYPE.SHOP_DIAMOND))
 
 
 ## showHintGift: the 3 random weekly gifts pop up above the chest for 3.5 s
@@ -456,9 +515,22 @@ func effectChestCallback() -> void:
 	createEffectGift()
 
 
+## inverseOriginal(result, bonus): the amount before round(orig * (1 + bonus / 100)) (search around the rounding)
+static func inverseOriginal(result: float, bonus: float) -> float:
+	var factor := 1 + bonus / 100.0
+	var lower := floori((result - 0.5) / factor)
+	var upper := ceili((result + 0.5) / factor)
+	for orig in range(lower, upper + 1):
+		if roundf(orig * factor) == result:
+			return orig
+	return roundf(result / factor)
+
+
 ## createEffectGift: QuestGift per weekly gift jumping to a row at 65 % height; tap (after 0.5 s) or 5 s ends it
-## TODO(GĐ3): VIP / reborn split of the amounts (setBasicAmount / setVIPAmount / setRebornAmount)
+## amounts split into basic / VIP (QUEST_BONUS) / reborn (rebornRewardBuff, QUEST_REBORN_BONUS_ITEM only)
 func createEffectGift() -> void:
+	var vipBonus := VipData.getInstance().getVipBenefitBonusValue(VipConstants.BENEFIT_QUEST_BONUS)
+	var rebornRewardBonus := float(LobbyModule.getInstance().getMyUserInfo().get("rebornRewardBuff", 0))
 	var win := GameUtils.getWinSize(self)
 	var w := 0.0
 	var glowTex := ResMgr.getTexture("wheel_eff_congrate2.png")
@@ -475,7 +547,25 @@ func createEffectGift() -> void:
 		item.z_index = 100
 		add_child(item)
 		item.startAt(bgPos)
-		item.setBasicAmount(amount)
+		var bonus := vipBonus
+		var hasRebornBonus := false
+		if QuestConstants.QUEST_REBORN_BONUS_ITEM.has(id):
+			bonus += rebornRewardBonus
+			hasRebornBonus = true
+		var originalAmount := float(amount)
+		var vipBonusAmount := 0.0
+		if bonus > 0:
+			originalAmount = inverseOriginal(amount, bonus)
+			vipBonusAmount = roundf(originalAmount * vipBonus * 0.01)
+			if not hasRebornBonus:
+				vipBonusAmount = amount - originalAmount
+			item.setMainAmount(amount)
+		item.setBasicAmount(originalAmount)
+		if originalAmount != amount:
+			if vipBonusAmount > 0:
+				item.setVIPAmount(vipBonusAmount)
+			if rebornRewardBonus > 0:
+				item.setRebornAmount(amount - originalAmount - vipBonusAmount)
 		nodeGifts.append(item)
 	gifts = []
 	var old := get_node_or_null("backGroundGift")

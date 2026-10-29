@@ -61,7 +61,7 @@ func updateItem() -> void:
 		if GC.DEFAULT_LANGUAGE == LangsConfig.SA:
 			(desc as Label).horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	setState(m.state)
-	InventoryItemUI._setText(ui("_labelProcess"), MeowUtils.formatNumber(_achievement.currentAccumulate) + "/" + MeowUtils.formatNumber(m.requiredAccumulate))
+	InventoryItemUI._setText(ui("_labelProcess"), StrUtils.formatNumber(_achievement.currentAccumulate) + "/" + StrUtils.formatNumber(m.requiredAccumulate))
 	var progress := minf(_achievement.currentAccumulate / m.requiredAccumulate * 100.0, 100.0) if m.requiredAccumulate > 0 else 0.0
 	(ui("_progressBar") as Range).value = progress
 	InventoryItemUI._setText(ui("_labelReward1"), MeowUtils.formatNumber(m.giftTicket, 4, true))
@@ -119,8 +119,14 @@ func _onBtnClicked() -> void:
 	match _achievement.achievementType:
 		AchievementData.CATCH_FISH, AchievementData.REACH_LEVEL, AchievementData.GOLD_CATCH_FISH:
 			QuestUtils.checkAndJoinRoom()
-		AchievementData.GOLD_WIN_MINIGAME:
-			PopupManager.showPopupUnavailable()
+		AchievementData.GOLD_WIN_MINIGAME:  # the mini-game of the achievement (param)
+			match _achievement.param:
+				AchievementData.MINIGAME_BINGO:
+					BingoManager.getInstance().goToMinigame()
+				AchievementData.MINIGAME_BAU_CUA:
+					BCModule.getInstance().goToMinigame(BCUtils.BC_MODE.GOLD)
+				AchievementData.MINIGAME_LAT_CA:
+					LatCaModule.getInstance().goToMinigame()
 
 
 ## the claimed rewards fly from the row to their destination (delegate.getClaimGiftPos)

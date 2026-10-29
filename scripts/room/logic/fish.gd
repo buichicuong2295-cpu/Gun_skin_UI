@@ -123,6 +123,7 @@ func setup(fish_data: Dictionary, room_scale: float, current_time: float) -> voi
 	_initSprite()
 	_setHalfRate(halfRateSmallSpines and get_script() == Fish and spineSkin != null and type in HALF_RATE_TYPES)
 	_initCulling()
+	_refreshProcess()
 
 
 ## Fish.reset (a fish from fishTypePool starts a new life): the per-life state of a new fish
@@ -498,6 +499,7 @@ func _initSprite() -> void:
 		_addDragonEffect()
 	elif type == RoomConstants.FishType.FESTIVAL_FISH:
 		_initFestivalRewards()
+	_refreshProcess()
 	initWantedMark()  # ctor / reset: "check guild league"
 
 
@@ -698,6 +700,7 @@ func _addSoul(file: String, s: float, turnWithBoard: bool) -> void:
 
 
 func _process(dt: float) -> void:
+	var t := Time.get_ticks_usec()
 	if _halfRate:
 		_updateSpineHalfRate(dt)
 	_updateDragonEffect(dt)
@@ -707,6 +710,14 @@ func _process(dt: float) -> void:
 		spriteFish.texture = _animFrames[int(_animTime / _animDelay) % _animFrames.size()]
 		if spriteShadow:
 			spriteShadow.texture = spriteFish.texture
+	DebugOverlay.addPart(&"fishProc", t)
+
+
+## _process only for a fish that has per-frame work (half-rate spine, frame animation, dragon / festival effect): a
+## call per fish a frame costs ~30 us on a weak phone (Galaxy A10). The subclasses keep it (their own _process)
+func _refreshProcess() -> void:
+	set_process(get_script() != Fish or _halfRate or _animFrames.size() > 1 or _spriteEffectBuff != null
+		or _imgFruit != null)
 
 
 ## the node that shows the fish (spine skin or frame sprite)
@@ -719,13 +730,14 @@ func updateView(current_time: float, to_view: Callable) -> void:
 	if blockMove:
 		return
 	var pose := mover.getSmoothPose(current_time)
+	var notRotate: bool = meta.get("notRotate", false)
 	position = to_view.call(pose[0])
 	if spriteShadow:  # updateShadow: away from the light, in the fish's own space (it turns with the fish)
-		var t := Transform2D(deg_to_rad(pose[1] if not meta.get("notRotate", false) else _myRotation()), Vector2.ONE * _scale, 0, position)
+		var t := Transform2D(deg_to_rad(pose[1] if not notRotate else _myRotation()), Vector2.ONE * _scale, 0, position)
 		spriteShadow.position = t.affine_inverse() * (to_view.call(pose[0] * SHADOW_K) as Vector2)
 	scale = Vector2.ONE * _scale
 	# setRotation / setFlipX: only spriteFish is flipped, scaleX = +-1 like the JS (spine skins are not)
-	if meta.get("notRotate", false):  # rotate = gc.myRotation; setFlipX: valueRot = -1 on the turned board
+	if notRotate:  # rotate = gc.myRotation; setFlipX: valueRot = -1 on the turned board
 		var rot := _myRotation()
 		rotation_degrees = rot
 		var valueRot := -1.0 if rot == 180 else 1.0
@@ -1188,12 +1200,13 @@ func _addPegasusParticle() -> void:
 	var T := RoomConstants.FishType
 	if pegasusParticle or not type in [T.PEGASUS_SKY, T.PEGASUS_DIVINE]:
 		return
-	pegasusParticle = CCParticleSystem.create(Res.particle_pegasus_yellow if type == T.PEGASUS_SKY else Res.particle_pegasus_blue)
+	# addParticleEffect sets the position to cc.p(0, 0): create() alone leaves the plist sourcePosition (361, 521)
+	pegasusParticle = UIUtils.addParticleEffect(self, Res.particle_pegasus_yellow if type == T.PEGASUS_SKY else Res.particle_pegasus_blue,
+		Vector2.ZERO, false)
 	if pegasusParticle == null:
 		return
 	pegasusParticle.name = "pegasusParticle"
 	pegasusParticle.rotation_degrees = 180
-	add_child(pegasusParticle)
 
 
 # ──────────────────────── Shadow (loadSprite / haveShadow / updateShadow, native only in the JS) ────────────────────────

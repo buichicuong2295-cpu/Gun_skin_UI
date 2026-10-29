@@ -8,6 +8,8 @@ const ROOM_SCREENS := [ScreenMgr.SCREEN_ID.ROOM_NORMAL, ScreenMgr.SCREEN_ID.ROOM
 
 
 func _ready() -> void:
+	# iPhone notch / home indicator: the game in the safe area, black bands (as the JS client)
+	SafeArea.applyLetterbox()
 	# fr.Localization.init -> setOptionLanguage: the saved language (and its text sheets) before the first screen
 	Localization.setOptionLanguage()
 	for h in [LoginNetworkManager.getInstance(), SystemModule.getInstance(), LobbyModule.getInstance(), RoomModule.getInstance(),
@@ -37,6 +39,7 @@ func _ready() -> void:
 	for h in [EventActiveListNetworkHandler.getInstance(), AccumulatePayModule.getInstance(),
 			Event22NetworkHandler.getInstance(), Event30Manager.getInstance().getNetwork(),
 			Event31NetworkHandler.getInstance(), Event28Manager.getInstance().getNetwork(),
+			Event37Manager.getInstance().getNetwork(),
 			Event24Manager.getInstance().getNetworkHandler(), Event25Manager.getInstance().getNetworkHandler(),
 			Event27Manager.getInstance().getNetwork(), Event33Manager.getInstance().getNetwork(),
 			Event35Manager.getInstance().getNetwork(), Event23Manager.getInstance().getNetworkHandler(),
@@ -45,6 +48,7 @@ func _ready() -> void:
 		Net.addHandler(h)
 	ScreenMgr.registerScreen(ScreenMgr.SCREEN_ID.EVENT_27, func(): return Event27Layer.new())
 	ScreenMgr.registerScreen(ScreenMgr.SCREEN_ID.EVENT_28, func(): return Event28Layer.new())
+	ScreenMgr.registerScreen(ScreenMgr.SCREEN_ID.EVENT_37, func(): return Event37Layer.new())
 	ScreenMgr.registerScreen(ScreenMgr.SCREEN_ID.WHEEL, func(): return PinballLayer.new())
 	# room session: the tutorial state (TUTORIAL_INFO / TUTORIAL_INFO_NEW), the item attributes (ITEMS_ACTION_CONSTANT)
 	Net.addHandler(TutorialData.getInstance())
@@ -72,9 +76,12 @@ func _ready() -> void:
 	CdnUpdate.run(func(): ScreenMgr.viewScreenById(ScreenMgr.SCREEN_ID.LOGIN))
 
 
-## lost connection after login: back to the login screen (full reconnect flow comes with NetworkConnector port)
+## lost connection: Net shows the reconnect popup on the current screen (NetworkConnector.onDisconnected)
 func _onDisconnected() -> void:
-	if ScreenMgr.getCurScreenId() != ScreenMgr.SCREEN_ID.LOGIN:
-		SystemManager.hideProcessing()
-		ScreenMgr.viewScreenById(ScreenMgr.SCREEN_ID.LOGIN, func():
-			PopupManager.inform(Localization.text("TXT_DISCONNECTED"), Emoticon.random(Emoticon.GROUP_NEGATIVE)))
+	SystemManager.hideProcessing()
+
+
+## the app came back from the background: a disconnect now reconnects without the popup (NetworkConnector)
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_RESUMED:
+		Net.setTimeEventShow()

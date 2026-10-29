@@ -51,7 +51,7 @@ static func checkItemUseTime(itemID: int) -> bool:
 
 ## createTextItem(itemID, amount, sign, num): "+1,000" + item icon, default font 30, black outline 2
 static func createTextItem(itemID: int, itemAmount: float, sign: String, num: int = 13) -> TextWithIcon:
-	var text := sign + MeowUtils.formatNumber(itemAmount, num)
+	var text := sign + StrUtils.formatNumber(itemAmount, num)
 	var txt := TextWithIcon.create(text, Utility.getDefaultFont(), 30, ItemUtils.getItemImage(itemID))
 	txt.enableOutline(Color.BLACK, 2)
 	_fitIconHeight(txt)
@@ -180,7 +180,27 @@ static func initPressableWidget(widget: Control, onPressed: Callable, useSound: 
 				Sound.playSoundEffect(SoundEffects.button_click)
 		else:
 			widget.scale = base
-			if Rect2(Vector2.ZERO, widget.size).has_point(e.position):
+			# in a list that was dragged since the press: no tap (ccui.ScrollView cancels its children's touch)
+			if Rect2(Vector2.ZERO, widget.size).has_point(e.position) and not ScrollList.dragCancels(widget):
+				onPressed.call())
+
+
+## UIUtils.initPressableWithScaleAttachedNode(widget, onPressed, attachedNode): attachedNode at 0.97 of its scale while
+## the widget is held, the callback on release inside it (no sound)
+static func initPressableWithScaleAttachedNode(widget: Control, onPressed: Callable, attachedNode: CanvasItem) -> void:
+	if not is_instance_valid(widget) or not is_instance_valid(attachedNode):
+		return
+	widget.mouse_filter = Control.MOUSE_FILTER_STOP
+	var current := [attachedNode.get("scale")]
+	widget.gui_input.connect(func(e: InputEvent):
+		if not (e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT) or not is_instance_valid(attachedNode):
+			return
+		if e.pressed:
+			current[0] = attachedNode.get("scale")
+			attachedNode.set("scale", current[0] * 0.97)
+		else:
+			attachedNode.set("scale", current[0])
+			if Rect2(Vector2.ZERO, widget.size).has_point(e.position) and not ScrollList.dragCancels(widget):
 				onPressed.call())
 
 

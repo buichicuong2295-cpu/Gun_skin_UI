@@ -88,6 +88,7 @@ func _init() -> void:
 
 
 func _initUI() -> void:
+	UIUtils.setLoadingBarCapInsets(ui("_progressBarEnergy"), Rect2(33, 9, 36, 11))  # setScale9Enabled + setCapInsets
 	(ui("_progressBarEnergy") as Range).value = 0
 	_energyTimer.setExpiredCallback(_updateEnergy)
 	updateCurrencies()
@@ -177,7 +178,7 @@ func updateCurrencies(useAnim: bool = false, useTemp: bool = false) -> void:
 
 
 static func _setNumber(txt: Label, v: float) -> void:
-	txt.text = MeowUtils.formatNumber(v, 13)
+	txt.text = StrUtils.formatNumber(v, 13)
 
 
 func updateCurrencyByItemID(itemID: int) -> void:
@@ -208,7 +209,7 @@ func _updateEnergy() -> void:
 	var energyData := _inventory.getEnergyData()
 	var energy := _getDisplayCurrency(ItemConstants.ITEM_ID.ENDLESS_BOSS_ENERGY, energyData.getEnergy())
 	var capacity := energyData.getCapacity()
-	(ui("_txtEnergy") as Label).text = MeowUtils.formatNumber(energy, 5) + "/" + MeowUtils.formatNumber(capacity, 5)
+	(ui("_txtEnergy") as Label).text = StrUtils.formatNumber(energy, 5) + "/" + StrUtils.formatNumber(capacity, 5)
 	var percent := clampf(energy / capacity, 0, 1) if capacity > 0 else 0.0
 	var bar: Range = ui("_progressBarEnergy")
 	if _energyTween:
@@ -220,7 +221,7 @@ func _updateEnergy() -> void:
 
 ## the number runs (green when it goes up) then pulses
 func _updateTxtCurrency(txt: Label, fromAmount: float, toAmount: float) -> void:
-	txt.text = MeowUtils.formatNumber(fromAmount, 7)
+	txt.text = StrUtils.formatNumber(fromAmount, 7)
 	txt.scale = Vector2.ONE
 	Utility.setTextColor(txt, Color.WHITE)
 	if fromAmount == toAmount:
@@ -234,7 +235,7 @@ func _updateTxtCurrency(txt: Label, fromAmount: float, toAmount: float) -> void:
 		t.tween_interval(0.5)
 		t.tween_property(txt, "scale", Vector2.ONE, 0.4)
 		t.tween_callback(func(): Utility.setTextColor(txt, Color.WHITE)),
-		func(number: float): return MeowUtils.formatNumber(number, 7))
+		func(number: float): return StrUtils.formatNumber(number, 7))
 
 
 func _enter_tree() -> void:
@@ -272,7 +273,7 @@ func _onBtnTabPressed(sender: EndlessBossTabButton, isGotoDefaultSubTab: bool = 
 	var config = getConfig(data.getLayoutCls())
 	var script = load(config.script) if config and ResourceLoader.exists(config.script) else null
 	if not script:
-		PopupManager.showPopupUnavailable()  # PopupManager.showPopupFeatureComingSoon
+		PopupManager.inform(Localization.text("coming_soon_text"), "emo_7.png")  # showPopupFeatureComingSoon
 		return
 	disableInfoIcon()
 	for btn in _btnTabs:

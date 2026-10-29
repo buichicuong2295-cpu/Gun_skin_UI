@@ -124,6 +124,45 @@ func setListFeature(featureIds: Array) -> void:
 	var txtH: float = txt.size.y
 	EventUiUtils.setPos(panel, Vector2(EventUiUtils.getPos(panel).x, txtTopY - txtH - dx))
 	EventUiUtils.layoutGrid(_listIcon, panel.size * 0.5, dx, dx, 4)
+	_fitFeatureRows(s, dx)
+
+
+## Not in the JS: the rows above put the first row's centre dx under the text box (101 high, the text needs ~2 lines),
+## so the names (71 under the icon centre) fall behind the OK button (top 105 over the content bottom, the rows at
+## ~149; with gifts at ~64). The rows go between the text's rendered lines and the button instead, centred, shrunk
+## when they do not fit there (2+ rows, or with gifts) or across the bubble (4 a row).
+func _fitFeatureRows(s: float, dx: float) -> void:
+	if _listIcon.is_empty():
+		return
+	var feature: Control = ui("_pnlFeature")
+	var panel: Control = ui("_panelFeatures")
+	var txt := ui("_txtUnlocks") as Label
+	var btn: Control = ui("_btnOk")
+	var pannel: Control = ui("_imgPannel")
+	# Cocos y in _panelContent
+	var featureBottom := EventUiUtils.getPos(feature).y - (feature.size.y - UIUtils.pivotOf(feature).y)
+	var txtBottom := featureBottom + EventUiUtils.getPos(txt).y \
+		- TextUtils.wrappedHeight(txt, txt.text, txt.size.x, TextUtils.defaultFontSize(txt))
+	var btnTop := EventUiUtils.getPos(btn).y + UIUtils.pivotOf(btn).y
+	# an icon's extent over / under its centre: the icon box top, the name bottom
+	var icon0: Control = _listIcon[0]
+	var up: float = -(icon0.ui("_imgIcon") as Control).offset_top
+	var down: float = (icon0.ui("_txtName") as Control).offset_bottom
+	var nRow := ceili(_listIcon.size() / 4.0)
+	var nCol := mini(_listIcon.size(), 4)
+	var pad := 8.0
+	var gridH := (up + down) * s + (nRow - 1) * dx
+	var k := minf(1.0, (txtBottom - btnTop - pad * 2) / gridH)
+	k = minf(k, (pannel.size.x - pad * 4) / (nCol * dx))
+	s *= k
+	dx *= k
+	gridH *= k
+	var firstY := (txtBottom + btnTop) * 0.5 + gridH * 0.5 - up * s
+	var centreY := firstY - (nRow - 1) * 0.5 * dx
+	EventUiUtils.setPos(panel, Vector2(EventUiUtils.getPos(panel).x, centreY - featureBottom))
+	for icon in _listIcon:
+		icon.scale = Vector2.ONE * s
+	EventUiUtils.layoutGrid(_listIcon, panel.size * 0.5, dx, dx, 4)
 
 
 func getListIconFeature() -> Array:

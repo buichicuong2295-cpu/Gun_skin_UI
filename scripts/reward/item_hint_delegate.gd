@@ -1,7 +1,7 @@
 ## ItemHintDelegate — ported from src/base/ui/ItemHintDelegate.js
 ## JS mixes it into popups; here the popup owns one: `_hintDelegate = ItemHintDelegate.new(hintParent)`.
 ## Positions are Godot local positions in the hint parent (JS passes Cocos points in that parent).
-## TODO: blind box info popup, card chest hints (CCHintNormal / CCHintPity), endless boss gear,
+## TODO: card chest hints (CCHintNormal / CCHintPity), endless boss gear,
 ## Event16 fruit ids (no hint in JS).
 class_name ItemHintDelegate
 extends RefCounted
@@ -50,6 +50,9 @@ func _layoutHint(p: Vector2, offsetY: float) -> void:
 
 ## itemID, autoHideTime (-1: no auto hide), position (Godot, hint parent space), offsetY
 func showItemHint(itemID: int, autoHideTime: float, p: Vector2, offsetY: float = 0) -> void:
+	if ItemsManager.getInstance().checkItemGroup(itemID, ItemConstants.GROUP.BLIND_BOX):
+		showBlindBoxInfo(itemID)
+		return
 	_ensureHint()
 	if itemID == _hint.getCurrentItemID():
 		hideItemHint()
@@ -74,6 +77,11 @@ func showItemHintAtNode(itemId: int, autoHideSeconds: float, node: CanvasItem, o
 	var p := hp.get_global_transform().affine_inverse() * c if hp else c
 	showItemHint(itemId, autoHideSeconds, p, offsetY)
 	_targetNode = node
+
+
+## a blind box: its contents (JS ItemsManager.showBlindPopupInfoPopup, on the running scene)
+func showBlindBoxInfo(boxId: int) -> void:
+	BlindBoxManager.getInstance().showBlindBoxInfoPopup(boxId)
 
 
 func hideItemHint() -> void:

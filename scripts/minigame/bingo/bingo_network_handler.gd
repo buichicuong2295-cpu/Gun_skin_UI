@@ -1,6 +1,5 @@
 ## BingoNetworkHandler — ported from src/game/mini-game/menu/bingo/network/BingoNetworkHandler.js
 ## (+ BingoNetworkProtocol.js as inner packet classes). Packets BINGO_* (MINIGAME5).
-## TODO(GĐ4): notification layer (join / leave / gift toasts)
 ## TODO(GĐ2): fr.tracker.logDebugObj in _checkAndLogNoWinner (push_warning here)
 class_name BingoNetworkHandler
 extends RootNetworkHandler
@@ -83,6 +82,8 @@ func onBingoEnterResponse(response: BingoEnterResponse) -> void:
 	var manager := BingoManager.getInstance()
 	var data := BingoData.getInstance()
 	manager.resetFreeModeRoomInfoBeingCall()
+	# ENTER starts a new session: drop callbacks left from the previous one (packets after leaving the scene)
+	BingoScene.queueCallback = []
 	BingoScene.enteredCallback = func():
 		manager._updateUserInfo()
 		manager._updateIndexBetButton(1)
@@ -128,6 +129,8 @@ func onBingoBetResponse(response: BingoBetResponse) -> void:
 	var data := BingoData.getInstance()
 	var layer := _scene()
 	if not layer:
+		# scene loading: queue it, replayed on entering (the JS dropped these bets before 3128e48230)
+		_queue(onBingoBetResponse.bind(response))
 		return
 	var isMe := data.isMe(response.userId)
 	match response.result:
@@ -145,6 +148,8 @@ func onBingoBetResponse(response: BingoBetResponse) -> void:
 func onBingoGiftResponse(response: BingoGiftResponse) -> void:
 	var manager := BingoManager.getInstance()
 	var data := BingoData.getInstance()
+	var giftName := str(BingoConstant.MODE)  # the JS passes BingoConstant.MODE (1) as the gift name
+	var numGift = response.amount
 	match response.resultCode:
 		1:
 			var layer := _scene()
@@ -157,11 +162,20 @@ func onBingoGiftResponse(response: BingoGiftResponse) -> void:
 					layer.doActionUserSendRing(response.toUserId)
 			elif data.isMe(response.toUserId):
 				manager._updateGold(response.toGold)
-				if data.getPlayer(response.fromUserId) and layer:  # TODO(GĐ4): notifyFriendSendMeGift
-					layer.doActionUserTakeRing(response.fromUserId)
+				var player := data.getPlayer(response.fromUserId)
+				if player:
+					NotificationLayer.getInstance().notifyFriendSendMeGift(player.getDisplayName(), player.getAvatar(),
+						giftName, numGift)
+					if layer:
+						layer.doActionUserTakeRing(response.fromUserId)
 			else:
-				if data.getPlayer(response.fromUserId) and data.getPlayer(response.toUserId) and layer:  # TODO(GĐ4): notify
-					layer.doActionPlayerSendRing(response.fromUserId, response.toUserId)
+				var fromPlayer := data.getPlayer(response.fromUserId)
+				var toPlayer := data.getPlayer(response.toUserId)
+				if fromPlayer and toPlayer:
+					NotificationLayer.getInstance().notifyFriendSendFriendGift(fromPlayer.getAvatar(), fromPlayer.getDisplayName(),
+						toPlayer.getDisplayName(), giftName, numGift)
+					if layer:
+						layer.doActionPlayerSendRing(response.fromUserId, response.toUserId)
 			LobbyModule.getInstance().sendUpdateInventory()
 		-1:
 			if data.isMe(response.fromUserId):
@@ -240,7 +254,7 @@ func _onStarted(response: BingoStatusResponse, manager: BingoManager, layer: Bin
 		# came back while the bet countdown was running
 		if manager.getFlagInterruptInWaitingStatus():
 			manager.setFlagInterruptInWaitingStatus(false)
-			var timeSpent := Time.get_unix_time_from_system() - response.beginTime - 0.5
+			var timeSpent := BingoUtils.getServerNowSec() - response.beginTime - 0.5
 			if timeSpent > 0 and timeSpent <= response.betTime:
 				manager.updateFlagCanBet(true)
 				manager.updateRemainingBetTime(response.betTime - timeSpent)
@@ -296,6 +310,7 @@ func onBingoResultResponse(response: BingoResultResponse) -> void:
 			_checkAndLogNoWinner(response)
 		return
 	manager.setCmdResult(response)
+	layer.showMissingPlayerTickets(response.playersResult)
 	_checkAndLogNoWinner(response)
 	layer.doActionResult()
 	layer.eventCallback(BingoScene.RESULT_EVENT_ID.SHOW_USER_NUMBER, 0)

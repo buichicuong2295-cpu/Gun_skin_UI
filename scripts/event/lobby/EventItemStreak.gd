@@ -6,6 +6,9 @@ extends EventItem
 
 var _spine: EventSpine = null
 var _currentSpineAtlas := ""
+## false for the copy inside the unlocked feature icon (IconFeature): in the JS it takes StreakManager's icon over
+## and clears it on exit, losing the lobby's (StreakUpPopup flies to it, the red dot / freeze spine refresh it)
+var registerIcon := true
 
 
 func _init() -> void:
@@ -18,8 +21,7 @@ func _init() -> void:
 func adjust() -> void:
 	_setBtnScale(0.825)
 	_place(_reddot, 80, 72)
-	move_child(_reddot, -1)  # setLocalZOrder(1)
-	refreshSpine()
+	refreshSpine()  # the red dot goes over the spine there (setLocalZOrder(1))
 	_btn.modulate.a = 0  # setOpacity(0)
 
 
@@ -34,6 +36,8 @@ func refreshSpine() -> void:
 	_spine.name = "_spine"
 	add_child(_spine)
 	_spine.position = Vector2(size.x * 0.5, size.y * (1 - 0.3))  # setPositionByPercent(0.5, 0.3)
+	if is_instance_valid(_reddot):
+		move_child(_reddot, -1)  # the red dot (local z 1) stays over the spine (z 0)
 
 
 func _getStreakAtlas() -> String:
@@ -62,7 +66,8 @@ func _ready() -> void:
 
 
 func _enter_tree() -> void:
-	StreakManager.getInstance().setIcon(self)
+	if registerIcon:
+		StreakManager.getInstance().setIcon(self)
 
 
 func _exit_tree() -> void:

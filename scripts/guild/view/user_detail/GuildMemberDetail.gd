@@ -113,9 +113,18 @@ func setInfo(info: GuildMemberData) -> void:
 	_setGuildInteract(info)
 
 
-## the HUD's friend avatar frame: TODO(GĐ4) ItemConfig.getFriendAvatarFrame is not ported (default frame kept)
-func _setHud(_hudId: int) -> void:
-	pass
+## the HUD's friend avatar frame: the avatar rebuilt with it (the JS new Avatar drops the url / user id set before:
+## kept here)
+func _setHud(hudId: int) -> void:
+	var border := Avatar.getFriendAvatarFrame(hudId)
+	if border == "":
+		return
+	var url := _avatar.getUrl() if is_instance_valid(_avatar) else ""
+	var userId := _avatar.getUserID() if is_instance_valid(_avatar) else -1
+	_initAvatar(border)
+	_avatar.setUserID(userId)
+	if url != "":
+		_avatar.updateAvatar(url)
 
 
 func _setOnline(isOnline: bool) -> void:

@@ -24,6 +24,7 @@ var _imgActivatingCircle: TextureRect
 var _imgHighLight: TextureRect
 var _spin: Tween = null
 var _delegate = null  # ButtonItemSkill
+var _labelQuantityX := 0.0  # labelQuantity's layout x (anchor 0.5): the text is centred there
 
 
 func _init(p_itemId: int = 0, p_quantity: float = 0) -> void:
@@ -35,6 +36,7 @@ func _init(p_itemId: int = 0, p_quantity: float = 0) -> void:
 	imageCountdownBg = ui("imageCountdownBg")
 	labelQuantity = ui("labelQuantity")
 	labelQuantity.clip_text = false  # ignoreContentAdaptWithSize(true): the label is as wide as its text
+	_labelQuantityX = UIUtils.getCocosX(labelQuantity)
 	imageQuantity = ui("imageQuantity")
 	if imageCountdownBg:
 		imageCountdownBg.visible = false
@@ -107,16 +109,28 @@ func updateQuantity(animFactor: bool = false) -> void:
 		_setTextQuantity(amountStr + "/" + str(_per)), float(_per), float(per), 0.3)
 
 
-## the badge grows with the text (33..64 px), the font shrinks past 64
+## the badge grows with the text (33..64 px), the font shrinks past 64.
+## Measured at 20 every time: the JS measures at the font left by the previous call, so the factor tween run again
+## after an amount change (an item bought in the quick shop: onQuickBuyItemArrived -> mySuperModeChange) grew the font
+## back over the 64 px badge ("5.4K/740" at 19 spilled out of it). Godot sizes are whole: the font goes down until
+## the text fits. The label is centred on its layout x (setCocosWidth keeps the pivot ratio, which a Label growing
+## on its own between two calls breaks).
 func _setTextQuantity(s: String) -> void:
+	var ls := Utility._settings(labelQuantity)
+	ls.font_size = 20
 	labelQuantity.text = s
 	var w := labelQuantity.get_minimum_size().x + 5
 	if w < 33:
 		w = 33
 	elif w > 64:
-		Utility._settings(labelQuantity).font_size = int(20 * (64 / w))
+		ls.font_size = int(20 * (64 / w))
+		while ls.font_size > 8 and labelQuantity.get_minimum_size().x + 5 > 64:
+			ls.font_size -= 1
 		w = 64
-	UIUtils.setCocosWidth(labelQuantity, labelQuantity.get_minimum_size().x)  # centred on its anchor point
+	var tw := labelQuantity.get_minimum_size().x
+	labelQuantity.size.x = tw
+	labelQuantity.pivot_offset.x = tw * 0.5
+	labelQuantity.position.x = _labelQuantityX - tw * 0.5
 	UIUtils.setCocosWidth(imageQuantity, w)
 
 

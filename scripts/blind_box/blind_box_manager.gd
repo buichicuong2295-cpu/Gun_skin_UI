@@ -10,7 +10,7 @@ extends RefCounted
 static var _instance: BlindBoxManager = null
 
 var _data := Data.new()
-var _exchangeItems := {}  # fragment id -> {fragmentId, quantity, boxId}
+var _exchangeItems := {}  # fragment id -> {fragmentId, quantity, boxId}; server config, kept across logins (JS)
 var _pendingOpen := false
 var _network: Network = null
 
@@ -25,9 +25,11 @@ func _init() -> void:
 	_network = Network.new()
 
 
+## the exchange list is not cleared: the same for every account, only BLINK_BOX_EXCHANGE_INFO replaces it (the JS
+## ItemsManager keeps it). Cleared here, a login whose list did not come (Session.respondLogin stops at an exception
+## before it, the disconnect of a resume) left the pieces' info "{number}" and no progress / box icon (PIS-2594)
 func clearOnLogin() -> void:
 	_data.reset()
-	_exchangeItems = {}
 	_pendingOpen = false
 
 
@@ -73,6 +75,43 @@ static func hasAttribute(config: ItemConfigData, type: int) -> bool:
 	return config != null and config.getAttributes().any(func(a): return int(a.get("type", -1)) == type)
 
 
+## ItemsManager.checkAndQuickOpenBlindBox: the BB_NORMAL boxes in the inventory hold unknown gifts; the server opens
+## them all at once (BLIND_BOX_QUICK_OPEN -> BlindBoxRewardPopup)
+func checkAndQuickOpenBlindBox() -> void:
+	if _pendingOpen:
+		return
+	var im := ItemsManager.getInstance()
+	var boxes := []
+	for id in im._inventoryItems:
+		var config := im.getItemConfig(id)
+		if config and config.getGroup() == ItemConstants.GROUP.BLIND_BOX and config.getCategory() == ItemConstants.CATEGORY.BB_NORMAL:
+			boxes.append({"boxId": id, "boxAmount": int(im._inventoryItems[id].getAmount())})
+	if not boxes.is_empty():
+		_sendQuickOpenWhenLobbyLoaded(boxes)
+
+
+## ItemsNetworkHandler.sendQuickOpenBlindBox: before login and the lobby's first load (LobbyModule.addLazyFunc) the
+## request waits, so the reward popup does not open on the login / loading screen. Only the first load: later the
+## popup opens on the screen it comes in (a free-mode room: an Event16 exchange giving a box)
+func _sendQuickOpenWhenLobbyLoaded(boxes: Array) -> void:
+	var tree := Engine.get_main_loop() as SceneTree
+	if tree == null or isReadyForQuickOpen():
+		_network.sendQuickOpenBlindBox(boxes)
+		return
+	tree.create_timer(0.5).timeout.connect(_sendQuickOpenWhenLobbyLoaded.bind(boxes))
+
+
+## NetworkConnector.getIsLoggedIn and LobbyModule.isFinishedFirstLoadRes, with a game screen up: change_scene is
+## deferred and the loading screen (LoaderScene) is not a ScreenMgr screen, so current_scene must be ScreenMgr's
+## screen (else the popup goes on the scene being freed)
+static func isReadyForQuickOpen() -> bool:
+	var tree := Engine.get_main_loop() as SceneTree
+	if not Net.getIsLoggedIn() or not TutorialManager.getInstance().isFinishedFirstLoadRes() or tree == null:
+		return false
+	var screen := ScreenMgr.getCurrScreen()
+	return screen != null and tree.current_scene == screen and not (screen is LoginScene)
+
+
 func refreshBlindBoxInfoIfRewardQueueEmpty() -> void:
 	if RewardOpeningQueueManager.getInstance().hasPendingTypePrefix(RewardOpeningQueueManager.TYPE_PREFIX_BLIND_BOX):
 		return
@@ -93,13 +132,16 @@ func finishBlindBoxOpeningFlow(done := Callable(), boxId: int = -1) -> void:
 		done.call()
 
 
-## the box contents (BlindBoxInfoPopup)
-func showBlindBoxInfoPopup(boxId: int, parent: Node = null) -> Node:
+## the box contents (BlindBoxInfoPopup), JS ItemsManager.showBlindPopupInfoPopup: zOrder 1000 (SUB_POPUP), above the
+## inventory (z 100, its tabs / tip +1..+10) and the popups it is opened from
+func showBlindBoxInfoPopup(boxId: int, parent: Node = null, zOrder: int = RewardManager.SUB_POPUP_ZORDER) -> Node:
 	parent = parent if parent else PopupManager.getParentForPopup()
 	if parent == null or parent.get_node_or_null("BlindPopupInfoPopup"):
 		return null
 	var popup := BlindBoxInfoPopup.new()
 	PopupManager.showLayer(popup, "BlindPopupInfoPopup", parent)
+	popup.z_index = zOrder
+	PopupManager.keepInputAbove(popup)
 	popup.setBoxId(boxId)
 	return popup
 
@@ -133,6 +175,7 @@ func _showCombineNow(boxId: int, done: Callable, cancel: Dictionary) -> void:
 	var popup := BlindBoxCombinePopup.new()
 	popup.setOnCloseDoneCallback(done)
 	PopupManager.showLayer(popup, "BlindBoxCombinePopup", parent)
+	PopupManager.keepInputAbove(popup)
 
 
 ## a box opened: the gacha popup (queued)
@@ -159,6 +202,10 @@ func _showOpenNow(boxId: int, rewards: Array, done: Callable, cancel: Dictionary
 	var popup := BlindBoxOpenPopup.new()
 	popup.setOnCloseDoneCallback(done)
 	PopupManager.showLayer(popup, "BlindBoxOpenPopup", parent)
+	# parent.addChild(popup, 1000): above the sub popup layer's claim layer (z 1000, an Event16 exchange giving the
+	# box shows both); at z 100 the claim layer hid it while the popup still took the presses
+	popup.z_index = RewardManager.SUB_POPUP_ZORDER
+	PopupManager.keepInputAbove(popup)
 	popup.setInfo(boxId, rewards)
 	popup.play()
 
@@ -220,6 +267,8 @@ class Network extends RootNetworkHandler:
 				m.clearBlindBoxExchange()
 				for e in _decode("ResponseBlindBoxExchangeInfo", data).get("blindBoxExchanges", []):
 					m.addBlindBoxExchangeItems(e)
+				# not in the JS: an inventory open across a reconnect shows the piece's number / progress again
+				EventBus.dispatchCustomEvent(CustomEvent.BLIND_BOX_EXCHANGE_INFO_UPDATE)
 			_:
 				return false
 		return true

@@ -17,7 +17,7 @@ outline_color = Color(0.17255, 0.29412, 0, 1)
 [sub_resource type="LabelSettings" id="LabelSettings_2"]
 font = ExtResource("9")
 font_size = 30
-outline_size = 1
+outline_size = 3
 outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_3"]
@@ -497,7 +497,7 @@ pivot_offset = Vector2(91.0, 14.0)
 texture = ExtResource("1209")
 expand_mode = 1
 mouse_filter = 2
-flip_h = true
+scale = Vector2(-1, 1)
 
 [node name="_imgLineRewardRight" type="TextureRect" parent="_imgPopup/_nodeRemindBuyTicket"]
 anchor_left = 0

@@ -2,7 +2,8 @@
 ## One reward item: icon + amount (+ days). UIUtils.setContainer(this, _pnlBackground): the cell takes the panel's
 ## size and anchor (0.5, 0.5), so this node is the Cocos node itself — zero size, its origin is the cell centre.
 ## Place it with position (Godot coords of the centre); getContentSize() is the Cocos width / height.
-## TODO: blind box "new" tag (BlindBoxTagNew / InventoryManager), BLIND_BOX_INFO_UPDATE reload.
+## Blind box (gun / wings, not insured): "new" tag (Ccs.BlindBoxTagNew) while InventoryManager has new skin ids;
+## BLIND_BOX_INFO_UPDATE reloads the box icon (keeps its size) and the tag.
 class_name ItemCell
 extends BaseNode
 
@@ -20,6 +21,7 @@ var _imgItem: TextureRect
 var _txtDays: Label
 var _txtAmount: Label
 var _background: TextureRect = null
+var _tagNewBlindBox: BaseNode = null
 
 
 static func create() -> ItemCell:
@@ -76,6 +78,11 @@ func getContentSize() -> Vector2:
 	return _pnlBackground.size
 
 
+## onEnter: CUSTOM_EVENT.BLIND_BOX_INFO_UPDATE (removed on exit)
+func _enter_tree() -> void:
+	EventBus.addListenerToNode(self, CustomEvent.BLIND_BOX_INFO_UPDATE, func(_v): _onBlindBoxInfoUpdate())
+
+
 func reset() -> void:
 	UIUtils.setCocosY(_imgBgr, _pnlBackground.size.y * 0.5)
 
@@ -88,6 +95,7 @@ func setID(itemID) -> void:
 		return
 	Utility.reloadImageTexture(_imgItem, itemFile)
 	_setScaleItem(_id)
+	_checkAndAddTagNewBlindBox()
 
 
 func setIcon(file: String, s: float, itemID: int) -> void:
@@ -122,6 +130,7 @@ func setItemSize(s: Vector2) -> void:
 	_centerAmount(s.x * 0.5, s.y * 0.35)
 	UIUtils.setCocosX(_imgItem, s.x * 0.5)
 	UIUtils.setCocosY(_imgItem, s.y * 0.65)
+	_syncTagNewBlindBoxLayout()
 
 
 func _setScaleItem(itemId: int) -> void:
@@ -145,6 +154,48 @@ func _setScaleItem(itemId: int) -> void:
 			elif ItemsManager.getInstance().checkItemCategory(itemId, ItemConstants.CATEGORY.GUILD_MEDAL):
 				s = 0.85
 	_imgItem.scale = Vector2(s, s)
+	_syncTagNewBlindBoxLayout()
+
+
+func _onBlindBoxInfoUpdate() -> void:
+	if ItemsManager.getInstance().checkItemGroup(_id, ItemConstants.GROUP.BLIND_BOX):
+		# reloadImageTextureWithOldSize: setItemSize shrank the icon by its size, a reload would grow it back
+		var old := _imgItem.size
+		UIUtils.loadTexture(_imgItem, ItemUtils.getItemImage(_id))
+		UIUtils.setCocosWidth(_imgItem, old.x)
+		UIUtils.setCocosHeight(_imgItem, old.y)
+	_checkAndAddTagNewBlindBox()
+
+
+func _checkAndAddTagNewBlindBox() -> void:
+	_removeTagNewBlindBox()
+	if _id != IID.BLIND_BOX_GUN and _id != IID.BLIND_BOX_WINGS:
+		return
+	var info := BlindBoxManager.getInstance().getBlindBoxData()
+	if info and info.getIsInsured(_id):
+		return
+	if InventoryManager.getInstance().getNewSkinIds().size() > 0:
+		_tagNewBlindBox = BaseNode.new()
+		_tagNewBlindBox.syncAllChild(Ccs.BlindBoxTagNew)
+		_tagNewBlindBox.name = "BlindBoxTagNew"
+		_imgItem.add_child(_tagNewBlindBox)
+		_syncTagNewBlindBoxLayout()
+
+
+## the tag at (80 %, top) of the icon, scaled by min(w, h) / 100
+func _syncTagNewBlindBoxLayout() -> void:
+	if not is_instance_valid(_tagNewBlindBox) or not is_instance_valid(_imgItem):
+		return
+	var sz := _imgItem.size
+	_tagNewBlindBox.scale = Vector2.ONE * (minf(sz.x, sz.y) / 100.0)
+	_tagNewBlindBox.position = Vector2(sz.x * 0.8, 0)  # cocos (w * 0.8, h)
+
+
+func _removeTagNewBlindBox() -> void:
+	if is_instance_valid(_tagNewBlindBox):
+		_tagNewBlindBox.get_parent().remove_child(_tagNewBlindBox)
+		_tagNewBlindBox.queue_free()
+	_tagNewBlindBox = null
 
 
 func setImgBgr(file: String, s: float) -> void:

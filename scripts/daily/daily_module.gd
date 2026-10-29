@@ -196,13 +196,15 @@ func showGuiDaily() -> void:
 	MedalShopModule.getInstance().showMedalShop()
 
 
-## haveDailyReward: from the pearl unlock level (15 by default) when there are clams (TODO(GĐ3): or VIP)
+## haveDailyReward: from the pearl unlock level (15 by default) when there are clams or VIP
 func haveDailyReward() -> bool:
-	var req := 15
+	var req := UnlockFeatureData.getInstance().getLevelRequired(UnlockFeatureData.FEATURE_ID.PEARL)
+	if req <= 0:
+		req = 15
 	var lvl := int(LobbyModule.getInstance().getMyUserInfo().get("level", 0))
 	if lvl > 0 and lvl < req:
 		return false
-	return DailyModuleData.getInstance().haveClamInfo()
+	return DailyModuleData.getInstance().haveDailyReward()
 
 
 ## the shop / lobby show the free gift and clam state
@@ -210,9 +212,11 @@ func refreshRedDot() -> void:
 	EventBus.dispatchCustomEvent(EVENT_REFRESH_RED_DOT, checkReddot())
 
 
-## TODO(GĐ3): || VIP daily gifts
+## the daily / clam red dot || the VIP daily gifts can be claimed
 func checkReddot() -> bool:
-	return DailyModuleData.getInstance().checkReddot()
+	var dataVip := VipData.getInstance()
+	var vipReddot := dataVip.isAvailable() and dataVip.canClaimDailyGifts()
+	return vipReddot or DailyModuleData.getInstance().checkReddot()
 
 
 static func getCurrentNumOfDays() -> int:

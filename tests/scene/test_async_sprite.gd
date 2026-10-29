@@ -23,4 +23,35 @@ func run() -> int:
 	_check("request once in the tree", s._http != null and s._url == url2)
 	s.queue_free()
 	await get_tree().process_frame
+	# a disk cache picture: decoded on a worker thread, the texture set a frame or so later; two sprites of one url
+	# share the decode, a sprite freed meanwhile is skipped
+	var url := "http://127.0.0.1:9/disk_%d.png" % Time.get_ticks_usec()
+	var img := Image.create(32, 32, false, Image.FORMAT_RGBA8)
+	img.fill(Color.RED)
+	DirAccess.make_dir_recursive_absolute(AsyncSprite.CACHE_DIR)
+	var f := FileAccess.open(AsyncSprite._cachePath(url), FileAccess.WRITE)
+	f.store_buffer(img.save_png_to_buffer())
+	f.close()
+	var results := []
+	var a := AsyncSprite.create(Vector2(32, 32), func(ok): results.append(ok))
+	var b := AsyncSprite.create(Vector2(32, 32), func(ok): results.append(ok))
+	var gone := AsyncSprite.create(Vector2(32, 32))
+	add_child(a)
+	add_child(b)
+	a.updatePath(url)
+	b.updatePath(url)
+	gone.updatePath(url)
+	gone.free()
+	_check("disk decode not on the call", a.texture == null and AsyncSprite._diskPending.has(url))
+	for i in 30:
+		await get_tree().process_frame
+		if results.size() >= 2:
+			break
+	_check("disk picture set on both sprites", a.texture != null and b.texture == a.texture and results == [true, true])
+	_check("disk picture in the memory cache", AsyncSprite._memory.get(url) == a.texture and not AsyncSprite._diskPending.has(url))
+	DirAccess.remove_absolute(AsyncSprite._cachePath(url))
+	AsyncSprite._memory.erase(url)
+	a.queue_free()
+	b.queue_free()
+	await get_tree().process_frame
 	return _fail

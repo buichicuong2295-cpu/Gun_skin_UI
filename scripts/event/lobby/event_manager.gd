@@ -1,7 +1,7 @@
 ## EventManager — ported from src/game/lobby/logic/EventManager.js (+ LobbyScene.getEventIcon)
 ## Which events the lobby shows (EventInfoObject = {id, time, reddot, active}), their data by id / token id.
 ## Only ported events have data here; the others return null until they are ported (they are hidden like events the
-## server has turned off). TODO: CARD_COLLECTION, LUCKY_STAR, PICK_LUCK and the other events.
+## server has turned off). TODO: CARD_COLLECTION, PICK_LUCK and the other events.
 class_name EventManager
 extends RefCounted
 
@@ -113,7 +113,7 @@ func getIcons(type: int) -> Array:
 func getEvents() -> Array:
 	var events := []
 	for eventId in [EID.EVENT_01, EID.EVENT_22, EID.EVENT_21, EID.EVENT_16, EID.EVENT_14, EID.EVENT_23, EID.EVENT_24,
-			EID.EVENT_25, EID.EVENT_27, EID.EVENT_28, EID.EVENT_30, EID.EVENT_31, EID.EVENT_33, EID.EVENT_35,
+			EID.EVENT_25, EID.EVENT_27, EID.EVENT_28, EID.EVENT_37, EID.EVENT_30, EID.EVENT_31, EID.EVENT_33, EID.EVENT_35,
 			EID.EVENT_36]:
 		var info = getEventInfo(eventId)
 		if info:
@@ -167,6 +167,8 @@ func getEventDataById(eventId: int) -> RootEventData:
 			return Event27Manager.getInstance().getData()
 		EID.EVENT_28:
 			return Event28Manager.getInstance().getData()
+		EID.EVENT_37:
+			return Event37Manager.getInstance().getData()
 		EID.EVENT_31:
 			return Event31Data.getInstance()
 		EID.EVENT_33:
@@ -184,7 +186,7 @@ func getEventDataById(eventId: int) -> RootEventData:
 
 func getCurrentEventsHaveToken() -> Array:
 	var havingTokenEvents := [EID.EVENT_14, EID.EVENT_16, EID.EVENT_21, EID.EVENT_22, EID.EVENT_28, EID.EVENT_27,
-		EID.EVENT_30, EID.EVENT_33, EID.EVENT_35, EID.EVENT_36]
+		EID.EVENT_37, EID.EVENT_30, EID.EVENT_33, EID.EVENT_35, EID.EVENT_36]
 	var ids := []
 	for event in getEvents():
 		if event and havingTokenEvents.has(event["id"]):
@@ -216,6 +218,8 @@ func getEventDataByTokenId(tokenId: int) -> RootEventData:
 			return Event27Manager.getInstance().getData()
 		IID.EVENT_28_TOKEN:
 			return Event28Manager.getInstance().getData()
+		IID.EVENT_37_TOKEN:
+			return Event37Manager.getInstance().getData()
 		IID.EVENT_31_TOKEN:
 			return Event31Data.getInstance()
 		IID.EVENT_33_TOKEN:
@@ -271,7 +275,7 @@ func getEventNameByToken(tokenId: int):
 		IID.EVENT_22_TOKEN: return Localization.text("TXT_EVENT22")
 		IID.EVENT_24_TICKET: return Localization.text("TXT_EVENT24")
 		IID.EVENT_27_TOKEN, IID.EVENT_32_TOKEN: return Localization.text(Event27Manager.getInstance().getEventNameKey())
-		IID.EVENT_28_TOKEN: return Localization.text("TXT_EVENT28")
+		IID.EVENT_28_TOKEN, IID.EVENT_37_TOKEN: return Localization.text("TXT_EVENT28")
 		IID.EVENT_30_TOKEN, IID.EVENT_30_SUB_TOKEN: return Localization.text("TXT_EVENT30")
 		IID.EVENT_31_TOKEN: return Localization.text("TXT_EVENT31")
 		IID.EVENT_33_TOKEN, IID.EVENT_33_SUB_TOKEN: return Localization.text("TXT_EVENT33")

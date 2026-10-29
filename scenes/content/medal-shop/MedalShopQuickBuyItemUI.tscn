@@ -70,7 +70,7 @@ outline_color = Color(0.33333, 0.070588, 0.011765, 1)
 [sub_resource type="LabelSettings" id="LabelSettings_10"]
 font = ExtResource("2")
 font_size = 20
-outline_size = 1
+outline_size = 3
 outline_color = Color(0, 0, 0, 1)
 shadow_size = 1
 shadow_color = Color(0, 0, 0, 1)
@@ -85,7 +85,7 @@ outline_color = Color(0.75686, 0.0039216, 0.24314, 1)
 [sub_resource type="LabelSettings" id="LabelSettings_12"]
 font = ExtResource("9")
 font_size = 19
-outline_size = 1
+outline_size = 3
 outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_13"]
@@ -218,10 +218,7 @@ offset_top = -17.5
 offset_bottom = 17.5
 pivot_offset = Vector2(75.0, 17.5)
 texture = ExtResource("2415")
-patch_margin_left = 38
-patch_margin_right = 37
-patch_margin_top = 18
-patch_margin_bottom = 17
+metadata/scale9_insets = Vector4i(118, 24, 118, 24)
 mouse_filter = 2
 
 [node name="_textLifeTime" type="Label" parent="_btnItem/_frameLifeTime"]

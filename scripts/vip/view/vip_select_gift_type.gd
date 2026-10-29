@@ -103,11 +103,16 @@ func _onBtnNextClicked() -> void:
 	_updateGift()
 
 
+## moveBy(dx) ends with the gift at _index in the middle; a tap during the slide kills the running one, so the new
+## slide goes to that end (from the position + dx read mid-way, quick taps stopped between two gifts)
 func _slideBy(dx: float) -> void:
 	if _slide:
 		_slide.kill()
+	var target := _nodeGifts.position.x + dx
+	if _index >= 0 and _index < _giftNodes.size():
+		target = _panelGifts.size.x * 0.5 - (_giftNodes[_index] as Control).position.x
 	_slide = _nodeGifts.create_tween()
-	_slide.tween_property(_nodeGifts, "position:x", _nodeGifts.position.x + dx, TIME_ACTION) \
+	_slide.tween_property(_nodeGifts, "position:x", target, TIME_ACTION) \
 		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	_slide.tween_callback(_onCallbackSwitchGift)
 

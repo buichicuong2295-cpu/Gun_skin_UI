@@ -1,7 +1,7 @@
 ## EndlessBossQuickEvolvePopup — ported from src/game/endless-boss/view/equipment/EndlessBossQuickEvolvePopup.js
 ## (+ EndlessBossQuickEvolveResultPopup.js, `isResult`) Quick merge: the gears it will make (preview, 4 columns, tap =
 ## item hint) and "merge all"; the result variant shows the gears made + the pearl refund, tap anywhere closes.
-## TODO(GĐ4): EffectConfetti on the result
+## The result: EffectConfetti.create(0.1, 7000, true) runs on show (EndlessBossQuickEvolveResultPopup._initConfetti).
 class_name EndlessBossQuickEvolvePopup
 extends PopupBehavior
 
@@ -34,7 +34,10 @@ static func showResultPopup(parent: Node, gearsData: Array, normalRewards: Array
 	ActionUtils.fadeIdle(p.ui("_txtTapAnywhere"))
 	p.mouse_filter = Control.MOUSE_FILTER_STOP
 	p.gui_input.connect(p._onTapRelease.bind(p._onBtnCloseClicked))
+	var confetti := EffectConfetti.create(0.1, 7000, true)
+	p.add_child(confetti)
 	PopupManager.showLayer(p, "EndlessBossQuickEvolveResultPopup", parent)
+	confetti.run()
 	p._gearsData = gearsData
 	p._setRefund(normalRewards)
 	p._initGrid.call_deferred()
@@ -55,13 +58,23 @@ static func _make(isResult: bool) -> EndlessBossQuickEvolvePopup:
 
 func _initGrid() -> void:
 	var createCell := func():
+		# a holder of the cell size: the gear item scaled around its anchor (centre), Cocos
+		# (width * scale / 2, height * scale / 2) puts that anchor at the cell centre (at the cell's top-left the
+		# 0.95 scale left it 3 px right / down)
+		var holder := Control.new()
+		holder.size = CELL
+		holder.custom_minimum_size = CELL
+		holder.mouse_filter = Control.MOUSE_FILTER_PASS
 		var item := EndlessBossGearItem.create()
 		item.setPressedCallback(_onGearItemPressed)
 		item.scale = Vector2.ONE * GEAR_SCALE
-		return item
-	var updateCell := func(item, idx):
+		item.position = CELL * 0.5 - item.pivot_offset
+		holder.add_child(item)
+		holder.set_meta(&"item", item)
+		return holder
+	var updateCell := func(holder, idx):
 		var d = _gearsData[idx]
-		item.setData(d.getType(), d)
+		holder.get_meta(&"item").setData(d.getType(), d)
 	_grid = EndlessBossUi.Grid.new(ui("_tableViewGears"), CELL, createCell, updateCell)
 	_grid.setMaxColumn(4)
 	if not _isResult:

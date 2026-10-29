@@ -81,7 +81,7 @@ static func poolClear() -> void:
 	for key in _pools:
 		for b in _pools[key]:
 			if is_instance_valid(b):
-				b.queue_free()
+				PoolIngame.freeOrphan(b)  # pooled = out of the tree: freed now (an app kill flushes the queue too late)
 	_pools = {}
 
 

@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
 
@@ -286,6 +286,9 @@ _data = {
 "Hide": SubResource("Anim_2")
 }
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_1"]
+blend_mode = 1
+
 [node name="Node" type="Control"]
 
 offset_right = 0
@@ -312,6 +315,7 @@ metadata/user_data = "Empty"
 [node name="_sprite2" type="Sprite2D" parent="_root"]
 modulate = Color(1, 1, 1, 0)
 scale = Vector2(1.7433, 1.7433)
+material = SubResource("CanvasItemMaterial_1")
 
 [node name="_noteDesc" type="Control" parent="_root"]
 anchor_left = 0

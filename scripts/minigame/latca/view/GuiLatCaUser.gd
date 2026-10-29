@@ -1,7 +1,7 @@
 ## GuiLatCaUser — ported from src/game/mini-game/menu/LatCa/ui/GuiLatCaUser.js (layout Res.GLatCaUser)
 ## My panel in Lật Cá: avatar, name, gold, 3 bet buttons (the last remembers the last bet), auto bet, gold bet bar,
 ## level bar, x2 exp item, my ball (peek to open), "Thắng +N" + diadem. Node = Cocos widget (zero size).
-## TODO(GĐ3): HUD avatar frame, ShopModule on "+"
+## The avatar takes my HUD's getMinigameAvatarFrame. TODO(GĐ3): ShopModule on "+"
 class_name GuiLatCaUser
 extends BaseNode
 
@@ -106,7 +106,8 @@ func isAutoBet() -> bool:
 
 func _initAvatar() -> void:
 	var img: Control = ui("imageUserAvatar")
-	userAvatar = Avatar.create("", Avatar.AVATAR_TYPE_SQUARE)
+	var hud := ItemSet.getMine().getHUD()
+	userAvatar = Avatar.create("", Avatar.AVATAR_TYPE_SQUARE, Avatar.getMinigameAvatarFrame(hud.getId()) if hud else "")
 	img.add_child(userAvatar)
 	var half := img.size * img.scale * 0.5
 	userAvatar.position = half

@@ -1,0 +1,70 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/item-1/icon_tracker.png.tres" id="11"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font = ExtResource("9")
+font_size = 22
+outline_size = 6
+outline_color = Color(0.16078, 0.24706, 0.38431, 1)
+
+[node name="Node" type="Control"]
+
+offset_right = 0
+
+offset_bottom = 0
+
+mouse_filter = 2
+
+[node name="_root" type="Panel" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -37
+offset_right = 37
+offset_top = -44
+offset_bottom = 44
+pivot_offset = Vector2(37.0, 44.0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+mouse_filter = 0
+
+[node name="_txtGiftLabel" type="Label" parent="_root"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -38
+offset_right = 38
+offset_top = -30.5
+offset_bottom = 4.5
+pivot_offset = Vector2(38.0, 17.5)
+metadata/ck_text = true
+metadata/ck_fit = "single"
+metadata/ck_custom_size = true
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_2")
+mouse_filter = 2
+metadata/user_data = "fitSingleLine,Empty"
+
+[node name="_imgGiftIcon" type="TextureRect" parent="_root"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -30
+offset_right = 30
+offset_top = -86
+offset_bottom = -26
+pivot_offset = Vector2(30.0, 30.0)
+texture = ExtResource("11")
+expand_mode = 1
+mouse_filter = 2

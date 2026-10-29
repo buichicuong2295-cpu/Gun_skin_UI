@@ -1,4 +1,4 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=4 format=3]
 
 [sub_resource type="Animation" id="Anim_0"]
 resource_name = "default"
@@ -618,6 +618,9 @@ _data = {
 "open": SubResource("Anim_1")
 }
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_1"]
+blend_mode = 1
+
 [node name="Node" type="Control"]
 
 offset_right = 0
@@ -640,6 +643,7 @@ modulate = Color(1, 1, 1, 0)
 [node name="step_2_Light_3" type="Sprite2D" parent="step_2_2"]
 position = Vector2(-5.109, -139.44)
 offset = Vector2(40, -54)
+material = SubResource("CanvasItemMaterial_1")
 
 [node name="step_3_4" type="Sprite2D" parent="."]
 position = Vector2(0.0002, 69.5)
@@ -649,6 +653,7 @@ modulate = Color(1, 1, 1, 0)
 [node name="step_3_light_5" type="Sprite2D" parent="step_3_4"]
 position = Vector2(10.84, -131.85)
 modulate = Color(1, 1, 1, 0)
+material = SubResource("CanvasItemMaterial_1")
 
 [node name="step_3_White_6" type="Sprite2D" parent="step_3_4"]
 position = Vector2(-0.36, -104.59)
@@ -658,11 +663,13 @@ modulate = Color(1, 1, 1, 0)
 position = Vector2(12.291, -45.637)
 modulate = Color(1, 1, 1, 0)
 scale = Vector2(0.1, 0.1)
+material = SubResource("CanvasItemMaterial_1")
 
 [node name="Star_7_0" type="Sprite2D" parent="."]
 position = Vector2(12.291, -45.637)
 modulate = Color(1, 1, 1, 0)
 scale = Vector2(0.1, 0.1)
+material = SubResource("CanvasItemMaterial_1")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {

@@ -120,6 +120,19 @@ static func earnItem(node: CanvasItem, delay: float) -> void:
 	f.tween_callback(node.queue_free)
 
 
+## cc.moveBy(duration, delta) as the next step of `t`: each frame adds the eased step to the node's position, so
+## moves started while another one runs add up like Cocos (two quick arrow taps = two steps). A tween to
+## position + delta read at the tap would retarget from the mid-way position and stop between the pages.
+## `delta` is in Godot axes (y down); set the easing on the returned tweener.
+static func tweenMoveBy(t: Tween, node, delta: Vector2, duration: float) -> MethodTweener:
+	var done := [Vector2.ZERO]
+	var step := func(v: Vector2) -> void:
+		if is_instance_valid(node):
+			node.position += v - done[0]
+		done[0] = v
+	return t.tween_method(step, Vector2.ZERO, delta, duration)
+
+
 ## meow.action.fadeIdle(node, duration): fadeIn, wait duration / 2, fadeOut, forever
 static func fadeIdle(node: CanvasItem, duration: float = 0.7) -> Tween:
 	if not is_instance_valid(node):

@@ -215,26 +215,18 @@ func requestAfterLogin() -> void:
 	PersonalRecordNetworkHandler.getInstance().sendPersonalRecordInfoRequest()  # lobby avatar red dot
 	FriendModule.getInstance().sendGetFriendListRequest()
 	FriendModule.getInstance().sendGetFriendRequestsRequest()
-	InviteFriendModule.getInstance().reset()  # LoginManager resetModules
 	InviteFriendModule.getInstance().sendLoginTokenRequest()
 	InviteFriendModule.getInstance().cmdSendInviteFriendInfoRequest()
-	RecommendUpdateData.getInstance().clearOnLogin()  # LoginManager resetModules
 	RecommendUpdateNetworkHandler.getInstance().sendRecommendUpdateInfo(RecommendUpdateNetworkHandler.ACTION.DETECT)
 	InviteFriendToBoardModule.getInstance().startPoolInvitations()  # MenuLayer.reqFeaturesInfo
 	GiftVoucherManager.getInstance().getNetwork().sendInfoRequest()  # MemberShipNetworkHandler (membership info)
 	BlindBoxManager.getInstance().getNetwork().sendGetBlindBoxInfo()  # LoginManager (ItemsNetworkHandler)
 	RankingNewModule.getInstance().checkAndReqInfo()  # MenuLayer.reqFeaturesInfo
-	ShopModule.getInstance().reset()  # LoginManager (a new login: the shop caches start over)
 	ShopModule.getInstance().cmdSendShopInfo(ShopConstant.SHOP_TYPE.SHOP_GOLD)  # requestPaymentInfo (first pay offer)
 	ShopModule.getInstance().cmdSendShopInfo(ShopConstant.SHOP_TYPE.SHOP_DIAMOND)
-	if OfferFistPayData.peekInstance():
-		OfferFistPayData.peekInstance().clearOnLogin()
-	OfferManager.getInstance().clearOnLogin()
-	PopupRuleManager.clearOnLogin()  # LoginManager resetModules
 	LobbyModule.getInstance().sendGetPopupInfo()
 	ShopModule.getInstance().sendZLPPromoRequest()  # MenuLayer.reqFeaturesInfo
 	ReplaceItemsManager.getInstance().requestExchangeSkinInfo()  # LoginManager
-	GuildManager.getInstance().clearOnLogin()  # LoginManager resetModules (+ GuildNetworkClient)
 	GuildManager.getInstance().getNetwork().sendGuildRequestServiceInfo()  # LoginManager
 	OfferNetworkManager.getInstance().sendOfferInfoRequest(OfferConstant.TYPE.MAIN_MENU)  # LoginManager (offers)
 	LobbyModule.getInstance().sendUpdateProfileUserInfo()
@@ -243,9 +235,83 @@ func requestAfterLogin() -> void:
 	LobbyModule.getInstance().reqGetUserInfo()
 	FishConfigManager.getInstance().loadConfig()
 	MapSagaNetworkHandler.getInstance().sendMapSagaInfoRequest()
-	NocIndexManager.getInstance().clearLogin()  # LoginManager resetModules
-	Event36Manager.getInstance().clearLogin()  # LoginManager resetModules
 	NocIndexManager.getInstance().preloadInfo()
+
+
+## clearDataBeforeLogin (LoginNetworkManager.sendLoginRequest, so every LOGIN: another account after a logout, a
+## reconnect, a cheat re-login): the data of the last account is cleared before the new one's arrives. An event /
+## module the new account doesn't get info for stays off instead of showing the old account's data (the JS list, in
+## its order; Event25Data, Event35, the ranking hub, unlock feature dots, the blind box / reward queues and the event
+## cycle timers are cleared here too, the JS keeps them). A new module with user data adds its clear here
+## (tests/scene/test_logout_reset.gd lists every singleton).
+func clearDataBeforeLogin() -> void:
+	FreemodeData.getInstance().clearOnLogin()
+	PopupManager.clearOnLogin()
+	OfferData.getInstance().clearOnLogin()
+	WheelData.getInstance().clearOnLogin()
+	MedalShopData.getInstance().clear()  # game.medalShopData.clear
+	DataBCModule.getInstance().reset()
+	DailyModule.getInstance().reset()
+	AccumulatePayModule.getInstance().reset()
+	FriendModule.getInstance().reset()
+	MailData.getInstance().reset()
+	InviteFriendModule.getInstance().reset()
+	DataLatCa.getInstance().reset()  # DataLatCaModule.reset
+	# LobbyModule.reset / RoomModule.reset: myUserInfo and the gun lists come again with USER_INFO / CONSTANTS
+	# (RoomModule.onDisconnect clears its session); DataShareImageModule, Event14Data: not ported
+	ShopModule.getInstance().reset()
+	Event16Manager.getInstance().resetOnLogin()
+	Event15Data.getInstance().clearLogin()  # + Event15Manager.clearOnLogin
+	Event25Manager.getInstance().reset()  # clearOnLogin + Event25Data.clearLogin
+	Event22Module.getInstance().clearOnLogin()
+	Event23Manager.getInstance().resetOnLogin()
+	Event24Manager.getInstance().resetOnLogin()
+	AchievementData.getInstance().clear()
+	# EventsManager.clearOnLogin: portalEventEnable (portal events not ported)
+	InventoryManager.getInstance().reset()
+	RankingNewModule.getInstance().reset()
+	RecommendUpdateData.getInstance().clearOnLogin()
+	AvatarModule.getInstance().clearOnLogin()
+	DailyModuleData.getInstance().clearOnLogin()
+	LuckyStarManager.getInstance().clearOnLogin()
+	PersonalRecordData.getInstance().clearOnLogin()
+	VipData.getInstance().clearOnLogin()
+	VipManager.getInstance().clearOnLogin()
+	GuildManager.getInstance().clearOnLogin()  # + GuildNetworkClient.clearOnLogin
+	SurveyManager.getInstance().clearOnLogin()
+	if OfferFistPayData.peekInstance():
+		OfferFistPayData.peekInstance().clearOnLogin()
+	OfferManager.getInstance().clearOnLogin()
+	MapSagaModule.getInstance().clearOnLogin()
+	# ShopModuleData.reset: the channels / packs come again with the shop info (ShopModule.reset above)
+	MemberShipData.getInstance().clearOnLogin()
+	ItemSet.getMine().resetOnLogin()  # game.userData.itemSet.resetOnLogin
+	ItemsManager.getInstance().clear()  # ItemsManager.clearOnLogin
+	# ABTestModule, pickLuckManager: not ported
+	ProphecyManager.getInstance().clearLogin()
+	PopupRuleManager.clearOnLogin()
+	ReplaceItemsManager.getInstance().clearLogin()
+	Event27Manager.getInstance().clearLogin()
+	Event28Manager.getInstance().clearLogin()
+	Event37Manager.getInstance().clearLogin()
+	Event30Manager.getInstance().clearLogin()
+	Event31Module.getInstance().clearOnLogin()
+	Event33Manager.getInstance().clearLogin()
+	Event36Manager.getInstance().clearLogin()
+	GiftVoucherManager.getInstance().clearOnLogin()
+	StreakManager.getInstance().clearOnLogin()
+	EndlessBossManager.getInstance().clearOnLogin()
+	# CardCollectionManager: not ported
+	NocIndexManager.getInstance().clearLogin()
+	# not in the JS list: data a new account may not get again
+	Event35Manager.getInstance().clearLogin()
+	RankingCommonModule.getInstance().clearLogin()
+	UnlockFeatureData.getInstance().clearOnLogin()
+	ItemVipCoupon.getInstance().initData()
+	ChannelMissionData.getInstance().reset()
+	BlindBoxManager.getInstance().clearOnLogin()
+	RewardOpeningQueueManager.getInstance().clear()
+	EventCycleHintRefreshManager.getInstance().reset()
 
 
 ## logout (native, not portal): the cached login is cleared and the SDK sessions closed, so the login popup lets the

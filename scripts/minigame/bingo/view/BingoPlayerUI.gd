@@ -1,7 +1,7 @@
 ## BingoPlayerUI — ported from src/game/mini-game/menu/bingo/view/BingoPlayerUI.js (layout Res.BINGO_PLAYER_CSS)
 ## A seat around the hotpot table: avatar, level, flag, the ticket shown on 5 dish slots (3 used), "wait" badge when
 ## one number is missing, crown + win / lose badge. Left seats are mirrored (Cocos widget flip = scaleX -1).
-## Node = Cocos node (zero size). TODO(GĐ3): HUD avatar frame
+## Node = Cocos node (zero size). No HUD frame: _initAvatar(reInit, border) builds a plain circle Avatar (JS).
 class_name BingoPlayerUI
 extends BaseNode
 
@@ -131,17 +131,33 @@ func _initListIndex(amount: int) -> void:
 
 func fastShowAllNumber(listNumber: Array) -> void:
 	if _isShowedNumber:
+		# same ticket (setValue shuffles the order): keep the dishes and their lit state; rewriting the labels in the
+		# new order would show number B on the lit dish of number A
+		if BingoUtils.isSameTicketNumbers(_getShownNumbers(), listNumber):
+			return
+		# really another ticket: rebuild it on the shown dishes, none lit
 		var j := 0
+		_listNumberBingo = BingoUtils.createEmptyBingoBox()
 		for k in _listImgDish.size():
 			if (_listImgDish[k] as Control).visible and j < listNumber.size():
 				var number: int = listNumber[j]
 				j += 1
+				_listNumberBingo[number] = k
 				(_listNumber[k] as Label).text = str(number)
+				(_listImgDish[k] as Control).modulate.a = 127.0 / 255
 				Utility.reloadImageTexture(_listImgDish[k], BingoUtils.getImgDish(number))
 		return
 	_isShowedNumber = true
 	for i in listNumber.size():
 		showNumberBingo(listNumber[i], i)
+
+
+func _getShownNumbers() -> Array:
+	var numbers := []
+	for k in _listImgDish.size():
+		if (_listImgDish[k] as Control).visible:
+			numbers.append(int((_listNumber[k] as Label).text))
+	return numbers
 
 
 func showNumberBingo(number: int, stt: int) -> void:
@@ -450,6 +466,7 @@ func fastDetectNumberBingo(number: int) -> void:
 	var index: int = _listNumberBingo.get(number, -1)
 	if index >= 0 and index < 5:
 		(_listImgDish[index] as Control).visible = true
+		(_listImgDish[index] as Control).modulate.a = 1.0  # called before I entered: lit like a normal call
 		(_listNumber[index] as Control).visible = true
 		(_listNumber[index] as Label).text = str(number)
 		var player := BingoData.getInstance().getPlayer(_playerId)

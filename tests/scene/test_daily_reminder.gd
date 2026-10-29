@@ -36,6 +36,16 @@ func run() -> int:
 	var r := MascotClamReminder.check(scene)
 	await get_tree().create_timer(0.5).timeout
 	_check("mascot reminder", r != null and is_instance_valid(r))
+	# JS: mascot (0.1, 0.1) of the _rootNode at the screen centre = (60 %, 60 %) Cocos; TYPE_TOP_LEFT callout
+	var win := GameUtils.getWinSize(r)
+	var mc: Vector2 = r._mascot.position + r._mascot.size * 0.5
+	_check("mascot at 60 % / 40 % (y down)", mc.distance_to(Vector2(win.x * 0.6, win.y * 0.4)) < 1)
+	var co := r.get_node("_guiCallout") as GuiCallOut
+	_check("callout top-left", co.type == GuiCallOut.TYPE_TOP_LEFT)
+	# a callout built off the tree refits the frame to the wrapped text: text inside the frame
+	var fr := co.frame.get_global_transform() * Rect2(Vector2.ZERO, co.frame.size)
+	var tr := co.text.get_global_transform() * Rect2(Vector2.ZERO, co.text.size)
+	_check("callout text %s inside frame %s" % [tr, fr], co.text.get_line_count() > 1 and fr.encloses(tr))
 	await _shot("mascot_reminder")
 	r._btnIconDaily.pressed.emit()
 	await get_tree().create_timer(0.6).timeout

@@ -6,6 +6,7 @@ extends RefCounted
 ## Than Long (6); compare with the rank (MemberShipCardInfo.getRank / MemberShipData.getCurrentRank).
 const MEMBER_ID := {
 	NOT_AVAILABLE = 0, CA_HE = 1, NOC_VANG = 2, TIEN_CA_VANG = 3, THAN_MA = 4, THAN_TAI = 5, THAN_LONG = 6, CON_BANG = 7,
+	CA_HO = 8,  # between Noc Vang and Tien Ca Vang by rank (25), the newest id is the biggest
 }
 
 const BENEFIT := {

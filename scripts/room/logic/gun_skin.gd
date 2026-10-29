@@ -2,7 +2,8 @@
 ## gun_skin_config.json (tools/pipeline/gen_gun_skins.js runs every ConfigGunSkin per chair x super mode in
 ## cc_sandbox). Idle loops; a shot plays the shoot animation faster (time scale x attack speed) and goes back to idle.
 ## (reloadAtlas skins: each super mode has its own atlas in byChair, _build recreates the spine.)
-## TODO: shop preview (inventory), endless boss time scale (endless boss module).
+## Shop preview: createForShop (BaseGunSkin.create + setUpForShop: the `shop` states, per super mode, no chair),
+## showOff (idle 1.5 s, two shots) like the JS. TODO: endless boss time scale (endless boss module).
 class_name GunSkin
 extends Node2D
 
@@ -17,6 +18,8 @@ var _spine: SpineSprite = null
 var _superModeId := 0
 var _indexShoot := 0
 var _userId := -1
+var _isShop := false
+var _showOffTween: Tween = null
 
 
 static func _load() -> void:
@@ -43,11 +46,30 @@ static func create(id: int, chair: int, superModeId: int = 0) -> GunSkin:
 	return g
 
 
+## BaseGunSkin.create(itemId) [+ setSuperModeId] + setUpForShop: upright, under the node's origin (medal / guild shop,
+## item hint)
+static func createForShop(id: int, superModeId: int = 0) -> GunSkin:
+	_load()
+	if not _configs.has(str(id)) or not (_configs[str(id)] as Dictionary).has("shop"):
+		return null
+	var g := GunSkin.new()
+	g.name = "_gunSkin"
+	g.itemId = id
+	g._cfg = _configs[str(id)]
+	g._isShop = true
+	g._superModeId = clampi(superModeId, 0, 2)
+	g._build(0)
+	return g
+
+
 func _build(chair: int) -> void:
 	if _spine:
 		_spine.queue_free()
 		_spine = null
-	_state = _cfg["byChair"].get(str(clampi(chair, 0, 3)), {}).get(str(_superModeId), {})
+	if _isShop:
+		_state = _cfg["shop"].get(str(_superModeId), {})
+	else:
+		_state = _cfg["byChair"].get(str(clampi(chair, 0, 3)), {}).get(str(_superModeId), {})
 	var sp: Dictionary = _state.get("sprite", {})
 	var node := CCNodeTree.build(sp)
 	add_child(node)
@@ -119,7 +141,7 @@ func playAnimIdle() -> void:
 func playAnimShoot() -> void:
 	if _spine == null:
 		return
-	var bonus := ItemsManager.getInstance().getItemsBuffWithAttributeType(ItemConstants.ATTRIBUTE_TYPE.BONUS_ATTACKS_SPEED) / 100.0
+	var bonus := ItemsManager.getInstance().getItemsBuffWithAttributeTypeCached(ItemConstants.ATTRIBUTE_TYPE.BONUS_ATTACKS_SPEED) / 100.0
 	var pegasus := SkillInfo.getPegasusInfo(_userId)
 	if pegasus and _userId == LobbyModule.getInstance().getMyUserInfo().get("userId", -2):
 		bonus += pegasus.bonusAttackSpeed * 0.01
@@ -150,6 +172,23 @@ func setSuperModeId(id: int, chair: int) -> void:
 func stopAnim() -> void:
 	if _spine:
 		_spine.get_animation_state().clear_tracks()
+
+
+## showOff: idle, 1.5 s, shoot, 0.2 s, shoot, 0.2 s, forever
+func showOff() -> void:
+	if _showOffTween:
+		_showOffTween.kill()
+	_showOffTween = create_tween().set_loops()
+	_showOffTween.tween_callback(playAnimIdle)
+	_showOffTween.tween_interval(1.5)
+	_showOffTween.tween_callback(playAnimShoot)
+	_showOffTween.tween_interval(0.2)
+	_showOffTween.tween_callback(playAnimShoot)
+	_showOffTween.tween_interval(0.2)
+
+
+func isSuperMode() -> bool:
+	return _superModeId > 0
 
 
 

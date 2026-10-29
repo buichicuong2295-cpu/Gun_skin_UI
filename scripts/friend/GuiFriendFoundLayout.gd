@@ -1,6 +1,6 @@
 ## GuiFriendFoundLayout — ported from src/game/friend/ui/GuiFriendFoundLayout.js (layout Res.GFriendFoundLayout)
 ## The user found by the search: avatar, name, "add friend". The node's origin is the row's bottom-left corner.
-## TODO(GĐ4): HUD avatar frame (initAvatarVIP).
+## setData: the avatar takes the user's HUD friend frame (initAvatarVIP).
 class_name GuiFriendFoundLayout
 extends BaseNode
 
@@ -39,6 +39,7 @@ func setData(f: DataFriendModule.FriendSearch) -> void:
 	l.text = f.getDisplayName()
 	Utility._settings(l).font_size = _defaultFontSize
 	MeowUtils.formatName(l, 175)
+	avatar = GuiFriendListLayout.replaceAvatarHud(ui("imageAvatar"), avatar, f.getHudId())  # setHudId
 	avatar.updateAvatar(f.getAvatar())
 
 

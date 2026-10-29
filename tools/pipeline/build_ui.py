@@ -100,39 +100,11 @@ def studiox_layouts(client: Path) -> list[tuple[Path, Path]]:
     return out
 
 
-def main() -> int:
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--client", type=Path, default=ROOT.parent / "client_master")
-    ap.add_argument("--market", default="vn")
-    ap.add_argument("--only", default="", help="convert only outputs whose path contains this text")
-    args = ap.parse_args()
-    client = args.client.resolve()
+def layout_jobs(client: Path, market: str) -> tuple[dict[Path, Path], list[str]]:
+    """(output scene -> source layout, missing ProjectNode targets) for every runtime UI layout"""
     ccs = client / "tools/ccs/ccs"
-
-    lookup = SpriteSheetLookup()
-    for d in [client / f"res_{args.market}/texture", client / "res/texture"]:
-        if d.exists():
-            n = 0
-            for plist in sorted(d.rglob("*.plist")):
-                # localized text sheets (text-0-en / text-0-vn ...): the client loads only the market language one
-                # (res.sheet_text_0 -> text-0-<lang>); the English copy is the fallback when that one is missing
-                if plist.stem.endswith("-en") and plist.with_name(plist.stem[:-3] + f"-{args.market}.plist").exists():
-                    continue
-                n += lookup.load_plist(str(plist))
-            print(f"frames from {d}: {n}")
-    index = build_file_index([ROOT / f"assets/markets/{args.market}", ROOT / "assets/common"])
-    print(f"loose images/fonts indexed: {len(index)}")
-    registry = ResourceRegistry({}, output_root=ROOT, sprite_lookup=lookup, file_index=index)
-
-    # runtime lookup for ResMgr: sprite-frame name -> .tres, loose file name -> path (UIUtils.loadTexture by name)
-    frames = {name: registry._get_tres_path(f, name) for name, f in lookup._frames.items()}
-    frames = {k: v for k, v in frames.items() if (ROOT / v[len("res://"):]).exists()}
-    out_index = ROOT / f"assets/markets/{args.market}/frame_index.json"
-    out_index.write_text(json.dumps({"frames": frames, "files": index}, ensure_ascii=False, indent=0), encoding="utf-8")
-    print(f"frame index: {len(frames)} frames, {len(index)} files -> {out_index.relative_to(ROOT)}")
-
     jobs: dict[Path, Path] = {}  # output -> source (later sources override: market content over common)
-    for content in [client / "res/content", client / f"res_{args.market}/content"]:
+    for content in [client / "res/content", client / f"res_{market}/content"]:
         for p in sorted(content.rglob("*.json")):
             if is_layout_json(p):
                 jobs[ROOT / "scenes/content" / p.relative_to(content).with_suffix(".tscn")] = p
@@ -175,6 +147,40 @@ def main() -> int:
             if cand not in seen:
                 seen.add(cand)
                 pending.append(cand)
+    return jobs, missing
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--client", type=Path, default=ROOT.parent / "client_master")
+    ap.add_argument("--market", default="vn")
+    ap.add_argument("--only", default="", help="convert only outputs whose path contains this text")
+    args = ap.parse_args()
+    client = args.client.resolve()
+
+    lookup = SpriteSheetLookup()
+    for d in [client / f"res_{args.market}/texture", client / "res/texture"]:
+        if d.exists():
+            n = 0
+            for plist in sorted(d.rglob("*.plist")):
+                # localized text sheets (text-0-en / text-0-vn ...): the client loads only the market language one
+                # (res.sheet_text_0 -> text-0-<lang>); the English copy is the fallback when that one is missing
+                if plist.stem.endswith("-en") and plist.with_name(plist.stem[:-3] + f"-{args.market}.plist").exists():
+                    continue
+                n += lookup.load_plist(str(plist))
+            print(f"frames from {d}: {n}")
+    index = build_file_index([ROOT / f"assets/markets/{args.market}", ROOT / "assets/common"])
+    print(f"loose images/fonts indexed: {len(index)}")
+    registry = ResourceRegistry({}, output_root=ROOT, sprite_lookup=lookup, file_index=index)
+
+    # runtime lookup for ResMgr: sprite-frame name -> .tres, loose file name -> path (UIUtils.loadTexture by name)
+    frames = {name: registry._get_tres_path(f, name) for name, f in lookup._frames.items()}
+    frames = {k: v for k, v in frames.items() if (ROOT / v[len("res://"):]).exists()}
+    out_index = ROOT / f"assets/markets/{args.market}/frame_index.json"
+    out_index.write_text(json.dumps({"frames": frames, "files": index}, ensure_ascii=False, indent=0), encoding="utf-8")
+    print(f"frame index: {len(frames)} frames, {len(index)} files -> {out_index.relative_to(ROOT)}")
+
+    jobs, missing = layout_jobs(client, args.market)
 
     ok = failed = 0
     for out, src in sorted(jobs.items()):

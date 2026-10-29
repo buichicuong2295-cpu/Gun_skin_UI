@@ -116,7 +116,9 @@ func setCardInfo(cardId: int, rankOrder: int = -1) -> void:
 	MemberShipUtils.applyCardEffect(card, cardId)
 	_cardId = cardId
 	UIUtils.setCocosX(icon, iconX)
-	UIUtils.setCocosY(icon, card.size.y * (0.475 if cardId == 4 else 0.5))
+	MemberShipUtils.alignCardIcon(icon, card, cardId)
+	if cardId != MemberShipConstants.MEMBER_ID.CA_HO:
+		UIUtils.setCocosY(icon, card.size.y * (0.475 if cardId == 4 else 0.5))
 	MemberShipUtils.applyIconSpine(icon, cardId)
 
 

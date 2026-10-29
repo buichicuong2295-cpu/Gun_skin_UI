@@ -31,7 +31,7 @@ func updatePower(useAnim: bool, delayAnim: float = 0) -> void:
 	Utility.setTextColor(txt, ORIGIN_COLOR)
 	var power := _inventory.getTotalPower()
 	if not useAnim:
-		txt.text = MeowUtils.formatNumber(power, 13)
+		txt.text = StrUtils.formatNumber(power, 13)
 		_updateIconPos()
 	else:
 		_updateTxt(_power, power, delayAnim)
@@ -40,7 +40,7 @@ func updatePower(useAnim: bool, delayAnim: float = 0) -> void:
 
 func _updateTxt(fromAmount: float, toAmount: float, delay: float) -> void:
 	var txt: Label = ui("_txtPower")
-	txt.text = MeowUtils.formatNumber(fromAmount, 13)
+	txt.text = StrUtils.formatNumber(fromAmount, 13)
 	if fromAmount == toAmount:
 		return
 	get_tree().create_timer(delay).timeout.connect(func():

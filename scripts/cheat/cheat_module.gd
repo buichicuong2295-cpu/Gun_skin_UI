@@ -297,7 +297,7 @@ func unlockMapSaga(cmd: String) -> void:
 ## RootScene._initAssistiveTouch: the floating dev button above everything (a CanvasLayer on the window, kept
 ## across screen changes), non-live only
 func initAssistiveTouch(tree: SceneTree = null) -> void:
-	if GC.isLive():
+	if GC.isLiveBuild():
 		return
 	if tree == null:
 		tree = Engine.get_main_loop() as SceneTree
@@ -385,4 +385,4 @@ func clearLocalStorage() -> void:
 
 
 func isEnabled() -> bool:
-	return not GC.isLive()
+	return not GC.isLiveBuild()

@@ -44,7 +44,7 @@ func _updateUI() -> void:
 
 func setTextReward(amount: float) -> void:
 	if hasUi("_txtReward"):
-		(ui("_txtReward") as Label).text = MeowUtils.formatNumber(amount, 4)
+		(ui("_txtReward") as Label).text = StrUtils.formatNumber(amount, 4)
 
 
 func setPressedCallback(callback: Callable) -> void:

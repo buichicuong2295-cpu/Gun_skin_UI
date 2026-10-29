@@ -88,6 +88,7 @@ var _move_dts: Array[float] = []
 var _velocity: float = 0.0
 ## a press that a child took (a Button in a row): becomes a drag of the list once it moves past the tap slop
 var _pending_press := false
+var _moved := false  # the pointer went past the tap slop since the press: the children's taps are cancelled
 var _pending_by_touch := false
 var _press_pos: Vector2 = Vector2.ZERO  # local
 ## the press / last pointer in viewport space: a move is measured with the CURRENT transform (ccui handleMoveLogic
@@ -177,6 +178,8 @@ func _inputPending(event: InputEvent) -> void:
 	if isPress:
 		_pending_press = event.pressed and Rect2(Vector2.ZERO, size).has_point(local)
 		if _pending_press:
+			_moved = false
+			_passThrough(event.position)
 			_press_pos = local
 			_press_vp = event.position
 			_pending_by_touch = event is InputEventScreenTouch
@@ -196,6 +199,35 @@ func _inputPending(event: InputEvent) -> void:
 	_startDrag(_toLocal(_press_vp))
 	_drag_by_touch = _pending_by_touch
 	_updateDrag(local)
+
+
+## ccui.ScrollView takes the moves of any touch-enabled child: a Control that stops the press under the pointer (a row's
+## background, a pressable image) lets it on to us too (PASS), set just before the GUI gets the press. Buttons keep
+## their own press (_heldButtons), an inner list its own drag.
+func _passThrough(vp: Vector2) -> void:
+	var stack: Array[Node] = [_content]
+	while not stack.is_empty():
+		var n: Node = stack.pop_back()
+		if n is CanvasItem and not (n as CanvasItem).visible:
+			continue
+		if n is ScrollList and n != self:
+			continue
+		var own := n is BaseButton or n is Range or n is LineEdit or n is TextEdit  # their own press
+		if n is Control and n != _content and not own and (n as Control).mouse_filter == Control.MOUSE_FILTER_STOP:
+			var c := n as Control
+			if Rect2(Vector2.ZERO, c.size).has_point(c.get_global_transform_with_canvas().affine_inverse() * vp):
+				c.mouse_filter = Control.MOUSE_FILTER_PASS
+		stack.append_array(n.get_children())
+
+
+## a tap on `node` (GameUtils.initPressableWidget) is cancelled: a list it is in was dragged since the press
+static func dragCancels(node: Node) -> bool:
+	var n := node.get_parent()
+	while n:
+		if n is ScrollList and (n as ScrollList)._moved:
+			return true
+		n = n.get_parent()
+	return false
 
 
 ## our Buttons held down (BaseButton.is_pressed = press_attempt for a non-toggle Button); none when an inner list
@@ -287,9 +319,11 @@ func scroll_to_bottom() -> void:
 
 
 ## Smoothly scroll by `delta` along the main axis. Used by external arrow
-## buttons; clamps to [0, _max_scroll].
+## buttons; clamps to [0, _max_scroll]. During a scroll the step adds to its target (quick taps add up, not
+## a step from the mid-way offset).
 func scroll_by(delta: float, duration: float = 0.25) -> void:
-	scroll_to(_scroll_offset + delta, duration)
+	var animating := _anim_tween != null and _anim_tween.is_valid()
+	scroll_to((_wheel_target if animating else _scroll_offset) + delta, duration)
 
 
 ## Smoothly scroll to absolute offset along the main axis.
@@ -386,6 +420,7 @@ func _isOwnPointer(event: InputEvent) -> bool:
 func _handlePress(pressed: bool, local: Vector2, byTouch: bool) -> void:
 	if pressed:
 		_pending_press = false  # we got the press ourselves
+		_moved = false
 		_press_pos = local
 		_press_vp = _toVp(local)
 		_startDrag(local)
@@ -488,6 +523,12 @@ func _moveSinceLast(local: Vector2) -> float:
 
 
 func _updateDrag(local: Vector2) -> void:
+	if not _moved and _pressMoved(local) > _tapSlop():
+		_moved = true
+		# a drag the list got directly (a PASS row button: shop packs) cancels the buttons held too, as the pending path
+		# does, else the release over the moved row clicked it (a scroll bought the pack)
+		for b in _heldButtons():
+			_cancelPress(b)
 	var pos := _drag_last_pos + _moveSinceLast(local)
 	_drag_last_vp = _toVp(local)
 	_gatherMove(pos)
@@ -702,10 +743,13 @@ func _emitItemClicked(local_pos: Vector2) -> void:
 ## Buttons keep their own filter so `pressed` signals work natively; drag
 ## events still bubble because Buttons don't stop them by default in PASS
 ## mode (handled internally by BaseButton).
+## IGNORE Controls stay IGNORE (a Cocos node that is not touch enabled): the press goes through them to the node
+## below and bubbles to the list anyway, while a PASS overlay drawn over a button (the Event16 row's eternal frame
+## over its exchange button) took the press and the button never got it.
 func _setItemMousePass(item: Control) -> void:
 	var stack: Array[Node] = [item]
 	while not stack.is_empty():
 		var n: Node = stack.pop_back()
-		if n is Control and not (n is BaseButton):
+		if n is Control and not (n is BaseButton) and (n as Control).mouse_filter != Control.MOUSE_FILTER_IGNORE:
 			(n as Control).mouse_filter = Control.MOUSE_FILTER_PASS
 		stack.append_array(n.get_children())

@@ -3,7 +3,7 @@
 ## _listMilestone; shown title first), total buffs, album button (PersonalRecordAlbumPopup), "choose a title" hint;
 ## records got since the last look pop up in PersonalRecordCongratulationPopup. No record: "coming soon".
 ## The node's origin is the layout's origin.
-## TODO(GĐ3): hint hand on the album button (UIUtils.addHintHand), light sweep shader.
+## The album button: ShaderUtils.lightSweep, a hint hand until the album is first opened (TUTORIAL_ALBUM_POPUP).
 class_name PersonalRecordPanel
 extends BaseNode
 
@@ -16,6 +16,7 @@ var _hint: ItemHint = null
 var _txtAttributes: HtmlText = null
 var _albumPopup: PersonalRecordAlbumPopup = null
 var _congratulationPopup: PersonalRecordCongratulationPopup = null
+var _hintAlbum: Control = null
 
 
 func _init() -> void:
@@ -36,6 +37,9 @@ func _init() -> void:
 			album.scale = Vector2.ONE * (0.9 if e.pressed else 1.0)
 			if not e.pressed:
 				_onBtnSelectTitleClicked())
+	ShaderUtils.lightSweep(album)
+	if not UserData.getBoolFromKey("TUTORIAL_ALBUM_POPUP", false):
+		_hintAlbum = UIUtils.addHintHand(album.get_parent(), album.position + UIUtils.pivotOf(album))
 	_hint = ItemHint.create()
 	_hint.visible = false
 	_hint.z_index = Z_ORDER_HINT
@@ -63,6 +67,8 @@ func syncData() -> void:
 	for n in ["_txtRecordRenew", "_btnAlbum"]:
 		ui(n).visible = available
 	if not available:
+		if _hintAlbum:
+			_hintAlbum.visible = false
 		return
 	_syncMilestones(data.getMilestones())
 	_syncState(data.getPersonalRecordShowOff())
@@ -168,6 +174,10 @@ func _getParentShowPopup() -> Node:
 
 
 func _onBtnSelectTitleClicked() -> void:
+	if _hintAlbum:
+		UserData.setBoolFromKey("TUTORIAL_ALBUM_POPUP", true)
+		_hintAlbum.queue_free()
+		_hintAlbum = null
 	if is_instance_valid(_albumPopup):
 		_albumPopup.show_popup()
 		return

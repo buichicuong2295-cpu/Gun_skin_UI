@@ -15,7 +15,7 @@ var _onTabChanged: Callable = Callable()
 var _activeTab := 0
 var _buttonsByTab := {}
 var _badgeTween: Tween = null
-var _badgeHomeY = null
+var _badgeHomeOffsets = null  # [offset_top, offset_bottom] of the layout (anchored to the button's bottom)
 var _lastRemainSec := -1
 
 
@@ -140,19 +140,28 @@ func _syncBadgeFunding(v: bool) -> void:
 	if v:
 		if _badgeTween:
 			return
-		if _badgeHomeY == null:
-			_badgeHomeY = badge.position.y
-		badge.position.y = _badgeHomeY
+		# bounce on the offsets: the badge is anchored to the button's bottom, so position.y is only right once the
+		# button is laid out (the first sync can come before: it bounced around a stale spot far above the tab)
+		if _badgeHomeOffsets == null:
+			_badgeHomeOffsets = [badge.offset_top, badge.offset_bottom]
+		_setBadgeLift(0.0, badge)
 		_badgeTween = badge.create_tween().set_loops()
-		_badgeTween.tween_property(badge, "position:y", _badgeHomeY - BADGE_FUNDING_BOUNCE, BADGE_FUNDING_BOUNCE_TIME) \
+		_badgeTween.tween_method(_setBadgeLift.bind(badge), 0.0, BADGE_FUNDING_BOUNCE, BADGE_FUNDING_BOUNCE_TIME) \
 			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-		_badgeTween.tween_property(badge, "position:y", _badgeHomeY, BADGE_FUNDING_BOUNCE_TIME) \
+		_badgeTween.tween_method(_setBadgeLift.bind(badge), BADGE_FUNDING_BOUNCE, 0.0, BADGE_FUNDING_BOUNCE_TIME) \
 			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
 	elif _badgeTween:
 		_badgeTween.kill()
 		_badgeTween = null
-		if _badgeHomeY != null:
-			badge.position.y = _badgeHomeY
+		_setBadgeLift(0.0, badge)
+
+
+## the badge lifted (px up) from its layout spot
+func _setBadgeLift(lift: float, badge: Control) -> void:
+	if _badgeHomeOffsets == null or not is_instance_valid(badge):
+		return
+	badge.offset_top = _badgeHomeOffsets[0] - lift
+	badge.offset_bottom = _badgeHomeOffsets[1] - lift
 
 
 ## my index in the top list, else the rank the server sent for me

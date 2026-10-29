@@ -321,7 +321,7 @@ func _showGuildFeatureView(type) -> void:
 	_removeCurrentView()
 	var manager := RankingCommonModule.findInstance("GuildManager")
 	if RankingCommonModule.hasFn(manager, &"isAvailable") and not manager.isAvailable():
-		PopupManager.showPopupUnavailable()
+		PopupManager.inform(Localization.text("txt_feature_is_in_maintaining"), Emoticon.random(Emoticon.GROUP_NEGATIVE))  # maintain
 		return
 	if RankingCommonModule.findClass("GuildSearchPopup") == null:
 		return

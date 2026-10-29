@@ -23,7 +23,7 @@ func stopUpdateTime() -> void:
 
 
 func updateEnergy(energyData: EndlessBossEnergyData) -> void:
-	var s := "<stroke = 1;#000000><shadow = 0;-1;#000000>+" + MeowUtils.formatNumber(energyData.getEnergyPerUnit(), 13) \
+	var s := "<stroke = 1;#000000><shadow = 0;-1;#000000>+" + StrUtils.formatNumber(energyData.getEnergyPerUnit(), 13) \
 		+ "</shadow></stroke>" + EndlessBossUtils.richImage(EndlessBossUtils.getEnergyImgPath(), 0.3) \
 		+ "<color=@color@>/{unitRegenTime}</color>"
 	s = s.replace("@color@", "#4E4E4E")

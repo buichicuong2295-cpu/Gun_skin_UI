@@ -106,18 +106,30 @@ func run() -> int:
 	_send(PacketId.MINIGAME3_BET, func(b): b.put_8(1); b.put_32(88); b.put_double(50000); b.put_double(40000); b.put_8(3))
 	await _wait(1.0)
 	_check("Ann bet", scene.listGuiLatCaPlayers[1].hasBet())
+	# ── a second JOIN for Bob (joined while I entered): same seat, bet kept, no extra seat
+	_send(PacketId.MINIGAME3_JOIN, func(b): b.put_32(77); _str(b, "Bob"); _str(b, ""); b.put_double(0); b.put_16(0); b.put_double(0); b.put_32(9))
+	await _wait(0.2)
+	var bobSeats := data.listPlayers.filter(func(p): return p and p.userId == 77).size()
+	_check("Bob JOIN again: one seat, bet kept", bobSeats == 1 and data.listPlayers[0].userId == 77 and data.listPlayers[0].isBet())
+	# ── Cid joins; his bet packet is lost: the result must still show and light his ball
+	_send(PacketId.MINIGAME3_JOIN, func(b): b.put_32(99); _str(b, "Cid"); _str(b, ""); b.put_double(90000); b.put_16(0); b.put_double(0); b.put_32(3))
+	await _wait(0.2)
+	var cid := scene.getPlayer(99)
+	_check("Cid seated, no ball", cid != null and not cid.hasBall())
 	await _shot("lc_3_bets")
 
 	# ── result: I win with fish 17
 	_send(PacketId.MINIGAME3_STATUS, func(b): b.put_32(1); b.put_32(LatCaModule.STATUS_RESULT); b.put_32(0))
 	_send(PacketId.MINIGAME3_RESULT, func(b: StreamPeerBuffer):
-		b.put_8(3)
+		b.put_8(4)
 		b.put_32(50); b.put_32(16); b.put_double(20); b.put_32(30)
 		b.put_32(77); b.put_32(3); b.put_double(0); b.put_32(9)
 		b.put_32(88); b.put_32(8); b.put_double(0); b.put_32(3)
+		b.put_32(99); b.put_32(5); b.put_double(0); b.put_32(3)
 		b.put_32(50); b.put_double(142500); b.put_double(892500))
 	_check("result effect", scene.resultEffect)
-	_check("balls opening", await _waitFor(func(): return scene.numPlayer == 3, 3.0))
+	_check("balls opening", await _waitFor(func(): return scene.numPlayer == 4, 3.0))
+	_check("Cid's ball forced on and lit from the result", cid.hasBall() and cid.isCardActive())
 	await _wait(2.5)
 	await _shot("lc_4_open")
 	_check("coins flew to me + my gold", await _waitFor(func(): return (scene.guiLatCaUser.ui("labelNumGold") as Label).text == "892K", 12.0))

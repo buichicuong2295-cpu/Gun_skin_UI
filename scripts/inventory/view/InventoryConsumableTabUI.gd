@@ -2,12 +2,13 @@
 ## (layout Ccs.InventoryConsumableTabUI) + InventoryItemInfoBehavior + InventoryItemInfo.js (the `_itemInfo` sub-layout).
 ## Info panel on top (icon, name, HtmlText description, find more / try), grid of consumables below (InventoryTabUI).
 ## The node's origin is the panel's bottom centre.
-## TODO(GĐ3): blind box piece progress (InventoryItemsProgress), buff fish target.
+## TODO(GĐ3): buff fish target.
 class_name InventoryConsumableTabUI
 extends BaseNode
 
 var _tab: InventoryTabUI = null
 var _itemId := 0
+var _progressBar: InventoryItemsProgress = null  # blind box pieces: have / needed
 
 
 func _init(width: float = 640, height: float = 1000) -> void:
@@ -17,6 +18,17 @@ func _init(width: float = 640, height: float = 1000) -> void:
 	_tab.setGroup(ItemConstants.GROUP.CONSUMABLE)
 	ui("_imgBG2").visible = false  # InventoryItemInfo.setVisibleBg(false)
 	_adjustWithSize(width, height)
+
+
+func _ready() -> void:
+	EventBus.addListenerToNode(self, CustomEvent.BLIND_BOX_EXCHANGE_INFO_UPDATE, _onBlindBoxExchangeInfoUpdate)
+
+
+## the exchange list came (again, after a reconnect): a piece's info reads it ({number}, the progress)
+func _onBlindBoxExchangeInfoUpdate(_v = null) -> void:
+	var config := ItemsManager.getInstance().getItemConfig(_itemId)
+	if config and config.getCategory() == ItemConstants.CATEGORY.BB_GUN_PIECE:
+		setItemInfo(config)
 
 
 func onTouchEndEvent(sender: Control) -> void:
@@ -83,6 +95,24 @@ func setItemInfo(config: ItemConfigData) -> void:
 	name.remove_meta(&"_defaultFontSize")
 	TextUtils.fitTextWidth(name, (ui("_imgBaseInfo") as Control).size.x * 0.85)
 	setDescription(InventoryUtils.getHtmlDescription(config))
+	if config.getCategory() == ItemConstants.CATEGORY.BB_GUN_PIECE:
+		_addProcessBar()
+		_progressBar.setItemID(config.getId())
+		ui("_imgBG2").visible = true  # setVisibleBg(true)
+	elif _progressBar:
+		_progressBar.visible = false
+		ui("_imgBG2").visible = false
+
+
+## InventoryItemInfo._addProcessBar: at (imgBaseInfo.width * 0.5, imgBaseInfo.height * 0.125) (Cocos, y up)
+func _addProcessBar() -> void:
+	if _progressBar == null or not is_instance_valid(_progressBar):
+		var base: Control = ui("_imgBaseInfo")
+		_progressBar = InventoryItemsProgress.create()
+		base.add_child(_progressBar)
+		_progressBar.position = Vector2(base.size.x * 0.5, base.size.y * (1.0 - 0.125))
+	else:
+		_progressBar.visible = true
 
 
 func setDescription(description: String) -> void:

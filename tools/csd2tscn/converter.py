@@ -12,6 +12,23 @@ from properties import (
 )
 from animation import build_animation_section
 
+# Cocos outline size -> Godot LabelSettings.outline_size (scripts/common/utility.gd OUTLINE_FACTOR)
+OUTLINE_FACTOR = 3
+# the outline size Cocos Studio leaves out of a layout (the loaders' default)
+COCOS_DEFAULT_OUTLINE_SIZE = 1
+
+
+def _has_bg_color_type(node) -> bool:
+    """ccui.Layout setBackGroundColorType(ComboBoxIndex): 0 = BG_COLOR_NONE (timelineParser-2.x getParam(json, 0)).
+    The old JSON / .csd omit a 0; StudioX writes it ("ComboBoxIndex": 0 with BackColorAlpha 102 = no fill)."""
+    v = node.properties.get("ComboBoxIndex")
+    if v is None:
+        return False
+    try:
+        return int(v) != 0
+    except (TypeError, ValueError):
+        return True
+
 
 class SubResourceRegistry:
     """Track sub-resources (LabelSettings, StyleBoxFlat, AtlasTexture, etc.)."""
@@ -96,6 +113,17 @@ class SubResourceRegistry:
         if margin_bottom > 0:
             props["texture_margin_bottom"] = f"{margin_bottom}.0"
         self._resources.append((sid, "StyleBoxTexture", props))
+        return sid
+
+    def add_canvas_item_material(self, blend_mode: int) -> str:
+        """one CanvasItemMaterial per blend mode per scene (shared by the sprites with that Cocos BlendFunc)"""
+        key = f"blend_{blend_mode}"
+        if key in self._atlas_cache:
+            return self._atlas_cache[key]
+        sid = f"CanvasItemMaterial_{self._next_id}"
+        self._next_id += 1
+        self._resources.append((sid, "CanvasItemMaterial", {"blend_mode": str(blend_mode)}))
+        self._atlas_cache[key] = sid
         return sid
 
     def get_all(self) -> list[tuple[str, str, dict]]:
@@ -260,10 +288,10 @@ class TSCNConverter:
         node_name = _sanitize_name(node.name)
         skew_ctx = self._skew_ctx
         skew_shift = skew_ctx.shift(node) if skew_ctx is not None else (0.0, 0.0)
-        # Flipped Scale9 image with children: a NinePatchRect cannot flip its texture and a negative scale would mirror
-        # the children (Cocos flips only the renderer) -> the node stays an unflipped, textureless NinePatchRect holding
-        # the children; a first child <name>_flip draws the texture over the full rect, flipped around the centre
-        split_flip = godot_type == "NinePatchRect" and (node.flip_x or node.flip_y) and bool(node.children)
+        # A widget's FlipX / FlipY (ccui.Widget.setFlippedX) is a negative scale around the anchor point: the rect and
+        # the children mirror too, which the negative Godot scale below does. Only a cc.Sprite flips its texture alone
+        # (Sprite2D flip_h / flip_v), and a Sprite is never a NinePatchRect: no split node any more.
+        split_flip = False
 
         lines = []
 
@@ -341,6 +369,12 @@ class TSCNConverter:
             a = a * node.opacity // 255
             lines.append(f"modulate = {color_to_godot(r, g, b, a)}")
 
+        # Common: Cocos BlendFunc (cc.Sprite.setBlendFunc) -> CanvasItemMaterial blend_mode, per node like Cocos (a
+        # Godot material is not inherited by the children unless they use_parent_material)
+        blend = self._blend_mode(node)
+        if blend is not None:
+            lines.append(f'material = SubResource("{self.sub_res.add_canvas_item_material(blend)}")')
+
         # Common: input. Cocos widgets only take touches when TouchEnable is on (buttons, touchable panels,
         # lists...); everything else lets touches through (RootPopup closes on a tap that reaches it).
         # Godot Controls default to STOP, so map explicitly: on -> STOP, off -> IGNORE.
@@ -359,14 +393,11 @@ class TSCNConverter:
             lines.extend(self._user_data_meta(node, user_data, is_root))
 
         # Common: scale + flip
-        # Cocos FlipX / FlipY flip the texture inside the node's rect (Sprite / ImageView renderer), never the
-        # children. A negative Godot scale mirrors the children too and mirrors the rect around the pivot (= anchor
-        # point). Texture nodes use flip_h / flip_v where that differs: the node has children or its anchor is off
-        # the rect's centre on a flipped axis. Other flips keep the negative scale (same look; scripts read it).
+        # ccui.Widget.setFlippedX / Y = setScaleX / Y(-scale) around the anchor point: the rect mirrors around the
+        # anchor and the children mirror too, as a negative Godot scale around the pivot (= anchor point) does. Only a
+        # cc.Sprite (Sprite2D) flips its texture alone, its children and rect unchanged: flip_h / flip_v.
         scale_x, scale_y = node.scale
-        ax_, ay_ = node.anchor
-        tex_flip = godot_type in ("TextureRect", "TextureButton", "Sprite2D") and (node.flip_x or node.flip_y) and (
-            bool(node.children) or (node.flip_x and abs(ax_ - 0.5) > 1e-3) or (node.flip_y and abs(ay_ - 0.5) > 1e-3))
+        tex_flip = godot_type == "Sprite2D" and (node.flip_x or node.flip_y)
         if tex_flip:
             if node.flip_x:
                 lines.append("flip_h = true")
@@ -478,6 +509,25 @@ class TSCNConverter:
         self._skew_ctx = prev_ctx
         self._parent_type = prev
         self._parent_shift = prev_shift
+
+    def _blend_mode(self, node: CSDNode) -> int | None:
+        """Cocos BlendFunc of a Sprite -> Godot CanvasItemMaterial.BlendMode, None = the default blend.
+        Only cc.Sprite reads it (ccs-parser CCSpriteParser.parseBlendFunc, timelineParser-2.x initSprite); particles
+        set their own blend by code (CCParticleSystem). Missing Src / Dst keep cc.BlendFunc.ALPHA_PREMULTIPLIED (1, 771).
+        The generated _ccs classes always call setBlendFunc; ccs.load (scenes/content) skips a func whose src is 1.
+        Cocos textures are premultiplied, Godot's are not: (1, 771) and (770, 771) both draw as Godot's MIX; any
+        dst ONE (770/1 or 1/1) is an additive glow (BLEND_MODE_ADD); dst-colour multiply (774/0, 0/768) is MUL."""
+        bf = node.properties.get("BlendFunc")
+        if node.ctype != "SpriteObjectData" or not isinstance(bf, dict):
+            return None
+        src, dst = _int_or(bf.get("Src"), 1), _int_or(bf.get("Dst"), 771)
+        if not self.ccs_codegen and src == 1:
+            return None
+        if dst == 1:
+            return 1  # BLEND_MODE_ADD
+        if (src, dst) in ((774, 0), (0, 768)):
+            return 3  # BLEND_MODE_MUL
+        return None
 
     def _apply_reset_size(self, node: CSDNode, user_data: str) -> None:
         """ccs-parser CCUIImageViewParser.parseCustomAttribute: UserData "ResetSize" (case-sensitive; "resetSize" is no
@@ -682,10 +732,17 @@ class TSCNConverter:
                 lines.append(f'texture = {ref}')
                 has_texture = True
 
-        margins = clamp_nine_patch_margins(scale9_margins(node, self._tex_size(node)), node.size[0], node.size[1])
+        insets = scale9_margins(node, self._tex_size(node))
+        margins = clamp_nine_patch_margins(insets, node.size[0], node.size[1])
         for k, v in margins.items():
             if v > 0:
                 lines.append(f"{k} = {v}")
+        # caps larger than the node: no slicing at this size, the frame's insets kept for a later resize
+        # (BaseNode.fixClampedNinePatch slices with them once the node is big enough: PopupMenu grows per button)
+        if margins != insets:
+            lines.append("metadata/scale9_insets = Vector4i(%d, %d, %d, %d)" % (
+                insets["patch_margin_left"], insets["patch_margin_top"],
+                insets["patch_margin_right"], insets["patch_margin_bottom"]))
 
         # NinePatchRect without texture renders as solid black — make it transparent
         if not has_texture:
@@ -784,7 +841,10 @@ class TSCNConverter:
         outline_enabled = props.get("OutlineEnabled", "False") == "True"
         # Cocos OutlineSize renders visibly thicker than Godot's outline_size.
         # Scale up to match the original Cocos look.
-        outline_size = int(props.get("OutlineSize", 0)) * 3 if outline_enabled else 0
+        # Cocos Studio omits OutlineSize when it is the default 1: the loaders read a missing one as 1
+        # (timelineParser getParam(json["OutlineSize"], 1), ccs-parser `json["OutlineSize"] || 1`)
+        outline_size = int(float(props.get("OutlineSize", COCOS_DEFAULT_OUTLINE_SIZE))) * OUTLINE_FACTOR \
+            if outline_enabled else 0
         outline_color_data = props.get("OutlineColor")
         outline_color = ""
         if outline_enabled and outline_color_data and isinstance(outline_color_data, dict):
@@ -806,9 +866,14 @@ class TSCNConverter:
         shadow_enabled = props.get("ShadowEnabled", "False") == "True"
         # Cocos is Y-up (negative Y = below); Godot is Y-down (positive Y = below).
         # Flip Y so shadow stays on the same visual side.
+        # (the layouts always carry both offsets; ccs-parser CCUITextParser reads `ShadowOffsetY || -2`, so an explicit
+        # 0 is -2 in the generated _ccs classes, e.g. event36 _txtNote1)
+        shadow_y = float(props.get("ShadowOffsetY", 0))
+        if self.ccs_codegen and shadow_y == 0:
+            shadow_y = -2.0
         shadow_offset = (
             float(props.get("ShadowOffsetX", 0)),
-            -float(props.get("ShadowOffsetY", 0)),
+            -shadow_y,
         )
         shadow_color_data = props.get("ShadowColor")
         shadow_color = ""
@@ -988,7 +1053,7 @@ class TSCNConverter:
             lines.append("vertical_scroll_mode = 3")
 
     def _panel_has_background(self, node: CSDNode) -> bool:
-        has_combo = node.properties.get("ComboBoxIndex") is not None
+        has_combo = _has_bg_color_type(node)
         bg_alpha = int(node.properties.get("BackColorAlpha", 255 if has_combo else 0))
         if bg_alpha > 0 and has_combo:
             return True
@@ -1005,7 +1070,7 @@ class TSCNConverter:
 
         # Background color via StyleBox
         # Cocos defaults BackColorAlpha to 255 when omitted and ComboBoxIndex is set
-        has_combo = node.properties.get("ComboBoxIndex") is not None
+        has_combo = _has_bg_color_type(node)
         bg_alpha = int(node.properties.get("BackColorAlpha", 255 if has_combo else 0))
         single_color = node.properties.get("SingleColor")
         color_info = None
@@ -1108,6 +1173,13 @@ class TSCNConverter:
 def _is_layout(path: str) -> bool:
     """ProjectNode target: .csd source or published .json layout (ICA runtime uses the JSON)."""
     return path.lower().endswith((".csd", ".json"))
+
+
+def _int_or(value, default: int) -> int:
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        return default
 
 
 def _sanitize_name(name: str) -> str:

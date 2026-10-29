@@ -108,6 +108,25 @@ func run() -> int:
 	_check("all-in = my gold", data.listBetAmounts[2] == 500000.0)
 	await _shot("bc_2_betting")
 
+	# ── x2 exp item used: the countdown ring stays under the amount badge (JS: local z 10 inside _imgCountDownBgr)
+	var item: MiniGameItemSkill = scene.guiBCUser.itemSkill
+	item.setQuantity(100)
+	scene.guiBCUser.useX2ExpItem(1, SystemModule.getInstance().getTimeServer() / 1000.0 + 60)
+	await _wait(0.3)
+	var badge: Control = item.ui("_imgQuantityBgr")
+	var cdBgr: Control = item.ui("_imgCountDownBgr")
+	_check("x2 exp countdown ring shown", is_instance_valid(item._imgCountDown) and cdBgr.visible and item._imgCountDown.value > 90)
+	_check("x2 exp ring under the amount badge", item._imgCountDown.z_index == 0 and cdBgr.get_index() < badge.get_index()
+		and badge.z_index == cdBgr.z_index)
+	if _shots != "" and DisplayServer.get_name() != "headless":
+		await RenderingServer.frame_post_draw
+		var img := get_viewport().get_texture().get_image()
+		var k := Vector2(img.get_size()) / get_viewport().get_visible_rect().size
+		var c := Vector2i((item.get_global_transform_with_canvas().origin) * k)
+		var crop := img.get_region(Rect2i(c - Vector2i(60, 60), Vector2i(120, 120)))
+		crop.resize(360, 360, Image.INTERPOLATE_NEAREST)
+		crop.save_png(_shots.path_join("bc_2b_x2exp_ring.png"))
+
 	# ── my bet: 5000 on nai (gold bet response)
 	_send(PacketId.MINIGAME2_BET_GOLD, _packet(PacketId.MINIGAME2_BET_GOLD, func(b):
 		b.put_8(1); b.put_32(41); b.put_8(0); b.put_double(5000); b.put_double(495000)))

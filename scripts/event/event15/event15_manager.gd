@@ -204,7 +204,11 @@ func showPopupVoucherReward(voucher: GiftVoucherManager.Info, items: Array) -> v
 		if layer and layer.has_method("claim"):
 			layer.claim(voucher, items, Callable())
 		else:
-			RewardManager.showClaimItemLayer(items)
+			# GiftVoucherClaimLayer._onHideDone: the boxes held during the voucher reward open now
+			RewardManager.showClaimItemLayer(items, func():
+				var bb := BlindBoxManager.getInstance()
+				bb.setPendingOpenBlindBox(false)
+				bb.checkAndQuickOpenBlindBox())
 	if parent.has_node("Event15RewardLayer") or isAnimating:
 		addFuncToQueue(func_)
 	else:
@@ -371,9 +375,7 @@ class Network extends RootNetworkHandler:
 		(Engine.get_main_loop() as SceneTree).create_timer(0.5).timeout.connect(func():
 			Event15Manager.getInstance().showPopupVoucherReward(voucher, gifts))
 		GiftVoucherManager.getInstance().getNetwork().sendInfoRequest()
-		var bb = ItemsManager.getInstance()
-		if bb.has_method("setPendingOpenBlindBox"):
-			bb.setPendingOpenBlindBox(true)
+		BlindBoxManager.getInstance().setPendingOpenBlindBox(true)
 
 
 # ──────────────────────── Event15NetworkProtocol (binary) ────────────────────────

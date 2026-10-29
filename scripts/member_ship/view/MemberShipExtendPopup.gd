@@ -176,6 +176,7 @@ func _updateCardAppearance(card: Control, icon: Control, cardId: int, defaultSca
 	Utility.reloadImageTexture(card, MemberShipUtils.getCardFile(cardId) if hasCard else "member_card_black.png")
 	if hasCard:  # (no member_icon_0: hidden below)
 		Utility.reloadImageTexture(icon, MemberShipUtils.getCardIconFile(cardId))
+	MemberShipUtils.alignCardIcon(icon, card, cardId)
 	MemberShipUtils.applyCardEffect(card, cardId)
 	MemberShipUtils.applyIconSpine(icon, cardId)
 	card.scale = Vector2.ONE * (defaultScale if hasCard else 1.5)

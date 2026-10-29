@@ -69,16 +69,21 @@ static func createDragon5(boardType: int) -> ShareBoard:
 	var root := ps.instantiate() as Control
 	b.add_child(root)
 	root.position = (b.size - root.size) * 0.5  # the ccs (design size, anchor 0.5) at the screen centre
-	for n in ["_imgPopup", "_title", "_textName", "_textReward", "_nodeShare", "_imgGlow"]:
+	for n in ["_imgPopup", "_title", "_textName", "_panelRewards", "_textReward", "_iconGold", "_nodeShare", "_imgGlow"]:
 		var c := root.find_child(n, true, false) as Control
 		if c:
 			b._roles[n] = c
 	b._board = b._roles.get("_imgPopup")
 	if b._board:
 		b._board.pivot_offset = b._board.size * 0.5
+	# _layoutForAvatar.setLocalZOrder(-1): the glow + avatar under the frame
+	var forAvatar := root.find_child("_layoutForAvatar", true, false) as CanvasItem
+	if forAvatar:
+		forAvatar.show_behind_parent = true
 	if b._roles.has("_nodeShare"):
 		b._roles["_nodeShare"].visible = false
 	b._lifeTime = 7.0
+	b._layout = {"rewardMaxChar": 18, "rewardMaxWidth": 500}  # setReward formatNumber(reward, 18), getTextRewardMaxWidth
 	return b
 
 
@@ -133,6 +138,8 @@ func _buildNode(n: Dictionary, parent: Control, parent_h: float) -> Control:
 	if n.get("role", "") != "":
 		_roles[n["role"]] = c
 		c.name = n["role"]
+	elif n.get("name", "") == "_imgRewardBoard":  # JackpotBoard / CrabJackpotBoard (_addEffect): the reward rich text's board
+		_roles["_imgRewardBoard"] = c
 	# the json children are in the Cocos arrival order with their local z (glow -3, avatar -1, title 2...); a child of
 	# negative z draws before its parent's own image in Cocos (the glow / avatar under the board frame)
 	CCZOrder.addChild(parent, c, int(n.get("z", 0)))
@@ -259,9 +266,11 @@ func rewardLabel() -> Label:
 ## setReward: formatNumber(reward, maxChar, true), font shrinks so the text + icon fits rewardMaxWidth
 func setReward(reward: float) -> void:
 	_reward = reward
+	if _roles.has("_imgRewardBoard"):
+		_setJackpotReward(reward)
 	var node: Control = _roles.get("_textReward")
-	if node is Label:  # a layout board: the reward label keeps its box (centred, next to its gold icon)
-		(node as Label).text = MeowUtils.formatNumber(reward, int(_layout.get("rewardMaxChar", 17)), true)
+	if node is Label:  # Dragon5Board: the ccs label, centred with its gold icon on _panelRewards
+		_setDragon5Reward(node as Label, MeowUtils.formatNumber(reward, int(_layout.get("rewardMaxChar", 17)), true))
 		return
 	var text := rewardLabel()
 	if text == null:
@@ -289,6 +298,64 @@ func setReward(reward: float) -> void:
 		icon.position = Vector2(textX + text.size.x * 0.5 + TextWithIcon.DEFAULT_DX + iconW * 0.5, 0) - icon.pivot_offset
 	if boardClass == "FestivalFishBoard":  # the background = text + icon width + 10, on the node (size 0: its centre)
 		_fitTextBackground(node, 10, text.size.x + dwidth)
+
+
+## JackpotBoard.setReward (CrabJackpotBoard too): _textReward is hidden, the reward is the CustomRichText _txtReward
+## (number font 45, the size of jp_reward_board_1, centred on it) that the layout capture left out
+func _setJackpotReward(reward: float) -> void:
+	var img: Control = _roles["_imgRewardBoard"]
+	var txt: CustomRichText = _roles.get("_txtReward")
+	if txt == null:
+		txt = CustomRichText.create("", img.size, Utility.getNumberFont(), 45)
+		txt.name = "_txtReward"
+		img.add_child(txt)
+		txt.position = (img.size - txt.size) * 0.5
+		_roles["_txtReward"] = txt
+	# TEXT_CONSTANT.RICH_TEXT.ITEM_FORMAT
+	txt.setString("<stroke = 2;#000000><color = #FFFF00>%s</color></stroke> <scale = 0.75><image = common_gold.png></image></scale>"
+		% MeowUtils.formatNumber(reward, 13, true))
+
+
+## Dragon5Board.setReward: the ccs _textReward has a custom size (193 px) that Godot clipped ("1,320,000,000" read
+## ",320,000,00"); a Cocos Text draws its whole string, so the label takes its text width, then
+## UIUtils.layoutCenterXLabelWithIcon(_panelRewards, _textReward, _iconGold, 2)
+func _setDragon5Reward(t: Label, rewardStr: String) -> void:
+	t.clip_text = false
+	t.text = rewardStr
+	var panel: Control = _roles.get("_panelRewards")
+	var icon: Control = _roles.get("_iconGold")
+	if panel == null or icon == null or t.get_parent() != panel or icon.get_parent() != panel:
+		return
+	# the board is laid out before it is added to the room: the ccs anchors are not resolved yet (position reads the
+	# bare offsets), so place both in the panel's own coordinates through anchor 0 + offsets
+	var tr := _panelRect(t, panel.size)
+	var ir := _panelRect(icon, panel.size)
+	var space := 2.0
+	var tSize := t.get_minimum_size()
+	var lbW := tSize.x * t.scale.x
+	var iconW := ir.size.x * icon.scale.x
+	var labelX := panel.size.x * 0.5 - 0.5 * (lbW + iconW + space) + lbW * 0.5
+	_setPanelRect(t, Rect2(Vector2(labelX, tr.get_center().y) - tSize * 0.5, tSize))
+	_setPanelRect(icon, Rect2(Vector2(labelX + lbW * 0.5 + space + iconW * 0.5 - ir.size.x * 0.5, ir.position.y), ir.size))
+
+
+## the rect of an anchored ccs child in its parent (anchors * parent size + offsets), valid out of the tree too
+static func _panelRect(c: Control, ps: Vector2) -> Rect2:
+	var r := Rect2(Vector2(c.anchor_left * ps.x + c.offset_left, c.anchor_top * ps.y + c.offset_top), Vector2.ZERO)
+	r.end = Vector2(c.anchor_right * ps.x + c.offset_right, c.anchor_bottom * ps.y + c.offset_bottom)
+	return r
+
+
+static func _setPanelRect(c: Control, r: Rect2) -> void:
+	c.anchor_left = 0
+	c.anchor_top = 0
+	c.anchor_right = 0
+	c.anchor_bottom = 0
+	c.offset_left = r.position.x
+	c.offset_top = r.position.y
+	c.offset_right = r.end.x
+	c.offset_bottom = r.end.y
+	c.pivot_offset = r.size * 0.5
 
 
 func setAvatar(url: String) -> void:
@@ -420,8 +487,9 @@ func setBonusPercent(percent: float, fishType: int = 0) -> void:
 	if final:
 		_bonusWidget.setPositionFinal(final.position)
 	_bonusWidget.setData(int(percent), buffId)
-	# the reward text is replaced by the counting one at the same place
-	var text: Control = _roles.get("_textReward")
+	# the reward text is replaced by the counting one at the same place (getTextRewardElement: Dragon5Board hides
+	# the whole _panelRewards, its gold icon too)
+	var text: Control = _roles.get("_panelRewards", _roles.get("_textReward"))
 	if text == null:
 		return
 	_nodeHighlightGold = BoardBonusWidget.HighlightGold.new()

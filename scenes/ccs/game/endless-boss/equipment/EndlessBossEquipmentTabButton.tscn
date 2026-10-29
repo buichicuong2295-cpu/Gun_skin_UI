@@ -12,7 +12,7 @@ bg_color = Color(1, 1, 1, 0)
 [sub_resource type="LabelSettings" id="LabelSettings_2"]
 font = ExtResource("2")
 font_size = 28
-outline_size = 1
+outline_size = 3
 outline_color = Color(0, 0, 0, 1)
 shadow_size = 1
 shadow_color = Color(0, 0, 0, 1)
@@ -67,8 +67,7 @@ pivot_offset = Vector2(135.0, 27.0)
 texture = ExtResource("494")
 patch_margin_left = 80
 patch_margin_right = 80
-patch_margin_top = 31
-patch_margin_bottom = 23
+metadata/scale9_insets = Vector4i(80, 40, 80, 30)
 mouse_filter = 2
 
 [node name="_imgIcon" type="TextureRect" parent="_layoutRoot"]

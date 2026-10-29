@@ -4,7 +4,7 @@
 ## bought one at a time (no +/-), blind boxes without description / typing (icon higher). Closes when this shop item
 ## is bought (GUILD_SHOP_BUY_SUCCESS).
 ## GuildManager.getItemLimitData returns a dict: it is turned into the medal shop's HotDeal here.
-## TODO(GĐ4): gun skin preview (the medal shop popup draws no spine gun skin yet: BaseGunSkin not ported).
+## A gun skin preview is the medal shop's spine, scale 0.8 and 20 px higher.
 class_name GuildShopBuyPopup
 extends MedalShopBuyPopup
 
@@ -139,6 +139,9 @@ func onBtnBuyClicked() -> void:
 func setIcon(itemId: int) -> void:
 	super(itemId)
 	_syncBlindBoxPresentation(itemId)
+	if ItemsManager.getInstance().checkItemCategory(itemId, ItemConstants.CATEGORY.GUN_SKIN) and is_instance_valid(_gunSkin):
+		_gunSkin.scale = Vector2(0.8, 0.8)
+		_gunSkin.position.y -= 20
 
 
 func _syncBlindBoxPresentation(itemId: int) -> void:

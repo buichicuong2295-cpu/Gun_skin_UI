@@ -3,7 +3,7 @@
 ## benefits (VipBenefitIcon, tap = VipBenefitInfo tip), the instant + daily gifts for the selected gift type
 ## (prev / next = VIP_SELECT_GIFT_TYPE), the total, the coupons (sale off / bonus, expiry, hint), the time left or
 ## the pack's days. VipManager.showPopup(type) opens it; activeTab(type).
-## The pay buttons (VipNodePay at _nodePayPos: a VipButtonPay per gold shop channel, coupon sale off / bonus); the
+## The pay buttons (VipNodePay at _nodePayPos: a VipButtonPay per VIP shop channel, coupon sale off / bonus); the
 ## shown channel's pack (_pack, from _syncNodePay and OfferNodePay.EVENT_UPDATE_PACK) gives the coupon bonus state and
 ## the event tokens of the payment (setBonusTokens: Event15Utils.getListTokenEvent(price, channel) in
 ## _layoutItemFromShop, x the channel's token rate except gold / gems / membership / the gift bundles; a tap on a token
@@ -119,13 +119,24 @@ func _initSelectGiftTip() -> void:
 	var btnNext := _ctl("_btnNext")
 	_tipSelectGift = GuiCallOut.create(Localization.text("txt_e04_choose_gift_paris"), GuiCallOut.TYPE_TOP_RIGHT)
 	_tipSelectGift.setFontSize(20)
+	_tipSelectGift.setFrameOpacity(255)
 	_tipSelectGift.visible = false
 	btnNext.get_parent().add_child(_tipSelectGift)
-	_tipSelectGift.setPos(btnNext.position + btnNext.size * 0.5 + Vector2(-5, 0))
+	_placeSelectGiftTip()
 	_isIdle = true
 	get_tree_timer(1.0, func():
 		if _isIdle and is_instance_valid(_tipSelectGift):
+			_placeSelectGiftTip()
 			_tipSelectGift.show_callout(3.5))
+	if GC.MARKET == LangsConfig.CONFIG[LangsConfig.TH]:
+		_tipSelectGift.setFontSize(15)
+
+
+## setPosition(pos.x - 5, pos.y) at the next arrow's anchor point (JS setPosition, not setPos: TYPE_TOP_RIGHT kept);
+## again once the popup is laid out (the arrow is anchored at 89 % of its row: off the tree it sat at x 0)
+func _placeSelectGiftTip() -> void:
+	var btnNext := _ctl("_btnNext")
+	_tipSelectGift.position = btnNext.position + UIUtils.pivotOf(btnNext) + Vector2(-5, 0)
 
 
 ## a timer once the popup is in the tree
@@ -543,7 +554,14 @@ func setBonusTokens(price: float) -> void:
 		Event15Utils.attachBundleOverlayIcon(item, token)
 		item.setAmount(floorf(amount))
 		item.setAlignVerticalCenter()
-		item.getTxtAmount().position.y -= 12  # Cocos y += 12
+		# Cocos _txtAmount.y += 12: the amount is kept centred on a point (Utility.setCenter, re-applied on every
+		# resize), so move that point; a plain position change was undone at once (the amounts sat at the bar's bottom)
+		var txt := item.getTxtAmount()
+		if txt.has_meta(&"_center"):
+			txt.set_meta(&"_center", (txt.get_meta(&"_center") as Vector2) - Vector2(0, 12))
+			Utility._recenter(txt)
+		else:
+			txt.position.y -= 12
 		_tokens.append(item)
 		layout.add_child(item)
 		item.setItemTouchCallback(true, _onTokenTouched)

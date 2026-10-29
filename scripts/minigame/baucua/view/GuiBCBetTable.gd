@@ -33,14 +33,16 @@ static func _reloadLimited(img: Control, frame: String, maxWidth: float) -> void
 		img.scale = Vector2.ONE * (maxWidth / img.size.x)
 
 
+## Cocos local z orders as sibling orders (CCZOrder), not z_index: z_index adds up from BCScene.Z_HIGHLIGHT and sorts
+## over the whole screen, so the dark layer (6 + 4) covered the result animals of guiBCResultEffect (7 + 3)
 func resetZOrders() -> void:
-	(ui("imageTable") as Control).z_index = Z_TABLE
+	CCZOrder.setLocalZOrder(ui("imageTable"), Z_TABLE)
 	for c in listCards:
-		c.z_index = Z_CARDS
-	(ui("imageDatDe") as Control).z_index = Z_TEXT_EFFECT
-	(ui("imageKhuiNha") as Control).z_index = Z_TEXT_EFFECT
+		CCZOrder.setLocalZOrder(c, Z_CARDS)
+	CCZOrder.setLocalZOrder(ui("imageDatDe"), Z_TEXT_EFFECT)
+	CCZOrder.setLocalZOrder(ui("imageKhuiNha"), Z_TEXT_EFFECT)
 	if highLightLayer:
-		highLightLayer.z_index = Z_HIGHLIGHT_LAYER
+		CCZOrder.setLocalZOrder(highLightLayer, Z_HIGHLIGHT_LAYER)
 
 
 func addBetButtons() -> void:
@@ -85,7 +87,7 @@ func addHighLightLayer() -> void:
 	highLightLayer.size = win
 	highLightLayer.global_position = Vector2.ZERO
 	highLightLayer.visible = false
-	highLightLayer.z_index = Z_HIGHLIGHT_LAYER
+	CCZOrder.setLocalZOrder(highLightLayer, Z_HIGHLIGHT_LAYER)
 
 
 ## card origins in Cocos world space
@@ -110,7 +112,7 @@ func showHighlightResults(listResults: Array) -> void:
 	highLightLayer.create_tween().tween_property(highLightLayer, "modulate:a", 1.0, 0.5)  # fadeTo 150 of a 150-alpha layer
 	for r in listResults:
 		if r >= 0 and r < listCards.size():
-			listCards[r].z_index = Z_HIGHLIGHT_LAYER + 1
+			CCZOrder.setLocalZOrder(listCards[r], Z_HIGHLIGHT_LAYER + 1)
 
 
 func hideHighlightResults() -> void:
@@ -119,7 +121,7 @@ func hideHighlightResults() -> void:
 		t.tween_property(highLightLayer, "modulate:a", 0.0, 0.5)
 		t.tween_callback(func(): highLightLayer.visible = false)
 	for c in listCards:
-		c.z_index = Z_CARDS
+		CCZOrder.setLocalZOrder(c, Z_CARDS)
 
 
 ## the text slides in from the left (anchor x = 1), squashes, waits, slides out to x = 1028, fading

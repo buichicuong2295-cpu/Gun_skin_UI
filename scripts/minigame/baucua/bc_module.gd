@@ -1,8 +1,8 @@
 ## BCModule — ported from src/game/mini-game/menu/baucua/BCModule.js (+ cmd/BCRequests.js, cmd/BCResponses.js)
 ## Bầu Cua / "Máy Gắp Thú" (MINIGAME2, gem or gold mode): network, game flow and the chain of animation callbacks
 ## (shake -> đặt đế -> bet time -> khui nhà -> open box -> results -> pay out). BCScene is the screen (SCREEN_ID.BAUCUA).
-## TODO(GĐ3): OfferData MG02 offers, ShopModule (showShop), MedalShop
-## TODO(GĐ4): InviteFriendToBoardModule (called to a freemode room), notification layer (join / leave / gift toasts)
+## TODO(GĐ3): ShopModule (showShop), MedalShop
+## TODO(GĐ4): InviteFriendToBoardModule (called to a freemode room)
 class_name BCModule
 extends RootNetworkHandler
 
@@ -117,7 +117,8 @@ func sendMG2ReadyRequest() -> void:
 
 
 func sendMG2EnterRequest(mode: int) -> void:
-	# TODO(GĐ3): OfferData.removeOffersByType(MG02_GOLD / MG02_GEM)
+	OfferData.getInstance().removeOffersByType(OfferConstant.TYPE.MG02_GOLD)
+	OfferData.getInstance().removeOffersByType(OfferConstant.TYPE.MG02_GEM)
 	data.reset()
 	data.mode = mode
 	var T: Dictionary = ProtoEnum.minigame02.Minigame02Type
@@ -328,7 +329,8 @@ func onMG2GiftResponse(cmd) -> void:
 				updatePlayerDiamonds(cmd.fromUserId, cmd.fromNumDiamonds)
 				var player := data.getPlayer(cmd.fromUserId)
 				if player:
-					# TODO(GĐ4): notification layer notifyFriendSendMeGift(name, avatar, giftName, amount)
+					NotificationLayer.getInstance().notifyFriendSendMeGift(player.getDisplayName(), player.getAvatar(),
+						BCUtils.getGiftNameByMode(data.getMode()), cmd.amount)
 					if layer:
 						layer.doActionUserTakeGift(cmd.fromUserId)
 			else:
@@ -337,7 +339,8 @@ func onMG2GiftResponse(cmd) -> void:
 				var fromPlayer := data.getPlayer(cmd.fromUserId)
 				var toPlayer := data.getPlayer(cmd.toUserId)
 				if fromPlayer and toPlayer:
-					# TODO(GĐ4): notification layer notifyFriendSendFriendGift
+					NotificationLayer.getInstance().notifyFriendSendFriendGift(fromPlayer.getAvatar(), fromPlayer.getDisplayName(),
+						toPlayer.getDisplayName(), BCUtils.getGiftNameByMode(data.getMode()), cmd.amount)
 					if layer:
 						layer.doActionPlayerSendGift(cmd.fromUserId, cmd.toUserId)
 		-1:
@@ -392,7 +395,9 @@ func resetZOderPlayers() -> void:
 
 
 func showShop() -> void:
-	PopupManager.showPopupUnavailable()  # TODO(GĐ3): ShopModule.cmdSendShopInfo(SHOP_DIAMOND / SHOP_GOLD)
+	# cmdSendShopInfo(mode GEM ? SHOP_DIAMOND : SHOP_GOLD) + SHOP_SHOW_SHOP
+	ShopModule.getInstance().openShop(ShopConstant.SHOP_TYPE.SHOP_DIAMOND if data.getMode() == BC_MODE.GEM
+		else ShopConstant.SHOP_TYPE.SHOP_GOLD)
 
 
 func hideInteractMenu() -> void:
@@ -572,7 +577,7 @@ func onPlayerJoinRoom(playerData: DataBCPlayer) -> void:
 	if _scene():
 		_scene().updateListPlayers(data.listPlayers)
 	playerSayHi(playerData.userId)
-	# TODO(GĐ4): notification layer notifyJoinRoom(name, avatar)
+	NotificationLayer.getInstance().notifyJoinRoom(playerData.getDisplayName(), playerData.getAvatar())
 
 
 func leaveRoom(nextScreen: int = ScreenMgr.SCREEN_ID.LOBBY) -> void:
@@ -583,7 +588,9 @@ func onPlayerLeaveRoom(playerId: int) -> void:
 	var layer := _scene()
 	if not data or not layer:
 		return
-	# TODO(GĐ4): notification layer notifyLeaveRoom(name, avatar)
+	var player := data.getPlayer(playerId)
+	if player:
+		NotificationLayer.getInstance().notifyLeaveRoom(player.getDisplayName(), player.getAvatar())
 	data.onPlayerLeaveRoom(playerId)
 	layer.updateListPlayers(data.listPlayers)
 	var menu = layer.getInteractMenu()

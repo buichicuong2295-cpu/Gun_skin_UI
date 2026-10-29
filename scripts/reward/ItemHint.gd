@@ -4,7 +4,8 @@
 ## Gift bundle markers (Event15Utils.getGiftBundleHint) / showGifts: a title + a grid of item cells; a tap on a cell
 ## opens its own nested hint (BundleNestedHintDelegate: an ItemHintDelegate whose hint parent is this bubble).
 ## Wings items: a wings preview (Wings.create, super mode skins cycling) above the description.
-## TODO: gun skin preview (BaseGunSkin), endless boss gear text, blind box piece info (InventoryItemInfo),
+## Gun skins: the spine preview (GunSkin.createForShop, 110 px wide, showOff) cycling its super modes every 2 s.
+## TODO: endless boss gear text, blind box piece info (InventoryItemInfo),
 ## item attribute descriptions (ItemConfigData.getAttributesDescription not ported: falls back to the description).
 ## Not needed here: the wing.png sheet load / unload (_loadWingSheet: Cocos sprite frame cache; ResMgr loads frames).
 class_name ItemHint
@@ -255,7 +256,12 @@ func show_hint(itemID: int, autoHideTime: float = -1) -> void:
 	_clearGiftBundleGrid()
 	if itemID:
 		setInfo(itemID)
-		if _isWings(itemID):
+		if _isGunSkin(itemID):
+			_setupGunSkinPreview(itemID)
+			refreshPosition()
+			if autoHideTime > 0:
+				autoHideTime += 3
+		elif _isWings(itemID):
 			_setupWingsPreview(itemID)
 			refreshPosition()
 			if autoHideTime > 0:
@@ -407,6 +413,56 @@ func getNestedHint() -> ItemHint:
 
 func getGiftBundleCells() -> Array:
 	return _giftBundleCells
+
+
+# ──────────────────────── Gun skin preview ────────────────────────
+
+func _isGunSkin(itemID: int) -> bool:
+	return ItemsManager.getInstance().checkItemCategory(itemID, ItemConstants.CATEGORY.GUN_SKIN)
+
+
+## BaseGunSkin.create + setUpForShop, scaled to 110 px wide, 20 px under the preview's centre, showOff
+func _setupGunSkinPreview(itemID: int) -> void:
+	_clearSkinPreview()
+	var gunSkin := GunSkin.createForShop(itemID)
+	if gunSkin == null:
+		return
+	var container := _createPreviewContainer(PREVIEW_HEIGHT, "gunPreview")
+	var w := gunSkin.getWidth()
+	var s := 110.0 / (w if w > 0 else 120.0)
+	gunSkin.scale = Vector2(s, s)
+	gunSkin.position = Vector2(container.size.x * 0.5, container.size.y * 0.5 + 20)
+	container.add_child(gunSkin)
+	gunSkin.showOff()
+	_scheduleGunSkinSuperModeCycle(gunSkin, itemID, container)
+	_previewContainer = container
+	_preview = gunSkin
+
+
+## every 2 s the previous mode of previewModes (from the last); a reloadAtlas skin fades out 0.2 s, is rebuilt and
+## fades in 0.3 s, the others swap their skin
+func _scheduleGunSkinSuperModeCycle(gunSkin: GunSkin, itemID: int, container: Control) -> void:
+	var modes: Array = gunSkin._cfg.get("previewModes", [])
+	if modes.size() <= 1:
+		return
+	var isReloadAtlas: bool = gunSkin._cfg.get("reloadAtlas", false)
+	var idx := [modes.size()]
+	var t := container.create_tween().set_loops()
+	t.tween_interval(2.0)
+	t.tween_callback(func():
+		idx[0] = (idx[0] - 1 + modes.size()) % modes.size()
+		var mode := int(modes[idx[0]])
+		if not is_instance_valid(gunSkin):
+			return
+		if isReloadAtlas:
+			var f := gunSkin.create_tween()
+			f.tween_property(gunSkin, "modulate:a", 0.0, 0.2)
+			f.tween_callback(func():
+				gunSkin.setSuperModeId(mode, 0)
+				gunSkin.showOff())
+			f.tween_property(gunSkin, "modulate:a", 1.0, 0.3)
+		else:
+			gunSkin.setSuperModeId(mode, 0))
 
 
 # ──────────────────────── Wings preview ────────────────────────

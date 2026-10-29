@@ -37,6 +37,7 @@ func _onHide() -> void:
 	if streakPopup and streakPopup.hasUi("_imgInventory"):
 		fallback = streakPopup.ui("_imgInventory")
 	var lobby := _lobbyLayer()
+	var fxParent := _collectParent()
 	var delay := 0.0
 	for i in _rewardWidgets.size():
 		var w: RewardItemWidget = _rewardWidgets[i]
@@ -46,12 +47,28 @@ func _onHide() -> void:
 		if desNode == null:
 			desNode = fallback
 		delay = i * 0.2
-		GameUtils.collectItem(w.getItemId(), w.getAmount(), GameUtils.getWorldPosition(w), desNode, null, delay)
+		GameUtils.collectItem(w.getItemId(), w.getAmount(), GameUtils.getWorldPosition(w), desNode, fxParent, delay)
 		# ActionUtils.scaleFadeOut(item, 0.1, delay)
 		var t := w.create_tween()
 		t.tween_interval(delay)
 		t.tween_property(w, "scale", Vector2.ZERO, 0.1)
 		t.parallel().tween_property(w, "modulate:a", 0.0, 0.1)
+
+
+## the running scene draws the icons last; here the screen is under the popups (z_index POPUP_ZORDER): a full-screen
+## holder above them (the icons flew under the streak popup), freed once the icons and the "+N" are done
+func _collectParent() -> Node:
+	var screen := PopupManager.getParentForPopup()
+	if not is_instance_valid(screen):
+		return null
+	var holder := Control.new()
+	holder.name = "StreakCollectFx"
+	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	holder.z_index = PopupManager.POPUP_ZORDER + 1
+	holder.size = GameUtils.getWinSize(screen)
+	screen.add_child(holder)
+	get_tree().create_timer(_rewardWidgets.size() * 0.2 + 4.0).timeout.connect(holder.queue_free)
+	return holder
 
 
 static func _lobbyLayer() -> LobbyLayer:

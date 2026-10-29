@@ -252,7 +252,7 @@ func _onMedalInput(e: InputEvent) -> void:
 			scale = Vector2.ONE * (_scaleFactor - 0.05)
 		else:
 			scale = Vector2.ONE * _scaleFactor
-			if _touchFunc.is_valid():
+			if _touchFunc.is_valid() and not ScrollList.dragCancels(self):  # a list it is in was dragged: no tap
 				_touchFunc.call()
 
 

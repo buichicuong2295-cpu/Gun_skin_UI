@@ -120,6 +120,12 @@ func run() -> int:
 		if (d as Control).visible:
 			shown += 1
 	_check("my ticket on 3 dishes", shown == 3)
+	# the same ticket again in another order (setValue shuffles): every dish keeps its number
+	var bobLabels := bob._listNumber.map(func(l): return (l as Label).text)
+	bob.fastShowAllNumber([14, 2, 9])
+	_check("same ticket reshuffled: dishes unchanged", bob._listNumber.map(func(l): return (l as Label).text) == bobLabels)
+	_check("isSameTicketNumbers", BingoUtils.isSameTicketNumbers([2, 9, 14], [14, 2, 9])
+		and not BingoUtils.isSameTicketNumbers([2, 9, 14], [2, 9, 15]) and not BingoUtils.isSameTicketNumbers([2, 9], [2, 9, 14]))
 	_check("pot = 2 x 95 %", await _waitFor(func(): return (scene.ui("_labelGoldWin") as Label).text == "95,000", 1.5))
 	await _shot("bingo_3_tickets")
 
@@ -132,6 +138,9 @@ func run() -> int:
 		b.put_32(77); b.put_8(0); _ticket(b, [2, 9, 14]); b.put_double(0); b.put_32(9); b.put_double(0); b.put_double(10000)
 		b.put_32(0))
 	_check("calling numbers", await _waitFor(func(): return scene._listNumber.size() >= 2, 4.0))
+	# resumed after the last number while I bet: rewound to the last number (1 + 4 x 2 s)
+	var mgr := BingoManager.getInstance()
+	_check("resume clamped to the last number", mgr._clampResumeTimeIfBetting(100.0, 5) == 9.0 and mgr._clampResumeTimeIfBetting(5.0, 5) == 5.0)
 	await _wait(1.0)
 	await _shot("bingo_4_calling")
 	_check("all 5 called", await _waitFor(func(): return scene._listNumber.size() == 5, 12.0))

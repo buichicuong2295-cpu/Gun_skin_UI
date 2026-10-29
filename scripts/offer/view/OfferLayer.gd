@@ -8,8 +8,10 @@
 ## class, OfferLayerPaymentChannel (the first pay offer) extends this one.
 ## The running magic wand (OfferCouponIcon on _nodeCoupon) adds its percent to the gold / gems (setOfferBuff); once
 ## shown, the wands fly from it to those amounts (first time a session) which count up green (_checkCouponAnim).
-## TODO(GĐ3): the token row of the pack (setTokenBonus: gold / gem of the pack, Event15 tokens, gold <-> gem
-## exchange), the channel rate nerf arrows, gun skin main items, the item tooltip panel (_imgItemHint).
+## The token row (setTokenBonus, _imgTokenBanner): the gold / gems of the normal pack at the price (an arrow switches
+## gold <-> gems: the pay node's shop type) and the event tokens of the price (Event15Utils), by the channel's token rate.
+## A channel rate under 1 drops a red arrow down the bonus stamp (back to >= 1: a green one up). A gun skin main item is
+## its spine (showOff: idle, two shots, again) with its amount; a tap shows the item tooltip (_imgItemHint, 2 s).
 class_name OfferLayer
 extends PopupBehavior
 
@@ -52,6 +54,13 @@ var _trackingFromFlow = null
 var _couponIcon: OfferCouponIcon = null
 var _popupIsShown := false
 var _updateTextValueAnimated := false
+var _tokens: Array = []  # ItemCell[] in _imgTokenBanner
+var _changeRewardPopup = null  # Event33Views.ChangeRewardPopup, made on the first arrow tap
+var _exchangeOptions: Array = []  # Event33Data.RewardOption[]
+var _exchangeSelectedId := 0
+var _isNerf := false
+var _tooltipItemId := -1  # _imgItemHint.getTag()
+var _tooltipSeq := 0  # stopAllActions: the last show's 2 s hide only
 
 
 ## OfferLayer.create(theme): the premium themes get OfferPremiumLayer, unknown ones the 001 look
@@ -242,6 +251,7 @@ func setHint(hint: String) -> void:
 
 func setPrice(price: float) -> void:
 	_price = price
+	setTokenBonus()
 	(ui("_txtBuy") as Label).text = MeowUtils.formatNumber(price, 13, true) + " " + Offer.getCurrencyCode() if price > 0 \
 		else Localization.text("shop_title_pay_now")
 	_nodePay.setPrice(price)
@@ -259,6 +269,7 @@ func updatePack(d) -> void:
 
 func setPaymentPack(pack: PaymentPackageInfo, checkCoupon: bool = true) -> void:
 	_pack = pack
+	setTokenBonus()
 	setOfferBuff(pack)
 	if _popupIsShown and checkCoupon:
 		_checkCouponAnimations()
@@ -294,6 +305,46 @@ func setOfferBuff(pack: PaymentPackageInfo) -> void:
 		var ms := txt.get_minimum_size()
 		txt.size = ms
 		txt.position = Vector2(w.size.x - 10 - ms.x, w.size.y - 20 - ms.y * 0.5)
+	if channelRate < 1:  # anim arrow
+		if not _isNerf:
+			playAnimBonusPercentDown()
+	elif _isNerf:
+		playAnimBonusPercentUp()
+
+
+## the green arrow (icon_rank_up_1, scale 1.4) from the stamp's bottom left: up 0.8 of its height, fading out
+func playAnimBonusPercentUp() -> void:
+	_isNerf = false
+	_playAnimBonusArrow("icon_rank_up_1.png", 0.0, 1.0)
+
+
+## the red arrow (icon_rank_down_1) from the stamp's top left: down 0.8 of its height, fading out
+func playAnimBonusPercentDown() -> void:
+	_isNerf = true
+	_playAnimBonusArrow("icon_rank_down_1.png", 1.0, -1.0)
+
+
+## the arrow at (-10, startY * height) of _imgBonusBg (Cocos y up), moveBy dir * 0.8 height (0.5 s sine) + fadeOut 0.7 s
+func _playAnimBonusArrow(frame: String, startY: float, dir: float) -> void:
+	var bg: Control = ui("_imgBonusBg")
+	var old := bg.get_node_or_null("arrow")
+	if old:
+		old.name = "arrow_old"
+		old.queue_free()
+	var arrow := TextureRect.new()
+	arrow.name = "arrow"
+	arrow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	arrow.texture = ResMgr.getFrame(frame)
+	if arrow.texture:
+		arrow.size = arrow.texture.get_size()
+	arrow.pivot_offset = arrow.size * 0.5
+	arrow.scale = Vector2.ONE * 1.4
+	arrow.position = Vector2(-10, bg.size.y * (1 - startY)) - arrow.pivot_offset
+	bg.add_child(arrow)
+	var t := arrow.create_tween().set_parallel()
+	t.tween_property(arrow, "modulate:a", 0.0, 0.7)
+	var move := t.tween_property(arrow, "position:y", arrow.position.y - dir * bg.size.y * 0.8, 0.5)
+	move.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 
 func _calcNewBonusItemAmount(widget: Control, channelRate: float, couponPercent: float = 0.0) -> float:
@@ -415,6 +466,9 @@ func _addMainItem(item: Offer.Item) -> void:
 		return
 	var itemId := item.getID()
 	var amount := item.getAmount()
+	if ItemsManager.getInstance().checkItemCategory(itemId, ItemConstants.CATEGORY.GUN_SKIN) and GunSkin.has(itemId):
+		_addGunSkinMainItem(itemId, amount)
+		return
 	var strAmount := GameUtils.formatTextAmountItem(itemId, amount, 13, true)
 	if item.getType() == OfferConstant.ITEM_TYPE.PERCENT:
 		strAmount = "+" + GameUtils.formatTextAmountItem(itemId, amount, 13, false) + "%"
@@ -430,6 +484,104 @@ func _addMainItem(item: Offer.Item) -> void:
 	text.set_meta(&"originalAmount", amount)
 	text.set_meta(&"isPercent", item.getType() == OfferConstant.ITEM_TYPE.PERCENT)
 	_mainItem = text
+
+
+## _addGunSkinMainItem: with bonus items the item box grows to 310 (the stamp at y 420) and the gun sits at 0.65 of it
+## (else 0.5); the gun (showOff) fits 100 wide in a 100 x 100 widget, its amount (40, yellow outlined) left of the widget's
+## bottom; the widget centre at (0.5 width + half the amount's width); a tap shows its tooltip
+func _addGunSkinMainItem(itemId: int, amount: float) -> void:
+	var box: Control = ui("_imgItemContainer")
+	var percentY := 0.5
+	if not _bonusItems.is_empty():
+		box.offset_top = box.offset_bottom - 310  # the bottom stays (anchor (0.5, 0))
+		var bg: Control = ui("_imgBonusBg")
+		bg.position.y = box.size.y - 420 - bg.pivot_offset.y
+		percentY = 0.65
+	const ITEM_SIZE := 100.0
+	var gunSkinContainer := Control.new()
+	gunSkinContainer.name = "_gunSkinContainer"
+	gunSkinContainer.size = Vector2(ITEM_SIZE, ITEM_SIZE)
+	gunSkinContainer.mouse_filter = Control.MOUSE_FILTER_STOP
+	var gunSkin := GunSkin.create(itemId, 0)
+	gunSkin.scale = Vector2.ONE * (ITEM_SIZE / gunSkin.getWidth())
+	gunSkin.position = gunSkinContainer.size * 0.5  # alignCenter
+	_setUpForShop(gunSkin)
+	gunSkinContainer.add_child(gunSkin)
+	_showOff(gunSkin)
+	var txtAmount := Utility.createText(GameUtils.formatTextAmountItem(itemId, amount, 13, true), 40)
+	txtAmount.name = "txtAmount"
+	Utility.setTextColor(txtAmount, Color8(243, 255, 47))
+	Utility.setOutline(txtAmount, Color8(110, 47, 8), 3)
+	var ms := txtAmount.get_minimum_size()
+	txtAmount.size = ms
+	txtAmount.position = Vector2(-ms.x, ITEM_SIZE - ms.y)  # anchor (1, 0) at (0, 0) (Cocos)
+	gunSkinContainer.add_child(txtAmount)
+	box.add_child(gunSkinContainer)
+	var c := Vector2(box.size.x * 0.5 + ms.x * 0.5, box.size.y * percentY)  # the widget's centre (Cocos y up)
+	gunSkinContainer.position = Vector2(c.x, box.size.y - c.y) - gunSkinContainer.size * 0.5
+	var tipPos := Vector2(c.x + ITEM_SIZE, c.y + 220 + ITEM_SIZE / 2)  # (JS: the box's point, on the layer)
+	gunSkinContainer.gui_input.connect(func(e: InputEvent):
+		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
+			showItemToolTip(itemId, tipPos))
+
+
+## SpineGunSkin.setUpForShop: the spine upright, 50 under the skin's centre (Cocos (w / 2, h / 2 - 50))
+static func _setUpForShop(gunSkin: GunSkin) -> void:
+	for c in gunSkin.get_children():
+		if c is Node2D:
+			c.position = Vector2(0, 50)
+			c.rotation = 0
+
+
+## BaseGunSkin.showOff: idle, 1.5 s, shoot, 0.2 s, shoot, 0.2 s, forever
+static func _showOff(gunSkin: GunSkin) -> void:
+	var t := gunSkin.create_tween().set_loops()
+	t.tween_callback(gunSkin.playAnimIdle)
+	t.tween_interval(1.5)
+	t.tween_callback(gunSkin.playAnimShoot)
+	t.tween_interval(0.2)
+	t.tween_callback(gunSkin.playAnimShoot)
+	t.tween_interval(0.2)
+
+
+## showItemToolTip(itemId, pos): the item's name (fit 150), its attributes, its icon (fit 100) in _imgItemHint, its
+## bottom centre at pos (Cocos, on the layer); hidden after 2 s; the same item again hides it
+func showItemToolTip(itemId: int, pos: Vector2) -> void:
+	var item := ItemsManager.getInstance().getItemConfig(itemId)
+	if item == null:
+		return
+	if _tooltipItemId == itemId:
+		hideItemTooltip()
+		return
+	var hint: Control = ui("_imgItemHint")
+	var labelName: Label = ui("_labelItemName")
+	labelName.text = item.getName()
+	TextUtils.fitTextWidth(labelName, 150)
+	(ui("_labelDescription") as Label).text = InventoryUtils.getAttributesDescription(item)
+	(ui("_imgDayBg") as Control).visible = false
+	var img: TextureRect = ui("_imgItem")
+	img.texture = ResMgr.getFrame(item.getIcon())
+	img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	var root := hint.get_parent() as Control
+	hint.position = Vector2(pos.x, root.size.y - pos.y) - hint.pivot_offset
+	hint.visible = true
+	hint.modulate.a = 1
+	hint.scale = Vector2.ONE
+	_tooltipItemId = itemId
+	RewardActions.scaleIn(hint)
+	_tooltipSeq += 1
+	var seq := _tooltipSeq
+	get_tree().create_timer(2.0).timeout.connect(func():
+		if is_instance_valid(self) and _tooltipSeq == seq:
+			hideItemTooltip())
+
+
+func hideItemTooltip() -> void:
+	_tooltipItemId = -1
+	var hint: Control = ui("_imgItemHint")
+	if hint.visible:
+		RewardActions.scaleOut(hint, 0.2, 0.0, 0.2, func(): hint.visible = false)
 
 
 ## a bonus item: the box picture (when the item has no box of its own), its icon, the amount bottom-right
@@ -512,6 +664,135 @@ func setBonusPercentage(percent: int) -> void:
 	pc.text = "%d%%" % percent
 	TextUtils.fitTextWidth(title, bg.size.x - 10)
 	TextUtils.fitTextWidth(pc, bg.size.x - 10)
+
+
+# ──────────────────────── token row (OfferLayerBase001.setTokenBonus) ────────────────────────
+
+const IGNORE_NERF_TOKEN := [ItemConstants.ITEM_ID.GOLD, ItemConstants.ITEM_ID.GEM, ItemConstants.ITEM_ID.MEMBER_SHIP_TOKEN, -1]
+
+
+## the pack's gold / gems (with the arrow) then the event tokens of the price, centred at 0.6 of the banner, 80 apart
+func setTokenBonus() -> void:
+	if not hasUi("_imgTokenBanner"):
+		return
+	for t in _tokens:
+		if is_instance_valid(t):
+			t.queue_free()
+	_tokens = []
+	var banner: Control = ui("_imgTokenBanner")
+	var price := _pack.price if _pack else _price
+	var pack := getPackDiamond() if _defaultShopType == ShopConstant.SHOP_TYPE.SHOP_DIAMOND else getPackGold()
+	var tokens: Array = []
+	if pack:
+		var v := pack.getValue()
+		tokens.append({"id": int(v["itemId"]), "amount": float(v["amount"]), "canExchange": true})
+	if _pack:
+		tokens.append_array(Event15Utils.getListTokenEvent(price, _pack.channel))
+	else:
+		tokens.append_array(Event15Utils.getListTokenEvent(price))
+	var rate := ShopModuleData.getInstance().getTokenRate(_pack.channel) if _pack else 1.0
+	var M := Event15Utils.GIFT_BUNDLE_MARKER_ID
+	var ignore := IGNORE_NERF_TOKEN + [M.OFFER_1ST, M.EVENT25_MILESTONE]
+	for token: Dictionary in tokens:
+		var id := int(token["id"])
+		var amount: float = token["amount"] if ignore.has(id) else floorf(token["amount"] * rate)
+		var item := ItemCell.create()
+		var iconScale := Event15Utils.GIFT_BUNDLE_ICON_INNER_SCALE if Event15Utils.isGiftBundleMarker(id) else 0.6
+		if token.has("icon"):
+			item.setIcon(token["icon"], iconScale, int(token.get("extraId", 0)))
+		else:
+			item.setID(id)
+		Event15Utils.attachBundleOverlayIcon(item, token)
+		item.setAmount(floorf(amount))
+		item.setAlignVerticalCenter()
+		item.setItemTouchCallback(true, func(sender: Control, _type: int):
+			showHint(item.getID() if item.getID() else id, sender))
+		banner.add_child(item)
+		if token.get("canExchange", false):
+			_addBtnExchange(item, id)
+		_tokens.append(item)
+	EventUiUtils.layoutHorizontal(_tokens, Vector2(banner.size.x * 0.5, banner.size.y * 0.6), 80)
+
+
+## the arrow on the gold / gems: the other currency's pack at the same price (none without both)
+func _addBtnExchange(item: ItemCell, selectedId: int) -> void:
+	var packGold := getPackGold()
+	var packDiamond := getPackDiamond()
+	_exchangeOptions = []
+	if packGold:
+		_exchangeOptions.append(Event33Data.RewardOption.create3(ItemConstants.ITEM_ID.GOLD, packGold.getValueAmount(),
+			selectedId == ItemConstants.ITEM_ID.GOLD))
+	if packDiamond:
+		_exchangeOptions.append(Event33Data.RewardOption.create3(ItemConstants.ITEM_ID.GEM, packDiamond.getValueAmount(),
+			selectedId == ItemConstants.ITEM_ID.GEM))
+	_exchangeSelectedId = selectedId
+	if packGold == null or packDiamond == null:
+		return
+	CCZOrder.setLocalZOrder(item, 1)
+	var btn := TextureButton.new()
+	btn.name = "_exchangeBtn"
+	btn.texture_normal = ResMgr.getTexture("change_arrow.png")
+	if btn.texture_normal:
+		btn.size = btn.texture_normal.get_size()
+	btn.pivot_offset = btn.size * 0.5
+	btn.scale = Vector2(0.625, 0.625)
+	item._pnlBackground.add_child(btn)
+	EventUiUtils.setPos(btn, Vector2(item._pnlBackground.size.x * 0.3, item._pnlBackground.size.y * 0.7))
+	btn.pressed.connect(_onBtnExchangeGiftClicked.bind(item))
+
+
+func _onBtnExchangeGiftClicked(item: ItemCell) -> void:
+	if _changeRewardPopup == null:
+		var placeholder: Control = load(Ccs.CCChangeRewardPopup).instantiate()
+		placeholder.name = "_changeRewardPopup"
+		_rootNode.add_child(placeholder)
+		_changeRewardPopup = Event33Views.ChangeRewardPopup.adoptFrom(placeholder)
+		_changeRewardPopup.setOnDoneCallback(_onChangeReward)
+		_changeRewardPopup.z_index = 100
+	for o in _exchangeOptions:
+		o.setIsSelected(o.getID() == _exchangeSelectedId)
+	var worldPos := GameUtils.getWorldPosition(item)
+	var popupSize: Vector2 = _changeRewardPopup.getPopupSize()
+	var win := GameUtils.getWinSize(self)
+	worldPos.x = clampf(worldPos.x, popupSize.x * 0.5, win.x - popupSize.x * 0.5)
+	_changeRewardPopup.setGiftOptions(0, _exchangeOptions)
+	EventUiUtils.setPos(_changeRewardPopup, GameUtils.toNodeSpace(_changeRewardPopup.get_parent(), worldPos))
+	_changeRewardPopup.show_popup()
+
+
+## the chosen currency: its pack, the pay node's shop type (kept for the next offers, as DEFAULT_SHOP_TYPE)
+func _onChangeReward(_index: int, selectedItemId: int, _optionWidget) -> void:
+	_changeRewardPopup.hide_popup()
+	var pack: PaymentPackageInfo = null
+	if selectedItemId == ItemConstants.ITEM_ID.GEM:
+		pack = getPackDiamond()
+		_defaultShopType = ShopConstant.SHOP_TYPE.SHOP_DIAMOND
+	elif selectedItemId == ItemConstants.ITEM_ID.GOLD:
+		pack = getPackGold()
+		_defaultShopType = ShopConstant.SHOP_TYPE.SHOP_GOLD
+	ShopModuleData.getInstance().setShopType(_defaultShopType)
+	_nodePay.setShopType(_defaultShopType)
+	if pack:
+		setPaymentPack(pack)
+
+
+## the normal gold / gems pack of the pay node's channel at its price
+func getPackGold() -> PaymentPackageInfo:
+	return _packOf(ShopModule.getInstance().shopDataGold, ShopConstant.SHOP_TYPE.SHOP_GOLD)
+
+
+func getPackDiamond() -> PaymentPackageInfo:
+	return _packOf(ShopModule.getInstance().shopDataDiamond, ShopConstant.SHOP_TYPE.SHOP_DIAMOND)
+
+
+func _packOf(shopData: ShopModuleData, shopType: int) -> PaymentPackageInfo:
+	if _pack == null or shopData == null:
+		return null
+	var channel := shopData.getChannelInfo(_pack.channel)
+	var pack := channel.getPackWithPrice(_pack.price) if channel else null
+	if pack:
+		pack.shopType = shopType
+	return pack
 
 
 func showHint(itemId: int, node: CanvasItem) -> void:

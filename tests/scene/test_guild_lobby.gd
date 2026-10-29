@@ -169,6 +169,7 @@ func run() -> int:
 	await _shot("guild_lobby")
 
 	# ── my guild's detail (main building) ──
+	gm._isGuideToContribute = true  # guided to contribute: a hint hand on the contribute button
 	lobby.gotoButtonType(GuildLobby.BUTTON_TYPE.MAIN)
 	var detail := lobby.get_node_or_null("GuildDetailPopup") as GuildDetailPopup
 	_check("main building -> my guild detail", detail is GuildMineDetailPopup)
@@ -176,6 +177,7 @@ func run() -> int:
 		return _fail
 	await _wait(0.6)
 	_check("registered as the detail popup", gm.getGuildDetailPopup() == detail)
+	_check("guided: hint hand on contribute (turned 190), guide reset", is_instance_valid(detail._nodeHintHand) 		and is_equal_approx(detail._nodeHintHand.rotation_degrees, 190) and not gm.isGuideToContribute())
 	_check("5 members listed", detail.getItems().size() == 5)
 	var first: GuildMemberMilestone = detail.getItems()[0]
 	_check("leader first (me)", first.getUserID() == ME)

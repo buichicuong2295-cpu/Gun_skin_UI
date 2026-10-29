@@ -36,6 +36,34 @@ func getIcon() -> String:
 	return QuestUtils.getQuestIconByAction(actionId, itemId)
 
 
+## getSprite: the quest icon on quest_n_icon_base.png (fit in 95 % of it, a gun quest's gun turned -45 degrees);
+## the notification card's left picture (NotificationLayer.notifyQuestComplete). null without the base frame.
+func getSprite() -> Control:
+	var baseTex := ResMgr.getFrame("quest_n_icon_base.png")
+	if baseTex == null:
+		return null
+	var sprite := TextureRect.new()
+	sprite.name = "QuestSprite"
+	sprite.texture = baseTex
+	sprite.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	sprite.size = baseTex.get_size()
+	var iconTex := ResMgr.getFrame(getIcon())
+	if iconTex:
+		var icon := TextureRect.new()
+		icon.name = "icon"
+		icon.texture = iconTex
+		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var isz := iconTex.get_size()
+		icon.size = isz
+		icon.pivot_offset = isz * 0.5
+		icon.position = (sprite.size - isz) * 0.5
+		icon.scale = Vector2.ONE * minf(sprite.size.x * 0.95 / isz.x, sprite.size.y * 0.95 / isz.y)
+		if isGunQuest():
+			icon.rotation_degrees = -45.0
+		sprite.add_child(icon)
+	return sprite
+
+
 func isGunQuest() -> bool:
 	return actionId == QuestConstants.QUEST_ACTION.GUN_CATCH
 

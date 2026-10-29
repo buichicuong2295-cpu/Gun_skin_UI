@@ -1,7 +1,7 @@
 ## Event28Popups — the Event28 popups (src/game/event/event28/view/): GiftSelectPopup (pick the grand prize),
 ## ResetLayer (all stations claimed: pay gems to start again), TutorialPopup, ResultPopup (ClaimItemLayer with the
 ## station's rewards bubble when one station was visited).
-## TODO: UIUtils.addHintHand (hint hand on the first option when confirming without a choice).
+## GiftSelectPopup: a hint hand (UIUtils.addHintHand) on the first option when confirming without a choice.
 class_name Event28Popups
 extends RefCounted
 
@@ -31,6 +31,7 @@ class GiftSelectPopup extends PopupBehavior:
 	var _optionWidgets: Array = []
 	var _onSelectCallback: Callable
 	var _isShowedHint := false
+	var _nodeHint: Control = null
 
 	static func create() -> GiftSelectPopup:
 		return GiftSelectPopup.new()
@@ -74,8 +75,15 @@ class GiftSelectPopup extends PopupBehavior:
 
 	func setOnSelectCallback(cb: Callable) -> void: _onSelectCallback = cb
 
+	## the hand at the first option's world position, 35 % of its height higher
 	func showHintChooseGift() -> void:
-		_isShowedHint = true  # TODO: UIUtils.addHintHand on the first option
+		var group = _optionWidgets[0] if not _optionWidgets.is_empty() else null
+		if _isShowedHint or not is_instance_valid(group) or _selectedIndex > 0:
+			return
+		var h: float = group.size.y if group.size.y > 0 else group._root.size.y
+		var pos := GameUtils.toLocal(self, GameUtils.getWorldPosition(group)) - Vector2(0, h * 0.35)
+		_nodeHint = UIUtils.addHintHand(self, pos)
+		_isShowedHint = true
 
 	func onSelectOption(widget) -> void:
 		var index: int = widget.getIndex()
@@ -85,6 +93,8 @@ class GiftSelectPopup extends PopupBehavior:
 			_optionWidgets[_selectedIndex].setIsSelected(false)
 		_optionWidgets[index].setIsSelected(true)
 		_selectedIndex = index
+		if is_instance_valid(_nodeHint):
+			_nodeHint.queue_free()
 
 	func getOptionWidget(id: int):
 		for o in _optionWidgets:

@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
 [ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/freemode/frames/board-dragon-1/Earth_Aura_Choose.png.tres" id="1888"]
@@ -220,6 +220,9 @@ _data = {
 "Play": SubResource("Anim_1")
 }
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_1"]
+blend_mode = 1
+
 [node name="Node" type="Control"]
 
 offset_right = 0
@@ -234,17 +237,20 @@ texture = ExtResource("1888")
 [node name="_aura_2" type="Sprite2D" parent="."]
 texture = ExtResource("1888")
 modulate = Color(1, 1, 1, 0.49804)
+material = SubResource("CanvasItemMaterial_1")
 
 [node name="_aura_light_1" type="Sprite2D" parent="."]
 position = Vector2(0, -0.0001)
 texture = ExtResource("1889")
 modulate = Color(1, 1, 0.41569, 0)
 scale = Vector2(1.7765, 1.7765)
+material = SubResource("CanvasItemMaterial_1")
 
 [node name="_aura_light_2" type="Sprite2D" parent="."]
 texture = ExtResource("1889")
 modulate = Color(1, 1, 0, 0)
 scale = Vector2(1.7765, 1.7765)
+material = SubResource("CanvasItemMaterial_1")
 
 [node name="_txtX" type="Label" parent="."]
 anchor_left = 0

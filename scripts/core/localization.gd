@@ -141,11 +141,22 @@ static func localizeTexturePath(path: String) -> String:
 
 ## a layout's text sheet image (BaseNode._collect): `prop` of `node` (texture / texture_normal...) follows the language;
 ## the layout's own frame is kept in the node meta so switching back restores it. True when it is a text sheet frame.
+## An image the code loaded since (UIUtils.loadTexture: the profile's member rank name, txt_member_ship_<id>) is not
+## put back to the layout's frame (it was, on entering the tree: every rank read "Ca He"): a text frame is followed
+## from then on, any other image is left alone.
 static func localizeNodeTexture(node: Object, prop: StringName) -> bool:
 	var metaKey := StringName("localize_src_" + prop)
+	var setKey := StringName("localize_set_" + prop)
 	var src := ""
 	if node.has_meta(metaKey):
 		src = node.get_meta(metaKey)
+		var now = node.get(prop)
+		var nowPath := (now as Texture2D).resource_path if now is Texture2D else ""
+		if nowPath != node.get_meta(setKey, nowPath):
+			if not nowPath.contains("/frames/text-"):
+				return true
+			src = ResMgr.getFrameSourcePath(nowPath.get_file().trim_suffix(".tres"), nowPath)
+			node.set_meta(metaKey, src)
 	else:
 		var tex = node.get(prop)
 		if not tex is Texture2D or not (tex as Texture2D).resource_path.contains("/frames/text-"):
@@ -155,10 +166,12 @@ static func localizeNodeTexture(node: Object, prop: StringName) -> bool:
 	var target := localizeTexturePath(src)
 	var cur = node.get(prop)
 	if cur is Texture2D and (cur as Texture2D).resource_path == target:
+		node.set_meta(setKey, target)
 		return true
 	var newTex := load(target) as Texture2D
 	if newTex:
 		node.set(prop, newTex)
+		node.set_meta(setKey, target)
 	return true
 
 

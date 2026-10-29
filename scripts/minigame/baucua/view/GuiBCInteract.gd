@@ -82,9 +82,10 @@ func initAvatarVIP() -> void:
 	_newAvatar(_vipUrl(), "BCPlayerAvatarFrameGolden.png")
 
 
-## TODO(GĐ3): hud.getMinigameOtherAvatarFrame()
-func initAvatarHud(_hud) -> void:
-	_newAvatar(avatar.url if avatar else "", "")
+## initAvatarHud(hud): the url kept, the HUD's hud.getMinigameOtherAvatarFrame()
+func initAvatarHud(hud) -> void:
+	var border := Avatar.getMinigameOtherAvatarFrame(hud.getId()) if hud else ""
+	_newAvatar(avatar.url if avatar else "", border)
 
 
 func refresh() -> void:

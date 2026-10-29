@@ -151,7 +151,7 @@ func _initProfile() -> void:
 	_initClickedEvents(ui("_layoutTutorialNew"), func(): _manager.sendCmd("tutorialflow;new"))
 	_initClickedEvents(ui("_layoutTutorialOld"), func(): _manager.sendCmd("tutorialflow;old"))
 	_initClickedEvents(ui("_layoutTutorialCoupon"), func(): _manager.sendCmd("tutorialcoupon;1"))
-	_initClickedEvents(ui("_layoutTutorialDisconnect"), func(): Net.disconnectServer())
+	_initClickedEvents(ui("_layoutTutorialDisconnect"), func(): Net.disconnectServer(true))  # NetworkConnector.disconnect(true)
 	_initClickedEvents(ui("_layoutEndlessBoss"), func():
 		var step := EndlessBossManager.getInstance().getData().getStepFinished()
 		EndlessBossManager.getInstance().skip(step))
@@ -215,7 +215,7 @@ func _updateEditBoxCustomValueString() -> void:
 	if _customValue == null:
 		return
 	var propertyName: String = _propertyNames[_selectedPropertyIdx] if _selectedPropertyIdx < _propertyNames.size() else ""
-	_editBoxCustomValue.text = MeowUtils.formatNumber(_customValue, 18) + " " + propertyName
+	_editBoxCustomValue.text = StrUtils.formatNumber(_customValue, 18) + " " + propertyName
 
 
 ## the user typed in the custom value box: the quick value is dropped
@@ -591,11 +591,11 @@ func _onLayoutLogPressed() -> void:
 	GuiSystemToast.showSystemToast("Log layer: see the Godot output (user://logs)")
 
 
-## FPS.setDisplayStats: the DebugOverlay autoload (F3)
+## FPS.setDisplayStats(!cc.director.isDisplayStats()): the DebugOverlay autoload, saved
 func _onLayoutShowFPSPressed() -> void:
 	var layer := get_node_or_null("/root/DebugOverlay")
 	if layer:
-		layer.visible = not layer.visible
+		layer.setDisplayStats(not layer.isDisplayStats())
 	_updateTextFPS()
 
 

@@ -189,6 +189,9 @@ func _requestEventInfo(eventId: int) -> void:
 		EID.EVENT_28:
 			Event28Manager.getInstance().getNetwork().sendInfoRequest()
 			return
+		EID.EVENT_37:
+			Event37Manager.getInstance().getNetwork().sendInfoRequest()
+			return
 		EID.EVENT_31:
 			Event31NetworkHandler.getInstance().sendInfoRequest()
 			return

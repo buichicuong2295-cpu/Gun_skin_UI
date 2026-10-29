@@ -105,11 +105,14 @@ static func reloadImageTexture(image: Control, frame: String) -> void:
 	UIUtils.setCocosHeight(image, tex.get_size().y)
 
 
-## Utility.scaleBgrToFull(img): grow the content size to the window (cc.winSize) when smaller; the anchor point stays
+## Utility.scaleBgrToFull(img): grow the content size to the window (cc.winSize) when smaller; the anchor point stays.
+## cc.winSize is known before the node enters the tree: the root's visible rect (a tall phone is taller than the
+## 640x1136 design; the design size left the reborn result background short, cut at the top and bottom)
 static func scaleBgrToFull(img: Control) -> void:
 	if not is_instance_valid(img):
 		return
-	var win := img.get_viewport_rect().size if img.is_inside_tree() else BaseNode.DESIGN_SIZE
+	var tree := Engine.get_main_loop() as SceneTree
+	var win: Vector2 = img.get_viewport_rect().size if img.is_inside_tree() 		else (tree.root.get_visible_rect().size if tree and tree.root else BaseNode.DESIGN_SIZE)
 	var s := img.size
 	if s.x < win.x:
 		UIUtils.setCocosWidth(img, win.x)

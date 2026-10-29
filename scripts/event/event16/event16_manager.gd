@@ -71,6 +71,9 @@ func getFrame(name: String) -> Texture2D:
 ## theme's sheet: point every theme-sheet texture under node to the current theme's (when that frame exists there)
 func retheme(node: Node) -> void:
 	for c in node.find_children("*", "", true, false):
+		if c is NinePatchRect:
+			_rethemeNinePatch(c)
+			continue
 		for prop in ["texture", "texture_normal", "texture_pressed", "texture_disabled"]:
 			if prop in c and c.get(prop) is Texture2D:
 				var nt := _themeTexture(c.get(prop))
@@ -86,6 +89,26 @@ func retheme(node: Node) -> void:
 							var copy := (sb as StyleBoxTexture).duplicate() as StyleBoxTexture
 							copy.texture = nt
 							(c as Control).add_theme_stylebox_override(st, copy)
+
+
+## a 9-slice of another theme's frame: the layouts take their insets from one theme's frame of that name (Black Friday's
+## 561 x 154 milestone bg in the fruit layout: right 486), the frames differ in size. The Cocos cap insets (left / top
+## and the centre) stay, the right / bottom follow the theme frame (fruit 100 x 100: 25 | 50 | 25, it was striped).
+## A node split for a trimmed frame (BaseNode.fixTrimmedNinePatch) is rethemed from the frame it came from.
+func _rethemeNinePatch(np: NinePatchRect) -> void:
+	var child := np.get_node_or_null(^"_untrimmed")
+	var old: Texture2D = child.get_meta(&"source") if child and child.has_meta(&"source") else np.texture
+	if old == null:
+		return
+	var nt := _themeTexture(old)
+	if nt == null:
+		return
+	var os := (old as AtlasTexture).region.size + (old as AtlasTexture).margin.size if old is AtlasTexture else old.get_size()
+	var ns := (nt as AtlasTexture).region.size + (nt as AtlasTexture).margin.size if nt is AtlasTexture else nt.get_size()
+	var centre := Vector2(os.x - np.patch_margin_left - np.patch_margin_right, os.y - np.patch_margin_top - np.patch_margin_bottom)
+	np.patch_margin_right = int(maxf(ns.x - np.patch_margin_left - centre.x, 0))
+	np.patch_margin_bottom = int(maxf(ns.y - np.patch_margin_top - centre.y, 0))
+	np.texture = nt  # a split node drops its old split and splits again when trimmed (texture_changed)
 
 
 ## the same frame in the current theme's sheet, or null when t is not another theme's frame

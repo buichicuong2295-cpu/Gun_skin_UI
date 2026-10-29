@@ -3,7 +3,6 @@
 ## Tap: claim when finished, else go to where the quest is done (QuestUtils.goToByQuestAction) and close the layer.
 ## The node's origin is the row centre (the layout root has no size); QuestLayer puts it at SIZE / 2 of its row.
 ## Offer coupon rewards: OfferCouponRewardItem (tap: QuestLayer.showCouponHint).
-## TODO(GĐ3): VIP / reborn reward bonus.
 class_name QuestItemWidget
 extends BaseNode
 
@@ -177,13 +176,24 @@ func setItemImage(index: int, image: String) -> void:
 	itemImage.scale = Vector2.ONE * (targetWidth / tex.get_size().x)
 
 
-## TODO(GĐ3): + VIP quest bonus + reborn reward buff (VipData / UserInfo)
-func setItemAmount(index: int, amount: float, _itemId: int) -> void:
+## + VIP quest bonus + reborn reward buff (UserInfo.getRebornRewardBuff, QUEST_REBORN_BONUS_ITEM only)
+func setItemAmount(index: int, amount: float, itemId: int) -> void:
 	if index >= listLabelReward.size():
 		return
 	var label: Label = listLabelReward[index]
+	amount = applyRewardBonus(amount, itemId)
 	label.text = MeowUtils.formatNumber(amount, 5, true)
 	Utility._settings(label).font = Utility.getNumberFont() if GC.DEFAULT_LANGUAGE == LangsConfig.VN else Utility.getDefaultFont()
+
+
+## JS setItemAmount's bonus: round(amount * (1 + bonus / 100))
+static func applyRewardBonus(amount: float, itemId: int) -> float:
+	var bonus := VipData.getInstance().getVipBenefitBonusValue(VipConstants.BENEFIT_QUEST_BONUS)
+	if QuestConstants.QUEST_REBORN_BONUS_ITEM.has(itemId):
+		bonus += float(LobbyModule.getInstance().getMyUserInfo().get("rebornRewardBuff", 0))
+	if bonus > 0:
+		amount = roundf(amount * (1 + bonus / 100.0))
+	return amount
 
 
 func setListItems(items: Array) -> void:

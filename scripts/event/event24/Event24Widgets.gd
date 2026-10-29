@@ -258,7 +258,7 @@ class PayWidget extends BaseNode:
 		_price = price
 		var txt: Label = _nodes.get("_txtBuyPrice")
 		if txt:
-			txt.text = MeowUtils.formatNumber(price)
+			txt.text = StrUtils.formatNumber(price)
 		_syncData()
 
 	func _syncData() -> void:

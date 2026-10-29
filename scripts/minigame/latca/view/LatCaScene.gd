@@ -3,7 +3,7 @@
 ## room, "Đặt đế" opens betting (gold coins fly to the middle, the pot bar counts up), "Lật nhà" turns every ball,
 ## the highest fish number wins: its ball jumps, the coins fly to the winner, "Thắng +N" / diadem.
 ## Children of pnlRoot use Cocos points of pnlRoot (y up).
-## TODO(GĐ3): offers (MG03), ShopModule.resetFlags
+## Offers: the MG03 offers' icons bottom right (OfferIconContainer, kept in sync with OFFER_INFO).
 ## TODO(GĐ4): share image (btnCamera), notification layer
 ## TODO(GĐ2): fr.tracker.logDebugObj in _logNoWinner
 class_name LatCaScene
@@ -22,6 +22,7 @@ const Z_NOC_DEALER := 10
 const Z_ANIM_WAITING := 100
 const Z_INTERACT_MENU := 103
 const Z_TUTORIAL := 102
+const Z_POPUP_OFFER := 200  # the offer popup over every z of the content (HUD, tutorial, interact menu), under the reward layers
 const OPACITY_BLOCK_CARD := 50
 const MAX_GOLD_IN_EFFECT_BET := 15
 const MAX_GOLD_IN_TABLE := 200
@@ -80,6 +81,7 @@ func _init() -> void:
 	_addBtnExit()
 	_initState()
 	_localize()
+	_initOffer()
 	_initGoldBar()
 	_initSpineNpc()
 
@@ -108,11 +110,13 @@ func _rp(p: Vector2) -> Vector2:
 
 func _enter_tree() -> void:
 	instance = self
+	OfferData.getInstance().setCurrType(OfferConstant.TYPE.MG03)
 
 
 func _exit_tree() -> void:
 	if instance == self:
 		instance = null
+	OfferNetworkManager.getInstance().removeDelegate(self)
 
 
 func _ready() -> void:
@@ -124,6 +128,7 @@ func _ready() -> void:
 	PegasusBroadcast.broadcast()
 	if LatCaModule.getInstance().getData().getGemDailyReward() > 0:
 		showPopupLatCaDailyReward()
+	ShopModule.getInstance().resetFlags()
 	var eq = LatCaModule.getInstance().getListEquipment()
 	if eq:
 		updateEquipment(eq)
@@ -161,6 +166,45 @@ func _layout() -> void:
 		textWaiting.position = animWaiting.position + Vector2(0, -180)
 	chatBox.setBoxSize(Vector2(230, 130))
 	chatBox.position = Vector2(220 - 115, 30)  # centre (220, H - 30 - 65)
+	_layoutOffer()
+
+
+# ──────────────────────── Offers (LatCaScene._initOffer / _syncOfferData) ────────────────────────
+
+var _offerIconContainer: OfferIconContainer = null
+
+
+## _initOffer: the MG03 offers' icons (scale 0.8) anchored (0.5, 0) 10 above the bottom, 15 from the right edge; the
+## offer popup (OfferIcon: setOfferLayerParent(this)) drawn and touched above the whole scene (Z_POPUP_OFFER)
+func _initOffer() -> void:
+	_offerIconContainer = OfferIconContainer.new()
+	_offerIconContainer.scale = Vector2.ONE * 0.8
+	_offerIconContainer.z_index = Z_HUD
+	add_child(_offerIconContainer)
+	OfferManager.keepOfferLayersAbove(self, Z_POPUP_OFFER)
+	_syncOfferData()
+	OfferNetworkManager.getInstance().addDelegate(self)
+
+
+func _syncOfferData() -> void:
+	if _offerIconContainer == null:
+		return
+	_offerIconContainer.setIcons(OfferManager.getInstance().createIcons([OfferConstant.TYPE.MG03], false, 1.0, self))
+	_layoutOffer()
+
+
+## x = width - the container's half width * scale - 15 (centre), its bottom 10 above the screen's (Cocos y up);
+## (port, asked for) above the age rating badge (imgRating) where they would overlap (here it sits top right)
+func _layoutOffer() -> void:
+	if _offerIconContainer == null:
+		return
+	_offerIconContainer.layoutBottomRight(GameUtils.getWinSize(self), 15, 10,
+		ui("imgRating") if hasUi("imgRating") else null)
+
+
+func onOfferInfoResponse(r) -> void:
+	if r and r.type == OfferConstant.TYPE.MG03:
+		_syncOfferData()
 
 
 func _addGuiLatCaTimer() -> void:
@@ -545,6 +589,7 @@ func updateListPlayers(listPlayers: Array) -> bool:
 		else:
 			p.visible = false
 			p.reset()
+			p.updatePlayerId(-1)  # getPlayer() must not return a hidden seat still holding the id of who left
 	return true
 
 
@@ -926,8 +971,21 @@ func updateBetStatus() -> void:
 		if not d:
 			continue
 		var p := getPlayer(d.getUserId())
-		if p and not p.hasBet() and d.isBet():
+		# not hasBet: updateListPlayers may have set it (a join / leave while dealing) without lighting the ball
+		if p and d.isBet() and not p.isCardActive():
 			doActionPlayerBetLatCa(d.getUserId())
+
+
+## entered mid-round (bet phase nearly over, no startNewGame): whoever bet shows a lit ball at once
+func syncBetPlayersCards() -> void:
+	if isDealing():
+		return
+	for d in LatCaModule.getInstance().getData().listPlayers:
+		if not d or d.userId <= 0 or not d.isBet():
+			continue
+		var p := getPlayer(d.userId)
+		if p and p.visible and not p.isCardActive():
+			p.forceActiveCard(getNextColorIndex())
 
 
 func doActionResult() -> void:
@@ -1027,9 +1085,9 @@ func result() -> void:
 	if cmdResult.winID != UserData.currentUserId and _labelGoldWinValue:
 		numGoldWin = _labelGoldWinValue
 	for r in cmdResult.usersList:
-		if r.card >= 0:
-			numPlayer += 1
 		if isMe(r.userId):
+			if r.card >= 0:
+				numPlayer += 1
 			guiLatCaUser.waitingOpenCard(2.0, r.card)
 			guiLatCaUser.curGold = cmdResult.gold
 			if r.card >= 0:
@@ -1037,6 +1095,12 @@ func result() -> void:
 		else:
 			var p := getPlayer(r.userId)
 			if p:
+				# the result is the truth: a ball in it is shown and lit before opening, even when the client
+				# missed the bet packet / the deal (entered while loading, mid-round...)
+				if r.card >= 0:
+					numPlayer += 1
+					if not p.isCardActive():
+						p.forceActiveCard(getNextColorIndex())
 				p.toOpenCard(randf_range(0.3, 1.3), r.card)
 	if numPlayer == 0:
 		for p in listGuiLatCaPlayers:

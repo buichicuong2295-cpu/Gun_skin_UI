@@ -76,6 +76,7 @@ func run() -> int:
 	_check("desktop: no update (isSupported false)", not CdnUpdate.isSupported())
 	var called := [false]
 	await CdnUpdate.run(func(): called[0] = true)
+	await get_tree().process_frame  # done is deferred (no scene change inside main._ready)
 	_check("desktop: run() goes straight on", called[0])
 
 	var base := "https://cdn.example/ica_godot"

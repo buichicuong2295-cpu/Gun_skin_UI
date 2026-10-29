@@ -80,7 +80,7 @@ func run() -> int:
 		and (slot.ui("_txtTimer") as Label).text != "")
 	slot._onButtonInfoClicked()
 	await get_tree().process_frame
-	_check("info panel with the reward range", slot.ui("_imgPanelInfo").visible and slot._txtInfo.get_child_count() == 2)
+	_check("info panel with the reward range", slot.ui("_imgPanelInfo").visible and slot._txtInfo.get_child_count() == 3)  # range, level, VIP lines
 	await _shot("clam_opening")
 	slot._onButtonInfoClicked()
 	# time up -> ready

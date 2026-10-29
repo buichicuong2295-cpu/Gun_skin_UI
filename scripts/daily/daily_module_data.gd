@@ -64,6 +64,13 @@ func checkReddot() -> bool:
 	return getClamReadyToClaim() != null
 
 
+## clams, or an active VIP (its daily gifts)
+func haveDailyReward() -> bool:
+	if haveClamInfo():
+		return true
+	return VipData.getInstance().hasVip()
+
+
 func haveClamInfo() -> bool:
 	return _clamInfoList.size() > 0
 

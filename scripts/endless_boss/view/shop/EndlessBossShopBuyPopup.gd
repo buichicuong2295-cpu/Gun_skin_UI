@@ -71,7 +71,7 @@ func _updateGearItem() -> void:
 	(ui("_txtDescriptionGear") as Control).visible = true
 	(ui("_txtDescription") as Control).visible = false
 	var strMaxLevel := Localization.text("txt_max_level_2").replace("@color@", "#FFFFFF") \
-		.replace("{level}", MeowUtils.formatNumber(gearData.getMaxLevel(), 13))
+		.replace("{level}", StrUtils.formatNumber(gearData.getMaxLevel(), 13))
 	var desc := HtmlText.richTextStrToHtmlStr(strMaxLevel)
 	desc += "\n" + EndlessBossUtils.getStrStatMaxBuffs(gearData.getMaxBuffs() if gearData.getMaxBuffs() else [], "#FFFFFF")
 	EndlessBossUi._setText(ui("_txtDescriptionGear"), desc)
@@ -88,7 +88,7 @@ func _updateNormalItem() -> void:
 	(ui("_txtItemName") as Label).text = EndlessBossUi.itemName(itemID)
 	var anchor := img.position + img.pivot_offset
 	if im.checkItemCategory(itemID, ItemConstants.CATEGORY.GUN_SKIN) and GunSkin.has(itemID):
-		var gunSkin := GunSkin.create(itemID, 0)
+		var gunSkin := GunSkin.createForShop(itemID)  # BaseGunSkin.create + setUpForShop
 		gunSkin.position = anchor
 		gunSkin.scale = Vector2.ONE * 0.55
 		img.get_parent().add_child(gunSkin)
@@ -105,6 +105,8 @@ func _updateNormalItem() -> void:
 	(ui("_txtDescriptionGear") as Control).visible = false
 	(ui("_txtDescription") as Control).visible = false
 	_statItem.visible = false
+	var rootH: float = (ui("_root") as Control).size.y
+	EventUiUtils.setY(ui("_txtDescriptionGear"), 0.5 * rootH)
 	var isBBGunPiece := im.checkItemCategory(itemID, ItemConstants.CATEGORY.BB_GUN_PIECE)
 	var config := im.getItemConfig(itemID)
 	if not EndlessBossUtils.isSkin(itemID) and not isBBGunPiece:
@@ -113,6 +115,7 @@ func _updateNormalItem() -> void:
 	elif isBBGunPiece:
 		var d: Control = ui("_txtDescriptionGear")
 		d.visible = true
+		EventUiUtils.setY(d, 0.48 * rootH)
 		EndlessBossUi._setText(d, config.getDescription() if config else "")
 	else:
 		var skinStat = _inventory.getSkinStatByItemID(itemID)

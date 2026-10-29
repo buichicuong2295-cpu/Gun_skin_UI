@@ -5,10 +5,8 @@
 ## and the purchase result (SHOP_BUY_INFO: new gold / gems, gifts, the hooks of the other features).
 ## Shop info goes first to the features that own a shop type (Prophecy / EndlessBoss payment data / NocIndex /
 ## CardCollection .checkShopResponse(cmd), when ported), else to the shop data.
-## TODO(GĐ4): Google / Apple IAP (native), the SEA SMS / OTP flows, the credit-card flows of other markets,
-## the ZLP deep link (native), appsflyer. The IAP validate request (cmdSendShopIapValidateRequest / lockValidateRequest)
-## and GoogleIAP.js (extraData "ica|<shopType>", the shop type cache) belong to the native IAP flow, not ported;
-## sendCacheIAPShopType is.
+## Google / Apple IAP: IapPayment (the IAP config / validate packets are here).
+## TODO(GĐ4): the SEA SMS / OTP flows, the credit-card flows of other markets, the ZLP deep link (native), appsflyer.
 class_name ShopModule
 extends RootNetworkHandler
 
@@ -55,6 +53,7 @@ func _init() -> void:
 func reset() -> void:
 	canSendShopInfo = true
 	_initCacheShopData()
+	IapPayment.resetValidate()
 
 
 func onDisconnect() -> void:
@@ -96,9 +95,13 @@ func onGameMessage(id: int, bytes: PackedByteArray) -> bool:
 			onGetTransResponse(GetTransResponse.new(bytes))
 		PacketId.ZLP_PROMOTION:
 			onZLPPromotionResponse(ZLPPromoResponse.new(bytes))
-		PacketId.SHOP_IAP_VALIDATE, PacketId.PAYMENT_SMS_SEA, PacketId.PAYMENT_SMS_VERIFY_OTP, PacketId.PAYMENT_IAP_INFO, \
+		PacketId.SHOP_IAP_VALIDATE:
+			IapPayment.getInstance().onValidateResponse(IapValidateResponse.new(bytes).result)
+		PacketId.PAYMENT_IAP_INFO:
+			IapPayment.getInstance().onIapInfo(IapInfoResponse.new(bytes).json)
+		PacketId.PAYMENT_SMS_SEA, PacketId.PAYMENT_SMS_VERIFY_OTP, \
 				PacketId.PAYMENT_FLOW_RESPONSE, PacketId.CARD_CHARGE_REQUEST:
-			pass  # TODO(GĐ4): IAP / SEA SMS / credit-card flows (not the VN client)
+			pass  # TODO(GĐ4): SEA SMS / credit-card flows (not the VN client)
 		_:
 			return false
 	return true
@@ -609,6 +612,25 @@ func cmdReceiveGoogleIapPackages(cmd: GoogleIapPackagesResponse) -> void:
 	data.clearListGoogleIapPackages()
 	for p in cmd.listGoogleIapPackages:
 		data.addGoogleIapPackage(p)
+	if IapPayment.nativeChannel() >= 0:
+		IapPayment.getInstance().onIapPackages()
+
+
+## PAYMENT_IAP_INFO [packageName]: the app's IAP config (store product ids), answered with its JSON
+func cmdSendIapInfo(packageName: String) -> void:
+	var r := IapInfoRequest.new()
+	r.packageName = packageName
+	sendPacket(r)
+
+
+## cmdSendShopIapValidateRequest: a store purchase for the server to check and pay
+func cmdSendShopIapValidateRequest(receiptData: String, sign: String, packageName: String, shopType: int) -> void:
+	var r := IapValidateRequest.new()
+	r.receiptData = receiptData
+	r.sign = sign
+	r.packageName = packageName
+	r.shopType = shopType
+	sendPacket(r)
 
 
 func onZingCardResponse(r: ZingCardResponse) -> void:
@@ -718,6 +740,25 @@ func showPopupConfirmZLP(message: String, icon: String, yesCallback: Callable, p
 
 
 # ──────────────────────── Packets ────────────────────────
+
+class IapInfoRequest extends OutPacket:
+	var packageName := ""
+	func getId() -> int: return PacketId.PAYMENT_IAP_INFO
+	func writeData() -> void: putString(packageName)
+
+
+class IapValidateRequest extends OutPacket:
+	var receiptData := ""  # google: the purchase JSON; apple: the base64 app receipt
+	var sign := ""  # google: the purchase signature; apple: ""
+	var packageName := ""
+	var shopType := 0
+	func getId() -> int: return PacketId.SHOP_IAP_VALIDATE
+	func writeData() -> void:
+		putString(receiptData)
+		putString(sign)
+		putString(packageName)
+		putInt(shopType)
+
 
 class ShopInfoRequest extends OutPacket:
 	var shopType := 0
@@ -1001,6 +1042,21 @@ class ShopAtmBankCodeResponse extends InPacket:
 			b.code = getString()
 			b.status = getByte()
 			listBanksInfo.append(b)
+
+
+class IapInfoResponse extends InPacket:
+	var json := ""
+
+	func readData() -> void:
+		json = getString()
+
+
+## byte result (1 ok, -1 PAYMENT_IAP_VALIDATE_FAIL); the server's iOS product ids after it are not read (as the JS)
+class IapValidateResponse extends InPacket:
+	var result := 0
+
+	func readData() -> void:
+		result = getByte()
 
 
 class GoogleIapPackagesResponse extends InPacket:

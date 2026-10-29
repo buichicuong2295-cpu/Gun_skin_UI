@@ -6,6 +6,10 @@ extends TextureRect
 const CACHE_DIR := "user://image_cache"
 
 static var _memory: Dictionary = {}  # url -> Texture2D
+# url -> [task id, WeakRef of the sprites waiting]: a disk cache picture is decoded on a worker thread (a 200 px jpg
+# ~3 ms on a Galaxy A10: the 20..40 avatars of the jelly boss gacha were one 130 ms frame), the texture made on the
+# main thread
+static var _diskPending: Dictionary = {}
 
 var _onFinish: Callable = Callable()
 var _url := ""
@@ -35,12 +39,46 @@ func updatePath(url: String) -> void:
 		return
 	var file := _cachePath(url)
 	if FileAccess.file_exists(file):
-		var tex := _decode(FileAccess.get_file_as_bytes(file))
+		_loadFromDisk(url, file)
+		return
+	_download(url)
+
+
+func _loadFromDisk(url: String, file: String) -> void:
+	if _diskPending.has(url):
+		_diskPending[url][1].append(weakref(self))
+		return
+	var entry := [-1, [weakref(self)]]
+	_diskPending[url] = entry
+	entry[0] = WorkerThreadPool.add_task(AsyncSprite._diskTask.bind(url, file), false, "AsyncSprite decode")
+
+
+## worker thread (static: the sprite may be freed meanwhile)
+static func _diskTask(url: String, file: String) -> void:
+	AsyncSprite._onDiskDecoded.call_deferred(url, _decodeImage(FileAccess.get_file_as_bytes(file)))
+
+
+static func _onDiskDecoded(url: String, img: Image) -> void:
+	var entry: Array = _diskPending.get(url, [])
+	_diskPending.erase(url)
+	if entry.is_empty():
+		return
+	WorkerThreadPool.wait_for_task_completion(entry[0])  # done (this call was its last step): frees the task
+	var tex: Texture2D = ImageTexture.create_from_image(img) if img else null
+	if tex:
+		_memory[url] = tex
+	for ref in entry[1]:
+		var s: AsyncSprite = (ref as WeakRef).get_ref()
+		if s == null or s._url != url:
+			continue
 		if tex:
-			_memory[url] = tex
-			texture = tex
-			_finish(true)
-			return
+			s.texture = tex
+			s._finish(true)
+		else:
+			s._download(url)  # a broken cache file: downloaded again
+
+
+func _download(url: String) -> void:
 	if not is_inside_tree():  # an HTTPRequest needs the tree: load once added (the latest url only)
 		tree_entered.connect(func():
 			if _url == url:
@@ -84,6 +122,12 @@ static func _cachePath(url: String) -> String:
 
 ## png / jpg / webp by content
 static func _decode(bytes: PackedByteArray) -> Texture2D:
+	var img := _decodeImage(bytes)
+	return ImageTexture.create_from_image(img) if img else null
+
+
+## the Image of png / jpg / webp bytes (thread safe), null when not a picture
+static func _decodeImage(bytes: PackedByteArray) -> Image:
 	if bytes.size() < 4:
 		return null
 	var img := Image.new()
@@ -96,4 +140,4 @@ static func _decode(bytes: PackedByteArray) -> Texture2D:
 		err = img.load_webp_from_buffer(bytes)
 	if err != OK:
 		return null
-	return ImageTexture.create_from_image(img)
+	return img

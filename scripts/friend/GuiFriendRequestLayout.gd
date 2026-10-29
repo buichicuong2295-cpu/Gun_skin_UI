@@ -1,6 +1,6 @@
 ## GuiFriendRequestLayout — ported from src/game/friend/ui/GuiFriendRequestLayout.js (layout Res.GFriendRequestLayout)
 ## One friend request to me: avatar, name, "wants to be your friend", accept / decline.
-## The node's origin is the row's bottom-left corner. TODO(GĐ4): HUD avatar frame.
+## The node's origin is the row's bottom-left corner. The avatar takes the HUD friend frame (initAvatarHud).
 class_name GuiFriendRequestLayout
 extends BaseNode
 
@@ -41,6 +41,7 @@ func setData(request: DataFriendModule.FriendRequest) -> void:
 	if request == null:
 		return
 	_id = request.getId()
+	avatar = GuiFriendListLayout.replaceAvatarHud(ui("imageAvatar"), avatar, request.getHudId())  # setHudId
 	avatar.updateAvatar(request.getAvatar())
 	var l: Label = ui("labelName")
 	l.text = request.getDisplayName()

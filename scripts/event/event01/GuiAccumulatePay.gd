@@ -32,6 +32,14 @@ func _init() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP  # initTouchListener: swallows every touch, closes on release
 	syncAllChild(Res.EVENT01_LAYER)
+	# showDisable(): the black fog (alpha 150) behind the layout; its taps go on to this layer (close on release)
+	var fog := ColorRect.new()
+	fog.name = "fog"
+	fog.color = Color(0, 0, 0, 150 / 255.0)
+	fog.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	fog.mouse_filter = Control.MOUSE_FILTER_PASS
+	add_child(fog)
+	move_child(fog, 0)
 	imageBgr = ui("imageBgr")
 	ListViewAccumulate = ui("ListViewAccumulate")
 	btnClose = ui("btnClose")

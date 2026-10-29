@@ -122,10 +122,24 @@ class Item extends BaseNode:
 		imgFlag.visible = flag != ""
 		if flag != "":
 			Utility.reloadImageTexture(imgFlag, flag)
-		var n := info.userName
-		RankingNewViews._setText(ui("_labelName"), n.substr(0, 15) + "..." if n.length() > 15 else n)
+		# the name (anchor (0, 0.5)) right of the flag, or where the flag is when there is none; one line, not clipped
+		# (meow.utils.sortenString keeps it short): the clip cut the top of the glyphs
+		var nameLbl := ui("_labelName") as Label
+		# on the offsets (a recycled row may be out of the tree: Control.position would use a zero parent size)
+		var w: float = (ui("_imgBgr") as Control).size.x
+		var flagX := imgFlag.anchor_left * w + imgFlag.offset_left + imgFlag.pivot_offset.x
+		var nameX := flagX + imgFlag.size.x * 0.5 + 5 if flag != "" else flagX - imgFlag.size.x * 0.5
+		var nameW := nameLbl.size.x
+		nameLbl.offset_left = nameX - nameLbl.anchor_left * w
+		nameLbl.offset_right = nameLbl.offset_left + nameW
+		nameLbl.clip_text = false
+		RankingNewViews._setText(nameLbl, MeowUtils.sortenString(info.userName, 15, "..."))
+		# setFontSize(35) + meow.cc.fixTextWidth(165): a long score shrinks instead of running under the gifts
 		var point := ui("_labelPoint") as Label
+		point.clip_text = false
 		point.text = MeowUtils.formatNumber(info.score, 15, true)
+		point.set_meta(&"_defaultFontSize", 35)
+		TextUtils.fitTextWidth(point, 165)
 		updateRank()
 
 	func updateRank() -> void:
@@ -141,8 +155,7 @@ class Item extends BaseNode:
 		var ls := Utility._settings(lbl)
 		ls.font_size = st[0]
 		ls.font_color = st[1]
-		ls.outline_color = st[2]
-		ls.outline_size = 6
+		Utility.setOutline(lbl, st[2], 3)
 		if hasUi("_imgBgr2"):
 			var b2: Control = ui("_imgBgr2")
 			if RankingNewViews._isMe(_rankInfo.userID):
@@ -238,10 +251,8 @@ class UserDetail extends BaseNode:
 		id = uid
 		RankingNewViews._setText(ui("_labelId"), Localization.text("txt_id") + ": " + str(uid))
 		RankingNewViews._setText(ui("_labelLevel"), "Lv: " + str(lv))
-		if hudId > 0:
-			var hud := ItemsManager.getInstance().getItemConfig(hudId)
-			if hud and hud.has_method(&"getMinigameAvatarFrame"):
-				_initAvatar(hud.getMinigameAvatarFrame())
+		if hudId > 0 and ItemsManager.getInstance().getItemConfig(hudId):
+			_initAvatar(Avatar.getMinigameAvatarFrame(hudId))  # hud.getMinigameAvatarFrame()
 		if not isMe:
 			(ui("_btnAddFriend") as BaseButton).disabled = isFriend or RankingNewModule.getInstance().getFriendInfo(uid) != null
 

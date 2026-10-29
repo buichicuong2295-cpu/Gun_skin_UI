@@ -1,30 +1,30 @@
 [gd_scene load_steps=21 format=3]
 
-[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="9"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_close.png.tres" id="69"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_elipse_yellow.png.tres" id="838"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_blue_2.png.tres" id="1639"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_green_5.png.tres" id="2278"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/member-ship-0/member_card_1.png.tres" id="2442"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/member-ship-1/member_icon_1.png.tres" id="2443"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/dynamic-update/background_congrat_member.png" id="2466"]
-[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/gift-voucher/voucher_container_2.png.tres" id="2467"]
-[ext_resource type="PackedScene" path="res://scenes/ccs/game/gift-voucher/GiftVoucherToolTip2.tscn" id="2468"]
+[ext_resource type="FontFile" path="res://assets/markets/vn/fonts/font_default_bold.ttf" id="2"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/member-ship-1/member_card_1.png.tres" id="10"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/member-ship-0/member_icon_1.png.tres" id="11"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/common_btn_close.png.tres" id="16"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/particular/dynamic-update/background_congrat_member.png" id="38"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/gift-voucher/voucher_container_2.png.tres" id="39"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_green_5.png.tres" id="40"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_blue_2.png.tres" id="41"]
+[ext_resource type="Texture2D" path="res://assets/markets/vn/texture/sheet/frames/button/btn_elipse_yellow.png.tres" id="42"]
+[ext_resource type="PackedScene" path="res://scenes/ccs/game/gift-voucher/GiftVoucherToolTip2.tscn" id="43"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
-font = ExtResource("9")
+font = ExtResource("2")
 font_size = 35
 outline_size = 6
 outline_color = Color(0.05098, 0.2549, 0.55294, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_2"]
-font = ExtResource("9")
+font = ExtResource("2")
 font_size = 28
 outline_size = 6
 outline_color = Color(0.24314, 0.22745, 0.60392, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_3"]
-font = ExtResource("9")
+font = ExtResource("2")
 font_size = 20
 font_color = Color(0.078431, 0.49804, 0.60392, 1)
 
@@ -32,7 +32,7 @@ font_color = Color(0.078431, 0.49804, 0.60392, 1)
 bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_5"]
-font = ExtResource("9")
+font = ExtResource("2")
 font_size = 28
 outline_size = 6
 outline_color = Color(0.12549, 0.42353, 0.086275, 1)
@@ -44,7 +44,7 @@ shadow_offset = Vector2(1.0, 1.0)
 bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_7"]
-font = ExtResource("9")
+font = ExtResource("2")
 font_size = 28
 outline_size = 6
 outline_color = Color(0.14118, 0.37255, 0.71373, 1)
@@ -56,7 +56,7 @@ shadow_offset = Vector2(1.0, 1.0)
 bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_9"]
-font = ExtResource("9")
+font = ExtResource("2")
 font_size = 20
 outline_size = 6
 outline_color = Color(0.64706, 0.16471, 0.16471, 1)
@@ -79,11 +79,10 @@ offset_right = 319.5
 offset_top = -414.434
 offset_bottom = 414.434
 pivot_offset = Vector2(319.5, 414.4338)
-texture = ExtResource("2466")
+texture = ExtResource("38")
 patch_margin_left = 192
 patch_margin_right = 243
-patch_margin_top = 686
-patch_margin_bottom = 142
+metadata/scale9_insets = Vector4i(192, 695, 243, 143)
 mouse_filter = 2
 metadata/user_data = "LocalTexture:dynamic-update"
 
@@ -115,7 +114,7 @@ offset_right = 80.5
 offset_top = -104
 offset_bottom = 104
 pivot_offset = Vector2(80.5, 104.0)
-texture = ExtResource("2442")
+texture = ExtResource("10")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.95, 0.95)
@@ -130,7 +129,7 @@ offset_right = 43
 offset_top = -52.5
 offset_bottom = 52.5
 pivot_offset = Vector2(43.0, 52.5)
-texture = ExtResource("2443")
+texture = ExtResource("11")
 expand_mode = 1
 mouse_filter = 2
 
@@ -166,7 +165,7 @@ offset_right = 224.5
 offset_top = -206.5
 offset_bottom = 206.5
 pivot_offset = Vector2(224.5, 206.5)
-texture = ExtResource("2467")
+texture = ExtResource("39")
 expand_mode = 1
 mouse_filter = 2
 
@@ -226,7 +225,7 @@ offset_right = 89.5
 offset_top = -35.5
 offset_bottom = 35.5
 pivot_offset = Vector2(89.5, 35.5)
-texture = ExtResource("2278")
+texture = ExtResource("40")
 expand_mode = 1
 mouse_filter = 2
 
@@ -274,7 +273,7 @@ offset_right = 89.5
 offset_top = -36.5
 offset_bottom = 36.5
 pivot_offset = Vector2(89.5, 36.5)
-texture = ExtResource("1639")
+texture = ExtResource("41")
 expand_mode = 1
 mouse_filter = 2
 
@@ -321,7 +320,7 @@ offset_right = 92.5
 offset_top = -31.5
 offset_bottom = 31.5
 pivot_offset = Vector2(92.5, 31.5)
-texture = ExtResource("838")
+texture = ExtResource("42")
 expand_mode = 1
 mouse_filter = 2
 scale = Vector2(0.8, 0.8)
@@ -371,11 +370,11 @@ offset_right = 38
 offset_top = -39.5
 offset_bottom = 39.5
 pivot_offset = Vector2(38.0, 39.5)
-texture = ExtResource("69")
+texture = ExtResource("16")
 expand_mode = 1
 mouse_filter = 2
 
-[node name="_tooltip" parent="_imgPopup" instance=ExtResource("2468")]
+[node name="_tooltip" parent="_imgPopup" instance=ExtResource("43")]
 anchor_left = 0
 anchor_right = 0
 anchor_top = 1

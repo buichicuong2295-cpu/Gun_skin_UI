@@ -1,6 +1,6 @@
 ## GuiFriendInfoLayer — ported from src/game/friend/ui/GuiFriendInfoLayer.js (layout Res.GFriendInfoLayer)
 ## A friend's card over the friends list: avatar, flag, name, id, level, gold, gems, send a message, delete (confirm).
-## Full-screen dim; a tap outside the card closes it. TODO(GĐ4): HUD avatar frame.
+## Full-screen dim; a tap outside the card closes it. The avatar takes the friend's HUD frame (initAvatarHud).
 class_name GuiFriendInfoLayer
 extends BaseNode
 
@@ -83,6 +83,7 @@ func refresh(friendId: int = -111) -> void:
 	(ui("labelLevel") as Label).text = Localization.text("txt_level") + ": " + MeowUtils.formatNumber(friend.getLevel(), 13, true)
 	textGoldWithIcon.setString(MeowUtils.formatNumber(friend.getGold(), 8, true))
 	textDiamondWithIcon.setString(MeowUtils.formatNumber(friend.getGems(), 8, true))
+	avatar = GuiFriendListLayout.replaceAvatarHud(ui("imageAvatar"), avatar, friend.getHudId())  # setHudId
 	avatar.updateAvatar(friend.getAvatar())
 	setFlag(friend.getCountry())
 

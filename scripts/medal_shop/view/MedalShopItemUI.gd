@@ -2,7 +2,8 @@
 ## A shop item: name, attributes, icon (wings drawn with Wings), price with currency icon (or FREE), amount, life time,
 ## level lock, cooldown, red dot, new / hot deal (gold frame, -x %, old price struck, sale countdown).
 ## Tap: consumables -> MedalShopBuyPopup, others buy at once. The node's origin is the item centre.
-## TODO(GĐ3): spine gun skin / fish skin previews (item icons for now), online reward (DailyModule) + blink particle,
+## A gun skin is its spine preview (GunSkin.createForShop, idle) at the icon's place.
+## TODO(GĐ3): fish skin previews (item icons for now), online reward (DailyModule) + blink particle,
 ##            fish skin tip, factor amount (super mode quick shop).
 class_name MedalShopItemUI
 extends BaseNode
@@ -196,10 +197,19 @@ func setAmount(amount: int) -> void:
 			_txtOldPrice.visible = not (_factorAmount > 1)
 
 
-## setIcon(icon): wings are drawn (rotated -90, scale 0.4, 60 px lower), everything else uses the item image
+## setIcon(icon): a gun skin spine at the icon's place, wings drawn (rotated -90, scale 0.4, 60 px lower), everything
+## else uses the item image
 func setIcon(icon: String) -> void:
 	var img: TextureRect = ui("_imageIcon")
 	var itemId := MedalShopData.getInstance().shopId2ItemId(_id)
+	var gunSkin := GunSkin.createForShop(itemId) if itemId else null
+	if gunSkin:
+		gunSkin.position = InventoryItemUI._anchorCenter(img)
+		img.get_parent().add_child(gunSkin)
+		gunSkin.playAnimIdle()
+		if _id == ItemConstants.ITEM_ID.ONLINE_REWARD:
+			addBlinkBlinkEffect()
+		return
 	if ItemsManager.getInstance().checkItemCategory(itemId, ItemConstants.CATEGORY.WING) and Wings.has(itemId):
 		var wings := Wings.create(itemId)
 		if wings:

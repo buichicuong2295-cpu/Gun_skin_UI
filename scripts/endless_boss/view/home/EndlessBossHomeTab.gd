@@ -6,7 +6,7 @@
 ## granted meanwhile play one by one (the bar slides to the milestone, the chest shakes, the "cleared" popup, its gifts
 ## fly), then the new offer popup (lose / time out), then the stronger popup.
 ## _btnTool (non-live only) opens EndlessBossHomeCheat.
-## TODO(GĐ3): HUD avatar frame (ItemConfig.getEndlessBossAvatarFrame)
+## My avatar takes my HUD's getEndlessBossAvatarFrame.
 class_name EndlessBossHomeTab
 extends EndlessBossTab
 
@@ -90,7 +90,7 @@ func _ready() -> void:
 	_adjust()
 	_initEnergyCost()  # the labels have their layout now
 	_updatePlayInProgress()
-	_gridViewLeft.position = Vector2(10 - _gridViewLeft.getMargin(), (ui("_root") as Control).size.y * (1 - 0.67))
+	_placeGridViewLeft()
 	_updateMapInfo()
 	_reloadMapRewards()
 	_mapProgress.reload()
@@ -99,7 +99,9 @@ func _ready() -> void:
 func _initAvatar() -> void:
 	var img: Control = ui("_imgUserAvatar")
 	var me := LobbyModule.getInstance().getMyUserInfo()
-	_userAvatar = Avatar.create(str(me.get("avatar", "")), Avatar.AVATAR_TYPE_SQUARE)
+	var hud := ItemSet.getMine().getHUD()
+	var border := Avatar.getEndlessBossAvatarFrame(hud.getId()) if hud else ""
+	_userAvatar = Avatar.create(str(me.get("avatar", "")), Avatar.AVATAR_TYPE_SQUARE, border)
 	_userAvatar.setUserID(UserData.currentUserId, true)
 	img.add_child(_userAvatar)
 	var half := img.size * img.scale * 0.5
@@ -217,7 +219,7 @@ func _runSequence(spine: EventSpine, names: Array) -> void:
 
 
 func _initEnergyCost() -> void:
-	var strEnergyCost := MeowUtils.formatNumber(_inventory.getEnergyData().getEnergyCostToPlay(), 13)
+	var strEnergyCost := StrUtils.formatNumber(_inventory.getEnergyData().getEnergyCostToPlay(), 13)
 	(ui("_txtBtnPlayCost") as Label).text = strEnergyCost
 	(ui("_txtBtnQuickPlayCost") as Label).text = strEnergyCost
 	_txtBtnPlayCost = EndlessBossUi.textWithIconFromLabel(ui("_txtBtnPlayCost"), EndlessBossUtils.getEnergyImgPath())
@@ -251,8 +253,14 @@ func _initGridViewRight() -> void:
 	_gridViewLeft = GridView.create(1)
 	_gridViewLeft.setMargin(margin)
 	root.add_child(_gridViewLeft)
-	_gridViewLeft.position = Vector2(10 - margin, root.size.y * (1 - 0.67))
 	_reloadOfferIcon()
+
+
+## anchor (0, 1) at (10 - margin, root.height * 0.67) (Cocos). GridView keeps its centre when its cells change: placed
+## again after each setCells (an offer coming / expiring moved the icon by half its size)
+func _placeGridViewLeft() -> void:
+	var root: Control = ui("_root")
+	_gridViewLeft.position = Vector2(10 - _gridViewLeft.getMargin(), root.size.y * (1 - 0.67))
 
 
 ## the offer icon only while an offer is valid; expired -> out of the grid
@@ -262,10 +270,12 @@ func _reloadOfferIcon(_d = null) -> void:
 	var offer = _manager.getOffer()
 	if offer == null:
 		_gridViewLeft.setCells([], true)
+		_placeGridViewLeft()
 		return
 	var offerIcon := EndlessBossOfferIcon.create(offer)
 	offerIcon.setExpiredCallback(func(_icon = null): _reloadOfferIcon())
 	EndlessBossUi.setGridCells(_gridViewLeft, [offerIcon])
+	_placeGridViewLeft()
 
 
 func getOfferIcon() -> EndlessBossOfferIcon:
@@ -475,7 +485,7 @@ func _reloadScenario() -> void:
 
 
 func _reloadPower() -> void:
-	(ui("_txtUserPower") as Label).text = MeowUtils.formatNumber(_inventory.getTotalPower(), 13)
+	(ui("_txtUserPower") as Label).text = StrUtils.formatNumber(_inventory.getTotalPower(), 13)
 
 
 func _reloadStreak() -> void:

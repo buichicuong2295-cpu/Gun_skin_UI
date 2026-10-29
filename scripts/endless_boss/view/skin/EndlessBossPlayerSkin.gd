@@ -3,7 +3,6 @@
 ## play the skin turns to face up, is scaled to SPRITE_SIZE, shoots and flashes red when hit.
 ## The default skin (-31) is not in gun_skin_config.json: it is built from its GUN_SKIN_CONFIGS entry here
 ## (atlas ingame_player_default, idle "idle", shoot "attack", time scale 2.5, mix 0.1).
-## TODO(GĐ2): SpineWings.adjustPosEndlessBoss (spine wings 200 px lower)
 class_name EndlessBossPlayerSkin
 extends BaseNode
 
@@ -92,23 +91,41 @@ func setGunSkin(skinID: int) -> void:
 			var bubble := EventSpine.create(Res.spine_endless_boss_ingame_player_bubble, "idle", true)
 			bubble.position = Vector2(0, -20)
 			_gunSkin.add_child(bubble)
-		_gunSkin.rotation_degrees = rotation
+		# on the sprite object (the gun skin's spine: its room rotation -90 / scale replaced, not multiplied):
+		# setScale(1), then its bounding width -> SPRITE_SIZE
+		var sprite := _getGunSkinSpriteObject()
+		sprite.rotation_degrees = rotation
+		sprite.scale = Vector2.ONE
 		var w := _skinWidth()
-		_gunSkin.scale = Vector2.ONE * (EndlessBossConfig.EBPlayer.SPRITE_SIZE / w * scaleFactor if w > 0 else scaleFactor)
-	elif skinID == ItemConstants.ITEM_ID.ROYAL_GUN_SKIN:
-		_gunSkin.position.y = -50
+		sprite.scale = Vector2.ONE * (EndlessBossConfig.EBPlayer.SPRITE_SIZE / w * scaleFactor if w > 0 else scaleFactor)
+	else:
+		# the sprite object upright (the room's -90 replaced); the royal gun 50 px up
+		var sprite := _getGunSkinSpriteObject()
+		sprite.rotation_degrees = 0
+		if skinID == ItemConstants.ITEM_ID.ROYAL_GUN_SKIN:
+			sprite.position.y = -50
 	_allowShootAnim = true
 	(ui("_nodeGunSkin") as Control).add_child(_gunSkin)
 
 
-## the sprite's bounding width (GunSkin keeps a configured width)
+## _gunSkinSpriteObject: the GunSkin's spine, or the default skin spine
+func _getGunSkinSpriteObject() -> Node2D:
+	if _gunSkin is GunSkin and is_instance_valid((_gunSkin as GunSkin)._spine):
+		return (_gunSkin as GunSkin)._spine
+	return _gunSkin
+
+
+## the sprite object's bounding width at scale 1 (the skeleton's bounds)
 func _skinWidth() -> float:
+	var sp: SpineSprite = null
 	if _gunSkin is GunSkin:
-		return (_gunSkin as GunSkin).getWidth()
-	if _defaultSpine and _defaultSpine.getSprite():
-		var sp := _defaultSpine.getSprite()
-		var b := sp.get_skeleton().get_bounds() if sp.get_skeleton() else Rect2()
-		return b.size.x if b.size.x > 0 else EndlessBossConfig.EBPlayer.SPRITE_SIZE
+		sp = (_gunSkin as GunSkin)._spine
+	elif _defaultSpine:
+		sp = _defaultSpine.getSprite()
+	if is_instance_valid(sp) and sp.get_skeleton():
+		var b := sp.get_skeleton().get_bounds()
+		if b.size.x > 0:
+			return b.size.x
 	return EndlessBossConfig.EBPlayer.SPRITE_SIZE
 
 
@@ -123,9 +140,10 @@ func setWings(skinID: int) -> void:
 		_wings = Wings.create(skinID)
 	if not _wings:
 		return
-	# Wings.setWingRotation(r) = r - 90; scale 0.6 with y mirrored
-	_wings.rotation_degrees = (180 if _isIngame else 0) - 90
+	# scale 0.6 with y mirrored
+	Wings.setWingRotation(_wings, skinID, 180 if _isIngame else 0)
 	_wings.scale = Vector2(0.6, -0.6)
+	Wings.adjustPosEndlessBoss(_wings, skinID)
 	(ui("_nodeWings") as Control).add_child(_wings)
 
 
@@ -160,5 +178,8 @@ func resetColor() -> void:
 		_gunSkin.modulate = Color.WHITE
 
 
+## getContentSize().height of the sprite object (an sp.SkeletonAnimation): only cocos2d-html5 sets it (to the skeleton
+## data's height); the native spine runtime never does, so it is 0 there. The boss mode only runs native (its orbits
+## load with jsb.fileUtils): the laser point stays at the skin's origin, where the laser beam starts (FIRE_POINTS[0])
 func getGunSkinHeight() -> float:
-	return _skinWidth()
+	return 0.0

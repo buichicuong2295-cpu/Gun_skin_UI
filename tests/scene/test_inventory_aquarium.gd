@@ -33,6 +33,7 @@ func _skinCell(tab: FishSkinTabUI, id: int) -> FishSkinCellUI:
 func run() -> int:
 	var args := OS.get_cmdline_user_args()
 	_shots = args[1] if args.size() > 1 else ""
+	SafeArea.applyLetterbox()  # main._ready (no-op without env SAFE_AREA / a notch)
 	var im := ItemsManager.getInstance()
 	im.clear()
 	ItemSet.getMine().resetOnLogin()
@@ -67,6 +68,12 @@ func run() -> int:
 		and tab._listViewSkins.get_items().size() == tab._skins.size() + 1)
 	_check("chosen fish title", (tab.ui("_txtFishChosen") as Label).text == Localization.text("txt_background_freemode"))
 	_check("list under the room, above the table", tab._listView.position.y == tab._roomBgWidth() + 30 and tab._listView.size.y > 200)
+	# the turned room picture (height = tab width) covers the top of the tab edge to edge on every screen height
+	# (pivot from the 1136 px design: 30 px gap on the right, 33 px above the top on a 640x1254 safe area)
+	var roomBg: Control = tab.ui("_imgRoomBg")
+	var roomRect := (tab.get_global_transform().affine_inverse() * roomBg.get_global_transform()) * Rect2(Vector2.ZERO, roomBg.size)
+	_check("room picture fills the top (%s, tab %s)" % [roomRect, tab.size], roomRect.position.distance_to(Vector2.ZERO) < 1.0
+		and absf(roomRect.size.x - tab.size.x) < 1.0 and absf(roomRect.size.y - tab._roomBgWidth()) < 1.0)
 	await _shot("aquarium_default")
 
 	# ── owned skins ──

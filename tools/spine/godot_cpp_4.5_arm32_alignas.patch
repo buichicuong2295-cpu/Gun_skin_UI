@@ -1,0 +1,33 @@
+diff --git a/binding_generator.py b/binding_generator.py
+index 69ec3f3..e121a20 100644
+--- a/binding_generator.py
++++ b/binding_generator.py
+@@ -587,7 +587,14 @@ def generate_builtin_class_header(builtin_api, size, used_classes, fully_used_cl
+ 
+     result.append(f"class {class_name} {{")
+     result.append(f"\tstatic constexpr size_t {snake_class_name}_SIZE = {size};")
+-    result.append(f"\tuint8_t opaque[{snake_class_name}_SIZE] = {{}};")
++    # alignas: 32-bit ARM faults (SIGBUS) on an unaligned ldrd, e.g. RID.is_valid() on an RID at an odd address
++    # (backport of upstream godot-cpp master)
++    alignment = 8 if size >= 8 else 4
++    if class_name == "RID":
++        alignment = "uint64_t"
++    elif is_packed_array(class_name):
++        alignment = "void *"
++    result.append(f"\talignas({alignment}) uint8_t opaque[{snake_class_name}_SIZE] = {{}};")
+ 
+     result.append("")
+     result.append("\tfriend class Variant;")
+diff --git a/include/godot_cpp/variant/variant.hpp b/include/godot_cpp/variant/variant.hpp
+index 5d314a7..e9cc6c7 100644
+--- a/include/godot_cpp/variant/variant.hpp
++++ b/include/godot_cpp/variant/variant.hpp
+@@ -45,7 +45,7 @@ namespace godot {
+ class ObjectID;
+ 
+ class Variant {
+-	uint8_t opaque[GODOT_CPP_VARIANT_SIZE]{ 0 };
++	alignas(8) uint8_t opaque[GODOT_CPP_VARIANT_SIZE]{ 0 };
+ 
+ 	friend class GDExtensionBinding;
+ 	friend class MethodBind;

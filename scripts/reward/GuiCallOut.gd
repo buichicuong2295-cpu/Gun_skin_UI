@@ -55,8 +55,16 @@ func _ctor(t: String, ty: int, color) -> void:
 	elif GC.DEFAULT_LANGUAGE == LangsConfig.TH:
 		LabelStyle.setFontSize(text, 19)
 	add_child(text)
+	# a Label off the tree keeps its 1 px width: a callout built before add_child wraps its text once in the tree
+	text.resized.connect(_onTextResized, CONNECT_DEFERRED)
 	setType(ty)
 	setString(t)
+
+
+## refits the frame height (and the text y) to the text wrapped at its real width
+func _onTextResized() -> void:
+	if not is_equal_approx(frame.size.y, max(text.size.y * 1.5 + 50, 150)):
+		_updateHeight()
 
 
 func _frameScale() -> Vector2:

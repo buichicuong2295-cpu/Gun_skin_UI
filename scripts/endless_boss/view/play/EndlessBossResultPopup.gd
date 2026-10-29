@@ -42,9 +42,9 @@ func setBtnContinueCallback(cb: Callable) -> void: _btnContinueCallback = cb
 
 ## endless_boss.ResponsePlayResult
 func setPlayResult(response) -> void:
-	(ui("_txtDamage") as Label).text = MeowUtils.formatNumber(float(response.get("damagedBoss", 0)), 13)
+	(ui("_txtDamage") as Label).text = StrUtils.formatNumber(float(response.get("damagedBoss", 0)), 13)
 	(ui("_txtTime") as Label).text = TimeUtil.toMMSS(floorf(float(response.get("timeElapsed", 0)) * 0.001))
-	(ui("_txtMonsters") as Label).text = MeowUtils.formatNumber(float(response.get("monstersKilled", 0)), 13)
+	(ui("_txtMonsters") as Label).text = StrUtils.formatNumber(float(response.get("monstersKilled", 0)), 13)
 	var rewards := ItemGiftData.createFromDataGifts(response.get("rewards", []))
 	var layout: Control = ui("_layoutRewards")
 	if rewards.is_empty():

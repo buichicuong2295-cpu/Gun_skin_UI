@@ -26,14 +26,14 @@ func _init_() -> void:
 	(ui("_pnl") as Control).mouse_filter = Control.MOUSE_FILTER_PASS
 
 
-func _initAvatar(_hudId: int = 0) -> void:
+## _initAvatar(hudId): the HUD's friend frame; the JS ctor calls it without a hud id (the default frame)
+func _initAvatar(hudId: int = 0) -> void:
 	var holder := ui("_imgAvatar") as Control
 	if holder == null:
 		return
 	if is_instance_valid(_avatar):
 		_avatar.queue_free()
-	# TODO(GĐ4): the HUD's friend avatar frame (ItemConfig.getFriendAvatarFrame is not ported)
-	_avatar = Avatar.create("", Avatar.AVATAR_TYPE_SQUARE)
+	_avatar = Avatar.create("", Avatar.AVATAR_TYPE_SQUARE, Avatar.getFriendAvatarFrame(hudId))
 	holder.add_child(_avatar)
 	_avatar.position = holder.size * 0.5
 	_avatar.adaptWithSize(holder.size.x, holder.size.y)

@@ -87,7 +87,7 @@ texture_margin_bottom = 11.0
 [sub_resource type="LabelSettings" id="LabelSettings_13"]
 font = ExtResource("3476")
 font_size = 25
-outline_size = 1
+outline_size = 3
 outline_color = Color(1, 0, 0, 1)
 shadow_size = 1
 shadow_color = Color(0.11765, 0.56471, 1, 1)
@@ -316,8 +316,7 @@ pivot_offset = Vector2(0.0, 27.5)
 texture = ExtResource("2521")
 patch_margin_left = 38
 patch_margin_right = 38
-patch_margin_top = 28
-patch_margin_bottom = 27
+metadata/scale9_insets = Vector4i(38, 38, 38, 38)
 mouse_filter = 2
 
 [node name="textFieldCardNo" type="Control" parent="imagePanel/nodeCardNo"]
@@ -372,8 +371,7 @@ pivot_offset = Vector2(0.0, 27.5)
 texture = ExtResource("2521")
 patch_margin_left = 38
 patch_margin_right = 38
-patch_margin_top = 28
-patch_margin_bottom = 27
+metadata/scale9_insets = Vector4i(38, 38, 38, 38)
 mouse_filter = 2
 
 [node name="textFieldCvv" type="Control" parent="imagePanel/nodeCvv"]

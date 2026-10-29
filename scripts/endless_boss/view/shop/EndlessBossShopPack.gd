@@ -1,7 +1,7 @@
 ## EndlessBossShopPack — ported from src/game/endless-boss/view/shop/EndlessBossShopPack.js
 ## A shop cell: gear (type + rarity), chest, or item (name, icon, boss mode stats of a skin); amount, flame cost,
 ## "left today", locked (grey + "need scenario N") until unlocked / while no buy is left, new red dot.
-## TODO(GĐ6): AnimationUtils.lightSweep shader on the highlighted pack (a white flash stands in)
+## animLightSweep: one AnimationUtils.lightSweep (bright 0.4) over the background of the highlighted pack.
 class_name EndlessBossShopPack
 extends BaseNode
 
@@ -107,7 +107,7 @@ func _showNameLines(isGear: bool) -> void:
 
 func setCost(cost: float) -> void:
 	var txt: Label = ui("_txtCost")
-	txt.text = MeowUtils.formatNumber(cost, 13)
+	txt.text = StrUtils.formatNumber(cost, 13)
 	txt.size = txt.get_combined_minimum_size()
 	_alignCost.call_deferred()
 
@@ -128,7 +128,7 @@ func setRemainBuy(remain: int, limit: int) -> void:
 	if limit >= 9007199254740991:
 		txt.visible = false
 		return
-	txt.text = Localization.text("txt_remain_buy").replace("{amount}", MeowUtils.formatNumber(remain, 13) + "/" + MeowUtils.formatNumber(limit, 13))
+	txt.text = Localization.text("txt_remain_buy").replace("{amount}", StrUtils.formatNumber(remain, 13) + "/" + StrUtils.formatNumber(limit, 13))
 	txt.visible = true
 
 
@@ -158,6 +158,5 @@ func getData() -> EndlessBossShopData.ShopPack: return _data
 
 func animLightSweep() -> void:
 	var bg: CanvasItem = ui("_imgBg")
-	var t := bg.create_tween()
-	t.tween_property(bg, "modulate", Color(1.6, 1.6, 1.6), 0.25)
-	t.tween_property(bg, "modulate", Color.WHITE, 0.5)
+	ShaderUtils.clearGLProgramState(bg)
+	ShaderUtils.animLightSweep(bg, 1.5, 1, 60, 1, 1, 0.4)

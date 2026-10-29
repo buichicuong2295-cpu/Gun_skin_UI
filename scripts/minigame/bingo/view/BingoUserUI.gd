@@ -1,7 +1,8 @@
 ## BingoUserUI — ported from src/game/mini-game/menu/bingo/view/BingoUserUI.js (layout Res.BINGO_USER_CSS)
 ## My panel in Bingo: avatar, name, gold ("+" opens the gold shop), 3 bet buttons, auto bet, gold bet bar, level bar,
 ## x2 exp item, my ticket on 5 dish slots, "wait" when one number is missing, "Thắng +N", crown, win / lose badge.
-## Node = Cocos node (zero size). TODO(GĐ3): HUD avatar frame (hudConfig.getMinigameAvatarFrame)
+## Node = Cocos node (zero size). No HUD frame: _initAvatar reads getMinigameAvatarFrame but builds a plain circle
+## Avatar (JS).
 class_name BingoUserUI
 extends BaseNode
 
@@ -15,6 +16,7 @@ var _activeIndexBtnBet := 0
 var _isShowedNumber := false
 var _currSellectBtn := 0
 var _currGold := 0.0
+var _winGoldShown := 0.0  # gold after the win that showWin was called with (BingoManager._showPendingWinGold)
 var _goldBetting := 0.0
 var _lastGoldBet := 0.0
 var _isBet := false
@@ -139,6 +141,7 @@ func _initGUI() -> void:
 
 func _reset() -> void:
 	_goldBetting = 0
+	_winGoldShown = 0
 	_isShowedNumber = false
 	listNumberBingo = BingoUtils.createEmptyBingoBox()
 	(ui("_imgAutoBet") as Control).visible = _isAutoBet
@@ -185,9 +188,9 @@ func onTouchEndEvent(sender: Control) -> void:
 				_onActiveButtonBet(i)
 
 
-## TODO(GĐ3): ShopModule.cmdSendShopInfo(SHOP_GOLD) + PoolFunction.SHOP_SHOW_SHOP
+## cmdSendShopInfo(SHOP_GOLD) + PoolFunction.SHOP_SHOW_SHOP
 func _onBtnAddClick() -> void:
-	PopupManager.showPopupUnavailable()
+	ShopModule.getInstance().openShop(ShopConstant.SHOP_TYPE.SHOP_GOLD)
 
 
 func _onBtnAutoBetClick() -> void:
@@ -299,6 +302,7 @@ func showEffectLost() -> void:
 func showWin(dtime: float, numGold: float, nGold: float) -> void:
 	if numGold <= 0:
 		return
+	_winGoldShown = nGold
 	var box: Control = ui("_imgBox")
 	var text := Utility.createText(Localization.text("txt_win") + " +" + MeowUtils.formatNumber(numGold, 13, true), 40)
 	Utility.setTextColor(text, Color8(252, 245, 55))
@@ -377,12 +381,25 @@ func _initListIndex(amount: int) -> void:
 
 func fastShowAllNumber(numbers: Array) -> void:
 	if _isShowedNumber:
-		for k in numbers.size():
-			if k >= listIndex.size():
-				break
-			var index: int = listIndex[k]
-			Utility.reloadImageTexture(listImgDish[index], BingoUtils.getImgDish(numbers[k]))
-			(listNumber[k] as Label).text = str(numbers[k])
+		# same ticket (the order may differ: setValue shuffles): keep the dishes and their lit state
+		var shown := []
+		for s in listImgDish.size():
+			if (listImgDish[s] as Control).visible:
+				shown.append(int((listNumber[s] as Label).text))
+		if BingoUtils.isSameTicketNumbers(shown, numbers):
+			return
+		# really another ticket: rebuild on the shown dishes (listIndex was just re-randomized), none lit
+		var j := 0
+		listNumberBingo = BingoUtils.createEmptyBingoBox()
+		for k in listImgDish.size():
+			if not (listImgDish[k] as Control).visible or j >= numbers.size():
+				continue
+			var number: int = numbers[j]
+			j += 1
+			listNumberBingo[number] = k
+			(listNumber[k] as Label).text = str(number)
+			(listImgDish[k] as Control).modulate.a = 127.0 / 255
+			Utility.reloadImageTexture(listImgDish[k], BingoUtils.getImgDish(number))
 		return
 	_isShowedNumber = true
 	for i in numbers.size():

@@ -1,8 +1,8 @@
 ## LatCaModule — ported from src/game/mini-game/menu/LatCa/LatCaModule.js (+ cmd/LatCaRequests.js, cmd/LatCaResponses.js)
 ## Lật Cá (MINIGAME3): everyone bets gold, each bettor gets a billiard ball with a hidden fish number, the highest
 ## number takes the pot. Network, game flow and the callbacks of LatCaScene (SCREEN_ID.LATCA).
-## TODO(GĐ3): OfferData MG03, ShopModule (showShop)
-## TODO(GĐ4): InviteFriendToBoardModule (called to a freemode room), notification layer
+## TODO(GĐ3): ShopModule (showShop)
+## TODO(GĐ4): InviteFriendToBoardModule (called to a freemode room)
 class_name LatCaModule
 extends RootNetworkHandler
 
@@ -139,7 +139,7 @@ func sendMG3ReadyRequest() -> void:
 
 
 func sendMG3EnterRequest() -> void:
-	# TODO(GĐ3): OfferData.removeOffersByType(MG03)
+	OfferData.getInstance().removeOffersByType(OfferConstant.TYPE.MG03)
 	data.reset()
 	sendPacketId(PacketId.MINIGAME3_ENTER)
 	activeBetButton(0)
@@ -206,6 +206,8 @@ func onMG3EnterResponse(cmd: MG3EnterResponse) -> void:
 		updateListBetAmounts(cmd.buttonsList)
 		if _scene():
 			_scene().updateListPlayers(data.listPlayers)
+			if getStatus() == STATUS_STARTED:
+				_scene().syncBetPlayersCards()
 		activeBetButton(1)
 		sendMG3ReadyRequest()
 		updateMaxGiftCnt(int(LobbyModule.getInstance()._data.get("MINIGAME3_DAILY_GIFT_SEND", 0)))
@@ -268,6 +270,9 @@ func onMG3BetResponse(cmd: MG3BetResponse, id: int) -> void:
 		return
 	var layer := _scene()
 	if not layer:
+		# scene still loading: keep the bet in data so the ball is lit on entering (updateListPlayers / updateBetStatus)
+		if cmd.result == RESULT_CODE_SUCCESS and not data.isMe(cmd.userId):
+			data.playerBetLatCa(cmd.userId, cmd.amount, cmd.gold)
 		return
 	if layer.isDealing():
 		cmd.cmdID = id
@@ -298,11 +303,20 @@ func onMG3GiftResponse(cmd: MG3GiftResponse) -> void:
 					layer.updateRing()
 			elif data.isMe(cmd.toUserId):
 				updateUserGold(cmd.toGold)
-				if data.getPlayer(cmd.fromUserId) and layer:  # TODO(GĐ4): notifyFriendSendMeGift
-					layer.doActionUserTakeGift(cmd.fromUserId)
+				var player := data.getPlayer(cmd.fromUserId)
+				if player:
+					NotificationLayer.getInstance().notifyFriendSendMeGift(player.getDisplayName(), player.getAvatar(),
+						DataLatCa.getGiftNameByMode(data.getMode()), cmd.amount)
+					if layer:
+						layer.doActionUserTakeGift(cmd.fromUserId)
 			else:
-				if data.getPlayer(cmd.fromUserId) and data.getPlayer(cmd.toUserId) and layer:  # TODO(GĐ4): notify
-					layer.doActionPlayerSendGift(cmd.fromUserId, cmd.toUserId)
+				var fromPlayer := data.getPlayer(cmd.fromUserId)
+				var toPlayer := data.getPlayer(cmd.toUserId)
+				if fromPlayer and toPlayer:
+					NotificationLayer.getInstance().notifyFriendSendFriendGift(fromPlayer.getAvatar(), fromPlayer.getDisplayName(),
+						toPlayer.getDisplayName(), DataLatCa.getGiftNameByMode(data.getMode()), cmd.amount)
+					if layer:
+						layer.doActionPlayerSendGift(cmd.fromUserId, cmd.toUserId)
 			if data.getMode() == MODE.GOLD:
 				LobbyModule.getInstance().sendUpdateInventory()
 		-1:
@@ -342,7 +356,7 @@ func resetZOderPlayers() -> void:
 
 
 func showShop() -> void:
-	PopupManager.showPopupUnavailable()  # TODO(GĐ3): ShopModule.cmdSendShopInfo(SHOP_GOLD)
+	ShopModule.getInstance().openShop(ShopConstant.SHOP_TYPE.SHOP_GOLD)  # cmdSendShopInfo(SHOP_GOLD) + SHOP_SHOW_SHOP
 
 
 func hideInteractMenu() -> void:
@@ -433,7 +447,7 @@ func onPlayerJoinRoom(playerData: DataLatCa.Player) -> void:
 	if not uiUpdated:
 		return
 	playerSayHi(playerData.userId)
-	# TODO(GĐ4): notification layer notifyJoinRoom
+	NotificationLayer.getInstance().notifyJoinRoom(playerData.getDisplayName(), playerData.getAvatar())
 
 
 func leaveRoom(nextScreen: int = -1) -> void:
@@ -448,6 +462,11 @@ func onPlayerLeaveRoom(playerId: int) -> void:
 	if not layer:
 		return
 	layer.playerLeaveRoom(playerId)
+	# as the JS: looked up after data.onPlayerLeaveRoom reset the seat (userId -1), so it is not found any more and
+	# Lat Ca shows no leave toast (BC / Bingo look the player up first)
+	var player := data.getPlayer(playerId)
+	if player:
+		NotificationLayer.getInstance().notifyLeaveRoom(player.getDisplayName(), player.getAvatar())
 	if not layer.resultEffect or playerId != layer.getWinID():
 		layer.updateListPlayers(data.listPlayers)
 	else:

@@ -188,18 +188,18 @@ func _onBtnInventoryClicked() -> void:
 func setToken(token: float) -> void:
 	_token = token
 	if is_instance_valid(_txtToken):
-		_txtToken.text = MeowUtils.formatNumber(token, 7)
+		_txtToken.text = StrUtils.formatNumber(token, 7)
 
 
 func _setGold(gold: float) -> void:
 	_gold = gold
-	_txtGold.text = MeowUtils.formatNumber(gold, 7)
+	_txtGold.text = StrUtils.formatNumber(gold, 7)
 
 
 func _setGem(gem: float) -> void:
 	_gem = gem
 	if is_instance_valid(_txtDiamond):
-		_txtDiamond.text = MeowUtils.formatNumber(gem, 7)
+		_txtDiamond.text = StrUtils.formatNumber(gem, 7)
 
 
 func _showTutorial() -> void:
@@ -413,7 +413,7 @@ func spentToken(amount: float) -> void:
 func _setReward(itemID: int, itemAmount: float) -> void:
 	if itemID == 0 or itemAmount <= 0:
 		return
-	_txtReward.text = MeowUtils.formatNumber(itemAmount, 10)
+	_txtReward.text = StrUtils.formatNumber(itemAmount, 10)
 	Utility.reloadImageTexture(_imgReward, ItemUtils.getItemImage(itemID))
 	_imgReward.pivot_offset = Vector2(0, _imgReward.size.y * 0.5)  # anchor (0, 0.5)
 	EventUiUtils.fitMax(_imgReward, REWARD_WIDTH, REWARD_WIDTH)

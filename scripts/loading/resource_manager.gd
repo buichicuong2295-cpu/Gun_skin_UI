@@ -171,7 +171,7 @@ func _createResources(screen_id: int) -> ResourceInfo:
 		return _withResMg(ResourceInfo.new(ResourceLists.res_evt14(), ResourceLists.sound_e14()), "20")
 	if screen_id == S.POKER:
 		return _withResMg(ResourceInfo.new(ResourceLists.res_poker(), ResourceLists.sound_poker()), "21")
-	if screen_id == S.EVENT_28:
+	if screen_id == S.EVENT_28 or screen_id == S.EVENT_37:
 		return ResourceInfo.new(ResourceLists.res_evt28(), ResourceLists.sound_bubble_shark())
 	if screen_id == S.ENDLESS_BOSS:
 		return ResourceInfo.new(ResourceLists.res_endless_boss(), ResourceLists.sound_endless_boss())
@@ -195,6 +195,10 @@ func _event27Sheets() -> Array:
 func _withRoomUi(info: ResourceInfo) -> ResourceInfo:
 	info.addResource(ResourceInfo.CCS_JSON, [Res.GLevelUp, UnlockGunPopup.CCS, UnlockGunPopup.GUN_CCS])
 	info.addResource(ResourceInfo.IMAGE, [Res.popup_unlock_gun_1, Res.popup_unlock_gun_2])
+	# the jelly boss (Megalot): its board layout and spines were loaded when it swam in (~60 ms on a PC, 150-220 ms on
+	# a Galaxy A10, the 617 KB skeleton the most of it)
+	info.addResource(ResourceInfo.CCS_JSON, [Megalot.CCS])
+	info.addResource(ResourceInfo.SPINE, [Res.spine_Megalot, Res.spine_MegalotGacha])
 	return info
 
 

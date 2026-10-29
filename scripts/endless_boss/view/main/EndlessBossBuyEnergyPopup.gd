@@ -51,7 +51,7 @@ static func _num(v: float) -> String:
 
 func _updateCost() -> void:
 	var txt: Label = ui("_txtCost")
-	txt.text = MeowUtils.formatNumber(_data.getCost(), 13)
+	txt.text = StrUtils.formatNumber(_data.getCost(), 13)
 	txt.size = txt.get_combined_minimum_size()
 	EndlessBossUi.alignCenterNodes([txt, ui("_imgCostIcon")], 5)
 	GameUtils.setGrayScaleEnabled(ui("_imgBtnBuy"), _data.getRemainBuyCount() <= 0)
@@ -67,7 +67,7 @@ func _updateLimit() -> void:
 	txt.visible = true
 	if buyCount < limit:
 		var s := Localization.text("txt_remain_buy_2").replace("@color@", "#96F202") \
-			.replace("{amount}", MeowUtils.formatNumber(buyCount, 13) + "/" + MeowUtils.formatNumber(limit, 13))
+			.replace("{amount}", StrUtils.formatNumber(buyCount, 13) + "/" + StrUtils.formatNumber(limit, 13))
 		EndlessBossUi._setText(txt, HtmlText.richTextStrToHtmlStr(s))
 	else:
 		EndlessBossUi._setText(txt, Localization.text("txt_out_of_buy_today"))

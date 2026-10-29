@@ -1,7 +1,7 @@
 ## QuestGift — ported from src/game/quest/view/QuestGift.js (layout Ccs.QuestGiftWeekly)
 ## A weekly gift: rotating glow, item icon (105 px high), amount; moves to posTo, jumps to posJumpTo, then shows the
 ## glow and fades in the basic / reborn / VIP detail. Positions are Cocos world points; the node's origin is the icon.
-## TODO(GĐ3): RebornArmorial in _nodeReborn.
+## _nodeReborn: my RebornArmorial (MINI).
 class_name QuestGift
 extends BaseNode
 
@@ -41,6 +41,9 @@ func _setup(id: int, amount: float, posTo: Vector2, posJumpTo: Vector2) -> void:
 	(ui("_txtCurrecyReborn") as Label).text = "0"
 	(ui("_txtCurrecyVIP") as Label).text = "0"
 	(ui("_txtCurrecyBasic") as Label).text = MeowUtils.formatNumber(amount, 9, true)
+	# reborn: new RebornArmorial(game.userData.getLevelReborn(), MINI)
+	var rebornIcon := RebornArmorial.new(int(LobbyModule.getInstance().getMyUserInfo().get("levelReborn", 0)), RebornArmorial.TYPE_MINI)
+	(ui("_nodeReborn") as Node).add_child(rebornIcon)
 
 
 ## setPosition(pos) then the move (0.15 s) -> jump (0.36 s, random height 5..50, 3..4 jumps) -> glow -> detail

@@ -138,7 +138,11 @@ func cmdAccumulateClaimResponse(cmd: CmdAccumulateClaimResponse) -> void:
 		if newStatus == 2 and prevStatus == 1:
 			listGift.append_array(milestone.giftList)
 	var giftDataArr := listGift.map(func(g): return RewardItemData.createWithData(g.itemID, g.amount))
-	# TODO(GĐ3): ItemsManager.addItemInventoryAmount(itemId, amount, exp) for timed items (getTimeConst days)
+	# timed items (getTimeConst days) go into the inventory now
+	for g in listGift:
+		var exp := getTimeConst(g.itemID) * 3600 * 24
+		if exp > 0:
+			ItemsManager.getInstance().addItemInventoryAmount(g.itemID, g.amount, exp)
 	var accPopup = getAccumulatePopup()
 	if accPopup:
 		accPopup.updateListDisplay(true)

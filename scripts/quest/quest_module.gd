@@ -109,6 +109,8 @@ func onQuestListResponse(response: QuestListResponse) -> void:
 	data.setListGift(response.listGift)
 	for quest in response.quests:
 		data.updateQuest(quest)
+		if response.status == QuestConstants.QUEST_LIST_RESPONSE_TYPE.COMPLETED and quest.isFinished():
+			NotificationLayer.getInstance().notifyQuestComplete(quest)
 	data.sortListQuests()
 	data.setQuickFinishCost(response.quickFinishCost, response.quickFinishUnit)
 	data.numOfRefresh = response.numOfRefresh

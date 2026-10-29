@@ -44,7 +44,7 @@ func run() -> int:
 	info["medal"] = 300.0
 	info["level"] = 20
 	var wings := im.getItemsConfigByCategories([ItemConstants.CATEGORY.WING]).filter(func(c): return Wings.has(c.getId()))
-	var guns := im.getItemsConfigByCategories([ItemConstants.CATEGORY.GUN_SKIN])
+	var guns := im.getItemsConfigByCategories([ItemConstants.CATEGORY.GUN_SKIN]).filter(func(c): return GunSkin.has(c.getId()))
 	var fish := im.getItemsConfigByCategories([ItemConstants.CATEGORY.FISH_SKIN]).filter(func(c): return not c.isSkinDefault())
 	var now := int(SystemModule.getInstance().getTimeServer() / 1000.0)
 	# [shopId, itemId, price, unit, level, amount, cooldown, promotionEnd]
@@ -122,6 +122,10 @@ func run() -> int:
 	oc.putInt(now + 3600)
 	DailyModule.getInstance().onGameMessage(PacketId.DAILY_ONLINE_CLAIM, oc.getData())
 	await get_tree().create_timer(0.3).timeout
+	# the gold flies above the items (Godot z_index: tab 1 + item parts up to 2)
+	var coins := shop.find_children("*", "Sprite2D", false, false)  # collect_item (siblings get @Sprite2D@ names)
+	_check("online gold flies above the items", coins.size() > 0 and coins.all(func(c): return c.z_index > 3))
+	await _shot("medal_shop_online_gold")
 	_check("free gift claimed: countdown, no red dot", not gift.hasRedDot() and gift.ui("_textCountdown").visible and info["gold"] == 1002000)
 	var speed := tab.getItemById(30003)
 	_check("level 50 item locked", speed and speed.isLocked() and speed.ui("_nodeLock").visible)
@@ -131,6 +135,9 @@ func run() -> int:
 	shop.activeTab(MedalShopData.Tab.EQUIPMENT)
 	await get_tree().create_timer(0.6).timeout
 	_check("equipment tab", shop._equipmentsTab.visible and shop._equipmentsTab._items.size() == (1 if wings.size() > 0 else 0) + (1 if guns.size() > 0 else 0))
+	if guns.size() > 0:
+		var gunItem = shop._equipmentsTab.getItemById(30009) if shop._equipmentsTab.has_method("getItemById") else null
+		_check("gun skin item: spine preview", gunItem != null and gunItem.find_children("_gunSkin", "GunSkin", true, false).size() == 1)
 	await _shot("medal_shop_equipment")
 	shop.activeTab(MedalShopData.Tab.ITEMS)
 	await get_tree().create_timer(0.3).timeout
@@ -156,10 +163,35 @@ func run() -> int:
 	b.putInt(3)
 	var before := im.getItemAmount(ID.FREEZE)
 	_send(b)
+	var fx := shop._effectTakeItemLayer
+	_check("buy 3: effect layer shown above the tabs", fx.visible and fx.z_index > shop._itemsTab.z_index + 2)
 	await get_tree().create_timer(0.6).timeout
 	_check("bought amount in inventory", im.getItemAmount(ID.FREEZE) == before + 3)
 	_check("buy popup closed", not is_instance_valid(popup) or popup._isHiding)
-	_check("inventory shortcut shown", shop._btnInventory.visible)
+	_check("buy 3: icons fly into the inventory icon", fx.find_children("*", "Sprite2D", false, false).size() == 2 + 3)
+	await _shot("medal_shop_buy_many_0.6s")
+	await get_tree().create_timer(0.55).timeout
+	await _shot("medal_shop_buy_many_1.15s")
+	await get_tree().create_timer(1.5).timeout
+	_check("buy 3: dim gone", fx._blackLayer.modulate.a < 0.01)
+	# buy one (tracker): its icon grows at the item, then flies into the inventory icon
+	b = _packet(PacketId.MEDAL_SHOP_BUY_ITEM)
+	b.putByte(MedalShopData.BUY_SUCCESS)
+	b.putDouble(280)
+	b.putInt(30002)
+	b.putDouble(50)
+	b.putDouble(985000)
+	b.putInt(1)
+	_send(b)
+	_check("buy 1: item icon at the item", fx.visible and fx._iconItem.visible
+		and fx._iconItem.position.distance_to(GameUtils.toLocal(fx, shop.getItemPosition(30002))) < 1)
+	await get_tree().create_timer(0.5).timeout
+	await _shot("medal_shop_buy_one_0.5s")
+	await get_tree().create_timer(0.6).timeout
+	await _shot("medal_shop_buy_one_1.1s")
+	_check("buy 1: flying to the inventory icon", fx._iconItem.position.distance_to(fx._iconContainer.position) < 150)
+	await get_tree().create_timer(1.2).timeout
+	_check("buy 1: effect hidden at the end", not fx.visible)
 	# failure: not enough medal on a medal item -> result popup
 	b = _packet(PacketId.MEDAL_SHOP_BUY_ITEM)
 	b.putByte(MedalShopData.BUY_FAILED_NOT_ENOUGH_MEDAL)
@@ -184,6 +216,16 @@ func run() -> int:
 	_check("quick shop cells = freemode items", quick._cells.size() == freemodeCount and freemodeCount >= 2)
 	_check("medal shown", InventoryItemUI._textWidth(quick.ui("_txtMedal")) > 0 or (quick.ui("_txtMedal") is Label and (quick.ui("_txtMedal") as Label).text == "300"))
 	await _shot("medal_shop_quick")
+	# PIS-2586: the hot deal's old price fits its smaller text (anchor 0, 0.5 at x 10) and the strike line crosses it
+	# at (0.35, 0.45) of the text like JS, not up left of it
+	for cell in quick._cells:
+		if cell._hotDeal and is_instance_valid(cell._txtOldPrice):
+			var old: Label = cell._txtOldPrice
+			var lineAt: Vector2 = cell._txtLine.position + cell._txtLine.pivot_offset
+			var want := Vector2(old.size.x * 0.35, old.size.y * (1 - 0.45))
+			_check("quick hot deal: old price box = its text %s (%s)" % [old.size, old.get_minimum_size()],
+				old.size.is_equal_approx(old.get_minimum_size()) and is_equal_approx(old.position.x, 10))
+			_check("quick hot deal: strike line at %s on the text (%s)" % [lineAt, want], lineAt.distance_to(want) < 0.5)
 	b = _packet(PacketId.MEDAL_SHOP_BUY_ITEM)
 	b.putByte(MedalShopData.BUY_SUCCESS)
 	b.putDouble(280)

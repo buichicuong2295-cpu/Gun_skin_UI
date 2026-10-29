@@ -74,7 +74,7 @@ func _seedShop() -> void:
 	var c := PaymentChannelInfo.new()
 	c.channel = ShopConstant.CHANNEL.ZALOPAY
 	c.setShopType(ShopConstant.SHOP_TYPE.SHOP_GOLD)
-	for price in [20000.0, 50000.0]:
+	for price in [20000.0, 50000.0, 200000.0, 1000000.0]:  # + the premium offers' prices (their token rows)
 		var p := PaymentPackageInfo.new()
 		p.channel = c.channel
 		p.price = price

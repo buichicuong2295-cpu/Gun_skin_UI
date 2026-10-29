@@ -3,7 +3,7 @@
 ## its gems while held), list of achievements (ScrollList over _listAchievement, sorted by progress, finished last),
 ## lock panel (unlock level / days) until achievements are unlocked.
 ## The node's origin is the layout's origin (panel centre is 15 px lower, like the JS widget).
-## TODO(GĐ3): lock opening animation (unlock), TW rich text of the unlock level.
+## unlock: the lock opening animation (nothing calls it in the JS either). TODO(GĐ3): TW rich text of the unlock level.
 class_name AchievementPanel
 extends BaseNode
 
@@ -191,6 +191,31 @@ func checkUnlock() -> void:
 	if not unlocked:
 		InventoryItemUI._setText(ui("_txtLevelUnlock"), str(d.getUnlockLevel()))
 		InventoryItemUI._setText(ui("_txtTimeLeft"), str(d.getUnlockRemainTime()) + " " + Localization.text("day_text"))
+
+
+## unlock: the lock body shakes (+30 / -60 / +30 degrees, 0.2 s each, sine out), fades out 0.5 s while the head
+## fades and flies 20 px up-right, then the lock panel fades out 0.5 s and lets the touches through
+func unlock() -> void:
+	ui("_imgBackgroundProgressBar").visible = false
+	InventoryItemUI._setText(ui("_txtTimeLeft"), "0 " + Localization.text("day_text"))
+	var body: Control = ui("_imgLockBody")
+	var head: Control = ui("_imgLockHead")
+	var lock: Control = ui("_panelLock")
+	body.pivot_offset = body.size * 0.5
+	var t := body.create_tween()
+	for r in [30.0, -60.0, 30.0]:
+		t.tween_property(body, "rotation_degrees", r, 0.2).as_relative().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	t.tween_callback(func():
+		var h := head.create_tween().set_parallel()
+		h.tween_property(head, "modulate:a", 0.0, 0.5)
+		h.tween_property(head, "position", Vector2(20, -20), 0.5).as_relative())
+	t.tween_property(body, "modulate:a", 0.0, 0.5)
+	t.tween_callback(func():
+		var p := lock.create_tween()
+		p.tween_property(lock, "modulate:a", 0.0, 0.5)
+		p.tween_callback(func():
+			ui("_imgBackgroundProgressBar").visible = true
+			lock.mouse_filter = Control.MOUSE_FILTER_IGNORE))
 
 
 ## where claimed rewards fly: achievement points to the icon by the bar, the rest to the top of the screen

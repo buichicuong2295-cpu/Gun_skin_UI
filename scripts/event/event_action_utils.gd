@@ -86,25 +86,18 @@ static func _rich(s: String, strokeColor: String, color: String) -> String:
 	return "<color = %s><stroke = 2;%s>%s</stroke></color>" % [color, strokeColor, s]
 
 
-## NotificationLayer.notifyEventActionAccumulateComplete(index, num, eventNameKey): "<event>: <action with the amount>"
-## with the action icon. NotificationLayer is looked up at run time (scripts/system, owned by another session).
+## NotificationLayer.notifyEventActionAccumulateComplete(index, num, eventNameKey) (the tutorial check is there)
 static func notifyAccumulateComplete(index: int, num: float, eventNameKey: String = "TXT_EVENT13") -> void:
-	var tut := "res://scripts/tutorial/tutorial_data.gd"  # tutorialData.inTutorial() (another session's module)
-	if ResourceLoader.exists(tut):
-		var td = load(tut).getInstance()
-		if td and td.has_method("inTutorial") and td.inTutorial():
-			return
-	var path := "res://scripts/system/notification_layer.gd"
-	if not ResourceLoader.exists(path):
-		return
-	var layer = load(path).getInstance()
-	if layer == null or not layer.has_method("notifyWithOneSpriteAndRichText"):
-		return
+	NotificationLayer.getInstance().notifyEventActionAccumulateComplete(index, num, eventNameKey)
+
+
+## the message of notifyEventActionAccumulateComplete: TEXT_CONSTANT.RICH_TEXT.TXT_EVENT_ACTION_NOTIFY with
+## "<event>: " + the action text, its @num@ the amount in yellow / red stroke, the rest white / black stroke
+static func getAccumulateMessage(index: int, num: float, eventNameKey: String) -> String:
 	var eventName := Localization.text(eventNameKey) + ": "
 	var tokens := Localization.text("txt_event13_action_%d" % index).split("@num@")
 	var parts := []
 	for t in tokens:
 		parts.append(_rich(t, "#000000", "#FFFFFF"))
 	var strNum := _rich(" " + MeowUtils.formatNumber(num, 13, true) + " ", "#FF0000", "#FCCE00")  # addPadding(1)
-	var message := "<stroke = 2;#FF0000><color = #FCCE00>%s </color></stroke>" % eventName + strNum.join(parts)
-	layer.notifyWithOneSpriteAndRichText(message, getSpriteNotify(index), 19)
+	return "<stroke = 2;#FF0000><color = #FCCE00>%s </color></stroke>" % eventName + strNum.join(parts)

@@ -155,7 +155,8 @@ func onReceiveBotSendItemResponse(botId: int, itemId: int, amount: int, userMone
 ## addBotInfo(userName, avatar) (the server's random player): a new bot joins my room
 func addBotInfo(userName: String, avatar: String) -> void:
 	var room := RoomScene.instance
-	if room == null or _bots.size() > BotConstants.MAX_BOT_COUNT:
+	# a bot avatar may come after leaving / relogin: no zone gun list yet (INGAME_ZONE_INFO_NEW) = no half-made bot
+	if room == null or not RoomModule.getInstance().hasGunChannel() or _bots.size() > BotConstants.MAX_BOT_COUNT:
 		return
 	var botId := -availableBotId
 	availableBotId += 1

@@ -57,7 +57,7 @@ static func setPos(node: CanvasItem, p: Vector2) -> void:
 	var parent := node.get_parent()
 	var g := UIUtils.cocosToLocal(parent, p)
 	if node is Control:
-		(node as Control).position = g - (node as Control).pivot_offset
+		(node as Control).position = g - UIUtils.pivotOf(node as Control)
 	elif node is Node2D:
 		(node as Node2D).position = g
 
@@ -67,7 +67,8 @@ static func getPos(node: CanvasItem) -> Vector2:
 	var ph := (parent as Control).size.y if parent is Control else 0.0
 	if node is Control:
 		var c := node as Control
-		return Vector2(c.position.x + c.pivot_offset.x, ph - c.position.y - c.pivot_offset.y)
+		var pv := UIUtils.pivotOf(c)
+		return Vector2(c.position.x + pv.x, ph - c.position.y - pv.y)
 	var n := node as Node2D
 	return Vector2(n.position.x, ph - n.position.y)
 

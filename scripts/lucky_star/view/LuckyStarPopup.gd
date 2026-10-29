@@ -95,8 +95,7 @@ func _onBtnPlayClicked() -> void:
 		var cur: int = room.myGun.getPower() if room and room.myGun else 0
 		if cur < gunPower:
 			var gi := LuckyStarConstants.gunPowerToGunInfo(gunPower)
-			rm.doChangeGun(gi["gunId"])
-			rm.cmdSendSuperModeChange(gi["gunModeId"])
+			rm.changeSuperMode(gi["gunModeId"], gi["gunId"])
 	else:
 		if rm.has_method(&"setGunPowerSuggest"):
 			rm.setGunPowerSuggest(gunPower)
@@ -169,7 +168,7 @@ func _setFishInfo(fishId: int, fishAmount: int) -> void:
 func _setGunPower(power: int) -> void:
 	var l := _label("_txtGunPower")
 	l.text = "%s %s %s" % [Localization.text("TXT_LUCKY_STAR_CONTENT_GUN"),
-		MeowUtils.formatNumber(power, 4, false), Localization.text("TXT_OR_MORE")]
+		StrUtils.formatNumber(power, 4), Localization.text("TXT_OR_MORE")]
 	_fitLabel(l)
 	_fitLabel(_label("_txtTime"))
 	_setImgGunPower(power)

@@ -35,3 +35,9 @@ static func _str(a: Variant) -> String:
 static func capitalizeFirst(text) -> String:
 	var s := str(text) if text != null else ""
 	return s.substr(0, 1).to_upper() + s.substr(1) if s.length() > 0 else s
+
+
+## StrUtils.formatNumber(value, maxCharacters = 13): always comma separated ("1,234,567"), abbreviated (K/M/B/T) when
+## longer than maxCharacters (meow.utils.formatNumber with useDot: the same but for the unit above T)
+static func formatNumber(value: float, maxCharacters: int = 13) -> String:
+	return MeowUtils.formatNumber(value, maxCharacters, true)

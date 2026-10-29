@@ -165,6 +165,12 @@ func _views(manager: ProphecyManager, scene: Control) -> void:
 	_check("payment reward icon (gold, 2 options)", ex != null and ex.getID() == IID.GOLD
 		and popup.getExchangeOptions().size() == 2 and popup.getTokens().has(ex))
 	await _shot("prophecy_offer_popup")
+	# a popup it opens (the ZLP pay confirm) is drawn above it and above the layer's own widgets
+	var confirm := PopupManager.showPopupConfirm("popup_confirm_zalo_pay", "pay?", "")
+	_check("confirm drawn above the offer popup", confirm != null and _drawnAbove(confirm, popup) and _drawnAbove(popup, icon))
+	if confirm:
+		confirm.get_parent().remove_child(confirm)
+		confirm.queue_free()
 
 	# ── the reward choice: gem; the server rejects it ──
 	popup.showPopupExchangeCurrency()
@@ -202,3 +208,21 @@ func _views(manager: ProphecyManager, scene: Control) -> void:
 		and layer.get_node_or_null(ProphecyOfferPopup.POPUP_NAME) == null and layer.getOfferIcon() == null)
 	layer.queue_free()
 	await get_tree().process_frame
+
+
+## the z a canvas item is sorted with (z_as_relative sums the parents)
+func _effectiveZ(n: Node) -> int:
+	var z := 0
+	while n is CanvasItem:
+		z += (n as CanvasItem).z_index
+		if not (n as CanvasItem).z_as_relative:
+			break
+		n = n.get_parent()
+	return z
+
+
+## a drawn over b: a higher z, or the same z and later in the tree
+func _drawnAbove(a: Node, b: Node) -> bool:
+	var za := _effectiveZ(a)
+	var zb := _effectiveZ(b)
+	return za > zb or (za == zb and a.is_greater_than(b))

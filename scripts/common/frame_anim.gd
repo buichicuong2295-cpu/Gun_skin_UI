@@ -23,9 +23,13 @@ static func play(sprite: Sprite2D, frameNames: Array, delay: float, loops: int =
 	a._delay = maxf(delay, 0.0001)
 	a._loops = loops
 	a._onDone = onDone
+	# detach + queue_free, never free(): the old one may be the anim ending now (its onDone plays the next one, the
+	# coin of RoomScene.showGoldDrop), and a node freed inside its own _process is read again by the engine after
+	# the script returns (Object::_notification_forward: iOS crash, the memory is reused at once there)
 	var old := sprite.get_node_or_null("FrameAnim")
 	if old:
-		old.free()
+		sprite.remove_child(old)
+		old.queue_free()
 	sprite.add_child(a)
 	if not a._frames.is_empty():
 		sprite.texture = a._frames[0]

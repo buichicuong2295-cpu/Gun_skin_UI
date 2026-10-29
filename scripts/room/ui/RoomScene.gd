@@ -8,7 +8,8 @@
 ## Guild: the seats keep the guild of their user (GuildManager.getUserFreemodeInfo / EVENT_USERS_INFO_UPDATE, shown in
 ## the interact profile tab), league tokens fly to my avatar (EVENT_LEAGUE_SCORE_EARNED), the guild quest icon in the
 ## column. Tutorial hooks: setDistractionVisible (TutorialRoom), the battery saver frame rate (FPS.applyFreemodeFPS).
-## TODO: offers / event icons in the column (their modules), auto shoot item (GĐ3), bots (off in the JS).
+## The freemode offers' icons (one per group) head the column (_initOffer).
+## TODO: the other event icons in the column (their modules), auto shoot item (GĐ3), bots (off in the JS).
 class_name RoomScene
 extends BaseNode
 
@@ -103,6 +104,9 @@ func _ready() -> void:
 	FPS.applyFreemodeFPS()  # onEnterTransitionDidFinish: the battery saver frame rate
 
 
+var _closing := false  # _exit_tree runs: the room goes (its bots leave)
+
+
 func _exit_tree() -> void:
 	# the trial never resumes in another room: popup / countdown / effect go with the scene, also on a disconnect
 	# or a forced leave
@@ -111,10 +115,14 @@ func _exit_tree() -> void:
 	if screenId == ScreenMgr.SCREEN_ID.ROOM_DRAGON_PALACE:
 		PersonalRecordNetworkHandler.getInstance().sendPersonalRecordInfoRequest()  # DragonPalaceRoomLayer.onExit
 	for c in _touchCirclePool:
-		c.queue_free()
+		if is_instance_valid(c):
+			PoolIngame.freeOrphan(c)  # out of the tree: now, not after the tree on an app kill
 	_touchCirclePool.clear()
 	PoolIngame.clearAll()  # the pooled fish / bullets / nets / labels... go with the room (the JS kept them app-long)
-	BotFreemodeManager.getInstance().removeAllBot()  # (the bots' leave packets still reach this room)
+	# the bots' leave packets still reach this room: no "X vừa rời phòng" card for them (the JS notify layer went with
+	# the room scene; this one is the game's, the cards showed in the lobby after leaving)
+	_closing = true
+	BotFreemodeManager.getInstance().removeAllBot()
 	BotFreemodeManager.getInstance().clear()
 	FPS.restoreFPS()  # onExit: setAnimationInterval(1 / GAME_CONFIG.MAX_FPS)
 	GuildManager.POS_SPAWN_TOKEN_LEAGUE = []
@@ -381,6 +389,9 @@ func _initLayers() -> void:
 	# reward / exp labels: RoomUtil.getLocalZOrderByFishType(FISH_COC) - 1, above the fish, under the seats
 	_effectLayer = Node2D.new()
 	_effectLayer.name = "effectLayer"
+	# nets (NetUtil: imageInGame z 50, as the bullets) over every fish, also the one on target (z 2, zOrderFishOnTarget
+	# 49): at z 0 the net of the fish I shot was drawn under it
+	_effectLayer.z_index = Z_GAME_BULLETS
 	imageInGame.add_child(_effectLayer)
 
 
@@ -388,6 +399,14 @@ func textTimePhoenixSkillInit() -> void:
 	for n in ["textTimePhoenixSkill", "imageBgPhoenixSkill", "imageBgPegasusSkill", "imageBgTimeOverlapMamTom"]:
 		if hasUi(n):
 			ui(n).visible = false
+	# setDefaultFont(Utility.getNumberFont()): the buff countdowns and the accumulated gold in the number font (the
+	# layout's default font drew them thin)
+	for n in ["textPegasusRemainTime", "textTimePhoenixSkill", "textGoldAccu"]:
+		if hasUi(n) and ui(n).has_method(&"setDefaultFont"):
+			ui(n).setDefaultFont(Utility.getNumberFont())
+			(ui(n) as Control).clip_contents = false  # a ccui Text never clips: the taller number font was cut
+			if ui(n).has_method(&"reformat"):
+				ui(n).reformat()
 
 
 func initPlayers() -> void:
@@ -1500,6 +1519,9 @@ func ReceiveSuperModeChange(userID: int, gunMode: int) -> void:
 		mySuperModeChange()
 		if gunMode > 1 and g and previousGunModeId != g._superModeId:  # the effect only when the mode changes
 			playEffectChangSuperMode()
+		if g and previousGunModeId != g._superModeId:
+			autoFireAndNotEnoughGold = 0
+		EventBus.dispatchCustomEvent(CustomEvent.ON_INGAME_ZONE_INFO)
 
 
 ## onUserChangeGunPower(userId, gunPower, onSuperModeEffectFinished) (INGAME_CHANGE_GUN): the server's gun + super
@@ -1525,12 +1547,16 @@ func onUserChangeGunPower(userId: int, gunPower: int, onSuperModeEffectFinished:
 			guiSkillItemList.refreshFreeItemTrialUI()
 		EventBus.dispatchCustomEvent(CustomEvent.ON_SUPER_MODE_CHANGED)
 		EventBus.dispatchCustomEvent(CustomEvent.ON_GUN_CHANGED)
+		if previousGunModeId != info["gunModeId"]:
+			autoFireAndNotEnoughGold = 0  # the next out-of-gold in super mode can drop the mode by itself again
+			EventBus.dispatchCustomEvent(CustomEvent.ON_INGAME_ZONE_INFO)
 		if not shouldPlaySuperModeEffect and onSuperModeEffectFinished.is_valid():
 			onSuperModeEffectFinished.call()
 
 
 func mySuperModeChange() -> void:
-	guiSkillItemList.updateItemFactor()
+	if guiSkillItemList:
+		guiSkillItemList.updateItemFactor()
 
 
 ## EffectSuperMode (src/game/room/ui/effect/EffectSuperMode.js): the super mode background fades in, "Bản năng vô cực"
@@ -1836,8 +1862,10 @@ func fire(target: Vector2) -> void:
 
 ## genBullet(gun, target, isMine, hordeId): another player's shot at a fish locks it on their seat too
 func genBullet(gun: GuiUserInRoom, target: Vector2, is_mine: bool, hordeId: int = -1) -> Bullet:
+	var t := Time.get_ticks_usec()  # DebugOverlay.addPart: the [FrameLog] parts of a shot
 	var b := PoolIngame.getBullet(gun.gunId)  # BulletManager.getBullet: bulletPool.get
 	_bulletLayer.add_child(b)
+	t = DebugOverlay.addPart(&"gbPool", t)
 	var lockFish = null  # a fish or the jackpot
 	if is_mine:
 		if gun.useHongTam:
@@ -1862,16 +1890,20 @@ func genBullet(gun: GuiUserInRoom, target: Vector2, is_mine: bool, hordeId: int 
 				deactiveHongTam(gun.userInfo["userId"])
 		elif not gun.useHongTam:
 			deactiveHongTam(gun.userInfo["userId"])
+		t = DebugOverlay.addPart(&"gbTarget", t)
 		gun.runEffectFire(target)
+		t = DebugOverlay.addPart(&"gbGunEffect", t)
 	b.setup(gun.gunId, gun.userInfo["userId"], gun.getHeadPoint(target), target, getMapElementScale())
 	b.setFishTarget(lockFish)
 	b.botId = gun.getBotId()
 	b.power = int(gun.userInfo.get("gunPower", 0))
 	b.trailParent = _trailLayer
 	b.toView = toView
+	t = DebugOverlay.addPart(&"gbSetup", t)
 	b.powerUp(gun._superModeId)
 	b.updateTypeTrail(gun.bulletVIPType)
 	b.createTrail()
+	t = DebugOverlay.addPart(&"gbTrail", t)
 	if gun.hasSkill(RoomConstants.BuffId.PIRANHA):
 		b.activeSkillPiranha()
 	elif gun.hasSkill(RoomConstants.BuffId.ELECTRIC_EEL):
@@ -1890,11 +1922,13 @@ func genBullet(gun: GuiUserInRoom, target: Vector2, is_mine: bool, hordeId: int 
 	b.updateView(toView)  # a pooled bullet is not drawn one frame where its last life ended
 	bullets.append(b)
 	_bulletsAdded += 1
+	DebugOverlay.addPart(&"gbRest", t)
 	return b
 
 
 ## RoomScene.update: freeze / wave clock -> fish paths + collisions + aim lines -> bullets -> auto fire -> views
 func _process(dt: float) -> void:
+	var t := Time.get_ticks_usec()  # DebugOverlay.addPart: the [FrameLog] parts
 	if _hint and _hint.visible:  # update: the call-out follows its fish (_getHintPosition)
 		_hint.global_position = _getHintPosition()
 	# freeze: the fish clock stops; when it ends the overshoot is added back (dtimeFreeze)
@@ -1914,6 +1948,7 @@ func _process(dt: float) -> void:
 	_updateBots(dt)
 	if _room.megalotInfoTicking:
 		_room.checkAndRequestBossInfoInterval()
+	t = DebugOverlay.addPart(&"misc", t)
 	_bulletSnapAt = -1  # checkCollision: this frame's bullets
 	var i := fishManager.liveFish.size() - 1
 	while i >= 0:
@@ -1923,6 +1958,7 @@ func _process(dt: float) -> void:
 		else:
 			checkCollision(fish)
 		i -= 1
+	t = DebugOverlay.addPart(&"fishClockHit", t)
 	_updateLineTargets()
 	i = bullets.size() - 1
 	while i >= 0:
@@ -1933,15 +1969,19 @@ func _process(dt: float) -> void:
 		else:
 			b.updateTrails()
 		i -= 1
+	t = DebugOverlay.addPart(&"bulletMove", t)
 	if _selectFishTimer:
 		_updateSelectFish()
 	autoFire(dt)
+	t = DebugOverlay.addPart(&"autoFire", t)
 	var viewRect := _fishViewRect()
 	for fish in fishManager.liveFish:
 		fish.updateView(fishManager.currentTime, toView)
 		fish.updateCulling(viewRect)
+	t = DebugOverlay.addPart(&"fishView", t)
 	for b in bullets:
 		b.updateView(toView)
+	DebugOverlay.addPart(&"bulletView", t)
 
 
 ## the dotted line from each tracking seat to its fish
@@ -1985,8 +2025,20 @@ func checkCollision(fish: Fish) -> void:
 	if _bulletSnapAt != _bulletsAdded:
 		_bulletSnap.assign(bullets)
 		_bulletSnapAt = _bulletsAdded
+	# the broad test of PhysBody.collision2Circle / collision3Circle inline: most bullet / fish pairs are far apart
+	var body := fish.body
+	var bx := body.position.x
+	var by := body.position.y
+	var br := body.radius * body.scale
 	for b in _bulletSnap:
-		if not b.isValid or (b.haveTarget() and b.getFishTarget() == _jackpot):
+		if not b.isValid:
+			continue
+		var dx := b.posX - bx
+		var dy := b.posY - by
+		var rr := br + b.radius
+		if dx * dx + dy * dy > rr * rr:
+			continue
+		if b.fishTarget != null and b.fishTarget == _jackpot:
 			continue
 		var bp := Vector2(b.posX, b.posY)
 		var hit := false
@@ -2140,6 +2192,12 @@ func onJoinZone(cmd: RoomPackets.CmdReceiveIngameJoinZone) -> void:
 
 
 func onUserChangeGun(cmd: RoomPackets.CmdReceiveIngameChangeGun) -> void:
+	if cmd.userId == myUserId:  # mine: the gun if it differs, then the item costs of the new gun (mySuperModeChange)
+		var gunId := _room.getGunClientID(cmd.gunPower)
+		if myGun and myGun.gunId != gunId:
+			myGun.changeGun(gunId)
+		mySuperModeChange()
+		return
 	var user := getUserById(cmd.userId)
 	if user:
 		user.userInfo["gunPower"] = cmd.gunPower
@@ -2166,7 +2224,8 @@ func onLeaveZone(cmd: RoomPackets.CmdReceiveIngameLeaveZone) -> void:
 		users.erase(cmd.userId)
 		leaveRoom(cmd.userId)
 		var leaveName: String = cmd.userName if cmd.userName != "" else str(cmd.userId)
-		NotificationLayer.getInstance().notifyLeaveRoom(leaveName, cmd.avatar)
+		if not _closing:
+			NotificationLayer.getInstance().notifyLeaveRoom(leaveName, cmd.avatar)
 
 
 var jackpotData = null  # the jackpot horde of the wave
@@ -2226,7 +2285,9 @@ func onOpenFire(cmd: RoomPackets.CmdReceiveIngameOpenFire) -> void:
 	var user := getUserById(cmd.userId)
 	if user == null:
 		return
+	var t0 := Time.get_ticks_usec()
 	user.accumulateExpPoint(cmd.exp)
+	DebugOverlay.addPart(&"ofExp", t0)
 	if cmd.userId == myUserId:
 		# receiveOpenFireByMe: the server's gun / mode win (a refused change)
 		user.updateSuperMode(cmd.gunMode)
@@ -2239,9 +2300,11 @@ func onOpenFire(cmd: RoomPackets.CmdReceiveIngameOpenFire) -> void:
 	if user.inEffectShowWing or not user.isReady:
 		return
 	genBullet(user, cmd.target, false, cmd.hordeId)
+	var t := Time.get_ticks_usec()
 	if not user.havePhoenixBuff():
 		var lion := getLionActiveByUserId(cmd.userId) if user.haveLionBuff() else null
 		user.setGoldTotal(cmd.gold - (lion.getGold() if lion else 0.0))
+	DebugOverlay.addPart(&"ofGold", t)
 
 
 ## receiveFireMsg (core): reward / exp labels, the fish flies to the shooter's cannon, gold
@@ -2787,7 +2850,7 @@ func _checkGoldBeforeFire(fromTouch: bool) -> bool:
 		if fromTouch or autoFireAndNotEnoughGold == 0:
 			if not fromTouch:
 				autoFireAndNotEnoughGold = 1
-			_room.cmdSendSuperModeChange(0)
+			_room.changeSuperMode(RoomConstants.GunModeId.NORMAL)
 		return false
 	var tempGunId := getGunIdEnoughCurrGold(x)
 	if tempGunId >= 0:
@@ -3413,10 +3476,12 @@ func getQuickBuyTargetPosition(itemId: int) -> Vector2:
 	return Vector2(g.x, get_viewport_rect().size.y - g.y)
 
 
-## onQuickBuyItemArrived(itemId, amount): the item bar gets the quantity; in super mode the mode is re-checked
-func onQuickBuyItemArrived(itemId: int, amount: int) -> void:
+## onQuickBuyItemArrived(itemId, amount): the item bar gets the quantity; in super mode the mode is re-checked.
+## The JS adds amount; the button takes the inventory's count instead (it got amount at MEDAL_SHOP_BUY_ITEM), so an
+## inventory list synced during the flight (GuiSkillItemList.syncItemsFromInventory) is not counted twice
+func onQuickBuyItemArrived(itemId: int, _amount: int) -> void:
 	if guiSkillItemList:
-		guiSkillItemList.addItemQuantity(itemId, amount)
+		guiSkillItemList.setItemQuantityFromInventory(itemId)
 	if myGun and myGun.getSuperModeId() >= 1:
 		mySuperModeChange()
 
@@ -4410,6 +4475,28 @@ func setHintCooldown(cooldown: float) -> void:
 
 func stopUpdateHint() -> void:
 	_hintRunning = false
+
+
+## the version 1 tutorial's gold step arrow (NewTutorialLayer._createStep02Arrow): a Cocos point of the upright
+## tutorial layer (this.width: the game frame it covers) by my gold, pointing down, bobbing dy
+func getTutorialStep02Config() -> Dictionary:
+	var x := 0.0
+	var y := 0.0
+	var rotation_ := 90.0
+	var dy := 25.0
+	var _dx := 130.0
+	var _dy := 80.0
+	var width: float = imageInGame.size.x if imageInGame else size.x
+	match myGun._chair if myGun else -1:
+		CHAIR.BOTTOM_LEFT, CHAIR.TOP_RIGHT:
+			x = _dx
+			y = _dy
+			rotation_ = 90
+		CHAIR.BOTTOM_RIGHT, CHAIR.TOP_LEFT:
+			x = width - _dx
+			y = _dy
+			rotation_ = 90
+	return {"x": x, "y": y, "rotation": rotation_, "dy": dy}
 
 
 ## updateHint: a hint over a random fish every cooldown

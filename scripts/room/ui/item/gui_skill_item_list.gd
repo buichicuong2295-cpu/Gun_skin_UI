@@ -80,6 +80,9 @@ func _init() -> void:
 
 func _ready() -> void:
 	EventBus.addListenerToNode(self, RoomModule.FREE_ITEM_TRIAL_UPDATED, func(_r): _onFreeItemTrialUpdated())
+	EventBus.addListenerToNode(self, CustomEvent.INVENTORY_UPDATED, func(id):
+		if id == -1:  # a whole INVENTORY_LIST (LobbyModule.cmdReceiveInventory), not one item changed here
+			syncItemsFromInventory())
 
 
 ## showAndHide: anchor (0.5, 0) at 50 % / 1 % of imageBg (kept at the bottom when the panel grows)
@@ -259,8 +262,11 @@ func startUsingItem(itemID: int) -> void:
 	if b and b.item and not b.item.isUsing():
 		b.item.startCountdown(ItemSkill.TypeCountDown.Using)
 		if not b.isFreeTrialItem():
+			# the server takes the super mode cost (itemNeed), like the button: the JS removeItemFromInventory(itemID, 1)
+			# left the inventory 1 short a use, and the next bar built from it (a new room) showed more than the server
+			var per := RoomModule.getInstance().getMyNumItemPerUse(itemID)
 			b.item.use()
-			ItemsManager.getInstance().addItemInventoryAmount(itemID, -1)  # game.userData.removeItemFromInventory
+			ItemsManager.getInstance().addItemInventoryAmount(itemID, -per)  # game.userData.removeItemFromInventory
 
 
 func canUseItem(itemID: int) -> bool:
@@ -341,6 +347,8 @@ func updateItemSkillAfterUsed(itemId: int) -> void:
 	var s: ButtonItemSkill = getSkillById(itemId)
 	if s:
 		if (s.itemId == ID.BOMB or s.itemId == ID.BOMB_5) and s.item:
+			# the inventory loses the same (the JS kept it, a new room showed the bombs used)
+			ItemsManager.getInstance().addItemInventoryAmount(s.itemId, -RoomModule.getInstance().getMyNumItemPerUse(s.itemId))
 			s.item.use()
 		if s.getAmount() <= 0 and not s.isFreeTrialItem():
 			if (s.itemId == ID.SPEED_UP or s.itemId == ID.TRACKER) and not TutorialData.getInstance().inTutorialV2():
@@ -477,6 +485,38 @@ func addItemQuantity(itemID: int, amount: float) -> void:
 		s.refreshAvailability()
 	else:
 		addNewSkillItem(itemID, amount)
+
+
+## setItemQuantityFromInventory(itemID): the button shows the inventory's count (a new button when it has some)
+func setItemQuantityFromInventory(itemID: int) -> void:
+	var amount := ItemsManager.getInstance().getItemAmount(itemID)
+	var s: ButtonItemSkill = getSkillById(itemID)
+	if s:
+		s.setQuantity(amount)
+		s.refreshAvailability()
+	else:
+		addNewSkillItem(itemID, amount)
+
+
+## syncItemsFromInventory: the server's inventory list landed in the room (a reward popup closed, a use refused for no
+## item, ...): each button takes the server's count, the new items get a button, the emptied ones go like a used up
+## item (not while running: its cooldown removes it). Not in the JS (the bar kept its own count until the next room).
+func syncItemsFromInventory() -> void:
+	if not _itemListInitialized or _inTutorial():
+		return
+	var items := prepareItemsForDisplay(ItemsManager.getInstance().getItemsInventoryByCategory(ItemConstants.CATEGORY.FREEMODE, false))
+	var listed := {}
+	for it in items:
+		listed[it.getId()] = true
+		setItemQuantityFromInventory(it.getId())
+	for s in listSkills.duplicate():
+		if s == null or not is_instance_valid(s) or listed.has(s.itemId) or _shouldPreserveMissingSkillWidget(s):
+			continue
+		s.setQuantity(0)
+		if not s.isUsing() and not s.isFreeTrialItem() and not s.isFreeTrialSynthetic:
+			_handleDepletedItem(s)
+		else:
+			s.refreshAvailability()
 
 
 ## the medal shop quick buy popup over the room (it asks MEDAL_SHOP_INFO_NEW itself)

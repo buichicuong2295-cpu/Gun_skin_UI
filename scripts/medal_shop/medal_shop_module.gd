@@ -1,7 +1,8 @@
 ## MedalShopModule — ported from src/game/medal-shop/MedalShopModule.js (+ data/MedalShopProtocol.js as inner classes;
 ## field order = wire format). Shop info (MEDAL_SHOP_INFO_NEW) and buying (MEDAL_SHOP_BUY_ITEM); the shop UI is
 ## MedalShopUI (showMedalShop). Room hooks: RoomScene.onQuickBuyItemSuccessful / onQuickBuyItemFailed (when present).
-## TODO(GĐ3): online reward (DailyModule) and shield support after buying a shield, unlock-feature red dot.
+## The info response clears the SHOP unlock-feature red dot (the lobby refreshes on EVENT_INFO_UPDATED).
+## TODO(GĐ3): online reward (DailyModule) and shield support after buying a shield.
 class_name MedalShopModule
 extends RootNetworkHandler
 
@@ -52,6 +53,8 @@ func onMedalShopInfoResponse(response: MedalShopInfoResponse) -> void:
 	var ui := MedalShopUI.getCurrent()
 	if ui:
 		ui.firstLoadItems(response.listItems)
+	# set data unlock feature
+	UnlockFeatureData.getInstance().setRedDotFeature(UnlockFeatureData.FEATURE_ID.SHOP, false)
 	EventBus.dispatchCustomEvent(EVENT_INFO_UPDATED)
 
 

@@ -304,10 +304,19 @@ func _addEventsToken() -> void:
 		attachBundleOverlayIcon(item, tk)
 		item.setAmount(float(tk.get("amount", 0)) if ignoreIds.has(id) else floorf(float(tk.get("amount", 0)) * rate))
 		item.scale = Vector2.ONE * 0.75
+		item.setAlignVerticalCenter()
+		LabelStyle.setFontSize(item.getTxtAmount(), 26)
+		LabelStyle.enableOutline(item.getTxtAmount(), Color("#440060"), 2)
 		item.setItemTouched(false)
 		_tokens.append(item)
 		evtTokenRibbon.add_child(item)
-	EventUiUtils.layoutHorizontal(_tokens, Vector2(evtTokenRibbon.size.x * 0.5, evtTokenRibbon.size.y * 0.25), 50)
+	# evtTokenScrollView: centred on the ribbon; with the channel-of-the-day tag and 3+ tokens it shrinks to 70 % of the
+	# ribbon at 40 % (the tag keeps its place on the right)
+	var centreX := evtTokenRibbon.size.x * 0.5
+	var info = ShopModuleData.getInstance().getChannelDay()
+	if info and _packInfo and info["channel"] == _packInfo.channel and _tokens.size() >= 3:
+		centreX = evtTokenRibbon.size.x * 0.4
+	EventUiUtils.layoutHorizontal(_tokens, Vector2(centreX, evtTokenRibbon.size.y * 0.75), 50)  # Cocos y (from the bottom)
 	evtTokenRibbon.visible = tokens.size() > 0
 
 
@@ -336,13 +345,10 @@ func onTouchEndEvent() -> void:
 		CHANNEL.MOBILE_MONEY:
 			ShopMobileMoneyLayer.show_(price)
 		CHANNEL.IAP_GOOGLE, CHANNEL.IAP_APPLE:
-			# non-live cheat pay: the server fakes the IAP purchase ("iappay;<product key>;<shop type>")
-			if CheatModule.getInstance().getCheatPay():
-				CheatModule.getInstance().sendCheatBuy(d.packId2ProductKey(_packInfo.idIAP), type)
-			elif channel == CHANNEL.IAP_GOOGLE:
-				PopupManager.showPopupUnavailable()  # TODO(GĐ4): IAP
+			# cheat pay (non-live: the server fakes it) or the store
+			PaymentQuickPayAPI.payIAP(_packInfo, channel, type)
 		_:
-			PopupManager.showPopupUnavailable()  # TODO(GĐ4): IAP / other markets
+			PopupManager.showPopupUnavailable()  # TODO(GĐ4): other markets
 
 
 ## "pay <price> for <gold / gems> with ZLP?" (above the min price), then the ZLP link

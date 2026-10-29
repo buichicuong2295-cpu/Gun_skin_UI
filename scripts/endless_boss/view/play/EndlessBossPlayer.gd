@@ -210,7 +210,7 @@ func _updateShieldHp() -> void:
 		return
 	var shieldHp: float = shieldSkill.getShieldHp()
 	var maxShieldHp: float = shieldSkill.getMaxShieldHp()
-	(ui("_txtShield") as Label).text = MeowUtils.formatNumber(shieldHp, 13)
+	(ui("_txtShield") as Label).text = StrUtils.formatNumber(shieldHp, 13)
 	var ratio := clampf(shieldHp / maxShieldHp, 0, 1) if maxShieldHp > 0 else 0.0
 	(ui("_imgShieldBar") as Control).size = Vector2(_shieldBarMaxWidth * ratio, _shieldBarHeight)
 
@@ -251,7 +251,7 @@ func _updateProgressHP() -> float:
 			_hpBlink.kill()
 			_hpBlink = null
 		txt.modulate = Color.WHITE
-	txt.text = MeowUtils.formatNumber(_hp, 13)
+	txt.text = StrUtils.formatNumber(_hp, 13)
 	return percent
 
 

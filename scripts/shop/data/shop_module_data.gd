@@ -263,7 +263,7 @@ func sortChannels(channels: Array) -> void:
 		return false)
 
 
-## parseResponse(ShopModule.ShopInfoResponse): the IAP channels only on a native build with an in-app shop
+## parseResponse(ShopModule.ShopInfoResponse): an IAP channel only where this build has its store (IapPayment)
 func parseResponse(r) -> void:
 	setDefaultChannel(r.defaultChannel)
 	setShopType(r.paymentType)
@@ -275,6 +275,6 @@ func parseResponse(r) -> void:
 	if r.defaultChannel == 0 and channels.size() > 0:
 		setDefaultChannel(channels[0].channel)
 	for c in channels:
-		if ShopConstant.isIapPayment(c.channel):
-			continue  # TODO(GĐ4): Google / Apple IAP (native builds)
+		if ShopConstant.isIapPayment(c.channel) and not IapPayment.isChannelAvailable(c.channel):
+			continue
 		addChannelData(c)

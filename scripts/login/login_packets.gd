@@ -42,7 +42,7 @@ class LoginRequest extends OutPacket:
 
 	func writeData() -> void:
 		putString(sessionKey)
-		putInt(-1 if GC.isLive() else userID)
+		putInt(-1 if GC.isLiveBuild() else userID)  # gc.isLive() ? -1: the dev machine sends the id to live too
 		putShort(clientVersion)
 		putShort(rootClientVersion)
 		putString(clientSource)

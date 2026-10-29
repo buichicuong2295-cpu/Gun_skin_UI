@@ -126,10 +126,12 @@ func layoutNodes() -> void:
 		_onLayoutChange.call()
 
 
+## the node's centre (Cocos anchor 0.5, 0.5) on p; a Control scales around its pivot_offset (an EventItem's is its
+## centre, the layouts' 0): its centre is at position + pivot + (size / 2 - pivot) * scale
 func _setCentre(node: Node, p: Vector2) -> void:
 	if node is Control and not node.has_meta(&"origin_centre"):
 		var c := node as Control
-		c.position = p - c.size * c.scale * 0.5 if c.size != Vector2.ZERO else p
+		c.position = p - c.pivot_offset - (c.size * 0.5 - c.pivot_offset) * c.scale if c.size != Vector2.ZERO else p
 	else:
 		node.position = p
 

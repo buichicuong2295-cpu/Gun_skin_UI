@@ -3,7 +3,9 @@
 ## Zero-size node, origin = the icon centre (the ccs root). Hidden when the offer runs out (delegate.onIconHide).
 ## The running magic wand's badge (OfferCouponBadge, +N%) sits on its top right (refreshCoupon); the icon is listed in
 ## OfferManager while in the tree (the coupon trails fly to it).
-## TODO(GĐ3): the payment channel / churn icon themes (default picture for now).
+## The churn themes 13..17 (OfferChurnIcon01..05) are pictures; OfferIconPaymentChannel (theme 100, createPaymentChannel:
+## the lobby's first pay offer icon) adds its channel's logo, opens OfferLayerPaymentChannel and leaves on a purchase
+## on its channel.
 class_name OfferIcon
 extends BaseNode
 
@@ -20,10 +22,17 @@ const THEMES := {
 	10: ["offer_icon_009.png", Vector2(0.56, 0.43), 0.75, Res.spine_icon_onboard_atlas],
 	11: ["offer_icon_009.png", Vector2(0.56, 0.43), 0.75, Res.spine_icon_schedule_atlas],
 	12: ["offer_icon_zlp.png", Vector2(0.56, 0.43), 0.75, ""],  # OfferZLPIcon
+	13: ["offer_icon_011.png", Vector2(0.56, 0.43), 0.75, ""],  # OfferChurnIcon03
+	14: ["offer_icon_013.png", Vector2(0.56, 0.43), 0.75, ""],  # OfferChurnIcon05
+	15: ["offer_icon_010.png", Vector2(0.56, 0.43), 0.75, ""],  # OfferChurnIcon04
+	16: ["offer_icon_012.png", Vector2(0.56, 0.43), 0.75, ""],  # OfferChurnIcon02
+	17: ["offer_icon_014.png", Vector2(0.56, 0.43), 0.75, ""],  # OfferChurnIcon01
 	19: ["offer_premium_1.png", Vector2(0.56, 0.43), 0.7, ""],
 	20: ["offer_premium_2.png", Vector2(0.56, 0.43), 0.7, ""],
 	21: ["offer_premium_3.png", Vector2(0.56, 0.43), 0.7, ""],
+	100: ["icon_1stPayChannel.png", Vector2(0.5, 0.5), 1.0, ""],  # OfferIconPaymentChannel
 }
+const THEME_PAYMENT_CHANNEL := 100
 const SIZE := Vector2(OfferConstant.ICON_WIDTH, OfferConstant.ICON_HEIGHT)
 
 var _id := 0
@@ -39,6 +48,8 @@ var _txtTime: Label
 var _spine: SpineSprite = null
 var _tick := 0.0
 var _couponBadge: OfferCouponBadge = null
+var _channelInfo: PaymentChannelInfo = null  # OfferIconPaymentChannel
+var _timeWidth := 80.0
 
 
 ## OfferIcon.create(theme)
@@ -90,7 +101,52 @@ func _initCCS() -> void:
 			getRootNode().move_child(_txtTime, -1)
 
 
+## new OfferIconPaymentChannel(channelInfo, remainTime): the first pay offer of the channel (the caller sets the EXP)
+static func createPaymentChannel(channelInfo: PaymentChannelInfo, _remainTime: float = 0.0) -> OfferIcon:
+	var icon := OfferIcon.create(THEME_PAYMENT_CHANNEL)
+	icon.name = "_iconOfferFirstPay"
+	icon._channelInfo = channelInfo
+	icon._adjustPaymentChannel()
+	return icon
+
+
+## OfferIconPaymentChannel._adjust: content 100 x 90 with the ccs at (0.5, 0.58) of it, the time 37 under the ccs root
+## (font 32, fit 90), no lights, the channel's logo at (0.49, 0.58) of the button (scale 0.5)
+func _adjustPaymentChannel() -> void:
+	var root := getRootNode()
+	root.position.y -= 90 * 0.08
+	_txtTime.position.y += 37 - (_txtTime.position.y + _txtTime.size.y * 0.5)
+	LabelStyle.setFontSize(_txtTime, 32)
+	_timeWidth = 90
+	(ui("_imgLight0") as Control).visible = false
+	(ui("_imgLight1") as Control).visible = false
+	if _channelInfo == null:
+		return
+	var iconChannel := TextureRect.new()
+	iconChannel.name = "_iconChannel"
+	iconChannel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	iconChannel.texture = ResMgr.getFrame(ShopConstant.channelToLogo(_channelInfo.channel))
+	if iconChannel.texture:
+		iconChannel.size = iconChannel.texture.get_size()
+	iconChannel.pivot_offset = iconChannel.size * 0.5
+	iconChannel.scale = Vector2.ONE * 0.5
+	iconChannel.position = _btnOffer.size * Vector2(0.49, 0.42) - iconChannel.pivot_offset
+	_btnOffer.add_child(iconChannel)
+
+
+func getChannelInfo() -> PaymentChannelInfo:
+	return _channelInfo
+
+
+## checkAndHide (CUSTOM_EVENT.ON_PAY_SUCCESS, the channel): a purchase on this channel ends its first pay offer
+func checkAndHide(channel = null) -> void:
+	if _channelInfo and channel is int and _channelInfo.channel == channel:
+		hide_()
+
+
 func _ready() -> void:
+	if _channelInfo:
+		EventBus.addListenerToNode(self, ShopModule.EVENT_PAY_SUCCESS, checkAndHide)
 	show_()
 
 
@@ -120,11 +176,14 @@ func updateRemainTime() -> void:
 		hide_()
 	else:
 		_txtTime.text = TimeUtil.formatCountdownTime(remain)
-		TextUtils.fitTextWidth(_txtTime, 80)
+		TextUtils.fitTextWidth(_txtTime, _timeWidth)
 		_checkCouponIconRemainTime()
 
 
 func _onClicked() -> void:
+	if _channelInfo:  # OfferIconPaymentChannel._onClicked
+		OfferLayerPaymentChannel.showOffer(_channelInfo, _exp - TimeUtil.now(), null, Callable(), false)
+		return
 	OfferManager.getInstance().showOffer(_id, _offerLayerParent, Callable(), false)
 
 
@@ -187,10 +246,11 @@ func removeCouponBadge() -> void:
 	_couponBadge = null
 
 
-## setScale(0.8), setPosition(26, 18) (Cocos, y up from the icon centre)
+## setScale(0.8), setPosition(26, 18) (Cocos, y up from the icon centre); the payment channel icon (89, 67) of its
+## 100 x 90 content
 func adjustCouponBadge() -> void:
 	_couponBadge.scale = Vector2.ONE * 0.8
-	_couponBadge.position = Vector2(26, -18)
+	_couponBadge.position = Vector2(39, -22) if _channelInfo else Vector2(26, -18)
 
 
 ## OfferManager.refreshOfferIconCoupon: scaleTo(0.2, 1.15), scaleTo(0.1, 1)
@@ -238,7 +298,11 @@ func hide_() -> void:
 	t.tween_callback(func():
 		if _delegate and _delegate.has_method("onIconHide"):
 			_delegate.onIconHide(self)
-		queue_free())
+		var lobby := ScreenMgr.getCurrScreen() if _channelInfo else null
+		queue_free()
+		if lobby is LobbyLayer:  # OfferIconPaymentChannel.hide / onHide: the next channel's icon, the column again
+			lobby._initOffersFirstPay()
+			lobby.relayoutOffer2())
 
 
 func isHiding() -> bool:

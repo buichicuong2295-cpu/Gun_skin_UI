@@ -387,7 +387,8 @@ func _cancelTapHintTimer() -> void:
 # ──────────────────────── Steps ────────────────────────
 
 ## one step: {target, extraHighlights, noInput, targetWorldPos, handAnchor, tooltip, tooltipPos, hand, handDpos,
-## tapToContinue, guidedTap, tapDelay, onNext, compactTooltip}; handAnchor = Cocos (0..1, y up) on the target box
+## tapToContinue, guidedTap, tapDelay, onNext, compactTooltip}; handAnchor = Cocos (0..1, y up) on the target box;
+## targetWorldPos may be a Callable: read when the hand shows (after the typing), a list laid out meanwhile counts
 func showStep(cfg: Dictionary) -> void:
 	reset()
 	var target = cfg.get("target")
@@ -399,9 +400,12 @@ func showStep(cfg: Dictionary) -> void:
 	var afterText := func():
 		if cfg.get("hand", false) and (target or cfg.get("targetWorldPos") != null):
 			var wp = cfg.get("targetWorldPos")
-			if wp == null:
+			if wp is Callable:
+				wp = (wp as Callable).call()
+			elif wp == null:
 				wp = _targetWorldPos(target, cfg.get("handAnchor"))
-			showHand(wp, cfg.get("handDpos", Vector2(40, -40)))
+			if wp != null:
+				showHand(wp, cfg.get("handDpos", Vector2(40, -40)))
 		var onNext: Callable = cfg.get("onNext", Callable())
 		if onNext.is_valid():
 			if cfg.get("guidedTap", false):

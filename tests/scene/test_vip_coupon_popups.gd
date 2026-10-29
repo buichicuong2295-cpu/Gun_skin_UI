@@ -59,7 +59,12 @@ func run() -> int:
 		await get_tree().create_timer(0.4).timeout
 		await _shot("vip_coupon_fly")
 		await get_tree().create_timer(1.0).timeout  # (flies to the gold VIP tag: 0.35 s + 0.5 s)
-	_check("claim -> the VIP popup", scene.get_children().any(func(c): return c is VipPopup))
+	# VipManager.showPopup opens on the VIP shop info answer (SHOP_INFO SHOP_VIP)
+	var shopVip := ShopModule.ShopInfoResponse.new()
+	shopVip.paymentType = ShopConstant.SHOP_TYPE.SHOP_VIP
+	ShopModule.getInstance().cmdReceiveShopInfo(shopVip)
+	await get_tree().create_timer(0.3).timeout
+	_check("claim -> the VIP popup",scene.get_children().any(func(c): return c is VipPopup))
 	_check("claim popup once per expiry", lobby.getFuncsQueue().is_empty())
 	ItemVipCoupon.getInstance().setCouponNew([])
 	VipData.getInstance().setPacks([])

@@ -204,13 +204,14 @@ func _go(step: int) -> void:
 
 		S.MARKET:
 			NocIndexData.getInstance().unfreezeSessionRemain()  # the resume path skips SESSION
-			# the price dips to the bottom; the hand points at "Tất tay" (no tap to continue)
+			# the price dips to the bottom; the hand points at "Tất tay" (no tap to continue). Its place is read when the
+			# hand shows: on a resume start() just swapped the list for the sandbox one (InfoLoaded), the market rebuilds
+			# and lays out after this (the hand pointed above the button's old place)
 			_setPrice(_buyPrice())
-			var btnPos = _tradeBtnWorldPos(NocIndexConstants.TradeSide.BUY)
 			_layer.showStep({
 				target = _node("body"),
-				targetWorldPos = btnPos,
-				hand = btnPos != null, handDpos = Vector2(40, -40),
+				targetWorldPos = func(): return _tradeBtnWorldPos(NocIndexConstants.TradeSide.BUY),
+				hand = true, handDpos = Vector2(40, -40),
 				tooltip = StrUtils.formatStr(Localization.text("txt_noc_tut_market"), [NocIndexConstants.PriceTickMs / 1000]),
 			})
 

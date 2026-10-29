@@ -135,8 +135,19 @@ static func clearAll() -> void:
 static func _freeAll(pool: Array) -> void:
 	for n in pool:
 		if is_instance_valid(n):
-			_destroy(n)
+			freeOrphan(n)
 	pool.clear()
+
+
+## a pooled node is out of the tree: freed now, not queued. When the app is killed in a room (iOS
+## applicationWillTerminate -> Main::cleanup -> SceneTree.finalize) the queue is flushed only after the whole tree and
+## the autoloads are deleted; the queued nodes then disconnected their signals from freed objects (their signal mutex:
+## recursive_mutex::lock threw, SIGABRT on every kill in freemode)
+static func freeOrphan(n: Node) -> void:
+	if n.is_inside_tree():
+		_destroy(n)
+	else:
+		n.free()
 
 
 ## the number of pooled nodes (tests / perf counters)

@@ -80,6 +80,27 @@ func _find(lobby: Node, n: String) -> Node:
 	return lobby.get_node_or_null(n)
 
 
+## Ca Ho (8): its icon sits at CA_HO_ICON_ANCHOR of the card (off-centre art), another rank on the same card goes back
+## to the layout spot; the popup header shares Noc Vang's art
+func _checkCaHoCard() -> void:
+	var card := MemberShipCard.create()
+	add_child(card)
+	await get_tree().process_frame
+	var icon := card.ui("_imgIcon") as Control
+	var img := card.ui("_imgCard") as Control
+	card.setCardInfo(MID.CON_BANG, 6)
+	var otherPos := Vector2(UIUtils.getCocosX(icon), UIUtils.getCocosY(icon))
+	card.setCardInfo(MID.CA_HO, 3)
+	var p := Vector2(UIUtils.getCocosX(icon), UIUtils.getCocosY(icon))
+	_check("Ca Ho card: frames, icon at (0.553, 0.511) of the card", (img as TextureRect).texture == ResMgr.getTexture("member_card_small_8.png")
+		and p.distance_to(img.size * MemberShipUtils.CA_HO_ICON_ANCHOR) < 0.5)
+	card.setCardInfo(MID.CON_BANG, 6)
+	_check("back to another rank: the layout spot", Vector2(UIUtils.getCocosX(icon), UIUtils.getCocosY(icon)).distance_to(otherPos) < 0.5)
+	_check("Ca Ho popup header = Noc Vang art, profile background 8", MemberShipUtils.getPopupFile(MID.CA_HO) == Res.background_member_ship_popup_2
+		and MemberShipUtils.getPopupProfile(MID.CA_HO) == Res.background_profile_popup_member_8)
+	card.queue_free()
+
+
 func run() -> int:
 	var args := OS.get_cmdline_user_args()
 	_shots = args[1] if args.size() > 1 else ""
@@ -90,6 +111,7 @@ func run() -> int:
 	var m := MemberShipModule.getInstance()
 	var data := MemberShipData.getInstance()
 	m.onDisconnect()
+	await _checkCaHoCard()
 	_check("not available before info", not data.isAvailable() and not m.isActive())
 	_check("rank info handled", m.onGameMessage(ProtoCmd.MEMBER_SHIP_RANK_INFO, _info(2, true)))
 	_check("data: member 2 (rank 2) active", data.isAvailable() and data.getCurrentMemberId() == 2 and data.getCurrentRank() == 2 \

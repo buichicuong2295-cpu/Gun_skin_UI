@@ -2,7 +2,7 @@
 ## Screen of Bầu Cua / "Máy Gắp Thú" (ScreenMgr SCREEN_ID.BAUCUA): claw machine, bet table, timer, my panel, the
 ## 8 other players, result effect, chat, tutorial callouts, quit confirm. BCModule drives it (BCScene.instance).
 ## Children of imageBgr are placed with Cocos points of imageBgr (y up, origin bottom-left = the screen).
-## TODO(GĐ3): offers (OfferIconContainer MG02), ShopModule.resetFlags
+## Offers: the MG02 gold / gem offers' icons bottom right (OfferIconContainer, kept in sync with OFFER_INFO).
 ## TODO(GĐ4): share image (btnCamera, share hint), notification layer
 ## TODO(GĐ2): UnlockFeatureData.saveCurrentLevel hook in the lobby
 class_name BCScene
@@ -21,6 +21,7 @@ const Z_GUI_PLAYER := 5
 const Z_HIGHLIGHT := 6
 const Z_RESULT_LAYER := 7
 const RATING_MARGIN := Vector2(12, 8)
+const Z_POPUP_OFFER := 200  # the offer popup over every z of the content (HUD, interact menu), under the reward layers
 const BLACK_LAYER_COLOR := Color(0, 0, 0, 100.0 / 255)
 const DELTA_Y_PLAYER_POS := 3.0
 const PLAYERS_POS := [
@@ -73,6 +74,7 @@ func _init() -> void:
 	_addIdleAnimation()
 	resetZOrders()
 	updateUserData(LobbyModule.getInstance().getMyUserInfo())
+	_initOffer()
 
 
 func _bgr() -> Control:
@@ -91,6 +93,7 @@ func _enter_tree() -> void:
 func _exit_tree() -> void:
 	if instance == self:
 		instance = null
+	OfferNetworkManager.getInstance().removeDelegate(self)
 	Sound.stopMusic()
 
 
@@ -108,9 +111,11 @@ func _ready() -> void:
 		guiBCResultEffect.setListCardsPositions(guiBCBetTable.getListBetBtnPositions())
 	if BCModule.getInstance().getData().getGemDailyReward() > 0:
 		showPopupBCDailyReward()
+	ShopModule.getInstance().resetFlags()
 	var eq = BCModule.getInstance().getListEquipment()
 	if eq:
 		updateEquipment(eq)
+	OfferData.getInstance().setCurrType(_getOfferType())
 	UnlockFeatureData.getInstance().saveCurrentLevel()
 	Sound.playMusic(SoundEffects.soundMusic_gachanimal, true)
 
@@ -134,6 +139,7 @@ func _layout() -> void:
 		waitingLayer.position = Vector2(w * 0.5, h - ts.y * waitingLayer.scale.y * 0.5)  # anchor (0.5, 0) at (w / 2, 0)
 	highLightLayer.size = bgr.size
 	tutoriaBlacklLayer.size = bgr.size
+	_layoutOffer()
 	if not _laidOut:
 		_laidOut = true
 		_addTutorialCallouts()
@@ -323,6 +329,47 @@ func _layoutWinSize() -> void:
 	if btnExit:
 		btnExit.offset_left = win.x * 0.07 - btnExit.pivot_offset.x
 		btnExit.offset_right = btnExit.offset_left + btnExit.size.x
+
+
+# ──────────────────────── Offers (BCScene._initOffer / _syncOfferData) ────────────────────────
+
+var _offerIconContainer: OfferIconContainer = null
+
+
+## _initOffer: the container (scale 0.8) anchored (0.5, 0) 10 above the bottom, 15 from the right edge; the offer
+## popup (OfferIcon: setOfferLayerParent(this)) drawn and touched above the whole scene (Z_POPUP_OFFER)
+func _initOffer() -> void:
+	_offerIconContainer = OfferIconContainer.new()
+	_offerIconContainer.scale = Vector2.ONE * 0.8
+	_offerIconContainer.z_index = Z_HUD
+	add_child(_offerIconContainer)
+	OfferManager.keepOfferLayersAbove(self, Z_POPUP_OFFER)
+	_syncOfferData()
+	OfferNetworkManager.getInstance().addDelegate(self)
+
+
+func _getOfferType() -> int:
+	return OfferConstant.TYPE.MG02_GOLD if DataBCModule.getInstance().getMode() == BC_MODE.GOLD else OfferConstant.TYPE.MG02_GEM
+
+
+func _syncOfferData() -> void:
+	if _offerIconContainer == null:
+		return
+	_offerIconContainer.setIcons(OfferManager.getInstance().createIcons([_getOfferType()], false, 1.0, self))
+	_layoutOffer()
+
+
+## x = width - the container's half width * scale - 15 (centre), its bottom 10 above the screen's (Cocos y up);
+## (port, asked for) above the age rating badge (imgRating, bottom right) when shown, not over it
+func _layoutOffer() -> void:
+	if _offerIconContainer == null:
+		return
+	_offerIconContainer.layoutBottomRight(GameUtils.getWinSize(self), 15, 10, imgRating)
+
+
+func onOfferInfoResponse(r) -> void:
+	if r and r.type == _getOfferType():
+		_syncOfferData()
 
 
 func resetZOrders() -> void:

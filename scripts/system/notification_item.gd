@@ -25,6 +25,7 @@ var _rightImage: TextureRect
 var _rightName: Label
 var _rightSprite: Node = null
 var _messageRichText: Control = null
+var _messageHtmlText: HtmlText = null
 
 var _type := TYPE_MESSAGE_ONLY
 var _margin := 15.0
@@ -161,6 +162,8 @@ func setMessage(message: String) -> void:
 	s.shadow_size = 0
 	if _messageRichText:
 		_messageRichText.visible = false
+	if _messageHtmlText:
+		_messageHtmlText.visible = false
 	refresh()
 
 
@@ -178,10 +181,30 @@ func enableUseCustomRichText() -> void:
 	if rt == null:
 		_message.visible = true
 		return
+	rt.setDefaultAlignHorizontal(CustomRichText.Align.LEFT)  # setDefaultAlignHorizontal(LEFT) + the message's anchor
 	rt.name = "_messageRichText"
 	add_child(rt)
 	rt.position = _message.position
 	_messageRichText = rt
+
+
+## enableUseCustomHtmlText: the message as an HtmlText (<font color=...> tags) over the label (notifyBotWithHtmlText)
+func enableUseCustomHtmlText() -> void:
+	if _messageHtmlText == null or not is_instance_valid(_messageHtmlText):
+		_messageHtmlText = HtmlText.createFromText(_message, false)
+		_messageHtmlText.name = "_messageHtmlText"
+		add_child(_messageHtmlText)
+	_message.visible = false
+	_messageHtmlText.position = _message.position
+	_messageHtmlText.size = _message.size
+	_messageHtmlText.visible = true
+	_messageHtmlText.setString(_message.text)
+	if _messageRichText:
+		_messageRichText.visible = false
+
+
+func getMessageHtmlText() -> HtmlText:
+	return _messageHtmlText
 
 
 func setLifeTime(t: float) -> void:
@@ -285,7 +308,9 @@ func setOneSpriteCenter(sprite: Node) -> void:
 	sprite.name = "_leftSprite"
 	add_child(sprite)
 	_setNodeCentre(sprite, Vector2(size.x * 0.45, _y(size.y * 0.35)))
-	_message.position = Vector2(size.x * 0.08, _y(size.y * 0.85)) - Vector2(0, _message.size.y * 0.5)
+	# the layout's message box (_messageSize): a pooled card's label may still be grown to its last (long) text
+	fixMessageSize()
+	_message.position = Vector2(size.x * 0.08, _y(size.y * 0.85)) - Vector2(0, _messageSize.y * 0.5)
 	_message.label_settings.font_color = Color("#FCCE00")
 	_message.label_settings.outline_color = Color("#562F1F")
 	setMessageFontSize(20)
@@ -309,7 +334,10 @@ static func _centredOrigin(n: Node) -> bool:
 
 
 func _setNodeCentre(n: Node, p: Vector2) -> void:
-	if _centredOrigin(n):
+	if n is Sprite2D and not (n as Sprite2D).centered:
+		# a Cocos sprite built with its origin at the top-left (EventActionUtils.getSpriteNotify): anchor (0.5, 0.5)
+		n.position = p - _nodeSize(n) * (n as Sprite2D).scale * 0.5
+	elif _centredOrigin(n):
 		n.position = p
 	elif n is Control:
 		var c := n as Control
@@ -366,7 +394,7 @@ func _refreshForTypeMessageOnly() -> void:
 		_leftSprite.visible = false
 	_message.autowrap_mode = TextServer.AUTOWRAP_OFF
 	_message.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_message.size = Vector2(size.x, size.y)
+	_setMessageSize(Vector2(size.x, size.y))
 	_message.position = Vector2.ZERO
 
 
@@ -394,7 +422,7 @@ func _refreshForTypeOneImage() -> void:
 	var area := getMessageArea()
 	_message.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_message.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-	_message.size = area
+	_setMessageSize(area)
 	_message.position = Vector2(_leftBorder.position.x + _leftBorder.size.x + getMargin(), _y(size.y * 0.5) - area.y * 0.5)
 
 
@@ -414,7 +442,7 @@ func _refreshForTypeTwoImage() -> void:
 	var area := getMessageArea()
 	_message.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_message.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_message.size = area
+	_setMessageSize(area)
 	_message.position = Vector2(size.x * 0.5, size.y * 0.5) - area * 0.5
 
 
@@ -462,20 +490,36 @@ func hideImgBg() -> void:
 	_imgBg.visible = false
 
 
+## the message box of the layout. A pooled card's label coming back into the tree is grown again to the minimum size
+## of its LAST text (Control keeps that cached until its deferred update): fixMessageSize() puts the box back.
+var _messageSize := Vector2.ZERO
+
+
+func _setMessageSize(v: Vector2) -> void:
+	_messageSize = v
+	_message.size = v
+
+
+## NotificationLayer._showItem (a frame after addItem, the label's minimum size is up to date)
+func fixMessageSize() -> void:
+	if _messageSize != Vector2.ZERO and _message.size != _messageSize:
+		_message.size = _messageSize
+
+
 ## reset: no widget, default size, background back (notificationItemPool.get)
 func reset() -> void:
-	var w := get_node_or_null("widget")
-	if w:
-		w.queue_free()
-	if _leftSprite and is_instance_valid(_leftSprite):
-		_leftSprite.queue_free()
+	# out of the card now (a reused card gets its new "widget" / "_leftSprite" the same frame: no name clash)
+	for n in [get_node_or_null("widget"), _leftSprite, _rightSprite, _messageRichText]:
+		if n and is_instance_valid(n):
+			if n.get_parent() == self:
+				remove_child(n)
+			n.queue_free()
 	_leftSprite = null
-	if _rightSprite and is_instance_valid(_rightSprite):
-		_rightSprite.queue_free()
 	_rightSprite = null
-	if _messageRichText:
-		_messageRichText.queue_free()
-		_messageRichText = null
+	_messageRichText = null
+	# the last message (a long rich text tag string wraps tall) must not keep the label tall
+	_message.text = ""
+	_setMessageSize(Vector2.ZERO)
 	_imgBg.visible = true
 	modulate.a = 1.0
 	scale = Vector2.ONE

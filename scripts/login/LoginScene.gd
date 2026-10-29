@@ -68,7 +68,7 @@ func _initPopupLayer() -> void:
 ## _initByServer + LoginManager.start (JS: ScreenMgr LOGIN -> autoLogin when not local; _initDelegate setLoginLayer)
 func _initByServer() -> void:
 	LoginManager.getInstance().setLoginLayer(self)
-	if GC.isLive():
+	if GC.isLiveBuild():
 		_ccs.ui("_btnIDLogin").visible = false
 	elif GC.isLocal():
 		initLocalLogin()

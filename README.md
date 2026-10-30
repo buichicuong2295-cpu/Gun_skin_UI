@@ -8,12 +8,11 @@ Client ICA (bắn cá) port từ `client_master` (Cocos JS) sang Godot 4. Kế h
 2. Clone: `git clone https://gitlab.zingplay.com/ica/ica_client_gd.git`
    (đã clone trước khi cài LFS thì chạy `git lfs pull` để tải ảnh / âm thanh)
 3. Cài [Godot 4.7.2](https://godotengine.org/download/archive/4.7.2-stable/) (bản thường, không phải .NET).
-4. Tạo file `config_env.json` ở thư mục gốc (file này không commit, mỗi người một cái):
-   ```json
-   { "ServerConnect": "sandbox", "UserId": 123 }
-   ```
-   `ServerConnect`: `local` | `dev` | `sandbox` | `live` | `happy` (không có file → `local`).
-   `UserId`: id đăng nhập bằng ID (màn login → đăng nhập ID). Thêm `"PacketLog": true` để ghi mọi gói tin ra `user://packets.log`.
+4. Copy `config_env.example.json` thành `config_env.json` ở thư mục gốc (file này không commit, mỗi người một cái)
+   rồi sửa theo ý; các key được giải thích ngay trong file mẫu:
+   `ServerConnect`: `local` | `dev` | `sandbox` | `live` | `happy` (không có file → `local`; mẫu để `sandbox`).
+   `UserId`: id đăng nhập bằng ID (màn login → đăng nhập ID). `"PacketLog": true` để ghi mọi gói tin ra `user://packets.log`.
+   Bản web (`tools/web_export`) pack luôn file này: server của bản web là server trong file của máy export.
 5. Mở project bằng Godot (lần đầu import mất vài phút) rồi F5.
 
 Chạy không cần mở editor: `godot --headless --path . --import` (lần đầu), sau đó `godot --path .`.

@@ -1,0 +1,10 @@
+{
+    "_readme": "Copy file nay thanh config_env.json (da gitignore, moi nguoi mot file) de chon server khi chay tren may dev. Khong co file -> mac dinh local. Doc boi GC.loadEnv (scripts/core/game_config.gd).",
+    "_ServerConnect": "local | dev | sandbox | live | happy",
+    "ServerConnect": "sandbox",
+    "_UserId": "id dang nhap bang ID (man login -> Log in with ID dien san id nay; scenes/poc va tests/poc dung de tu dang nhap). 0 = khong dien",
+    "UserId": 0,
+    "_PacketLog": "true -> ghi moi goi tin ra user://packets.log (khong ghi tren live)",
+    "PacketLog": false,
+    "_Market_PackageName": "CI ghi (tools/ci/set_server_env.sh) theo build folder; may dev bo trong = VN / packageName cua market"
+}

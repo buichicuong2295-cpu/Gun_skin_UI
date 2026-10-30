@@ -37,6 +37,12 @@ Rồi commit riêng các thư mục asset trên (một commit "assets: ..." tác
 Chạy game ngoài editor trong cửa sổ cỡ điện thoại, và cho agent lái từ dòng lệnh (chụp màn hình, tap, vuốt, chạy GDScript):
 double-click `tools\run-game.bat`, rồi `tools\simulator\sim_ctl.ps1`. Chi tiết: [tools/simulator/README.md](tools/simulator/README.md).
 
+## Bản web (prototype)
+
+Hai bước, chạy trên máy dev (không qua CI): `tools\web_export\export.ps1 [-Name <profile>]` → `build\web\<profile>`, rồi
+`tools\web_export\deploy.ps1 -Name <profile>` lên zdeploy (mặc định https://ica-gd.zingplay.dev). Profile = danh sách texture /
+âm thanh / Spine cần pack, ghi bằng cách chơi qua các màn (`record.ps1`). Chi tiết cho agent và người: [.claude/skills/web-export/SKILL.md](.claude/skills/web-export/SKILL.md).
+
 ## Test
 
 ```bash

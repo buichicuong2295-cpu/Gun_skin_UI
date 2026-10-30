@@ -31,12 +31,16 @@ import plist2tres  # noqa: E402
 import spine_convert_3to4  # noqa: E402
 
 SKIP_EXT = {".gitkeep", ".DS_Store"}
-# files of the client that neither the JS client nor the port uses; event14 and auto shoot: dropped features
+# files of the client that neither the JS client nor the port uses; event14, event29, pick luck and auto shoot:
+# dropped features
 SKIP_FILES = {"texture/particle/dragon_buff.plist", "texture/particle/Dragon_Buff.png",
               "texture/spine/mini-games/npc_loto.json",  # npc_loto: a spine 3.7 json without its atlas
+              "texture/sheet/event/dice.plist", "texture/sheet/event/dice.png",  # event14 dice
+              *(f"texture/spine/pickLuck/skeleton.{e}" for e in ["atlas", "json", "png"]),
               *(f"texture/particular/dynamic-update/{n}" for n in [
                   "event14_bgr_1.png", "event14_bgr_2.png", "event14_bgr_3.png", "event14_bgr_4.png",
-                  "event14_bgr_5.png", "event_14_banner.png", "auto_shoot_popup.png", "popup_auto_shoot_feature.png"])}
+                  "event14_bgr_5.png", "event_14_banner.png", "event_29_0_banner.png",
+                  "auto_shoot_popup.png", "popup_auto_shoot_feature.png"])}
 
 
 def is_layout(rel: Path) -> bool:
@@ -94,7 +98,8 @@ def copy_bmfont(src: Path, dst: Path) -> None:
 
 def mirror(src_root: Path, dst_root: Path, prefix: str, stats: Stats) -> None:
     files = [p for p in src_root.rglob("*") if p.is_file() and p.suffix not in SKIP_EXT]
-    sheets = {p for p in files if p.suffix == ".plist" and is_sprite_sheet(p)}
+    sheets = {p for p in files if p.suffix == ".plist" and p.relative_to(src_root).as_posix() not in SKIP_FILES
+              and is_sprite_sheet(p)}
     sheet_pngs = {p.with_suffix(".png") for p in sheets}
     stamp_dir = ROOT / ".pipeline_cache" / prefix.replace("/", "_")
 

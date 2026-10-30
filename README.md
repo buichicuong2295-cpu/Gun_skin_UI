@@ -33,6 +33,11 @@ godot --headless --path . --import
 
 Rồi commit riêng các thư mục asset trên (một commit "assets: ..." tách khỏi code).
 
+## Simulator
+
+Chạy game ngoài editor trong cửa sổ cỡ điện thoại, và cho agent lái từ dòng lệnh (chụp màn hình, tap, vuốt, chạy GDScript):
+double-click `tools\run-game.bat`, rồi `tools\simulator\sim_ctl.ps1`. Chi tiết: [tools/simulator/README.md](tools/simulator/README.md).
+
 ## Test
 
 ```bash

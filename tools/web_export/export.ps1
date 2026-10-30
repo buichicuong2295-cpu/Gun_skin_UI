@@ -27,7 +27,7 @@ $Godot = Resolve-Godot $Godot $root
 $folder = if ($Name) { $Name } else { "full" }
 if ($Name) {
     if (-not (Test-Path (Get-ProfilePath $root $Name))) {
-        throw "Chưa có profile '$Name' — ghi bằng tools\web_export\record.ps1 -Name $Name"
+        throw "Chưa có danh sách đồ '$Name' — tạo bằng cách chơi thử: tools\web_export\record.ps1 -Name $Name"
     }
     $env:WEB_PROFILE = $Name
     $env:WEB_PROFILE_REPORT = Join-Path $root "build\web\$Name-report.txt"
@@ -42,7 +42,7 @@ New-Item -ItemType Directory -Force $outDir | Out-Null
 $out = Join-Path $outDir "index.html"
 
 $mode = if ($DebugBuild) { "--export-debug" } else { "--export-release" }
-Write-Host ">> Export Web ($folder) with $Godot"
+Write-Host ">> Đang xuất bản web '$folder' (lần đầu trên máy có thể mất 15-20 phút) — $Godot"
 $log = Join-Path $root "build\web\$folder-export.log"
 $errLog = Join-Path $root "build\web\$folder-export.err.log"
 # Start-Process: Windows PowerShell turns a native stderr line into an error, fatal under "Stop".
@@ -60,7 +60,8 @@ Get-ChildItem $outDir -File | Sort-Object Length -Descending |
     Format-Table @{ n = "MB"; e = { "{0,8:N2}" -f ($_.Length / 1MB) } }, Name -AutoSize | Out-String | Write-Host
 $total = (Get-ChildItem $outDir -File | Measure-Object Length -Sum).Sum / 1MB
 Write-Host ("Tổng: {0:N1} MB" -f $total)
-if ($Name) { Write-Host "Báo cáo dung lượng theo thư mục: $env:WEB_PROFILE_REPORT" }
+if ($Name) { Write-Host "Thư mục nào nặng / bị bỏ lại: $env:WEB_PROFILE_REPORT" }
+Write-Host "Bước tiếp: chạy thử (serve.ps1 -Dir build\web\$folder) rồi deploy.ps1 -Name $folder"
 
 if ($Serve) {
     & (Join-Path $PSScriptRoot "serve.ps1") -Dir $outDir -Port $Port -Open

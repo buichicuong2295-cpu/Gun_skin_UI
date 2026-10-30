@@ -57,16 +57,18 @@ function Get-ProfileMedia([string]$root, $entries) {
 function Write-ProfileHeader([string]$file, [string]$name) {
     New-Item -ItemType Directory -Force (Split-Path $file) | Out-Null
     $text = @"
-# Profile web: $name
+# Danh sách đồ mang theo của bản web "$name"
 #
-# Những texture / âm thanh / Spine được pack vào bản web của prototype này. Code, scene, json
-# luôn được pack, không cần liệt kê.
-#   - Mỗi dòng res://... là một file, hoặc một thư mục nếu kết thúc bằng "/" (pack cả thư mục).
-#   - Bỏ bớt: xoá dòng, hoặc thêm "#" ở đầu dòng.
-#   - Thêm: nhờ agent chơi thêm màn / tính năng đó (record.ps1 gộp vào đây), hoặc tự ghi đường dẫn.
-#   - Số MB sau mỗi thư mục là dung lượng file gốc, để biết cái nào nặng.
-# Agent làm theo skill .claude/skills/web-export (ghi: record.ps1, xuất: export.ps1 -Name $name).
-# Báo cáo sau khi xuất: build\web\$name-report.txt
+# Bản web chỉ mang theo những hình ảnh, âm thanh, hoạt ảnh có trong danh sách này, để nhẹ hơn
+# bản đầy đủ. Danh sách được ghi tự động khi chơi thử qua các màn của prototype (nhờ agent:
+# "chơi thêm màn X cho bản web $name"); phần chữ, nút bấm, cách game chạy thì luôn có sẵn.
+#
+#   - Mỗi dòng res://... là một file; dòng kết thúc bằng "/" là cả một thư mục.
+#   - Bỏ bớt cho nhẹ: xoá dòng, hoặc thêm "#" ở đầu dòng. Bỏ nhầm thì chỗ đó trên web sẽ trống.
+#   - Số MB ở cuối dòng cho biết cái nào nặng.
+#   - Bản web bị thiếu hình / mất tiếng: chơi thêm chỗ đó một lần, danh sách tự bổ sung.
+# Sau khi xuất bản web, xem build\web\$name-report.txt để biết thư mục nào chiếm nhiều nhất.
+# (Dành cho agent: skill .claude/skills/web-export; ghi record.ps1, xuất export.ps1 -Name $name.)
 
 "@
     [IO.File]::WriteAllText($file, $text.Replace("`r`n", "`n"), [Text.UTF8Encoding]::new($false))
@@ -96,7 +98,7 @@ function Add-ProfileSection([string]$root, [string]$file, $paths, [string]$title
 function Show-ProfileSummary([string]$root, [string]$file) {
     $media = Get-ProfileMedia $root (Read-ProfileEntries $file)
     $total = ($media | ForEach-Object { Get-ResSize $root $_ } | Measure-Object -Sum).Sum / 1MB
-    Write-Host ("Profile hiện pack {0} file texture / âm thanh / Spine, {1:N1} MB (file gốc). Nặng nhất:" -f $media.Count, $total)
+    Write-Host ("Danh sách hiện có {0} file hình / âm thanh / hoạt ảnh, {1:N1} MB. Các thư mục nặng nhất:" -f $media.Count, $total)
     $media | Group-Object { $_.Substring(0, $_.LastIndexOf("/") + 1) } | ForEach-Object {
         [pscustomobject]@{ MB = [math]::Round((($_.Group | ForEach-Object { Get-ResSize $root $_ } | Measure-Object -Sum).Sum / 1MB), 2); Files = $_.Count; Folder = $_.Name }
     } | Sort-Object MB -Descending | Select-Object -First 10 | Format-Table -AutoSize | Out-String | Write-Host

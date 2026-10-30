@@ -8,6 +8,16 @@ description: Xuất bản web (Godot HTML5) nhẹ cho một prototype iCá — c
 Người nhờ thường không phải dev: họ nói "bản web chỉ cần đăng nhập + sảnh + event16". Việc của agent:
 ghi profile bằng cách chơi qua đúng các màn đó, export, chạy thử, báo dung lượng và link.
 
+## Nói với người không phải dev
+
+Dùng lời của họ, không dùng "texture / Spine / pck / profile / dependency":
+- Profile = **"danh sách đồ mang theo"** của bản web: hình ảnh, âm thanh, hoạt ảnh mà prototype dùng. Không có trong
+  danh sách thì bản web không mang theo → nhẹ hơn. Danh sách được ghi **bằng cách chơi thử** qua các màn, không ai
+  phải biết tên file.
+- Thiếu hình / mất tiếng trên web = lúc chơi thử chưa đi qua chỗ đó → "chơi thêm chỗ đó một lần".
+- Dung lượng nói bằng "trình duyệt phải tải khoảng X MB", không nói tên file.
+- Hỏi phạm vi bằng màn hình họ thấy ("vào sảnh, mở event 16, quay 1 lần, nhận thưởng") chứ không hỏi tên tính năng trong code.
+
 ## Thành phần
 
 | | |
@@ -49,6 +59,11 @@ ghi profile bằng cách chơi qua đúng các màn đó, export, chạy thử, 
 6. **Báo user**: tổng MB của `build/web/<p>/` (pck + wasm), so với bản full nếu có, các thư mục nặng nhất từ
    `-report.txt`, ảnh chụp màn hình, và cách deploy (mục dưới).
 
+## Khung màn hình
+
+`project.godot`: `window/stretch/aspect.web="keep_width"` — bản web giữ ngang 640 như điện thoại: màn cao hơn thì
+game dài ra (như Android, `expand`), màn rộng hơn (PC) thì khung dọc ở giữa, hai bên viền đen. Android / iOS giữ `expand`.
+
 ## Texture: vì sao WebP
 
 802/860 texture import VRAM (đúng cho máy thật: ~1 byte/pixel trong GPU). Lên web, preset phải mang cả BPTC
@@ -67,5 +82,9 @@ thì hỏi user app nào (`zdeploy app list`, domain: `zdeploy domain list -a <i
 CLI chờ ~180 s rồi có thể báo "No new deployment appeared" trong khi server vẫn build: xem `zdeploy app logs -a <id>`,
 đừng deploy lại ngay. Một app = một bản: deploy profile mới đè bản cũ.
 
+App `ica-gd` để chế độ truy cập `zps`: chỉ người đăng nhập ZPS mở được, curl / trình duyệt chưa đăng nhập nhận 401 dù
+deploy đúng (kiểm tra bằng `zdeploy app rlogs -a <id>`: nginx "ready for start up" + các dòng `GET /` của người mở).
+Mở cho người ngoài (`zdeploy app access set`) chỉ khi user bảo.
+`tools/web_export/docker/nginx.conf` không được có khối `types {}`: nó thay cả mime.types, index.html bị tải về như file.
 Sửa `tools/web_export/docker/Dockerfile` thì chạy skill `trivy-prescan` cho `tools/web_export/docker` trước.
 Deploy là việc ra ngoài: chỉ làm khi user bảo.

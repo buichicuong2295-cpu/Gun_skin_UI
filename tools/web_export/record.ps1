@@ -18,14 +18,14 @@ $ErrorActionPreference = "Stop"
 $root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 . (Join-Path $PSScriptRoot "profile.ps1")
 
-if ($Name -notmatch '^[A-Za-z0-9_-]+$') { throw "Tên profile chỉ gồm chữ, số, - và _ : $Name" }
+if ($Name -notmatch '^[A-Za-z0-9_-]+$') { throw "Tên danh sách chỉ gồm chữ không dấu, số, - và _ (vd. event16): $Name" }
 
 $log = $FromLog
 if (-not $log) {
     $log = Join-Path $root ("logs\record_{0}_{1}.log" -f $Name, (Get-Date -Format "yyyyMMdd_HHmmss"))
     Write-Host ""
-    Write-Host "== Ghi profile '$Name' ==" -ForegroundColor Cyan
-    Write-Host "Game sắp mở. Chơi qua các màn / tính năng prototype cần có, rồi ĐÓNG cửa sổ game."
+    Write-Host "== Ghi danh sách đồ cho bản web '$Name' ==" -ForegroundColor Cyan
+    Write-Host "Game sắp mở. Hãy chơi qua MỌI màn, popup, hiệu ứng mà bản web cần có, xong thì ĐÓNG cửa sổ game.`nThứ gì không xuất hiện lúc chơi sẽ không có trên bản web."
     Write-Host ""
     $runArgs = @{ Godot = $Godot; Control = $true; Port = $Port; VerboseLog = $true; LogFile = $log }
     if ($Scene) { $runArgs.Scene = $Scene }
@@ -51,8 +51,8 @@ if ($new.Count -gt 0) {
 
 $newMB = ($new | ForEach-Object { Get-ResSize $root $_ } | Measure-Object -Sum).Sum / 1MB
 Write-Host ""
-Write-Host ("Game đã load {0} file texture / âm thanh / Spine; {1} file mới ({2:N1} MB) thêm vào profile." -f $loaded.Count, $new.Count, $newMB)
+Write-Host ("Lúc chơi game đã dùng {0} file hình / âm thanh / hoạt ảnh; thêm {1} file mới ({2:N1} MB) vào danh sách." -f $loaded.Count, $new.Count, $newMB)
 Show-ProfileSummary $root $file
 Write-Host ""
-Write-Host "Profile: $file"
-Write-Host "Xuất bản web: tools\web_export\export.ps1 -Name $Name"
+Write-Host "Danh sách (mở bằng Notepad để xem / bỏ bớt): $file"
+Write-Host "Bước tiếp: xuất bản web bằng tools\web_export\export.ps1 -Name $Name"

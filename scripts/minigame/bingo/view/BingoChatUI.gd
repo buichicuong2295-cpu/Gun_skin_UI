@@ -1,7 +1,6 @@
 ## BingoChatUI — ported from src/game/mini-game/menu/bingo/view/BingoChatUI.js (layout Res.BINGO_GUI_CHAT)
 ## Chat panel of Bingo: 20 emoticons (23..1 without 16-18), 10 ready-made sentences (Bingo_default_chat_*), a text
-## field (bad words filtered), titles tab ("no title" until personal records are ported). Node = Cocos node.
-## TODO(GĐ2): titles tab (PersonalRecordData / PersonalRecordIcon -> sendBingoShowTitleRequest)
+## field (bad words filtered), titles tab (my personal record medals; a tap shows one at my seat). Node = Cocos node.
 class_name BingoChatUI
 extends BaseNode
 
@@ -22,6 +21,7 @@ var chatHistoryData: Array = []
 var fieldChatText: LineEdit = null
 var listEmo: Control = null
 var listText: Control = null
+var _gridView: Control = null
 
 
 func _init() -> void:
@@ -143,10 +143,11 @@ func showChatType(t: int) -> void:
 	(ui("_btnPersonalRecord") as Control).modulate = Color.WHITE if t == TYPE.TITLE else DARK
 
 
-## no personal records yet: "no title" label
+## the titles tab: my personal record medals, "no title" without any; a tap shows it at my seat
 func showTitle(v: bool) -> void:
-	(ui("_txtNoTitle") as Control).visible = v
-	(ui("_scrollViewTitle") as Control).visible = false
+	_gridView = GuiBCChat.showTitleGrid(v, ui("_scrollViewTitle"), ui("_txtNoTitle"), _gridView, func(id: int, level: int):
+		setChatPanelVisible(false)
+		BingoNetworkHandler.getInstance().sendBingoShowTitleRequest(id, level, true))
 
 
 func onChat() -> void:

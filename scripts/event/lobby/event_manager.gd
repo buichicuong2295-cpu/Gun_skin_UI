@@ -112,7 +112,7 @@ func getIcons(type: int) -> Array:
 ## @return EventInfoObject[]
 func getEvents() -> Array:
 	var events := []
-	for eventId in [EID.EVENT_01, EID.EVENT_22, EID.EVENT_21, EID.EVENT_16, EID.EVENT_14, EID.EVENT_23, EID.EVENT_24,
+	for eventId in [EID.EVENT_01, EID.EVENT_22, EID.EVENT_21, EID.EVENT_16, EID.EVENT_23, EID.EVENT_24,
 			EID.EVENT_25, EID.EVENT_27, EID.EVENT_28, EID.EVENT_37, EID.EVENT_30, EID.EVENT_31, EID.EVENT_33, EID.EVENT_35,
 			EID.EVENT_36]:
 		var info = getEventInfo(eventId)
@@ -185,7 +185,7 @@ func getEventDataById(eventId: int) -> RootEventData:
 
 
 func getCurrentEventsHaveToken() -> Array:
-	var havingTokenEvents := [EID.EVENT_14, EID.EVENT_16, EID.EVENT_21, EID.EVENT_22, EID.EVENT_28, EID.EVENT_27,
+	var havingTokenEvents := [EID.EVENT_16, EID.EVENT_21, EID.EVENT_22, EID.EVENT_28, EID.EVENT_27,
 		EID.EVENT_37, EID.EVENT_30, EID.EVENT_33, EID.EVENT_35, EID.EVENT_36]
 	var ids := []
 	for event in getEvents():
@@ -269,7 +269,6 @@ static func isRankingCommonEventT1InfoPending() -> bool:
 func getEventNameByToken(tokenId: int):
 	match tokenId:
 		IID.EVT04_TOKEN: return Localization.text("TXT_EVENT04")
-		IID.EVENT14_TOKEN: return Localization.text("TXT_EVENT14")
 		IID.EVENT15_PIGGY_TOKEN: return Localization.text("TXT_EVENT15")
 		IID.EVENT_21_TOKEN: return Localization.text("TXT_EVENT21")
 		IID.EVENT_22_TOKEN: return Localization.text("TXT_EVENT22")

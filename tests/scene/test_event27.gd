@@ -4,6 +4,8 @@
 ## Run: godot --path . res://tests/runner.tscn -- res://tests/scene/test_event27.gd [shot_dir|-] [theme 0|1|2]
 extends Node
 
+const TapProbe = preload("res://tests/tools/tap_probe.gd")
+
 const IID := ItemConstants.ITEM_ID
 
 var _fail := 0
@@ -103,6 +105,9 @@ func run() -> int:
 	_check("bubbles / chests / buttons", layer._bubbles.size() == 18 and layer._chests.size() == 5 and layer._buttons.size() == 2)
 	_check("chests sorted", layer._chests[0].getChestId() == 21904)
 	await _shot("event27_screen")
+	if TapProbe.enabled():
+		await TapProbe.run(self, layer, "event27")
+		return _fail
 
 	# ── normal turn: 3 bubbles ──
 	# 2 pieces of chest 21901 (3/5) fill it: the chest pays out, then the reward layer

@@ -5,6 +5,8 @@
 ## Run: godot --path . res://tests/runner.tscn -- res://tests/scene/test_event30.gd [shot_dir]
 extends Node
 
+const TapProbe = preload("res://tests/tools/tap_probe.gd")
+
 const IID := ItemConstants.ITEM_ID
 
 var _fail := 0
@@ -155,6 +157,9 @@ func run() -> int:
 	_check("token text", (popup._txtTokenAmount as Label).text == "11")
 	_checkGrandPrizeFill(popup._grandPrize, 3, 10)
 	await _shot("event30_popup")
+	if TapProbe.enabled():
+		await TapProbe.run(self, popup, "event30")
+		return _fail
 	# the bug report (bugs/assets/loi_milestone_pho.png): 2640 / 3654, shell x880K, bag x2, gold x2,800,000,000
 	var gpBug := EventGrandPrizeData.fromProtobuf({"currentAccumulate": 2640, "milestones": [
 		{"id": 1, "accumulate": 1000, "rewards": [_gift(IID.MEDAL, 100000)]},

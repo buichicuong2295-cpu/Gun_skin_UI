@@ -5,6 +5,8 @@
 ## Run: godot --path . res://tests/runner.tscn -- res://tests/scene/test_event35.gd [shot_dir|-]
 extends Node
 
+const TapProbe = preload("res://tests/tools/tap_probe.gd")
+
 const IID := ItemConstants.ITEM_ID
 
 var _fail := 0
@@ -106,6 +108,9 @@ func run() -> int:
 	_check("ready glow on M1", popup._milestones[0]._readyGlowOn and not popup._milestones[2]._readyGlowOn)
 	_check("buff tip on M2", is_instance_valid(popup._buffTip) and popup._buffTipMilestoneId == 2)
 	await _shot("event35_popup")
+	if TapProbe.enabled():
+		await TapProbe.run(self, popup, "event35")
+		return _fail
 
 	# ── claim: M1 (guaranteed) + M2 (lands on the buff pedestal) ──
 	popup._onBtnPlayClicked()

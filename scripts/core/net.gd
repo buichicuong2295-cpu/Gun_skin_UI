@@ -5,6 +5,8 @@ extends Node
 
 signal connected(is_success: bool)
 signal disconnected()
+## every request a module sends, before the login / connection checks (tests/tools/tap_probe.gd watches it offline)
+signal packet_requested(id: int)
 
 const DISPATCH_BUDGET_USEC := 6000
 ## Not logged even off-live (too frequent) — NetworkManager.onGameMessage
@@ -92,6 +94,7 @@ func setIsLoggedIn(value: bool) -> void:
 
 ## NetworkConnector.sendPacket
 func sendPacket(request: OutPacket) -> void:
+	packet_requested.emit(request.getCmdId())
 	if not _loginSuccess and request.getCmdId() > PacketId.LOGIN:
 		return
 	if not _isConnected:

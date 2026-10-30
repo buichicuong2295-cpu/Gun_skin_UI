@@ -6,6 +6,7 @@
 extends Node
 
 const IID := ItemConstants.ITEM_ID
+const TapProbe = preload("res://tests/tools/tap_probe.gd")
 
 var _fail := 0
 var _shots := ""
@@ -102,10 +103,23 @@ func run() -> int:
 	var choose = popup.get_node_or_null("Event31ChooseMapPopup")
 	_check("first time: choose map popup", choose is Event31Popups.ChooseMapPopup and choose._maps.size() == 3)
 	await _shot("event31_choose_map")
+	if choose:  # a tap on the chest picture (right of the row, out of the cost box) selects that map
+		var row = choose._maps[1]
+		await _tap((row.ui("_imgItem") as Control).get_global_rect().get_center())
+		_check("tap anywhere on a map row selects it", choose._selectedMapId == row.getMapID())
 	if choose:
 		choose._onBtnCloseClicked()
 		await get_tree().create_timer(0.6).timeout
 	await _shot("event31_popup")
+	if TapProbe.enabled():
+		await TapProbe.run(self, popup, "event31")
+		return _fail
+	await _tap(popup._btnInventory.get_global_rect().get_center())
+	await get_tree().create_timer(0.3).timeout
+	var inv := PopupManager.getParentForPopup().get_node_or_null("inventory_ui")
+	_check("the bag button opens the inventory", inv != null and inv.visible)
+	if inv:
+		inv.queue_free()
 
 	# ── ranking ──
 	var users := []
@@ -124,6 +138,7 @@ func run() -> int:
 	var rk := module.getRankingPopup() as Event31RankingPopup
 	_check("ranking popup", rk != null and rk._list.get_item_count() == 3 and rk._myRank.visible
 		and rk._myRank.hasReward() and rk._btnClaimBar.visible)
+	_check("ranking note fits its box", rk != null and Utility._settings(rk._txtNote).font.get_string_size(rk._txtNote.text, HORIZONTAL_ALIGNMENT_LEFT, -1, Utility._settings(rk._txtNote).font_size).x <= rk._txtNote.size.x + 1.0)
 	await _shot("event31_ranking")
 	if rk:
 		rk.hide_popup()
@@ -188,8 +203,24 @@ func run() -> int:
 	await get_tree().create_timer(0.8).timeout
 	var chest = popup.get_node_or_null("Event31ChooseChestPopup")
 	_check("choose chest popup", chest != null and chest._chests.size() == 3)
+	_check("chest rows 155 apart (the layout's _panelContainer, not the inner chest's)", chest != null and chest._chests.size() == 3
+		and absf(EventUiUtils.getPos(chest._chests[0]).y - EventUiUtils.getPos(chest._chests[1]).y - 155.13) < 1.0)
 	await _shot("event31_choose_chest")
 	popup.queue_free()
 	await get_tree().process_frame
 	print("RESULT " + ("OK" if _fail == 0 else "FAIL %d" % _fail))
 	return 0 if _fail == 0 else 1
+
+
+## a real mouse tap at a canvas point
+func _tap(p: Vector2) -> void:
+	for pressed in [true, false]:
+		var e := InputEventMouseButton.new()
+		e.button_index = MOUSE_BUTTON_LEFT
+		e.pressed = pressed
+		e.button_mask = MOUSE_BUTTON_MASK_LEFT if pressed else 0
+		e.position = get_tree().root.get_final_transform() * p
+		e.global_position = e.position
+		Input.parse_input_event(e)
+		Input.flush_buffered_events()
+		await get_tree().process_frame

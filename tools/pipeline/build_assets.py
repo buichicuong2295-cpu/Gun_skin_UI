@@ -31,6 +31,18 @@ import plist2tres  # noqa: E402
 import spine_convert_3to4  # noqa: E402
 
 SKIP_EXT = {".gitkeep", ".DS_Store"}
+# files of the client that neither the JS client nor the port uses; event14 and auto shoot: dropped features
+SKIP_FILES = {"texture/particle/dragon_buff.plist", "texture/particle/Dragon_Buff.png",
+              "texture/spine/mini-games/npc_loto.json",  # npc_loto: a spine 3.7 json without its atlas
+              *(f"texture/particular/dynamic-update/{n}" for n in [
+                  "event14_bgr_1.png", "event14_bgr_2.png", "event14_bgr_3.png", "event14_bgr_4.png",
+                  "event14_bgr_5.png", "event_14_banner.png", "auto_shoot_popup.png", "popup_auto_shoot_feature.png"])}
+
+
+def is_layout(rel: Path) -> bool:
+    """The Cocos Studio layouts (content/**/*.json, .csb): build_ui converts them from the client into
+    scenes/content and scenes/ccs, nothing reads a copy under assets."""
+    return rel.parts[0] == "content" and rel.suffix in (".json", ".csb")
 # Cocos files whose extension Godot would try to import as its own format (shaders are ported by hand)
 RENAME_EXT = {".material": ".material.cocos"}
 
@@ -88,6 +100,8 @@ def mirror(src_root: Path, dst_root: Path, prefix: str, stats: Stats) -> None:
 
     for p in files:
         rel = p.relative_to(src_root)
+        if is_layout(rel) or rel.as_posix() in SKIP_FILES:
+            continue
         dst = dst_root / rel
         if p.suffix in RENAME_EXT:
             dst = dst.with_name(p.stem + RENAME_EXT[p.suffix])

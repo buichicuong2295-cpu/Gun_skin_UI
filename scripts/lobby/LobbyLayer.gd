@@ -518,7 +518,7 @@ func checkItemCollected(items: Array) -> void:
 func _getItemDesNode(itemID: int) -> CanvasItem:
 	var IID := ItemConstants.ITEM_ID
 	var EID := EventConstant.EVENT_ID
-	var eventOf := {IID.EVT04_TOKEN: EID.EVENT_04, IID.EVENT14_TOKEN: EID.EVENT_14, IID.EVENT_21_TOKEN: EID.EVENT_21,
+	var eventOf := {IID.EVT04_TOKEN: EID.EVENT_04, IID.EVENT_21_TOKEN: EID.EVENT_21,
 		IID.EVENT_27_TOKEN: EID.EVENT_27, IID.EVENT_32_TOKEN: EID.EVENT_27, IID.EVENT_28_TOKEN: EID.EVENT_28,
 		IID.EVENT_37_TOKEN: EID.EVENT_37, IID.EVENT_35_TOKEN: EID.EVENT_35, IID.EVENT_30_TOKEN: EID.EVENT_30, IID.EVENT_33_TOKEN: EID.EVENT_33,
 		IID.EVENT_36_TOKEN: EID.EVENT_36}
@@ -1864,8 +1864,17 @@ func changeMap(mapId: int, duration: float = 0.1) -> void:
 	var rotation1 := absf(angle * 0.5 / diff) * heso
 	var rotation2 := absf(angle * (diff - 1) / diff) * heso
 	var repeat2 := diff - 1
+	# from the step the carousel rests on (a drag held now has moved it off): the rotations scaled so that it ends on
+	# a step (JS added rotation1 once: the destination was half a rotation1 short)
+	var target := (_beganRotation if _trackingTouchId != null else _layoutMap.rotation_degrees) + angle * heso
+	var k := (target - _layoutMap.rotation_degrees) / (angle * heso) if angle > 0 else 1.0
+	rotation1 *= k
+	rotation2 *= k
 	_isChangingMap = true
-	_destinateRotation = _layoutMap.rotation_degrees + rotation1 + rotation2
+	_destinateRotation = target
+	if _trackingTouchId != null:
+		_beganRotation = target
+		_deltaMoveX = 0
 	var t := _newMapTween()
 	_rotateBy(t, duration1, rotation1, true)
 	t.tween_callback(updateMapPosition.bind(isMoveLeft))
@@ -1986,7 +1995,9 @@ func onTouchBegan(location: Vector2) -> bool:
 	_beganTouchTime = now
 	_startTouchPos = location
 	_beganTouchPos = location
-	_beganRotation = _layoutMap.rotation_degrees
+	# during a change the carousel is between two steps: its destination is where the drag starts from (the moves
+	# wait for the change to end), else the release went from that mid rotation and the carousel stopped off a step
+	_beganRotation = _destinateRotation if _isChangingMap else _layoutMap.rotation_degrees
 	_beganMapId = _currentMapId
 	_deltaMoveX = 0
 	unselectAll()
@@ -2029,14 +2040,15 @@ func onTouchEnded(location: Vector2) -> void:
 	_endTouchPos = location
 	var dx := _endTouchPos.x - _beganTouchPos.x
 	if dx == 0:
+		_snapBack()
 		updateButtonState(_currentMapId, 0.05)
 		return
 	var isMoveLeft := _endTouchPos.x <= _beganTouchPos.x
-	var dAngle := absf(_layoutMap.rotation_degrees - _beganRotation)
-	var angle := absf(rad_to_deg(_mapAngleDistance)) - absf(dAngle)
 	var heso := -1 if isMoveLeft else 1
 	var duration := 0.1
-	var rot := angle * heso
+	# one step from where the drag started (JS: the step - the dragged angle, off a step when the rotation went the
+	# other way or some moves were skipped)
+	var rot := _beganRotation + absf(rad_to_deg(_mapAngleDistance)) * heso - _layoutMap.rotation_degrees
 	var mapId := _getMapAfter() if isMoveLeft else _getMapBefore()
 	_isChangingMap = true
 	_destinateRotation = _layoutMap.rotation_degrees + rot
@@ -2052,8 +2064,20 @@ func onTouchEnded(location: Vector2) -> void:
 
 func onTouchCancelled() -> void:
 	_trackingTouchId = null
-	changeMap(_currentMapId, 0.1)
+	_snapBack()
+	updateButtonState(_currentMapId, 0.1)  # changeMap(_currentMapId): the same map, only its buttons
 	updateBackground()
+
+
+## a drag left between two steps (back where it started, cancelled): back to the step it started from
+func _snapBack() -> void:
+	if _isChangingMap or is_equal_approx(_layoutMap.rotation_degrees, _beganRotation):
+		return
+	_isChangingMap = true
+	_destinateRotation = _beganRotation
+	var t := _newMapTween()
+	_rotateBy(t, 0.1, _beganRotation - _layoutMap.rotation_degrees, true)
+	t.tween_callback(func(): _isChangingMap = false)
 
 
 # ──────────────────────── Helpers ────────────────────────

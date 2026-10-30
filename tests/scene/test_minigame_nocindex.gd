@@ -164,6 +164,7 @@ func run() -> int:
 		_check("tab " + pair[1], scene.get(pair[1]).visible)
 		await _shot(pair[2])
 	_testFundingPay(scene)
+	await _testRankingFewPlayers(scene)
 	await _testRankingCheat(scene)
 	scene._switchTab(T.MARKET)
 	await _wait(0.5)
@@ -441,6 +442,33 @@ func _testOffer(scene) -> void:
 	_check("funding offer panel hidden without an offer", not (fund.ui("_panelOffer") as Control).visible)
 	scene._switchTab(T.MARKET)
 	await _wait(0.5)
+
+
+## fewer players than rankingRewardMinUsers (the note shows): the podium stays inside _panelTop (it went above it,
+## _podiumInitY read after the anchors moved); me alone at #1
+func _testRankingFewPlayers(scene) -> void:
+	var T := NocIndexConstants.Tab
+	var net := NocIndexNetworkHandler.getInstance()
+	var ranking := func(users: Array) -> Dictionary:
+		return _r("ResponseRankingInfo", {result = OK, ranking = {"self": {"rank": 1, "score": 614}, "users": users,
+			"resetUnixMs": _resetTs, "rewardRules": [{rankFrom = 1, rankTo = 1, rewards = [{itemId = -2, amount = 500000}]}]}})
+	scene._switchTab(T.RANKING)
+	net.onRankingInfoResponse(ranking.call([{userId = UserData.currentUserId, userName = "60224258", score = 614, rank = 1}]))
+	await _wait(0.5)
+	var rt: NocIndexRankingTab = scene._ranking
+	var top: Control = rt.ui("_panelTop")
+	var top1: Control = rt._nodeTop1
+	var topRect := top.get_global_rect()
+	var y1: float = top1.get_global_transform().origin.y
+	_check("ranking few players: note shown", (rt.ui("_txtNote") as Control).visible)
+	_check("ranking few players: top 1 shown inside the top panel", top1.visible and y1 > topRect.position.y
+		and y1 <= topRect.end.y)
+	await _shot("noc_4c_ranking_few_players")
+	var users := []
+	for i in 6:
+		users.append({userId = 900 + i, userName = "Player %d" % (i + 1), score = 2000 - i * 300, rank = i + 1})
+	net.onRankingInfoResponse(ranking.call(users))
+	await _wait(0.3)
 
 
 ## the ranking tab's dev cheat (btnTool, non-live): NocIndexRankingCheat sends NOCINDEXRANKADD / NOCINDEXRANKFINISH

@@ -4,6 +4,8 @@
 ## Run: godot --path . res://tests/runner.tscn -- res://tests/scene/test_event23.gd [shot_dir|-]
 extends Node
 
+const TapProbe = preload("res://tests/tools/tap_probe.gd")
+
 const IID := ItemConstants.ITEM_ID
 const ST := Event23Data.QUEST_STATUS
 const CT := Event23Data.CLAIM_TYPE
@@ -100,6 +102,9 @@ func run() -> int:
 	_check("claim arrow / claim all", popup._imgArrowClaim.visible and popup._btnClaimAll.visible)
 	_check("milestone gifts", popup._gift.get_child_count() == 2)
 	await _shot("event23_popup")
+	if TapProbe.enabled():
+		await TapProbe.run(self, popup, "event23")
+		return _fail
 
 	# ── claim a quest (action 3, today) ──
 	_send(PacketId.EVENT23_CLAIM, "ResponseEvent23Claim", {"type": CT.Quest, "actionPoint": 70,

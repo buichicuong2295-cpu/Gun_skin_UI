@@ -39,6 +39,10 @@ func setElement(panelGifts: Control, nodeGifts: Control, btnPrev: Control, btnNe
 	_btnNext = btnNext
 	_imgGiftPrev = imgGiftPrev
 	_imgGiftNext = imgGiftNext
+	# position.x is set from the panel's left (its middle - the gift's x): the layout's x anchor 0.5 moved the gifts
+	# when a box built out of the tree (the streak popup's _init) entered it, the selected gift off the middle
+	_nodeGifts.anchor_left = 0.0
+	_nodeGifts.anchor_right = 0.0
 	_itemDX = panelGifts.size.x
 	_initEvents()
 

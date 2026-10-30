@@ -261,7 +261,6 @@ func convertTokenIdToString(tokenId: int) -> String:
 	match tokenId:
 		IID.EVT03_TOKEN: return "e03Token"
 		IID.EVT04_TOKEN: return "e04Token"
-		IID.EVENT14_TOKEN: return "evt14Token"
 		IID.EVENT_27_TOKEN: return "e27Token"
 		IID.EVENT_28_TOKEN: return "e28Token"
 		IID.EVENT_30_TOKEN: return "e30Token"

@@ -349,56 +349,13 @@ var _gridView: Control = null
 var _listTitle: ScrollList = null
 
 
-## the layout's ScrollContainer keeps its node (native scroll off: it drags only on a touch screen and the medals
-## swallowed the press); the grid is the one item of a ScrollList inside it
-func _initListTitle() -> void:
-	var sv := _scrollViewTitle as ScrollContainer
-	sv.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
-	sv.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
-	sv.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_listTitle = ScrollList.new()
-	_listTitle.name = "_listTitle"
-	_listTitle.size = sv.size
-	_listTitle.custom_minimum_size = sv.size  # (the ScrollContainer sizes its children)
-	sv.add_child(_listTitle)
-
-
+## the mini-game chats' grid (115 apart here): rows 170 apart from the top, JS 140 overlapped the gold medals
 func _initMapPersonalRecord() -> void:
-	var milestones := PersonalRecordData.getInstance().getListUserMilestones()
-	if _listTitle == null:
-		_initListTitle()
-	_listTitle.clear_items()
-	_gridView = null
-	if milestones.is_empty():
-		return
-	var dx := 115.0
-	var dy := 140.0
-	var nCol := 4
-	var nRow := ceili(milestones.size() / float(nCol))
-	_gridView = Control.new()
-	_gridView.name = "_gridView"
-	_gridView.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_gridView.size = Vector2(_scrollViewTitle.size.x, maxf(nRow * dy, _scrollViewTitle.size.y))
-	var cx := _scrollViewTitle.size.x * 0.5
-	var top := dy * 0.5 if nRow > 1 else _scrollViewTitle.size.y - 190.0  # one row: gridY = dy * 1.5 - 20 from the bottom
-	for i in milestones.size():
-		var m = milestones[i]
-		var id: int = m.getID()
-		var level: int = m.getLevel()
-		var icon := PersonalRecordIcon.create()
-		icon.name = "icon"
-		icon.setInfo(id, level, -1, m.getCurrentAccumulate())
-		icon.setScaleFactor(0.62 if PersonalRecordUtils.getMedalLevel(level) == PersonalRecordUtils.MEDAL_BRONZE else 0.67)
-		icon.setTouchedFunction(func():
-			RoomModule.getInstance().cmdSendShowTitle(id, level, true)
-			RoomModule.getInstance().hideGuiChat())
-		var r := i / nCol
-		var c := i % nCol
-		var rowN := mini(nCol, milestones.size() - r * nCol)
-		icon.position = Vector2(cx + (c - (rowN - 1) / 2.0) * dx, top + r * dy)
-		_gridView.add_child(icon)
-	_listTitle.add_item(_gridView)
-	_listTitle.scroll_enabled = nRow > 2  # setTouchEnabled(nRow > 2)
+	var sv := _scrollViewTitle as ScrollContainer
+	_gridView = GuiBCChat._initMapPersonalRecord(sv, func(id: int, level: int):
+		RoomModule.getInstance().cmdSendShowTitle(id, level, true)
+		RoomModule.getInstance().hideGuiChat(), 115.0)
+	_listTitle = sv.get_node("_listTitle")
 
 
 func _hideAllTabs() -> void:

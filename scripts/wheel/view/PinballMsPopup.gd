@@ -53,6 +53,13 @@ func _adoptFinalWidget(placeholder: Control) -> EventMilestoneWidget:
 	return w
 
 
+## the list stops under the line below the final milestone, not under its gift picture (the coin pile hangs past the
+## line: the list started ~35 px lower, an empty band under the line)
+func _finalBottom() -> float:
+	var line := ui("_imgLine") as Control
+	return line.get_global_rect().end.y if line and line.is_visible_in_tree() else super()
+
+
 func _ready() -> void:
 	super()
 	setResetTime(WheelData.getInstance().getMilestoneResetTime())

@@ -191,16 +191,6 @@ static func res_wheel() -> Array:
 		Res.sheet_event33_wheel,
 	]
 
-static func res_evt14() -> Array:
-	return [
-		Res.sheet_dice,
-		Res.sheet_event14,
-		Res.sheet_bubble,
-		Res.sheet_event14_character,
-		Res.sheet_small_fish_1,
-		Res.sheet_small_fish_2,
-	]
-
 static func res_evt28() -> Array:
 	return [
 		Res.sheet_event28,
@@ -424,18 +414,6 @@ static func sound_bingo() -> Array:
 		SoundEffects.latca_bet,
 		SoundEffects.bc_bet_btn_jump,
 		SoundEffects.penalty_combine_piece,
-	]
-
-static func sound_e14() -> Array:
-	return [
-		SoundEffects.coin,
-		SoundEffects.pop_1,
-		SoundEffects.win,
-		SoundEffects.lose,
-		SoundEffects.swoosh,
-		SoundEffects.slot3_big_win,
-		SoundEffects.victory_1,
-		SoundEffects.coin_collect_jackpot,
 	]
 
 static func sound_endless_boss() -> Array:

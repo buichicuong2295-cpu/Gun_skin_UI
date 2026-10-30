@@ -66,9 +66,6 @@ func initItem(p_itemId: int, p_quantity: float) -> void:
 		return
 	Utility.reloadImageTexture(imageQuantity, "room_button_buff_1_number.png")
 	updateQuantity()
-	if itemId == ItemConstants.ITEM_ID.AUTO_SHOOT:
-		imageQuantity.visible = false
-		labelQuantity.visible = false
 
 
 func setQuantity(q: float) -> void:
@@ -81,9 +78,8 @@ func setQuantity(q: float) -> void:
 		return
 	if wasEmpty:
 		Utility.reloadImageTexture(imageQuantity, "room_button_buff_1_number.png")
-	var show := itemId != ItemConstants.ITEM_ID.AUTO_SHOOT
-	imageQuantity.visible = show
-	labelQuantity.visible = show
+	imageQuantity.visible = true
+	labelQuantity.visible = true
 	updateQuantity()
 
 

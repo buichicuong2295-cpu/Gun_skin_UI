@@ -4,6 +4,8 @@
 ## Run: godot --path . res://tests/runner.tscn -- res://tests/scene/test_event36.gd [shot_dir]
 extends Node
 
+const TapProbe = preload("res://tests/tools/tap_probe.gd")
+
 const IID := ItemConstants.ITEM_ID
 const EID := EventConstant.EVENT_ID
 
@@ -156,6 +158,9 @@ func run() -> int:
 	_check("reward box: 3 resources", popup._tierRewardBox._btns.size() == 3)
 	_check("grand prize gifts", popup._grandPrize._nodeGift1.visible and popup._grandPrize._nodeGift1.get_child_count() == 1)
 	await _shot("event36_popup")
+	if TapProbe.enabled():
+		await TapProbe.run(self, popup, "event36")
+		return _fail
 
 	# ── DIVE (paid, continue to tier 1) ──
 	_send(ProtoCmd.EVENT_36_SELECT_BET_LEVEL, "ResponseSelectBetLevel", {"resultCode": 1, "betLevelId": 2})

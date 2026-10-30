@@ -147,6 +147,9 @@ def layout_jobs(client: Path, market: str) -> tuple[dict[Path, Path], list[str]]
             if cand not in seen:
                 seen.add(cand)
                 pending.append(cand)
+    dead = {line.strip() for line in (ROOT / "tools/pipeline/dead_layouts.txt").read_text(encoding="utf-8").splitlines()
+            if line.strip() and not line.startswith("#")}
+    jobs = {out: src for out, src in jobs.items() if out.relative_to(ROOT).as_posix() not in dead}
     return jobs, missing
 
 

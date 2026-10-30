@@ -47,6 +47,9 @@ class Chat extends GuiBCChat:
 	func _defaultChatPrefix() -> String:
 		return "LatCa_default_chat_"
 
+	func _sendShowTitle(id: int, level: int) -> void:
+		LatCaModule.getInstance().sendMG3ShowTitleRequest(id, level, true)
+
 
 class Interact extends GuiBCInteract:
 	func _layout(mode: int) -> String:

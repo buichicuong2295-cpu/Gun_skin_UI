@@ -164,7 +164,7 @@ func updateStateBtnClaimGift() -> void:
 	else:
 		_layoutClaim.scale = Vector2.ONE
 	_txtNote.text = Localization.text("txt_event_ranking_note").replace("{1}", str(data.getMinUserRanking()))
-	TextUtils.fitTextWidth(_txtNote, 520)
+	TextUtils.fitTextWidth(_txtNote, minf(520, _txtNote.size.x))  # the label clips at its box (JS 520, unclipped)
 
 
 func showHintAtNode(itemId: int, node: CanvasItem, offsetY: float) -> void:

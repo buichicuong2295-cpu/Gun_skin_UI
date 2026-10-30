@@ -136,6 +136,20 @@ func run() -> int:
 	unlock._onPopupClosed()
 	await get_tree().create_timer(1.2).timeout
 	_check("unlock closed", not is_instance_valid(unlock))
+	# the streak popup builds its VIP box in _init (out of the tree): the selected gift stays centred in the panel
+	d.setSelectedGiftType(VipConstants.GIFT_GOLD)
+	var early := (load(Ccs.VipDailyGiftBox) as PackedScene).instantiate() as Control
+	var earlyBox := VipDailyGiftBox.new(early)
+	scene.add_child(early)
+	early.position = Vector2(320, 500)
+	await get_tree().create_timer(0.3).timeout
+	var panel: Control = earlyBox.n("_panelGifts")
+	var gold: Control = earlyBox.getGiftBox().getGiftNode(VipConstants.GIFT_GOLD)
+	var goldX: float = gold.get_global_transform().origin.x
+	var panelX: float = panel.get_global_rect().get_center().x
+	_check("box built out of the tree: the gift centred", absf(goldX - panelX) <= 2.0)
+	await _shot("vip_daily_box_early")
+	early.queue_free()
 	# the streak popup's VIP box
 	var box := VipDailyGiftBox.new(VipDailyGiftBox_holder(scene))
 	await get_tree().create_timer(0.3).timeout

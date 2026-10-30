@@ -4,6 +4,8 @@
 ## Run: godot --path . res://tests/runner.tscn -- res://tests/scene/test_event24.gd [shot_dir]
 extends Node
 
+const TapProbe = preload("res://tests/tools/tap_probe.gd")
+
 const IID := ItemConstants.ITEM_ID
 const ST := Event24Data.STATUS
 
@@ -104,6 +106,9 @@ func run() -> int:
 	_check("finished actions first", popup._actions[0].getState() == ST.Pass and popup._actions[1].getState() == ST.Pass)
 	_check("claim all visible, level 3", popup._btnClaimAll.visible and (popup.ui("_txtLevel") as Label).text == "3")
 	await _shot("event24_popup")
+	if TapProbe.enabled():
+		await TapProbe.run(self, popup, "event24")
+		return _fail
 
 	# ── claim one action ──
 	var first: Event24Data.Action = popup._actions[0]

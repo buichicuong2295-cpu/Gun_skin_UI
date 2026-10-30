@@ -5,6 +5,8 @@
 ## Run: godot --path . res://tests/runner.tscn -- res://tests/scene/test_event28.gd [shot_dir]
 extends Node
 
+const TapProbe = preload("res://tests/tools/tap_probe.gd")
+
 const IID := ItemConstants.ITEM_ID
 
 var _fail := 0
@@ -120,6 +122,9 @@ func run() -> int:
 	await get_tree().create_timer(2.0).timeout
 	_check("controls back", layer._layoutControlButton.visible and layer._btnGoToN.visible)
 	await _shot("event28_map")
+	if TapProbe.enabled():
+		await TapProbe.run(self, layer, "event28")
+		return _fail
 
 	# ── ranking ──
 	var users := []
@@ -135,6 +140,7 @@ func run() -> int:
 	await get_tree().create_timer(0.8).timeout
 	var rk := layer._rankingPopup
 	_check("ranking popup", rk != null and rk._list.get_item_count() == 3 and rk._myRank.visible and rk._layoutClaim.visible)
+	_check("ranking note fits its box", rk != null and Utility._settings(rk._txtNote).font.get_string_size(rk._txtNote.text, HORIZONTAL_ALIGNMENT_LEFT, -1, Utility._settings(rk._txtNote).font_size).x <= rk._txtNote.size.x + 1.0)
 	await _shot("event28_ranking")
 	if rk:
 		rk.hide_popup()

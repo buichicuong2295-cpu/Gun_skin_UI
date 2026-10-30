@@ -420,6 +420,14 @@ class RewardOptionWidget extends Control:
 		setIsSelected(data.getIsSelected())
 		_txtAmount.text = GameUtils.formatTextAmountItem(itemId, data.getAmount(), 4, true)
 
+	## clone(): a new widget with the same data (Node.duplicate() reran _init, its item image stayed empty)
+	func clone() -> RewardOptionWidget:
+		var w := RewardOptionWidget.new()
+		if _data != null:
+			w.setData(_data)
+		w.setIsSelected(_isSelected)  # (the choice is kept on the widget, not in the data)
+		return w
+
 	func getItemId() -> int: return _data.getID()
 	func getItemAmount() -> float: return _data.getAmount()
 
@@ -439,7 +447,7 @@ class TutorialPopup extends PopupBehavior:
 		super()
 		set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		syncAllChild(Ccs.Event33TutorialPopup)
-		_initPopup(0)  # (no black layer in the JS: the touch closes it once shown)
+		_initPopup()  # PopupBehavior._initBgr(): the 180 black layer (the touch closes it once shown)
 		setKeepOnHide(true)
 		_initText()
 		Utility.reloadImageTexture(ui("_imgTitle"), "text_guide.png")

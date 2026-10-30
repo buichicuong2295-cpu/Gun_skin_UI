@@ -3,7 +3,7 @@
 ## Cooking event: pick a mode (token cost), play once / quick play; the plates open, matching dishes complete
 ## exchange gifts, sub tokens fill the grand prize bar, rewards are shown on Event30RewardLayer.
 ## TODO: RewardOpeningQueueManager / CardCollectionManager open-chest queue gates (not ported, no-ops),
-## Event30QuickPlayEffect (undefined in client_master), shop / inventory buttons (ShopModule, LobbyModule.showInventoryUI).
+## Event30QuickPlayEffect (undefined in client_master), shop / inventory buttons (ShopModule, InventoryLayer.showInventoryUI).
 class_name Event30Popup
 extends PopupBehavior
 
@@ -162,8 +162,8 @@ func _onBtnCloseClicked() -> void:
 
 
 func _onBtnInventoryClicked() -> void:
-	if LobbyModule.getInstance().has_method("showInventoryUI"):
-		LobbyModule.getInstance().call("showInventoryUI")
+	LobbyModule.getInstance().sendUpdateInventory()
+	InventoryLayer.showInventoryUI()
 
 
 func _onBtnBuyTokenClicked() -> void:

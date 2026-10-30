@@ -167,8 +167,6 @@ func _createResources(screen_id: int) -> ResourceInfo:
 		return _withResMg(ResourceInfo.new(ResourceLists.res_bingo(), sounds), "99")
 	if screen_id == S.WHEEL:
 		return _withResMg(ResourceInfo.new(ResourceLists.res_wheel(), ResourceLists.sound_wheel()), "13")
-	if screen_id == S.EVENT_14:
-		return _withResMg(ResourceInfo.new(ResourceLists.res_evt14(), ResourceLists.sound_e14()), "20")
 	if screen_id == S.POKER:
 		return _withResMg(ResourceInfo.new(ResourceLists.res_poker(), ResourceLists.sound_poker()), "21")
 	if screen_id == S.EVENT_28 or screen_id == S.EVENT_37:

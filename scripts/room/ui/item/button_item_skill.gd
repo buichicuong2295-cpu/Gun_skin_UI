@@ -193,7 +193,7 @@ func _updateFreeTrialCountdown() -> void:
 
 
 func _setNormalQuantityVisible(v: bool) -> void:
-	var hasQuantity := item.quantity > 0 and itemId != ID.AUTO_SHOOT
+	var hasQuantity := item.quantity > 0
 	item.imageQuantity.visible = v and hasQuantity
 	item.labelQuantity.visible = v and hasQuantity
 
@@ -279,7 +279,7 @@ func scheduleEnableAutoUse() -> void:
 	var room := RoomScene.instance
 	var isBuffItem := ItemsManager.getInstance().checkFreemodeBuffItem(itemId)
 	var haveSkillBuffAutoUse: bool = room != null and room.guiSkillItemList != null and room.guiSkillItemList.haveSkillBuffAutoUse()
-	if (isBuffItem and haveSkillBuffAutoUse) or itemId in [ID.DEFROST, ID.SUMMON_BOSS, ID.AUTO_SHOOT]:
+	if (isBuffItem and haveSkillBuffAutoUse) or itemId in [ID.DEFROST, ID.SUMMON_BOSS]:
 		return
 	_longPressTriggered = true
 	enableAutoUse(true)
@@ -355,8 +355,6 @@ func useItem(isActiveFromAuto: bool) -> void:
 			elif room:
 				var s := Localization.text("notice_summon_boss_limit_using").replace("@num@", str(EffectSummonBoss.getLimitPerWave())) 					.replace("@fishName@", Event16Manager.getInstance().getConfig().getFishName())
 				room.toastNotifyMess(s, Vector2(RoomUtil.WIN_SIZE.x * 0.5, RoomUtil.WIN_SIZE.y * 0.87), 1.0)
-		ID.AUTO_SHOOT:
-			pass  # the JS opened AutoShootPopup (the shop's auto shoot packs): dropped, not ported
 
 
 func sendUseItem(source: int, isActiveFromAuto: bool) -> void:

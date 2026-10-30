@@ -5,6 +5,8 @@
 ## Run: godot --path . res://tests/runner.tscn -- res://tests/scene/test_event33.gd [shot_dir|-]
 extends Node
 
+const TapProbe = preload("res://tests/tools/tap_probe.gd")
+
 const IID := ItemConstants.ITEM_ID
 
 var _fail := 0
@@ -106,6 +108,18 @@ func run() -> int:
 	_check("reward line", popup._txtReward.text != "")
 	_check("modes", popup._nodeMode._btns.size() == 3 and popup._nodeMode.getCurrentModeId() == 1)
 	await _shot("event33_popup")
+	if TapProbe.enabled():
+		await TapProbe.run(self, popup, "event33")
+		return _fail
+	# a grand prize gift (real tap): its item hint
+	var giftCell: Control = popup._grandPrize._nodeGift1.find_child("_imgItem", true, false)
+	if giftCell:
+		await _tap(giftCell.get_global_rect().get_center())
+		await get_tree().create_timer(0.3).timeout
+	var hint: ItemHint = popup._hintDelegate.getHint()
+	_check("grand prize gift: item hint", hint != null and hint.visible)
+	if hint:
+		hint.visible = false
 
 	# ── normal turn ──
 	_send(ProtoCmd.EVENT_33_TURN, "ResponseTurn", {"resultCode": 1, "token": 49,
@@ -141,7 +155,12 @@ func run() -> int:
 	crp._onClickOption(crp._options[1]._data)
 	crp._onSelectDone()
 	_send(ProtoCmd.EVENT_33_CHANGE_GIFT, "ResponseChangeGift", {"resultCode": 1, "wheelItemId": 7, "itemId": IID.GEM})
-	await get_tree().create_timer(1.2).timeout
+	await get_tree().create_timer(0.35).timeout  # the chosen option (a copy) flies onto the slot: its item picture shows
+	var flying := popup.get_children().filter(func(c): return c is Event33Views.RewardOptionWidget)
+	_check("the flying option shows its item", flying.size() == 1 and flying[0]._imgItem.texture != null and flying[0]._imgItem.size.x > 0
+		and flying[0]._isSelected and not flying[0]._imgOverlay.visible)
+	await _shot("event33_change_fly")
+	await get_tree().create_timer(0.85).timeout
 	_check("gift swapped", g7.getItemID() == IID.GEM and g7.getItemAmount() == 28)
 
 	# ── quick play ──
@@ -169,6 +188,8 @@ func run() -> int:
 	popup._onBtnHelpClicked()
 	await get_tree().create_timer(0.8).timeout
 	_check("tutorial", popup.get_node_or_null("tutorialPopup") != null)
+	var tut = popup.get_node_or_null("tutorialPopup")
+	_check("tutorial: the black layer (180)", tut != null and tut._bgr != null and tut._bgr.is_visible_in_tree() and tut._bgr.modulate.a > 0.6)
 	await _shot("event33_tutorial")
 	popup.get_node("tutorialPopup").hide_popup()
 	await get_tree().create_timer(0.6).timeout
@@ -179,3 +200,16 @@ func run() -> int:
 	await _shot("event33_milestones")
 	print("RESULT " + ("OK" if _fail == 0 else "FAIL %d" % _fail))
 	return 0 if _fail == 0 else 1
+
+
+func _tap(p: Vector2) -> void:
+	for pressed in [true, false]:
+		var e := InputEventMouseButton.new()
+		e.button_index = MOUSE_BUTTON_LEFT
+		e.pressed = pressed
+		e.button_mask = MOUSE_BUTTON_MASK_LEFT if pressed else 0
+		e.position = get_tree().root.get_final_transform() * p
+		e.global_position = e.position
+		Input.parse_input_event(e)
+		Input.flush_buffered_events()
+		await get_tree().process_frame

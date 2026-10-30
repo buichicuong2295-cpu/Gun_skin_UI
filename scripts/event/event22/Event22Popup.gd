@@ -2,7 +2,8 @@
 ## (+ ItemHintDelegate): "break the boxes" event. Pick a mode, play once / quick play, boxes blow up, matching
 ## tokens complete exchange gifts, sub tokens fill the vertical grand prize bar. The ranking slides in from the left
 ## inside _layoutAnim (2.5 screens wide).
-## TODO: Event14LoadingLayer (created hidden and never played in JS), shop / inventory buttons (GĐ3).
+## Not here: Event14LoadingLayer (created hidden and never played in JS; event 14 dropped).
+## TODO: shop / inventory buttons (GĐ3).
 class_name Event22Popup
 extends PopupBehavior
 
@@ -179,8 +180,8 @@ func onTouchEndEvent(sender: Control) -> void:
 		_btnNormalPlay:
 			_onBtnNormalPlayClicked()
 		_btnInventory:
-			if LobbyModule.getInstance().has_method("showInventoryUI"):
-				LobbyModule.getInstance().call("showInventoryUI")
+			LobbyModule.getInstance().sendUpdateInventory()
+			InventoryLayer.showInventoryUI()
 
 
 func _onBtnCloseClicked() -> void:

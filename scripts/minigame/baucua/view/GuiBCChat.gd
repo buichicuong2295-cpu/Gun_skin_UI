@@ -1,9 +1,8 @@
 ## GuiBCChat — ported from src/game/mini-game/menu/baucua/ui/GuiBCChat.js (layout Res.GBCChat)
 ## Chat panel of Bầu Cua (btnChat toggles it): 15 emoticons, 10 ready-made sentences (bc_default_chat_*), a text field
-## (bad words filtered), titles tab ("no title" until personal records are ported).
-## Subclasses (Lật Cá / Bingo) override _sendChat / _resetIdle / _defaultChatPrefix / _giftName.
+## (bad words filtered), titles tab (my personal record medals; a tap shows one at my seat).
+## Subclasses (Lật Cá) override _sendChat / _resetIdle / _defaultChatPrefix / _giftName / _sendShowTitle.
 ## Node = Cocos widget (zero size).
-## TODO(GĐ2): titles tab (PersonalRecordData / PersonalRecordIcon), like the room GuiChat
 class_name GuiBCChat
 extends BaseNode
 
@@ -18,12 +17,17 @@ const TEXT_HEIGHT := 60.0
 const TEXT_NUM_COL := 2
 const NUM_TEXT := 10
 const DARK := Color8(156, 156, 156)
+const TITLE_DX := 120.0
+const TITLE_DY := 170.0  # JS 140: a gold medal + ribbon is ~145 tall, the dragon / jellyfish icons rise ~25 over it
+const TITLE_PAD := 10.0
+const TITLE_NUM_COL := 4
 
 var type: int = TYPE.EMO
 var chatHistoryData: Array = []
 var fieldChatText: LineEdit = null
 var listEmo: Control = null
 var listText: Control = null
+var _gridView: Control = null
 
 
 func _init() -> void:
@@ -56,6 +60,11 @@ func _resetIdle() -> void:
 ## @override: sentence 8 has "@item@" = gift name of the mode
 func _giftName() -> String:
 	return BCUtils.getGiftNameByMode(DataBCModule.getInstance().getMode())
+
+
+## @override: XxxModule.sendXxxShowTitleRequest(id, level, true)
+func _sendShowTitle(id: int, level: int) -> void:
+	BCModule.getInstance().sendMG2ShowTitleRequest(id, level, true)
 
 
 func _defaultChatPrefix() -> String:
@@ -194,10 +203,74 @@ func showChatType(t: int) -> void:
 	rec.modulate = Color.WHITE if t == TYPE.TITLE else DARK
 
 
-## no personal records yet: "no title" label
+## the titles tab: my personal record medals, "no title" without any; a tap shows it at my seat
 func showTitle(v: bool) -> void:
-	(ui("labelNoTitle") as Control).visible = v
-	(ui("scrollViewTitle") as Control).visible = false
+	_gridView = showTitleGrid(v, ui("scrollViewTitle"), ui("labelNoTitle"), _gridView, func(id: int, level: int):
+		setChatPanelVisible(false)
+		_sendShowTitle(id, level))
+
+
+## showTitle of the mini-game chats (BingoChatUI too): the grid is built on the first show and again after a new
+## record (PersonalRecordData.isUpdated); returns the grid
+static func showTitleGrid(v: bool, sv: ScrollContainer, labelNoTitle: Control, gridView: Control,
+		onTouched: Callable) -> Control:
+	if not v:
+		labelNoTitle.visible = false
+		sv.visible = false
+		return gridView
+	var data := PersonalRecordData.getInstance()
+	var empty := data.getListUserMilestones().is_empty()
+	labelNoTitle.visible = empty
+	sv.visible = not empty
+	if data.isUpdated() or gridView == null:
+		gridView = _initMapPersonalRecord(sv, onTouched)
+		data.setUpdated(false)
+	return gridView
+
+
+## initMapPersonalRecord (also the room GuiChat, dx 115): 4 medals a row in a ScrollList inside the layout's
+## ScrollContainer (native scroll off: it drags only on a touch screen and the medals swallowed the press), rows from
+## the top; null without any title. The JS rows (140 apart, gridHeight = nRow * dx) overlapped and cut the 2nd row
+static func _initMapPersonalRecord(sv: ScrollContainer, onTouched: Callable, dx := TITLE_DX) -> Control:
+	var list := sv.get_node_or_null("_listTitle") as ScrollList
+	if list == null:
+		sv.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
+		sv.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
+		sv.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		list = ScrollList.new()
+		list.name = "_listTitle"
+		list.size = sv.size
+		list.custom_minimum_size = sv.size  # (the ScrollContainer sizes its children)
+		sv.add_child(list)
+	list.clear_items()
+	var milestones := PersonalRecordData.getInstance().getListUserMilestones()
+	if milestones.is_empty():
+		return null
+	var nRow := ceili(milestones.size() / float(TITLE_NUM_COL))
+	var grid := Control.new()
+	grid.name = "_gridView"
+	grid.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var innerH := maxf(nRow * TITLE_DY + TITLE_PAD * 2, sv.size.y)
+	grid.size = Vector2(sv.size.x, innerH)
+	var top := TITLE_PAD + TITLE_DY * 0.5
+	var cx := sv.size.x * 0.5
+	for i in milestones.size():
+		var m = milestones[i]
+		var id: int = m.getID()
+		var level: int = m.getLevel()
+		var icon := PersonalRecordIcon.create()
+		icon.name = "icon"
+		icon.setInfo(id, level, -1, m.getCurrentAccumulate())
+		icon.setScaleFactor(0.62 if PersonalRecordUtils.getMedalLevel(level) == PersonalRecordUtils.MEDAL_BRONZE else 0.67)
+		icon.setTouchedFunction(func(): onTouched.call(id, level))
+		var r := i / TITLE_NUM_COL
+		var c := i % TITLE_NUM_COL
+		var rowN := mini(TITLE_NUM_COL, milestones.size() - r * TITLE_NUM_COL)
+		icon.position = Vector2(cx + (c - (rowN - 1) / 2.0) * dx, top + r * TITLE_DY)
+		grid.add_child(icon)
+	list.add_item(grid)
+	list.scroll_enabled = innerH > sv.size.y
+	return grid
 
 
 func updateChatHistoryData(userName: String, text: String) -> void:

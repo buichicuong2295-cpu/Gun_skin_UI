@@ -20,7 +20,7 @@ static var _giftBundleHints: Dictionary = {}
 ## the token of every running event a payment of `price` gives ({id, amount}).
 ## channel: the payment channel — adds the first pay gift of that channel + the next Event25 pay milestone (0 = the
 ## event tokens only). options.excludeFirstPayGift: the Offer 1st popup itself (no own gift again); Event25 still shows.
-## (Event14 is not ported; the membership token needs MemberShipData.)
+## (Event14 is dropped; the membership token needs MemberShipData.)
 static func getListTokenEvent(price: float, channel: int = 0, options: Dictionary = {}) -> Array:
 	var tokens := []
 	var add := func(id: int, data, unitPrice: float, blocked: bool = false):

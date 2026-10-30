@@ -4,6 +4,8 @@
 ## Run: godot --path . res://tests/runner.tscn -- res://tests/scene/test_event15.gd [shot_dir|-]
 extends Node
 
+const TapProbe = preload("res://tests/tools/tap_probe.gd")
+
 const IID := ItemConstants.ITEM_ID
 
 var _fail := 0
@@ -114,6 +116,9 @@ func run() -> int:
 	_check("milestones", popup._grandPrize._milestones.size() == 4)
 	_check("tokens", popup._tokens.size() >= 1)
 	await _shot("event15_popup")
+	if TapProbe.enabled():
+		await TapProbe.run(self, popup, "event15")
+		return _fail
 
 	# ── swipe the gifts ──
 	popup._nodeChosingReward.moveLeftOnce(0.1)
@@ -133,6 +138,13 @@ func run() -> int:
 		if absf(txtX - boxX) > 2.0:
 			centred = false
 	_check("amounts centred after swiping back and forth", centred)
+	var iconsCentred := true
+	for r in popup._nodeChosingReward._gifts:
+		var iconX: float = (r._imgIcon.get_global_transform() * (r._imgIcon.size * 0.5)).x
+		var boxX: float = (r._imgContainer.get_global_transform() * (r._imgContainer.size * 0.5)).x
+		if absf(iconX - boxX) > 2.0:
+			iconsCentred = false
+	_check("icons centred after swiping back and forth", iconsCentred)
 	await _shot("event15_swipe_back")
 
 	# ── accumulate ──

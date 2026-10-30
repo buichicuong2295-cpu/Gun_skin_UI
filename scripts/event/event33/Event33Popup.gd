@@ -496,9 +496,10 @@ func _playAnimChangeGift(optionWidget, gift, callback: Callable) -> void:
 		if callback.is_valid():
 			callback.call()
 		return
-	var tmpWidget: Control = optionWidget.duplicate()
+	var tmpWidget: Control = optionWidget.clone()
 	optionWidget.get_parent().add_child(tmpWidget)
-	tmpWidget.global_position = optionWidget.global_position
+	tmpWidget.position = optionWidget.position
+	tmpWidget.scale = optionWidget.scale
 	optionWidget.visible = false
 	tmpWidget.reparent(self, true)  # Utility.changeParent(tmpWidget, this, NOTIFY)
 	EventUiUtils.setLocalZOrder(tmpWidget, SCENE_LAYOUT_NOTIFY)

@@ -187,6 +187,7 @@ func run() -> int:
 	await _wait(0.4)
 	await _shot("bc_8_chat_panel")
 	scene.guiBCChat.setChatPanelVisible(false)
+	await _checkTitles(scene.guiBCChat, scene.guiBCChat.ui("scrollViewTitle"), scene.guiBCChat.ui("labelNoTitle"), "bc_8b_chat_titles")
 	scene.showInteractMenu(88, "Ann", "")
 	await _wait(0.5)
 	await _shot("bc_9_interact")
@@ -196,3 +197,49 @@ func run() -> int:
 	await _wait(0.2)
 	_check("Ann left", not scene.listGuiBCPlayers[1].visible)
 	return _fail
+
+
+## the titles tab: "no title" without any record; with 10 medals (gold / VIP / big boss gold) the grid (4 + 4 + 2),
+## the rows don't overlap
+func _checkTitles(chat, sv: Control, noTitle: Control, shot: String) -> void:
+	var data := PersonalRecordData.getInstance()
+	data.setMilestones([])
+	chat.setChatPanelVisible(true)
+	chat.showChatType(GuiBCChat.TYPE.TITLE)
+	_check(shot + ": no title yet", noTitle.visible and not sv.visible)
+	var ms := []
+	var ids := [21, 10, 8, 7, 15, 32, 40, 41, 38, 23]
+	var levels := [9, 7, 4, 8, 9, 2, 9, 7, 5, 9]
+	for i in ids.size():
+		var m := PersonalRecordData.Milestone.new()
+		m.setID(ids[i])
+		m.setLevel(levels[i])
+		m.setCurrentAccumulate(888000000000.0)
+		ms.append(m)
+	data.setMilestones(ms)
+	data.setUpdated(true)
+	chat.showChatType(GuiBCChat.TYPE.TITLE)
+	await get_tree().process_frame
+	var grid: Control = chat._gridView
+	_check(shot + ": title grid", not noTitle.visible and sv.visible and grid != null and grid.get_child_count() == 10)
+	if grid:
+		var rows := {}  # row y -> [top, bottom] of the medals + ribbons + icons
+		for icon in grid.get_children():
+			var r: Rect2 = icon._imgMedal.get_global_rect().merge(icon._imgMark.get_global_rect())
+			if icon._imgIcon.texture:
+				r = r.merge(icon._imgIcon.get_global_rect())
+			var y: float = icon.position.y
+			var span: Array = rows.get(y, [r.position.y, r.end.y])
+			rows[y] = [minf(span[0], r.position.y), maxf(span[1], r.end.y)]
+		var ys := rows.keys()
+		ys.sort()
+		var apart := ys.size() == 3
+		for i in ys.size() - 1:
+			if rows[ys[i]][1] > rows[ys[i + 1]][0] + 1.0:
+				apart = false
+		_check(shot + ": 3 rows, not overlapping", apart)
+		_check(shot + ": the first row not cut at the top", ys.size() > 0 and rows[ys[0]][0] >= sv.get_global_rect().position.y - 1.0)
+		_check(shot + ": scrolls (3 rows)", sv.get_node("_listTitle").scroll_enabled)
+	await _shot(shot)
+	chat.setChatPanelVisible(false)
+	data.setMilestones([])

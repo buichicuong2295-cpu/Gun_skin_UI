@@ -7,6 +7,8 @@
 ## Run: godot --path . res://tests/runner.tscn -- res://tests/scene/test_event37.gd [shot_dir]
 extends Node
 
+const TapProbe = preload("res://tests/tools/tap_probe.gd")
+
 const IID := ItemConstants.ITEM_ID
 const RC := ProtoEnum.event37.Event37ResultCode
 
@@ -135,7 +137,20 @@ func run() -> int:
 	_check("controls back + change button", layer._layoutControlButton.visible and layer._btnGoToN.visible
 		and grand.getBtnChangeGrand().visible)
 	_check("go buttons: L1 10, quick 7 stages 91", layer._cost == 10 and layer._costQuick == 91)
+	var reset: Control = layer.ui("_nodeReset").get_node_or_null("_layoutReset")
+	_check("reset layer hidden on the map", reset == null or not reset.is_visible_in_tree())
 	await _shot("event37_map")
+	if TapProbe.enabled():
+		await TapProbe.run(self, layer, "event37")
+		return _fail
+	# the grand stage "change gift" button (real tap): the option popup (the building passes itself to the callback)
+	await _tap(grand.getBtnChangeGrand().get_global_rect().get_center())
+	await get_tree().create_timer(0.6).timeout
+	_check("change gift button: option popup", is_instance_valid(layer._giftSelectPopup))
+	if is_instance_valid(layer._giftSelectPopup):
+		layer._giftSelectPopup.queue_free()
+		layer._onGiftSelectPopupClosed()
+		await get_tree().create_timer(0.3).timeout
 
 	# ── ranking ──
 	var users := []
@@ -150,6 +165,7 @@ func run() -> int:
 	await get_tree().create_timer(0.8).timeout
 	var rk := layer._rankingPopup
 	_check("ranking popup", rk != null and rk._myRank.visible)
+	_check("ranking note fits its box", rk != null and Utility._settings(rk._txtNote).font.get_string_size(rk._txtNote.text, HORIZONTAL_ALIGNMENT_LEFT, -1, Utility._settings(rk._txtNote).font_size).x <= rk._txtNote.size.x + 1.0)
 	await _shot("event37_ranking")
 	if rk:
 		rk.hide_popup()
@@ -220,3 +236,16 @@ func run() -> int:
 func _waitForScene() -> Event37Layer:
 	await _waitFor(func(): return get_tree().current_scene is Event37Layer, 3.0)
 	return get_tree().current_scene as Event37Layer
+
+
+func _tap(p: Vector2) -> void:
+	for pressed in [true, false]:
+		var e := InputEventMouseButton.new()
+		e.button_index = MOUSE_BUTTON_LEFT
+		e.pressed = pressed
+		e.button_mask = MOUSE_BUTTON_MASK_LEFT if pressed else 0
+		e.position = get_tree().root.get_final_transform() * p
+		e.global_position = e.position
+		Input.parse_input_event(e)
+		Input.flush_buffered_events()
+		await get_tree().process_frame

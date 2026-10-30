@@ -4,6 +4,8 @@
 ## Run: godot --path . res://tests/runner.tscn -- res://tests/scene/test_event25.gd [shot_dir]
 extends Node
 
+const TapProbe = preload("res://tests/tools/tap_probe.gd")
+
 const IID := ItemConstants.ITEM_ID
 const ST := Event25Data.MS_STATUS
 
@@ -77,6 +79,9 @@ func run() -> int:
 	_check("day 3: buy + highlight", layer.getMilesWidgetByID(3).ui("img_highLight").visible)
 	_check("bonus %", (layer.ui("label_bonus_percentage") as Label).text == "%d%%" % data.getAvgBonusPercentage())
 	await _shot("event25_layer")
+	if TapProbe.enabled():
+		await TapProbe.run(self, layer, "event25")
+		return _fail
 
 	# ── gift hint ──
 	EventBus.dispatchCustomEvent(CustomEvent.EVENT25_SHOW_HINT, {"pos": GameUtils.getWorldPosition(day2), "itemID": IID.GEM})

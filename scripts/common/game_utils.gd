@@ -179,9 +179,13 @@ static func initPressableWidget(widget: Control, onPressed: Callable, useSound: 
 			if useSound:
 				Sound.playSoundEffect(SoundEffects.button_click)
 		else:
+			# e.position is in the pressed (0.9) widget's space: back to its own size, else a release near the edge of a
+			# wide widget (600 px: 30 px each side) was outside it (ccui fires the tap while the touch stays highlighted)
+			var p: Vector2 = widget.pivot_offset + (e.position - widget.pivot_offset) * widget.scale / base \
+				if base.x != 0 and base.y != 0 else e.position
 			widget.scale = base
 			# in a list that was dragged since the press: no tap (ccui.ScrollView cancels its children's touch)
-			if Rect2(Vector2.ZERO, widget.size).has_point(e.position) and not ScrollList.dragCancels(widget):
+			if Rect2(Vector2.ZERO, widget.size).has_point(p) and not ScrollList.dragCancels(widget):
 				onPressed.call())
 
 

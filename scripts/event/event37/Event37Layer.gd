@@ -52,6 +52,9 @@ func _init() -> void:
 	GameUtils.initPressableWidget(_layoutExit, _onBtnExitClicked)
 	GameUtils.initPressableWidget(ui("_btnHelp"), _onBtnHelpClicked)
 	_btnRanking.setPressedCallback(_onBtnRankingClicked)
+	# the layout instances the reset layer under _nodeReset; the JS creates it in createLayoutReset (the journey's
+	# end): hidden till then (it covered the HUD)
+	(ui("_nodeReset").get_node("_layoutReset") as Control).visible = false
 	_initCallout()
 
 
@@ -229,8 +232,8 @@ func _onGiftSelectPopupClosed() -> void:
 	setLayoutControlVisible(true, true)
 
 
-## a tap on the grand stage -> the popup to change the option
-func _onGrandBuildingPressed() -> void:
+## a tap on the grand stage -> the popup to change the option (Event37Building._onTouch passes the building)
+func _onGrandBuildingPressed(_building: Event37Building = null) -> void:
 	# the controls are hidden while the train runs / the intro / a popup
 	if _isPlayingTurn or is_instance_valid(_giftSelectPopup) or not _layoutControlButton.visible:
 		return

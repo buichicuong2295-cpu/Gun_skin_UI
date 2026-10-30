@@ -66,6 +66,15 @@ func run() -> int:
 	_check("default multiple x5, milestone 95/100", d.getMultipleValue() == 5 and not layer.milestoneWidget.isMax() \
 		and layer.milestoneWidget.getNearestGift() != null)
 	await _shot("pinball")
+	# the "i" icon (left of its 50x50 panel, on the wide _imgBg near its edge) opens the milestone popup
+	var infoAt := (layer.milestoneWidget.n("_imgBtnInfo") as Control).get_global_rect().get_center()
+	await _tap(infoAt)
+	await get_tree().create_timer(1.0).timeout
+	var infoPopup := get_tree().current_scene.get_node_or_null("PinballMsPopup")
+	_check("tap the info icon: milestone popup", infoPopup != null)
+	if infoPopup:
+		infoPopup.queue_free()
+		await get_tree().process_frame
 	# hold, spin answer, release -> the ball to hole 7 (_reward1)
 	layer._onTouchBtnPlayBegan()
 	layer._sendPlayRequest()
@@ -85,6 +94,10 @@ func run() -> int:
 	await get_tree().create_timer(1.0).timeout
 	var popup := get_tree().current_scene.get_node_or_null("PinballMsPopup")
 	_check("milestone popup", popup != null)
+	if popup:  # the list's clip starts right under the line below the final milestone (no empty band)
+		var lineBottom: float = (popup.ui("_imgLine") as Control).get_global_rect().end.y
+		var listTop: float = popup._scrollView.get_global_rect().position.y
+		_check("milestone list clipped at the line", absf(listTop - lineBottom) <= 2.0)
 	await _shot("pinball_milestones")
 	if popup:
 		popup.queue_free()
@@ -104,3 +117,16 @@ func run() -> int:
 	await get_tree().create_timer(0.5).timeout
 	_check("left to the lobby", ScreenMgr.getCurScreenId() == ScreenMgr.SCREEN_ID.LOBBY)
 	return _fail
+
+
+func _tap(p: Vector2) -> void:
+	for pressed in [true, false]:
+		var e := InputEventMouseButton.new()
+		e.button_index = MOUSE_BUTTON_LEFT
+		e.pressed = pressed
+		e.button_mask = MOUSE_BUTTON_MASK_LEFT if pressed else 0
+		e.position = get_tree().root.get_final_transform() * p
+		e.global_position = e.position
+		Input.parse_input_event(e)
+		Input.flush_buffered_events()
+		await get_tree().process_frame

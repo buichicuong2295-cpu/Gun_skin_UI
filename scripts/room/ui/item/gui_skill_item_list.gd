@@ -10,7 +10,7 @@ extends Control
 const ID := ItemConstants.ITEM_ID
 const ALWAYS_VISIBLE_ITEM_IDS := [ID.TRACKER, ID.SPEED_UP, ID.FREEZE, ID.DEFROST]
 const DISPLAY_ORDER_ITEM_IDS := [ID.TRACKER, ID.SPEED_UP, ID.FREEZE, ID.DEFROST, ID.ANTI_BOMB, ID.BOMB, ID.BOMB_5,
-	ID.X2EXP, ID.BUFF_25, ID.BUFF_50, ID.BUFF_100, ID.SUMMON_BOSS, ID.AUTO_SHOOT]
+	ID.X2EXP, ID.BUFF_25, ID.BUFF_50, ID.BUFF_100, ID.SUMMON_BOSS]
 const CONTAINER_SIZE := Vector2(270, 334.7358)
 const BG_HEIGHT := 59.0
 const MAX_ITEM_DISPLAY := 4
@@ -424,15 +424,6 @@ func refreshItemsAfterTutorial() -> void:
 	updateItems()
 
 
-## _shouldPreserveMissingSkillWidget: the auto shoot button stays out of the inventory (in the tutorial: while it has some)
-func _shouldPreserveMissingSkillWidget(s: ButtonItemSkill) -> bool:
-	if s == null or s.itemId != ID.AUTO_SHOOT:
-		return false
-	if not _inTutorial():
-		return true
-	return s.getAmount() > 0
-
-
 ## show: the panel slides down to its place (EaseExponentialOut 0.7 s)
 func show_(callback: Callable = Callable()) -> void:
 	_isShowing = true
@@ -510,7 +501,7 @@ func syncItemsFromInventory() -> void:
 		listed[it.getId()] = true
 		setItemQuantityFromInventory(it.getId())
 	for s in listSkills.duplicate():
-		if s == null or not is_instance_valid(s) or listed.has(s.itemId) or _shouldPreserveMissingSkillWidget(s):
+		if s == null or not is_instance_valid(s) or listed.has(s.itemId):
 			continue
 		s.setQuantity(0)
 		if not s.isUsing() and not s.isFreeTrialItem() and not s.isFreeTrialSynthetic:
@@ -539,7 +530,7 @@ func updateItems() -> void:
 		else:
 			addNewSkillItem(it.getId(), it.getAmount(), true)
 	for s in listSkills.duplicate():
-		if s == null or _shouldPreserveMissingSkillWidget(s):
+		if s == null:
 			continue
 		if not desired.has(s.itemId):
 			_removeSkillWidget(s, false)

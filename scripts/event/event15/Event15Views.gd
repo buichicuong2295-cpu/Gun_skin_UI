@@ -408,6 +408,7 @@ class Reward extends BaseNode:
 		_info = info
 		Utility.reloadImageTexture(_imgIcon, ItemUtils.getItemImage(info.getID()))
 		_fit(80)
+		_placeIcon(_imgContainer.size.y * 0.65)
 		_txtAmount.text = MeowUtils.formatNumber(info.getAmount(), 4, true)
 		_placeAmount(_imgContainer.size.y * 0.04)
 
@@ -419,6 +420,12 @@ class Reward extends BaseNode:
 		_txtAmount.pivot_offset = Vector2.ZERO
 		_txtAmount.pivot_offset_ratio = Vector2(0.5, 1)
 		EventUiUtils.setPos(_txtAmount, Vector2(_imgContainer.size.x * 0.5, y))
+
+	## the icon (anchor 0.5) at (centre, y): a new picture changes its size, so setY's x (read with the old pivot)
+	## drifted off centre
+	func _placeIcon(y: float) -> void:
+		_imgIcon.pivot_offset = _imgIcon.size * 0.5
+		EventUiUtils.setPos(_imgIcon, Vector2(_imgContainer.size.x * 0.5, y))
 
 	## UIUtils.fitSize(icon, s, s)
 	func _fit(s: float) -> void:
@@ -437,8 +444,8 @@ class Reward extends BaseNode:
 		LabelStyle.enableShadow(_txtAmount, Color.BLACK, Vector2(0, -1), 0)
 		_placeAmount(_imgContainer.size.y * 0.14)
 		_imgContainer.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		EventUiUtils.setY(_imgIcon, _imgContainer.size.y * 0.75)
 		_fit(100 if _isBuffGold() else 80)
+		_placeIcon(_imgContainer.size.y * 0.75)
 
 	func deactive() -> void:
 		Utility.reloadImageTexture(_imgContainer, "event15_frame_reward_2.png")
@@ -448,8 +455,8 @@ class Reward extends BaseNode:
 		LabelStyle.enableShadow(_txtAmount, Color("#121F60"), Vector2(0, -1), 0)
 		_placeAmount(_imgContainer.size.y * 0.04)
 		_imgContainer.mouse_filter = Control.MOUSE_FILTER_STOP
-		EventUiUtils.setY(_imgIcon, _imgContainer.size.y * 0.65)
 		_fit(90 if _isBuffGold() else 60)
+		_placeIcon(_imgContainer.size.y * 0.65)
 
 	func setDelegate(d: NodeGift) -> void:
 		_delegate = d

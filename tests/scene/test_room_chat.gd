@@ -41,18 +41,33 @@ func run() -> int:
 	_check("8 sentences", gui._listText.get_child_count() == 8 and gui._listText.visible and not gui._listEmo.visible)
 	gui.showChatType(GuiChat.TYPE.TITLE)
 	_check("no title yet", gui._labelNoTitle.visible)
-	# with 5 personal record medals: the grid, a tap asks the server to show it
+	# with 6 gold / VIP / big boss gold medals (the icons rise over the medal): the grid, a tap asks the server to show it
 	var ms := []
-	for i in 5:
+	var ids := [21, 10, 8, 7, 40, 41]
+	var levels := [9, 7, 4, 8, 9, 7]
+	for i in ids.size():
 		var m := PersonalRecordData.Milestone.new()
-		m.setID(i + 1)
-		m.setLevel(1 + i % 3)
+		m.setID(ids[i])
+		m.setLevel(levels[i])
+		m.setCurrentAccumulate(888000000000.0)
 		ms.append(m)
 	PersonalRecordData.getInstance().setMilestones(ms)
 	PersonalRecordData.getInstance().setUpdated(true)
 	gui.showChatType(GuiChat.TYPE.TITLE)
-	_check("title grid", not gui._labelNoTitle.visible and gui._gridView != null and gui._gridView.get_child_count() == 5)
-	_check("2 rows: no scroll (setTouchEnabled(nRow > 2))", not gui._listTitle.scroll_enabled)
+	await get_tree().process_frame
+	_check("title grid", not gui._labelNoTitle.visible and gui._gridView != null and gui._gridView.get_child_count() == 6)
+	_check("2 rows (170 apart, the view 253 tall): scroll", gui._listTitle.scroll_enabled)
+	var rowBottom := -INF
+	var rowTop := INF
+	for icon in gui._gridView.get_children():
+		var r: Rect2 = icon._imgMedal.get_global_rect().merge(icon._imgMark.get_global_rect())
+		if icon._imgIcon.texture:
+			r = r.merge(icon._imgIcon.get_global_rect())
+		if icon.get_index() < 4:
+			rowBottom = maxf(rowBottom, r.end.y)
+		else:
+			rowTop = minf(rowTop, r.position.y)
+	_check("the 2 rows don't overlap", rowBottom <= rowTop + 1.0)
 	if shots != "":
 		await RenderingServer.frame_post_draw
 		get_viewport().get_texture().get_image().save_png(shots.path_join("chat_titles.png"))
@@ -221,11 +236,17 @@ func _checkTitleDrag(gui: GuiChat, shots: String) -> void:
 	await _drag(_medalCentre(icon), 150, true)
 	_check("touch drag from a medal scrolls back", list._scroll_offset < 10 and gui.isShowing())
 	# the gap between two medals of a row (the grid node is not touch enabled)
-	var a := _medalCentre(gui._gridView.get_child(4))
-	var b := _medalCentre(gui._gridView.get_child(5))
+	var a := _medalCentre(gui._gridView.get_child(0))  # 1st row (the 2nd is below the view: rows 170 apart)
+	var b := _medalCentre(gui._gridView.get_child(1))
 	await _drag((a + b) * 0.5 + Vector2(0, 30), -150, false)
 	_check("drag from the gap scrolls", list._scroll_offset > 50 and gui.isShowing())
-	icon = gui._gridView.get_child(9)
+	for i in 120:  # the fling settles (a tap on a moving list only stops it)
+		if not list.is_scrolling():
+			break
+		await get_tree().process_frame
+	var view := list.get_global_rect()
+	var visible := gui._gridView.get_children().filter(func(c): return view.has_point(_medalCentre(c)))
+	icon = visible[0] if visible.size() > 0 else gui._gridView.get_child(9)  # a medal in the view after the scroll
 	var p := _medalCentre(icon)
 	_mouse(p, true)
 	await get_tree().process_frame

@@ -272,8 +272,6 @@ func setAlignVerticalCenter() -> void:
 			s = 0.7
 		IID.EVT04_TOKEN:
 			s = 0.6
-		IID.EVENT14_TOKEN:
-			s = 0.5
 		IID.EVENT_21_TOKEN:
 			UIUtils.setCocosY(_imgItem, _amountCocosY() - 8)
 			s = 0.8

@@ -5,6 +5,8 @@
 ## Run: godot --path . res://tests/runner.tscn -- res://tests/scene/test_event16.gd [shot_dir]
 extends Node
 
+const TapProbe = preload("res://tests/tools/tap_probe.gd")
+
 const F := Event16Constants.FRUIT_IDS
 var _fail := 0
 
@@ -406,6 +408,9 @@ func _layer(data: Event16Data) -> void:
 	data.setCurrentFruit({F[0]: 5, F[1]: 2, F[2]: 2})
 	var layer := Event16Manager.getInstance().showEventLayer()
 	await get_tree().create_timer(0.8).timeout
+	if TapProbe.enabled():
+		await TapProbe.run(self, layer, "event16")
+		return
 	_check("layer: my fruits + exchange rows", layer != null and layer._myFruitWidgets.size() == 3 and layer._milestoneWidgets.size() == 2)
 	var ex1: Event16Views.MilestoneWidget = null
 	var ex2: Event16Views.MilestoneWidget = null

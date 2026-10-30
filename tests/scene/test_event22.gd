@@ -4,6 +4,8 @@
 ## Run: godot --path . res://tests/runner.tscn -- res://tests/scene/test_event22.gd [shot_dir]
 extends Node
 
+const TapProbe = preload("res://tests/tools/tap_probe.gd")
+
 const IID := ItemConstants.ITEM_ID
 
 var _fail := 0
@@ -104,6 +106,9 @@ func run() -> int:
 	_check("normal 4 / special 4", data.getNormalExchangeGifts(data.getMode(1)).size() == 4
 		and data.getSpecialExchangeGifts(data.getMode(1)).size() == 4)
 	await _shot("event22_popup")
+	if TapProbe.enabled():
+		await TapProbe.run(self, popup, "event22")
+		return _fail
 
 	# ── ranking ──
 	var me := int(LobbyModule.getInstance().getMyUserInfo().get("userId", 0))

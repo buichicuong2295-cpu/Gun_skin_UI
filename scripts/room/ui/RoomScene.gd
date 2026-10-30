@@ -1049,7 +1049,6 @@ func resetItemsNewGame() -> void:
 
 
 ## FREEMODE items of the inventory -> the item bar
-## TODO(GĐ3): auto shoot (ItemAutoShootData)
 func initItemSkillListInRoom() -> void:
 	guiSkillItemList.initItemSkillListInRoom(ItemsManager.getInstance().getItemsInventoryByCategory(ItemConstants.CATEGORY.FREEMODE, true))
 
@@ -3987,8 +3986,8 @@ func _initFeatureLayout() -> void:
 	_initComponentsLayoutLeft()
 
 
-## _initComponentsLayoutLeft: my icons in the column (the other modules add theirs with addFeatureNode)
-## TODO: Event14 icon (its module)
+## _initComponentsLayoutLeft: my icons in the column (the other modules add theirs with addFeatureNode; the JS
+## Event14 icon: event 14 dropped)
 func _initComponentsLayoutLeft() -> void:
 	_initOffer()
 	_initEvent15()

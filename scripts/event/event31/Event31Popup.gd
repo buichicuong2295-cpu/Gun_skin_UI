@@ -2,7 +2,6 @@
 ## "build the bridge" event: each turn hammers bridge tiles on the island grid, every built tile throws its gift,
 ## the gifts fly to the token bar / grand prize / inventory; a bridge from the bottom to the top row finishes the
 ## map: the character jumps along the shortest path, then the final chest rewards.
-## TODO(GĐ3): inventory UI.
 class_name Event31Popup
 extends PopupBehavior
 
@@ -174,8 +173,8 @@ func onTouchEndEvent(sender: Control) -> void:
 		_btnPlayAllIn:
 			_onBtnTurnClicked(-1)
 		_btnInventory:
-			if LobbyModule.getInstance().has_method("showInventoryUI"):
-				LobbyModule.getInstance().call("showInventoryUI")
+			LobbyModule.getInstance().sendUpdateInventory()
+			InventoryLayer.showInventoryUI()
 
 
 func _onBtnExchangeMapClicked() -> void:

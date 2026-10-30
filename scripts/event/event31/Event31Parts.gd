@@ -122,14 +122,15 @@ class MapType extends BaseNode:
 		Event31Parts._build(m, Ccs.Event31MapType)
 		m._cost = MapCost.new()
 		EventUiUtils.adopt(m._cost, m.ui("_cost"))
-		GameUtils.initPressableWidget(m.ui("_panelContainer"), func():
+		# the row's own panel (ui() gave the inner cost's _panelContainer: only the cost area selected the map)
+		GameUtils.initPressableWidget(m._rootNode.get_node("_panelContainer"), func():
 			if m._delegate:
 				m._delegate.setMapSelected(m.getMapID()))
 		return m
 
 	## UIUtils.setContainer(this, _panelContainer): Cocos height of the row
 	func getHeight() -> float:
-		return (ui("_panelContainer") as Control).size.y
+		return (_rootNode.get_node("_panelContainer") as Control).size.y  # its own (110.78)
 
 	func selected() -> void: ui("_imgTick").visible = true
 	func unselected() -> void: ui("_imgTick").visible = false
@@ -167,7 +168,7 @@ class ChestType extends BaseNode:
 		(c.ui("_txtSelected") as Label).text = Localization.text("txt_e31_selected")
 		c.ui("_imgSelected").visible = false
 		TextUtils.fitTextWidth(c.ui("_txtExchange"), (c.ui("_btnExchange") as Control).size.x * 0.9)
-		GameUtils.initPressableWidget(c.ui("_panelContainer"), c.onSelect)
+		GameUtils.initPressableWidget(c._rootNode.get_node("_panelContainer"), c.onSelect)  # (the inner chest has one too)
 		return c
 
 	func onTouchEndEvent(sender: Control) -> void:
@@ -179,7 +180,7 @@ class ChestType extends BaseNode:
 			_delegate.setSelected(getID())
 
 	func getHeight() -> float:
-		return (ui("_panelContainer") as Control).size.y
+		return (_rootNode.get_node("_panelContainer") as Control).size.y  # 155: ui() gave the inner chest's (116)
 
 	func selected() -> void: ui("_imgSelected").visible = true
 	func unselected() -> void: ui("_imgSelected").visible = false

@@ -103,8 +103,9 @@ func onTouchEndEvent(sender: Control) -> void:
 		showTutorial()
 	elif sender == ui("_btnExit"):
 		_onBtnExitClicked()
-	elif sender == _btnInventory and LobbyModule.getInstance().has_method("showInventoryUI"):
-		LobbyModule.getInstance().call("showInventoryUI")
+	elif sender == _btnInventory:
+		LobbyModule.getInstance().sendUpdateInventory()
+		InventoryLayer.showInventoryUI()
 
 
 func _onLayoutQuickTurnPressed() -> void:

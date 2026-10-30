@@ -108,9 +108,14 @@ func fit(sz: Vector2) -> void:
 	empty.position.y = list.position.y + list.size.y * 0.5 - empty.size.y * 0.5
 	empty.setString(Localization.text("txt_noc_index_ranking_empty").replace("{icon}", CANDLE_ICON_TAG))
 	(ui("_txtWaitingFinal") as Control).visible = false
+	# the design y (anchor 0.87 of _panelTop) is read before the anchors move: anchor_top / anchor_bottom keep the
+	# offsets, so the podium jumped above _panelTop (y -39) whenever the note line showed
 	var podium: Control = ui("_panelUserTop")
+	var podiumRect := Rect2(podium.position, podium.size)
 	podium.anchor_top = 0
 	podium.anchor_bottom = 0
+	podium.position = podiumRect.position
+	podium.size = podiumRect.size
 	_podiumInitY = podium.position.y
 	_watchResetTs = NocIndexData.getInstance().getRankingResetTs()
 	_refreshPodiumAndList()

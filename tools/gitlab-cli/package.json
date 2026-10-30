@@ -1,0 +1,36 @@
+{
+  "name": "ica-gd-ci-cli",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "CLI tool to streamline GitLab CI pipeline triggering for the iCá Godot client (ica/ica_client_gd)",
+  "main": "cli.js",
+  "bin": {
+    "ica-gd-ci": "./cli.js"
+  },
+  "scripts": {
+    "start": "node cli.js",
+    "setup": "node setup.js",
+    "validate": "node validate.js",
+    "demo": "node demo.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "keywords": [
+    "gitlab",
+    "ci",
+    "pipeline",
+    "cli",
+    "godot",
+    "ica"
+  ],
+  "author": "iCá Dev Team",
+  "license": "ISC",
+  "dependencies": {
+    "axios": "^1.6.2",
+    "chalk": "^4.1.2",
+    "dotenv": "^16.3.1",
+    "fs-extra": "^11.1.1",
+    "inquirer": "^9.2.12",
+    "ora": "^5.4.1",
+    "simple-git": "^4.0.2"
+  }
+}

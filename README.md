@@ -37,6 +37,25 @@ Rồi commit riêng các thư mục asset trên (một commit "assets: ..." tác
 Chạy game ngoài editor trong cửa sổ cỡ điện thoại, và cho agent lái từ dòng lệnh (chụp màn hình, tap, vuốt, chạy GDScript):
 double-click `tools\run-game.bat`, rồi `tools\simulator\sim_ctl.ps1`. Chi tiết: [tools/simulator/README.md](tools/simulator/README.md).
 
+## Bản web (prototype)
+
+Cách nhanh nhất: nhờ agent "xuất bản web prototype `<tên>` gồm màn A, B rồi deploy" — agent làm theo
+[.claude/skills/web-export/SKILL.md](.claude/skills/web-export/SKILL.md).
+
+Bản web chỉ mang theo hình ảnh, âm thanh, hoạt ảnh mà prototype dùng, để nhẹ hơn bản đầy đủ (vài chục MB thay vì vài trăm).
+"Danh sách đồ mang theo" (gọi tắt là profile, file `tools/web_export/profiles/<tên>.txt`) được ghi tự động khi chơi thử
+qua các màn đó; thiếu hình chỗ nào thì chơi thêm chỗ đó. Ba bước, chạy trên máy dev (không qua CI):
+
+1. `tools\web_export\record.ps1 -Name <tên>` — mở game, chơi qua các màn cần có, đóng game: ghi danh sách.
+2. `tools\web_export\export.ps1 -Name <tên>` — xuất bản web ra `build\web\<tên>` (bỏ `-Name` = bản đầy đủ).
+3. `tools\web_export\deploy.ps1 -Name <tên>` — đưa lên https://ica-gd.zingplay.dev (cần đăng nhập ZPS để xem).
+
+Bản web giữ khung dọc như điện thoại: mở trên máy tính thì game nằm giữa, hai bên viền đen.
+
+## Build trên CI
+
+`tools\gitlab-cli\run.bat` (Node): chọn branch → APK / IPA / CDN → môi trường → build folder, rồi trigger pipeline. Xem [tools/gitlab-cli/README.md](tools/gitlab-cli/README.md).
+
 ## Test
 
 ```bash

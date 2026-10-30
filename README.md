@@ -43,6 +43,10 @@ Hai bước, chạy trên máy dev (không qua CI): `tools\web_export\export.ps1
 `tools\web_export\deploy.ps1 -Name <profile>` lên zdeploy (mặc định https://ica-gd.zingplay.dev). Profile = danh sách texture /
 âm thanh / Spine cần pack, ghi bằng cách chơi qua các màn (`record.ps1`). Chi tiết cho agent và người: [.claude/skills/web-export/SKILL.md](.claude/skills/web-export/SKILL.md).
 
+## Build trên CI
+
+`tools\gitlab-cli\run.bat` (Node): chọn branch → APK / IPA / CDN → môi trường → build folder, rồi trigger pipeline. Xem [tools/gitlab-cli/README.md](tools/gitlab-cli/README.md).
+
 ## Test
 
 ```bash

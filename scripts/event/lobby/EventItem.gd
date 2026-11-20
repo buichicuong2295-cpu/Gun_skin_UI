@@ -20,6 +20,8 @@ var _tickAcc := 0.0
 
 static func create(id: int) -> EventItem:
 	match id:
+		EID.SKIN_PUZZLE_DEMO:
+			return load("res://scenes/event/skin_puzzle_demo/lobby_icon.gd").new() as EventItem
 		EID.STREAK:
 			return EventItemStreak.new()
 		EID.LUCKY_STAR:

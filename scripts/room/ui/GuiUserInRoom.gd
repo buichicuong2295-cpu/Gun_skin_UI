@@ -572,6 +572,8 @@ func getAccomulateExpPoint() -> float:
 
 
 func updateGoldText(value: float) -> void:
+	if isMe() and OS.is_debug_build() and GC.SERVER_ID == GC.SERVER_SANDBOX:
+		value = load("res://scenes/event/skin_puzzle_demo/progress.gd").sandbox_gold(value)
 	labelGold.text = RoomUtil.numberToStr(value)
 	# RoomModule.onUserGoldUpdate: the interact popup's gold follows
 	var popup = RoomModule.getInstance().guiUseItem
@@ -1199,6 +1201,13 @@ var totalBuffGold := 0.0
 
 
 func getCurrentTotalUserGold() -> float:
+	var raw := getRawTotalUserGold()
+	if isMe() and OS.is_debug_build() and GC.SERVER_ID == GC.SERVER_SANDBOX:
+		return load("res://scenes/event/skin_puzzle_demo/progress.gd").sandbox_gold(raw)
+	return raw
+
+
+func getRawTotalUserGold() -> float:
 	return (userInfo["gold"] if userInfo else 0.0) + totalBuffGold + _pegasusGold
 
 

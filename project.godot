@@ -10,18 +10,22 @@ config_version=5
 
 [application]
 
-config/name="ICA"
+config/name="ICA Skin QA"
+config/use_custom_user_dir=true
+config/custom_user_dir_name="ICA-Skin-QA"
 run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("4.7")
 config/icon="res://assets/app_icon/icon_512.png"
 
 [autoload]
 
+
 Net="*res://scripts/core/net.gd"
 EventBus="*res://scripts/core/event_bus.gd"
 ScreenMgr="*res://scripts/core/screen_mgr.gd"
 Sound="*res://scripts/core/sound.gd"
 DebugOverlay="*res://scripts/core/debug_overlay.gd"
+PrototypeQA="*res://scripts/ica_skin_qa/prototype_qa.gd"
 
 [display]
 

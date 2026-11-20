@@ -1,0 +1,53 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtempSync,readFileSync,rmSync,writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {WebSocket} from 'ws';
+import {Store,CATALOG} from '../src/store.js';
+import {Writer,Reader,requestFrame,ProtoCodec} from '../src/codec.js';
+import {createServer} from '../src/server.js';
+
+const schema=JSON.parse(readFileSync(new URL('../protocol/proto_schema.json',import.meta.url)));
+function request(id,payload=Buffer.alloc(0)){const body=new Writer().byte(1).short(id).bytes(payload).build(),h=Buffer.alloc(3);h[0]=0x90;h.writeUInt16BE(body.length,1);return Buffer.concat([h,body]);}
+function unpack(data){const b=Buffer.from(data),offset=(b[0]&8)?5:3;return {id:b.readUInt16BE(offset+1),r:new Reader(b.subarray(offset+4))};}
+function next(ws,id){return new Promise((resolve,reject)=>{const timer=setTimeout(()=>{ws.off('message',handler);reject(Error('Missing reply '+id));},2500);function handler(data){const p=unpack(data);if(p.id!==id)return;clearTimeout(timer);ws.off('message',handler);resolve(p.r);}ws.on('message',handler);});}
+async function send(ws,id,payload=Buffer.alloc(0),reply=id){const pending=next(ws,reply);ws.send(request(id,payload));return pending;}
+async function open(base,cookie){const ws=new WebSocket(base.replace('http','ws')+'/prototype-socket',{headers:{Cookie:cookie,Origin:base}});await new Promise((resolve,reject)=>{ws.once('open',resolve);ws.once('error',reject);});return ws;}
+
+test('wallet transactions and permanent purchases survive restart; invalid spends do not modify data',()=>{
+  const dir=mkdtempSync(join(tmpdir(),'ica-qa-store-')),file=join(dir,'qa.sqlite');let store=new Store(file);const g=store.resolve();
+  store.buy(g.player.id,CATALOG[0].id);store.buy(g.player.id,CATALOG[0].id);
+  assert.equal(store.get(g.player.id).gold,90000);assert.equal(store.get(g.player.id).inventory[CATALOG[0].id],1);
+  assert.throws(()=>store.equip(g.player.id,[123456]));assert.throws(()=>store.mutate(g.player.id,p=>p.gold=-1));
+  store.close();store=new Store(file);assert.equal(store.lookup(g.token).gold,90000);assert.equal(store.lookup(g.token).inventory[CATALOG[0].id],1);
+  assert.equal(store.lookup('sso:admin@vng.com.vn'),null);assert.equal(store.lookup('a'.repeat(64)),null);store.close();rmSync(dir,{recursive:true,force:true});
+});
+test('wire codec preserves actual fire fields and rejects malformed/encrypted frames',()=>{
+  const proto=new ProtoCodec(schema),payload=proto.encode('ingame.RequestFire',{hordeId:998,amountHit:1,bulletId:71});
+  const p=requestFrame(request(1050,new Writer().int(payload.length).bytes(payload).build()));
+  assert.deepEqual(proto.decode('ingame.RequestFire',p.reader.proto()),{hordeId:998,amountHit:1,bulletId:71});
+  assert.throws(()=>requestFrame(Buffer.from([0x90,0,3,1])));const bad=request(0);bad[0]|=0x40;assert.throws(()=>requestFrame(bad));
+});
+test('two guest clients see the same room, cannot impersonate ids, and repeated shots cannot award gold twice',async()=>{
+  const app=createServer({store:new Store(),schema,random:()=>0});await new Promise(resolve=>app.server.listen(0,'127.0.0.1',resolve));const base='http://127.0.0.1:'+app.server.address().port;
+  let a,b;try{
+    const auth1=await fetch(base+'/api/qa/session'),g1=await auth1.json(),cookie1=auth1.headers.get('set-cookie').split(';')[0];
+    const auth2=await fetch(base+'/api/qa/session'),g2=await auth2.json(),cookie2=auth2.headers.get('set-cookie').split(';')[0];assert.notEqual(g1.player.id,g2.player.id);
+    a=await open(base,cookie1);b=await open(base,cookie2);await send(a,0);await send(b,0);
+    await send(a,1,new Writer().string('').int(g2.player.id).build());await send(b,1);const own=await send(a,1106);assert.equal(own.int(),g1.player.id);
+    await send(a,1001);await send(a,1002,new Writer().int(1).build(),1041);await send(b,1001);const zone=await send(b,1002,new Writer().int(1).build(),1041);
+    zone.int();zone.int();const guns=zone.byte();for(let i=0;i<guns;i++){zone.int();zone.byte();zone.int();}assert.equal(zone.byte(),2);
+    const room=app.game.rooms[0],fish=[...room.fish.values()].find(f=>f.type===1);assert.ok(fish);
+    const before=app.store.get(g1.player.id).gold;const shot=new Writer().int(10).int(7).double(.5).double(.5).double(fish.id).build();await send(a,1009,shot);
+    const peerReply=next(b,1050),proto=new ProtoCodec(schema),hit=proto.encode('ingame.RequestFire',{hordeId:fish.id,amountHit:1,bulletId:7});await send(a,1050,new Writer().int(hit.length).bytes(hit).build());
+    const result=proto.decode('ingame.ResponseFire',(await peerReply).flat());assert.equal(result.amountDead,1);assert.equal(result.userId,g1.player.id);assert.equal(app.store.get(g1.player.id).gold,before+40);
+    a.send(request(1009,shot));a.send(request(1050,new Writer().int(hit.length).bytes(hit).build()));await new Promise(resolve=>setTimeout(resolve,30));assert.equal(app.store.get(g1.player.id).gold,before+40);
+    const response=await send(a,32700,new Writer().string('buy').int(CATALOG[0].id).build());assert.equal(JSON.parse(response.string()).ok,true);assert.equal(app.store.get(g1.player.id).inventory[CATALOG[0].id],1);
+  }finally{a?.terminate();b?.terminate();await app.close();}
+});
+test('byte ranges bypass gzip and health does not require a game account',async()=>{
+  const dir=mkdtempSync(join(tmpdir(),'ica-qa-static-'));writeFileSync(join(dir,'index.js'),'0123456789');writeFileSync(join(dir,'index.js.gz'),'compressed');
+  const app=createServer({store:new Store(),schema,root:dir});await new Promise(resolve=>app.server.listen(0,'127.0.0.1',resolve));const base='http://127.0.0.1:'+app.server.address().port;
+  try{assert.equal((await fetch(base+'/healthz')).status,200);const r=await fetch(base+'/index.js',{headers:{Range:'bytes=2-4','Accept-Encoding':'gzip'}});assert.equal(r.status,206);assert.equal(await r.text(),'234');assert.equal(r.headers.get('content-encoding'),null);}finally{await app.close();rmSync(dir,{recursive:true,force:true});}
+});

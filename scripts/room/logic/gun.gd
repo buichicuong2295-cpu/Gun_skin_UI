@@ -9,6 +9,7 @@ const ATTACK_NAME := "Attack"
 
 var gunNode: TextureRect
 var _gunSkin = null
+var _event_skin_art: Sprite2D
 var _type := -1
 var _userId := -1
 var _bonusAttackSpeed := 0.0
@@ -31,6 +32,8 @@ func changeGun(gunId: int) -> void:
 	gunNode.texture = tex
 	gunNode.size = tex.get_size()
 	gunNode.position = Vector2(0, -tex.get_size().y * 0.5)
+	if is_instance_valid(_event_skin_art) and _event_skin_art.visible:
+		_fit_event_skin_art()
 
 
 ## setGunSkin(type, chair): a spine skin replaces the cannon picture (-1 = the normal cannon)
@@ -45,6 +48,7 @@ func setGunSkin(type: int, chair: int = 0) -> void:
 	_gunSkin = null
 	if _type < 0:
 		gunNode.visible = true
+		refresh_event_skin_art()
 		return
 	_gunSkin = GunSkin.create(type, chair, _superModeId)
 	if _gunSkin:
@@ -53,6 +57,50 @@ func setGunSkin(type: int, chair: int = 0) -> void:
 		add_child(_gunSkin)
 	else:
 		gunNode.visible = true
+	refresh_event_skin_art()
+
+
+func refresh_event_skin_art() -> void:
+	var room := RoomScene.instance
+	var art: Texture2D
+	var costume := ""
+	if (PrototypeQA.enabled() or (OS.is_debug_build() and GC.SERVER_ID == GC.SERVER_SANDBOX)) and is_instance_valid(room) and _userId > 0 and _userId == room.myUserId:
+		var skin: Dictionary = load("res://scenes/event/skin_puzzle_demo/variant_art.gd").equipped_gun_skin(load("res://scenes/event/skin_puzzle_demo/progress.gd").shared())
+		if skin.has("spine_skin"):
+			if _type == int(skin["base_id"]):
+				costume = str(skin["spine_skin"])
+		else:
+			art = skin.get("art")
+	apply_costume_skin(costume)
+	if art == null and not is_instance_valid(_event_skin_art):
+		return
+	if art != null:
+		if not is_instance_valid(_event_skin_art):
+			_event_skin_art = Sprite2D.new()
+			_event_skin_art.name = "EventGunSkinArt"
+			add_child(_event_skin_art)
+		_event_skin_art.texture = art
+		_fit_event_skin_art()
+	_event_skin_art.visible = art != null
+	gunNode.visible = art == null and not is_instance_valid(_gunSkin)
+	if is_instance_valid(_gunSkin):
+		_gunSkin.visible = art == null
+
+
+func apply_costume_skin(skin_name: String) -> void:
+	if is_instance_valid(_gunSkin):
+		_gunSkin.set_costume_skin(skin_name)
+
+
+func get_costume_skin() -> String:
+	return _gunSkin._costumeSkin if is_instance_valid(_gunSkin) else ""
+
+
+func _fit_event_skin_art() -> void:
+	var size := _event_skin_art.texture.get_size()
+	var width := maxf(70.0, getGunWidth())
+	_event_skin_art.scale = Vector2.ONE * minf(width * 1.15 / size.x, 125.0 / size.y)
+	_event_skin_art.position.x = width * 0.45
 
 
 func idle() -> void:
@@ -86,6 +134,8 @@ func reset() -> void:
 	if _gunSkin and is_instance_valid(_gunSkin):
 		_gunSkin.queue_free()
 	_gunSkin = null
+	if is_instance_valid(_event_skin_art):
+		_event_skin_art.hide()
 
 
 func setSuperModeId(id: int) -> void:
@@ -109,3 +159,4 @@ func setUserId(userId: int) -> void:
 	_userId = userId
 	if _gunSkin:
 		_gunSkin.setUserId(userId)
+	refresh_event_skin_art()

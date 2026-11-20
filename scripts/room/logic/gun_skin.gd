@@ -8,6 +8,46 @@ class_name GunSkin
 extends Node2D
 
 const CONFIG_PATH := "res://assets/common/config/gun_skin_config.json"
+const TOOTHLESS_COSTUMES := ["ocean", "nature", "inferno", "thunder", "platinum"]
+const CARROT_BASE_IDS := [30081, 31017]
+const CARROT_COSTUMES := ["blossom", "bubble", "cake", "stars"]
+const SWORD_COSTUMES := ["ninja", "celestial", "candy", "prestige"]
+const CARROT_ROOM_FIT := {
+	0: {
+		"blossom": Vector2(0.558087,-10.585136),
+		"bubble": Vector2(0.556818,-10.558712),
+		"cake": Vector2(0.567130,-9.296634),
+		"stars": Vector2(0.571096,-7.881701),
+	},
+	1: {
+		"blossom": Vector2(0.690205,-3.441771),
+		"bubble": Vector2(0.688636,-3.409091),
+		"cake": Vector2(0.699769,-1.818707),
+		"stars": Vector2(0.706294,-0.098339),
+	},
+	2: {
+		"blossom": Vector2(1.038147,4.838215),
+		"bubble": Vector2(1.038147,4.189373),
+		"cake": Vector2(1.058333,7.067708),
+		"stars": Vector2(1.064246,8.956006),
+	},
+}
+const SWORD_ROOM_FIT := {
+	"YoneCostumes_1": {
+		"ninja": Vector2(1.224,24.111765),
+		"celestial": Vector2(1.36,41.911765),
+		"candy": Vector2(1.39726,49.788477),
+		"prestige": Vector2(1.159091,19.468583),
+	},
+	"YoneCostumes_2": {
+		"ninja": Vector2(1.354839,32.685009),
+		"celestial": Vector2(1.507692,51.674208),
+		"candy": Vector2(1.547368,59.551084),
+		"prestige": Vector2(1.283843,27.812741),
+	},
+}
+const Element := preload("res://scripts/room/logic/toothless_element.gd")
+const SwordFX := preload("res://scripts/room/logic/sword_costume_fx.gd")
 
 static var _configs: Dictionary = {}
 
@@ -19,6 +59,8 @@ var _superModeId := 0
 var _indexShoot := 0
 var _userId := -1
 var _isShop := false
+var _costumeSkin := ""
+var _costumeChair := 0
 var _showOffTween: Tween = null
 
 
@@ -63,6 +105,7 @@ static func createForShop(id: int, superModeId: int = 0) -> GunSkin:
 
 
 func _build(chair: int) -> void:
+	_costumeChair = chair
 	if _spine:
 		_spine.queue_free()
 		_spine = null
@@ -70,12 +113,41 @@ func _build(chair: int) -> void:
 		_state = _cfg["shop"].get(str(_superModeId), {})
 	else:
 		_state = _cfg["byChair"].get(str(clampi(chair, 0, 3)), {}).get(str(_superModeId), {})
-	var sp: Dictionary = _state.get("sprite", {})
+	var sp: Dictionary = _state.get("sprite", {}).duplicate(true)
+	if itemId == 20997 and TOOTHLESS_COSTUMES.has(_costumeSkin):
+		sp["atlas"] = "texture/spine/gun-skin/ToothlessCostumes.atlas"
+		sp["skin"] = _costumeSkin
+	elif itemId == 30050 and SWORD_COSTUMES.has(_costumeSkin):
+		sp["atlas"] = str(sp["atlas"]).replace("Yone_", "YoneCostumes_")
+		sp["skin"] = _costumeSkin
+	elif CARROT_BASE_IDS.has(itemId) and CARROT_COSTUMES.has(_costumeSkin):
+		sp["atlas"] = "texture/spine/gun-skin/CarrotSingerCostumes.atlas"
+		sp["skin"] = _costumeSkin
+		if not _isShop:
+			# This outfit uses the complete sword/shield form shown by the x10,000 preview.
+			var full_form: Dictionary = _configs["31017"]["byChair"][str(clampi(chair,0,3))]["2"]["sprite"]
+			for property: String in ["x","y","scaleX","scaleY","rotation"]:
+				sp[property] = full_form[property]
 	var node := CCNodeTree.build(sp)
 	add_child(node)
 	_spine = node as SpineSprite
 	if _spine == null:
 		return
+	if itemId == 30050 and not _isShop and SWORD_COSTUMES.has(_costumeSkin):
+		# Match the default character's visible height and foot line, preserving costume proportions.
+		var room_sizes: Dictionary = SWORD_ROOM_FIT.get(str(sp.get("atlas", "")).get_file().get_basename(), {})
+		var fit: Vector2 = room_sizes.get(_costumeSkin, Vector2(1,0))
+		_spine.position += (Vector2(0,fit.y)*_spine.scale).rotated(_spine.rotation)
+		_spine.scale *= fit.x
+	if CARROT_BASE_IDS.has(itemId) and CARROT_COSTUMES.has(_costumeSkin):
+		_spine.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+		if not _isShop:
+			var fit: Vector2 = CARROT_ROOM_FIT[2].get(_costumeSkin,Vector2(1,0))
+			_spine.position += (Vector2(0,fit.y)*_spine.scale).rotated(_spine.rotation)
+			_spine.scale *= fit.x
+	Element.apply_spine_fx(_spine, _costumeSkin)
+	if itemId == 30050:
+		SwordFX.apply(_spine, _costumeSkin)
 	var skin = sp.get("skin")
 	if skin is String and skin != "":
 		_spine.get_skeleton().set_skin_by_name(skin)
@@ -99,6 +171,15 @@ func _applyMixes(mixes: Array) -> void:
 		arr.append(mix)
 	data.animation_mixes = arr
 	data.set_meta(&"gun_skin_mixes", true)
+
+
+func set_costume_skin(skin_name: String) -> void:
+	var supported := (itemId == 20997 and TOOTHLESS_COSTUMES.has(skin_name)) or (itemId == 30050 and SWORD_COSTUMES.has(skin_name)) or (CARROT_BASE_IDS.has(itemId) and CARROT_COSTUMES.has(skin_name))
+	var next := skin_name if supported else ""
+	if next == _costumeSkin:
+		return
+	_costumeSkin = next
+	_build(_costumeChair)
 
 
 func getWidth() -> float:

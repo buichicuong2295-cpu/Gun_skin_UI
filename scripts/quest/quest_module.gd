@@ -6,11 +6,16 @@
 class_name QuestModule
 extends RootNetworkHandler
 
+const SkinPearlProgress := preload("res://scenes/event/skin_puzzle_demo/progress.gd")
+const DAILY_PEARL_BONUS_REFRESH := 4
+
 static var _instance: QuestModule = null
 
 var data: QuestModuleData = QuestModuleData.getInstance()
 var questLayer: Node = null  # QuestLayer
 var blockQuestClaimRequest := false
+var _daily_pearl_claim_key := ""
+var _daily_pearl_claim_amount := 0
 
 
 static func getInstance() -> QuestModule:
@@ -22,6 +27,8 @@ static func getInstance() -> QuestModule:
 func onDisconnect() -> void:
 	data.reset()
 	blockQuestClaimRequest = false
+	_daily_pearl_claim_key = ""
+	_daily_pearl_claim_amount = 0
 
 
 func onGameMessage(id: int, bytes: PackedByteArray) -> bool:
@@ -66,6 +73,9 @@ func sendQuestClaimResquest(id: int) -> void:
 		return
 	blockQuestClaimRequest = true
 	data.setClaimingQuestId(id)
+	var quest := data.getQuest(id)
+	_daily_pearl_claim_amount = daily_pearl_reward(quest)
+	_daily_pearl_claim_key = _daily_set_key(TimeUtil.now()) if _daily_pearl_claim_amount > 0 else ""
 	var request := QuestClaimRequest.new()
 	request.id = id
 	sendPacket(request)
@@ -120,13 +130,40 @@ func onQuestListResponse(response: QuestListResponse) -> void:
 	EventBus.dispatchCustomEvent(QuestConstants.EVENT_UPDATE_REDDOT)
 
 
+func daily_pearl_reward(quest: Quest) -> int:
+	if not OS.is_debug_build() or GC.SERVER_ID != GC.SERVER_SANDBOX:
+		return 0
+	if not quest or quest.getActionId() != QuestConstants.QUEST_ACTION.FINISH_ALL:
+		return 0
+	return 2 if _used_quest_refreshes() >= DAILY_PEARL_BONUS_REFRESH else 1
+
+
+func _used_quest_refreshes() -> int:
+	return maxi(0, data.numOfRefresh - data.remainOfRefresh)
+
+
+func _daily_set_key(unix_time: float) -> String:
+	var vn_time := unix_time + 7 * 3600
+	var day := floori(vn_time / 86400.0)
+	var seconds := fposmod(vn_time, 86400.0)
+	# Daily quest sets can also refresh automatically at 00:00, 11:00 and 18:00.
+	var window := int(seconds >= 11 * 3600) + int(seconds >= 18 * 3600)
+	return "%d/%d/%d" % [day, window, _used_quest_refreshes()]
+
+
 func onQuestClaimResponse(response: QuestClaimResponse) -> void:
+	var pearl_key := _daily_pearl_claim_key
+	var pearl_amount := _daily_pearl_claim_amount
+	_daily_pearl_claim_key = ""
+	_daily_pearl_claim_amount = 0
 	if response.result == QuestConstants.CLAIMED_RESULT_CODE.SUCCESS:
 		data.setDataWeekly(response.weekly, response.max1, response.max2)
 		LobbyModule.getInstance().sendUpdateProfileUserInfo()
 		var id := data.getClaimingQuestId()
 		var needToUpdateInventory := false
 		var quest := data.getQuest(id)
+		if pearl_amount > 0:
+			SkinPearlProgress.reward_activity("daily_set", [pearl_key], pearl_amount)
 		if quest:
 			for item in quest.getItems():
 				if ItemsManager.getInstance().getItemCategory(item["id"]) == ItemConstants.CATEGORY.OFFER_COUPON:

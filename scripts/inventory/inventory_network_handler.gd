@@ -35,6 +35,11 @@ func sendEquipRequest(ids: Array) -> void:
 func onEquipResponse(response: ItemEquipResponse) -> void:
 	if response.equips.size() > 0 or response.returnCode == RETURN_CODE_EQUIP_SUCCESS:
 		ItemSet.getMine().updateFromIds(response.equips)
+	if response.returnCode == RETURN_CODE_EQUIP_SUCCESS and is_instance_valid(RoomScene.instance):
+		var user_id := int(LobbyModule.getInstance().getMyUserInfo().get("userId", 0))
+		RoomModule.getInstance().equipments[user_id] = response.equips.duplicate()
+		RoomScene.instance.equipments(user_id, response.equips)
+		RoomScene.instance.refresh_event_skin_art()
 	var inv := InventoryLayer.getCurrent()
 	if inv:
 		inv.onEquipResponse(response.returnCode, ItemSet.getMine())

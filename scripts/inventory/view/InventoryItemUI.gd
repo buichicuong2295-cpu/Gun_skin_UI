@@ -205,7 +205,7 @@ func _checkAvailable() -> void:
 ## onClicked: consumable / interact -> item info; equipable trial handled by the equipable tab (TODO)
 func onClicked() -> void:
 	if _group == ItemConstants.GROUP.EQUIPABLE:
-		if _exp > 0:
+		if ItemsManager.getInstance().hasItem(_id):
 			InventoryNetworkHandler.getInstance().equipFromFittingRoom(_id)
 		else:
 			var isTrying: bool = ui("_frameTrial").visible

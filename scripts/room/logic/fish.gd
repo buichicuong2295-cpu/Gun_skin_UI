@@ -555,6 +555,31 @@ func _initCoreSprite() -> void:
 			s.get_skeleton().set_skin_by_name(str(sp["skin"]))
 	if spineSkin:
 		spriteFish.visible = false  # the spine replaces the frame sprite (kept for its size)
+	refresh_event_skin_art()
+
+
+func refresh_event_skin_art() -> void:
+	if not is_instance_valid(spriteFish):
+		return
+	var layer := spriteFish.get_node_or_null("EventDragonSkinArt") as Sprite2D
+	var art: Texture2D
+	if type == RoomConstants.FishType.DRAGON and OS.is_debug_build() and GC.SERVER_ID == GC.SERVER_SANDBOX and is_instance_valid(RoomScene.instance):
+		art = load("res://scenes/event/skin_puzzle_demo/variant_art.gd").equipped_dragon_art()
+	if art == null or spriteFish.texture == null or not spriteFish.visible:
+		if layer:
+			layer.hide()
+			spriteFish.self_modulate.a = 1.0
+		return
+	if not layer:
+		layer = Sprite2D.new()
+		layer.name = "EventDragonSkinArt"
+		spriteFish.add_child(layer)
+	layer.texture = art
+	var target := spriteFish.texture.get_size()
+	var source := art.get_size()
+	layer.scale = Vector2.ONE * minf(target.x / source.x, target.y / source.y)
+	layer.show()
+	spriteFish.self_modulate.a = 0.0
 
 
 # ──────────────────────── Fox (Fox in Fish.js) ────────────────────────

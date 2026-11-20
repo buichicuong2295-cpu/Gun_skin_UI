@@ -18,6 +18,7 @@ var listImageReward: Array = []
 var listImageRewardIcon: Array = []
 var listImageRewardBase: Array = []
 var listLabelReward: Array = []
+var _daily_pearl_reward: Label
 
 
 func _init() -> void:
@@ -72,6 +73,25 @@ func setData(quest: Quest) -> void:
 	setStatus(quest.getStatus())
 	setActionId(quest.getActionId())
 	setItemId(quest.getItemId())
+	_update_daily_pearl_reward(QuestModule.getInstance().daily_pearl_reward(quest))
+
+
+func _update_daily_pearl_reward(amount: int) -> void:
+	var description := ui("labelDescription") as Label
+	if amount > 0 and not is_instance_valid(_daily_pearl_reward):
+		_daily_pearl_reward = Utility.createText("", 15)
+		_daily_pearl_reward.name = "DailyBlackPearlReward"
+		_daily_pearl_reward.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		_daily_pearl_reward.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
+		_daily_pearl_reward.position = Vector2(80, 94)
+		_daily_pearl_reward.size = Vector2(150, 24)
+		Utility.setTextColor(_daily_pearl_reward, Color("#fff3a5"))
+		Utility.setOutline(_daily_pearl_reward, Color("#391746"), 1)
+		(ui("pnlRoot") as Control).add_child(_daily_pearl_reward)
+	description.offset_bottom = 28.0 if amount > 0 else 55.0
+	if is_instance_valid(_daily_pearl_reward):
+		_daily_pearl_reward.text = "+%d Ngọc Trai Đen" % amount
+		_daily_pearl_reward.visible = amount > 0
 
 
 func refresh() -> void:

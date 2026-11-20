@@ -7,7 +7,12 @@ const ROOM_SCREENS := [ScreenMgr.SCREEN_ID.ROOM_NORMAL, ScreenMgr.SCREEN_ID.ROOM
 	ScreenMgr.SCREEN_ID.ROOM_AQUARIUM, ScreenMgr.SCREEN_ID.ROOM_DRAGON_PALACE]
 
 
+static var _webPlaytestCreditPendingFor := 0
+
+
 func _ready() -> void:
+	if OS.has_feature("web") and OS.is_debug_build() and GC.SERVER_ID == GC.SERVER_SANDBOX:
+		EventBus.addListenerToNode(Net, CustomEvent.PROFILE_UPDATED, get_script()._ensureWebPlaytestBalance)
 	# iPhone notch / home indicator: the game in the safe area, black bands (as the JS client)
 	SafeArea.applyLetterbox()
 	# fr.Localization.init -> setOptionLanguage: the saved language (and its text sheets) before the first screen
@@ -62,6 +67,10 @@ func _ready() -> void:
 	Net.addHandler(ChannelMissionModule.getInstance())  # MISSION_* (the quiz of the shop's channel payment guide)
 	if get_parent() == get_tree().root:  # the real game (not under a test runner): the floating dev button
 		CheatModule.getInstance().initAssistiveTouch(get_tree())
+		if OS.is_debug_build() and GC.SERVER_ID == GC.SERVER_SANDBOX and OS.get_cmdline_user_args().has("--skin-boss-assist"):
+			var assist: Node = load("res://scenes/event/skin_puzzle_demo/boss_assist.gd").new()
+			assist.name = "SkinPuzzleBossAssist"
+			get_tree().root.add_child.call_deferred(assist)
 	LoginManager.getInstance()
 
 	ScreenMgr.registerScreen(ScreenMgr.SCREEN_ID.LOGIN, func(): return LoginScene.new())
@@ -85,3 +94,21 @@ func _onDisconnected() -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_RESUMED:
 		Net.setTimeEventShow()
+
+
+static func _ensureWebPlaytestBalance(_profile: Variant = null) -> void:
+	var info := LobbyModule.getInstance().getMyUserInfo()
+	var player_id := int(info.get("userId", 0))
+	var trial_id := int(UserData.getNumberFromKey("ICA_WEB_PLAYTEST_USER_ID", 0))
+	if player_id != trial_id or trial_id < 1000000000 or trial_id >= 2000000000:
+		return
+	if UserData.getBoolFromKey("ICA_WEB_PLAYTEST_STARTER_GRANTED", false, true):
+		return
+	var gold := float(info.get("gold", 0))
+	if gold >= 1000000.0:
+		UserData.setBoolFromKey("ICA_WEB_PLAYTEST_STARTER_GRANTED", true, true)
+		return
+	if _webPlaytestCreditPendingFor == player_id:
+		return
+	_webPlaytestCreditPendingFor = player_id
+	CheatModule.getInstance().addCoin(1000000.0 - gold)

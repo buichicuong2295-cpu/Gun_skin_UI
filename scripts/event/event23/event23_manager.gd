@@ -80,6 +80,13 @@ func onClaimResponse(r: Dictionary) -> void:
 		gifts.append_array(RewardItemData.createFromFlatObjectArr(q.get("gifts", [])))
 	gifts = EventRewardUtils.collapseGifts(gifts)  # ItemUtils.mergeItems
 	_data.updateActionPoint(newActionPoint)
+	if claimType in [Event23Data.CLAIM_TYPE.Quest, Event23Data.CLAIM_TYPE.All]:
+		const SkinPearlProgress := preload("res://scenes/event/skin_puzzle_demo/progress.gd")
+		var claims: Array = []
+		for quest in tmpQuests:
+			if int(quest.get("result", 0)) == Event23Data.QUEST_STATUS.Done:
+				claims.append("%d/%d/%d" % [int(_data.getEXP()), int(quest.get("day", 0)), int(quest.get("id", 0))])
+		SkinPearlProgress.reward_activity("event23_quest", claims)
 	match claimType:
 		Event23Data.CLAIM_TYPE.Quest:
 			var quest := _data.claimAction(claimId, dayIndex)

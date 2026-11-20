@@ -104,6 +104,7 @@ func _ready() -> void:
 	FPS.applyFreemodeFPS()  # onEnterTransitionDidFinish: the battery saver frame rate
 
 
+var _skin_pearl_room_key := "%s-%s" % [str(Time.get_unix_time_from_system()), str(get_instance_id())]
 var _closing := false  # _exit_tree runs: the room goes (its bots leave)
 
 
@@ -1830,6 +1831,8 @@ func autoFire(dt: float) -> void:
 func fire(target: Vector2) -> void:
 	if myGun == null or not myGun.canFire():
 		return
+	if is_instance_valid(_skinPuzzleIcon) and not myGun.havePhoenixBuff() and not _checkGoldBeforeFire(false):
+		return
 	if typeAutoFire == AUTO_FIRE_TYPE.AUTO_AIM:
 		myGun.rotateGun(target)
 	myGun.runEffectFire(target)
@@ -1913,6 +1916,7 @@ func genBullet(gun: GuiUserInRoom, target: Vector2, is_mine: bool, hordeId: int 
 		b.createFoxTrail()
 	if gun.isUsingItem(ItemConstants.ITEM_ID.SPEED_UP):
 		b.xBullet()
+	b.set_costume_element(gun.gun.get_costume_skin())
 	if is_mine:
 		b.catchable = true
 		b.id = _bulletIdCounter
@@ -2325,6 +2329,7 @@ func onResponseFire(res: Dictionary) -> void:
 	if isJackpot and res["amountDead"] > 0:
 		_catchJackpotByUserInRoom(user, res["gold"], res["reward"])
 		if res["userId"] == myUserId:  # collectTokenFunction at the screen centre
+			_record_skin_pearl_boss(RoomConstants.FishType.JACKPOT, int(res["hordeId"]))
 			_collectEvent15Tokens(_getEvent15Accum(RoomConstants.FishType.JACKPOT, res["reward"]), WIN * 0.5)
 			_checkCollectGuildLeagueToken(RoomConstants.FishType.JACKPOT, WIN * 0.5)
 		return
@@ -2352,7 +2357,7 @@ func onResponseFire(res: Dictionary) -> void:
 	if board and float(res.get("bonusPercent", 0)) > 0 and board.has_method(&"setBonusPercent"):
 		board.setBonusPercent(res["bonusPercent"], fishType)
 	if isMe:
-		onFishCaught(fishType)
+		onFishCaught(fishType, int(res["hordeId"]))
 		var e15 := _getEvent15Accum(fishType, reward)
 		var tokenPos := _cocosWorldOf(fish)
 		if board and not board._hideCallback.is_valid():  # collectTokenFunction(tokenPos, board) when the board hides
@@ -2599,6 +2604,7 @@ func spawnNet(b: Bullet, _fish: Fish) -> void:
 			net.texture = ResMgr.getFrame("piranha_net.png")
 		nets.append(net)
 	for n in nets:
+		b.apply_costume_to_effect(n)
 		n.scale = Vector2.ONE * netScale
 		n.rotation_degrees = myRotation
 
@@ -2607,6 +2613,7 @@ func spawnNet(b: Bullet, _fish: Fish) -> void:
 ## (netPool.get / put)
 func _createNet(bulletType: int, p: Vector2) -> Sprite2D:
 	var net := PoolIngame.getNet(bulletType)
+	Bullet.Element.apply_visual(net, "")
 	net.position = toView(p)
 	_effectLayer.add_child(net)
 	var s := 0.8 * getMapElementScale()
@@ -2635,6 +2642,9 @@ func spawnElectricNet(b: Bullet, _fish: Fish) -> void:
 	net.material = m
 	net.modulate = SkillInfo.getElectricColor(SkillInfo.getElectricLevel(b.userId))
 	net.modulate.a = 150 / 255.0
+	if not b.costume_element.is_empty():
+		net.modulate = Color(1, 1, 1, 150 / 255.0)
+		b.apply_costume_to_effect(net)
 	_effectLayer.add_child(net)
 	var frames := FrameAnim.names("ElecHit_", 56, 2, 5, 2)
 	FrameAnim.play(net, frames, 0.5 / maxi(frames.size(), 1), 0)
@@ -2860,7 +2870,7 @@ func _checkGoldBeforeFire(fromTouch: bool) -> bool:
 			PopupRuleManager.popupBankrupt()
 	else:
 		var my := LobbyModule.getInstance().getMyUserInfo()
-		my["gold"] = myGun.getCurrentTotalUserGold()
+		my["gold"] = myGun.getRawTotalUserGold()
 		PopupRuleManager.popupBankrupt()
 	typeAutoFire = AUTO_FIRE_TYPE.NULL
 	return false
@@ -3007,7 +3017,26 @@ func addRewardAfterAnimGacha(reward: float, isFromLion: bool = false) -> void:
 # ──────────────────────── Session summary ────────────────────────
 
 ## onFishCaught: counted bosses go to the session summary (MapSaga / tutorial hooks: TODO(GĐ2))
-func onFishCaught(fishType: int) -> void:
+func skin_pearl_event_id(horde_id: int, simulated := false) -> String:
+	return "%s/%d/%d/%d" % [_skin_pearl_room_key, myUserId, horde_id, int(simulated)]
+
+
+func refresh_event_skin_art() -> void:
+	if is_instance_valid(myGun) and is_instance_valid(myGun.gun):
+		myGun.gun.refresh_event_skin_art()
+	if is_instance_valid(fishManager):
+		for fish in fishManager.liveFish:
+			if is_instance_valid(fish) and fish.type == RoomConstants.FishType.DRAGON:
+				fish.refresh_event_skin_art()
+
+
+func _record_skin_pearl_boss(fish_type: int, horde_id: int) -> void:
+	if horde_id >= 0 and is_instance_valid(_skinPuzzleIcon) and not TutorialData.getInstance().inTutorial():
+		_skinPuzzleIcon.call("record_boss_catch", fish_type, skin_pearl_event_id(horde_id))
+
+
+func onFishCaught(fishType: int, horde_id := -1) -> void:
+	_record_skin_pearl_boss(fishType, horde_id)
 	MapSagaModule.getInstance().onFishCaught(fishType)  # the aquarium / dragon palace quest progress
 	TutorialRoom.onFishCaught(fishType)
 	if RoomConstants.COUNTED_BOSSES.has(fishType):
@@ -3352,7 +3381,7 @@ func _processLionCatchFish(fish: Fish, res: Dictionary) -> void:
 		fishManager.removeFish(fish)
 		fish.performEffectCatch(_toLogicOf(lion), reward, toView, recycleFish.bind(fish), 3, user)
 	if isMe:
-		onFishCaught(fish.type)
+		onFishCaught(fish.type, int(res["hordeId"]))
 
 
 ## a node of the fish layer as a Cocos point of the board
@@ -3369,6 +3398,8 @@ func receiveLionAOE(userId: int, lionHordeId: int, deadFishList: Array) -> void:
 	for d in deadFishList:
 		var fish := fishManager.getFishByHordeId(int(d["hordeId"]))
 		if fish:
+			if userId == myUserId:
+				_record_skin_pearl_boss(fish.type, int(d["hordeId"]))
 			lion.earnGold(d["reward"])
 			fishManager.removeFish(fish)
 			fish.performEffectCatch(_toLogicOf(lion), d["reward"], toView, recycleFish.bind(fish), 1.0, user)
@@ -3427,7 +3458,7 @@ func _catchJackpotByLion(user: GuiUserInRoom, res: Dictionary) -> void:
 	_jackpotWatch = 0
 	(lion as Lion).earnGold(res["reward"])
 	if user and user.isMe():
-		onFishCaught(RoomConstants.FishType.JACKPOT)
+		onFishCaught(RoomConstants.FishType.JACKPOT, int(res["hordeId"]))
 
 
 ## allUserReceiveLionCaughtGifts(gifts): each gift bursts at the centre and flies to every seated player (1 s delay,
@@ -3971,6 +4002,7 @@ func onBuffTimeExpired(buffItemId: int) -> void:
 # ──────────────────────── Feature icons on the left (GuiRoomLayoutFeature) ────────────────────────
 
 var _featureLayout: GuiRoomLayoutFeature = null
+var _skinPuzzleIcon: EventItem = null
 
 
 ## _initFeatureLayout: the column at the left edge, 55 % up, scale 0.81; shown once a module adds an icon
@@ -3996,6 +4028,11 @@ func _initComponentsLayoutLeft() -> void:
 	addIconQuest()
 	LuckyStarManager.getInstance().addRoomIcon(self)  # addIconLuckyStar
 	addGuildQuestIcon()
+	if PrototypeQA.enabled() or (OS.is_debug_build() and GC.SERVER_ID == GC.SERVER_SANDBOX and not TutorialData.getInstance().inTutorial()):
+		_skinPuzzleIcon = EventItem.create(EventConstant.EVENT_ID.SKIN_PUZZLE_DEMO)
+		_skinPuzzleIcon.name = "SkinOutfitIcon"
+		_skinPuzzleIcon.call("enable_room_tracker")
+		addFeatureNode(_skinPuzzleIcon, true)
 
 
 var _guildQuestIcon: GuildQuestIcon = null

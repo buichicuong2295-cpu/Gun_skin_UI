@@ -14,6 +14,9 @@ const CAT := ItemConstants.CATEGORY
 var _tab: InventoryTabUI = null
 var _tryingSet: ItemSet = ItemSet.new()
 var _gunSkin: Gun = null
+var _equippedGunSkin: ItemData
+var _eventGunArt: TextureRect
+var _eventSkinProgress: RefCounted
 var _wings: Node2D = null
 var _avatar: Avatar = null
 var _slots := {}  # name -> InventoryItemSlotUI
@@ -43,6 +46,9 @@ func _init(width: float = 640, height: float = 1000) -> void:
 
 func _ready() -> void:
 	EventBus.addListenerToNode(self, CustomEvent.INVENTORY_TRIAL_SKIN, trial)
+	if (PrototypeQA.enabled() or (OS.is_debug_build() and GC.SERVER_ID == GC.SERVER_SANDBOX)):
+		_eventSkinProgress = load("res://scenes/event/skin_puzzle_demo/progress.gd").shared()
+		_eventSkinProgress.connect(&"changed", _refreshGunSkin)
 
 
 func _adjustWithSize(width: float, height: float) -> void:
@@ -87,7 +93,17 @@ func _addGunSkin() -> void:
 	_gunSkin.position = _borderPos()
 	_gunSkin.visible = false
 	_gunSkin.z_index = 1
-	(ui("_gunBase") as Control).add_child(_gunSkin)
+	var base: Control = ui("_gunBase")
+	base.add_child(_gunSkin)
+	_eventGunArt = TextureRect.new()
+	_eventGunArt.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_eventGunArt.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_eventGunArt.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_eventGunArt.size = Vector2(255, 240)
+	_eventGunArt.position = _borderPos() + Vector2(42, -73) - _eventGunArt.size * 0.5
+	_eventGunArt.z_index = _gunSkin.z_index
+	_eventGunArt.hide()
+	base.add_child(_eventGunArt)
 
 
 func _addWings(type: int) -> void:
@@ -128,9 +144,14 @@ func _onSlotTouched(slotName: String, category: String) -> void:
 	var mine := ItemSet.getMine()
 	match slotName:
 		"_gunSkinSlot":
-			mine.setGunSkin(null)
-			reloadEquip()
-			setGunSkin(null)
+			var eventSkin := _getEquippedEventGunSkin()
+			if not eventSkin.is_empty():
+				if _eventSkinProgress.equip_variant(eventSkin["collection"], -1) and is_instance_valid(RoomScene.instance):
+					RoomScene.instance.refresh_event_skin_art()
+			else:
+				mine.setGunSkin(null)
+				reloadEquip()
+				setGunSkin(null)
 		"_wingsSlot":
 			mine.setWing(null)
 			reloadEquip()
@@ -217,20 +238,46 @@ func equipFromFittingRoom(itemId: int) -> void:
 
 
 func setGunSkin(gunSkin: ItemData, isTrial: bool = false) -> void:
-	if gunSkin == null:
-		_gunSkin.visible = false
-		if not isTrial:
-			_slot("_gunSkinSlot").setIcon("")
-		return
-	var id := gunSkin.getId()
-	_gunSkin.visible = true
-	_gunSkin.setGunSkin(id)
-	if not isTrial:
-		var trialId: int = _tryingSet.getGunSkin().getId() if _tryingSet.getGunSkin() else -1
-		_slot("_gunSkinSlot").setIcon(_icon(id), id)
-		unTrialItem(CAT.GUN_SKIN, trialId)
-	else:
+	_gunSkin.setGunSkin(gunSkin.getId() if gunSkin else -1)
+	if isTrial:
 		_tryingSet.setGunSkin(gunSkin)
+		_eventGunArt.hide()
+		_gunSkin.visible = gunSkin != null
+		return
+	_equippedGunSkin = gunSkin
+	var trialSkin := _tryingSet.getGunSkin()
+	_tryingSet.setGunSkin(null)
+	_refreshGunSkin()
+	if trialSkin:
+		EventBus.dispatchCustomEvent(CustomEvent.INVENTORY_UN_TRIAL_SKIN, trialSkin.getId())
+
+
+func _getEquippedEventGunSkin() -> Dictionary:
+	if _eventSkinProgress == null:
+		return {}
+	return load("res://scenes/event/skin_puzzle_demo/variant_art.gd").equipped_gun_skin(_eventSkinProgress)
+
+
+func _refreshGunSkin() -> void:
+	var eventSkin := _getEquippedEventGunSkin()
+	if eventSkin.has("spine_skin") and (_equippedGunSkin == null or _equippedGunSkin.getId() != int(eventSkin["base_id"])):
+		eventSkin = {}
+	var art := eventSkin.get("art") as Texture2D
+	var slot := _slot("_gunSkinSlot")
+	if art:
+		slot.setIcon(art.resource_path, eventSkin["base_id"], eventSkin["name"])
+	elif _equippedGunSkin:
+		var id := _equippedGunSkin.getId()
+		slot.setIcon(_icon(id), id)
+	else:
+		slot.setIcon("")
+
+	if _tryingSet.getGunSkin() == null:
+		var animated := eventSkin.has("spine_skin")
+		_gunSkin.apply_costume_skin(str(eventSkin.get("spine_skin", "")))
+		_eventGunArt.texture = art
+		_eventGunArt.visible = art != null and not animated
+		_gunSkin.visible = (art == null or animated) and _equippedGunSkin != null
 
 
 func setWings(wings: ItemData, isTrial: bool = false) -> void:

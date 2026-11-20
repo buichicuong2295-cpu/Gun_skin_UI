@@ -1537,6 +1537,8 @@ func setLevel(level: int) -> void:
 
 ## setGold: meow.utils.formatNumber(gold, 9, true), font 24, fit 110
 func setGold(gold: float) -> void:
+	if OS.is_debug_build() and GC.SERVER_ID == GC.SERVER_SANDBOX:
+		gold = load("res://scenes/event/skin_puzzle_demo/progress.gd").sandbox_gold(gold)
 	var t: Label = ui("_txtAmountGold")
 	t.text = MeowUtils.formatNumber(gold, 9, true)
 	Utility._settings(t).font_size = 24

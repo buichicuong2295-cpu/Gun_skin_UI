@@ -36,12 +36,12 @@ func setIconEmpty() -> void:
 
 
 ## setIcon(icon, id): "" = empty
-func setIcon(icon: String, id: int = -1) -> void:
+func setIcon(icon: String, id: int = -1, displayName := "") -> void:
 	_id = id
 	if icon != "":
 		_isEmpty = false
 		_imgFrame.visible = true
-		InventoryItemUI._setText(_txtSkinName, QuestUtils.getItemName(id))
+		InventoryItemUI._setText(_txtSkinName, QuestUtils.getItemName(id) if displayName.is_empty() else displayName)
 		InventoryItemUI._fitWidth(_txtSkinName, _imgSlot.size.x)
 		Utility.reloadImageTexture(_imgIcon, icon)
 		_adjustIconScale()

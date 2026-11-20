@@ -1,0 +1,12260 @@
+{
+	"ica.proto.blind_box.BlindBoxInfo": {
+		"1": [
+			"boxId",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"rewards",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		],
+		"3": [
+			"isInsured",
+			"bool",
+			"",
+			""
+		]
+	},
+	"ica.proto.blind_box.OpenBoxInfo": {
+		"1": [
+			"boxId",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"boxAmount",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.blind_box.BlindBoxExchange": {
+		"1": [
+			"fragmentId",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"quantity",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"boxId",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.blind_box.RequestOpenBlindBox": {
+		"1": [
+			"boxId",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"boxAmount",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.blind_box.RequestQuickOpenBlindBox": {
+		"1": [
+			"boxes",
+			"ica.proto.blind_box.OpenBoxInfo",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.blind_box.ResponseBlindBoxInfo": {
+		"2": [
+			"boxesInfo",
+			"ica.proto.blind_box.BlindBoxInfo",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.blind_box.ResponseOpenBlindBox": {
+		"1": [
+			"boxId",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"rewards",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.blind_box.ResponseQuickOpenBlindBox": {
+		"1": [
+			"boxes",
+			"ica.proto.blind_box.OpenBoxInfo",
+			"repeated",
+			""
+		],
+		"2": [
+			"rewards",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.blind_box.ResponseBlindBoxExchangeInfo": {
+		"1": [
+			"blindBoxExchanges",
+			"ica.proto.blind_box.BlindBoxExchange",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.blind_box.RequestBlindBoxExchange": {
+		"1": [
+			"fragmentId",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.blind_box.ResponseBlindBoxExchange": {
+		"1": [
+			"boxIdReceived",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.common.DataGift": {
+		"1": [
+			"itemId",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"amount",
+			"int64",
+			"",
+			""
+		]
+	},
+	"ica.proto.common.Buff": {
+		"1": [
+			"type",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"effect1",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"effect2",
+			"int32",
+			"",
+			""
+		],
+		"4": [
+			"expiredSecond",
+			"int64",
+			"",
+			""
+		],
+		"5": [
+			"amount",
+			"int32",
+			"",
+			""
+		],
+		"6": [
+			"duration",
+			"int32",
+			"",
+			""
+		],
+		"7": [
+			"id",
+			"int32",
+			"",
+			""
+		],
+		"8": [
+			"effect2New",
+			"int32",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.common.RankingUser": {
+		"1": [
+			"userID",
+			"int64",
+			"",
+			""
+		],
+		"2": [
+			"userName",
+			"string",
+			"",
+			""
+		],
+		"3": [
+			"score",
+			"int64",
+			"",
+			""
+		],
+		"4": [
+			"lastUpdated",
+			"int64",
+			"",
+			""
+		]
+	},
+	"ica.proto.common.RankingReward": {
+		"1": [
+			"rankFrom",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"rankTo",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"rewards",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.cardcollection.CardEntry": {
+		"1": [
+			"cardId",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"count",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"reward",
+			"ica.proto.common.DataGift",
+			"",
+			""
+		]
+	},
+	"ica.proto.cardcollection.ChestStatus": {
+		"1": [
+			"chestId",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"pityCount",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.cardcollection.SetStatus": {
+		"1": [
+			"setId",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"cards",
+			"ica.proto.cardcollection.CardEntry",
+			"repeated",
+			""
+		],
+		"3": [
+			"rewardClaimed",
+			"bool",
+			"",
+			""
+		]
+	},
+	"ica.proto.cardcollection.Season": {
+		"1": [
+			"seasonId",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"seasonName",
+			"string",
+			"",
+			""
+		],
+		"3": [
+			"albumId",
+			"int32",
+			"",
+			""
+		],
+		"4": [
+			"seasonStart",
+			"int32",
+			"",
+			""
+		],
+		"5": [
+			"seasonEnd",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.cardcollection.AlbumStatus": {
+		"1": [
+			"cycleIndex",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"sets",
+			"ica.proto.cardcollection.SetStatus",
+			"repeated",
+			""
+		],
+		"3": [
+			"rewardClaimed",
+			"bool",
+			"",
+			""
+		]
+	},
+	"ica.proto.cardcollection.ChestCatalog": {
+		"1": [
+			"chestId",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"cardCount",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"maxPity",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.cardcollection.ResponseInfo": {
+		"1": [
+			"season",
+			"ica.proto.cardcollection.Season",
+			"",
+			""
+		],
+		"2": [
+			"album",
+			"ica.proto.cardcollection.AlbumStatus",
+			"",
+			""
+		],
+		"3": [
+			"chestCatalogs",
+			"ica.proto.cardcollection.ChestCatalog",
+			"repeated",
+			""
+		],
+		"4": [
+			"chests",
+			"ica.proto.cardcollection.ChestStatus",
+			"repeated",
+			""
+		],
+		"5": [
+			"magicCards",
+			"int64",
+			"repeated",
+			""
+		],
+		"6": [
+			"resourceId",
+			"int32",
+			"",
+			""
+		],
+		"7": [
+			"firstSeasonReward",
+			"bool",
+			"",
+			""
+		]
+	},
+	"ica.proto.cardcollection.RequestOpenChest": {
+		"1": [
+			"chestId",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"amount",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.cardcollection.ResponseOpenChest": {
+		"1": [
+			"code",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"cards",
+			"ica.proto.cardcollection.CardEntry",
+			"repeated",
+			""
+		],
+		"3": [
+			"chest",
+			"ica.proto.cardcollection.ChestStatus",
+			"",
+			""
+		],
+		"4": [
+			"pityCardIds",
+			"int32",
+			"repeated",
+			""
+		],
+		"5": [
+			"sets",
+			"ica.proto.cardcollection.SetStatus",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.cardcollection.RequestExchangeMagicCard": {
+		"1": [
+			"cardId",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.cardcollection.ResponseExchangeMagicCard": {
+		"1": [
+			"returnCode",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"card",
+			"ica.proto.cardcollection.CardEntry",
+			"",
+			""
+		],
+		"4": [
+			"sets",
+			"ica.proto.cardcollection.SetStatus",
+			"repeated",
+			""
+		],
+		"5": [
+			"magicCards",
+			"int64",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.cardcollection.RequestResourceGift": {
+		"1": [
+			"resourceId",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.cardcollection.ResponseResourceGift": {
+		"1": [
+			"returnCode",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"resourceId",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.cardcollection.RequestClaimSet": {
+		"1": [
+			"setId",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.cardcollection.ResponseClaimSet": {
+		"1": [
+			"returnCode",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"set",
+			"ica.proto.cardcollection.SetStatus",
+			"",
+			""
+		],
+		"3": [
+			"rewards",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.cardcollection.RequestClaimAlbum": {},
+	"ica.proto.cardcollection.ResponseClaimAlbum": {
+		"1": [
+			"returnCode",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"album",
+			"ica.proto.cardcollection.AlbumStatus",
+			"",
+			""
+		],
+		"3": [
+			"rewards",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.cardcollection.RequestHistoryAlbum": {},
+	"ica.proto.cardcollection.ResponseHistoryAlbum": {
+		"1": [
+			"histories",
+			"ica.proto.cardcollection.HistoryAlbum",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.cardcollection.HistoryAlbum": {
+		"1": [
+			"albumId",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"cycleIndex",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"sets",
+			"ica.proto.cardcollection.HistorySet",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.cardcollection.HistorySet": {
+		"1": [
+			"setId",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"cardIds",
+			"int32",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.cardcollection.RequestAlbumDetail": {
+		"1": [
+			"albumId",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.cardcollection.ResponseAlbumDetail": {
+		"1": [
+			"albumId",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"sets",
+			"ica.proto.cardcollection.SetCatalog",
+			"repeated",
+			""
+		],
+		"3": [
+			"giftValue",
+			"int64",
+			"",
+			""
+		]
+	},
+	"ica.proto.cardcollection.SetCatalog": {
+		"1": [
+			"setId",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"cards",
+			"ica.proto.cardcollection.CardCatalog",
+			"repeated",
+			""
+		],
+		"3": [
+			"giftValue",
+			"int64",
+			"",
+			""
+		]
+	},
+	"ica.proto.cardcollection.CardCatalog": {
+		"1": [
+			"cardId",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"star",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"giftValue",
+			"int64",
+			"",
+			""
+		]
+	},
+	"ica.proto.cardcollection.RequestConversionRate": {},
+	"ica.proto.cardcollection.ResponseConversionRate": {
+		"1": [
+			"rates",
+			"ica.proto.cardcollection.ConversionRate",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.cardcollection.ConversionRate": {
+		"1": [
+			"resourceId",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"rate",
+			"double",
+			"",
+			""
+		]
+	},
+	"ica.proto.cardcollection.ShopPackage": {
+		"1": [
+			"price",
+			"double",
+			"",
+			""
+		],
+		"2": [
+			"contents",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		],
+		"3": [
+			"requireMagicUnlock",
+			"bool",
+			"",
+			""
+		]
+	},
+	"ica.proto.cardcollection.RequestShopInfo": {},
+	"ica.proto.cardcollection.ResponseShopInfo": {
+		"1": [
+			"packages",
+			"ica.proto.cardcollection.ShopPackage",
+			"repeated",
+			""
+		],
+		"2": [
+			"buyRemaining",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"magicCardUnlocked",
+			"bool",
+			"",
+			""
+		]
+	},
+	"ica.proto.cardcollection.ResponseShopBuy": {
+		"1": [
+			"code",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"price",
+			"double",
+			"",
+			""
+		],
+		"3": [
+			"rewards",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		],
+		"4": [
+			"buyRemaining",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.cardcollection.RequestFreeChest": {
+		"1": [
+			"source",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.cardcollection.ResponseFreeChest": {
+		"1": [
+			"source",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"chest",
+			"ica.proto.common.DataGift",
+			"",
+			""
+		],
+		"3": [
+			"hordeId",
+			"int64",
+			"",
+			""
+		],
+		"4": [
+			"code",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.client_log.RequestBIToolClientLog": {
+		"1": [
+			"action",
+			"string",
+			"",
+			""
+		],
+		"2": [
+			"extraData",
+			"string",
+			"",
+			""
+		]
+	},
+	"ica.proto.client_log.RequestWriteCache": {
+		"1": [
+			"keyId",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"value",
+			"string",
+			"",
+			""
+		]
+	},
+	"ica.proto.client_log.ResponseWriteCache": {
+		"1": [
+			"resultCode",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"keyId",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"value",
+			"string",
+			"",
+			""
+		]
+	},
+	"ica.proto.client_log.ResponseCacheInfo": {
+		"1": [
+			"cacheData",
+			"string",
+			"map",
+			"int32"
+		]
+	},
+	"ica.proto.endless_boss.BulletConfigNormal": {
+		"1": [
+			"speed",
+			"double",
+			"",
+			""
+		],
+		"2": [
+			"bodyID",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.BulletConfigLinearStream": {
+		"1": [
+			"speed",
+			"double",
+			"",
+			""
+		],
+		"2": [
+			"bodyID",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"lifetime",
+			"double",
+			"",
+			""
+		],
+		"4": [
+			"delayBetween",
+			"double",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.BulletConfigLaser": {},
+	"ica.proto.endless_boss.BulletConfigChain": {
+		"1": [
+			"speed",
+			"double",
+			"",
+			""
+		],
+		"2": [
+			"bodyID",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.BulletConfigLaserChain": {},
+	"ica.proto.endless_boss.BulletConfigBounce": {
+		"1": [
+			"speed",
+			"double",
+			"",
+			""
+		],
+		"2": [
+			"bodyID",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"maxBounce",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.BulletConfig": {
+		"1": [
+			"from",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"type",
+			"int32",
+			"",
+			""
+		],
+		"1001": [
+			"normal",
+			"ica.proto.endless_boss.BulletConfigNormal",
+			"",
+			""
+		],
+		"1002": [
+			"linearStream",
+			"ica.proto.endless_boss.BulletConfigLinearStream",
+			"",
+			""
+		],
+		"1003": [
+			"laser",
+			"ica.proto.endless_boss.BulletConfigLaser",
+			"",
+			""
+		],
+		"1004": [
+			"chain",
+			"ica.proto.endless_boss.BulletConfigChain",
+			"",
+			""
+		],
+		"1005": [
+			"laserChain",
+			"ica.proto.endless_boss.BulletConfigLaserChain",
+			"",
+			""
+		],
+		"1006": [
+			"bounce",
+			"ica.proto.endless_boss.BulletConfigBounce",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.Orb": {
+		"1": [
+			"id",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"type",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"position",
+			"ica.proto.endless_boss.Position",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.SkillConfig": {
+		"1": [
+			"type",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"castTime",
+			"double",
+			"",
+			""
+		],
+		"3": [
+			"activeTime",
+			"double",
+			"",
+			""
+		],
+		"4": [
+			"backswingTime",
+			"double",
+			"",
+			""
+		],
+		"5": [
+			"cooldownTime",
+			"double",
+			"",
+			""
+		],
+		"1001": [
+			"skill01",
+			"ica.proto.endless_boss.SkillConfigDetail01",
+			"",
+			""
+		],
+		"1002": [
+			"skill02",
+			"ica.proto.endless_boss.SkillConfigDetail02",
+			"",
+			""
+		],
+		"1003": [
+			"skill03",
+			"ica.proto.endless_boss.SkillConfigDetail03",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.SkillConfigDetail01": {
+		"1": [
+			"dashSpeed",
+			"double",
+			"",
+			""
+		],
+		"2": [
+			"spinRadius",
+			"double",
+			"",
+			""
+		],
+		"3": [
+			"spinTime",
+			"double",
+			"",
+			""
+		],
+		"4": [
+			"spinAttackBonus",
+			"double",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.SkillConfigDetail02": {
+		"1": [
+			"attackBonus",
+			"double",
+			"",
+			""
+		],
+		"2": [
+			"attackSpeedBonus",
+			"double",
+			"",
+			""
+		],
+		"3": [
+			"bulletAngle",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.SkillConfigDetail03": {
+		"1": [
+			"attackSpeedBonus",
+			"double",
+			"",
+			""
+		],
+		"2": [
+			"attackBonus",
+			"double",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.MonsterAppearConfig": {
+		"1": [
+			"id",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"orbitID",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"appearTime",
+			"int32",
+			"",
+			""
+		],
+		"4": [
+			"dropOrbs",
+			"ica.proto.endless_boss.Orb",
+			"repeated",
+			""
+		],
+		"5": [
+			"fragments",
+			"int32",
+			"",
+			""
+		],
+		"6": [
+			"dropOrbsNotFullHP",
+			"ica.proto.endless_boss.Orb",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.endless_boss.BodyCircle": {
+		"1": [
+			"x",
+			"double",
+			"",
+			""
+		],
+		"2": [
+			"y",
+			"double",
+			"",
+			""
+		],
+		"3": [
+			"radius",
+			"double",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.Body": {
+		"1": [
+			"bodyID",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"circles",
+			"ica.proto.endless_boss.BodyCircle",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.endless_boss.BodyConfig": {
+		"1": [
+			"bodies",
+			"ica.proto.endless_boss.Body",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.endless_boss.MonsterPhaseConfig": {
+		"1": [
+			"hpPercent",
+			"double",
+			"",
+			""
+		],
+		"2": [
+			"attackBonus",
+			"double",
+			"",
+			""
+		],
+		"3": [
+			"attackSpeedBonus",
+			"double",
+			"",
+			""
+		],
+		"4": [
+			"skillIndices",
+			"int32",
+			"repeated",
+			""
+		],
+		"5": [
+			"fragments",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.MonsterConfig": {
+		"1": [
+			"type",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"hp",
+			"int64",
+			"",
+			""
+		],
+		"3": [
+			"attack",
+			"int64",
+			"",
+			""
+		],
+		"4": [
+			"attackSpeed",
+			"double",
+			"",
+			""
+		],
+		"5": [
+			"appearConfigs",
+			"ica.proto.endless_boss.MonsterAppearConfig",
+			"repeated",
+			""
+		],
+		"6": [
+			"bulletTypes",
+			"int32",
+			"repeated",
+			""
+		],
+		"7": [
+			"bodyID",
+			"int32",
+			"",
+			""
+		],
+		"8": [
+			"critChance",
+			"double",
+			"",
+			""
+		],
+		"9": [
+			"critDamage",
+			"double",
+			"",
+			""
+		],
+		"10": [
+			"skills",
+			"int32",
+			"repeated",
+			""
+		],
+		"11": [
+			"phases",
+			"ica.proto.endless_boss.MonsterPhaseConfig",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.endless_boss.PlayerConfig": {
+		"1": [
+			"attack",
+			"int64",
+			"",
+			""
+		],
+		"2": [
+			"attackSpeed",
+			"double",
+			"",
+			""
+		],
+		"3": [
+			"hp",
+			"int64",
+			"",
+			""
+		],
+		"4": [
+			"critChance",
+			"double",
+			"",
+			""
+		],
+		"5": [
+			"critDamage",
+			"double",
+			"",
+			""
+		],
+		"6": [
+			"bulletTypes",
+			"int32",
+			"repeated",
+			""
+		],
+		"7": [
+			"invincibleTime",
+			"double",
+			"",
+			""
+		],
+		"8": [
+			"speed",
+			"double",
+			"",
+			""
+		],
+		"9": [
+			"bodyID",
+			"int32",
+			"",
+			""
+		],
+		"10": [
+			"startPosition",
+			"ica.proto.endless_boss.Position",
+			"",
+			""
+		],
+		"11": [
+			"inputBuffs",
+			"ica.proto.endless_boss.BuffInfo",
+			"repeated",
+			""
+		],
+		"12": [
+			"buffLimits",
+			"ica.proto.endless_boss.BuffInfo",
+			"repeated",
+			""
+		],
+		"13": [
+			"skinIDs",
+			"int32",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.endless_boss.BuffStackConfig": {
+		"1": [
+			"buffType",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"stacks",
+			"double",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.endless_boss.OrbConfig": {
+		"1": [
+			"type",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"stacks",
+			"double",
+			"repeated",
+			""
+		],
+		"3": [
+			"bodyID",
+			"int32",
+			"",
+			""
+		],
+		"4": [
+			"buffType",
+			"int32",
+			"",
+			""
+		],
+		"5": [
+			"stackConfigs",
+			"ica.proto.endless_boss.BuffStackConfig",
+			"repeated",
+			""
+		],
+		"6": [
+			"overflowSkillType",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.OrbOverflowLaserBulletConfig": {},
+	"ica.proto.endless_boss.OrbOverflowChainBulletConfig": {
+		"1": [
+			"maxChainCount",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"chainSearchRadius",
+			"double",
+			"",
+			""
+		],
+		"3": [
+			"chainDamageDecay",
+			"double",
+			"",
+			""
+		],
+		"4": [
+			"critKey",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.OrbOverflowExtraShieldConfig": {
+		"1": [
+			"shieldHpRatio",
+			"double",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.SkillLaserChainCombineConfig": {
+		"1": [
+			"maxChainCount",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"chainDamageDecay",
+			"double",
+			"",
+			""
+		],
+		"3": [
+			"maxChainDecay",
+			"int32",
+			"",
+			""
+		],
+		"4": [
+			"critKey",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.OrbOverflowSkillConfig": {
+		"1": [
+			"skillType",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"skillDuration",
+			"double",
+			"",
+			""
+		],
+		"101": [
+			"laserBulletConfig",
+			"ica.proto.endless_boss.OrbOverflowLaserBulletConfig",
+			"",
+			""
+		],
+		"102": [
+			"chainBulletConfig",
+			"ica.proto.endless_boss.OrbOverflowChainBulletConfig",
+			"",
+			""
+		],
+		"103": [
+			"extraShieldConfig",
+			"ica.proto.endless_boss.OrbOverflowExtraShieldConfig",
+			"",
+			""
+		],
+		"104": [
+			"laserChainCombineConfig",
+			"ica.proto.endless_boss.SkillLaserChainCombineConfig",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.FragmentMilestone": {
+		"1": [
+			"milestone",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"rewards",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.endless_boss.StageConfig": {
+		"1": [
+			"mapID",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"scenarioID",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"monsters",
+			"ica.proto.endless_boss.MonsterConfig",
+			"repeated",
+			""
+		],
+		"4": [
+			"player",
+			"ica.proto.endless_boss.PlayerConfig",
+			"",
+			""
+		],
+		"5": [
+			"bulletConfigs",
+			"ica.proto.endless_boss.BulletConfig",
+			"repeated",
+			""
+		],
+		"6": [
+			"orbConfigs",
+			"ica.proto.endless_boss.OrbConfig",
+			"repeated",
+			""
+		],
+		"7": [
+			"duration",
+			"int32",
+			"",
+			""
+		],
+		"8": [
+			"skills",
+			"ica.proto.endless_boss.SkillConfig",
+			"repeated",
+			""
+		],
+		"9": [
+			"fragmentMilestones",
+			"ica.proto.endless_boss.FragmentMilestone",
+			"repeated",
+			""
+		],
+		"10": [
+			"overflowSkillConfigs",
+			"ica.proto.endless_boss.OrbOverflowSkillConfig",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.endless_boss.BoolList": {
+		"1": [
+			"values",
+			"bool",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.endless_boss.CriticalHitConfig": {
+		"1": [
+			"actorType",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"criticalHits",
+			"ica.proto.endless_boss.BoolList",
+			"map",
+			"int32"
+		]
+	},
+	"ica.proto.endless_boss.RandomConfig": {
+		"1": [
+			"criticalHitConfigs",
+			"ica.proto.endless_boss.CriticalHitConfig",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.endless_boss.Position": {
+		"1": [
+			"x",
+			"double",
+			"",
+			""
+		],
+		"2": [
+			"y",
+			"double",
+			"",
+			""
+		],
+		"3": [
+			"rotation",
+			"double",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.Bullet": {
+		"1": [
+			"id",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"position",
+			"ica.proto.endless_boss.Position",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.BulletBounceExtraInfo": {
+		"1": [
+			"bounceCount",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.BulletGroup": {
+		"1": [
+			"id",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"from",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"type",
+			"int32",
+			"",
+			""
+		],
+		"4": [
+			"bullets",
+			"ica.proto.endless_boss.Bullet",
+			"repeated",
+			""
+		],
+		"5": [
+			"damage",
+			"double",
+			"",
+			""
+		],
+		"6": [
+			"critDamage",
+			"double",
+			"",
+			""
+		],
+		"7": [
+			"spawnTime",
+			"int32",
+			"",
+			""
+		],
+		"101": [
+			"bulletBounce",
+			"ica.proto.endless_boss.BulletBounceExtraInfo",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.ActionDetailPlayerMove": {
+		"1": [
+			"position",
+			"ica.proto.endless_boss.Position",
+			"",
+			""
+		],
+		"2": [
+			"monsterID",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.ActionDetailBulletMove": {
+		"1": [
+			"bulletGroup",
+			"ica.proto.endless_boss.BulletGroup",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.ActionDetailMonsterMove": {
+		"1": [
+			"monsterID",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"position",
+			"ica.proto.endless_boss.Position",
+			"",
+			""
+		],
+		"3": [
+			"positionIdx",
+			"int32",
+			"",
+			""
+		],
+		"4": [
+			"positionDTime",
+			"int64",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.ActionDetailPlayerFire": {
+		"1": [
+			"bulletGroup",
+			"ica.proto.endless_boss.BulletGroup",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.ActionDetailMonsterFire": {
+		"1": [
+			"bulletGroup",
+			"ica.proto.endless_boss.BulletGroup",
+			"",
+			""
+		],
+		"2": [
+			"monsterID",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.ActionDetailMonsterFireMulti": {
+		"1": [
+			"bulletGroups",
+			"ica.proto.endless_boss.BulletGroup",
+			"repeated",
+			""
+		],
+		"2": [
+			"monsterID",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.ActionDetailBulletHitMonster": {
+		"1": [
+			"bulletGroupID",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"monsterID",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"isCritical",
+			"bool",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.ActionDetailBulletHitPlayer": {
+		"1": [
+			"bulletGroupID",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"isCritical",
+			"bool",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.ActionDetailMonsterHitPlayer": {
+		"1": [
+			"monsterID",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"isCritical",
+			"bool",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.ActionDetailBulletOutMap": {
+		"1": [
+			"bulletGroupID",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.ActionDetailSkillMonsterHitPlayer": {
+		"1": [
+			"type",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"monsterID",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"isCritical",
+			"bool",
+			"",
+			""
+		],
+		"4": [
+			"hitPoint",
+			"ica.proto.endless_boss.Position",
+			"",
+			""
+		],
+		"5": [
+			"bulletGroupID",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.ActionDetailSkillMonsterCooldownStart": {
+		"1": [
+			"type",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"monsterID",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.ActionDetailSkillMonsterActiveStart": {
+		"1": [
+			"type",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"monsterID",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.ActionDetailOverflowSkillActive": {
+		"1": [
+			"skillType",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.LaserHitMonsterInfo": {
+		"1": [
+			"monsterID",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"isCritical",
+			"bool",
+			"",
+			""
+		],
+		"3": [
+			"hitPoint",
+			"ica.proto.endless_boss.Position",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.ActionDetailSkillLaserHitMonster": {
+		"1": [
+			"bulletGroupID",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"monsters",
+			"ica.proto.endless_boss.LaserHitMonsterInfo",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.endless_boss.ActionDetailSkillChainBulletHitMonster": {
+		"1": [
+			"bulletGroupID",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"monsterID",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"isCritical",
+			"bool",
+			"",
+			""
+		],
+		"4": [
+			"isChainEnd",
+			"bool",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.ActionDetailSkillLaserChainHitMonster": {
+		"1": [
+			"bulletGroupID",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"monster",
+			"ica.proto.endless_boss.LaserHitMonsterInfo",
+			"",
+			""
+		],
+		"3": [
+			"indexChain",
+			"int32",
+			"",
+			""
+		],
+		"4": [
+			"isChainEnd",
+			"bool",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.ActionDetail": {
+		"1": [
+			"id",
+			"int32",
+			"",
+			""
+		],
+		"1001": [
+			"playerMove",
+			"ica.proto.endless_boss.ActionDetailPlayerMove",
+			"",
+			""
+		],
+		"1002": [
+			"bulletMove",
+			"ica.proto.endless_boss.ActionDetailBulletMove",
+			"",
+			""
+		],
+		"1003": [
+			"monsterMove",
+			"ica.proto.endless_boss.ActionDetailMonsterMove",
+			"",
+			""
+		],
+		"1004": [
+			"playerFire",
+			"ica.proto.endless_boss.ActionDetailPlayerFire",
+			"",
+			""
+		],
+		"1005": [
+			"monsterFire",
+			"ica.proto.endless_boss.ActionDetailMonsterFire",
+			"",
+			""
+		],
+		"1006": [
+			"bulletHitMonster",
+			"ica.proto.endless_boss.ActionDetailBulletHitMonster",
+			"",
+			""
+		],
+		"1007": [
+			"bulletHitPlayer",
+			"ica.proto.endless_boss.ActionDetailBulletHitPlayer",
+			"",
+			""
+		],
+		"1008": [
+			"monsterHitPlayer",
+			"ica.proto.endless_boss.ActionDetailMonsterHitPlayer",
+			"",
+			""
+		],
+		"1009": [
+			"bulletOutMap",
+			"ica.proto.endless_boss.ActionDetailBulletOutMap",
+			"",
+			""
+		],
+		"1010": [
+			"skillMonsterHitPlayer",
+			"ica.proto.endless_boss.ActionDetailSkillMonsterHitPlayer",
+			"",
+			""
+		],
+		"1011": [
+			"skillMonsterCooldownStart",
+			"ica.proto.endless_boss.ActionDetailSkillMonsterCooldownStart",
+			"",
+			""
+		],
+		"1012": [
+			"skillMonsterActiveStart",
+			"ica.proto.endless_boss.ActionDetailSkillMonsterActiveStart",
+			"",
+			""
+		],
+		"1013": [
+			"overflowSkillActive",
+			"ica.proto.endless_boss.ActionDetailOverflowSkillActive",
+			"",
+			""
+		],
+		"1014": [
+			"skillLaserHitMonster",
+			"ica.proto.endless_boss.ActionDetailSkillLaserHitMonster",
+			"",
+			""
+		],
+		"1015": [
+			"skillChainBulletHitMonster",
+			"ica.proto.endless_boss.ActionDetailSkillChainBulletHitMonster",
+			"",
+			""
+		],
+		"1016": [
+			"monsterFireMulti",
+			"ica.proto.endless_boss.ActionDetailMonsterFireMulti",
+			"",
+			""
+		],
+		"1017": [
+			"skillLaserChainHitMonster",
+			"ica.proto.endless_boss.ActionDetailSkillLaserChainHitMonster",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.ActionTimestamp": {
+		"1": [
+			"timestamp",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"actions",
+			"ica.proto.endless_boss.ActionDetail",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.endless_boss.EnergyInfo": {
+		"1": [
+			"energy",
+			"int64",
+			"",
+			""
+		],
+		"2": [
+			"timeStart",
+			"int64",
+			"",
+			""
+		],
+		"3": [
+			"unitRegenTime",
+			"int32",
+			"",
+			""
+		],
+		"4": [
+			"energyPerUnit",
+			"int64",
+			"",
+			""
+		],
+		"5": [
+			"capacity",
+			"int64",
+			"",
+			""
+		],
+		"6": [
+			"energyCostToPlay",
+			"int64",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.BuffInfo": {
+		"1": [
+			"type",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"value",
+			"double",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.PowerInfo": {
+		"1": [
+			"type",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"factor",
+			"double",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.Gear": {
+		"1": [
+			"id",
+			"int64",
+			"",
+			""
+		],
+		"2": [
+			"type",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"rarity",
+			"int32",
+			"",
+			""
+		],
+		"4": [
+			"level",
+			"int32",
+			"",
+			""
+		],
+		"5": [
+			"buffs",
+			"ica.proto.endless_boss.BuffInfo",
+			"repeated",
+			""
+		],
+		"6": [
+			"upgradeCostPearl",
+			"int64",
+			"",
+			""
+		],
+		"7": [
+			"resetReceivePearl",
+			"int64",
+			"",
+			""
+		],
+		"8": [
+			"nextBuffs",
+			"ica.proto.endless_boss.BuffInfo",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.endless_boss.GearRarity": {
+		"1": [
+			"type",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"maxLevel",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"evolveCostGear",
+			"int32",
+			"",
+			""
+		],
+		"4": [
+			"evolveCostPearl",
+			"int64",
+			"",
+			""
+		],
+		"5": [
+			"evolveSuccessRate",
+			"double",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.GearKey": {
+		"1": [
+			"gearType",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"rarityType",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.IngameSkinStat": {
+		"1": [
+			"type",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"skill",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"buffs",
+			"ica.proto.endless_boss.BuffInfo",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.endless_boss.Inventory": {
+		"1": [
+			"energyInfo",
+			"ica.proto.endless_boss.EnergyInfo",
+			"",
+			""
+		],
+		"2": [
+			"pearl",
+			"int64",
+			"",
+			""
+		],
+		"3": [
+			"flame",
+			"int64",
+			"",
+			""
+		],
+		"4": [
+			"gears",
+			"ica.proto.endless_boss.Gear",
+			"repeated",
+			""
+		],
+		"5": [
+			"selectedGears",
+			"int64",
+			"map",
+			"int32"
+		],
+		"6": [
+			"gearRarities",
+			"ica.proto.endless_boss.GearRarity",
+			"repeated",
+			""
+		],
+		"7": [
+			"ingameSkinStats",
+			"ica.proto.endless_boss.IngameSkinStat",
+			"repeated",
+			""
+		],
+		"8": [
+			"selectedSkinIDs",
+			"int32",
+			"repeated",
+			""
+		],
+		"9": [
+			"powerInfos",
+			"ica.proto.endless_boss.PowerInfo",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.endless_boss.RandomPack": {
+		"1": [
+			"randomItemID",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"goalItemID",
+			"int32",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.endless_boss.RandomRatePack": {
+		"1": [
+			"randomItemID",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"totalRate",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.ChestPack": {
+		"1": [
+			"chestID",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"randomRatePacks",
+			"ica.proto.endless_boss.RandomRatePack",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.endless_boss.ChestReward": {
+		"1": [
+			"chestID",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"inventoryID",
+			"int64",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.ShopPack": {
+		"1": [
+			"packID",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"itemID",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"itemAmount",
+			"int64",
+			"",
+			""
+		],
+		"4": [
+			"unlockAfterScenario",
+			"int32",
+			"",
+			""
+		],
+		"5": [
+			"flameCost",
+			"int64",
+			"",
+			""
+		],
+		"6": [
+			"limitPerDay",
+			"int64",
+			"",
+			""
+		],
+		"7": [
+			"todayBuyCount",
+			"int64",
+			"",
+			""
+		],
+		"8": [
+			"maxBuffs",
+			"ica.proto.endless_boss.BuffInfo",
+			"repeated",
+			""
+		],
+		"9": [
+			"costItemID",
+			"int32",
+			"",
+			""
+		],
+		"10": [
+			"costs",
+			"int64",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.endless_boss.Shop": {
+		"1": [
+			"gearPacks",
+			"ica.proto.endless_boss.ShopPack",
+			"repeated",
+			""
+		],
+		"2": [
+			"skinPacks",
+			"ica.proto.endless_boss.ShopPack",
+			"repeated",
+			""
+		],
+		"3": [
+			"useGemPacks",
+			"ica.proto.endless_boss.ShopPack",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.endless_boss.UnlockFeature": {
+		"1": [
+			"minLevel",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.Tutorial": {
+		"1": [
+			"finished",
+			"bool",
+			"",
+			""
+		],
+		"2": [
+			"steps",
+			"int32",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.endless_boss.ScenarioInfo": {
+		"1": [
+			"currentMapID",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"currentScenarioID",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"finishedScenarioID",
+			"int32",
+			"",
+			""
+		],
+		"4": [
+			"recommendedPower",
+			"int64",
+			"",
+			""
+		],
+		"5": [
+			"ascensionLoop",
+			"int32",
+			"",
+			""
+		],
+		"6": [
+			"ascensionMap",
+			"int32",
+			"",
+			""
+		],
+		"7": [
+			"mapRewards",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		],
+		"8": [
+			"nextMilestoneMap",
+			"int32",
+			"",
+			""
+		],
+		"9": [
+			"nextMilestoneRewards",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		],
+		"10": [
+			"prevMilestoneMap",
+			"int32",
+			"",
+			""
+		],
+		"11": [
+			"ascensionLoopMaps",
+			"int32",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.endless_boss.StreakDay": {
+		"1": [
+			"day",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"multiplier",
+			"double",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.StreakInfo": {
+		"1": [
+			"currentDay",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"state",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"todayStatus",
+			"int32",
+			"",
+			""
+		],
+		"4": [
+			"streakDays",
+			"ica.proto.endless_boss.StreakDay",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.endless_boss.GeneralInfo": {
+		"1": [
+			"currentMapID",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"currentScenarioID",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"finishedScenarioID",
+			"int32",
+			"",
+			""
+		],
+		"4": [
+			"isPlayInProgress",
+			"bool",
+			"",
+			""
+		],
+		"5": [
+			"inventory",
+			"ica.proto.endless_boss.Inventory",
+			"",
+			""
+		],
+		"6": [
+			"player",
+			"ica.proto.endless_boss.PlayerConfig",
+			"",
+			""
+		],
+		"7": [
+			"shop",
+			"ica.proto.endless_boss.Shop",
+			"",
+			""
+		],
+		"8": [
+			"unlockFeature",
+			"ica.proto.endless_boss.UnlockFeature",
+			"",
+			""
+		],
+		"9": [
+			"tutorial",
+			"ica.proto.endless_boss.Tutorial",
+			"",
+			""
+		],
+		"10": [
+			"scenarioInfo",
+			"ica.proto.endless_boss.ScenarioInfo",
+			"",
+			""
+		],
+		"11": [
+			"randomPacks",
+			"ica.proto.endless_boss.RandomPack",
+			"repeated",
+			""
+		],
+		"12": [
+			"chestPacks",
+			"ica.proto.endless_boss.ChestPack",
+			"repeated",
+			""
+		],
+		"13": [
+			"consts",
+			"double",
+			"map",
+			"string"
+		],
+		"14": [
+			"streakInfo",
+			"ica.proto.endless_boss.StreakInfo",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.RequestInfo": {
+		"1": [
+			"bodyVersion",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.ResponseInfo": {
+		"1": [
+			"generalInfo",
+			"ica.proto.endless_boss.GeneralInfo",
+			"",
+			""
+		],
+		"2": [
+			"bodyConfig",
+			"ica.proto.endless_boss.BodyConfig",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.SceneInfo": {
+		"1": [
+			"sceneWidth",
+			"double",
+			"",
+			""
+		],
+		"2": [
+			"sceneHeight",
+			"double",
+			"",
+			""
+		],
+		"3": [
+			"sceneScale",
+			"double",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.RequestPlayEnter": {},
+	"ica.proto.endless_boss.ResponsePlayEnter": {
+		"1": [
+			"stageConfig",
+			"ica.proto.endless_boss.StageConfig",
+			"",
+			""
+		],
+		"2": [
+			"currentStageInfo",
+			"ica.proto.endless_boss.CurrentStageInfo",
+			"",
+			""
+		],
+		"3": [
+			"secretKey",
+			"string",
+			"",
+			""
+		],
+		"4": [
+			"randomConfig",
+			"ica.proto.endless_boss.RandomConfig",
+			"",
+			""
+		],
+		"5": [
+			"energyInfo",
+			"ica.proto.endless_boss.EnergyInfo",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.RequestPlayStart": {
+		"1": [
+			"sceneInfo",
+			"ica.proto.endless_boss.SceneInfo",
+			"",
+			""
+		],
+		"2": [
+			"simGameId",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.ResponsePlayStart": {},
+	"ica.proto.endless_boss.CurrentOrbOverflowLaserBulletInfo": {},
+	"ica.proto.endless_boss.CurrentOrbOverflowChainBulletInfo": {},
+	"ica.proto.endless_boss.CurrentOrbOverflowExtraShieldInfo": {
+		"1": [
+			"shieldHP",
+			"int64",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.CurrentOrbBuffInfo": {
+		"1": [
+			"type",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"stackIdx",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"timestampFinish",
+			"int32",
+			"",
+			""
+		],
+		"101": [
+			"laserBulletInfo",
+			"ica.proto.endless_boss.CurrentOrbOverflowLaserBulletInfo",
+			"",
+			""
+		],
+		"102": [
+			"chainBulletInfo",
+			"ica.proto.endless_boss.CurrentOrbOverflowChainBulletInfo",
+			"",
+			""
+		],
+		"103": [
+			"extraShieldInfo",
+			"ica.proto.endless_boss.CurrentOrbOverflowExtraShieldInfo",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.CurrentBuffsInfo": {
+		"1": [
+			"orbBuffs",
+			"ica.proto.endless_boss.CurrentOrbBuffInfo",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.endless_boss.CurrentPlayerInfo": {
+		"1": [
+			"position",
+			"ica.proto.endless_boss.Position",
+			"",
+			""
+		],
+		"2": [
+			"hp",
+			"int64",
+			"",
+			""
+		],
+		"3": [
+			"lastFireTimestamp",
+			"int64",
+			"",
+			""
+		],
+		"4": [
+			"buffsInfo",
+			"ica.proto.endless_boss.CurrentBuffsInfo",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.CurrentMonsterInfo": {
+		"1": [
+			"id",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"hp",
+			"int64",
+			"",
+			""
+		],
+		"3": [
+			"lastFireTimestamp",
+			"int64",
+			"",
+			""
+		],
+		"4": [
+			"positionIdx",
+			"int32",
+			"",
+			""
+		],
+		"5": [
+			"positionDTime",
+			"int64",
+			"",
+			""
+		],
+		"6": [
+			"skills",
+			"ica.proto.endless_boss.CurrentSkillInfo",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.endless_boss.CurrentSkillInfo": {
+		"1": [
+			"type",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"nextSkillTimestamp",
+			"int64",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.CurrentStageInfo": {
+		"1": [
+			"timestamp",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"player",
+			"ica.proto.endless_boss.CurrentPlayerInfo",
+			"",
+			""
+		],
+		"3": [
+			"monsters",
+			"ica.proto.endless_boss.CurrentMonsterInfo",
+			"repeated",
+			""
+		],
+		"4": [
+			"bulletGroups",
+			"ica.proto.endless_boss.BulletGroup",
+			"repeated",
+			""
+		],
+		"5": [
+			"stageConfig",
+			"ica.proto.endless_boss.StageConfig",
+			"",
+			""
+		],
+		"6": [
+			"sceneInfo",
+			"ica.proto.endless_boss.SceneInfo",
+			"",
+			""
+		],
+		"7": [
+			"fragments",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.ActionTimestampList": {
+		"1": [
+			"timestamps",
+			"ica.proto.endless_boss.ActionTimestamp",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.endless_boss.RequestTimestamps": {
+		"1": [
+			"timestampList",
+			"ica.proto.endless_boss.ActionTimestampList",
+			"",
+			""
+		],
+		"2": [
+			"hmac",
+			"string",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.ResponseTimestamps": {
+		"1": [
+			"lastTimestamp",
+			"int64",
+			"",
+			""
+		],
+		"2": [
+			"lastActionID",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"returnCode",
+			"int32",
+			"",
+			""
+		],
+		"4": [
+			"currentStageInfo",
+			"ica.proto.endless_boss.CurrentStageInfo",
+			"",
+			""
+		],
+		"5": [
+			"randomConfig",
+			"ica.proto.endless_boss.RandomConfig",
+			"",
+			""
+		],
+		"6": [
+			"actionDetail",
+			"ica.proto.endless_boss.ActionDetail",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.RequestPlayResult": {
+		"1": [
+			"resultType",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"timestamp",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.ResponsePlayResult": {
+		"1": [
+			"resultType",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"rewards",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		],
+		"3": [
+			"playerHP",
+			"int64",
+			"",
+			""
+		],
+		"4": [
+			"bossHP",
+			"int64",
+			"",
+			""
+		],
+		"5": [
+			"damagedBoss",
+			"int64",
+			"",
+			""
+		],
+		"6": [
+			"timeElapsed",
+			"int32",
+			"",
+			""
+		],
+		"7": [
+			"monstersKilled",
+			"int32",
+			"",
+			""
+		],
+		"8": [
+			"nextScenarioID",
+			"int32",
+			"",
+			""
+		],
+		"9": [
+			"pearl",
+			"int64",
+			"",
+			""
+		],
+		"10": [
+			"flame",
+			"int64",
+			"",
+			""
+		],
+		"11": [
+			"energyInfo",
+			"ica.proto.endless_boss.EnergyInfo",
+			"",
+			""
+		],
+		"12": [
+			"scenarioInfo",
+			"ica.proto.endless_boss.ScenarioInfo",
+			"",
+			""
+		],
+		"13": [
+			"streakInfo",
+			"ica.proto.endless_boss.StreakInfo",
+			"",
+			""
+		],
+		"14": [
+			"simHpLog",
+			"string",
+			"",
+			""
+		],
+		"15": [
+			"ascensionMilestoneRewards",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.endless_boss.RequestClientStatus": {
+		"1": [
+			"status",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.ResponseError": {
+		"1": [
+			"cmdId",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"error",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.RequestGearSelect": {
+		"1": [
+			"gearID",
+			"int64",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.ResponseGearSelect": {
+		"1": [
+			"gearID",
+			"int64",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.RequestGearDeselect": {
+		"1": [
+			"type",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.ResponseGearDeselect": {
+		"1": [
+			"type",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.RequestGearUpgrade": {
+		"1": [
+			"gearID",
+			"int64",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.ResponseGearUpgrade": {
+		"1": [
+			"gear",
+			"ica.proto.endless_boss.Gear",
+			"",
+			""
+		],
+		"2": [
+			"pearl",
+			"int64",
+			"",
+			""
+		],
+		"3": [
+			"pearlUsed",
+			"int64",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.RequestGearEvolve": {
+		"1": [
+			"gearIDs",
+			"int64",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.endless_boss.ResponseGearEvolve": {
+		"1": [
+			"inputGearIDs",
+			"int64",
+			"repeated",
+			""
+		],
+		"2": [
+			"outputGear",
+			"ica.proto.endless_boss.Gear",
+			"",
+			""
+		],
+		"3": [
+			"pearl",
+			"int64",
+			"",
+			""
+		],
+		"4": [
+			"pearlReceived",
+			"int64",
+			"",
+			""
+		],
+		"5": [
+			"isSuccess",
+			"bool",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.RequestGearReset": {
+		"1": [
+			"gearID",
+			"int64",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.ResponseGearReset": {
+		"1": [
+			"gear",
+			"ica.proto.endless_boss.Gear",
+			"",
+			""
+		],
+		"2": [
+			"pearl",
+			"int64",
+			"",
+			""
+		],
+		"3": [
+			"pearlReceived",
+			"int64",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.RequestGearMaxUpgrade": {
+		"1": [
+			"gearID",
+			"int64",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.ResponseGearMaxUpgrade": {
+		"1": [
+			"gear",
+			"ica.proto.endless_boss.Gear",
+			"",
+			""
+		],
+		"2": [
+			"pearl",
+			"int64",
+			"",
+			""
+		],
+		"3": [
+			"pearlUsed",
+			"int64",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.RequestShopBuy": {
+		"1": [
+			"packID",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"amount",
+			"int64",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.ResponseShopBuy": {
+		"1": [
+			"packID",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"amount",
+			"int64",
+			"",
+			""
+		],
+		"3": [
+			"rewards",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		],
+		"4": [
+			"inventory",
+			"ica.proto.endless_boss.Inventory",
+			"",
+			""
+		],
+		"5": [
+			"flameUsed",
+			"int64",
+			"",
+			""
+		],
+		"6": [
+			"itemUsed",
+			"int64",
+			"",
+			""
+		],
+		"7": [
+			"chestRewards",
+			"ica.proto.endless_boss.ChestReward",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.endless_boss.RequestEnter": {},
+	"ica.proto.endless_boss.ResponseEnter": {
+		"1": [
+			"generalInfo",
+			"ica.proto.endless_boss.GeneralInfo",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.RequestRankingInfo": {
+		"1": [
+			"type",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.ResponseRankingInfo": {
+		"1": [
+			"hasCurrentTable",
+			"bool",
+			"",
+			""
+		],
+		"2": [
+			"hasReward",
+			"bool",
+			"",
+			""
+		],
+		"3": [
+			"type",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.RequestRankingTable": {
+		"1": [
+			"type",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.ResponseRankingTable": {
+		"1": [
+			"groupID",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"timeStart",
+			"int64",
+			"",
+			""
+		],
+		"3": [
+			"timeEnd",
+			"int64",
+			"",
+			""
+		],
+		"4": [
+			"minUser",
+			"int32",
+			"",
+			""
+		],
+		"5": [
+			"users",
+			"ica.proto.common.RankingUser",
+			"repeated",
+			""
+		],
+		"6": [
+			"rewards",
+			"ica.proto.common.RankingReward",
+			"repeated",
+			""
+		],
+		"7": [
+			"type",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.RequestRankingClaim": {
+		"1": [
+			"type",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.ResponseRankingClaim": {
+		"1": [
+			"returnCode",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"groupID",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"rank",
+			"int32",
+			"",
+			""
+		],
+		"4": [
+			"rewards",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		],
+		"5": [
+			"table",
+			"ica.proto.endless_boss.ResponseRankingTable",
+			"",
+			""
+		],
+		"6": [
+			"pearl",
+			"int64",
+			"",
+			""
+		],
+		"7": [
+			"flame",
+			"int64",
+			"",
+			""
+		],
+		"8": [
+			"type",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.RequestTutorialUpdate": {
+		"1": [
+			"step",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"giftType",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.ResponseTutorialUpdate": {
+		"1": [
+			"step",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"gifts",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.endless_boss.GearPreview": {
+		"1": [
+			"gearKey",
+			"ica.proto.endless_boss.GearKey",
+			"",
+			""
+		],
+		"2": [
+			"maxBuffs",
+			"ica.proto.endless_boss.BuffInfo",
+			"repeated",
+			""
+		],
+		"3": [
+			"levels",
+			"int32",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.endless_boss.RequestGearPreview": {
+		"1": [
+			"gearKeys",
+			"ica.proto.endless_boss.GearKey",
+			"repeated",
+			""
+		],
+		"2": [
+			"uiKey",
+			"string",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.ResponseGearPreview": {
+		"1": [
+			"gearPreviews",
+			"ica.proto.endless_boss.GearPreview",
+			"repeated",
+			""
+		],
+		"2": [
+			"uiKey",
+			"string",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.Limitation": {
+		"1": [
+			"max",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"current",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.PurchasePack": {
+		"1": [
+			"packID",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"price",
+			"double",
+			"",
+			""
+		],
+		"3": [
+			"gemPrice",
+			"int32",
+			"",
+			""
+		],
+		"4": [
+			"gifts",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.endless_boss.Purchase": {
+		"1": [
+			"defaultPackID",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"chosenResourceID",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"dailyCharge",
+			"ica.proto.endless_boss.Limitation",
+			"",
+			""
+		],
+		"4": [
+			"gemUse",
+			"ica.proto.endless_boss.Limitation",
+			"",
+			""
+		],
+		"5": [
+			"bought",
+			"int32",
+			"map",
+			"int32"
+		],
+		"6": [
+			"chosenGearType",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.RequestPurchaseInfo": {},
+	"ica.proto.endless_boss.ResponsePurchaseInfo": {
+		"1": [
+			"packs",
+			"ica.proto.endless_boss.PurchasePack",
+			"repeated",
+			""
+		],
+		"2": [
+			"purchase",
+			"ica.proto.endless_boss.Purchase",
+			"",
+			""
+		],
+		"3": [
+			"randomPacks",
+			"ica.proto.endless_boss.RandomPack",
+			"repeated",
+			""
+		],
+		"4": [
+			"resources",
+			"int32",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.endless_boss.RequestSkinSelect": {
+		"1": [
+			"skinIDs",
+			"int32",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.endless_boss.ResponseSkinSelect": {
+		"1": [
+			"skinIDs",
+			"int32",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.endless_boss.RequestGearQuickEvolve": {},
+	"ica.proto.endless_boss.ResponseGearQuickEvolve": {
+		"1": [
+			"inputGearIDs",
+			"int64",
+			"repeated",
+			""
+		],
+		"2": [
+			"outputGears",
+			"ica.proto.endless_boss.Gear",
+			"repeated",
+			""
+		],
+		"3": [
+			"pearl",
+			"int64",
+			"",
+			""
+		],
+		"4": [
+			"pearlReceived",
+			"int64",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.RequestGearQuickEvolvePreview": {},
+	"ica.proto.endless_boss.ResponseGearQuickEvolvePreview": {
+		"1": [
+			"inputGearIDs",
+			"int64",
+			"repeated",
+			""
+		],
+		"2": [
+			"outputGearPreviews",
+			"ica.proto.endless_boss.GearPreview",
+			"repeated",
+			""
+		],
+		"3": [
+			"pearlReceived",
+			"int64",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.RequestPurchaseChangeShop": {
+		"1": [
+			"resourceID",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.ResponsePurchaseChangeShop": {
+		"1": [
+			"chosenResourceID",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.RequestPurchaseBuyGem": {},
+	"ica.proto.endless_boss.ResponsePurchaseBuy": {
+		"1": [
+			"purchase",
+			"ica.proto.endless_boss.Purchase",
+			"",
+			""
+		],
+		"2": [
+			"packID",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.RequestPurchaseUse": {
+		"1": [
+			"packID",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.ResponsePurchaseUse": {
+		"1": [
+			"packID",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"gifts",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		],
+		"3": [
+			"inventoryIDs",
+			"int64",
+			"repeated",
+			""
+		],
+		"4": [
+			"inventory",
+			"ica.proto.endless_boss.Inventory",
+			"",
+			""
+		],
+		"5": [
+			"purchase",
+			"ica.proto.endless_boss.Purchase",
+			"",
+			""
+		],
+		"6": [
+			"chestRewards",
+			"ica.proto.endless_boss.ChestReward",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.endless_boss.RequestOtherUserInfo": {
+		"1": [
+			"userID",
+			"int64",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.OtherUserInfo": {
+		"1": [
+			"userID",
+			"int64",
+			"",
+			""
+		],
+		"2": [
+			"gears",
+			"ica.proto.endless_boss.Gear",
+			"repeated",
+			""
+		],
+		"3": [
+			"selectedGears",
+			"int64",
+			"map",
+			"int32"
+		],
+		"4": [
+			"skins",
+			"int64",
+			"map",
+			"int32"
+		],
+		"5": [
+			"selectedSkinIDs",
+			"int32",
+			"repeated",
+			""
+		],
+		"6": [
+			"rebornLevel",
+			"int32",
+			"",
+			""
+		],
+		"7": [
+			"finishedScenarioID",
+			"int32",
+			"",
+			""
+		],
+		"8": [
+			"totalPower",
+			"int64",
+			"",
+			""
+		],
+		"9": [
+			"ascensionLoop",
+			"int32",
+			"",
+			""
+		],
+		"10": [
+			"ascensionMap",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.ResponseOtherUserInfo": {
+		"1": [
+			"info",
+			"ica.proto.endless_boss.OtherUserInfo",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.RequestPurchaseChangeGearType": {
+		"1": [
+			"gearType",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.ResponsePurchaseChangeGearType": {
+		"1": [
+			"chosenGearType",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.RequestGearUpgradeWithReset": {
+		"1": [
+			"upgradeGearID",
+			"int64",
+			"",
+			""
+		],
+		"2": [
+			"isMax",
+			"bool",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.ResponseGearUpgradeWithReset": {
+		"1": [
+			"upgradeGear",
+			"ica.proto.endless_boss.Gear",
+			"",
+			""
+		],
+		"2": [
+			"resetGears",
+			"ica.proto.endless_boss.Gear",
+			"repeated",
+			""
+		],
+		"3": [
+			"pearl",
+			"int64",
+			"",
+			""
+		],
+		"4": [
+			"pearlReceived",
+			"int64",
+			"",
+			""
+		],
+		"5": [
+			"pearlUsed",
+			"int64",
+			"",
+			""
+		],
+		"6": [
+			"isMax",
+			"bool",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.RequestGearUpgradeWithResetPreview": {
+		"1": [
+			"upgradeGearID",
+			"int64",
+			"",
+			""
+		],
+		"2": [
+			"isMax",
+			"bool",
+			"",
+			""
+		]
+	},
+	"ica.proto.endless_boss.ResponseGearUpgradeWithResetPreview": {
+		"1": [
+			"resetGearIDs",
+			"int64",
+			"repeated",
+			""
+		],
+		"2": [
+			"pearlReceived",
+			"int64",
+			"",
+			""
+		],
+		"3": [
+			"pearlUsed",
+			"int64",
+			"",
+			""
+		],
+		"4": [
+			"isMax",
+			"bool",
+			"",
+			""
+		]
+	},
+	"ica.proto.event04.RewardGroup": {
+		"1": [
+			"sectionId",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"groupId",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"rewards",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		],
+		"4": [
+			"isComplete",
+			"bool",
+			"",
+			""
+		],
+		"5": [
+			"isGrandGift",
+			"bool",
+			"",
+			""
+		]
+	},
+	"ica.proto.event04.RequestEvent04Turn": {
+		"1": [
+			"type",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.event04.ResponseEvent04Turn": {
+		"1": [
+			"returnCode",
+			"uint32",
+			"",
+			""
+		],
+		"2": [
+			"userToken",
+			"uint64",
+			"",
+			""
+		],
+		"3": [
+			"tokenPerRound",
+			"uint32",
+			"",
+			""
+		],
+		"4": [
+			"tokenQuickPlay",
+			"uint32",
+			"",
+			""
+		],
+		"5": [
+			"ticketToReset",
+			"uint32",
+			"",
+			""
+		],
+		"6": [
+			"rewardGroupIds",
+			"uint32",
+			"repeated",
+			""
+		],
+		"7": [
+			"quickPlayCount",
+			"uint32",
+			"",
+			""
+		]
+	},
+	"ica.proto.event04.RequestEvent04Enter": {},
+	"ica.proto.event04.RequestEvent04Info": {},
+	"ica.proto.event04.ResponseEvent04Info": {
+		"1": [
+			"timeEnd",
+			"uint64",
+			"",
+			""
+		],
+		"2": [
+			"currency",
+			"double",
+			"",
+			""
+		],
+		"3": [
+			"unit",
+			"uint32",
+			"",
+			""
+		],
+		"5": [
+			"tokenPerRound",
+			"uint32",
+			"",
+			""
+		],
+		"6": [
+			"tokenQuickPlay",
+			"uint32",
+			"",
+			""
+		],
+		"8": [
+			"isRanking",
+			"bool",
+			"",
+			""
+		],
+		"9": [
+			"hasRankingReward",
+			"bool",
+			"",
+			""
+		],
+		"12": [
+			"userToken",
+			"uint64",
+			"",
+			""
+		],
+		"13": [
+			"grandGiftGroups",
+			"ica.proto.event04.RewardGroup",
+			"repeated",
+			""
+		],
+		"14": [
+			"quickPlayCount",
+			"uint32",
+			"",
+			""
+		]
+	},
+	"ica.proto.event04.ResponseEvent04Enter": {
+		"1": [
+			"returnCode",
+			"uint32",
+			"",
+			""
+		],
+		"2": [
+			"userToken",
+			"uint64",
+			"",
+			""
+		],
+		"3": [
+			"tokenPerRound",
+			"uint32",
+			"",
+			""
+		],
+		"4": [
+			"tokenQuickPlay",
+			"uint32",
+			"",
+			""
+		],
+		"5": [
+			"ticketToReset",
+			"uint32",
+			"",
+			""
+		],
+		"7": [
+			"quickPlayCount",
+			"uint32",
+			"",
+			""
+		],
+		"8": [
+			"rewardGroups",
+			"ica.proto.event04.RewardGroup",
+			"repeated",
+			""
+		],
+		"9": [
+			"isSelectGrandGift",
+			"bool",
+			"",
+			""
+		],
+		"10": [
+			"lastGroupId",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.event15.ResponseClaimVoucherReward": {
+		"1": [
+			"voucher",
+			"ica.proto.gift_voucher.VoucherInfo",
+			"",
+			""
+		],
+		"2": [
+			"gifts",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.gift_voucher.VoucherInfo": {
+		"1": [
+			"id",
+			"uint32",
+			"",
+			""
+		],
+		"2": [
+			"type",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"shopType",
+			"int32",
+			"",
+			""
+		],
+		"4": [
+			"price",
+			"float",
+			"",
+			""
+		],
+		"5": [
+			"expireTime",
+			"int32",
+			"",
+			""
+		],
+		"6": [
+			"bonusPercentage",
+			"uint32",
+			"",
+			""
+		],
+		"7": [
+			"rewards",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		],
+		"8": [
+			"featurePackId",
+			"uint32",
+			"",
+			""
+		]
+	},
+	"ica.proto.gift_voucher.RequestVoucherInfo": {},
+	"ica.proto.gift_voucher.ResponseGiftVoucherInfo": {
+		"1": [
+			"defaultVouchers",
+			"ica.proto.gift_voucher.VoucherInfo",
+			"repeated",
+			""
+		],
+		"2": [
+			"vouchers",
+			"ica.proto.gift_voucher.VoucherInfo",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.event16.FruitAmount": {
+		"1": [
+			"fruitId",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"amount",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.event16.ExchangeInfo": {
+		"1": [
+			"id",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"requires",
+			"ica.proto.event16.FruitAmount",
+			"repeated",
+			""
+		],
+		"3": [
+			"rewards",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.event16.IngameDropInfo": {
+		"1": [
+			"gunValue",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"fruitIds",
+			"int32",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.event16.DropRateInfo": {
+		"1": [
+			"fruitId",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"rate",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"amount",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.event16.GunDropRateInfo": {
+		"1": [
+			"gunValue",
+			"double",
+			"",
+			""
+		],
+		"2": [
+			"rates",
+			"ica.proto.event16.DropRateInfo",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.event16.ResponseInfo": {
+		"1": [
+			"endTime",
+			"int64",
+			"",
+			""
+		],
+		"2": [
+			"tokenPrice",
+			"double",
+			"",
+			""
+		],
+		"3": [
+			"tokenUnit",
+			"int32",
+			"",
+			""
+		],
+		"4": [
+			"exchanges",
+			"ica.proto.event16.ExchangeInfo",
+			"repeated",
+			""
+		],
+		"5": [
+			"ingameDrops",
+			"ica.proto.event16.IngameDropInfo",
+			"repeated",
+			""
+		],
+		"6": [
+			"rarePityRemain",
+			"int32",
+			"",
+			""
+		],
+		"7": [
+			"basketToday",
+			"int32",
+			"",
+			""
+		],
+		"8": [
+			"basketLimit",
+			"int32",
+			"",
+			""
+		],
+		"9": [
+			"festivalMermaidPrize",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.event16.ResponseEnter": {
+		"1": [
+			"fruits",
+			"ica.proto.event16.FruitAmount",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.event16.ResponseFruitDrop": {
+		"1": [
+			"fruitId",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"amount",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"fromBasket",
+			"bool",
+			"",
+			""
+		],
+		"4": [
+			"basketToday",
+			"int32",
+			"",
+			""
+		],
+		"5": [
+			"basketLimit",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.event16.ResponseExchange": {
+		"1": [
+			"resultCode",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"fruits",
+			"ica.proto.event16.FruitAmount",
+			"repeated",
+			""
+		],
+		"3": [
+			"rewards",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.event16.ResponseFruitBasketGacha": {
+		"1": [
+			"fruits",
+			"ica.proto.event16.FruitAmount",
+			"repeated",
+			""
+		],
+		"2": [
+			"rarePityRemain",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.event16.ResponseDropRate": {
+		"1": [
+			"dropRates",
+			"ica.proto.event16.GunDropRateInfo",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.event16.RequestEnter": {},
+	"ica.proto.event16.RequestExchange": {
+		"1": [
+			"exchangeId",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"amount",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.event27.ChestInfo": {
+		"1": [
+			"id",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"currentAccumulate",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"requireAccumulate",
+			"int32",
+			"",
+			""
+		],
+		"4": [
+			"rewards",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.event27.CharacterInfo": {
+		"1": [
+			"currentIndex",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.event27.BubbleInfo": {
+		"1": [
+			"id",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"type",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"item",
+			"ica.proto.common.DataGift",
+			"",
+			""
+		]
+	},
+	"ica.proto.event27.MapInfo": {
+		"1": [
+			"row",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"column",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"bubbles",
+			"ica.proto.event27.BubbleInfo",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.event27.RewardMilestoneInfo": {
+		"1": [
+			"id",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"requireAccumulate",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"rewards",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.event27.GrandPrizeInfo": {
+		"1": [
+			"currentAccumulate",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"milestones",
+			"ica.proto.event27.RewardMilestoneInfo",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.event27.ResultInfo": {
+		"1": [
+			"id",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"rewards",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.event27.ResponseInfo": {
+		"1": [
+			"endTime",
+			"int64",
+			"",
+			""
+		],
+		"2": [
+			"token",
+			"int64",
+			"",
+			""
+		],
+		"3": [
+			"unitPrice",
+			"double",
+			"",
+			""
+		],
+		"4": [
+			"theme",
+			"int32",
+			"",
+			""
+		],
+		"5": [
+			"accumulations",
+			"int64",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.event27.ContentInfo": {
+		"1": [
+			"map",
+			"ica.proto.event27.MapInfo",
+			"",
+			""
+		],
+		"2": [
+			"character",
+			"ica.proto.event27.CharacterInfo",
+			"",
+			""
+		],
+		"3": [
+			"grandPrize",
+			"ica.proto.event27.GrandPrizeInfo",
+			"",
+			""
+		],
+		"4": [
+			"chests",
+			"ica.proto.event27.ChestInfo",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.event27.ResponseEnter": {
+		"1": [
+			"token",
+			"int64",
+			"",
+			""
+		],
+		"2": [
+			"content",
+			"ica.proto.event27.ContentInfo",
+			"",
+			""
+		],
+		"3": [
+			"buttons",
+			"int64",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.event27.ResponseTurn": {
+		"1": [
+			"token",
+			"int64",
+			"",
+			""
+		],
+		"2": [
+			"spentToken",
+			"int64",
+			"",
+			""
+		],
+		"3": [
+			"listResults",
+			"ica.proto.event27.ResultInfo",
+			"repeated",
+			""
+		],
+		"4": [
+			"rewards",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		],
+		"5": [
+			"content",
+			"ica.proto.event27.ContentInfo",
+			"",
+			""
+		]
+	},
+	"ica.proto.event27.RequestEnter": {},
+	"ica.proto.event27.RequestTurn": {
+		"1": [
+			"token",
+			"int64",
+			"",
+			""
+		]
+	},
+	"ica.proto.event28.RewardGroup": {
+		"1": [
+			"sectionId",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"groupId",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"rewards",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		],
+		"4": [
+			"isComplete",
+			"bool",
+			"",
+			""
+		],
+		"5": [
+			"isGrandGift",
+			"bool",
+			"",
+			""
+		]
+	},
+	"ica.proto.event28.RequestEvent28Turn": {
+		"1": [
+			"type",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.event28.ResponseEvent28Turn": {
+		"1": [
+			"returnCode",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"userToken",
+			"uint64",
+			"",
+			""
+		],
+		"3": [
+			"tokenPerRound",
+			"uint32",
+			"",
+			""
+		],
+		"4": [
+			"tokenQuickPlay",
+			"uint32",
+			"",
+			""
+		],
+		"5": [
+			"ticketToReset",
+			"uint32",
+			"",
+			""
+		],
+		"6": [
+			"rewardGroupIds",
+			"uint32",
+			"repeated",
+			""
+		],
+		"7": [
+			"quickPlayCount",
+			"uint32",
+			"",
+			""
+		]
+	},
+	"ica.proto.event28.RequestEvent28ChooseGrandPrize": {
+		"1": [
+			"grandPrizeId",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.event28.ResponseEvent28Info": {
+		"1": [
+			"timeEnd",
+			"uint64",
+			"",
+			""
+		],
+		"2": [
+			"currency",
+			"double",
+			"",
+			""
+		],
+		"3": [
+			"unit",
+			"uint32",
+			"",
+			""
+		],
+		"5": [
+			"tokenPerRound",
+			"uint32",
+			"",
+			""
+		],
+		"6": [
+			"tokenQuickPlay",
+			"uint32",
+			"",
+			""
+		],
+		"8": [
+			"isRanking",
+			"bool",
+			"",
+			""
+		],
+		"9": [
+			"hasRankingReward",
+			"bool",
+			"",
+			""
+		],
+		"12": [
+			"userToken",
+			"uint64",
+			"",
+			""
+		],
+		"13": [
+			"grandGiftGroups",
+			"ica.proto.event28.RewardGroup",
+			"repeated",
+			""
+		],
+		"14": [
+			"quickPlayCount",
+			"uint32",
+			"",
+			""
+		]
+	},
+	"ica.proto.event28.Event28SessionInfo": {
+		"1": [
+			"userToken",
+			"uint64",
+			"",
+			""
+		],
+		"2": [
+			"tokenPerRound",
+			"uint32",
+			"",
+			""
+		],
+		"3": [
+			"tokenQuickPlay",
+			"uint32",
+			"",
+			""
+		],
+		"4": [
+			"ticketToReset",
+			"uint32",
+			"",
+			""
+		],
+		"5": [
+			"quickPlayCount",
+			"uint32",
+			"",
+			""
+		],
+		"6": [
+			"rewardGroups",
+			"ica.proto.event28.RewardGroup",
+			"repeated",
+			""
+		],
+		"7": [
+			"isSelectGrandGift",
+			"bool",
+			"",
+			""
+		],
+		"8": [
+			"lastGroupId",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.event28.ResponseEvent28Enter": {
+		"1": [
+			"returnCode",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"sessionInfo",
+			"ica.proto.event28.Event28SessionInfo",
+			"",
+			""
+		]
+	},
+	"ica.proto.event28.ResponseEvent28ChooseGrandPrize": {
+		"1": [
+			"resultCode",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"grandGiftGroupId",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.event28.ResponseEvent28Reset": {
+		"1": [
+			"returnCode",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"sessionInfo",
+			"ica.proto.event28.Event28SessionInfo",
+			"",
+			""
+		]
+	},
+	"ica.proto.event28.ResponseEvent28RankingClaim": {
+		"1": [
+			"returnCode",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"rewards",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.event28.ResponseEvent28RankingInfo": {
+		"1": [
+			"minUser",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"users",
+			"ica.proto.common.RankingUser",
+			"repeated",
+			""
+		],
+		"3": [
+			"rewards",
+			"ica.proto.common.RankingReward",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.event30.MilestoneInfo": {
+		"1": [
+			"id",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"accumulate",
+			"int64",
+			"",
+			""
+		],
+		"3": [
+			"rewards",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.event30.GrandPrizeInfo": {
+		"1": [
+			"currentAccumulate",
+			"int64",
+			"",
+			""
+		],
+		"2": [
+			"milestones",
+			"ica.proto.event30.MilestoneInfo",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.event30.MapInfo": {
+		"1": [
+			"nRow",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"nColumn",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.event30.ExchangeGiftInfo": {
+		"1": [
+			"id",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"tokens",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		],
+		"3": [
+			"rewards",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.event30.ModeInfo": {
+		"1": [
+			"id",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"cost",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"gifts",
+			"ica.proto.event30.ExchangeGiftInfo",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.event30.ContentInfo": {
+		"1": [
+			"map",
+			"ica.proto.event30.MapInfo",
+			"",
+			""
+		],
+		"2": [
+			"grandPrize",
+			"ica.proto.event30.GrandPrizeInfo",
+			"",
+			""
+		],
+		"3": [
+			"modes",
+			"ica.proto.event30.ModeInfo",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.event30.ExchangeGiftResult": {
+		"1": [
+			"exchangedGiftId",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"multiplier",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.event30.ListTokenResult": {
+		"1": [
+			"tokenIds",
+			"int32",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.event30.RequestEnter": {},
+	"ica.proto.event30.RequestTurn": {
+		"1": [
+			"modeId",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"turnCount",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.event30.RequestChangeMode": {
+		"1": [
+			"modeId",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.event30.RequestRankingInfo": {},
+	"ica.proto.event30.RequestRankingClaim": {},
+	"ica.proto.event30.ResponseInfo": {
+		"1": [
+			"endTime",
+			"int64",
+			"",
+			""
+		],
+		"2": [
+			"token",
+			"int64",
+			"",
+			""
+		],
+		"3": [
+			"unitPrice",
+			"double",
+			"",
+			""
+		],
+		"4": [
+			"isRanking",
+			"bool",
+			"",
+			""
+		],
+		"5": [
+			"hasRankingReward",
+			"bool",
+			"",
+			""
+		],
+		"6": [
+			"info",
+			"ica.proto.event30.ContentInfo",
+			"",
+			""
+		]
+	},
+	"ica.proto.event30.ResponseEnter": {
+		"1": [
+			"token",
+			"int64",
+			"",
+			""
+		],
+		"2": [
+			"currentModeId",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"info",
+			"ica.proto.event30.ContentInfo",
+			"",
+			""
+		]
+	},
+	"ica.proto.event30.ResponseTurn": {
+		"1": [
+			"result",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"modeId",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"token",
+			"int64",
+			"",
+			""
+		],
+		"4": [
+			"exchangedGifts",
+			"ica.proto.event30.ExchangeGiftResult",
+			"repeated",
+			""
+		],
+		"5": [
+			"listTokens",
+			"ica.proto.event30.ListTokenResult",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.event30.ResponseChangeMode": {
+		"1": [
+			"result",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"modeId",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.event30.ResponseRankingInfo": {
+		"1": [
+			"minUser",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"users",
+			"ica.proto.common.RankingUser",
+			"repeated",
+			""
+		],
+		"3": [
+			"rewards",
+			"ica.proto.common.RankingReward",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.event30.ResponseRankingClaim": {
+		"1": [
+			"result",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"rewards",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.event31.Event31Milestone": {
+		"1": [
+			"tokenRequired",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"rewards",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.event31.Event31MapFinishRewardInfo": {
+		"1": [
+			"giftGroup",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"rewards",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.event31.Event31MapConfig": {
+		"1": [
+			"mapId",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"tokenToPlay",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"finishRewardGroups",
+			"ica.proto.event31.Event31MapFinishRewardInfo",
+			"repeated",
+			""
+		],
+		"4": [
+			"bonusRate",
+			"int32",
+			"",
+			""
+		],
+		"5": [
+			"cellRewards",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.event31.MapBuilt": {
+		"1": [
+			"cells",
+			"ica.proto.event31.CellBuilt",
+			"repeated",
+			""
+		],
+		"2": [
+			"mapFinishRewards",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.event31.CellBuilt": {
+		"1": [
+			"index",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"rewards",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.event31.ResponseEvent31Info": {
+		"1": [
+			"timeEnd",
+			"uint64",
+			"",
+			""
+		],
+		"2": [
+			"currency",
+			"double",
+			"",
+			""
+		],
+		"3": [
+			"unit",
+			"uint32",
+			"",
+			""
+		],
+		"4": [
+			"mapConfigs",
+			"ica.proto.event31.Event31MapConfig",
+			"repeated",
+			""
+		],
+		"5": [
+			"currentMap",
+			"int32",
+			"",
+			""
+		],
+		"6": [
+			"curToken",
+			"uint64",
+			"",
+			""
+		],
+		"7": [
+			"isRanking",
+			"bool",
+			"",
+			""
+		],
+		"8": [
+			"hasRankingReward",
+			"bool",
+			"",
+			""
+		]
+	},
+	"ica.proto.event31.RequestEvent31Enter": {},
+	"ica.proto.event31.ResponseEvent31Enter": {
+		"1": [
+			"milestones",
+			"ica.proto.event31.Event31Milestone",
+			"repeated",
+			""
+		],
+		"2": [
+			"msClaimed",
+			"int32",
+			"repeated",
+			""
+		],
+		"3": [
+			"currentFinishMapGiftGroup",
+			"int32",
+			"",
+			""
+		],
+		"4": [
+			"curToken",
+			"uint64",
+			"",
+			""
+		],
+		"5": [
+			"accToken",
+			"uint64",
+			"",
+			""
+		],
+		"6": [
+			"mapSize",
+			"int32",
+			"",
+			""
+		],
+		"7": [
+			"mapBuilt",
+			"ica.proto.event31.MapBuilt",
+			"",
+			""
+		]
+	},
+	"ica.proto.event31.RequestEvent31SelectMap": {
+		"1": [
+			"mapId",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.event31.ResponseEvent31SelectMap": {
+		"1": [
+			"mapId",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"mapBuilt",
+			"ica.proto.event31.MapBuilt",
+			"",
+			""
+		]
+	},
+	"ica.proto.event31.RequestEvent31SelectMapFinishGiftGroup": {
+		"1": [
+			"giftGroup",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.event31.ResponseEvent31SelectMapFinishGiftGroup": {
+		"1": [
+			"giftGroup",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.event31.RequestEvent31Turn": {
+		"1": [
+			"mapId",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"numTurn",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.event31.ResponseEvent31Turn": {
+		"1": [
+			"mapBuilt",
+			"ica.proto.event31.MapBuilt",
+			"",
+			""
+		]
+	},
+	"ica.proto.event31.ResponseEvent31UpdateToken": {
+		"1": [
+			"curToken",
+			"uint64",
+			"",
+			""
+		]
+	},
+	"ica.proto.event31.RequestClaimMS": {
+		"1": [
+			"id",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.event31.ResponseClaimMS": {
+		"1": [
+			"ids",
+			"int32",
+			"repeated",
+			""
+		],
+		"2": [
+			"rewards",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.event31.ResponseEvent31RankingClaim": {
+		"1": [
+			"returnCode",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"rewards",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.event31.ResponseEvent31RankingInfo": {
+		"1": [
+			"minUser",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"users",
+			"ica.proto.common.RankingUser",
+			"repeated",
+			""
+		],
+		"3": [
+			"rewards",
+			"ica.proto.common.RankingReward",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.event32.ChestInfo": {
+		"1": [
+			"id",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"currentAccumulate",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"requireAccumulate",
+			"int32",
+			"",
+			""
+		],
+		"4": [
+			"rewards",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.event32.CharacterInfo": {
+		"1": [
+			"currentIndex",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.event32.BubbleInfo": {
+		"1": [
+			"id",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"type",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"item",
+			"ica.proto.common.DataGift",
+			"",
+			""
+		]
+	},
+	"ica.proto.event32.MapInfo": {
+		"1": [
+			"row",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"column",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"bubbles",
+			"ica.proto.event32.BubbleInfo",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.event32.RewardMilestoneInfo": {
+		"1": [
+			"id",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"requireAccumulate",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"rewards",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.event32.GrandPrizeInfo": {
+		"1": [
+			"currentAccumulate",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"milestones",
+			"ica.proto.event32.RewardMilestoneInfo",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.event32.ResultInfo": {
+		"1": [
+			"id",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"rewards",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.event32.ResponseInfo": {
+		"1": [
+			"endTime",
+			"int64",
+			"",
+			""
+		],
+		"2": [
+			"token",
+			"int64",
+			"",
+			""
+		],
+		"3": [
+			"unitPrice",
+			"double",
+			"",
+			""
+		],
+		"4": [
+			"theme",
+			"int32",
+			"",
+			""
+		],
+		"5": [
+			"accumulations",
+			"int64",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.event32.ContentInfo": {
+		"1": [
+			"map",
+			"ica.proto.event32.MapInfo",
+			"",
+			""
+		],
+		"2": [
+			"character",
+			"ica.proto.event32.CharacterInfo",
+			"",
+			""
+		],
+		"3": [
+			"grandPrize",
+			"ica.proto.event32.GrandPrizeInfo",
+			"",
+			""
+		],
+		"4": [
+			"chests",
+			"ica.proto.event32.ChestInfo",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.event32.ResponseEnter": {
+		"1": [
+			"token",
+			"int64",
+			"",
+			""
+		],
+		"2": [
+			"content",
+			"ica.proto.event32.ContentInfo",
+			"",
+			""
+		],
+		"3": [
+			"buttons",
+			"int64",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.event32.ResponseTurn": {
+		"1": [
+			"token",
+			"int64",
+			"",
+			""
+		],
+		"2": [
+			"spentToken",
+			"int64",
+			"",
+			""
+		],
+		"3": [
+			"listResults",
+			"ica.proto.event32.ResultInfo",
+			"repeated",
+			""
+		],
+		"4": [
+			"rewards",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		],
+		"5": [
+			"content",
+			"ica.proto.event32.ContentInfo",
+			"",
+			""
+		]
+	},
+	"ica.proto.event32.RequestEnter": {},
+	"ica.proto.event32.RequestTurn": {
+		"1": [
+			"token",
+			"int64",
+			"",
+			""
+		]
+	},
+	"ica.proto.event33.WheelGiftInfo": {
+		"1": [
+			"id",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"item",
+			"ica.proto.common.DataGift",
+			"",
+			""
+		],
+		"3": [
+			"options",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.event33.WheelMultipleInfo": {
+		"1": [
+			"id",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"multiple",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.event33.RewardMilestoneInfo": {
+		"1": [
+			"id",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"requireAccumulate",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"rewards",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.event33.GrandPrizeInfo": {
+		"1": [
+			"currentAccumulate",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"milestones",
+			"ica.proto.event33.RewardMilestoneInfo",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.event33.ModeInfo": {
+		"1": [
+			"id",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"cost",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"rewardMultiple",
+			"float",
+			"",
+			""
+		]
+	},
+	"ica.proto.event33.ContentInfo": {
+		"1": [
+			"wheelGifts",
+			"ica.proto.event33.WheelGiftInfo",
+			"repeated",
+			""
+		],
+		"2": [
+			"wheelMultiples",
+			"ica.proto.event33.WheelMultipleInfo",
+			"repeated",
+			""
+		],
+		"3": [
+			"grandPrizeInfo",
+			"ica.proto.event33.GrandPrizeInfo",
+			"",
+			""
+		],
+		"4": [
+			"modeInfos",
+			"ica.proto.event33.ModeInfo",
+			"repeated",
+			""
+		],
+		"5": [
+			"currentModeId",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.event33.TurnResultInfo": {
+		"1": [
+			"wheelItemId",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"wheelMultipleId",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.event33.ResponseInfo": {
+		"1": [
+			"endTime",
+			"int64",
+			"",
+			""
+		],
+		"2": [
+			"token",
+			"int64",
+			"",
+			""
+		],
+		"3": [
+			"unitPrice",
+			"double",
+			"",
+			""
+		],
+		"4": [
+			"accumulations",
+			"int64",
+			"repeated",
+			""
+		],
+		"5": [
+			"contentInfo",
+			"ica.proto.event33.ContentInfo",
+			"",
+			""
+		]
+	},
+	"ica.proto.event33.ResponseEnter": {
+		"1": [
+			"token",
+			"int64",
+			"",
+			""
+		],
+		"2": [
+			"contentInfo",
+			"ica.proto.event33.ContentInfo",
+			"",
+			""
+		]
+	},
+	"ica.proto.event33.ResponseTurn": {
+		"1": [
+			"resultCode",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"token",
+			"int64",
+			"",
+			""
+		],
+		"3": [
+			"turnResults",
+			"ica.proto.event33.TurnResultInfo",
+			"repeated",
+			""
+		],
+		"4": [
+			"rewards",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.event33.ResponseChangeGift": {
+		"1": [
+			"resultCode",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"wheelItemId",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"itemId",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.event33.RequestEnter": {},
+	"ica.proto.event33.RequestTurn": {
+		"1": [
+			"modeId",
+			"int64",
+			"",
+			""
+		],
+		"2": [
+			"turnCount",
+			"int64",
+			"",
+			""
+		]
+	},
+	"ica.proto.event33.RequestChangeGift": {
+		"1": [
+			"wheelItemId",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"itemId",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.event35.PedestalInfo": {
+		"1": [
+			"type",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"gifts",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		],
+		"3": [
+			"buffGranted",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.event35.MilestoneInfo": {
+		"1": [
+			"id",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"accumulateToken",
+			"int64",
+			"",
+			""
+		],
+		"3": [
+			"claimedType",
+			"int32",
+			"",
+			""
+		],
+		"4": [
+			"pedestalInfos",
+			"ica.proto.event35.PedestalInfo",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.event35.TokenFreeInfo": {
+		"1": [
+			"daily",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"max",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"bullet",
+			"int32",
+			"",
+			""
+		],
+		"4": [
+			"accBullet",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.event35.ContentInfo": {
+		"1": [
+			"token",
+			"int64",
+			"",
+			""
+		],
+		"2": [
+			"milestones",
+			"ica.proto.event35.MilestoneInfo",
+			"repeated",
+			""
+		],
+		"3": [
+			"tokenFree",
+			"ica.proto.event35.TokenFreeInfo",
+			"",
+			""
+		]
+	},
+	"ica.proto.event35.ResponseInfo": {
+		"1": [
+			"endTime",
+			"int64",
+			"",
+			""
+		],
+		"2": [
+			"token",
+			"int64",
+			"",
+			""
+		],
+		"3": [
+			"unitPrice",
+			"double",
+			"",
+			""
+		]
+	},
+	"ica.proto.event35.RequestContentInfo": {},
+	"ica.proto.event35.ResponseContentInfo": {
+		"1": [
+			"info",
+			"ica.proto.event35.ContentInfo",
+			"",
+			""
+		]
+	},
+	"ica.proto.event35.RequestClaim": {},
+	"ica.proto.event35.ClaimedMilestone": {
+		"1": [
+			"id",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"pedestal",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"rewards",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		],
+		"4": [
+			"buffGranted",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.event35.ResponseClaim": {
+		"1": [
+			"claimed",
+			"ica.proto.event35.ClaimedMilestone",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.event35.ResponseUpdateToken": {
+		"1": [
+			"token",
+			"int64",
+			"",
+			""
+		],
+		"2": [
+			"tokenFree",
+			"ica.proto.event35.TokenFreeInfo",
+			"",
+			""
+		]
+	},
+	"ica.proto.event35.ResponseReset": {
+		"1": [
+			"info",
+			"ica.proto.event35.ContentInfo",
+			"",
+			""
+		]
+	},
+	"ica.proto.event36.ResourcePriceInfo": {
+		"1": [
+			"itemId",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"price",
+			"int64",
+			"",
+			""
+		]
+	},
+	"ica.proto.event36.BetLevelInfo": {
+		"1": [
+			"id",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"tokenPerTurn",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"mineDetectorPrice",
+			"int32",
+			"",
+			""
+		],
+		"4": [
+			"tiers",
+			"ica.proto.event36.TierInfo",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.event36.TierInfo": {
+		"1": [
+			"tierIndex",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"safePercent",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"pouchValueGoldOnReach",
+			"int64",
+			"",
+			""
+		],
+		"4": [
+			"buoyPriceDiamond",
+			"int32",
+			"",
+			""
+		],
+		"5": [
+			"itemRewards",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.event36.DiveStateInfo": {
+		"1": [
+			"currentTier",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"pouchValue",
+			"int64",
+			"",
+			""
+		],
+		"3": [
+			"mineDetectorUsedCountThisTurn",
+			"int32",
+			"",
+			""
+		],
+		"4": [
+			"buoyUsedCountThisTurn",
+			"int32",
+			"",
+			""
+		],
+		"5": [
+			"pouchItemRewards",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.event36.ToolStateInfo": {
+		"1": [
+			"mineDetectorRemaining",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"buoyRemaining",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"mineDetectorLimitPerTurn",
+			"int32",
+			"",
+			""
+		],
+		"4": [
+			"buoyLimitPerTurn",
+			"int32",
+			"",
+			""
+		],
+		"5": [
+			"mineDetectorFreeRemaining",
+			"int32",
+			"",
+			""
+		],
+		"6": [
+			"revealedNextTier",
+			"int32",
+			"",
+			""
+		],
+		"7": [
+			"buoyArmed",
+			"bool",
+			"",
+			""
+		]
+	},
+	"ica.proto.event36.MilestoneInfo": {
+		"1": [
+			"index",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"requireTokenSpent",
+			"int64",
+			"",
+			""
+		],
+		"3": [
+			"rewards",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		],
+		"4": [
+			"convertByResource",
+			"bool",
+			"",
+			""
+		],
+		"5": [
+			"isMonetization",
+			"bool",
+			"",
+			""
+		]
+	},
+	"ica.proto.event36.MilestoneTrackInfo": {
+		"1": [
+			"currentTokenSpent",
+			"int64",
+			"",
+			""
+		],
+		"2": [
+			"milestones",
+			"ica.proto.event36.MilestoneInfo",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.event36.ContentInfo": {
+		"1": [
+			"endTime",
+			"int64",
+			"",
+			""
+		],
+		"2": [
+			"token",
+			"int64",
+			"",
+			""
+		],
+		"3": [
+			"selectedResourceItemId",
+			"int32",
+			"",
+			""
+		],
+		"4": [
+			"selectedBetLevelId",
+			"int32",
+			"",
+			""
+		],
+		"5": [
+			"betLevels",
+			"ica.proto.event36.BetLevelInfo",
+			"repeated",
+			""
+		],
+		"6": [
+			"resourcePrices",
+			"ica.proto.event36.ResourcePriceInfo",
+			"repeated",
+			""
+		],
+		"7": [
+			"currentDive",
+			"ica.proto.event36.DiveStateInfo",
+			"",
+			""
+		],
+		"8": [
+			"tools",
+			"ica.proto.event36.ToolStateInfo",
+			"",
+			""
+		],
+		"9": [
+			"milestoneTrack",
+			"ica.proto.event36.MilestoneTrackInfo",
+			"",
+			""
+		],
+		"10": [
+			"freeDiveRemaining",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.event36.RequestSelectResource": {
+		"1": [
+			"resourceItemId",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.event36.RequestSelectBetLevel": {
+		"1": [
+			"betLevelId",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.event36.ResponseInfo": {
+		"1": [
+			"info",
+			"ica.proto.event36.ContentInfo",
+			"",
+			""
+		],
+		"2": [
+			"unitPrice",
+			"double",
+			"",
+			""
+		],
+		"3": [
+			"hasRankingReward",
+			"bool",
+			"",
+			""
+		],
+		"4": [
+			"isRanking",
+			"bool",
+			"",
+			""
+		]
+	},
+	"ica.proto.event36.ResponseEnter": {
+		"1": [
+			"info",
+			"ica.proto.event36.ContentInfo",
+			"",
+			""
+		]
+	},
+	"ica.proto.event36.ResponseSelectResource": {
+		"1": [
+			"resultCode",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"resourceItemId",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.event36.ResponseSelectBetLevel": {
+		"1": [
+			"resultCode",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"betLevelId",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.event36.ResponseDive": {
+		"1": [
+			"resultCode",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"outcome",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"token",
+			"int64",
+			"",
+			""
+		],
+		"4": [
+			"dive",
+			"ica.proto.event36.DiveStateInfo",
+			"",
+			""
+		],
+		"5": [
+			"autoSurfaceRewards",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		],
+		"6": [
+			"freeDiveRemaining",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.event36.ResponseSurface": {
+		"1": [
+			"resultCode",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"rewards",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.event36.ResponseUseMineDetector": {
+		"1": [
+			"resultCode",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"tools",
+			"ica.proto.event36.ToolStateInfo",
+			"",
+			""
+		],
+		"3": [
+			"token",
+			"int64",
+			"",
+			""
+		]
+	},
+	"ica.proto.event36.ResponseUseBuoy": {
+		"1": [
+			"resultCode",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"tools",
+			"ica.proto.event36.ToolStateInfo",
+			"",
+			""
+		]
+	},
+	"ica.proto.event36.ResponseRankingInfo": {
+		"1": [
+			"minUser",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"users",
+			"ica.proto.common.RankingUser",
+			"repeated",
+			""
+		],
+		"3": [
+			"rewards",
+			"ica.proto.common.RankingReward",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.event36.ResponseRankingClaim": {
+		"1": [
+			"result",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"rewards",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.event37.Stage": {
+		"1": [
+			"stage",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"landmarkId",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"group",
+			"int32",
+			"",
+			""
+		],
+		"4": [
+			"rewards",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		],
+		"5": [
+			"isReceived",
+			"bool",
+			"",
+			""
+		]
+	},
+	"ica.proto.event37.GrandOption": {
+		"1": [
+			"option",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"rewards",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.event37.TurnResult": {
+		"1": [
+			"turn",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"stage",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"group",
+			"int32",
+			"",
+			""
+		],
+		"4": [
+			"rewards",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.event37.JourneyInfo": {
+		"1": [
+			"token",
+			"int64",
+			"",
+			""
+		],
+		"2": [
+			"turn",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"prices",
+			"int32",
+			"repeated",
+			""
+		],
+		"4": [
+			"stages",
+			"ica.proto.event37.Stage",
+			"repeated",
+			""
+		],
+		"5": [
+			"grandOptions",
+			"ica.proto.event37.GrandOption",
+			"repeated",
+			""
+		],
+		"6": [
+			"grandOption",
+			"int32",
+			"",
+			""
+		],
+		"7": [
+			"lastStage",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.event37.ResponseInfo": {
+		"1": [
+			"timeEnd",
+			"int64",
+			"",
+			""
+		],
+		"2": [
+			"currency",
+			"double",
+			"",
+			""
+		],
+		"3": [
+			"unit",
+			"int32",
+			"",
+			""
+		],
+		"4": [
+			"token",
+			"int64",
+			"",
+			""
+		],
+		"5": [
+			"tokenPerRound",
+			"int32",
+			"",
+			""
+		],
+		"6": [
+			"isRanking",
+			"bool",
+			"",
+			""
+		],
+		"7": [
+			"hasRankingReward",
+			"bool",
+			"",
+			""
+		]
+	},
+	"ica.proto.event37.ResponseEnter": {
+		"1": [
+			"resultCode",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"journey",
+			"ica.proto.event37.JourneyInfo",
+			"",
+			""
+		]
+	},
+	"ica.proto.event37.RequestTurn": {
+		"1": [
+			"type",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.event37.ResponseTurn": {
+		"1": [
+			"resultCode",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"results",
+			"ica.proto.event37.TurnResult",
+			"repeated",
+			""
+		],
+		"3": [
+			"journey",
+			"ica.proto.event37.JourneyInfo",
+			"",
+			""
+		]
+	},
+	"ica.proto.event37.RequestChooseGrand": {
+		"1": [
+			"option",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.event37.ResponseChooseGrand": {
+		"1": [
+			"resultCode",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"option",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.event37.ResponseReset": {
+		"1": [
+			"resultCode",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"journey",
+			"ica.proto.event37.JourneyInfo",
+			"",
+			""
+		]
+	},
+	"ica.proto.event37.ResponseRankingInfo": {
+		"1": [
+			"minUser",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"users",
+			"ica.proto.common.RankingUser",
+			"repeated",
+			""
+		],
+		"3": [
+			"rewards",
+			"ica.proto.common.RankingReward",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.event37.ResponseRankingClaim": {
+		"1": [
+			"result",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"rewards",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.event_active_list.ResponseActiveEventListInfo": {
+		"1": [
+			"activeEventIds",
+			"int32",
+			"repeated",
+			""
+		],
+		"2": [
+			"visibleEventIds",
+			"int32",
+			"repeated",
+			""
+		],
+		"3": [
+			"nextRefreshAt",
+			"int64",
+			"",
+			""
+		],
+		"4": [
+			"bannerVisibleUntil",
+			"int64",
+			"",
+			""
+		]
+	},
+	"ica.proto.exchange_skin.RequestInfo": {},
+	"ica.proto.exchange_skin.SkinExchangeInfo": {
+		"1": [
+			"source",
+			"ica.proto.common.DataGift",
+			"",
+			""
+		],
+		"2": [
+			"target",
+			"ica.proto.common.DataGift",
+			"",
+			""
+		]
+	},
+	"ica.proto.exchange_skin.ResponseInfo": {
+		"1": [
+			"upgrades",
+			"ica.proto.exchange_skin.SkinExchangeInfo",
+			"repeated",
+			""
+		],
+		"2": [
+			"exchanges",
+			"ica.proto.exchange_skin.SkinExchangeInfo",
+			"repeated",
+			""
+		],
+		"3": [
+			"rewards",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.guild.GuildInfo": {
+		"1": [
+			"guildID",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"guildType",
+			"uint32",
+			"",
+			""
+		],
+		"3": [
+			"guildAvatar",
+			"int32",
+			"",
+			""
+		],
+		"4": [
+			"guildStatus",
+			"uint32",
+			"",
+			""
+		],
+		"5": [
+			"guildName",
+			"string",
+			"",
+			""
+		],
+		"6": [
+			"guildDescription",
+			"string",
+			"",
+			""
+		],
+		"7": [
+			"createdDate",
+			"int32",
+			"",
+			""
+		],
+		"8": [
+			"requireLevel",
+			"int32",
+			"",
+			""
+		],
+		"9": [
+			"nextTimeToEditInfo",
+			"int32",
+			"",
+			""
+		],
+		"10": [
+			"memberActive",
+			"uint32",
+			"",
+			""
+		],
+		"11": [
+			"currentMember",
+			"int32",
+			"",
+			""
+		],
+		"12": [
+			"maxMember",
+			"int32",
+			"",
+			""
+		],
+		"13": [
+			"score",
+			"int64",
+			"",
+			""
+		],
+		"14": [
+			"guildLevel",
+			"int32",
+			"",
+			""
+		],
+		"15": [
+			"currentExp",
+			"int64",
+			"",
+			""
+		],
+		"16": [
+			"nextExp",
+			"int64",
+			"",
+			""
+		],
+		"17": [
+			"nextMaxMember",
+			"int32",
+			"",
+			""
+		],
+		"18": [
+			"locationCode",
+			"string",
+			"",
+			""
+		]
+	},
+	"ica.proto.guild.GuildMemberInfo": {
+		"1": [
+			"guildID",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"userID",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"userName",
+			"string",
+			"",
+			""
+		],
+		"4": [
+			"userLevel",
+			"int32",
+			"",
+			""
+		],
+		"5": [
+			"userLevelReborn",
+			"int32",
+			"",
+			""
+		],
+		"6": [
+			"userVip",
+			"uint32",
+			"",
+			""
+		],
+		"7": [
+			"userHudID",
+			"int32",
+			"",
+			""
+		],
+		"8": [
+			"userGold",
+			"int64",
+			"",
+			""
+		],
+		"9": [
+			"userPosition",
+			"uint32",
+			"",
+			""
+		],
+		"10": [
+			"joined",
+			"int32",
+			"",
+			""
+		],
+		"11": [
+			"lastOnline",
+			"int32",
+			"",
+			""
+		],
+		"12": [
+			"isOnline",
+			"bool",
+			"",
+			""
+		],
+		"13": [
+			"score",
+			"int32",
+			"",
+			""
+		],
+		"14": [
+			"medal",
+			"uint32",
+			"",
+			""
+		],
+		"15": [
+			"contributePoint",
+			"int32",
+			"",
+			""
+		],
+		"16": [
+			"membership",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.guild.GuildMemberBasicInfo": {
+		"1": [
+			"userID",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"guildID",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"guildName",
+			"string",
+			"",
+			""
+		],
+		"4": [
+			"guildAvatar",
+			"uint32",
+			"",
+			""
+		],
+		"5": [
+			"guildMedal",
+			"uint32",
+			"",
+			""
+		],
+		"6": [
+			"guildLevel",
+			"int32",
+			"",
+			""
+		],
+		"7": [
+			"locationCode",
+			"string",
+			"",
+			""
+		]
+	},
+	"ica.proto.guild.RequestGuildCommonInfo": {},
+	"ica.proto.guild.ResponseGuildCommonInfo": {
+		"1": [
+			"myGuild",
+			"ica.proto.guild.GuildInfo",
+			"",
+			""
+		],
+		"2": [
+			"isRequestGift",
+			"bool",
+			"",
+			""
+		],
+		"3": [
+			"hasDailyReward",
+			"bool",
+			"",
+			""
+		],
+		"4": [
+			"creationUnit",
+			"int32",
+			"",
+			""
+		],
+		"5": [
+			"creationFee",
+			"int32",
+			"",
+			""
+		],
+		"6": [
+			"editionFee",
+			"int32",
+			"",
+			""
+		],
+		"7": [
+			"numOfHelping",
+			"uint32",
+			"",
+			""
+		],
+		"8": [
+			"numDayToUnlockFeature",
+			"uint32",
+			"",
+			""
+		],
+		"9": [
+			"numDeputyLeader",
+			"uint32",
+			"",
+			""
+		],
+		"10": [
+			"rangeRequireLevel",
+			"int32",
+			"repeated",
+			""
+		],
+		"11": [
+			"nextTimeToJoinGuild",
+			"int32",
+			"",
+			""
+		],
+		"12": [
+			"timeToUpdateChat",
+			"uint32",
+			"",
+			""
+		],
+		"13": [
+			"myPoint",
+			"int64",
+			"",
+			""
+		]
+	},
+	"ica.proto.guild.RequestGetGuildMembers": {
+		"1": [
+			"guildId",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.guild.ResponseGetGuildMembers": {
+		"1": [
+			"guildId",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"members",
+			"ica.proto.guild.GuildMemberInfo",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.guild.RequestGuildMemberInfo": {
+		"1": [
+			"userIds",
+			"int32",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.guild.ResponseGuildMemberInfo": {
+		"1": [
+			"members",
+			"ica.proto.guild.GuildMemberBasicInfo",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.guild.RequestGuildCreateOrEdit": {
+		"1": [
+			"guildType",
+			"uint32",
+			"",
+			""
+		],
+		"2": [
+			"guildAvatar",
+			"uint32",
+			"",
+			""
+		],
+		"3": [
+			"guildRequireLevel",
+			"uint32",
+			"",
+			""
+		],
+		"4": [
+			"guildName",
+			"string",
+			"",
+			""
+		],
+		"5": [
+			"guildDescription",
+			"string",
+			"",
+			""
+		],
+		"6": [
+			"locationCode",
+			"string",
+			"",
+			""
+		]
+	},
+	"ica.proto.guild.ResponseGuildCreateOrEdit": {
+		"1": [
+			"guildInfo",
+			"ica.proto.guild.GuildInfo",
+			"",
+			""
+		]
+	},
+	"ica.proto.guild.RequestGetListGuild": {
+		"1": [
+			"page",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"searchStr",
+			"string",
+			"",
+			""
+		],
+		"3": [
+			"locationCode",
+			"string",
+			"",
+			""
+		]
+	},
+	"ica.proto.guild.ResponseGetListGuild": {
+		"1": [
+			"page",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"hasMore",
+			"bool",
+			"",
+			""
+		],
+		"3": [
+			"guilds",
+			"ica.proto.guild.GuildInfo",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.guild.ResponseGuildNotification": {
+		"1": [
+			"createdAt",
+			"int64",
+			"",
+			""
+		],
+		"2": [
+			"rankChange",
+			"ica.proto.guild.LeagueRankChange",
+			"",
+			""
+		],
+		"3": [
+			"dailyTopMembers",
+			"ica.proto.guild.TopMembersReport",
+			"",
+			""
+		],
+		"4": [
+			"weeklyTopMembers",
+			"ica.proto.guild.TopMembersReport",
+			"",
+			""
+		],
+		"5": [
+			"userIdInactive",
+			"int64",
+			"repeated",
+			""
+		],
+		"6": [
+			"inactiveWarnDay",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.guild.TopMemberInfo": {
+		"1": [
+			"userId",
+			"int64",
+			"",
+			""
+		],
+		"2": [
+			"userName",
+			"string",
+			"",
+			""
+		],
+		"3": [
+			"score",
+			"int64",
+			"",
+			""
+		],
+		"4": [
+			"rank",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.guild.TopMembersReport": {
+		"1": [
+			"topMembers",
+			"ica.proto.guild.TopMemberInfo",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.guild.LeagueRankChange": {
+		"1": [
+			"changeType",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"previousPosition",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"currentPosition",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.guild.RequestGetGuildLeagueRanking": {},
+	"ica.proto.guild.ResponseGetGuildLeagueRanking": {
+		"1": [
+			"indexRankUp",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"indexRankDown",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"guilds",
+			"ica.proto.guild.GuildInfo",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.guild.ContributeType": {
+		"1": [
+			"type",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"cost",
+			"int64",
+			"",
+			""
+		],
+		"3": [
+			"point",
+			"int64",
+			"",
+			""
+		],
+		"4": [
+			"itemId",
+			"int32",
+			"",
+			""
+		],
+		"5": [
+			"id",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.guild.RequestGuildContributeInfo": {},
+	"ica.proto.guild.FreeContrinute": {
+		"1": [
+			"id",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"count",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.guild.WeeklyMilestone": {
+		"1": [
+			"current",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"max",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.guild.GuildWeeklyContribute": {
+		"1": [
+			"exp",
+			"ica.proto.guild.WeeklyMilestone",
+			"",
+			""
+		],
+		"2": [
+			"warning",
+			"ica.proto.guild.WeeklyMilestone",
+			"",
+			""
+		],
+		"3": [
+			"resetTimeMs",
+			"int64",
+			"",
+			""
+		]
+	},
+	"ica.proto.guild.WeeklyContribute": {
+		"1": [
+			"userID",
+			"int64",
+			"",
+			""
+		],
+		"2": [
+			"point",
+			"int64",
+			"",
+			""
+		]
+	},
+	"ica.proto.guild.ResponseGuildContributeInfo": {
+		"1": [
+			"contribType",
+			"ica.proto.guild.ContributeType",
+			"repeated",
+			""
+		],
+		"2": [
+			"limitPerDay",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"dailyCount",
+			"int32",
+			"",
+			""
+		],
+		"4": [
+			"free",
+			"ica.proto.guild.FreeContrinute",
+			"repeated",
+			""
+		],
+		"5": [
+			"guildWeeklyContrib",
+			"ica.proto.guild.GuildWeeklyContribute",
+			"",
+			""
+		],
+		"6": [
+			"topWeeklyContribute",
+			"ica.proto.guild.WeeklyContribute",
+			"repeated",
+			""
+		],
+		"7": [
+			"lastExp",
+			"ica.proto.guild.WeeklyMilestone",
+			"",
+			""
+		]
+	},
+	"ica.proto.guild.ResponseGuildDestroy": {
+		"1": [
+			"guildInfo",
+			"ica.proto.guild.GuildInfo",
+			"",
+			""
+		]
+	},
+	"ica.proto.guild.RequestGuildContribute": {
+		"1": [
+			"type",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"id",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.guild.ResponseGuildContribute": {
+		"1": [
+			"myPoint",
+			"int64",
+			"",
+			""
+		],
+		"2": [
+			"rewardPoint",
+			"int64",
+			"",
+			""
+		],
+		"3": [
+			"userId",
+			"int32",
+			"",
+			""
+		],
+		"4": [
+			"id",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.guild.ResponseGuildInvitationGet": {
+		"1": [
+			"guilds",
+			"ica.proto.guild.GuildInfo",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.guild.RequestGuildQuestList": {},
+	"ica.proto.guild.QuestData": {
+		"1": [
+			"questId",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"questType",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"targetValue",
+			"int64",
+			"",
+			""
+		],
+		"4": [
+			"currentProgress",
+			"int64",
+			"",
+			""
+		],
+		"5": [
+			"rewardPoints",
+			"int64",
+			"",
+			""
+		],
+		"6": [
+			"expireTime",
+			"int64",
+			"",
+			""
+		],
+		"7": [
+			"duration",
+			"int32",
+			"",
+			""
+		],
+		"8": [
+			"extraId",
+			"int32",
+			"",
+			""
+		],
+		"9": [
+			"gemToFinish",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.guild.ResponseGuildQuestList": {
+		"1": [
+			"quests",
+			"ica.proto.guild.QuestData",
+			"repeated",
+			""
+		],
+		"2": [
+			"limitPerDay",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"dailyCount",
+			"int32",
+			"",
+			""
+		],
+		"4": [
+			"refreshTime",
+			"int64",
+			"",
+			""
+		],
+		"5": [
+			"currentQuest",
+			"ica.proto.guild.QuestData",
+			"",
+			""
+		],
+		"6": [
+			"canQuickFinish",
+			"bool",
+			"",
+			""
+		],
+		"7": [
+			"dailyRemainOfferCoupon",
+			"int32",
+			"",
+			""
+		],
+		"8": [
+			"extraRewards",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.guild.RequestGuildQuestStart": {
+		"1": [
+			"questId",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.guild.RequestGuildQuestCancel": {
+		"1": [
+			"isQuickFinish",
+			"bool",
+			"",
+			""
+		]
+	},
+	"ica.proto.guild.ResponseGuildQuestUpdate": {
+		"1": [
+			"updateType",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"quest",
+			"ica.proto.guild.QuestData",
+			"",
+			""
+		]
+	},
+	"ica.proto.guild.RequestGuildQuestClaim": {},
+	"ica.proto.guild.ResponseGuildQuestClaim": {
+		"1": [
+			"rewardPoints",
+			"int64",
+			"",
+			""
+		],
+		"2": [
+			"extraRewards",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.guild.RequestGuildShopInfo": {},
+	"ica.proto.guild.GuildShopLimited": {
+		"1": [
+			"current",
+			"uint32",
+			"",
+			""
+		],
+		"2": [
+			"max",
+			"uint32",
+			"",
+			""
+		]
+	},
+	"ica.proto.guild.GuildShopItem": {
+		"1": [
+			"itemData",
+			"ica.proto.common.DataGift",
+			"",
+			""
+		],
+		"2": [
+			"pointCost",
+			"int64",
+			"",
+			""
+		],
+		"3": [
+			"available",
+			"bool",
+			"",
+			""
+		],
+		"4": [
+			"guildLevelRequire",
+			"uint32",
+			"",
+			""
+		],
+		"5": [
+			"limited",
+			"ica.proto.guild.GuildShopLimited",
+			"",
+			""
+		],
+		"6": [
+			"shopID",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.guild.ResponseGuildShopInfo": {
+		"1": [
+			"shopItems",
+			"ica.proto.guild.GuildShopItem",
+			"repeated",
+			""
+		],
+		"2": [
+			"myPoint",
+			"int64",
+			"",
+			""
+		],
+		"3": [
+			"weeklyReset",
+			"int64",
+			"",
+			""
+		]
+	},
+	"ica.proto.guild.RequestGuildShopBuy": {
+		"1": [
+			"itemId",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"count",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"shopID",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.guild.ResponseGuildShopBuy": {
+		"1": [
+			"items",
+			"ica.proto.common.DataGift",
+			"",
+			""
+		],
+		"2": [
+			"myPoint",
+			"int64",
+			"",
+			""
+		],
+		"3": [
+			"count",
+			"int32",
+			"",
+			""
+		],
+		"4": [
+			"shopID",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.guild.ResponseGuildConstants": {
+		"1": [
+			"constants",
+			"string",
+			"map",
+			"string"
+		]
+	},
+	"ica.proto.ingame.RequestFire": {
+		"1": [
+			"hordeId",
+			"int64",
+			"",
+			""
+		],
+		"2": [
+			"amountHit",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"bulletId",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.ingame.AccumulateFish": {
+		"1": [
+			"accType",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"accPrize",
+			"double",
+			"",
+			""
+		],
+		"3": [
+			"accHitRate",
+			"double",
+			"",
+			""
+		]
+	},
+	"ica.proto.ingame.RewardFish": {
+		"1": [
+			"reward",
+			"int64",
+			"",
+			""
+		],
+		"2": [
+			"exp",
+			"int64",
+			"",
+			""
+		],
+		"3": [
+			"gold",
+			"int64",
+			"",
+			""
+		],
+		"4": [
+			"goldBonus",
+			"int64",
+			"",
+			""
+		]
+	},
+	"ica.proto.ingame.AccumulateGold": {
+		"1": [
+			"accGold",
+			"double",
+			"",
+			""
+		],
+		"2": [
+			"isAccReset",
+			"bool",
+			"",
+			""
+		]
+	},
+	"ica.proto.ingame.RewardBuff": {
+		"1": [
+			"bonusPercent",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"fromItemId",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.ingame.DebugInfo": {
+		"1": [
+			"bulletPercent",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"fishPercent",
+			"double",
+			"",
+			""
+		],
+		"3": [
+			"bulletBoostRate",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.ingame.ResponseFire": {
+		"1": [
+			"userId",
+			"int64",
+			"",
+			""
+		],
+		"2": [
+			"hordeId",
+			"int64",
+			"",
+			""
+		],
+		"3": [
+			"amountDead",
+			"int32",
+			"",
+			""
+		],
+		"4": [
+			"rewardFish",
+			"ica.proto.ingame.RewardFish",
+			"",
+			""
+		],
+		"5": [
+			"accumulateFish",
+			"ica.proto.ingame.AccumulateFish",
+			"",
+			""
+		],
+		"6": [
+			"accumulateGold",
+			"ica.proto.ingame.AccumulateGold",
+			"",
+			""
+		],
+		"7": [
+			"jackpotReward",
+			"int64",
+			"",
+			""
+		],
+		"8": [
+			"lionHordeId",
+			"int64",
+			"",
+			""
+		],
+		"9": [
+			"rewardBuff",
+			"ica.proto.ingame.RewardBuff",
+			"",
+			""
+		],
+		"10": [
+			"debugInfo",
+			"ica.proto.ingame.DebugInfo",
+			"",
+			""
+		]
+	},
+	"ica.proto.ingame.RequestChangeGun": {
+		"1": [
+			"gunPower",
+			"int64",
+			"",
+			""
+		]
+	},
+	"ica.proto.ingame.ResponseChangeGun": {
+		"1": [
+			"gunPower",
+			"int64",
+			"",
+			""
+		],
+		"2": [
+			"userId",
+			"int64",
+			"",
+			""
+		],
+		"3": [
+			"success",
+			"bool",
+			"",
+			""
+		]
+	},
+	"ica.proto.ingame.RequestFreeItemTrial": {
+		"1": [
+			"action",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"optionIndex",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.ingame.FreeItemTrialOption": {
+		"1": [
+			"gunPower",
+			"int64",
+			"",
+			""
+		],
+		"2": [
+			"durationSeconds",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.ingame.IngameBroadcastInfo": {
+		"1": [
+			"action",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"user",
+			"string",
+			"",
+			""
+		],
+		"3": [
+			"fishId",
+			"int32",
+			"",
+			""
+		],
+		"4": [
+			"roomType",
+			"int32",
+			"",
+			""
+		],
+		"5": [
+			"reward",
+			"int64",
+			"",
+			""
+		],
+		"6": [
+			"membershipLevel",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.ingame.ResponseIngameBroadcast": {
+		"1": [
+			"broadcastCount",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"broadcastInterval",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"broadcasts",
+			"ica.proto.ingame.IngameBroadcastInfo",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.ingame.ResponseFreeItemTrial": {
+		"1": [
+			"resultCode",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"state",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"options",
+			"ica.proto.ingame.FreeItemTrialOption",
+			"repeated",
+			""
+		],
+		"4": [
+			"selectedGunPower",
+			"int64",
+			"",
+			""
+		],
+		"5": [
+			"expireAt",
+			"int64",
+			"",
+			""
+		],
+		"6": [
+			"exitWarningRemainingSeconds",
+			"int32",
+			"",
+			""
+		],
+		"7": [
+			"freeItemIds",
+			"int32",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.ingame.megalott.MegalottBossInfo": {
+		"1": [
+			"totalGold",
+			"int64",
+			"",
+			""
+		],
+		"2": [
+			"totalUser",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"users",
+			"ica.proto.ingame.megalott.MegalottUser",
+			"repeated",
+			""
+		],
+		"4": [
+			"remainTime",
+			"int64",
+			"",
+			""
+		],
+		"5": [
+			"totalTime",
+			"int64",
+			"",
+			""
+		]
+	},
+	"ica.proto.ingame.megalott.RequestMegalottBossInfo": {},
+	"ica.proto.ingame.megalott.MegalottUser": {
+		"1": [
+			"userID",
+			"int64",
+			"",
+			""
+		],
+		"2": [
+			"gold",
+			"int64",
+			"",
+			""
+		],
+		"3": [
+			"userName",
+			"string",
+			"",
+			""
+		]
+	},
+	"ica.proto.ingame.megalott.ResponseMegalottBossInfo": {
+		"1": [
+			"info",
+			"ica.proto.ingame.megalott.MegalottBossInfo",
+			"",
+			""
+		]
+	},
+	"ica.proto.ingame.megalott.ResponseMegalottStart": {
+		"1": [
+			"info",
+			"ica.proto.ingame.megalott.MegalottBossInfo",
+			"",
+			""
+		]
+	},
+	"ica.proto.ingame.megalott.MegalottWinner": {
+		"1": [
+			"user",
+			"ica.proto.ingame.megalott.MegalottUser",
+			"",
+			""
+		],
+		"2": [
+			"goldWin",
+			"int64",
+			"",
+			""
+		]
+	},
+	"ica.proto.ingame.megalott.ResponseMegalottGachaInfo": {
+		"1": [
+			"info",
+			"ica.proto.ingame.megalott.MegalottBossInfo",
+			"",
+			""
+		],
+		"2": [
+			"winner",
+			"ica.proto.ingame.megalott.MegalottWinner",
+			"",
+			""
+		]
+	},
+	"ica.proto.ingame.megalott.RequestMegalottCheckJelly": {},
+	"ica.proto.ingame.megalott.ResponseMegalottCheckJelly": {
+		"1": [
+			"hasJelly",
+			"bool",
+			"",
+			""
+		]
+	},
+	"ica.proto.inventory.RequestInventoryList": {},
+	"ica.proto.inventory.ResponseInventoryList": {
+		"1": [
+			"simpleItems",
+			"ica.proto.inventory.Item",
+			"repeated",
+			""
+		],
+		"2": [
+			"expiredItems",
+			"ica.proto.inventory.Item",
+			"repeated",
+			""
+		],
+		"3": [
+			"levelUnlockFt",
+			"int32",
+			"",
+			""
+		],
+		"4": [
+			"equipIds",
+			"int32",
+			"repeated",
+			""
+		],
+		"5": [
+			"vipCoupon",
+			"ica.proto.inventory.ItemLimitAndExpired",
+			"",
+			""
+		],
+		"6": [
+			"offerCoupons",
+			"ica.proto.inventory.ItemLimitAndExpired",
+			"repeated",
+			""
+		],
+		"7": [
+			"skinState",
+			"ica.proto.inventory.InventorySkinState",
+			"",
+			""
+		],
+		"8": [
+			"vipCouponsNew",
+			"ica.proto.inventory.ItemLimitAndExpired",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.inventory.Item": {
+		"1": [
+			"itemId",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"quantity",
+			"int64",
+			"",
+			""
+		],
+		"3": [
+			"expiredSec",
+			"int64",
+			"",
+			""
+		]
+	},
+	"ica.proto.inventory.ItemLimitAndExpired": {
+		"1": [
+			"itemId",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"expiredSec",
+			"int64",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.inventory.InventorySkinState": {
+		"1": [
+			"showSkinIds",
+			"int32",
+			"repeated",
+			""
+		],
+		"2": [
+			"newSkinIds",
+			"int32",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.item.Skill": {
+		"1": [
+			"action",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"time",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"doubleVal",
+			"double",
+			"repeated",
+			""
+		],
+		"4": [
+			"cooldown",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.item.Inventory": {
+		"1": [
+			"itemId",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"skill",
+			"ica.proto.item.Skill",
+			"",
+			""
+		],
+		"3": [
+			"expiredTime",
+			"double",
+			"",
+			""
+		]
+	},
+	"ica.proto.item.Item": {
+		"1": [
+			"itemId",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"prizeByChannel",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"goldReceivedByChannel",
+			"int32",
+			"",
+			""
+		],
+		"4": [
+			"stunToForceKick",
+			"int32",
+			"",
+			""
+		],
+		"5": [
+			"stunSecond",
+			"int32",
+			"",
+			""
+		],
+		"6": [
+			"kickAmount",
+			"int32",
+			"",
+			""
+		],
+		"7": [
+			"overlaySecond",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.item.ResponseItemsConsts": {
+		"1": [
+			"inventories",
+			"ica.proto.item.Inventory",
+			"repeated",
+			""
+		],
+		"2": [
+			"items",
+			"ica.proto.item.Item",
+			"repeated",
+			""
+		],
+		"3": [
+			"buffs",
+			"ica.proto.common.Buff",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.location.Province": {
+		"1": [
+			"code",
+			"string",
+			"",
+			""
+		],
+		"2": [
+			"name",
+			"string",
+			"",
+			""
+		],
+		"3": [
+			"fullName",
+			"string",
+			"",
+			""
+		],
+		"4": [
+			"codeName",
+			"string",
+			"",
+			""
+		]
+	},
+	"ica.proto.location.ResponseLocationInfo": {
+		"1": [
+			"provinces",
+			"ica.proto.location.Province",
+			"repeated",
+			""
+		],
+		"2": [
+			"defaultProvinceCode",
+			"string",
+			"",
+			""
+		]
+	},
+	"ica.proto.membership.BenefitInfo": {
+		"1": [
+			"id",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"value",
+			"double",
+			"",
+			""
+		]
+	},
+	"ica.proto.membership.ResponseMembershipReset": {
+		"1": [
+			"currentCardId",
+			"uint32",
+			"",
+			""
+		],
+		"2": [
+			"previousCardId",
+			"uint32",
+			"",
+			""
+		],
+		"3": [
+			"vouchers",
+			"ica.proto.gift_voucher.VoucherInfo",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.membership.CardInfo": {
+		"1": [
+			"level",
+			"uint32",
+			"",
+			""
+		],
+		"2": [
+			"point",
+			"uint32",
+			"",
+			""
+		],
+		"3": [
+			"benefits",
+			"ica.proto.membership.BenefitInfo",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.membership.ResponseMembershipInfo": {
+		"1": [
+			"currentCardLevel",
+			"uint32",
+			"",
+			""
+		],
+		"2": [
+			"expireTime",
+			"double",
+			"",
+			""
+		],
+		"3": [
+			"cost",
+			"double",
+			"",
+			""
+		],
+		"4": [
+			"ratingTime",
+			"double",
+			"",
+			""
+		],
+		"5": [
+			"currentPoint",
+			"uint32",
+			"",
+			""
+		],
+		"6": [
+			"relegationPoint",
+			"uint32",
+			"",
+			""
+		],
+		"7": [
+			"promotionPoint",
+			"uint32",
+			"",
+			""
+		],
+		"8": [
+			"expirePoint",
+			"uint32",
+			"",
+			""
+		],
+		"9": [
+			"cardInfos",
+			"ica.proto.membership.CardInfo",
+			"repeated",
+			""
+		],
+		"10": [
+			"promotionPointInt",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.membership.ResponseMembershipVoucherList": {
+		"1": [
+			"vouchers",
+			"ica.proto.gift_voucher.VoucherInfo",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.membership.MembershipInfo": {
+		"1": [
+			"memberId",
+			"uint32",
+			"",
+			""
+		],
+		"2": [
+			"rank",
+			"uint32",
+			"",
+			""
+		],
+		"3": [
+			"point",
+			"uint32",
+			"",
+			""
+		],
+		"4": [
+			"benefits",
+			"ica.proto.membership.BenefitInfo",
+			"repeated",
+			""
+		],
+		"5": [
+			"maxDowngrade",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.membership.ResponseMembershipRankInfo": {
+		"1": [
+			"currentMemberId",
+			"uint32",
+			"",
+			""
+		],
+		"2": [
+			"currentRank",
+			"uint32",
+			"",
+			""
+		],
+		"3": [
+			"expireTime",
+			"double",
+			"",
+			""
+		],
+		"4": [
+			"cost",
+			"double",
+			"",
+			""
+		],
+		"5": [
+			"ratingTime",
+			"double",
+			"",
+			""
+		],
+		"6": [
+			"currentPoint",
+			"uint32",
+			"",
+			""
+		],
+		"7": [
+			"relegationPoint",
+			"uint32",
+			"",
+			""
+		],
+		"8": [
+			"promotionPoint",
+			"uint32",
+			"",
+			""
+		],
+		"9": [
+			"expirePoint",
+			"uint32",
+			"",
+			""
+		],
+		"10": [
+			"memberships",
+			"ica.proto.membership.MembershipInfo",
+			"repeated",
+			""
+		],
+		"11": [
+			"promotionPointInt",
+			"int32",
+			"",
+			""
+		],
+		"12": [
+			"downgradeMemberId",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.membership.ResponseMembershipRankChange": {
+		"1": [
+			"currentMemberId",
+			"uint32",
+			"",
+			""
+		],
+		"2": [
+			"previousMemberId",
+			"uint32",
+			"",
+			""
+		],
+		"3": [
+			"currentRank",
+			"uint32",
+			"",
+			""
+		],
+		"4": [
+			"previousRank",
+			"uint32",
+			"",
+			""
+		],
+		"5": [
+			"insuranceApplied",
+			"bool",
+			"",
+			""
+		]
+	},
+	"ica.proto.membership.ResponseMembershipRankReset": {
+		"1": [
+			"currentMemberId",
+			"uint32",
+			"",
+			""
+		],
+		"2": [
+			"previousMemberId",
+			"uint32",
+			"",
+			""
+		],
+		"3": [
+			"currentRank",
+			"uint32",
+			"",
+			""
+		],
+		"4": [
+			"previousRank",
+			"uint32",
+			"",
+			""
+		],
+		"5": [
+			"vouchers",
+			"ica.proto.gift_voucher.VoucherInfo",
+			"repeated",
+			""
+		],
+		"6": [
+			"insuranceApplied",
+			"bool",
+			"",
+			""
+		]
+	},
+	"ica.proto.minigame02.Minigame02PlayerProfile": {
+		"1": [
+			"userId",
+			"int64",
+			"",
+			""
+		],
+		"2": [
+			"userName",
+			"string",
+			"",
+			""
+		],
+		"3": [
+			"avatar",
+			"string",
+			"",
+			""
+		],
+		"4": [
+			"currency",
+			"int64",
+			"",
+			""
+		],
+		"5": [
+			"avatarCountry",
+			"int32",
+			"",
+			""
+		],
+		"6": [
+			"exp",
+			"int64",
+			"",
+			""
+		],
+		"7": [
+			"level",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.minigame02.RequestMinigame02Enter": {
+		"1": [
+			"type",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.minigame02.ResponseMinigame02Enter": {
+		"1": [
+			"type",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"currencyValue",
+			"int64",
+			"",
+			""
+		],
+		"3": [
+			"betChannels",
+			"int64",
+			"repeated",
+			""
+		],
+		"4": [
+			"players",
+			"ica.proto.minigame02.Minigame02PlayerProfile",
+			"repeated",
+			""
+		],
+		"5": [
+			"giftCnt",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.minigame02.RequestMinigame02Bet": {
+		"1": [
+			"choose",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"betValue",
+			"int64",
+			"",
+			""
+		]
+	},
+	"ica.proto.nocindex.ResponseInfo": {
+		"1": [
+			"result",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"clock",
+			"ica.proto.nocindex.SessionClock",
+			"",
+			""
+		],
+		"4": [
+			"account",
+			"ica.proto.nocindex.AccountState",
+			"",
+			""
+		],
+		"5": [
+			"commodities",
+			"ica.proto.nocindex.CommodityState",
+			"repeated",
+			""
+		],
+		"6": [
+			"news",
+			"ica.proto.nocindex.NewsItem",
+			"repeated",
+			""
+		],
+		"7": [
+			"ranking",
+			"ica.proto.nocindex.RankingSnapshot",
+			"",
+			""
+		],
+		"8": [
+			"pendingSessionClaim",
+			"ica.proto.nocindex.PendingSessionClaim",
+			"",
+			""
+		],
+		"9": [
+			"pendingDailyRankingReward",
+			"ica.proto.nocindex.PendingDailyRankingReward",
+			"",
+			""
+		],
+		"10": [
+			"rewardPreview",
+			"ica.proto.nocindex.RewardPreview",
+			"",
+			""
+		],
+		"12": [
+			"config",
+			"ica.proto.nocindex.FeatureConfig",
+			"",
+			""
+		],
+		"13": [
+			"rewardConversionRates",
+			"ica.proto.nocindex.RewardConversionRate",
+			"repeated",
+			""
+		],
+		"14": [
+			"milestoneProgress",
+			"ica.proto.nocindex.MilestoneProgress",
+			"",
+			""
+		],
+		"15": [
+			"tutorialProgress",
+			"ica.proto.nocindex.TutorialProgress",
+			"",
+			""
+		],
+		"16": [
+			"paymentPackages",
+			"ica.proto.nocindex.NocIndexPaymentPackage",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.nocindex.NocIndexPaymentPackage": {
+		"1": [
+			"skuId",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"candleAmount",
+			"int64",
+			"",
+			""
+		],
+		"3": [
+			"goldAmount",
+			"int64",
+			"",
+			""
+		],
+		"4": [
+			"gemAmount",
+			"int64",
+			"",
+			""
+		],
+		"5": [
+			"priceVnd",
+			"int64",
+			"",
+			""
+		],
+		"6": [
+			"price",
+			"double",
+			"",
+			""
+		]
+	},
+	"ica.proto.nocindex.RequestEnterSession": {
+		"3": [
+			"selectedRewardItemId",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.nocindex.ResponseEnterSession": {
+		"1": [
+			"result",
+			"int32",
+			"",
+			""
+		],
+		"4": [
+			"clock",
+			"ica.proto.nocindex.SessionClock",
+			"",
+			""
+		],
+		"5": [
+			"account",
+			"ica.proto.nocindex.AccountState",
+			"",
+			""
+		],
+		"6": [
+			"commodities",
+			"ica.proto.nocindex.CommodityState",
+			"repeated",
+			""
+		],
+		"7": [
+			"rewardPreview",
+			"ica.proto.nocindex.RewardPreview",
+			"",
+			""
+		],
+		"8": [
+			"pendingSessionClaim",
+			"ica.proto.nocindex.PendingSessionClaim",
+			"",
+			""
+		],
+		"10": [
+			"milestoneProgress",
+			"ica.proto.nocindex.MilestoneProgress",
+			"",
+			""
+		]
+	},
+	"ica.proto.nocindex.RequestSelectRewardType": {
+		"3": [
+			"rewardItemId",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.nocindex.ResponseSelectRewardType": {
+		"1": [
+			"result",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"account",
+			"ica.proto.nocindex.AccountState",
+			"",
+			""
+		],
+		"4": [
+			"rewardPreview",
+			"ica.proto.nocindex.RewardPreview",
+			"",
+			""
+		]
+	},
+	"ica.proto.nocindex.RequestSelectPaymentReward": {
+		"1": [
+			"rewardItemId",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.nocindex.ResponseSelectPaymentReward": {
+		"1": [
+			"result",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"account",
+			"ica.proto.nocindex.AccountState",
+			"",
+			""
+		]
+	},
+	"ica.proto.nocindex.RequestPriceSnapshot": {
+		"1": [
+			"sessionId",
+			"uint64",
+			"",
+			""
+		],
+		"2": [
+			"lastClientTickIndex",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.nocindex.ResponsePriceTick": {
+		"1": [
+			"result",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"clock",
+			"ica.proto.nocindex.SessionClock",
+			"",
+			""
+		],
+		"6": [
+			"news",
+			"ica.proto.nocindex.NewsItem",
+			"repeated",
+			""
+		],
+		"7": [
+			"rewardPreview",
+			"ica.proto.nocindex.RewardPreview",
+			"",
+			""
+		],
+		"8": [
+			"commodityPrices",
+			"ica.proto.nocindex.CommodityPrice",
+			"repeated",
+			""
+		],
+		"9": [
+			"account",
+			"ica.proto.nocindex.AccountState",
+			"",
+			""
+		]
+	},
+	"ica.proto.nocindex.RequestTrade": {
+		"2": [
+			"sessionId",
+			"uint64",
+			"",
+			""
+		],
+		"3": [
+			"commodity",
+			"int32",
+			"",
+			""
+		],
+		"4": [
+			"side",
+			"int32",
+			"",
+			""
+		],
+		"5": [
+			"quantity",
+			"int64",
+			"",
+			""
+		]
+	},
+	"ica.proto.nocindex.ResponseTrade": {
+		"1": [
+			"result",
+			"int32",
+			"",
+			""
+		],
+		"7": [
+			"account",
+			"ica.proto.nocindex.AccountState",
+			"",
+			""
+		],
+		"8": [
+			"position",
+			"ica.proto.nocindex.CommodityPosition",
+			"",
+			""
+		],
+		"9": [
+			"deltaSessionCandle",
+			"int64",
+			"",
+			""
+		],
+		"12": [
+			"rewardPreview",
+			"ica.proto.nocindex.RewardPreview",
+			"",
+			""
+		],
+		"13": [
+			"milestoneProgress",
+			"ica.proto.nocindex.MilestoneProgress",
+			"",
+			""
+		]
+	},
+	"ica.proto.nocindex.ResponseSessionSettled": {
+		"3": [
+			"pendingSessionClaim",
+			"ica.proto.nocindex.PendingSessionClaim",
+			"",
+			""
+		],
+		"4": [
+			"account",
+			"ica.proto.nocindex.AccountState",
+			"",
+			""
+		]
+	},
+	"ica.proto.nocindex.RequestClaimSessionReward": {
+		"1": [
+			"sessionId",
+			"uint64",
+			"",
+			""
+		]
+	},
+	"ica.proto.nocindex.ResponseClaimSessionReward": {
+		"1": [
+			"result",
+			"int32",
+			"",
+			""
+		],
+		"5": [
+			"rewards",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		],
+		"6": [
+			"account",
+			"ica.proto.nocindex.AccountState",
+			"",
+			""
+		],
+		"7": [
+			"clock",
+			"ica.proto.nocindex.SessionClock",
+			"",
+			""
+		],
+		"8": [
+			"settlementRp",
+			"int64",
+			"",
+			""
+		]
+	},
+	"ica.proto.nocindex.ResponseRankingInfo": {
+		"1": [
+			"result",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"ranking",
+			"ica.proto.nocindex.RankingSnapshot",
+			"",
+			""
+		],
+		"4": [
+			"pendingDailyRankingReward",
+			"ica.proto.nocindex.PendingDailyRankingReward",
+			"",
+			""
+		]
+	},
+	"ica.proto.nocindex.RequestClaimDailyRankingReward": {
+		"2": [
+			"rewardId",
+			"uint64",
+			"",
+			""
+		]
+	},
+	"ica.proto.nocindex.ResponseClaimDailyRankingReward": {
+		"1": [
+			"result",
+			"int32",
+			"",
+			""
+		],
+		"5": [
+			"rewards",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		],
+		"6": [
+			"account",
+			"ica.proto.nocindex.AccountState",
+			"",
+			""
+		]
+	},
+	"ica.proto.nocindex.ResponseClaimDailyFreeCandle": {
+		"1": [
+			"result",
+			"int32",
+			"",
+			""
+		],
+		"4": [
+			"freeSessionCandleGranted",
+			"int64",
+			"",
+			""
+		],
+		"5": [
+			"account",
+			"ica.proto.nocindex.AccountState",
+			"",
+			""
+		],
+		"6": [
+			"rewardPreview",
+			"ica.proto.nocindex.RewardPreview",
+			"",
+			""
+		],
+		"7": [
+			"milestoneProgress",
+			"ica.proto.nocindex.MilestoneProgress",
+			"",
+			""
+		],
+		"8": [
+			"nextTime",
+			"int64",
+			"",
+			""
+		]
+	},
+	"ica.proto.nocindex.RequestClaimMilestoneReward": {
+		"2": [
+			"milestoneId",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.nocindex.ResponseClaimMilestoneReward": {
+		"1": [
+			"result",
+			"int32",
+			"",
+			""
+		],
+		"5": [
+			"rewards",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		],
+		"6": [
+			"account",
+			"ica.proto.nocindex.AccountState",
+			"",
+			""
+		],
+		"7": [
+			"milestoneProgress",
+			"ica.proto.nocindex.MilestoneProgress",
+			"",
+			""
+		]
+	},
+	"ica.proto.nocindex.ResponseStartTutorial": {
+		"1": [
+			"result",
+			"int32",
+			"",
+			""
+		],
+		"4": [
+			"tutorialProgress",
+			"ica.proto.nocindex.TutorialProgress",
+			"",
+			""
+		],
+		"5": [
+			"account",
+			"ica.proto.nocindex.AccountState",
+			"",
+			""
+		],
+		"7": [
+			"addedCandle",
+			"int64",
+			"",
+			""
+		]
+	},
+	"ica.proto.nocindex.ResponseSkipTutorial": {
+		"1": [
+			"result",
+			"int32",
+			"",
+			""
+		],
+		"4": [
+			"tutorialProgress",
+			"ica.proto.nocindex.TutorialProgress",
+			"",
+			""
+		],
+		"5": [
+			"account",
+			"ica.proto.nocindex.AccountState",
+			"",
+			""
+		]
+	},
+	"ica.proto.nocindex.RequestUpdateTutorialStep": {
+		"2": [
+			"currentStep",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.nocindex.ResponseUpdateTutorialStep": {
+		"1": [
+			"result",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"serverTimeUnixMs",
+			"int64",
+			"",
+			""
+		],
+		"4": [
+			"tutorialProgress",
+			"ica.proto.nocindex.TutorialProgress",
+			"",
+			""
+		],
+		"5": [
+			"account",
+			"ica.proto.nocindex.AccountState",
+			"",
+			""
+		]
+	},
+	"ica.proto.nocindex.RequestClaimTutorialReward": {
+		"2": [
+			"rewardItemId",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.nocindex.ResponseClaimTutorialReward": {
+		"1": [
+			"result",
+			"int32",
+			"",
+			""
+		],
+		"4": [
+			"rewards",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		],
+		"5": [
+			"account",
+			"ica.proto.nocindex.AccountState",
+			"",
+			""
+		],
+		"6": [
+			"tutorialProgress",
+			"ica.proto.nocindex.TutorialProgress",
+			"",
+			""
+		],
+		"7": [
+			"rewardPreview",
+			"ica.proto.nocindex.RewardPreview",
+			"",
+			""
+		]
+	},
+	"ica.proto.nocindex.ResponseCandleBalanceChanged": {
+		"3": [
+			"addedCandle",
+			"int64",
+			"",
+			""
+		],
+		"5": [
+			"account",
+			"ica.proto.nocindex.AccountState",
+			"",
+			""
+		],
+		"6": [
+			"rewardPreview",
+			"ica.proto.nocindex.RewardPreview",
+			"",
+			""
+		],
+		"7": [
+			"milestoneProgress",
+			"ica.proto.nocindex.MilestoneProgress",
+			"",
+			""
+		]
+	},
+	"ica.proto.nocindex.ResponseError": {
+		"1": [
+			"result",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"messageKey",
+			"string",
+			"",
+			""
+		]
+	},
+	"ica.proto.nocindex.SessionClock": {
+		"1": [
+			"sessionId",
+			"uint64",
+			"",
+			""
+		],
+		"2": [
+			"sessionNo",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"sessionsPerDay",
+			"int32",
+			"",
+			""
+		],
+		"4": [
+			"startUnixMs",
+			"int64",
+			"",
+			""
+		],
+		"5": [
+			"endUnixMs",
+			"int64",
+			"",
+			""
+		],
+		"6": [
+			"nextTickUnixMs",
+			"int64",
+			"",
+			""
+		],
+		"7": [
+			"tickIndex",
+			"int32",
+			"",
+			""
+		],
+		"8": [
+			"enterClosed",
+			"bool",
+			"",
+			""
+		],
+		"9": [
+			"dailyRankingResetUnixMs",
+			"int64",
+			"",
+			""
+		]
+	},
+	"ica.proto.nocindex.AccountState": {
+		"3": [
+			"totalAssetCandle",
+			"int64",
+			"",
+			""
+		],
+		"5": [
+			"inSession",
+			"bool",
+			"",
+			""
+		],
+		"6": [
+			"rpToday",
+			"int64",
+			"",
+			""
+		],
+		"7": [
+			"ranking",
+			"ica.proto.nocindex.RankingSummary",
+			"",
+			""
+		],
+		"8": [
+			"freeSessionCandleAvailable",
+			"bool",
+			"",
+			""
+		],
+		"9": [
+			"selectedRewardItemId",
+			"int32",
+			"",
+			""
+		],
+		"10": [
+			"candleBalance",
+			"int64",
+			"",
+			""
+		],
+		"11": [
+			"freeSessionCandleNextTime",
+			"int64",
+			"",
+			""
+		],
+		"12": [
+			"selectedPaymentRewardItemId",
+			"int32",
+			"",
+			""
+		],
+		"13": [
+			"freeSessionCandleAmount",
+			"int64",
+			"",
+			""
+		]
+	},
+	"ica.proto.nocindex.CommodityState": {
+		"1": [
+			"commodity",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"previousPriceX10000",
+			"int64",
+			"",
+			""
+		],
+		"4": [
+			"currentPriceX10000",
+			"int64",
+			"",
+			""
+		],
+		"5": [
+			"position",
+			"ica.proto.nocindex.CommodityPosition",
+			"",
+			""
+		],
+		"6": [
+			"recentPrices",
+			"ica.proto.nocindex.PricePoint",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.nocindex.CommodityPosition": {
+		"1": [
+			"commodity",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"quantity",
+			"int64",
+			"",
+			""
+		],
+		"3": [
+			"averageCostX10000",
+			"int64",
+			"",
+			""
+		]
+	},
+	"ica.proto.nocindex.PricePoint": {
+		"2": [
+			"tickIndex",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"priceX10000",
+			"int64",
+			"",
+			""
+		]
+	},
+	"ica.proto.nocindex.CommodityPrice": {
+		"1": [
+			"commodity",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"priceX10000",
+			"int64",
+			"",
+			""
+		]
+	},
+	"ica.proto.nocindex.NewsItem": {
+		"2": [
+			"kind",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"publishUnixMs",
+			"int64",
+			"",
+			""
+		],
+		"4": [
+			"textKey",
+			"string",
+			"",
+			""
+		],
+		"5": [
+			"fallbackText",
+			"string",
+			"",
+			""
+		]
+	},
+	"ica.proto.nocindex.RewardPreview": {
+		"2": [
+			"totalAssetCandle",
+			"int64",
+			"",
+			""
+		]
+	},
+	"ica.proto.nocindex.RewardConversionRate": {
+		"1": [
+			"itemId",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"exchangeRateX10000",
+			"int64",
+			"",
+			""
+		]
+	},
+	"ica.proto.nocindex.PendingSessionClaim": {
+		"1": [
+			"sessionId",
+			"uint64",
+			"",
+			""
+		],
+		"4": [
+			"finalSessionCandle",
+			"int64",
+			"",
+			""
+		],
+		"6": [
+			"rewards",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		],
+		"8": [
+			"openingCandleCapital",
+			"int64",
+			"",
+			""
+		],
+		"9": [
+			"finalAssetCandle",
+			"int64",
+			"",
+			""
+		],
+		"10": [
+			"settlementPnlCandle",
+			"int64",
+			"",
+			""
+		],
+		"11": [
+			"settlementPnlRateBps",
+			"int64",
+			"",
+			""
+		]
+	},
+	"ica.proto.nocindex.RankingSummary": {
+		"3": [
+			"rank",
+			"int32",
+			"",
+			""
+		],
+		"4": [
+			"score",
+			"int64",
+			"",
+			""
+		]
+	},
+	"ica.proto.nocindex.RankingSnapshot": {
+		"1": [
+			"self",
+			"ica.proto.nocindex.RankingSummary",
+			"",
+			""
+		],
+		"2": [
+			"users",
+			"ica.proto.nocindex.RankingUser",
+			"repeated",
+			""
+		],
+		"3": [
+			"rewardRules",
+			"ica.proto.common.RankingReward",
+			"repeated",
+			""
+		],
+		"4": [
+			"resetUnixMs",
+			"int64",
+			"",
+			""
+		]
+	},
+	"ica.proto.nocindex.RankingUser": {
+		"1": [
+			"userId",
+			"int64",
+			"",
+			""
+		],
+		"2": [
+			"userName",
+			"string",
+			"",
+			""
+		],
+		"3": [
+			"score",
+			"int64",
+			"",
+			""
+		],
+		"4": [
+			"rank",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.nocindex.PendingDailyRankingReward": {
+		"1": [
+			"rewardId",
+			"uint64",
+			"",
+			""
+		],
+		"3": [
+			"rank",
+			"int32",
+			"",
+			""
+		],
+		"4": [
+			"score",
+			"int64",
+			"",
+			""
+		],
+		"5": [
+			"rewards",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		],
+		"6": [
+			"ranking",
+			"ica.proto.nocindex.RankingSnapshot",
+			"",
+			""
+		]
+	},
+	"ica.proto.nocindex.MilestoneProgress": {
+		"1": [
+			"currentMrp",
+			"int64",
+			"",
+			""
+		],
+		"2": [
+			"capMrp",
+			"int64",
+			"",
+			""
+		],
+		"4": [
+			"milestones",
+			"ica.proto.nocindex.MilestoneReward",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.nocindex.MilestoneReward": {
+		"1": [
+			"milestoneId",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"requiredMrp",
+			"int64",
+			"",
+			""
+		],
+		"3": [
+			"rewards",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		],
+		"6": [
+			"claimable",
+			"bool",
+			"",
+			""
+		]
+	},
+	"ica.proto.nocindex.TutorialProgress": {
+		"1": [
+			"seen",
+			"bool",
+			"",
+			""
+		],
+		"2": [
+			"started",
+			"bool",
+			"",
+			""
+		],
+		"3": [
+			"candleGranted",
+			"bool",
+			"",
+			""
+		],
+		"4": [
+			"rewardClaimed",
+			"bool",
+			"",
+			""
+		],
+		"5": [
+			"startCandle",
+			"int64",
+			"",
+			""
+		],
+		"6": [
+			"finalCandle",
+			"int64",
+			"",
+			""
+		],
+		"10": [
+			"currentStep",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.nocindex.FeatureConfig": {
+		"1": [
+			"tickSeconds",
+			"int32",
+			"",
+			""
+		],
+		"8": [
+			"rankingRewardMinUsers",
+			"int32",
+			"",
+			""
+		],
+		"9": [
+			"topupMrpPerThousandVnd",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.payment.RequestPaymentDirectWebPay": {
+		"1": [
+			"shopType",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"channel",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"packageID",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.payment.ResponsePaymentDirectWebPay": {
+		"1": [
+			"url",
+			"string",
+			"",
+			""
+		]
+	},
+	"ica.proto.payment.RequestIAPShopTypeCache": {
+		"1": [
+			"iapPackage",
+			"string",
+			"",
+			""
+		],
+		"2": [
+			"shopType",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.payment.RequestPersonalizedOfferList": {
+		"1": [
+			"placement",
+			"string",
+			"",
+			""
+		],
+		"2": [
+			"context",
+			"string",
+			"",
+			""
+		]
+	},
+	"ica.proto.payment.PersonalizedOffer": {
+		"1": [
+			"offerID",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"kind",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"placement",
+			"string",
+			"",
+			""
+		],
+		"4": [
+			"expiresAtMillis",
+			"int64",
+			"",
+			""
+		],
+		"5": [
+			"shopType",
+			"int32",
+			"",
+			""
+		],
+		"6": [
+			"rewards",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		],
+		"10": [
+			"paymentRewardItemIds",
+			"int32",
+			"repeated",
+			""
+		],
+		"11": [
+			"selectedPaymentRewardItemId",
+			"int32",
+			"",
+			""
+		],
+		"12": [
+			"bonusPercent",
+			"int32",
+			"",
+			""
+		],
+		"14": [
+			"priceVnd",
+			"int64",
+			"",
+			""
+		],
+		"15": [
+			"price",
+			"double",
+			"",
+			""
+		],
+		"16": [
+			"title",
+			"string",
+			"",
+			""
+		],
+		"18": [
+			"giftTiers",
+			"ica.proto.payment.GiftTier",
+			"repeated",
+			""
+		],
+		"20": [
+			"promoRemainingToday",
+			"int32",
+			"",
+			""
+		],
+		"21": [
+			"promoMaxPerDay",
+			"int32",
+			"",
+			""
+		],
+		"22": [
+			"variant",
+			"string",
+			"",
+			""
+		]
+	},
+	"ica.proto.payment.GiftTier": {
+		"1": [
+			"priceVnd",
+			"int64",
+			"",
+			""
+		],
+		"2": [
+			"gifts",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.payment.ResponsePersonalizedOfferList": {
+		"3": [
+			"offers",
+			"ica.proto.payment.PersonalizedOffer",
+			"repeated",
+			""
+		],
+		"4": [
+			"placement",
+			"string",
+			"",
+			""
+		]
+	},
+	"ica.proto.payment.RequestPersonalizedOfferClaim": {
+		"1": [
+			"offerID",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.payment.ResponsePersonalizedOfferClaim": {
+		"1": [
+			"offerID",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"resultCode",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"rejectionReason",
+			"string",
+			"",
+			""
+		]
+	},
+	"ica.proto.payment.RequestPersonalizedOfferSelectPaymentReward": {
+		"1": [
+			"offerID",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"paymentRewardItemId",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.payment.ResponsePersonalizedOfferSelectPaymentReward": {
+		"1": [
+			"offerID",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"paymentRewardItemId",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"resultCode",
+			"int32",
+			"",
+			""
+		],
+		"4": [
+			"rejectionReason",
+			"string",
+			"",
+			""
+		]
+	},
+	"ica.proto.pinball.PinballItem": {
+		"1": [
+			"index",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"itemID",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"amount",
+			"int64",
+			"",
+			""
+		]
+	},
+	"ica.proto.pinball.PinballMilestone": {
+		"1": [
+			"ID",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"milestone",
+			"int64",
+			"",
+			""
+		],
+		"3": [
+			"gifts",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.pinball.RequestPinballEnter": {},
+	"ica.proto.pinball.ResponsePinballEnter": {
+		"1": [
+			"result",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"ticket",
+			"int64",
+			"",
+			""
+		],
+		"3": [
+			"gold",
+			"int64",
+			"",
+			""
+		],
+		"4": [
+			"ticketPerRound",
+			"int32",
+			"",
+			""
+		],
+		"5": [
+			"items",
+			"ica.proto.pinball.PinballItem",
+			"repeated",
+			""
+		],
+		"6": [
+			"multiples",
+			"int32",
+			"repeated",
+			""
+		],
+		"7": [
+			"milestones",
+			"ica.proto.pinball.PinballMilestone",
+			"repeated",
+			""
+		],
+		"8": [
+			"milestoneResetTime",
+			"int64",
+			"",
+			""
+		],
+		"9": [
+			"milestone",
+			"int64",
+			"",
+			""
+		]
+	},
+	"ica.proto.pinball.RequestPinballSpin": {
+		"1": [
+			"multi",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.pinball.ResponsePinballSpin": {
+		"1": [
+			"result",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"ticket",
+			"int64",
+			"",
+			""
+		],
+		"3": [
+			"gold",
+			"int64",
+			"",
+			""
+		],
+		"4": [
+			"itemIndex",
+			"int32",
+			"",
+			""
+		],
+		"5": [
+			"milestone",
+			"int64",
+			"",
+			""
+		],
+		"6": [
+			"milestoneRewards",
+			"int32",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.pinball.RequestPinballLeave": {},
+	"ica.proto.pinball.ResponsePinballLeave": {
+		"1": [
+			"ticket",
+			"int64",
+			"",
+			""
+		],
+		"2": [
+			"gold",
+			"int64",
+			"",
+			""
+		]
+	},
+	"ica.proto.popup.RequestPopupBankruptIDs": {},
+	"ica.proto.popup.ResponsePopupBankruptIDs": {
+		"1": [
+			"ids",
+			"int32",
+			"repeated",
+			""
+		],
+		"2": [
+			"unitShowCnt",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"popupBankruptTestType",
+			"string",
+			"",
+			""
+		]
+	},
+	"ica.proto.popup.RequestAutoPopupInfo": {},
+	"ica.proto.popup.ResponseAutoPopupInfo": {
+		"1": [
+			"lobbyIds",
+			"int32",
+			"repeated",
+			""
+		],
+		"2": [
+			"lobbyShowCnt",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"popupLobbyTestType",
+			"string",
+			"",
+			""
+		],
+		"4": [
+			"offer1stShownChannels",
+			"int32",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.profile.RequestProfileInfo": {
+		"1": [
+			"userId",
+			"int64",
+			"",
+			""
+		],
+		"2": [
+			"isPermanentSkin",
+			"bool",
+			"",
+			""
+		]
+	},
+	"ica.proto.profile.ResponseProfileInfo": {
+		"1": [
+			"userId",
+			"int64",
+			"",
+			""
+		],
+		"2": [
+			"userName",
+			"string",
+			"",
+			""
+		],
+		"3": [
+			"userLevel",
+			"int32",
+			"",
+			""
+		],
+		"4": [
+			"recordTitleId",
+			"int32",
+			"",
+			""
+		],
+		"5": [
+			"recordBuffExp",
+			"int32",
+			"",
+			""
+		],
+		"6": [
+			"vipMask",
+			"int32",
+			"",
+			""
+		],
+		"7": [
+			"rebornLevel",
+			"int32",
+			"",
+			""
+		],
+		"8": [
+			"rankingMedal",
+			"int32",
+			"map",
+			"int32"
+		],
+		"9": [
+			"equipments",
+			"int32",
+			"repeated",
+			""
+		],
+		"10": [
+			"recordLevel",
+			"int32",
+			"",
+			""
+		],
+		"11": [
+			"streakLevel",
+			"int32",
+			"",
+			""
+		],
+		"12": [
+			"permanentSkins",
+			"int32",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.profile.PersonalRecordBuff": {
+		"1": [
+			"skill",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"value",
+			"double",
+			"",
+			""
+		]
+	},
+	"ica.proto.profile.PersonalRecordSubRecord": {
+		"1": [
+			"id",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"amount",
+			"int64",
+			"",
+			""
+		],
+		"3": [
+			"nextRequire",
+			"int64",
+			"",
+			""
+		]
+	},
+	"ica.proto.profile.PersonalRecordInfo": {
+		"1": [
+			"id",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"level",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"requireCount",
+			"int32",
+			"",
+			""
+		],
+		"4": [
+			"amount",
+			"int64",
+			"",
+			""
+		],
+		"5": [
+			"nextRequire",
+			"int64",
+			"",
+			""
+		],
+		"6": [
+			"buffs",
+			"ica.proto.profile.PersonalRecordBuff",
+			"repeated",
+			""
+		],
+		"7": [
+			"subRecords",
+			"ica.proto.profile.PersonalRecordSubRecord",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.profile.PersonalRecordYearInfo": {
+		"1": [
+			"year",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"records",
+			"ica.proto.profile.PersonalRecordInfo",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.profile.ResponsePersonalRecordInfo": {
+		"1": [
+			"selectTitleId",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"records",
+			"ica.proto.profile.PersonalRecordInfo",
+			"repeated",
+			""
+		],
+		"3": [
+			"currentYear",
+			"int32",
+			"",
+			""
+		],
+		"4": [
+			"yearlyRecords",
+			"ica.proto.profile.PersonalRecordYearInfo",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.profile.Pinball": {
+		"1": [
+			"minGold",
+			"int64",
+			"",
+			""
+		],
+		"2": [
+			"minTicket",
+			"int64",
+			"",
+			""
+		],
+		"3": [
+			"ticketPerRound",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.profile.RequestConstants": {},
+	"ica.proto.profile.ResponseConstants": {
+		"1": [
+			"pinball",
+			"ica.proto.profile.Pinball",
+			"",
+			""
+		],
+		"2": [
+			"directWebPay",
+			"bool",
+			"",
+			""
+		],
+		"3": [
+			"serverBuildVersion",
+			"string",
+			"",
+			""
+		]
+	},
+	"ica.proto.prophecy.Milestone": {
+		"1": [
+			"id",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"itemId",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"amount",
+			"int64",
+			"",
+			""
+		],
+		"4": [
+			"accumulateReq",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.prophecy.RollPack": {
+		"1": [
+			"price",
+			"double",
+			"",
+			""
+		],
+		"2": [
+			"paidCount",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"pointPerRoll",
+			"int32",
+			"",
+			""
+		],
+		"4": [
+			"bonusFactor",
+			"int32",
+			"",
+			""
+		],
+		"5": [
+			"gemPrice",
+			"int32",
+			"",
+			""
+		],
+		"6": [
+			"bonusFactor2",
+			"double",
+			"",
+			""
+		],
+		"7": [
+			"minBuffType",
+			"int32",
+			"",
+			""
+		],
+		"8": [
+			"maxBuffType",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.prophecy.Reward": {
+		"1": [
+			"itemId",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"minAmount",
+			"int64",
+			"",
+			""
+		],
+		"3": [
+			"maxAmount",
+			"int64",
+			"",
+			""
+		],
+		"4": [
+			"minAmountFactor",
+			"double",
+			"",
+			""
+		],
+		"5": [
+			"maxAmountFactor",
+			"double",
+			"",
+			""
+		]
+	},
+	"ica.proto.prophecy.ResponseProphecyInfo": {
+		"1": [
+			"limitPerDay",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"todayCount",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"gemRollCount",
+			"int32",
+			"",
+			""
+		],
+		"4": [
+			"defaultRollId",
+			"int32",
+			"",
+			""
+		],
+		"5": [
+			"currentAccumulate",
+			"int32",
+			"",
+			""
+		],
+		"6": [
+			"milestones",
+			"ica.proto.prophecy.Milestone",
+			"repeated",
+			""
+		],
+		"7": [
+			"buffs",
+			"ica.proto.common.Buff",
+			"repeated",
+			""
+		],
+		"8": [
+			"canRoll",
+			"bool",
+			"",
+			""
+		],
+		"9": [
+			"timeEnd",
+			"int32",
+			"",
+			""
+		],
+		"10": [
+			"rollPacks",
+			"ica.proto.prophecy.RollPack",
+			"map",
+			"int32"
+		],
+		"11": [
+			"theme",
+			"int32",
+			"",
+			""
+		],
+		"12": [
+			"rewards",
+			"ica.proto.prophecy.Reward",
+			"repeated",
+			""
+		],
+		"13": [
+			"currencyId",
+			"int32",
+			"",
+			""
+		],
+		"14": [
+			"mapCurrencyRate",
+			"int32",
+			"map",
+			"int32"
+		],
+		"15": [
+			"unitPriceOfCurrency",
+			"double",
+			"",
+			""
+		],
+		"16": [
+			"variant",
+			"int32",
+			"",
+			""
+		],
+		"17": [
+			"currentBuffSelected",
+			"int32",
+			"",
+			""
+		],
+		"18": [
+			"nextCycleReadyAt",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.prophecy.RequestProphecyRoll": {
+		"1": [
+			"rollId",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.prophecy.RequestChangeCurrency": {
+		"1": [
+			"currencyId",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.prophecy.ResponseProphecyRoll": {
+		"1": [
+			"milestoneRewards",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		],
+		"2": [
+			"itemRewards",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		],
+		"3": [
+			"currentAccumulate",
+			"int32",
+			"",
+			""
+		],
+		"4": [
+			"rollType",
+			"int32",
+			"",
+			""
+		],
+		"5": [
+			"canRoll",
+			"bool",
+			"",
+			""
+		],
+		"6": [
+			"rollId",
+			"int32",
+			"",
+			""
+		],
+		"7": [
+			"result",
+			"int32",
+			"",
+			""
+		],
+		"8": [
+			"gemRollCount",
+			"int32",
+			"",
+			""
+		],
+		"9": [
+			"paid",
+			"int32",
+			"map",
+			"int32"
+		]
+	},
+	"ica.proto.prophecy.RequestProphecyPayGem": {},
+	"ica.proto.prophecy.ResponseProphecyPayGem": {
+		"1": [
+			"gemRollCount",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"paid",
+			"int32",
+			"map",
+			"int32"
+		]
+	},
+	"ica.proto.prophecy.RequestUseBuff": {
+		"1": [
+			"itemId",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.prophecy.ResponseUseBuff": {
+		"1": [
+			"buff",
+			"ica.proto.common.Buff",
+			"",
+			""
+		],
+		"2": [
+			"result",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.prophecy.ConvertInfo": {
+		"1": [
+			"fromItem",
+			"ica.proto.common.DataGift",
+			"",
+			""
+		],
+		"2": [
+			"toItem",
+			"ica.proto.common.DataGift",
+			"",
+			""
+		]
+	},
+	"ica.proto.prophecy.ResponseConvertBuff": {
+		"1": [
+			"convertInfos",
+			"ica.proto.prophecy.ConvertInfo",
+			"repeated",
+			""
+		],
+		"2": [
+			"type",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.prophecy.RequestConvertBuff": {
+		"1": [
+			"type",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.prophecy.RequestChangeBuff": {
+		"1": [
+			"buffId",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.prophecy.ResponseChangeBuff": {
+		"1": [
+			"curBuffId",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.ranking.CommonRankingInfo": {
+		"1": [
+			"expireTime",
+			"int64",
+			"",
+			""
+		],
+		"2": [
+			"hasReward",
+			"bool",
+			"",
+			""
+		],
+		"3": [
+			"hasCurrentTable",
+			"bool",
+			"",
+			""
+		],
+		"4": [
+			"minUser",
+			"int32",
+			"",
+			""
+		],
+		"5": [
+			"users",
+			"ica.proto.common.RankingUser",
+			"repeated",
+			""
+		],
+		"6": [
+			"rewards",
+			"ica.proto.common.RankingReward",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.ranking.RoyalRankingInfo": {
+		"1": [
+			"commonInfo",
+			"ica.proto.ranking.CommonRankingInfo",
+			"",
+			""
+		]
+	},
+	"ica.proto.ranking.RequestRankingDetailInfo": {
+		"1": [
+			"type",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.ranking.ResponseRankingInfo": {
+		"1": [
+			"priorityType",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"types",
+			"int32",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.ranking.ResponseRankingDetailInfo": {
+		"1": [
+			"type",
+			"int32",
+			"",
+			""
+		],
+		"10": [
+			"royal",
+			"ica.proto.ranking.RoyalRankingInfo",
+			"",
+			""
+		]
+	},
+	"ica.proto.streak.StreakMilestoneInfo": {
+		"1": [
+			"day",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"rewards",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.streak.StreakQuestInfo": {
+		"1": [
+			"questType",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"current",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"required",
+			"int32",
+			"",
+			""
+		],
+		"4": [
+			"isClaimed",
+			"bool",
+			"",
+			""
+		],
+		"5": [
+			"reward",
+			"ica.proto.common.DataGift",
+			"",
+			""
+		],
+		"9": [
+			"weekDays",
+			"ica.proto.streak.StreakWeekdayInfo",
+			"repeated",
+			""
+		],
+		"10": [
+			"currentWeekDay",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.streak.StreakRestoreInfo": {
+		"1": [
+			"requiredDiamond",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"expiredSeconds",
+			"int64",
+			"",
+			""
+		],
+		"3": [
+			"checkpointStreak",
+			"int32",
+			"",
+			""
+		],
+		"4": [
+			"missedDays",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.streak.StreakWeekdayInfo": {
+		"1": [
+			"reward",
+			"ica.proto.common.DataGift",
+			"",
+			""
+		],
+		"2": [
+			"status",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.streak.ResponseStreakInfo": {
+		"2": [
+			"currentStreak",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"milestones",
+			"ica.proto.streak.StreakMilestoneInfo",
+			"repeated",
+			""
+		],
+		"4": [
+			"claimedDay",
+			"int32",
+			"",
+			""
+		],
+		"5": [
+			"dailyQuest",
+			"ica.proto.streak.StreakQuestInfo",
+			"",
+			""
+		],
+		"6": [
+			"restoreInfo",
+			"ica.proto.streak.StreakRestoreInfo",
+			"",
+			""
+		],
+		"7": [
+			"useDiamondCnt",
+			"int32",
+			"",
+			""
+		],
+		"8": [
+			"topPercent",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.streak.ResponseStreakClaimQuest": {
+		"1": [
+			"resultCode",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"reward",
+			"ica.proto.common.DataGift",
+			"",
+			""
+		]
+	},
+	"ica.proto.streak.ResponseStreakClaimMilestone": {
+		"1": [
+			"resultCode",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"rewards",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		],
+		"3": [
+			"claimedDay",
+			"int32",
+			"",
+			""
+		],
+		"4": [
+			"topPercent",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.streak.ResponseStreakQuestUpdate": {
+		"1": [
+			"progress",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"currentStreak",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"topPercent",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.streak.RequestRestoreStreak": {
+		"1": [
+			"isRestore",
+			"bool",
+			"",
+			""
+		]
+	},
+	"ica.proto.streak.ResponseRestoreStreak": {
+		"1": [
+			"isRestore",
+			"bool",
+			"",
+			""
+		],
+		"2": [
+			"currentStreak",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"restoreInfo",
+			"ica.proto.streak.StreakRestoreInfo",
+			"",
+			""
+		],
+		"4": [
+			"ticket",
+			"int64",
+			"",
+			""
+		]
+	},
+	"ica.proto.streak.ResponseRestoreInfo": {
+		"1": [
+			"restoreInfo",
+			"ica.proto.streak.StreakRestoreInfo",
+			"",
+			""
+		]
+	},
+	"ica.proto.survey.SurveyInfo": {
+		"1": [
+			"id",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"expireTime",
+			"int64",
+			"",
+			""
+		],
+		"3": [
+			"rewards",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.survey.SurveyAnswer": {
+		"1": [
+			"questionId",
+			"string",
+			"",
+			""
+		],
+		"2": [
+			"answers",
+			"int32",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.survey.SurveyOptionalAnswer": {
+		"1": [
+			"questionId",
+			"string",
+			"",
+			""
+		],
+		"2": [
+			"answer",
+			"string",
+			"",
+			""
+		]
+	},
+	"ica.proto.survey.RequestSurveyOptionalAnswer": {
+		"1": [
+			"surveyID",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"answers",
+			"ica.proto.survey.SurveyOptionalAnswer",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.survey.RequestSurveyAnswer": {
+		"1": [
+			"surveyID",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"answers",
+			"ica.proto.survey.SurveyAnswer",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.survey.ResponseSurveysInfo": {
+		"1": [
+			"surveys",
+			"ica.proto.survey.SurveyInfo",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.survey.ResponseSurveyClaimGift": {
+		"1": [
+			"surveyID",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"gifts",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.tutorial.TutorialQuest": {
+		"1": [
+			"action",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"target",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"require",
+			"int32",
+			"",
+			""
+		],
+		"4": [
+			"gift",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		],
+		"5": [
+			"progress",
+			"int32",
+			"",
+			""
+		],
+		"6": [
+			"claimed",
+			"bool",
+			"",
+			""
+		]
+	},
+	"ica.proto.tutorial.ResponseTutorialBotInfo": {
+		"1": [
+			"botNum",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"fishesCanNotCatch",
+			"int32",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.tutorial.TutorialStep": {
+		"1": [
+			"action",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"quest",
+			"ica.proto.tutorial.TutorialQuest",
+			"",
+			""
+		]
+	},
+	"ica.proto.tutorial.RequestTutorialAccept": {
+		"1": [
+			"acceptTutorial",
+			"bool",
+			"",
+			""
+		]
+	},
+	"ica.proto.tutorial.ResponseTutorialInfo": {
+		"1": [
+			"currentStepIndex",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"steps",
+			"ica.proto.tutorial.TutorialStep",
+			"repeated",
+			""
+		],
+		"3": [
+			"isTutorial",
+			"bool",
+			"",
+			""
+		],
+		"4": [
+			"isFinished",
+			"bool",
+			"",
+			""
+		],
+		"5": [
+			"timeToShowQuickFinish",
+			"int64",
+			"",
+			""
+		]
+	},
+	"ica.proto.tutorial.RequestTutorialStepFinish": {
+		"1": [
+			"stepIndex",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.tutorial.ResponseTutorialStepFinish": {
+		"1": [
+			"stepIndex",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"gift",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.tutorial.ResponseTutorialStepUpdate": {
+		"2": [
+			"step",
+			"ica.proto.tutorial.TutorialStep",
+			"",
+			""
+		]
+	},
+	"ica.proto.tutorial.ResponseTutorialFinish": {
+		"1": [
+			"gift",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.tutorial.RequestTutorialCountUpdate": {
+		"1": [
+			"popupShowGunCount",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.tutorial.ResponseTutorialCountUpdate": {
+		"1": [
+			"curPopupShowGunInfo",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"maxPopupShowGunInfo",
+			"int32",
+			"",
+			""
+		]
+	},
+	"ica.proto.vip.VipBenefit": {
+		"1": [
+			"benefitType",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"benefitValue",
+			"int64",
+			"",
+			""
+		]
+	},
+	"ica.proto.vip.VipGiftList": {
+		"1": [
+			"rewardType",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"gifts",
+			"ica.proto.common.DataGift",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.vip.VipInfo": {
+		"1": [
+			"group",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"price",
+			"double",
+			"",
+			""
+		],
+		"3": [
+			"bonus",
+			"int32",
+			"",
+			""
+		],
+		"4": [
+			"day",
+			"int32",
+			"",
+			""
+		],
+		"5": [
+			"expireTime",
+			"int64",
+			"",
+			""
+		],
+		"6": [
+			"benefits",
+			"ica.proto.vip.VipBenefit",
+			"repeated",
+			""
+		],
+		"7": [
+			"dailyGifts",
+			"ica.proto.vip.VipGiftList",
+			"repeated",
+			""
+		],
+		"8": [
+			"instantGifts",
+			"ica.proto.vip.VipGiftList",
+			"repeated",
+			""
+		]
+	},
+	"ica.proto.vip.RequestVipInfo": {},
+	"ica.proto.vip.ResponseVipInfo": {
+		"1": [
+			"recommend",
+			"int32",
+			"",
+			""
+		],
+		"2": [
+			"selectedGiftType",
+			"int32",
+			"",
+			""
+		],
+		"3": [
+			"canClaimDaily",
+			"bool",
+			"",
+			""
+		],
+		"4": [
+			"vipInfos",
+			"ica.proto.vip.VipInfo",
+			"repeated",
+			""
+		],
+		"5": [
+			"canExtend",
+			"bool",
+			"",
+			""
+		],
+		"6": [
+			"useVipCoupon",
+			"bool",
+			"",
+			""
+		],
+		"7": [
+			"couponInstantBonusChannels",
+			"int32",
+			"repeated",
+			""
+		]
+	}
+}

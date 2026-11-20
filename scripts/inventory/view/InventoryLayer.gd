@@ -49,6 +49,20 @@ static func getFindMoreFunc(itemId: int) -> Callable:
 	return ItemsManager.getFindMoreFunc(ItemsManager.getInstance().getItemFromFeature(itemId), itemId)
 
 
+func _add_pearl_wardrobe_button() -> void:
+	var button := Button.new()
+	button.text = "Skin sự kiện"
+	button.add_theme_font_size_override("font_size", 18)
+	add_child(button)
+	button.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	button.offset_left = -164
+	button.offset_right = -14
+	button.offset_top = 88
+	button.offset_bottom = 130
+	button.pressed.connect(func():
+		load("res://scenes/event/skin_puzzle_demo/lobby_icon.gd").open_collection_shop(null, true))
+
+
 func _init() -> void:
 	super()
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -66,6 +80,8 @@ func _ready() -> void:
 		(lobby as LobbyLayer).refreshReddotInventory()
 	_addTabs()
 	_addTip()
+	if (PrototypeQA.enabled() or (OS.is_debug_build() and GC.SERVER_ID == GC.SERVER_SANDBOX)):
+		_add_pearl_wardrobe_button()
 	# LobbyModule.cmdReceiveInventory -> game.inventoryUI.reload(itemSet)
 	EventBus.addListenerToNode(self, CustomEvent.INVENTORY_UPDATED, func(_v): reload())
 	gui_input.connect(func(e: InputEvent):

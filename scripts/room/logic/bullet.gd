@@ -3,6 +3,9 @@
 class_name Bullet
 extends Node2D
 
+const Element := preload("res://scripts/room/logic/toothless_element.gd")
+var costume_element := ""
+
 const BULLET_VELOCITY := 1350.0  # PhysicConstant.BULLET_VELOCITY
 const BULLET_MAX_BOUNCING := 3  # PhysicConstant.BULLET_MAX_BOUNCING
 ## PhysicConstant.BULLET_PIRANHA_MAX_BOUNCING (CONSTANTS NUM_BOUNCING_PIRANHA, 0..3) / BULLET_ELECTRIC_EEL_MAX_BOUNCING
@@ -89,6 +92,7 @@ func prebuild(gun_id: int) -> void:
 ## bulletPool.put: resetPiranha / resetElectricEel / resetPegasus; in Godot also the speed up clone, the fox tails
 ## (and their looping actions), the power up glow, the trail, the owner, the target and the piranha report
 func onRetain() -> void:
+	set_costume_element("")
 	removeTrail()
 	typeTrail = -1
 	superModeId = 0
@@ -123,6 +127,23 @@ func onRetain() -> void:
 	isValid = false
 	modulate = Color.WHITE
 	rotation = 0
+
+
+func set_costume_element(skin: String) -> void:
+	costume_element = skin if Element.PALETTES.has(skin) else ""
+	if imageBullet:
+		Element.apply_visual(imageBullet, costume_element)
+	var clone := get_node_or_null("bulletClone")
+	if clone:
+		Element.apply_visual(clone, costume_element)
+	for trail in trailList:
+		if is_instance_valid(trail):
+			Element.apply_visual(trail, costume_element)
+
+
+func apply_costume_to_effect(effect: CanvasItem) -> void:
+	if not costume_element.is_empty():
+		Element.apply_visual(effect, costume_element)
 
 
 ## Bullet.getAnchorPointByBulletType: Cocos anchor (y from the bottom) -> offset of the centred sprite
@@ -450,6 +471,9 @@ func createTrail() -> void:
 		node.position = toView.call(Vector2(posX, posY))
 		node.rotation = atan2(-dirY * sin(angle), dirX * cos(angle))
 		trailList.append(node)
+	if not costume_element.is_empty():
+		for trail in trailList:
+			Element.apply_visual(trail, costume_element)
 
 
 func _byGun(table: Array, d: float) -> float:

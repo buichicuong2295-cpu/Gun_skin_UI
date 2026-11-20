@@ -406,6 +406,8 @@ func _onAscensionMilestoneGranted(response: Dictionary, map: int, loop: int, pre
 	var rewards := ItemGiftData.createFromDataGifts(response.get("ascensionMilestoneRewards", []))
 	if rewards.is_empty():
 		return
+	const SkinPearlProgress := preload("res://scenes/event/skin_puzzle_demo/progress.gd")
+	SkinPearlProgress.reward_activity("boss_milestone", ["%d/%d" % [loop, map]])
 	var milestone := _data.addAscensionMilestone(map, loop, rewards, prevMilestone)
 	for box in milestone.blindBoxes:
 		BlindBoxManager.getInstance().getNetwork().sendOpenBlindBox(box.boxId, 1)

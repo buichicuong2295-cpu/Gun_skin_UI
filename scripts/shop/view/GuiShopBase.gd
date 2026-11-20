@@ -56,9 +56,28 @@ func _ready() -> void:
 	initTabs(shopType, _tabsInfo)
 	initTabButtons(_tabsInfo)
 	_addBtnExit()
+	if OS.is_debug_build() and GC.SERVER_ID == GC.SERVER_SANDBOX:
+		_add_skin_collection_button()
 	addBtnGuide()
 	OfferNetworkManager.getInstance().addDelegate(self)
 	EventBus.addListenerToNode(self, CustomEvent.ON_BUY_VIP, func(_v = null): pass)
+
+
+func _add_skin_collection_button() -> void:
+	var button := Button.new()
+	button.text = "Trang phục"
+	button.icon = load("res://scenes/event/skin_puzzle_demo/icon_skin.png")
+	button.expand_icon = true
+	button.add_theme_constant_override("icon_max_width", 31)
+	button.add_theme_font_size_override("font_size", 20)
+	_rootNode.add_child(button)
+	button.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	button.offset_left = -166.0
+	button.offset_right = -14.0
+	button.offset_top = 92.0
+	button.offset_bottom = 139.0
+	button.pressed.connect(func():
+		load("res://scenes/event/skin_puzzle_demo/lobby_icon.gd").open_collection_shop())
 
 
 func _exit_tree() -> void:
@@ -273,6 +292,8 @@ func getActiveChannel() -> int:
 
 
 func setUserGold(value: float) -> void:
+	if OS.is_debug_build() and GC.SERVER_ID == GC.SERVER_SANDBOX:
+		value = load("res://scenes/event/skin_puzzle_demo/progress.gd").sandbox_gold(value)
 	(ui("labelGold") as Label).text = MeowUtils.formatNumber(value, 9, true)
 
 

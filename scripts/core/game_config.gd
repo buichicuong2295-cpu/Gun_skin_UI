@@ -30,6 +30,8 @@ static var PACKET_LOG := false
 ## config_env.json "PackageName": the app id of the build (android package_name / ios bundle_id, written by the CI),
 ## "" = the market's langs_config packageName (getPackageName)
 static var PACKAGE_NAME := ""
+## Enabled only in the isolated ICA Skin QA build.
+static var PROTOTYPE_SERVER := ""
 
 
 static func loadEnv() -> void:
@@ -41,6 +43,7 @@ static func loadEnv() -> void:
 		SERVER_ID = SERVER_NAMES[data["ServerConnect"]]
 		ENV_SERVER_ID = SERVER_ID
 	if data is Dictionary:
+		PROTOTYPE_SERVER = str(data.get("PrototypeServer", ""))
 		LOGIN_USER_ID = int(data.get("UserId", 0))
 		PACKET_LOG = bool(data.get("PacketLog", false))
 		PACKAGE_NAME = str(data.get("PackageName", ""))

@@ -46,6 +46,8 @@ func getEventInfo(eventId: int):
 	if eventId == EID.EVENT_ALL:
 		return getLastEventInfo()
 	match eventId:
+		EID.SKIN_PUZZLE_DEMO:
+			return {"id": eventId, "reddot": false}
 		EID.STREAK:
 			if StreakManager.getInstance().isEnabled():
 				return {"id": EID.STREAK, "reddot": StreakManager.getInstance().hasRedDot()}
@@ -101,6 +103,8 @@ func getIcons(type: int) -> Array:
 			eventIds = [EID.EVENT_ALL]
 		EventMenu.Type.Feature:
 			eventIds = [EID.STREAK, EID.PICK_LUCK, EID.PROPHECY, EID.CARD_COLLECTION]
+			if OS.is_debug_build():
+				eventIds.append(EID.SKIN_PUZZLE_DEMO)
 	var events := []
 	for eventId in eventIds:
 		var info = getEventInfo(eventId)

@@ -50,6 +50,11 @@ func removeHandler(handler: RootNetworkHandler) -> void:
 
 ## NetworkConnector.connectServer
 func connectServer(callback: Callable) -> void:
+	if not GC.PROTOTYPE_SERVER.is_empty():
+		_connectCallback = callback
+		_loginSuccess = false
+		_client.connectPrototype(PrototypeQA.socket_url(), PrototypeQA.native_cookie)
+		return
 	var address := serverInfo.getAddress()
 	_connectCallback = callback
 	# H5 non-local uses wss (NetworkConnector.connect)

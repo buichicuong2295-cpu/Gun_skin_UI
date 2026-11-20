@@ -93,8 +93,17 @@ func claimQuest(r: Dictionary, questId: int) -> void:
 	if questMilestones.is_empty():
 		onClaimFail()
 		return
-	_data.setCurrentActionPoint(float(r.get("actionPoint", 0)))
+	var action_point := float(r.get("actionPoint", 0))
+	var previous_action_point := _data.getCurrentActionPoint()
+	_data.setCurrentActionPoint(action_point)
 	_data.updateMilestoneState()
+	if action_point > previous_action_point:
+		const SkinPearlProgress := preload("res://scenes/event/skin_puzzle_demo/progress.gd")
+		var claims: Array = []
+		for index in questMilestones.size():
+			if int(questMilestones[index].get("status", 0)) == Event24Data.STATUS.Done:
+				claims.append("%d/%s/%d" % [int(_data.getEXP()), str(action_point), index])
+		SkinPearlProgress.reward_activity("event24_quest", claims)
 	var gifts := []
 	for m in questMilestones:
 		gifts.append(RewardItemData.createWithData(ItemConstants.ITEM_ID.GOLD, float(m.get("gold", 0))))

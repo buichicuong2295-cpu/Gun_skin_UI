@@ -166,3 +166,24 @@ func _on_closed() -> void:
 	_ws = null
 	_state = State.CLOSED
 	disconnected.emit()
+
+
+## ICA Skin QA: explicit local transport, never uses ICA endpoints.
+func connectPrototype(url: String, cookie: String) -> void:
+	if _state == State.OPEN:
+		disconnectNow()
+	_use_ws = true
+	_rx.clear()
+	queue.clear()
+	_connect_start_ms = Time.get_ticks_msec()
+	_state = State.CONNECTING
+	_ws = WebSocketPeer.new()
+	_ws.inbound_buffer_size = 1 << 22
+	_ws.outbound_buffer_size = 1 << 20
+	if not cookie.is_empty() and not OS.has_feature("web"):
+		var origin := url.replace("wss://", "https://").replace("ws://", "http://").trim_suffix("/prototype-socket")
+		_ws.handshake_headers = PackedStringArray(["Cookie: " + cookie, "Origin: " + origin])
+	var err := _ws.connect_to_url(url)
+	if err != OK:
+		_state = State.CLOSED
+		connected.emit(false)

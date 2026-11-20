@@ -18,4 +18,9 @@ Updated: 2026-11-20, Asia/Bangkok.
 - Trivy dependency and Dockerfile scans: zero HIGH/CRITICAL findings. Base image findings are confined to npm dependencies; Dockerfile removes npm/npx/yarn in the install layer.
 - Native QA server process: 12824 on localhost:8789. This is only a local helper; deployed server runs independently.
 
-Next: verify the deployed browser flow fully after assets finish loading. Do not claim public/no-login access works until an administrator enables public access and it is verified. Do not reconnect the prototype to original ICA servers.
+Next: administrator enables public access, then verify a fresh visitor can play without VNG sign-in. The deployed game flow has already been verified. Do not reconnect the prototype to original ICA servers.
+
+Live browser verification completed: the deployed URL automatically created guest 1, restored the 90,000 gold balance and bought base weapon after reopening, opened CHEAT, accepted purchase, and entered the fishing room through the normal island button. Fish and boss rendered, with SkinOutfitIcon visible beside the quest icon. App access still reports zps; public mode remains an administrator-only blocker.
+
+
+Paused at owner request on 2026-11-20. Resume only when the owner asks. All functional changes are saved in this checkout; original source remains at E:/Prototye_ICA/ica_client_gd. Exported web files remain in tools/ica_skin_qa_server/public; local verification evidence and backups remain in ignored qa_logs. The deployed game runs independently of this computer. No further deployment or gameplay changes are pending tonight.

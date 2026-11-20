@@ -46,14 +46,17 @@ func run() -> int:
 	room.addFeatureNode(shop)
 	await get_tree().create_timer(0.8).timeout
 	_check("column shown and unfolded", fl.visible and fl.isShown() and quest.visible and shop.visible)
-	_check("rows from the top (the offer takes 2)", is_equal_approx(offer.position.y, 180) and is_equal_approx(quest.position.y, 315) \
-		and is_equal_approx(shop.position.y, 405))
+	var tracker := room._skinPuzzleIcon
+	var tracker_height := GuiRoomLayoutFeature.ROW_H if is_instance_valid(tracker) else 0.0
+	_check("rows from the top (the offer takes 2)", is_equal_approx(offer.position.y, 180 + tracker_height) and is_equal_approx(quest.position.y, 315 + tracker_height) \
+		and is_equal_approx(shop.position.y, 405 + tracker_height))
 	_check("toggle shown with more than 2 icons", fl.ui("_layoutToggle").visible)
 	if shots != "":
 		await RenderingServer.frame_post_draw
 		get_viewport().get_texture().get_image().save_png(shots.path_join("room_features.png"))
 	fl._toggleVisible(true)
 	_check("folded: only the preferred offer", not fl.isShown() and offer.visible and not quest.visible and not shop.visible 		and not room.iconQuest.visible)
+	_check("album tracker stays visible when folded", tracker != null and tracker.visible)
 	# the streak icon hooks (StreakManager): nothing without a claimable streak quest
 	room.showFreemodeStreakIcon()
 	_check("no streak icon without a claimable quest", room.getFreemodeStreakIcon() == null)

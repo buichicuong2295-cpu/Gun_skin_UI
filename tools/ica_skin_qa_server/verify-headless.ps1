@@ -1,0 +1,38 @@
+param([string]$Godot = 'D:/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe')
+$ErrorActionPreference = 'Stop'
+$taskRoot = (Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
+$logDir = Join-Path $taskRoot 'qa_logs'
+$taskData = Join-Path $logDir ('ui-v2-data-' + (Get-Date -Format 'yyyyMMdd_HHmmss'))
+New-Item -ItemType Directory -Force $taskData | Out-Null
+$savedPort = $env:PORT
+$savedHost = $env:HOST
+$savedData = $env:DATA_DIR
+$env:PORT = '8791'
+$env:HOST = '127.0.0.1'
+$env:DATA_DIR = $taskData
+$backend = $null
+$verifier = $null
+try {
+    $backend = Start-Process (Get-Command node).Source -ArgumentList @('src/server.js') -WorkingDirectory $PSScriptRoot -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $logDir 'ui-v2-server.log') -RedirectStandardError (Join-Path $logDir 'ui-v2-server-errors.log')
+    for ($attempt = 0; $attempt -lt 30; $attempt++) {
+        if ($backend.HasExited) { throw 'Temporary QA backend failed to start. Check ui-v2-server-errors.log.' }
+        try { $health = Invoke-RestMethod 'http://127.0.0.1:8791/healthz'; break } catch { Start-Sleep -Milliseconds 100 }
+    }
+    if (-not $health.ok) { throw 'Temporary QA backend was not ready.' }
+    $arguments = @('--headless', '--verbose', '--path', "`"$taskRoot`"", 'res://tests/scene/skin_qa_headless.tscn', '--', '--qa-verification')
+    $verifier = Start-Process $Godot -ArgumentList $arguments -WorkingDirectory $taskRoot -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $logDir 'ui-v2-flow.log') -RedirectStandardError (Join-Path $logDir 'ui-v2-flow-errors.log')
+    @{server=$backend.Id;verifier=$verifier.Id;data=$taskData} | ConvertTo-Json | Set-Content (Join-Path $logDir 'ui-v2-processes.json')
+    if (-not $verifier.WaitForExit(180000)) { throw 'Headless verification timed out.' }
+    $line = Select-String -Path (Join-Path $logDir 'ui-v2-flow.log') -Pattern '\[SkinQA_RESULT\] (.+)' | Select-Object -Last 1
+    if (-not $line) { throw 'Headless verification produced no result.' }
+    $result = $line.Matches[0].Groups[1].Value | ConvertFrom-Json
+    $scriptErrors = Select-String -Path (Join-Path $logDir 'ui-v2-flow-errors.log') -Pattern 'SCRIPT ERROR|Parse Error|Failed loading resource|Error loading resource|Resource file not found'
+    if ($result.failures.Count -gt 0 -or $scriptErrors -or $verifier.ExitCode -ne 0) { throw 'Headless verification failed. Check ui-v2-flow logs.' }
+    $result | ConvertTo-Json -Compress
+} finally {
+    if ($verifier -and -not $verifier.HasExited) { & taskkill /PID $verifier.Id /T /F | Out-Null }
+    if ($backend -and -not $backend.HasExited) { Stop-Process -Id $backend.Id -Force }
+    $env:PORT = $savedPort
+    $env:HOST = $savedHost
+    $env:DATA_DIR = $savedData
+}

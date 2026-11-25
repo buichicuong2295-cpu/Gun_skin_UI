@@ -27,6 +27,12 @@ func _ready() -> void:
 	hub._toggle_guide()
 	_check(hub._guide and hub.find_children("GuideDone", "Button", true, false).size() == 1, "guide uses the same screen with three illustrated steps")
 	hub._toggle_guide()
+	PrototypeQA._join_room()
+	await _until(func(): return is_instance_valid(RoomScene.instance) and is_instance_valid(RoomScene.instance.myGun), "fresh guest can hunt before buying any outfit", 60000)
+	await _shoot_fish(RoomScene.instance, false)
+	RoomModule.getInstance().sendIngameLeaveZone(true)
+	await _until(func(): return ScreenMgr.getCurScreenId() == ScreenMgr.SCREEN_ID.LOBBY, "fresh guest returns directly to the event")
+	hub = ScreenMgr.getCurrScreen()
 	for i in 30:
 		PrototypeQA._send("pearls", 0)
 	await _until(func(): return hub.progress.pearl_total() >= 30000, "pearl cheat updates the visible model", 6000)
@@ -94,6 +100,7 @@ func _ready() -> void:
 		_check(not room.btnChat.visible and not room.btnScreenshot.visible and not room.guiSkillItemList.visible, "unrelated room controls are off: chat=%s camera=%s skills=%s" % [room.btnChat.visible, room.btnScreenshot.visible, room.guiSkillItemList.visible])
 		_check(is_instance_valid(room._skinPuzzleIcon) and not is_instance_valid(room.iconQuest), "only skin feature icon remains in the room")
 		_check(room.has_node("RoomSkinGoal"), "event and next action are visible through the room guidance control")
+		await _shoot_fish(room, collection == "dragon")
 		room.typeAutoFire = RoomScene.AUTO_FIRE_TYPE.AUTO_AIM
 		PrototypeQA.open_wardrobe()
 		_check(room.typeAutoFire == RoomScene.AUTO_FIRE_TYPE.NULL, "opening outfits stops background gold spending")
@@ -107,6 +114,26 @@ func _ready() -> void:
 		await _until(func(): return ScreenMgr.getCurScreenId() == ScreenMgr.SCREEN_ID.LOBBY, "leaving returns directly to outfits", 15000)
 		hub = ScreenMgr.getCurrScreen()
 	_finish()
+
+func _shoot_fish(room: RoomScene, boss: bool) -> void:
+	if boss:
+		PrototypeQA._send("boss", 0)
+		await _until(func(): return room.fishManager.getAliveFish(20) != null, "QA boss appears in the actual room")
+	else:
+		await _until(func(): return not room.fishManager.liveFish.is_empty(), "fish appear in the actual room")
+	var fish = room.fishManager.getAliveFish(20) if boss else room.fishManager.liveFish[0]
+	if fish == null:
+		return
+	var horde: int = fish.hordeId
+	var before: int = Progress.shared().pearl_total()
+	for i in (20 if boss else 1):
+		var bullet := 900000 + i
+		RoomModule.getInstance().cmdSendIngameOpenFire(10, bullet, Vector2(320, 568), horde)
+		RoomModule.getInstance().cmdSendIngameFire(horde, 1, bullet)
+		await get_tree().create_timer(.06, true, false, true).timeout
+	if boss:
+		await _until(func(): return Progress.shared().pearl_total() > before, "catching a boss earns pearls through the real reward path")
+	_check(Net.getIsLoggedIn(), "normal firing and hit responses preserve the room connection")
 
 func _layout_check(hub: Control) -> void:
 	for viewport_size in [Vector2(640,1136), Vector2(375,812), Vector2(480,852)]:

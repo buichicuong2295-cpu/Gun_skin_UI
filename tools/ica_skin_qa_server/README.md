@@ -2,7 +2,20 @@
 
 Run with Node 24: `npm ci`, then `npm start`. The game and API share port 8789 locally, 8080 in the container. The backend uses no ICA dev or live endpoint.
 
-Copy the exported Godot Web build to `public/`. Use `PrototypeServer: "auto"` in the client configuration. Web guest identity is an HttpOnly cookie; native identity is stored in the separate QA user directory. Guest IDs supplied by clients are not trusted.
+Use `PrototypeServer: "auto"` and `ServerConnect: "local"` in the client configuration. Web guest identity is an HttpOnly cookie; native identity is stored in the separate QA user directory. Guest IDs supplied by clients are not trusted.
+
+Revision 2 opens the wardrobe immediately. All five collections remain; unrelated base weapons are hidden without deleting their saved ownership. Forge, claim and equip share one page. The room opens the same wardrobe and pauses automatic fire while it is open.
+
+From the checkout root, run these steps in order:
+
+1. `node --test tools/ica_skin_qa_server/test/qa.test.js`
+2. `./tools/ica_skin_qa_server/verify-headless.ps1`. This creates a fresh temporary backend on localhost:8791 and a separate puzzle save. It does not open windows, capture the screen or overwrite the normal native guest cookie.
+3. `./tools/web_export/record.ps1 -Name skin-qa-v2 -FromLog qa_logs/ui-v2-flow.log`. Always supply `-FromLog` for source-only verification.
+4. Save a source checkpoint, then `./tools/web_export/export.ps1 -Name skin-qa-v2 -DebugBuild`. Validate the resolved output directory is inside this checkout before rerunning an export. Godot needs write access to its cache in AppData.
+5. Run `tools/web_export/verify_pack.gd` from an empty temporary Godot project, with the pack and verbose runtime log as its two user arguments. This checks the exported media itself without falling back to source assets.
+6. `node tools/ica_skin_qa_server/prepare-web.mjs`. Checks the export sizes, adds a unique asset release path, compresses and verifies files, and installs them into `public/`. The old web files are moved into ignored `qa_logs/web-backup-*`, not deleted.
+
+Build and source verification do not publish anything. Deployment is a separate action against the already bound application. Do not create another app or change its access policy during a UI revision.
 
 The server persists the wallet, permanent base weapons and equipped base items in SQLite. Mount an app-specific named volume at `/data` before deploying. Collected chromatic skins and pearl puzzle progress use the existing client save, scoped to the QA application and guest profile. Clearing browser storage loses those local puzzle saves. QA economy and hit validation are simplified, as described in `docs/ica-skin-qa-gdd.md`.
 

@@ -14,6 +14,7 @@ From the checkout root, run these steps in order:
 4. Save a source checkpoint, then `./tools/web_export/export.ps1 -Name skin-qa-v2 -DebugBuild`. Validate the resolved output directory is inside this checkout before rerunning an export. Godot needs write access to its cache in AppData.
 5. Run `tools/web_export/verify_pack.gd` from an empty temporary Godot project, with the pack and verbose runtime log as its two user arguments. This checks the exported media itself without falling back to source assets.
 6. `node tools/ica_skin_qa_server/prepare-web.mjs`. Checks the export sizes, adds a unique asset release path, compresses and verifies files, and installs them into `public/`. The old web files are moved into ignored `qa_logs/web-backup-*`, not deleted.
+7. With the localhost server running, `node tools/ica_skin_qa_server/test/web-release.mjs` checks the real HTTP files. `node tools/ica_skin_qa_server/test/web-boot.mjs` checks startup in a fresh headless Chrome profile inside ignored `qa_logs`. It does not connect to an existing browser, read a user's browsing data or capture images. It closes only the browser it starts.
 
 Build and source verification do not publish anything. Deployment is a separate action against the already bound application. Do not create another app or change its access policy during a UI revision.
 

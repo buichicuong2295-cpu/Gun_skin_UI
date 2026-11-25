@@ -2,13 +2,19 @@
 
 Updated: 2026-11-25, Asia/Bangkok.
 
-## Revision 2 in progress
+## Revision 2 ready for local review
 
 Owner resumed work on 25 November. All five existing collections remain. The prototype now opens directly into one wardrobe for forging, claiming and equipping. The guide is inline and opt-in; fishing rooms have labelled event entry and pearl guidance. Unrelated lobby, social and event modules are not booted. Original game behavior is guarded by PrototypeServer.
 
 Latest completed source run after restart: 663 checks passed, zero failed, including every collection, portrait fitting, persistence, fresh guest entry before buying a weapon, firing, a boss catch earning pearls, reopening the wardrobe and recovery from stale inventory. The number of checks varies with the original random forge outcomes. Six backend tests passed again. Headless runs do not read or capture the owner's screen. Godot reports existing resource cleanup warnings at process exit; no in-flow script errors were observed in the completed run.
 
 Revision 2 has not been deployed yet. The URL below still serves the 20 November build. Its platform access restriction remains unchanged. The focused web export is 195,084,566 bytes before HTTP compression, down 51.2% from 399,929,582 bytes. It keeps 328 media assets and omits 1,256 unrelated assets. The exported pack was checked in an empty project: all 328 required media remaps and the independent connection configuration are present; no test logs or deploy binding are included. See `tools/ica_skin_qa_server/README.md` for repeatable build and verification commands.
+
+Local preview: http://127.0.0.1:8789, Node process recorded in ignored `qa_logs/ui-v2-preview.pid`. Restart with Node 24, `HOST=127.0.0.1 PORT=8789`, working directory `tools/ica_skin_qa_server`, command `node src/server.js`. Do not stop unrelated servers. Preview stops when the computer shuts down.
+
+Prepared release: `skin-qa-v2-34414f2e7e85-20261125055724`. HTTP transfer size with gzip is 128,066,830 bytes. Previous web files are preserved in `qa_logs/web-backup-20261125055724`.
+
+Actual web boot passed in a new isolated headless Chrome profile at 390×844. The game reached SkinTestHub, automatically created a guest, received 12 game packets, and rendered the wardrobe. Zero console errors and failed resource requests; the only application request host was localhost. No screen images were read or captured. Evidence: `qa_logs/ui-v2-web-boot.json` and `qa_logs/ui-v2-web-console.log`. HTTP checks passed for every exported file, release-path caching, gzip and raw byte ranges. These checks cover local startup, not a visual review or a new deployed release.
 
 ## Last deployed revision
 

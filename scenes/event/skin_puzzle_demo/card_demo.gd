@@ -794,7 +794,7 @@ func _add_equip_action(overlay: Control, collection: String, variant: int) -> vo
 	var action := _pill(Rect2(164, 980, 312, 67), "", func():
 		var next := -1 if _progress.equipped_variant(collection) == variant else variant
 		var costume := VariantArt.spine_gun_skin(collection, variant)
-		var base_id := int(costume.get("base_id",0))
+		var base_id := int(costume.get("base_id", Progress.gun_collection_item(collection)))
 		var base_gun := ItemsManager.getInstance().getItemInventory(base_id) if base_id > 0 else null
 		if base_id > 0 and next >= 0 and not ItemsManager.getInstance().hasItem(base_id):
 			notice.text = "Cần sở hữu súng gốc để trang bị."

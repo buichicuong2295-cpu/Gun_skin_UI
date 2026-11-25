@@ -9,11 +9,11 @@ import {pipeline} from 'node:stream/promises';
 
 const serverDir = path.dirname(fileURLToPath(import.meta.url));
 const project = path.resolve(serverDir, '../..');
-const build = fs.realpathSync(path.resolve(project, process.argv[2] || 'build/web/skin-qa-v2'));
+const build = fs.realpathSync(path.resolve(project, process.argv[2] || 'build/web/full'));
 assert.ok(build.startsWith(path.join(project, 'build', 'web') + path.sep), 'Use an exported build inside this checkout');
 const source = execFileSync('git', ['rev-parse', '--short=12', 'HEAD'], {cwd: project, encoding: 'utf8'}).trim();
 const stamp = new Date().toISOString().replace(/[^0-9]/g, '').slice(0, 14);
-const release = `skin-qa-v2-${source}-${stamp}`;
+const release = `classic-restored-${source}-${stamp}`;
 const config = JSON.parse(fs.readFileSync(path.join(project, 'config_env.json'), 'utf8'));
 assert.equal(config.PrototypeServer, 'auto', 'Web build must use its own origin');
 assert.equal(config.ServerConnect, 'local', 'Do not ship an ICA dev/live configuration');
@@ -23,7 +23,8 @@ assert.ok(match, 'Run the headless feature verification before packaging');
 const result = JSON.parse(match[1]);
 assert.deepEqual(result.failures, []);
 assert.equal(result.screen_capture, false);
-assert.ok(result.checks > 600);
+assert.equal(result.ui, 'classic', 'Verify the original UI, not the rejected replacement');
+assert.ok(result.checks >= 50);
 const catalog = fs.readFileSync(path.join(project, 'protocol/skin_test_catalog.json'));
 assert.equal(JSON.parse(catalog).collections.length, 5);
 fs.writeFileSync(path.join(serverDir, 'protocol/skin_test_catalog.json'), catalog);
@@ -58,7 +59,7 @@ for (const entry of fs.readdirSync(build, {withFileTypes: true})) {
   }
   files.push({name: entry.name, bytes: fs.statSync(destination).size, sha256: hash.digest('hex'), gzipBytes: fs.existsSync(destination + '.gz') ? fs.statSync(destination + '.gz').size : null});
 }
-const manifest = {release, source, createdAt: new Date().toISOString(), collections: 5, checks: result.checks, files};
+const manifest = {release, source, createdAt: new Date().toISOString(), ui: 'classic', collections: 5, checks: result.checks, files};
 fs.writeFileSync(path.join(staged, 'release.json'), JSON.stringify(manifest, null, 2) + '\n');
 const live = path.join(serverDir, 'public');
 const backup = path.join(project, 'qa_logs', `web-backup-${stamp}`);

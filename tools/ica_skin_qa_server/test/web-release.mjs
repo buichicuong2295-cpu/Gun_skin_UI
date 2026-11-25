@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 
 const base = process.argv[2] || 'http://127.0.0.1:8789';
 const health = await (await fetch(base + '/healthz')).json();
-assert.equal(health.uiVersion, 2);
+assert.equal(health.uiVersion, 1);
+assert.equal(health.uiRevision, 'classic-restored');
 assert.equal(health.collections, 5);
 const html = await (await fetch(base + '/')).text();
 const prefix = html.match(/<base href="([^"]+)/)[1];

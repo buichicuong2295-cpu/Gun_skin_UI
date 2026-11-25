@@ -204,15 +204,6 @@ func onBanNotify(r: LoginPackets.BanNotifyResponse) -> void:
 
 ## requestAfterLogin (POC subset: the rest of the list is added with each module)
 func requestAfterLogin() -> void:
-	if PrototypeQA.enabled():
-		SystemModule.getInstance().sendGetTimeServer()
-		SystemModule.getInstance().sendGameFunctionsRequest()
-		LobbyModule.getInstance().sendUpdateProfileUserInfo()
-		LobbyModule.getInstance().sendItemInfoRequest()
-		LobbyModule.getInstance().sendUpdateInventory()
-		LobbyModule.getInstance().reqGetUserInfo()
-		FishConfigManager.getInstance().loadConfig()
-		return
 	SystemManager.showProcessing(Localization.text("TXT_LOADING_PROFILE"))
 	SystemModule.getInstance().sendGetTimeServer()
 	SystemModule.getInstance().sendGameFunctionsRequest()

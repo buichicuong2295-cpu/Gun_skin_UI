@@ -91,9 +91,6 @@ func _ready() -> void:
 	PegasusBroadcast.broadcast()
 	_playMusic()
 	_room = RoomModule.getInstance()
-	if PrototypeQA.enabled():
-		btnChat.hide()
-		btnScreenshot.hide()
 	_room.addDelegate(self)
 	fishManager.fish_due.connect(addFishToWave)
 	myUserId = LobbyModule.getInstance().getMyUserInfo()["userId"]
@@ -558,7 +555,7 @@ func canShowBtnScreenshot() -> bool:
 func checkAndSetBtnCameraVisible(v: bool) -> void:
 	v = v and canShowBtnScreenshot()
 	btnScreenshot.visible = v
-	var btns: Array = [btnQuit] if PrototypeQA.enabled() else ([btnChat, btnQuit, btnScreenshot] if v else [btnChat, btnQuit])
+	var btns: Array = [btnChat, btnQuit, btnScreenshot] if v else [btnChat, btnQuit]
 	var cx := imageBgr.size.x * 0.5
 	for i in btns.size():
 		var b: Control = btns[i]
@@ -570,8 +567,6 @@ func UpdateChangGun(isOpen: bool) -> void:
 	var visible_: bool = not isOpen and not _lockDistraction
 	for b in [btnQuit, btnChat]:
 		b.visible = visible_
-	if PrototypeQA.enabled():
-		btnChat.hide()
 	checkAndSetBtnCameraVisible(visible_)
 	if _iconUnlockFeature and is_instance_valid(_iconUnlockFeature):
 		_iconUnlockFeature.visible = visible_
@@ -586,8 +581,8 @@ var _lockDistraction := false
 func setDistractionVisible(visible_: bool) -> void:
 	_lockDistraction = not visible_
 	if guiSkillItemList:
-		guiSkillItemList.visible = visible_ and not PrototypeQA.enabled()
-	btnChat.visible = visible_ and not PrototypeQA.enabled()
+		guiSkillItemList.visible = visible_
+	btnChat.visible = visible_
 	checkAndSetBtnCameraVisible(visible_)
 	btnQuit.visible = visible_
 	for p in listPlayers:
@@ -1051,13 +1046,11 @@ func resetItemsNewGame() -> void:
 	totalTimeFreeze = 0
 	initItemSkillListInRoom()
 	initBuffItemLayout()
-	guiSkillItemList.visible = not PrototypeQA.enabled()  # checkHideDistraction (no tutorial yet)
+	guiSkillItemList.visible = true  # checkHideDistraction (no tutorial yet)
 
 
 ## FREEMODE items of the inventory -> the item bar
 func initItemSkillListInRoom() -> void:
-	if PrototypeQA.enabled():
-		return
 	guiSkillItemList.initItemSkillListInRoom(ItemsManager.getInstance().getItemsInventoryByCategory(ItemConstants.CATEGORY.FREEMODE, true))
 
 
@@ -1643,9 +1636,6 @@ func onTouchEndEvent(sender: Control) -> void:
 ## An active free item trial that would lose more than exitWarningRemainingSeconds (30 s by default) asks with
 ## FreeItemTrialConfirmPopup instead (close to its end the normal leave popup is enough)
 func onBtnQuitClicked(ignoreSummary: bool = false, onOk: Callable = Callable()) -> void:
-	if PrototypeQA.enabled():
-		_leaveRoomAfterConfirm(true, onOk)
-		return
 	var leave := func(): _leaveRoomAfterConfirm(ignoreSummary, onOk)
 	var trial = _room.freeItemTrial
 	var warnSeconds: int = int(trial.get("exitWarningRemainingSeconds", 0)) if trial else 0
@@ -2904,8 +2894,6 @@ var _itemCollecter: ItemCollecter = null
 
 ## _addItemCollecter: on top of the scene at (50 %, 97 %) Cocos, scale 0.75
 func _addItemCollecter() -> void:
-	if PrototypeQA.enabled():
-		return
 	_itemCollecter = ItemCollecter.new()
 	_itemCollecter.z_index = layerZ(0)  # addChild(this._itemCollecter): over the layout
 	add_child(_itemCollecter)
@@ -2958,7 +2946,7 @@ func setItemCollecterVisible(v: bool) -> void:
 
 func setGuiSkillItemListVisible(v: bool) -> void:
 	if guiSkillItemList:
-		guiSkillItemList.visible = v and not PrototypeQA.enabled()
+		guiSkillItemList.visible = v
 
 
 ## JACKPOT_INFO: the accumulated gold moves the milestones (reset = a new round)
@@ -3922,8 +3910,6 @@ var _itemBuffEffects: Array = []  # ItemBuffEffect
 
 ## initBuffItemLayout: my buff items for this map on the right edge (55 % up, scale 0.8)
 func initBuffItemLayout() -> void:
-	if PrototypeQA.enabled():
-		return
 	if _buffItemLayout == null or not is_instance_valid(_buffItemLayout):
 		_buffItemLayout = GuiBuffItemList.create()
 		_buffItemLayout.scale = Vector2.ONE * 0.8
@@ -4035,12 +4021,6 @@ func _initFeatureLayout() -> void:
 ## _initComponentsLayoutLeft: my icons in the column (the other modules add theirs with addFeatureNode; the JS
 ## Event14 icon: event 14 dropped)
 func _initComponentsLayoutLeft() -> void:
-	if PrototypeQA.enabled():
-		_skinPuzzleIcon = EventItem.create(EventConstant.EVENT_ID.SKIN_PUZZLE_DEMO)
-		_skinPuzzleIcon.name = "SkinOutfitIcon"
-		_skinPuzzleIcon.call("enable_room_tracker")
-		addFeatureNode(_skinPuzzleIcon, true)
-		return
 	_initOffer()
 	_initEvent15()
 	addEvent16Icon()

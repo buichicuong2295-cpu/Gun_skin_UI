@@ -8,6 +8,7 @@ import {WebSocket} from 'ws';
 
 const project = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 const base = process.argv[2] || 'http://127.0.0.1:8789';
+const expectedScreen = process.argv[3] || 'LobbyLayer';
 assert.equal(new URL(base).hostname, '127.0.0.1', 'This test only inspects its own localhost build');
 const profile = fs.mkdtempSync(path.join(project, 'qa_logs/web-boot-'));
 const browser = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', [
@@ -69,14 +70,14 @@ try {
   for (let i = 0; i < 180; i++) {
     await delay(500);
     const state = await send('Runtime.evaluate', {expression: 'Boolean(!document.querySelector("#status") && document.querySelector("canvas")?.width > 0)', returnByValue: true});
-    if (state.result.value && socketFrames > 10 && logs.some(line => line.includes('[FrameLog] SkinTestHub'))) { ready = true; break; }
+    if (state.result.value && socketFrames > 10 && logs.some(line => line.includes('[FrameLog] ' + expectedScreen))) { ready = true; break; }
     if (errors.some(error => /SCRIPT ERROR|Parse Error|Failed loading resource|Resource file not found|abort\(/.test(error))) break;
   }
   await delay(1500);
   const health = await (await fetch(base + '/healthz')).json();
-  const result = {ready, socketFrames, sessions: health.sessions, hosts: [...hosts], failed, errors, screen_capture: false};
-  fs.writeFileSync(path.join(project, 'qa_logs/ui-v2-web-boot.json'), JSON.stringify(result, null, 2));
-  fs.writeFileSync(path.join(project, 'qa_logs/ui-v2-web-console.log'), logs.join('\n'));
+  const result = {ready, expectedScreen, socketFrames, sessions: health.sessions, hosts: [...hosts], failed, errors, screen_capture: false};
+  fs.writeFileSync(path.join(project, 'qa_logs/restored-web-boot.json'), JSON.stringify(result, null, 2));
+  fs.writeFileSync(path.join(project, 'qa_logs/restored-web-console.log'), logs.join('\n'));
   console.log(JSON.stringify(result));
   assert.equal(ready, true, 'Exported game starts, creates a guest and receives game packets');
   assert.ok(health.sessions >= 1);

@@ -28,9 +28,6 @@ static func getCurrent() -> InventoryLayer:
 
 ## LobbyModule.showInventoryUI: one layer on the running scene (inventory refreshed first)
 static func showInventoryUI() -> InventoryLayer:
-	if PrototypeQA.enabled():
-		PrototypeQA.open_wardrobe()
-		return null
 	var scene := PopupManager.getParentForPopup()
 	if scene == null:
 		return null

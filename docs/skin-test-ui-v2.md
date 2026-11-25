@@ -1,5 +1,9 @@
 # Bản thử trang phục gọn hơn
 
+ĐÃ RÚT LẠI NGÀY 25/11/2026. Người dùng không chấp nhận việc thay toàn bộ hệ thống hiện có. Giao diện thay thế bị tràn hình, sai bố cục trên web và không giữ trải nghiệm đã xây dựng. Các mô tả phía dưới chỉ ghi lại phương án đã bỏ, không phải yêu cầu hiện hành.
+
+Yêu cầu hiện hành: giữ sảnh, banner bộ skin, danh sách biến thể, bàn ghép, nhận thưởng, Trang bị, hiệu ứng và Spine của bản 20/11. Chỉ cải thiện từng điểm trên giao diện đó. Không thay toàn bộ giao diện khi người dùng chỉ yêu cầu đơn giản hóa. Giữ cả năm bộ có skin và dữ liệu đang có. Việc tinh gọn, ẩn các mục không cần test sẽ thực hiện trên hệ thống cũ sau khi bản khôi phục được xem lại.
+
 Ngày 25/11/2026. Áp dụng riêng khi bật PrototypeServer, không thay đổi bản game gốc.
 
 Phạm vi đã chốt với người dùng: cả 5 bộ có skin, gồm Rồng, Ca Sĩ Nhí, Thần Kiếm, Vịt Vàng và Kẻ Lật Kèo. Chỉ ẩn những trang phục không có skin trong đợt test. Một danh sách cấu hình điều khiển những bộ xuất hiện trong UI và trên server; đồ đã có ngoài danh sách vẫn được giữ trong dữ liệu.

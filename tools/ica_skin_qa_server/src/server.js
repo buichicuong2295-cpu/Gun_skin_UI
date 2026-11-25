@@ -17,8 +17,8 @@ export function createServer({store,root=path.resolve(here,'../public'),schema,n
   const server=http.createServer((req,res)=>{
     try {
       const url=new URL(req.url,'http://localhost');
-      if(url.pathname==='/healthz'){json(res,200,{ok:true,mode:'independent-qa',gameBackend:'private-prototype',uiVersion:2,collections:CATALOG.length,sessions:game.clients.size});return;}
-      if(url.pathname==='/version.txt'){res.writeHead(200,{'Content-Type':'text/plain','Cache-Control':'no-store'});res.end('ICA Skin QA independent 1.1.0 · focused wardrobe\n');return;}
+      if(url.pathname==='/healthz'){json(res,200,{ok:true,mode:'independent-qa',gameBackend:'private-prototype',uiVersion:1,uiRevision:'classic-restored',collections:CATALOG.length,sessions:game.clients.size});return;}
+      if(url.pathname==='/version.txt'){res.writeHead(200,{'Content-Type':'text/plain','Cache-Control':'no-store'});res.end('ICA Skin QA independent 1.1.1 · original wardrobe restored\n');return;}
       if(url.pathname==='/api/qa/session'){
         if(req.method!=='GET'){json(res,405,{error:'Method not allowed'});return;}
         const s=store.resolve(cookie(req));const secure=req.headers['x-forwarded-proto']==='https'||process.env.NODE_ENV==='production';

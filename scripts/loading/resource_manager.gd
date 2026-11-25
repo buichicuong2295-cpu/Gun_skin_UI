@@ -51,6 +51,8 @@ static func getInstance() -> ResourceManager:
 
 ## getResourcesForScene(screenId): an empty info for a screen without resources
 func getResourcesForScene(screen_id: int) -> ResourceInfo:
+	if PrototypeQA.enabled() and screen_id in [ScreenMgr.SCREEN_ID.LOGIN, ScreenMgr.SCREEN_ID.LOBBY]:
+		return ResourceInfo.new()
 	if screen_id == ScreenMgr.SCREEN_ID.EVENT_27:  # Event27ThemeUtils.getResources: the current theme's sheet
 		return _withResMg(ResourceInfo.new(_event27Sheets(), ResourceLists.sound_bubble_shark()), "")
 	if _infos.has(screen_id):

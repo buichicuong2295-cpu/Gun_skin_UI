@@ -85,7 +85,7 @@ func buildLoginRequest() -> LoginPackets.LoginRequest:
 	request.gameId = ""
 	request.clientVersion = GC.CLIENT_VERSION
 	request.clientSource = "icajs"
-	request.deviceID = OS.get_unique_id()
+	request.deviceID = "qa-web-guest" if PrototypeQA.enabled() and OS.has_feature("web") else OS.get_unique_id()
 	request.deviceName = OS.get_model_name()
 	request.osVersion = OS.get_version()
 	request.connectionType = "WIFI"

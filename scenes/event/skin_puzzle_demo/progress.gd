@@ -541,6 +541,17 @@ func equip_variant(id: String, variant: int) -> bool:
 	return false
 
 
+func clear_equipped_variants() -> bool:
+	if not can_save_progress():
+		return false
+	var previous := _equipped_skins.duplicate()
+	_equipped_skins.clear()
+	if _save():
+		return true
+	_equipped_skins = previous
+	return false
+
+
 static func boss_reward(fish_type: int) -> int:
 	if EASY_BOSSES.has(fish_type):
 		return 1

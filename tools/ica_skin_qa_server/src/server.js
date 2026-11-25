@@ -17,8 +17,8 @@ export function createServer({store,root=path.resolve(here,'../public'),schema,n
   const server=http.createServer((req,res)=>{
     try {
       const url=new URL(req.url,'http://localhost');
-      if(url.pathname==='/healthz'){json(res,200,{ok:true,mode:'independent-qa',gameBackend:'private-prototype',sessions:game.clients.size});return;}
-      if(url.pathname==='/version.txt'){res.writeHead(200,{'Content-Type':'text/plain','Cache-Control':'no-store'});res.end('ICA Skin QA independent 1.0.0\n');return;}
+      if(url.pathname==='/healthz'){json(res,200,{ok:true,mode:'independent-qa',gameBackend:'private-prototype',uiVersion:2,collections:CATALOG.length,sessions:game.clients.size});return;}
+      if(url.pathname==='/version.txt'){res.writeHead(200,{'Content-Type':'text/plain','Cache-Control':'no-store'});res.end('ICA Skin QA independent 1.1.0 · focused wardrobe\n');return;}
       if(url.pathname==='/api/qa/session'){
         if(req.method!=='GET'){json(res,405,{error:'Method not allowed'});return;}
         const s=store.resolve(cookie(req));const secure=req.headers['x-forwarded-proto']==='https'||process.env.NODE_ENV==='production';
@@ -26,7 +26,8 @@ export function createServer({store,root=path.resolve(here,'../public'),schema,n
       }
       if(url.pathname.startsWith('/api/')){json(res,404,{error:'Unknown prototype API'});return;}
       if(!['GET','HEAD'].includes(req.method)){json(res,405,{error:'Method not allowed'});return;}
-      const relative=decodeURIComponent(url.pathname==='/ '?'/index.html':url.pathname);
+      const releasePath=/^\/releases\/[a-z0-9-]+\//.test(url.pathname);
+      const relative=decodeURIComponent(url.pathname.replace(/^\/releases\/[a-z0-9-]+\//,'/'));
       let filename=path.resolve(root,'.'+(relative==='/'?'/index.html':relative));
       if(!filename.startsWith(path.resolve(root)+path.sep)){json(res,403,{error:'Forbidden'});return;}
       if(!fs.existsSync(filename)||!fs.statSync(filename).isFile()){
@@ -34,7 +35,7 @@ export function createServer({store,root=path.resolve(here,'../public'),schema,n
         json(res,404,{error:'Not found'});return;
       }
       const mime={'.html':'text/html; charset=utf-8','.js':'application/javascript','.wasm':'application/wasm','.pck':'application/octet-stream','.png':'image/png','.svg':'image/svg+xml','.json':'application/json'};
-      const headers={'Content-Type':mime[path.extname(filename)]||'application/octet-stream','Cache-Control':'no-store','Accept-Ranges':'bytes','X-Content-Type-Options':'nosniff','Vary':'Accept-Encoding'};
+      const headers={'Content-Type':mime[path.extname(filename)]||'application/octet-stream','Cache-Control':releasePath?'public, max-age=31536000, immutable':'no-store','Accept-Ranges':'bytes','X-Content-Type-Options':'nosniff','Vary':'Accept-Encoding'};
       const size=fs.statSync(filename).size;let start=0,end=size-1,status=200;
       if(req.headers.range){const m=/^bytes=(\d*)-(\d*)$/.exec(req.headers.range);if(!m||(!m[1]&&!m[2])){res.writeHead(416,{'Content-Range':`bytes */${size}`});res.end();return;}if(m[1]){start=Number(m[1]);if(m[2])end=Math.min(end,Number(m[2]));}else start=Math.max(0,size-Number(m[2]));if(start>end||start>=size){res.writeHead(416,{'Content-Range':`bytes */${size}`});res.end();return;}status=206;headers['Content-Range']=`bytes ${start}-${end}/${size}`;}
       else if(/\bgzip\b/.test(req.headers['accept-encoding']||'')&&fs.existsSync(filename+'.gz')){filename+='.gz';headers['Content-Encoding']='gzip';end=fs.statSync(filename).size-1;}

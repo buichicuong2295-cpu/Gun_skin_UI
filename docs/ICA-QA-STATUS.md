@@ -1,6 +1,16 @@
 # ICA QA release status
 
-Updated: 2026-11-20, Asia/Bangkok.
+Updated: 2026-11-25, Asia/Bangkok.
+
+## Revision 2 in progress
+
+Owner resumed work on 25 November. All five existing collections remain. The prototype now opens directly into one wardrobe for forging, claiming and equipping. The guide is inline and opt-in; fishing rooms have labelled event entry and pearl guidance. Unrelated lobby, social and event modules are not booted. Original game behavior is guarded by PrototypeServer.
+
+Latest completed source run: 672 checks passed, zero failed, including every collection, portrait fitting, persistence, room entry, reopening the wardrobe and recovery from stale inventory. Six backend tests passed again after the computer restarted. Headless runs do not read or capture the owner's screen. Godot reports existing resource cleanup warnings at process exit; no in-flow script errors were observed in the completed run.
+
+Revision 2 has not been deployed yet. The URL below still serves the 20 November build. Its platform access restriction remains unchanged. Source assets for a focused web build have been recorded from the successful test log.
+
+## Last deployed revision
 
 - Separate checkout: ICA-Independent-Playtest, branch prototype/ica-skin-qa.
 - Source checkpoint: 5eac494c.

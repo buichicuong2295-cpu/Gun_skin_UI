@@ -79,6 +79,24 @@ func enable_room_tracker(save_path: String = Progress.SAVE_PATH) -> void:
 	_btn.size = Vector2(68, 68)
 	_btn.pivot_offset = _btn.size * 0.5
 	_place(_btn, size.x * 0.5, size.y - 34.0)
+	if PrototypeQA.enabled():
+		size = Vector2(136, 140)
+		pivot_offset = size * .5
+		_btn.size = Vector2(92, 92)
+		_btn.pivot_offset = _btn.size * .5
+		_place(_btn, size.x * .5, 100)
+		panel.position = Vector2(0, 111)
+		panel.custom_minimum_size.x = 136
+		var caption := Label.new()
+		caption.position = Vector2(0, 81)
+		caption.size = Vector2(136, 30)
+		caption.text = "TRANG PHỤC"
+		caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		caption.add_theme_font_override("font", FONT)
+		caption.add_theme_font_size_override("font_size", 21)
+		caption.add_theme_color_override("font_color", Color("ffe39b"))
+		add_child(caption)
 	_reddot.position = _btn.position + Vector2(_btn.size.x - 17.0, 3.0)
 	_reddot.z_index = 2
 	_room_progress.changed.connect(_refresh_tracker)
@@ -117,6 +135,9 @@ func _refresh_tracker() -> void:
 
 
 static func open_collection_shop(progress = null, wardrobe := false) -> void:
+	if PrototypeQA.enabled():
+		PrototypeQA.open_wardrobe()
+		return
 	var screen := ScreenMgr.getCurrScreen()
 	if not is_instance_valid(screen) or screen.has_node("SkinPuzzleCardDemo") or screen.has_node("SkinPuzzleCatalog"):
 		return

@@ -1,15 +1,13 @@
 import { DatabaseSync } from 'node:sqlite';
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, existsSync, readFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { randomBytes, createHash } from 'node:crypto';
 
-export const CATALOG = [
-  {id:20997,name:'Rồng Toothless',price:10000},
-  {id:31017,name:'Ca Sĩ Nhí',price:10000},
-  {id:30050,name:'Thần Kiếm',price:10000},
-  {id:30093,name:'Vịt Vàng',price:10000},
-  {id:20992,name:'Kẻ Lật Kèo',price:10000},
-];
+const sourceCatalog=new URL('../../../protocol/skin_test_catalog.json',import.meta.url);
+const packagedCatalog=new URL('../protocol/skin_test_catalog.json',import.meta.url);
+const collections=JSON.parse(readFileSync(existsSync(sourceCatalog)?sourceCatalog:packagedCatalog,'utf8')).collections;
+export const CATALOG=collections.map(entry=>({id:entry.base_id,name:entry.name,aliases:entry.aliases,price:10000}));
+export const itemAllowed=id=>CATALOG.some(item=>item.id===id||item.aliases.includes(id));
 export class Store {
   constructor(file=':memory:',now=Date.now) {
     if(file!==':memory:')mkdirSync(dirname(file),{recursive:true});
@@ -30,7 +28,7 @@ export class Store {
   get(id){const row=this.db.prepare('SELECT * FROM players WHERE id=?').get(id);if(!row)throw Error('Unknown player');return this.unpack(row);}
   mutate(id,fn){this.db.exec('BEGIN IMMEDIATE');try{const p=this.get(id);fn(p);if(!Number.isSafeInteger(p.gold)||p.gold<0||p.gold>1e12||!Number.isSafeInteger(p.ticket)||p.ticket<0||p.ticket>1e9)throw Error('Invalid balance');this.db.prepare('UPDATE players SET gold=?,ticket=?,level=?,inventory=?,equips=?,updated_at=? WHERE id=?').run(p.gold,p.ticket,p.level,JSON.stringify(p.inventory),JSON.stringify(p.equips),this.now(),id);this.db.exec('COMMIT');return p;}catch(e){this.db.exec('ROLLBACK');throw e;}}
   cheat(id,action){return this.mutate(id,p=>{if(action==='gold')p.gold+=1000000;else if(action==='ticket')p.ticket+=10000;else if(action==='bases'){for(const item of CATALOG)p.inventory[item.id]=1;}else if(action==='pearls'||action==='boss'){}else throw Error('Unknown cheat');});}
-  buy(id,itemId){const item=CATALOG.find(x=>x.id===itemId);if(!item)throw Error('Unknown item');return this.mutate(id,p=>{if(p.inventory[itemId])return;if(p.gold<item.price)throw Error('Not enough gold');p.gold-=item.price;p.inventory[itemId]=1;});}
-  equip(id,ids){if(!Array.isArray(ids)||ids.length>16||ids.some(x=>!Number.isSafeInteger(x)))throw Error('Invalid equipment');return this.mutate(id,p=>{if(ids.some(x=>x!==0&&!p.inventory[x]))throw Error('Item not owned');p.equips=[...new Set(ids.filter(x=>x>0))];});}
+  buy(id,itemId){const item=CATALOG.find(x=>x.id===itemId);if(!item)throw Error('Unknown item');return this.mutate(id,p=>{if(p.inventory[itemId]||item.aliases.some(alias=>p.inventory[alias]))return;if(p.gold<item.price)throw Error('Not enough gold');p.gold-=item.price;p.inventory[itemId]=1;});}
+  equip(id,ids){if(!Array.isArray(ids)||ids.length>16||ids.some(x=>!Number.isSafeInteger(x)))throw Error('Invalid equipment');return this.mutate(id,p=>{if(ids.some(x=>x!==0&&(!p.inventory[x]||!itemAllowed(x))))throw Error('Item not owned or outside test scope');p.equips=[...new Set(ids.filter(x=>x>0))];});}
   close(){this.db.close();}
 }

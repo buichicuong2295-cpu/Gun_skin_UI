@@ -17,6 +17,9 @@ var _currentItemSetIds: Array = []
 
 
 static func showPopup(parent: Node = null) -> QuickInventoryPopup:
+	if PrototypeQA.enabled():
+		PrototypeQA.open_wardrobe()
+		return null
 	parent = parent if parent else PopupManager.getParentForPopup()
 	if parent == null:
 		return null

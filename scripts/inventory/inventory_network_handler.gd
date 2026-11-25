@@ -43,6 +43,8 @@ func onEquipResponse(response: ItemEquipResponse) -> void:
 	var inv := InventoryLayer.getCurrent()
 	if inv:
 		inv.onEquipResponse(response.returnCode, ItemSet.getMine())
+	if PrototypeQA.enabled():
+		PrototypeQA.equipment_result.emit(response.returnCode == RETURN_CODE_EQUIP_SUCCESS)
 
 
 ## LobbyModule.equipFromFittingRoom(itemId): put an owned item in my set (sent when the inventory closes)

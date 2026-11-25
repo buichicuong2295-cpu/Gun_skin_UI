@@ -9,9 +9,9 @@ Team mở đường dẫn, vào bằng hồ sơ khách tự động và thử v�
 - Dùng client Godot hiện có để giữ giao diện, Spine, animation bắn đạn và luồng skin.
 - Server QA riêng thay thế kết nối game ở bản prototype, có phòng chơi chung tối đa 4 người và tự tạo phòng mới khi đầy.
 - Hồ sơ khách tự tạo. Không bắt nhập tài khoản hoặc ID game. Việc giữ/bỏ cổng VNG của nền tảng chờ lựa chọn người dùng và quyền nền tảng.
-- Có nút CHEAT trong bản QA: thêm vàng/kim cương/ngọc thử, cấp súng gốc để thử, gọi boss. Không có thanh toán thật.
+- Có nút TEST trong bản QA: thêm vàng/ngọc thử, cấp súng gốc thuộc năm bộ để thử, gọi boss. Không có thanh toán thật.
 - Giá trị tiền, phần thưởng và tỷ lệ bắn cá trên server QA là mô phỏng phục vụ test chức năng, không phải kết quả kiểm định cân bằng kinh tế production.
-- Phạm vi nghiệm thu là bắn cá/boss, tài nguyên, cửa hàng/túi đồ và skin. Các minigame, nạp tiền thật, mạng xã hội và sự kiện phụ không thuộc nghiệm thu này.
+- Phạm vi nghiệm thu là bắn cá/boss, tài nguyên và cùng một màn ghép, nhận, trang bị skin. Giữ cả năm bộ có skin. Các minigame, nạp tiền thật, mạng xã hội, sảnh và sự kiện phụ không được khởi tạo trong bản thử. Chi tiết trải nghiệm mới ở `docs/skin-test-ui-v2.md`.
 
 ## Giao thức và dữ liệu
 

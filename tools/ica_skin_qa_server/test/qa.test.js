@@ -4,6 +4,8 @@ import {mkdtempSync,readFileSync,rmSync,writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {WebSocket} from 'ws';
+import {EventEmitter} from 'node:events';
+import {Game} from '../src/game.js';
 import {Store,CATALOG} from '../src/store.js';
 import {Writer,Reader,requestFrame,ProtoCodec} from '../src/codec.js';
 import {createServer} from '../src/server.js';
@@ -44,10 +46,49 @@ test('two guest clients see the same room, cannot impersonate ids, and repeated 
     const result=proto.decode('ingame.ResponseFire',(await peerReply).flat());assert.equal(result.amountDead,1);assert.equal(result.userId,g1.player.id);assert.equal(app.store.get(g1.player.id).gold,before+40);
     a.send(request(1009,shot));a.send(request(1050,new Writer().int(hit.length).bytes(hit).build()));await new Promise(resolve=>setTimeout(resolve,30));assert.equal(app.store.get(g1.player.id).gold,before+40);
     const response=await send(a,32700,new Writer().string('buy').int(CATALOG[0].id).build());assert.equal(JSON.parse(response.string()).ok,true);assert.equal(app.store.get(g1.player.id).inventory[CATALOG[0].id],1);
+    await send(a,1023);await send(a,1001);await send(a,1002,new Writer().int(1).build(),1041);
+    const secondFish=[...room.fish.values()].find(f=>f.type===1);
+    const beforeRejoin=app.store.get(g1.player.id).gold;
+    await send(a,1009,new Writer().int(10).int(7).double(.5).double(.5).double(secondFish.id).build());
+    assert.equal(app.store.get(g1.player.id).gold,beforeRejoin-10,'rejoining allows bullet ids to restart immediately');
   }finally{a?.terminate();b?.terminate();await app.close();}
+});
+
+test('simultaneous joins reserve at most four seats and leaving releases an unfinished reservation',()=>{
+  const store=new Store(),game=new Game(store,schema),clients=[];
+  try{
+    for(let i=0;i<5;i++){
+      const ws=new EventEmitter();ws.readyState=1;ws.frames=[];ws.send=data=>ws.frames.push(unpack(data));ws.close=()=>assert.fail('valid join disconnected');
+      const c=game.attach(ws,store.resolve().player);clients.push(c);ws.emit('message',request(1001),true);
+    }
+    assert.deepEqual(clients.map(c=>c.room.id),[1,1,1,1,2]);
+    for(const c of clients)c.ws.emit('message',request(1002),true);
+    assert.equal(game.rooms[0].clients.size,4);assert.equal(game.rooms[1].clients.size,1);
+    for(const c of clients)game.leave(c,false);
+    assert.equal(game.rooms[0].reservations.size,0);
+  }finally{store.close();}
+});
+
+test('rejected equipment preserves connection and hidden items remain in stored progress',()=>{
+  const store=new Store(),game=new Game(store,schema),p=store.resolve().player;
+  const ws=new EventEmitter();ws.readyState=1;ws.frames=[];ws.send=data=>ws.frames.push(unpack(data));ws.close=()=>assert.fail('rejected equipment disconnected the guest');
+  const c=game.attach(ws,p);
+  try{
+    store.mutate(p.id,p=>{p.inventory[123456]=1;p.inventory[30081]=1;});
+    const before=store.get(p.id).gold;store.buy(p.id,31017);assert.equal(store.get(p.id).gold,before,'compatible base alias is already owned');
+    ws.emit('message',request(1123,new Writer().byte(1).int(123456).build()),true);
+    assert.equal(ws.frames.find(f=>f.id===1123).r.byte(),0);
+    assert.equal(store.get(p.id).inventory[123456],1,'hidden owned items are preserved');
+    const inv=new ProtoCodec(schema).decode('inventory.ResponseInventoryList',ws.frames.find(f=>f.id===5022).r.flat());
+    assert.ok(inv.simpleItems.every(item=>item.itemId!==123456));
+    ws.emit('message',request(0),true);assert.equal(ws.frames.at(-1).id,0);
+    store.equip(p.id,[30081]);assert.deepEqual(store.get(p.id).equips,[30081]);
+  }finally{store.close();}
 });
 test('byte ranges bypass gzip and health does not require a game account',async()=>{
   const dir=mkdtempSync(join(tmpdir(),'ica-qa-static-'));writeFileSync(join(dir,'index.js'),'0123456789');writeFileSync(join(dir,'index.js.gz'),'compressed');
   const app=createServer({store:new Store(),schema,root:dir});await new Promise(resolve=>app.server.listen(0,'127.0.0.1',resolve));const base='http://127.0.0.1:'+app.server.address().port;
-  try{assert.equal((await fetch(base+'/healthz')).status,200);const r=await fetch(base+'/index.js',{headers:{Range:'bytes=2-4','Accept-Encoding':'gzip'}});assert.equal(r.status,206);assert.equal(await r.text(),'234');assert.equal(r.headers.get('content-encoding'),null);}finally{await app.close();rmSync(dir,{recursive:true,force:true});}
+  try{assert.equal((await fetch(base+'/healthz')).status,200);const r=await fetch(base+'/index.js',{headers:{Range:'bytes=2-4','Accept-Encoding':'gzip'}});assert.equal(r.status,206);assert.equal(await r.text(),'234');assert.equal(r.headers.get('content-encoding'),null);
+    const versioned=await fetch(base+'/releases/qa-v2-abc/index.js',{headers:{Range:'bytes=2-4','Accept-Encoding':'gzip'}});assert.equal(await versioned.text(),'234');assert.match(versioned.headers.get('cache-control'),/immutable/);
+  }finally{await app.close();rmSync(dir,{recursive:true,force:true});}
 });

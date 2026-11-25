@@ -11,6 +11,9 @@ static var _webPlaytestCreditPendingFor := 0
 
 
 func _ready() -> void:
+	if PrototypeQA.enabled():
+		PrototypeQA.boot()
+		return
 	if OS.has_feature("web") and OS.is_debug_build() and GC.SERVER_ID == GC.SERVER_SANDBOX:
 		EventBus.addListenerToNode(Net, CustomEvent.PROFILE_UPDATED, get_script()._ensureWebPlaytestBalance)
 	# iPhone notch / home indicator: the game in the safe area, black bands (as the JS client)

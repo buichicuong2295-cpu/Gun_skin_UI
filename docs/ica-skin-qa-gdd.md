@@ -11,7 +11,7 @@ Team mở đường dẫn, vào bằng hồ sơ khách tự động và thử v�
 - Hồ sơ khách tự tạo. Không bắt nhập tài khoản hoặc ID game. Việc giữ/bỏ cổng VNG của nền tảng chờ lựa chọn người dùng và quyền nền tảng.
 - Có nút TEST trong bản QA: thêm vàng/ngọc thử, cấp súng gốc thuộc năm bộ để thử, gọi boss. Không có thanh toán thật.
 - Giá trị tiền, phần thưởng và tỷ lệ bắn cá trên server QA là mô phỏng phục vụ test chức năng, không phải kết quả kiểm định cân bằng kinh tế production.
-- Phạm vi nghiệm thu là bắn cá/boss, tài nguyên và cùng một màn ghép, nhận, trang bị skin. Giữ cả năm bộ có skin. Các minigame, nạp tiền thật, mạng xã hội, sảnh và sự kiện phụ không được khởi tạo trong bản thử. Chi tiết trải nghiệm mới ở `docs/skin-test-ui-v2.md`.
+- Phạm vi nghiệm thu là bắn cá/boss, tài nguyên, túi đồ và hệ thống trang phục đã xây dựng trước đó. Giữ sảnh, banner, màn ghép, nhận thưởng và Trang bị hiện có cho cả năm bộ. Phương án thay bằng một màn mới đã bị rút lại theo phản hồi người dùng ngày 25/11; chỉ cải thiện từng điểm trên UI gốc. Các minigame, nạp tiền thật, mạng xã hội và sự kiện phụ không thuộc nghiệm thu. Xem trạng thái hiện hành ở `docs/ICA-QA-STATUS.md`.
 
 ## Giao thức và dữ liệu
 

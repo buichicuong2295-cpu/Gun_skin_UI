@@ -1,15 +1,18 @@
 # Independent ICA skin QA
 
-Start `tools/ica_skin_qa_server/src/server.js` with Node 24, localhost:8789. Copy `config_env.qa.example.json` to ignored `config_env.json`. This configuration routes game packets only to the independent server. Do not enable screen capture or simulator control without a new request from the owner.
+Current UI baseline was restored on 25 November. Use the original lobby, InventoryLayer, collection banners and card_demo screens. The one-page SkinTestHub was rejected and removed. Do not implement further work on that replacement.
 
-1. Guest session is created automatically. The focused wardrobe opens directly without the old lobby or account ID field.
-2. Keep all five collections in `protocol/skin_test_catalog.json`. TEST opens QA gold, pearls, scoped base weapons and boss spawning. Hidden inventory stays in saved data.
-3. Select a collection and variant, then forge nine pieces on the same page. Price, chance and the next action are visible. Claim and equip in one action; rejected equipment restores the accepted costume without losing the earned skin.
-4. The question mark opens three illustrated steps inline. It never opens automatically. SĂN BOSS enters the fishing room. Both the labelled outfit icon and the pearl guidance banner reopen the same wardrobe over the current room and stop automatic fire. Closing returns to that room; leaving the room returns directly to the wardrobe.
-5. In the inventory, click a permanently owned equipment cell. It must equip, rather than enter trial mode. Close the inventory; accepted equipment must appear in the current room and when rejoining.
-6. Compare `ItemSet.getMine().getItemIds()`, `RoomModule.getInstance().equipments`, and `RoomScene.instance.myGun.typeGunSkin`. All must refer to the accepted base weapon. Its `gun.get_costume_skin()` must match the selected collected skin.
-7. Join from another guest and confirm both seats appear. Shoot and catch a fish; gold is deducted and rewards are applied once. Restart the backend and reopen the same browser profile; wallet and bought base weapons must remain.
+Start `tools/ica_skin_qa_server/src/server.js` with Node 24 on localhost:8789. Use `config_env.qa.example.json` for the independent prototype. No ICA dev/live server is needed. Do not enable screen capture or simulator control without a new request from the owner.
 
-Backend verification: `node --test tools/ica_skin_qa_server/test/qa.test.js` covers permanent purchases, persistence, invalid spends, session identity, binary protocol, two guests in one room, duplicate hit rejection and byte-range asset serving.
+1. Automatic guest login opens the original lobby.
+2. CHEAT grants QA resources and the five base weapons, or purchases a base with QA gold. It uses no real payment.
+3. Open the original outfit catalog from the lobby or the room's SkinOutfitIcon. The feature guide opens in the feature, not on login.
+4. Select one of the five collection banners, then a variant. The original Nâng cấp action enters that collection's existing nine-piece board.
+5. Choose an unopened piece and forge through the original confirmation and pearl/light animation. After nine pieces, claim the reward and use Trang bị on the original closeup. Animation and the equipped base weapon must match in the fishing room.
+6. The room icon reopens the original catalog. Closing it retains the current room. Inventory equipment and saved puzzle progress remain in their original systems.
 
-The local QA screenshots and runtime logs are in ignored `qa_logs/`. The original checkout on E: is separate and unchanged.
+Run `tools/ica_skin_qa_server/verify-headless.ps1` for an isolated source run. The result must contain `ui: "classic"`. It checks every collection, a real forge effect and the original equipment button before entering the room. The backend uses fresh temporary SQLite data and the client a separate save; it does not overwrite normal native progress or read the screen.
+
+`node --test tools/ica_skin_qa_server/test/qa.test.js` checks permanent purchases, persistence, invalid spends, identity, binary protocol, shared rooms, duplicate rewards, join reservations and asset serving. `test/web-boot.mjs` launches only a new isolated headless Chrome profile and must reach LobbyLayer without resource or script errors.
+
+Future UX work must improve this existing system incrementally. See `docs/ICA-QA-STATUS.md` and `tools/ica_skin_qa_server/README.md` for the active release. The original source checkout on E: remains separate and unchanged.

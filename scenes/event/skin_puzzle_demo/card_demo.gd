@@ -1156,6 +1156,12 @@ func _build_board() -> void:
 
 func _build_seal_board() -> void:
 	_image(_stage, HALL, Rect2(Vector2.ZERO, DESIGN_SIZE))
+	var backdrop_dim := ColorRect.new()
+	backdrop_dim.name = "SealBackdropDim"
+	backdrop_dim.color = Color(0.02,0.04,0.08,0.40)
+	backdrop_dim.size = DESIGN_SIZE
+	backdrop_dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_stage.add_child(backdrop_dim)
 	_image(_stage, TITLE, Rect2(94, 7, 452, 124), true)
 	_event_back_button(_stage, Vector2(43, 46), queue_free)
 	_add_guide_button(Rect2(558, 17, 58, 58))

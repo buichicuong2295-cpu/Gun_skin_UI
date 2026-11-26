@@ -45,3 +45,5 @@ Người dùng yêu cầu bỏ cửa sổ thông tin Ghép mảnh thứ hai. Ch�
 Bài kiểm tra bấm thật với cả kết quả trượt/thành công xác nhận popup luôn ẩn lúc bắt đầu ghép, hiệu ứng là con của bàn chính, số ngọc đúng giá hiển thị và bấm lặp không trừ hai lần.
 
 Theo góp ý tiếp theo, tăng độ dày các luồng truyền từ ngọc đã mở vào nhân vật thêm 30%: lõi sáng 3 → 3,9 px thiết kế, quầng sáng 14 → 18,2 px. Giữ màu, độ trong, đường cong, tốc độ hạt và bố cục.
+
+Theo chú thích trên tab game, thêm lớp xanh đen tối 40% ngay sau ảnh nền của bàn ghép. Lớp này nằm dưới logo, nhân vật, ngọc và các nút, không bắt chuột/chạm. UI và hiệu ứng giữ độ sáng riêng, nền dịu hơn để chúng nổi bật.

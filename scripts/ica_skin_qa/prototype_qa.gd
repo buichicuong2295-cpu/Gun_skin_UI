@@ -46,6 +46,10 @@ func _preview_touch_guide(id: int) -> void:
 		return
 	_guide_preview_opened = true
 	var screen := ScreenMgr.getCurrScreen()
+	if not screen.is_node_ready():
+		await screen.ready
+	if ScreenMgr.getCurrScreen() != screen:
+		return
 	var entry = load("res://scenes/event/skin_puzzle_demo/lobby_icon.gd")
 	entry.open_collection_shop()
 	var catalog := screen.get_node_or_null("SkinPuzzleCatalog")

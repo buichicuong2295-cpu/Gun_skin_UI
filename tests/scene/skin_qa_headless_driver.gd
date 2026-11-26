@@ -187,6 +187,9 @@ func _guide_layout(catalog: CanvasLayer) -> void:
 		_check(physical.position.x >= -1 and physical.end.x <= dimensions.x+1 and physical.end.y <= dimensions.y+1, "guide stays inside phone viewport " + str(dimensions))
 		for label in panel.find_children("*", "Label", true, false):
 			_check(label.size.y + 1 >= label.get_minimum_size().y, "guide labels fit without clipping")
+		for button in panel.find_children("*", "Button", true, false):
+			if button.visible:
+				_check(button.get_global_rect().size.y >= 43, "guide buttons remain easy to tap on a phone")
 		if panel == guide.bubble and is_instance_valid(guide.target):
 			_check(not bounds.intersects(guide.focus_rect), "guide bubble does not cover its action")
 		for image in panel.find_children("*", "TextureRect", true, false):

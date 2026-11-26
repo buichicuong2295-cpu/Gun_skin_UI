@@ -130,7 +130,7 @@ func _ready() -> void:
 	action = _button(footer, "", _activate)
 	action.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	skip = _button(footer, "BỎ QUA", finish)
-	skip.custom_minimum_size = Vector2(136, 44)
+	skip.custom_minimum_size = Vector2(136, 76)
 	refresh.call_deferred()
 
 func _process(delta: float) -> void:
@@ -407,8 +407,8 @@ static func _label(parent: Node, text: String, font_size: int, color: Color) -> 
 static func _button(parent: Node, text: String, callback: Callable) -> Button:
 	var button := Button.new()
 	button.text = text
-	button.custom_minimum_size.y = 46
-	button.add_theme_font_size_override("font_size", 20)
+	button.custom_minimum_size.y = 76
+	button.add_theme_font_size_override("font_size", 22)
 	button.add_theme_stylebox_override("normal", _style(Color("#1e5077"), Color("#81d9ed"), 11))
 	button.add_theme_stylebox_override("hover", _style(Color("#31739e"), Color("#ffe07a"), 11))
 	button.pressed.connect(callback)

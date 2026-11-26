@@ -2,6 +2,10 @@
 
 Updated 2026-11-26, Asia/Bangkok.
 
+## Clear prestige unlock requirements
+
+The final prestige screen now has a separate reward preview above a large gold unlock condition and three prerequisite skin cards, or four for Dragon. Each card shows its art, name and claimed/missing status; tapping it opens that exact forge board without spending pearls. The final screen hides the misleading nine fragment controls and pearl-price strip. The normal forge boards and existing prestige claim/equipment actions remain intact. Source verification passed 3,426 checks, covering all five collections, three phone sizes, empty/partial/complete/claimed collection states and restoration of the normal board. The same local review tab can open `?skin-seal=1&skin-final=1` without changing progress. Preparing the local review export; team deployment remains unchanged.
+
 ## Background and equipment action polish
 
 The owner annotated the current Codex game tab to dim the forge backdrop and improve Equip/Unequip buttons using existing game art. Added a 40% dark-blue layer directly after the hall background, behind all UI and ignoring input. The detail-screen button now uses the existing gold texture for TRANG BỊ and blue texture for GỠ TRANG BỊ, a larger 380×78 hit area, bold uppercase text and a clear active status. No artwork generation or gameplay changes. The local styles are duplicated before changing state textures.

@@ -10,6 +10,8 @@ Skin cần mở nằm giữa vòng chín ngọc. Ngọc xanh 1–3, tím 4–6 v
 
 Đủ chín mảnh dùng popup nhận thưởng cũ. Sau khi nhận, nút chính mở màn Trang bị cũ. Hàng Hiệu tiếp tục yêu cầu đủ bốn skin Rồng hoặc ba skin của từng bộ khác; không được ghép trực tiếp. Thanh tiến độ Hàng Hiệu hiển thị số skin đã thu thay vì báo thiếu chín mảnh.
 
+Màn Hàng Hiệu có layout riêng: phần thưởng lớn ở trên, tiến độ bộ sưu tập, rồi khung điều kiện chữ vàng lớn “THU ĐỦ 3/4 SKIN DƯỚI ĐỂ MỞ KHÓA”. Từng skin cần thu có hình, tên và trạng thái ĐÃ NHẬN/CẦN THU; chạm thẻ vào đúng bàn ghép, không tiêu ngọc. Không hiện vòng chín ngọc, giá ghép hay lời nhắc chạm ngọc trên màn này. Nút chính GHÉP SKIN CÒN THIẾU đưa tới skin chưa nhận; đủ bộ vẫn dùng Nhận thưởng và Trang bị hiện có. Bàn ghép các skin trước giữ nguyên.
+
 Ẩn nút CHEAT nổi khi bàn ghép đang mở; nút trở lại khi đóng bàn. Các công cụ thử còn ở sảnh. Hướng dẫn chạm bám viên ngọc và nút Ghép thật, vẫn cho bỏ qua và xem lại.
 
 ## Cấu trúc
@@ -27,6 +29,8 @@ Prompt chỉnh cuối: "Edit target: the attached transparent mobile fantasy gam
 ## Xem và kiểm tra
 
 Mở `http://127.0.0.1:8789/?skin-seal=1` để vào thẳng bàn Ca Sĩ Nhí. Tham số này chỉ mở màn và tắt hướng dẫn trong phiên xem, không cấp skin/ngọc, không sửa tiến độ và không ghi trạng thái bỏ qua hướng dẫn. URL thường vẫn vào sảnh.
+
+Thêm `&skin-final=1` để xem trực tiếp layout Hàng Hiệu của Ca Sĩ Nhí trong cùng tab. Đây cũng chỉ là chọn màn xem, không mở khóa hay thay dữ liệu.
 
 Bài kiểm tra headless dùng server, ví và tệp tiến độ riêng. Kiểm tra năm bộ qua ghép, nhận thưởng và Trang bị thật; vùng bấm trên ba kích thước điện thoại; chọn ba màu không trừ ngọc; thiếu ngọc dẫn về nguồn; lặp bấm không trừ hai lần; ghép trượt/thành công; tải lại tệp lưu; chín ngọc mở vẫn hiện nhưng không ghép lại; mục tiêu Hàng Hiệu; hướng dẫn và nút CHEAT sau khi thoát. Không đọc hoặc chụp màn hình người dùng. Các cảnh báo dọn ObjectDB/resource lúc thoát Godot đã có ở baseline vẫn còn.
 

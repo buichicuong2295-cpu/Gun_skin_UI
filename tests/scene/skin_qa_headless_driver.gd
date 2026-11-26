@@ -96,6 +96,7 @@ func _ready() -> void:
 		board._variant = Catalog.PLATINUM
 		board._refresh()
 		_check(board._seal_progress.max_value == board._progress.board_count() and board._seal_progress.value == 1, "prestige displays the real collection goal: four dragon skins or three other skins")
+		await _test_prestige_requirements(board)
 		for button in board._piece_buttons:
 			_check(button.disabled, "prestige cannot be forged as a normal fragment")
 		var prestige_wallet: int = board._progress.pearl_total()
@@ -154,6 +155,47 @@ func _ready() -> void:
 		await _until(func(): return ScreenMgr.getCurrScreen() is LobbyLayer, "return to original lobby", 15000)
 	print("[SkinQA_RESULT] ", JSON.stringify({"checks": checks, "failures": failures, "elapsed_ms": Time.get_ticks_msec() - started, "screen_capture": false, "ui": "classic"}))
 	get_tree().quit(0 if failures.is_empty() else 1)
+
+func _test_prestige_requirements(board: CanvasLayer) -> void:
+	var wallet: int = board._progress.pearl_total()
+	var total: int = board._progress.board_count()
+	_check(board._prestige_cards.size() == total and board._prestige_requirement_title.text.contains(str(total)), "prestige explains the actual number of prerequisite skins")
+	_check(not board._seal_board.visible and not board._seal_cost_panel.visible and not board._seal_instruction.visible, "prestige replaces fragment controls with collection requirements")
+	_check(board._prestige_card_status[0].text == "ĐÃ NHẬN" and board._prestige_card_status[1].text == "CẦN THU", "requirements distinguish claimed skins from missing skins")
+	board._root.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
+	for dimensions in [Vector2(640,1136),Vector2(375,812),Vector2(480,852)]:
+		board._root.size = dimensions
+		board._fit_stage()
+		await get_tree().process_frame
+		var phone := Rect2(Vector2.ZERO,dimensions)
+		for control in [board._prestige_preview.get_child(1),board._prestige_requirements,board._seal_progress,board._seal_action]:
+			_check(phone.encloses(control.get_global_rect()), "prestige preview, condition, progress and action fit the phone")
+		_check(not board._prestige_requirements.get_global_rect().intersects(board._seal_action.get_global_rect()), "large unlock explanation leaves the main action clear")
+		for card in board._prestige_cards:
+			_check(phone.encloses(card.get_global_rect()) and card.get_global_rect().size.x >= 44 and card.get_global_rect().size.y >= 44, "every prerequisite remains readable and tappable on the phone")
+			_check(card.get_child(1).get_minimum_size().y <= 48, "prerequisite names fit above their status without clipping")
+		_check(board._prestige_requirement_title.get_minimum_size().x <= 548, "the complete unlock condition fits on one clear line")
+	board._root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	board._fit_stage()
+	board._prestige_cards[1].pressed.emit()
+	_check(board._variant == 1 and board._seal_board.visible and not board._prestige_requirements.visible and board._seal_progress.position.y == 759, "tapping a missing skin restores its original forge board")
+	_check(board._progress.pearl_total() == wallet, "opening a prerequisite does not spend pearls")
+	board._variant = Catalog.PLATINUM
+	board._refresh()
+	var saved_claims: int = board._progress._claimed
+	var saved_prestige: bool = board._progress.claimed_prestige
+	board._progress._claimed = 0
+	board._refresh()
+	_check(board._seal_progress.value == 0 and board._prestige_card_status.all(func(label): return label.text == "CẦN THU") and not board._collect.visible, "new collectors see every missing skin and cannot claim prestige early")
+	board._progress._claimed = (1 << total)-1
+	board._refresh()
+	_check(board._collect.visible and board._prestige_requirement_title.text == "ĐÃ MỞ KHÓA SKIN HÀNG HIỆU", "completing all prerequisites exposes the original prestige reward action")
+	board._progress.claimed_prestige = true
+	board._refresh()
+	_check(not board._collect.visible and board._seal_action.visible and board._seal_action.text == "XEM / TRANG BỊ", "claimed prestige preserves the route to equipment")
+	board._progress._claimed = saved_claims
+	board._progress.claimed_prestige = saved_prestige
+	board._refresh()
 
 func _test_seal_board(board: CanvasLayer) -> void:
 	board._refresh()

@@ -96,7 +96,8 @@ func _preview_touch_guide(id: int) -> void:
 		var guide = load("res://scenes/event/skin_puzzle_demo/touch_guide.gd")
 		if _seal_preview:
 			guide.session(catalog._progress).active = false
-			catalog._open_collection("carrot",0,true)
+			var variant := Progress.BOARD_COUNT if bool(JavaScriptBridge.eval("new URLSearchParams(window.location.search).get('skin-final') === '1'",true)) else 0
+			catalog._open_collection("carrot",variant,true)
 		else:
 			guide.restart(catalog, true)
 

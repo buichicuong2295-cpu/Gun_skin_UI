@@ -191,6 +191,15 @@ var _undo_feedback: Tween
 var _root: ColorRect
 var _touch_guide: Control
 var _seal_board: Control
+var _seal_frame: Panel
+var _seal_instruction: Label
+var _seal_cost_panel: Panel
+var _prestige_preview: Control
+var _prestige_requirements: Panel
+var _prestige_requirement_title: Label
+var _prestige_requirement_hint: Label
+var _prestige_cards: Array[Button] = []
+var _prestige_card_status: Array[Label] = []
 var _seal_selected := -1
 var _seal_action: Button
 var _seal_cost: Label
@@ -1195,6 +1204,7 @@ func _build_seal_board() -> void:
 	_seal_rank = _label(rarity,Rect2(0,0,184,32),"",22)
 	var panel := Panel.new()
 	panel.name = "SealFrame"
+	_seal_frame = panel
 	panel.position = Vector2(25,218)
 	panel.size = Vector2(590,593)
 	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -1222,8 +1232,9 @@ func _build_seal_board() -> void:
 	_stage.add_child(_seal_progress)
 	_count = _label(_stage,Rect2(76,760,240,36),"",21)
 	_seal_remaining = _label(_stage,Rect2(324,760,240,36),"",20)
-	_label(_stage,Rect2(54,814,532,34),"Chạm ngọc để mở phong ấn",24)
+	_seal_instruction = _label(_stage,Rect2(54,814,532,34),"Chạm ngọc để mở phong ấn",24)
 	var cost_panel := Panel.new()
+	_seal_cost_panel = cost_panel
 	cost_panel.position = Vector2(61,853)
 	cost_panel.size = Vector2(518,55)
 	cost_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -1233,6 +1244,7 @@ func _build_seal_board() -> void:
 	_seal_cost = _label(cost_panel,Rect2(63,1,200,52),"",25)
 	_seal_chance = _label(cost_panel,Rect2(275,1,227,52),"",23)
 	_seal_chance.add_theme_color_override("font_color",Color("#ffe07c"))
+	_build_prestige_requirements()
 	_seal_action = _pill(Rect2(120,925,400,78),"CHỌN NGỌC CẦN GHÉP",_seal_primary,27)
 	_style_variant_upgrade(_seal_action)
 	_collect = _image_button(_stage,CLAIM,Rect2(174,917,292,97),_show_reward,"Nhận skin")
@@ -1279,6 +1291,71 @@ func _select_seal(slot: int) -> void:
 	_refresh()
 
 
+func _build_prestige_requirements() -> void:
+	_prestige_preview = Control.new()
+	_prestige_preview.name = "PrestigeRewardPreview"
+	_prestige_preview.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_stage.add_child(_prestige_preview)
+	var heading := _label(_prestige_preview,Rect2(55,231,530,36),"PHẦN THƯỞNG CUỐI BỘ SƯU TẬP",23)
+	heading.add_theme_color_override("font_color",Color("#ffe07c"))
+	_image(_prestige_preview,_reward_texture(PLATINUM),Rect2(140,269,360,322),true)
+	_prestige_requirements = Panel.new()
+	_prestige_requirements.name = "PrestigeRequirements"
+	_prestige_requirements.position = Vector2(36,658)
+	_prestige_requirements.size = Vector2(568,250)
+	_prestige_requirements.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_prestige_requirements.add_theme_stylebox_override("panel",_panel_style(Color("#102843f5"),Color("#ffda71"),22))
+	_stage.add_child(_prestige_requirements)
+	_prestige_requirement_title = _label(_prestige_requirements,Rect2(10,8,548,38),"",27)
+	_prestige_requirement_title.add_theme_color_override("font_color",Color("#ffe07c"))
+	_prestige_requirement_hint = _label(_prestige_requirements,Rect2(12,46,544,29),"Ghép đủ 9 mảnh và nhận từng skin trước.",21)
+	var total := _progress.board_count()
+	var width := (536.0-10.0*(total-1))/total
+	for index in total:
+		var card := _pill(Rect2(16+index*(width+10),82,width,158),"",_open_required_skin.bind(index),18,_prestige_requirements)
+		card.name = "RequiredSkin%d" % index
+		card.accessibility_name = _skin_name(index)
+		_image(card,_reward_texture(index),Rect2(7,4,width-14,76),true)
+		var title := _label(card,Rect2(4,80,width-8,48),NAMES[index] if selected_collection == "dragon" else _skin_name(index),17)
+		title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		var status := _label(card,Rect2(3,128,width-6,27),"",19)
+		_prestige_cards.append(card)
+		_prestige_card_status.append(status)
+
+
+func _open_required_skin(index: int) -> void:
+	if _busy or _forge_breaking:
+		return
+	_variant = index
+	_seal_selected = -1
+	_refresh()
+
+
+func _refresh_prestige_layout(platinum: bool, received: bool) -> void:
+	_seal_board.visible = not platinum
+	_prestige_preview.visible = platinum
+	_prestige_requirements.visible = platinum
+	_seal_instruction.visible = not platinum
+	_seal_cost_panel.visible = not platinum
+	_seal_frame.size.y = 425 if platinum else 593
+	_seal_progress.position.y = 602 if platinum else 759
+	_count.position.y = 603 if platinum else 760
+	_seal_remaining.position.y = 603 if platinum else 760
+	if not platinum:
+		return
+	var total := _progress.board_count()
+	var collected := _progress.count_claimed()
+	_prestige_requirement_title.text = "ĐÃ MỞ KHÓA SKIN HÀNG HIỆU" if received or collected == total else "THU ĐỦ %d SKIN DƯỚI ĐỂ MỞ KHÓA" % total
+	_prestige_requirement_hint.text = "Đã hoàn thành bộ sưu tập. Nhận và trang bị ngay!" if collected == total else "Ghép đủ 9 mảnh và nhận từng skin trước."
+	for index in total:
+		var owned := _progress.is_claimed(index)
+		_prestige_card_status[index].text = "ĐÃ NHẬN" if owned else "CẦN THU"
+		_prestige_card_status[index].add_theme_color_override("font_color",Color("#aaffbd") if owned else Color("#ffe07c"))
+		_prestige_cards[index].add_theme_stylebox_override("normal",_panel_style(Color("#214b4b") if owned else Color("#23365b"),Color("#70d68a") if owned else Color("#ffda71"),14))
+		_prestige_cards[index].disabled = _busy or _forge_breaking
+	_balance.text = "Chạm skin còn thiếu để vào ghép." if collected < total else ""
+
+
 func _seal_primary() -> void:
 	if _busy or _forge_breaking:
 		return
@@ -1320,7 +1397,7 @@ func _refresh_seal_board(platinum: bool, count: int, received: bool) -> void:
 		_seal_cost.text = "ĐÃ NHẬN SKIN"
 		_seal_chance.text = "HOÀN THÀNH"
 	elif platinum:
-		_seal_action.text = "XEM SKIN CẦN THU"
+		_seal_action.text = "GHÉP SKIN CÒN THIẾU"
 		_seal_cost.text = "%d / %d SKIN" % [_progress.count_claimed(),_progress.board_count()]
 		_seal_chance.text = "MỞ HÀNG HIỆU"
 	elif _seal_selected < 0:
@@ -1337,6 +1414,7 @@ func _refresh_seal_board(platinum: bool, count: int, received: bool) -> void:
 	if _busy or _forge_breaking:
 		_seal_action.text = "ĐANG GHÉP..."
 		_balance.hide()
+	_refresh_prestige_layout(platinum,received)
 
 
 

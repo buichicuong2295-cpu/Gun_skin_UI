@@ -12,6 +12,7 @@ const base = new URL(startUrl).origin;
 const guidePreview = new URL(startUrl).searchParams.get('skin-guide') === '1';
 const sealPreview = new URL(startUrl).searchParams.get('skin-seal') === '1';
 const finalPreview = sealPreview && new URL(startUrl).searchParams.get('skin-final') === '1';
+const wardrobePreview = new URL(startUrl).searchParams.get('skin-collection') === '1';
 const expectedScreen = process.argv[3] || 'LobbyLayer';
 assert.equal(new URL(base).hostname, '127.0.0.1', 'This test only inspects its own localhost build');
 const profile = fs.mkdtempSync(path.join(project, 'qa_logs/web-boot-'));
@@ -86,7 +87,8 @@ try {
     const state = await send('Runtime.evaluate', {expression: 'Boolean(!document.querySelector("#status") && document.querySelector("canvas")?.width > 0)', returnByValue: true});
     const guideReady = !guidePreview || logs.some(line => line.includes('[SkinTouchGuide] collection'));
     const sealReady = !sealPreview || logs.some(line => line.includes('[SkinSealBoard] ready: 9 nodes'));
-    if (state.result.value && socketFrames > 10 && guideReady && sealReady && logs.some(line => line.includes('[FrameLog] ' + expectedScreen))) { ready = true; break; }
+    const wardrobeReady = !wardrobePreview || logs.some(line => line.includes('[SkinCollection] ready: 21 skins in 5 tiers'));
+    if (state.result.value && socketFrames > 10 && guideReady && sealReady && wardrobeReady && logs.some(line => line.includes('[FrameLog] ' + expectedScreen))) { ready = true; break; }
     if (errors.some(error => /SCRIPT ERROR|Parse Error|Failed loading resource|Resource file not found|abort\(/.test(error))) break;
   }
   await delay(1500);
@@ -123,7 +125,7 @@ try {
     sealColors = sampled.result.value;
   }
   const health = await (await fetch(base + '/healthz')).json();
-  const result = {ready, expectedScreen, guidePreview, sealPreview, finalPreview, sealColors, socketFrames, sessions: health.sessions, hosts: [...hosts], failed, errors, screen_capture: false};
+  const result = {ready, expectedScreen, guidePreview, sealPreview, finalPreview, wardrobePreview, sealColors, socketFrames, sessions: health.sessions, hosts: [...hosts], failed, errors, screen_capture: false};
   fs.writeFileSync(path.join(project, 'qa_logs/restored-web-boot.json'), JSON.stringify(result, null, 2));
   fs.writeFileSync(path.join(project, 'qa_logs/restored-web-console.log'), logs.join('\n'));
   console.log(JSON.stringify(result));

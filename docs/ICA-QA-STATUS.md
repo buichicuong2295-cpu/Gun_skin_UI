@@ -2,6 +2,12 @@
 
 Updated 2026-11-26, Asia/Bangkok.
 
+## Grouped skin collection
+
+The collection now shows all 21 skins in one scrollable page, grouped in ascending rarity from Common to Prestige. Each group has a rarity heading/icon and a three-column grid. Slots show only skin illustration and name, using the group's rarity color; unowned artwork is no longer greyed out. Removed repeated family/status text and ownership totals. The five lower rarity controls now jump to a group instead of hiding the other groups. Content builds only when first opened, with tutorial overlays and the floating CHEAT control hidden until leaving. Existing skin detail/equipment callbacks and ownership/progression remain unchanged. See `docs/skin-collection-layout.md`. Direct local preview: `?skin-collection=1`.
+
+Verification passed 3,761 checks: all 21 entries, exact group membership and order, full-color artwork, correct rarity colors, uncut names/phone widths, real jump controls, original detail action and unchanged pearls, plus the existing forge/equip/room flows for all five collections. The first run encountered the previously observed room-entry timeout after the second collection; logs are retained as `qa_logs/collection-first-flow.log` and `qa_logs/collection-first-errors.log`. The verifier now uses real-time gameplay while in the room, keeping accelerated time for UI animations, and records WebSocket closure diagnostics if a failure recurs. A failed room entry now ends the test clearly instead of cascading into nil accesses. The fresh complete run passed in 29 seconds; no production network behavior was changed. Preparing the local web review update; team deployment remains unchanged.
+
 ## Larger banner upgrade actions
 
 Removed the visible inline “Xem chi tiết” label from owned skin banners; the full banner retains its detail action and accessible action name. Enlarged each variant's Nâng cấp button from 154×52 to 185×63 and font 23 to 28, approximately twenty percent. Moved it up six pixels to keep the lower margin and narrowed the neighboring requirement label so it remains inside the text area, before the character art. Button callbacks, ownership status and forge rules are unchanged. The existing verification passed 3,539 checks on all five collections. Preparing the local web review update; team deployment remains unchanged.

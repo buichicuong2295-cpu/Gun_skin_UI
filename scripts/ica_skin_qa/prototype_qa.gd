@@ -16,6 +16,7 @@ var _temporary_session := OS.get_cmdline_user_args().has("--qa-verification")
 var _guide_preview_opened := false
 var _cheat_button: Button
 var _seal_preview := false
+var _wardrobe_preview := false
 
 func enabled() -> bool:
 	return not GC.PROTOTYPE_SERVER.is_empty()
@@ -66,7 +67,8 @@ func _ready() -> void:
 	_build_ui()
 	if OS.has_feature("web"):
 		_seal_preview = bool(JavaScriptBridge.eval("new URLSearchParams(window.location.search).get('skin-seal') === '1'",true))
-		if _seal_preview or bool(JavaScriptBridge.eval("new URLSearchParams(window.location.search).get('skin-guide') === '1'", true)):
+		_wardrobe_preview = bool(JavaScriptBridge.eval("new URLSearchParams(window.location.search).get('skin-collection') === '1'",true))
+		if _seal_preview or _wardrobe_preview or bool(JavaScriptBridge.eval("new URLSearchParams(window.location.search).get('skin-guide') === '1'", true)):
 			ScreenMgr.screen_changed.connect(_preview_touch_guide)
 
 func refresh_test_controls() -> void:
@@ -74,7 +76,7 @@ func refresh_test_controls() -> void:
 		return
 	var board_open := false
 	for ui in get_tree().get_nodes_in_group("qa_skin_ui"):
-		if is_instance_valid(ui._seal_board) and ui._root.is_visible_in_tree():
+		if ui._root.is_visible_in_tree() and (is_instance_valid(ui._seal_board) or (is_instance_valid(ui._wardrobe) and ui._wardrobe.visible)):
 			board_open = true
 	_cheat_button.visible = not board_open
 	if board_open:
@@ -94,7 +96,10 @@ func _preview_touch_guide(id: int) -> void:
 	var catalog := screen.get_node_or_null("SkinPuzzleCatalog")
 	if catalog:
 		var guide = load("res://scenes/event/skin_puzzle_demo/touch_guide.gd")
-		if _seal_preview:
+		if _wardrobe_preview:
+			guide.session(catalog._progress).active = false
+			catalog._show_wardrobe()
+		elif _seal_preview:
 			guide.session(catalog._progress).active = false
 			var variant := Progress.BOARD_COUNT if bool(JavaScriptBridge.eval("new URLSearchParams(window.location.search).get('skin-final') === '1'",true)) else 0
 			catalog._open_collection("carrot",variant,true)

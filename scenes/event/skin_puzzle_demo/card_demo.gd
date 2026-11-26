@@ -122,9 +122,11 @@ var _owned_gun_skin_count: Label
 var _gun_skin_closeup: Control
 var _gun_skin_preview: Control
 var _wardrobe: Control
-var _wardrobe_grid: GridContainer
-var _wardrobe_summary: Label
-var _wardrobe_empty: Label
+var _wardrobe_scroll: ScrollContainer
+var _wardrobe_sections: VBoxContainer
+var _wardrobe_grids: Array[GridContainer] = []
+var _wardrobe_headers: Array[Control] = []
+var _wardrobe_tabs: Array[Button] = []
 var _wardrobe_tier := 0
 var _entry_pearls := 0
 var _entry_ready := false
@@ -895,59 +897,52 @@ func _build_wardrobe() -> void:
 	overlay.z_index = 5
 	_stage.add_child(overlay)
 	_wardrobe = overlay
-	_image(overlay, HALL, Rect2(Vector2.ZERO, DESIGN_SIZE)).self_modulate = Color("#363461")
-	_halo(overlay, Rect2(5, -190, 630, 570), Color("#9c6bff73"))
-	_event_back_button(overlay, Vector2(49, 56), _close_wardrobe)
-	var title := _label(overlay, Rect2(80, 24, 480, 65), "BỘ SƯU TẬP SỰ KIỆN", 36)
-	title.add_theme_color_override("font_color", Color("#fff1ce"))
+	_image(overlay,HALL,Rect2(Vector2.ZERO,DESIGN_SIZE)).self_modulate = Color("#363461")
+	_event_back_button(overlay,Vector2(49,56),_close_wardrobe)
+	_label(overlay,Rect2(80,24,480,65),"BỘ SƯU TẬP SKIN",36).add_theme_color_override("font_color",Color("#fff1ce"))
 	_add_wardrobe_tier_tabs(overlay)
-	_wardrobe_summary = _label(overlay, Rect2(34, 89, 572, 40), "", 21)
-	_wardrobe_summary.add_theme_color_override("font_color", Color("#d4c6ff"))
-
-	var scroll := ScrollContainer.new()
-	scroll.position = Vector2(34, 141)
-	scroll.size = Vector2(572, 801)
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	scroll.follow_focus = true
-	overlay.add_child(scroll)
-	_wardrobe_grid = GridContainer.new()
-	_wardrobe_grid.columns = 2
-	_wardrobe_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_wardrobe_grid.add_theme_constant_override("h_separation", 16)
-	_wardrobe_grid.add_theme_constant_override("v_separation", 15)
-	scroll.add_child(_wardrobe_grid)
-	_wardrobe_empty = _label(overlay, Rect2(42, 310, 556, 100), "Chưa có skin ở hạng này", 24)
+	_wardrobe_scroll = ScrollContainer.new()
+	_wardrobe_scroll.position = Vector2(34,112)
+	_wardrobe_scroll.size = Vector2(572,830)
+	_wardrobe_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_wardrobe_scroll.follow_focus = true
+	overlay.add_child(_wardrobe_scroll)
+	_wardrobe_sections = VBoxContainer.new()
+	_wardrobe_sections.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_wardrobe_sections.add_theme_constant_override("separation",14)
+	_wardrobe_scroll.add_child(_wardrobe_sections)
 	overlay.hide()
 
 
 func _add_wardrobe_tier_tabs(parent: Control) -> void:
 	var tabs := HBoxContainer.new()
-	tabs.position = Vector2(34, 968)
-	tabs.add_theme_constant_override("separation", 8)
+	tabs.position = Vector2(34,968)
+	tabs.add_theme_constant_override("separation",8)
 	parent.add_child(tabs)
 	var group := ButtonGroup.new()
 	for rank in GUN_SKIN_TIERS.size():
 		var rarity: Array = GUN_SKIN_TIERS[rank]
 		var accent: Color = rarity[2]
 		var tab := Button.new()
-		tab.custom_minimum_size = Vector2(108, 88)
+		tab.custom_minimum_size = Vector2(108,88)
 		tab.accessibility_name = rarity[0]
+		tab.tooltip_text = "Đến nhóm " + str(rarity[0])
 		tab.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		tab.toggle_mode = true
 		tab.button_group = group
 		tab.set_pressed_no_signal(rank == _wardrobe_tier)
-		tab.add_theme_stylebox_override("normal", _panel_style(Color("#142341"), Color(accent, 0.40), 13))
-		tab.add_theme_stylebox_override("hover", _panel_style(Color("#283b60"), Color(accent, 0.75), 13))
-		var selected := _panel_style(Color("#172642").lerp(accent, 0.25), accent, 13)
-		selected.shadow_color = Color(accent, 0.32)
+		tab.add_theme_stylebox_override("normal",_panel_style(Color("#142341"),Color(accent,.40),13))
+		tab.add_theme_stylebox_override("hover",_panel_style(Color("#283b60"),Color(accent,.75),13))
+		var selected := _panel_style(Color("#172642").lerp(accent,.25),accent,13)
+		selected.shadow_color = Color(accent,.32)
 		selected.shadow_size = 5
-		tab.add_theme_stylebox_override("pressed", selected)
-		tab.add_theme_stylebox_override("hover_pressed", selected)
+		tab.add_theme_stylebox_override("pressed",selected)
+		tab.add_theme_stylebox_override("hover_pressed",selected)
 		tab.pressed.connect(_select_wardrobe_tier.bind(rank))
 		tabs.add_child(tab)
-		_image(tab, rarity[3], Rect2(32, 7, 44, 44), true)
-		var name_label := _label(tab, Rect2(3, 53, 102, 27), rarity[0], 14)
-		name_label.add_theme_color_override("font_color", accent.lerp(Color.WHITE, 0.24))
+		_wardrobe_tabs.append(tab)
+		_image(tab,rarity[3],Rect2(32,7,44,44),true)
+		_label(tab,Rect2(3,53,102,27),rarity[0],14).add_theme_color_override("font_color",accent.lightened(.14))
 
 
 func _close_wardrobe() -> void:
@@ -955,130 +950,97 @@ func _close_wardrobe() -> void:
 		queue_free()
 	else:
 		_wardrobe.hide()
+	PrototypeQA.refresh_test_controls.call_deferred()
 
 
 func _show_wardrobe() -> void:
+	if _wardrobe_grids.is_empty():
+		_populate_wardrobe()
 	_wardrobe.show()
-	_select_wardrobe_tier(_wardrobe_tier)
+	PrototypeQA.refresh_test_controls.call_deferred()
+	_select_wardrobe_tier.call_deferred(_wardrobe_tier)
 
 
 func _select_wardrobe_tier(rank: int) -> void:
-	_wardrobe_tier = rank
-	for card in _wardrobe_grid.get_children():
-		_wardrobe_grid.remove_child(card)
-		card.queue_free()
+	_wardrobe_tier = clampi(rank,0,GUN_SKIN_TIERS.size()-1)
+	for index in _wardrobe_tabs.size():
+		_wardrobe_tabs[index].set_pressed_no_signal(index == _wardrobe_tier)
+	if not _wardrobe_headers.is_empty():
+		_wardrobe_scroll.scroll_vertical = int(_wardrobe_headers[_wardrobe_tier].position.y)
 
-	var owned_count := 0
-	if rank < DRAGONS.size():
-		var owned := _progress.owns_variant("dragon", rank)
-		_add_wardrobe_card(NAMES[rank], "Rồng", DRAGONS[rank], rank, REWARD_COLORS[rank], "dragon", rank, rank)
-		owned_count += int(owned)
-	if rank > 0:
-		var index := rank - 1
+
+func _populate_wardrobe() -> void:
+	for rank in GUN_SKIN_TIERS.size():
+		var rarity: Array = GUN_SKIN_TIERS[rank]
+		var tint: Color = rarity[2]
+		var header := Panel.new()
+		header.name = "CollectionTier%d" % rank
+		header.custom_minimum_size.y = 48
+		header.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		header.add_theme_stylebox_override("panel",_panel_style(tint.darkened(.78),tint,12))
+		_wardrobe_sections.add_child(header)
+		_wardrobe_headers.append(header)
+		_image(header,rarity[3],Rect2(12,4,40,40),true)
+		var heading := _label(header,Rect2(64,2,460,44),rarity[0],26)
+		heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		heading.add_theme_color_override("font_color",tint.lightened(.18))
+		var grid := GridContainer.new()
+		grid.name = "CollectionTierGrid%d" % rank
+		grid.columns = 3
+		grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		grid.add_theme_constant_override("h_separation",12)
+		grid.add_theme_constant_override("v_separation",12)
+		_wardrobe_sections.add_child(grid)
+		_wardrobe_grids.append(grid)
+		_add_wardrobe_card(grid,NAMES[rank],DRAGONS[rank],rank,"dragon",rank)
+		if rank == 0:
+			continue
+		var index := rank-1
 		for skin: Array in GUN_SKIN_SETS:
-			if index >= skin[2].size():
-				continue
 			var option: Array = skin[2][index]
-			var variant: int = PLATINUM if index == skin[2].size() - 1 else index
-			var owned := _progress.owns_variant(skin[1], variant)
-			_add_wardrobe_card(option[0], skin[0], _gun_skin_art(option[1]), rank, GUN_SKIN_TIERS[rank][2], str(skin[1]), variant)
-			owned_count += int(owned)
-
-	var count := _wardrobe_grid.get_child_count()
-	_wardrobe_summary.text = "Đã sở hữu %d/%d" % [owned_count, count]
-	_wardrobe_empty.visible = count == 0
-	var scroll := _wardrobe_grid.get_parent() as ScrollContainer
-	scroll.scroll_vertical = 0
+			var variant: int = PLATINUM if index == skin[2].size()-1 else index
+			_add_wardrobe_card(grid,option[0],_gun_skin_art(option[1]),rank,str(skin[1]),variant)
+	var skin_count := 0
+	for grid in _wardrobe_grids:
+		skin_count += grid.get_child_count()
+	print("[SkinCollection] ready: %d skins in %d tiers" % [skin_count,_wardrobe_grids.size()])
 
 
-func _add_wardrobe_card(title: String, family: String, art: Texture2D, rank: int, tint: Color, collection: String, variant: int, element := -1) -> void:
-	var owned := _progress.owns_variant(collection, variant)
+func _add_wardrobe_card(grid: GridContainer, title: String, art: Texture2D, rank: int, collection: String, variant: int) -> void:
+	var tint: Color = GUN_SKIN_TIERS[rank][2]
 	var card := Panel.new()
-	card.custom_minimum_size = Vector2(267, 314)
+	card.name = "CollectionSkin_%s_%d" % [collection,variant]
+	card.set_meta("rarity_rank",rank)
+	card.custom_minimum_size = Vector2(172,240)
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_wardrobe_grid.add_child(card)
-	var glass := _apply_slot_glass(card, rank == PLATINUM)
-	if not owned:
-		tint = tint.lerp(Color("#65708c"), 0.80)
+	grid.add_child(card)
+	var glass := _apply_slot_glass(card,rank == PLATINUM)
 	var finish := glass.material.duplicate() as ShaderMaterial
-	finish.set_shader_parameter("upper_tint", Color("#201c49").lerp(tint, 0.45))
-	finish.set_shader_parameter("lower_tint", Color("#111832").lerp(tint, 0.14))
-	finish.set_shader_parameter("rim_tint", tint.lightened(0.26))
+	finish.set_shader_parameter("upper_tint",tint.darkened(.38))
+	finish.set_shader_parameter("lower_tint",tint.darkened(.75))
+	finish.set_shader_parameter("rim_tint",tint)
 	glass.material = finish
-
-	var halo := _halo(card, Rect2(24, 47, 219, 140), Color(tint, 0.64 if owned else 0.23))
-	halo.set_anchor(SIDE_RIGHT, 1.0)
-	halo.offset_right = -24.0
-	var portrait := _image(card, art, Rect2(18, 54, 231, 126), true)
-	portrait.set_anchor(SIDE_RIGHT, 1.0)
-	portrait.offset_right = -18.0
-	if not owned:
-		portrait.self_modulate = Color("#707789")
-	var rarity: Array = GUN_SKIN_TIERS[rank]
-	_image(card, rarity[3], Rect2(213, 14, 39, 39), true)
-	var rarity_label := _label(card, Rect2(65, 17, 142, 31), rarity[0], 15)
-	rarity_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	rarity_label.add_theme_color_override("font_color", rarity[2])
-	if element >= 0 and element < PLATINUM:
-		_add_wardrobe_element(card, element, tint)
-
+	var portrait := _image(card,art,Rect2(8,8,156,156),true)
+	portrait.name = "CollectionSkinArt"
+	portrait.set_anchor(SIDE_RIGHT,1.0)
+	portrait.offset_right = -8.0
 	var caption := Panel.new()
 	caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	caption.add_theme_stylebox_override("panel", _panel_style(Color("#10172ded"), Color(tint, 0.55), 13))
+	caption.add_theme_stylebox_override("panel",_panel_style(tint.darkened(.86),Color(tint,.55),10))
 	card.add_child(caption)
 	caption.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
-	caption.offset_left = 19.0
-	caption.offset_right = -19.0
-	caption.offset_top = -125.0
-	caption.offset_bottom = -24.0
-	var family_label := _label(caption, Rect2(8, 5, 213, 22), family, 15)
-	family_label.add_theme_color_override("font_color", tint.lightened(0.27))
-	family_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	var name_label := _label(caption, Rect2(8, 28, 213, 49), title, 22)
+	caption.offset_left = 8.0
+	caption.offset_right = -8.0
+	caption.offset_top = -68.0
+	caption.offset_bottom = -8.0
+	var name_label := _label(caption,Rect2(5,2,146,56),title,18)
 	name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	var status := _label(caption, Rect2(8, 76, 213, 20), "", 14)
-	var refresh := func():
-		var active := _progress.equipped_variant(collection) == variant
-		status.text = "Đang trang bị" if active else ("Đã sở hữu" if owned else "Chưa sở hữu")
-		status.add_theme_color_override("font_color", Color("#ffe08c") if active else (Color("#aaf0c2") if owned else Color("#c4cde3")))
-	refresh.call()
-	_progress.changed.connect(refresh)
-	card.tree_exiting.connect(func(): _progress.changed.disconnect(refresh))
-	for caption_label in [family_label, name_label, status]:
-		caption_label.set_anchor(SIDE_RIGHT, 1.0)
-		caption_label.offset_right = -8.0
+	name_label.set_anchor(SIDE_RIGHT,1.0)
+	name_label.offset_right = -5.0
 	if art:
-		var full_title := family + " " + title if element >= 0 else title
-		_add_skin_slot_button(card, glass, portrait, tint,
-			_show_gun_skin_closeup.bind(art, full_title, -1, collection, variant), "Xem " + full_title)
+		_add_skin_slot_button(card,glass,portrait,tint,
+			_show_gun_skin_closeup.bind(art,title,-1,collection,variant),"%s · %s" % [title,GUN_SKIN_TIERS[rank][0]])
 
-
-func _add_wardrobe_element(card: Panel, element: int, tint: Color) -> void:
-	var medallion := Panel.new()
-	medallion.position = Vector2(14, 14)
-	medallion.size = Vector2(43, 43)
-	medallion.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	medallion.add_theme_stylebox_override("panel", _panel_style(tint.darkened(0.60), tint, 22))
-	card.add_child(medallion)
-	var silhouettes := [
-		PackedVector2Array([Vector2(0, -12), Vector2(8, -1), Vector2(9, 4), Vector2(6, 9), Vector2(0, 11), Vector2(-6, 9), Vector2(-9, 4), Vector2(-8, -1)]),
-		PackedVector2Array([Vector2(-10, 8), Vector2(-10, 1), Vector2(-7, -6), Vector2(0, -10), Vector2(11, -11), Vector2(9, 0), Vector2(4, 7), Vector2(-4, 9)]),
-		PackedVector2Array([Vector2(-8, 8), Vector2(-10, 2), Vector2(-6, -4), Vector2(-3, -1), Vector2(2, -12), Vector2(8, -5), Vector2(10, 3), Vector2(6, 9), Vector2(0, 11)]),
-		PackedVector2Array([Vector2(-1, -12), Vector2(9, -12), Vector2(3, -3), Vector2(10, -3), Vector2(-3, 12), Vector2(-1, 3), Vector2(-8, 3)]),
-	]
-	var icon := Polygon2D.new()
-	icon.position = medallion.size * 0.5
-	icon.polygon = silhouettes[element]
-	icon.color = tint.lightened(0.74)
-	icon.antialiased = true
-	medallion.add_child(icon)
-	if element == 1:
-		var vein := Line2D.new()
-		vein.points = PackedVector2Array([Vector2(-10, 10), Vector2(5, -5)])
-		vein.width = 1.8
-		vein.default_color = tint.darkened(0.6)
-		vein.antialiased = true
-		icon.add_child(vein)
 
 
 func _open_collection(collection: String, variant := -1, preview := false) -> void:

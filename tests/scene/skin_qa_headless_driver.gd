@@ -8,10 +8,17 @@ const Guide := preload("res://scenes/event/skin_puzzle_demo/touch_guide.gd")
 var failures: Array[String] = []
 var checks := 0
 var started := Time.get_ticks_msec()
+var observed_socket: WebSocketPeer
 
 func _ready() -> void:
 	Engine.time_scale = 4.0
 	Engine.max_fps = 120
+	Net.connected.connect(func(success: bool):
+		if success:
+			observed_socket = Net._client._ws)
+	Net.disconnected.connect(func():
+		if observed_socket:
+			print("[SkinQA_TRANSPORT] closed %d %s" % [observed_socket.get_close_code(),observed_socket.get_close_reason()]))
 	GC.PROTOTYPE_SERVER = "http://127.0.0.1:8791"
 	for argument in OS.get_cmdline_user_args():
 		if argument.begins_with("--qa-port="):
@@ -25,6 +32,7 @@ func _ready() -> void:
 	await _until(func(): return ScreenMgr.getCurrScreen() is LobbyLayer, "original lobby opens", 60000)
 	_check(get_tree().root.find_children("SkinTouchGuide", "Control", true, false).is_empty(), "guide does not open on login")
 	await _test_intro()
+	await _test_grouped_collection()
 	await _test_inventory_scope()
 	PrototypeQA._send("bases", 0)
 	PrototypeQA._send("pearls", 0)
@@ -135,8 +143,13 @@ func _ready() -> void:
 		await get_tree().process_frame
 		await get_tree().process_frame
 		_check(PrototypeQA._cheat_button.visible, "test controls return after closing the seal board")
+		Engine.time_scale = 1.0
 		PrototypeQA._join_room()
 		await _until(func(): return is_instance_valid(RoomScene.instance) and is_instance_valid(RoomScene.instance.myGun), "original room opens", 60000)
+		if not is_instance_valid(RoomScene.instance):
+			print("[SkinQA_RESULT] ",JSON.stringify({"checks":checks,"failures":failures,"elapsed_ms":Time.get_ticks_msec()-started,"screen_capture":false,"ui":"classic"}))
+			get_tree().quit(1)
+			return
 		var room := RoomScene.instance
 		if collection == "dragon":
 			await _test_fish_motion(room)
@@ -153,8 +166,62 @@ func _ready() -> void:
 		room.get_node("SkinPuzzleCatalog").queue_free()
 		RoomModule.getInstance().sendIngameLeaveZone(true)
 		await _until(func(): return ScreenMgr.getCurrScreen() is LobbyLayer, "return to original lobby", 15000)
+		Engine.time_scale = 4.0
 	print("[SkinQA_RESULT] ", JSON.stringify({"checks": checks, "failures": failures, "elapsed_ms": Time.get_ticks_msec() - started, "screen_capture": false, "ui": "classic"}))
 	get_tree().quit(0 if failures.is_empty() else 1)
+
+func _test_grouped_collection() -> void:
+	var pearls: int = Progress.shared().pearl_total()
+	Entry.open_collection_shop()
+	var catalog := ScreenMgr.getCurrScreen().get_node("SkinPuzzleCatalog")
+	_check(catalog._wardrobe_grids.is_empty(), "collection art is loaded only when the collection is opened")
+	catalog._show_wardrobe()
+	await get_tree().process_frame
+	await get_tree().process_frame
+	catalog._touch_guide.refresh()
+	_check(not catalog._touch_guide.visible, "collection stays clear of unrelated tutorial text")
+	_check(not PrototypeQA._cheat_button.visible, "floating test controls do not overlap the collection")
+	_check(catalog._wardrobe_grids.size() == 5, "all five rarity groups share a single ordered collection")
+	var count := 0
+	for rank in 5:
+		var grid: GridContainer = catalog._wardrobe_grids[rank]
+		_check(grid.get_child_count() == (1 if rank == 0 else 5), "every skin appears in its correct rarity group")
+		if rank > 0:
+			_check(catalog._wardrobe_headers[rank].position.y > catalog._wardrobe_headers[rank-1].position.y, "collection rarity groups run from common through prestige")
+		for card in grid.get_children():
+			count += 1
+			_check(card.get_meta("rarity_rank") == rank and card.find_children("*","Label",true,false).size() == 1, "each collection slot keeps only its skin name, with rarity supplied by its group")
+			_check(card.get_node("CollectionSkinArt").self_modulate == Color.WHITE, "unowned skin illustration remains in full color")
+			_check(card.get_child(0).material.get_shader_parameter("rim_tint") == Catalog.GUN_SKIN_TIERS[rank][2], "slot color follows its rarity rather than ownership")
+	_check(count == 21, "all twenty-one skins remain available without duplication")
+	catalog._root.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
+	for dimensions in [Vector2(640,1136),Vector2(375,812),Vector2(480,852)]:
+		catalog._root.size = dimensions
+		catalog._fit_stage()
+		await get_tree().process_frame
+		var scroll_rect: Rect2 = catalog._wardrobe_scroll.get_global_rect()
+		for grid in catalog._wardrobe_grids:
+			for card in grid.get_children():
+				var bounds: Rect2 = card.get_global_rect()
+				_check(bounds.position.x >= scroll_rect.position.x and bounds.end.x <= scroll_rect.end.x and bounds.size.x >= 44, "collection cards fit phone width without horizontal scrolling")
+				var label: Label = card.find_children("*","Label",true,false)[0]
+				_check(label.get_minimum_size().y <= label.size.y, "skin names fit the caption without clipping")
+		for rank in [4,2,0]:
+			catalog._wardrobe_tabs[rank].pressed.emit()
+			_check(catalog._wardrobe_tabs[rank].button_pressed and catalog._wardrobe_grids.size() == 5, "rarity buttons jump within the full collection rather than hiding groups")
+			var expected: float = minf(catalog._wardrobe_headers[rank].position.y,catalog._wardrobe_scroll.get_v_scroll_bar().max_value-catalog._wardrobe_scroll.get_v_scroll_bar().page)
+			_check(absf(catalog._wardrobe_scroll.scroll_vertical-expected) <= 1, "rarity jump lands at the correct group")
+	catalog._root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	catalog._fit_stage()
+	var first: Panel = catalog._wardrobe_grids[1].get_child(1)
+	for button in first.find_children("*","Button",true,false):
+		button.pressed.emit()
+		break
+	_check(is_instance_valid(catalog._gun_skin_closeup), "collection skin slots still open the original detail and equipment screen")
+	_check(Progress.shared().pearl_total() == pearls, "collection browsing and rarity navigation never spend pearls")
+	catalog.queue_free()
+	await get_tree().process_frame
+	await get_tree().process_frame
 
 func _test_prestige_requirements(board: CanvasLayer) -> void:
 	var wallet: int = board._progress.pearl_total()

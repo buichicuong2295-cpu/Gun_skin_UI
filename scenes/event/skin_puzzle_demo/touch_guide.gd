@@ -159,6 +159,9 @@ func refresh() -> void:
 	visible = journey.active and view._root.is_visible_in_tree() and not view.is_queued_for_deletion()
 	if not visible:
 		return
+	if is_instance_valid(view._wardrobe) and view._wardrobe.visible:
+		hide()
+		return
 	if is_instance_valid(view._entry_guide):
 		hide()
 		return

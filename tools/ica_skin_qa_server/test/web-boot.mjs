@@ -67,6 +67,16 @@ try {
   await send('Runtime.enable');
   await send('Network.enable');
   await send('Page.enable');
+  if (sealPreview) {
+    await send('Page.addScriptToEvaluateOnNewDocument', {source: `
+      const originalContext = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext = function(type, ...args) {
+        const context = originalContext.call(this, type, ...args);
+        if (type === 'webgl2' || type === 'webgl') window.__sealTestContext = context;
+        return context;
+      };
+    `});
+  }
   await send('Emulation.setDeviceMetricsOverride', {width: 390, height: 844, deviceScaleFactor: 1, mobile: true});
   await send('Page.navigate', {url: startUrl});
   let ready = false;
@@ -79,8 +89,40 @@ try {
     if (errors.some(error => /SCRIPT ERROR|Parse Error|Failed loading resource|Resource file not found|abort\(/.test(error))) break;
   }
   await delay(1500);
+  // Sample only jewel centers inside this test's isolated headless game canvas.
+  // No desktop, user tab, screenshot or image output is accessed.
+  let sealColors;
+  if (ready && sealPreview) {
+    const sampled = await send('Runtime.evaluate', {awaitPromise: true, returnByValue: true, expression: `
+      new Promise(resolve => requestAnimationFrame(() => {
+        const gl = window.__sealTestContext;
+        const width = gl.drawingBufferWidth, height = gl.drawingBufferHeight;
+        const zoom = Math.min(width / 640, height / 1136);
+        const offset = [(width - 640 * zoom) / 2, (height - 1136 * zoom) / 2];
+        const previous = gl.getParameter(gl.FRAMEBUFFER_BINDING);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        const colors = [];
+        for (let slot = 0; slot < 9; slot++) {
+          const angle = -Math.PI / 2 + Math.PI * 2 * slot / 9;
+          const center = [320 + Math.cos(angle) * 230, 482 + Math.sin(angle) * 218];
+          const rgb = [0, 0, 0];
+          for (const uv of [[.68,.45],[.68,.56],[.34,.43],[.37,.60]]) {
+            const x = Math.round(offset[0] + (center[0] - 49 + uv[0] * 98) * zoom);
+            const y = height - 1 - Math.round(offset[1] + (center[1] - 52 + uv[1] * 104) * zoom);
+            const pixel = new Uint8Array(4);
+            gl.readPixels(x, y, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
+            for (let channel = 0; channel < 3; channel++) rgb[channel] += pixel[channel] / 4;
+          }
+          colors.push(rgb);
+        }
+        gl.bindFramebuffer(gl.FRAMEBUFFER, previous);
+        resolve({width, height, colors});
+      }))
+    `});
+    sealColors = sampled.result.value;
+  }
   const health = await (await fetch(base + '/healthz')).json();
-  const result = {ready, expectedScreen, guidePreview, sealPreview, socketFrames, sessions: health.sessions, hosts: [...hosts], failed, errors, screen_capture: false};
+  const result = {ready, expectedScreen, guidePreview, sealPreview, sealColors, socketFrames, sessions: health.sessions, hosts: [...hosts], failed, errors, screen_capture: false};
   fs.writeFileSync(path.join(project, 'qa_logs/restored-web-boot.json'), JSON.stringify(result, null, 2));
   fs.writeFileSync(path.join(project, 'qa_logs/restored-web-console.log'), logs.join('\n'));
   console.log(JSON.stringify(result));
@@ -89,6 +131,15 @@ try {
   assert.deepEqual(errors, []);
   assert.deepEqual(failed, []);
   assert.deepEqual([...hosts], [new URL(base).host]);
+  if (sealPreview) {
+    assert.equal(sealColors?.colors?.length, 9, 'Read all nine rendered gemstone colors');
+    for (const [slot, [r,g,b]] of sealColors.colors.entries()) {
+      const correct = slot < 3 ? g > r * 1.25 && g > b * 1.25
+        : slot < 6 ? r > g * 1.2 && b > g * 1.2
+        : r > b * 1.5 && g > b * 1.25;
+      assert.ok(correct, 'Rendered seal ' + (slot+1) + ' has its actual green/purple/gold tier color');
+    }
+  }
 } finally {
   if (ws?.readyState === WebSocket.OPEN) {
     await send('Browser.close', {}, null).catch(() => {});

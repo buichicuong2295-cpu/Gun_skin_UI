@@ -31,3 +31,9 @@ Mở `http://127.0.0.1:8789/?skin-seal=1` để vào thẳng bàn Ca Sĩ Nhí. T
 Bài kiểm tra headless dùng server, ví và tệp tiến độ riêng. Kiểm tra năm bộ qua ghép, nhận thưởng và Trang bị thật; vùng bấm trên ba kích thước điện thoại; chọn ba màu không trừ ngọc; thiếu ngọc dẫn về nguồn; lặp bấm không trừ hai lần; ghép trượt/thành công; tải lại tệp lưu; chín ngọc mở vẫn hiện nhưng không ghép lại; mục tiêu Hàng Hiệu; hướng dẫn và nút CHEAT sau khi thoát. Không đọc hoặc chụp màn hình người dùng. Các cảnh báo dọn ObjectDB/resource lúc thoát Godot đã có ở baseline vẫn còn.
 
 Xuất full Web sau checkpoint, kiểm tra asset trong pack, HTTP/gzip, và khởi động bằng Chrome headless với hồ sơ riêng. Giữ dữ liệu SQLite của server xem thử. Bản web chỉ phục vụ trên máy cho người dùng duyệt trước khi có yêu cầu deploy.
+
+## Sửa màu sau phản hồi
+
+Ảnh người dùng gửi cho thấy chín viên cùng xanh tối. Kiểm tra màu trên canvas của Chrome headless riêng tái hiện đúng lỗi ở ngọc 4–9. Nguyên nhân: `COLOR` ở fragment đã chứa texture gốc; phép `COLOR *= texture_đổi_màu` nhân lại màu xanh gốc nên tím/vàng bị mất. Cả shader ngọc và shader preview dùng cùng mẫu sai này. Sửa bằng cách truyền tint từ vertex qua varying, rồi ghi màu texture kết quả đúng một lần. Cách truyền tint theo [tài liệu CanvasItem của Godot](https://docs.godotengine.org/en/stable/tutorials/shaders/shader_reference/canvas_item_shader.html#color-and-texture).
+
+Kiểm tra web nay đọc vài điểm RGB trong lòng mỗi ngọc của canvas game headless do bài kiểm tra tự mở; xác nhận đủ ba nhóm màu trên bản xuất thật. Không đọc màn hình desktop/tab người dùng, không lưu ảnh chụp. Bài kiểm tra đã báo lỗi ngọc số 4 trên bản trước khi sửa, dù không có lỗi tải hay lỗi console. Bằng chứng trước sửa: `qa_logs/seal-colors-before-fix.json`.

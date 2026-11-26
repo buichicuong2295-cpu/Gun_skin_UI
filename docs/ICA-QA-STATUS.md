@@ -2,6 +2,10 @@
 
 Updated 2026-11-26, Asia/Bangkok.
 
+## Collection ownership markers
+
+Added existing green-check/lock status badges to collection card corners, with a short shared legend and ownership-aware tooltips. Uses owns_variant and refreshes on progress.changed; complete-but-unclaimed skins remain locked. Keeps full-color art, rarity colors and the restored visual style. Preparing local web review.
+
 ## Restore the previous skin display style
 
 Owner rejected the new style. Restored banner backgrounds, glass slots, rarity colors and text styling to the version before the bold-color/black-outline experiment. Removed the later saturation reduction and character ink material. Kept grouped collection layout, larger upgrade actions, all gameplay/progression changes and the verified late-shot backend fix. Installed local release `classic-restored-cffdc54af124-20261126101701`. Verification passed 3,761 game-flow checks and all 533 referenced media; HTTP validation passed eleven files, gzip and ranges. Isolated collection web boot passed with fourteen packets, zero errors or failed requests and localhost-only traffic. The same Codex tab was reloaded and observed loading complete. No backend restart, database reset, new tab or team deployment change. Previous review build retained at `qa_logs/web-backup-20261126101701`.

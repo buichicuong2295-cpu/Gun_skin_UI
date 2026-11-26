@@ -11,3 +11,5 @@ Nội dung chỉ dựng lần đầu khi mở bộ sưu tập để không tải
 Xem trực tiếp trong cùng tab bằng `http://127.0.0.1:8789/?skin-collection=1`. Tham số này chỉ chọn màn xem và tắt hướng dẫn trong phiên xem, không cấp vật phẩm hoặc sửa tiến độ. URL thường vẫn vào sảnh.
 
 Kiểm tra danh sách thật: đủ 21 skin, mỗi skin xuất hiện đúng một nhóm, nhóm tăng dần, màu slot và ảnh không phụ thuộc sở hữu; tên không bị cắt và không cuộn ngang ở ba tỷ lệ điện thoại; các phím nhảy đúng vị trí; bấm ô mở chi tiết cũ; ví ngọc giữ nguyên.
+
+Bổ sung nhận diện sở hữu: góc trên trái mỗi ô dùng StatusBadge sẵn có của bàn ghép, dấu tích xanh khi owns_variant trả về đúng và biểu tượng khóa khi chưa nhận. Không giảm màu ảnh hoặc đổi màu theo dòng. Chú giải ngắn nằm dưới tiêu đề chung; từng ô vẫn chỉ giữ tên skin. Tooltip bổ sung trạng thái. Badge nghe progress.changed và ngắt kết nối khi ô thoát cây, nên nhận skin cập nhật ngay cả khi danh sách đã dựng; đủ mảnh nhưng chưa nhận vẫn khóa.

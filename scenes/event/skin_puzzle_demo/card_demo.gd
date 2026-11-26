@@ -900,6 +900,14 @@ func _build_wardrobe() -> void:
 	_image(overlay,HALL,Rect2(Vector2.ZERO,DESIGN_SIZE)).self_modulate = Color("#363461")
 	_event_back_button(overlay,Vector2(49,56),_close_wardrobe)
 	_label(overlay,Rect2(80,24,480,65),"BỘ SƯU TẬP SKIN",36).add_theme_color_override("font_color",Color("#fff1ce"))
+	for index in 2:
+		var key := SealBoard.StatusBadge.new()
+		key.opened = index == 0
+		key.position = Vector2(151+181*index,82)
+		key.scale = Vector2.ONE*.72
+		key.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		overlay.add_child(key)
+		_label(overlay,Rect2(174+181*index,80,156,27),"Đã sở hữu" if index == 0 else "Chưa sở hữu",16).horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	_add_wardrobe_tier_tabs(overlay)
 	_wardrobe_scroll = ScrollContainer.new()
 	_wardrobe_scroll.position = Vector2(34,112)
@@ -1040,6 +1048,22 @@ func _add_wardrobe_card(grid: GridContainer, title: String, art: Texture2D, rank
 	if art:
 		_add_skin_slot_button(card,glass,portrait,tint,
 			_show_gun_skin_closeup.bind(art,title,-1,collection,variant),"%s · %s" % [title,GUN_SKIN_TIERS[rank][0]])
+	var badge := SealBoard.StatusBadge.new()
+	badge.name = "CollectionOwnership"
+	badge.position = Vector2(10,10)
+	badge.size = Vector2(28,28)
+	badge.scale = Vector2.ONE*1.25
+	badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	card.add_child(badge)
+	var refresh := func() -> void:
+		badge.opened = _progress.owns_variant(collection,variant)
+		var hint := "%s · %s · %s" % [title,GUN_SKIN_TIERS[rank][0],"Đã sở hữu" if badge.opened else "Chưa sở hữu"]
+		card.tooltip_text = hint
+		for hit: Button in card.find_children("*","Button",true,false):
+			hit.tooltip_text = hint
+	refresh.call()
+	_progress.changed.connect(refresh)
+	card.tree_exiting.connect(func(): _progress.changed.disconnect(refresh))
 
 
 

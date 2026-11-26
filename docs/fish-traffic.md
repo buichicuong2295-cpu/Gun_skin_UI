@@ -15,6 +15,6 @@ Server dùng các ID đường bơi gốc, vì vậy không cần tải thêm ar
 
 ## Bằng chứng
 
-Ba bài kiểm tra traffic xác minh dữ liệu trùng tọa độ gốc, tái hiện cụm mười cá cũ, mô phỏng sáu chuỗi ngẫu nhiên trong tổng 720 giây với 606 cá, mật độ/mục tiêu hết hạn, đóng/thả băng và người vào giữa lúc băng. Thời gian gần nhau dưới 35 px tối đa một giây; mỗi mẫu có ít nhất bốn tâm cá trên bàn. Đây là kiểm tra hiện tượng bơi dính kéo dài, không phải cấm mọi giao cắt/che nhau giữa hình cá.
+Bốn bài kiểm tra traffic xác minh dữ liệu trùng tọa độ gốc, tái hiện cụm mười cá cũ, mô phỏng sáu chuỗi ngẫu nhiên trong tổng 720 giây với 606 cá, mật độ/mục tiêu hết hạn, đóng/thả băng, người vào giữa lúc băng và nạp cá lại khi có người mới vào bàn chung. Người mới chỉ nhận một snapshot đầu bàn, người đang chơi nhận cá bổ sung đúng một lần. Thời gian gần nhau dưới 35 px tối đa một giây; mỗi mẫu có ít nhất bốn tâm cá trên bàn. Đây là kiểm tra hiện tượng bơi dính kéo dài, không phải cấm mọi giao cắt/che nhau giữa hình cá.
 
 Client Godot headless nhận packet thật từ server riêng, xác nhận ít nhất sáu đường khác nhau ở đầu bàn, các vị trí hữu hạn và cá thật di chuyển. Không đọc hay chụp màn hình người dùng. Bộ kiểm tra cũ về item, thưởng boss và năm bộ skin vẫn chạy cùng.

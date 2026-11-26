@@ -71,3 +71,14 @@ test('freeze, early defrost, mid-freeze join and an empty room preserve a cohere
     const room=run.c.room;run.game.leave(peer,false);run.game.leave(run.c,false);run.advance(60000);const reset=run.game.roomFor(run.c);assert.equal(reset,room);assert.equal(reset.fish.size,0);assert.equal(waveSeconds(reset,run.now()),0,'returning to an empty tank starts fresh instead of replaying stale fish');
   }finally{run.store.close();}
 });
+
+test('refilling an empty shared tank informs existing players but sends only one initial snapshot to a newcomer',()=>{
+  const run=setup();try{
+    run.c.room.fish.clear();const oldFrames=run.c.ws.frames.length;
+    const ws=new EventEmitter();ws.readyState=1;ws.frames=[];ws.send=data=>ws.frames.push(Buffer.from(data));
+    const peer=run.game.attach(ws,run.store.resolve().player);run.game.command(peer,{id:1001,reader:new Reader(Buffer.alloc(0))});run.game.command(peer,{id:1002,reader:new Reader(Buffer.alloc(0))});
+    const snapshots=ws.frames.filter(b=>b.readUInt16BE(4)===1007),updates=run.c.ws.frames.slice(oldFrames).filter(b=>b.readUInt16BE(4)===1007);
+    assert.equal(snapshots.length,1,'new player does not instantiate delta fish and then duplicate them with a full snapshot');
+    assert.equal(snapshots[0][7],1);assert.equal(updates.length,run.c.room.fish.size);assert.ok(updates.every(b=>b[7]===0),'existing players see each replenished fish without resetting their wave');
+  }finally{run.store.close();}
+});

@@ -8,7 +8,7 @@ The owner requested three follow-ups: fix fish swimming in piles; remove the sec
 
 Traffic root cause was the same orbit 107 and same phase for every spawn. Native routes are now distributed with staggered spawn timing, a density cap, path-completion cleanup, one active boss and a pause-aware wave clock. See `docs/fish-traffic.md`, `docs/skin-seal-board.md` and `docs/test-wardrobe-scope.md`.
 
-Verification: 3,185 source-flow checks passed, including actual five-card inventory, alias ownership, forge click/effects with no popup, varied native fish paths and fish positions advancing. Eleven backend tests passed; traffic simulation covered six seeds, 720 seconds and 606 fish, with at least four visible fish and no persistent pile beyond one second at the tested 35 px threshold. All five skin and item/boss resource flows still pass. No screen capture was used. Team deployment remains unchanged; preparing the local review build.
+Verification: 3,185 source-flow checks passed, including actual five-card inventory, alias ownership, forge click/effects with no popup, varied native fish paths and fish positions advancing. Twelve backend tests passed; traffic simulation covered six seeds, 720 seconds and 606 fish, with at least four visible fish and no persistent pile beyond one second at the tested 35 px threshold. An additional shared-tank case ensures newly seeded fish reach existing players and are not duplicated for a newcomer. All five skin and item/boss resource flows still pass. No screen capture was used. Team deployment remains unchanged; preparing the local review build.
 
 ## Rendered colors and complete playtest resources
 

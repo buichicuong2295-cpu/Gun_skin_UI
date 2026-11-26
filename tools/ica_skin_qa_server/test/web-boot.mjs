@@ -69,7 +69,7 @@ try {
   await send('Runtime.enable');
   await send('Network.enable');
   await send('Page.enable');
-  if (sealPreview) {
+  if (sealPreview || wardrobePreview) {
     await send('Page.addScriptToEvaluateOnNewDocument', {source: `
       const originalContext = HTMLCanvasElement.prototype.getContext;
       HTMLCanvasElement.prototype.getContext = function(type, ...args) {
@@ -95,6 +95,7 @@ try {
   // Sample only jewel centers inside this test's isolated headless game canvas.
   // No desktop, user tab, screenshot or image output is accessed.
   let sealColors;
+  let collectionColors;
   if (ready && sealPreview && !finalPreview) {
     const sampled = await send('Runtime.evaluate', {awaitPromise: true, returnByValue: true, expression: `
       new Promise(resolve => requestAnimationFrame(() => {
@@ -124,8 +125,28 @@ try {
     `});
     sealColors = sampled.result.value;
   }
+  if (ready && wardrobePreview) {
+    const sampled = await send('Runtime.evaluate', {awaitPromise: true, returnByValue: true, expression: `
+      new Promise(resolve => requestAnimationFrame(() => {
+        const gl = window.__sealTestContext;
+        const width = gl.drawingBufferWidth, height = gl.drawingBufferHeight;
+        const zoom = Math.min(width / 640, height / 1136);
+        const offset = [(width - 640 * zoom) / 2, (height - 1136 * zoom) / 2];
+        const previous = gl.getParameter(gl.FRAMEBUFFER_BINDING);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        const samples = [[90,176],[90,184],[90,500]].map(([x,y]) => {
+          const pixel = new Uint8Array(4);
+          gl.readPixels(Math.round(offset[0]+x*zoom),height-1-Math.round(offset[1]+y*zoom),1,1,gl.RGBA,gl.UNSIGNED_BYTE,pixel);
+          return [...pixel];
+        });
+        gl.bindFramebuffer(gl.FRAMEBUFFER, previous);
+        resolve({ink:samples[0],common:samples[1],rare:samples[2]});
+      }))
+    `});
+    collectionColors = sampled.result.value;
+  }
   const health = await (await fetch(base + '/healthz')).json();
-  const result = {ready, expectedScreen, guidePreview, sealPreview, finalPreview, wardrobePreview, sealColors, socketFrames, sessions: health.sessions, hosts: [...hosts], failed, errors, screen_capture: false};
+  const result = {ready, expectedScreen, guidePreview, sealPreview, finalPreview, wardrobePreview, sealColors, collectionColors, socketFrames, sessions: health.sessions, hosts: [...hosts], failed, errors, screen_capture: false};
   fs.writeFileSync(path.join(project, 'qa_logs/restored-web-boot.json'), JSON.stringify(result, null, 2));
   fs.writeFileSync(path.join(project, 'qa_logs/restored-web-console.log'), logs.join('\n'));
   console.log(JSON.stringify(result));
@@ -134,6 +155,13 @@ try {
   assert.deepEqual(errors, []);
   assert.deepEqual(failed, []);
   assert.deepEqual([...hosts], [new URL(base).host]);
+  if (wardrobePreview) {
+    assert.ok(collectionColors.ink.slice(0,3).every(value => value < 70), 'Collection has a visible dark ink outline');
+    const [r,g,b] = collectionColors.common;
+    assert.ok(g > r*1.2 && g > b*1.2, 'Common slot renders green rather than washed-out grey');
+    const [rr,rg,rb] = collectionColors.rare;
+    assert.ok(rb > rr*1.2 && rb > rg*1.05, 'Rare slot renders clearly blue');
+  }
   if (sealPreview && !finalPreview) {
     assert.equal(sealColors?.colors?.length, 9, 'Read all nine rendered gemstone colors');
     for (const [slot, [r,g,b]] of sealColors.colors.entries()) {

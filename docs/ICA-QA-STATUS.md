@@ -2,6 +2,12 @@
 
 Updated 2026-11-26, Asia/Bangkok.
 
+## Bold color blocks and black outlines
+
+The owner supplied a stronger graphic reference while the grouped-collection export was finishing. The combined review now uses saturated green/blue/pink/gold/purple rarity blocks, dark ink borders, black bottom shadows and flat dark backgrounds. Collection slots and both family/variant banners share the existing catalog shader's new opt-in bold style. Primary skin names use white/gold text with black outlines; captions and secondary labels are quieter. No skin artwork, sizes, upgrade/equip callbacks or progression rules changed. The grouped 21-skin collection remains in the same update.
+
+The final source run passed 3,761 checks, and all twelve backend checks passed. A previous verification run captured a 1008 rejected-request close during the known room-entry issue; `qa_logs/color-first-flow.log` preserves that evidence. Structured rejection diagnostics are enabled only for isolated verification via ICA_QA_DIAGNOSTICS, without changing rejection behavior or restarting the active preview backend. The next two full runs completed without failures, including the final source in 30 seconds. Web verification now also samples numeric pixels in its own isolated canvas to check the actual black outline and distinct green/blue slots, without reading the user's screen. Preparing the combined local web review; team deployment remains unchanged.
+
 ## Grouped skin collection
 
 The collection now shows all 21 skins in one scrollable page, grouped in ascending rarity from Common to Prestige. Each group has a rarity heading/icon and a three-column grid. Slots show only skin illustration and name, using the group's rarity color; unowned artwork is no longer greyed out. Removed repeated family/status text and ownership totals. The five lower rarity controls now jump to a group instead of hiding the other groups. Content builds only when first opened, with tutorial overlays and the floating CHEAT control hidden until leaving. Existing skin detail/equipment callbacks and ownership/progression remain unchanged. See `docs/skin-collection-layout.md`. Direct local preview: `?skin-collection=1`.

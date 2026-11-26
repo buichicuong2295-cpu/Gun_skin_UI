@@ -2,7 +2,9 @@
 
 26/11/2026. Người dùng yêu cầu danh sách dễ quản lý, chỉ cần tên skin, dòng, hình minh họa và màu slot theo dòng.
 
-Danh sách nay là một trang cuộn có năm nhóm theo thứ tự Thường, Hiếm, Siêu hiếm, Huyền thoại, Hàng hiệu. Tên dòng và biểu tượng nằm ở đầu nhóm. Mỗi nhóm có lưới ba cột; mỗi ô chỉ có ảnh và tên skin, không lặp tên bộ hoặc trạng thái sở hữu. Màu slot lấy từ GUN_SKIN_TIERS, cùng màu với phím dòng bên dưới. Ảnh giữ nguyên màu kể cả khi chưa sở hữu.
+Danh sách nay là một trang cuộn có năm nhóm theo thứ tự Thường, Hiếm, Siêu hiếm, Huyền thoại, Hàng hiệu. Tên dòng và biểu tượng nằm ở đầu nhóm. Mỗi nhóm có lưới ba cột; mỗi ô chỉ có ảnh và tên skin, không lặp tên bộ hoặc trạng thái sở hữu. Màu slot lấy từ SKIN_LINE_COLORS theo cùng thứ tự GUN_SKIN_TIERS, cùng màu với phím dòng bên dưới. Ảnh giữ nguyên màu kể cả khi chưa sở hữu.
+
+Theo mẫu màu tiếp theo của người dùng, slot và banner chuyển sang mảng màu đậm, viền đen khoảng 4–5 pixel khi render và chân đổ bóng đen. Bảng SKIN_LINE_COLORS giữ cùng thứ tự dòng: xanh lá, xanh dương, hồng đỏ, vàng và tím. Nền danh sách tối phẳng; bỏ bóng kính và vân nền trên các ô. Tên skin trắng viền đen nổi nhất; caption tối làm lớp phụ. Tên dòng đặt ở đầu nhóm, không lặp trong từng ô. Banner các bộ và từng biến thể cũng dùng viền đen, phần chữ tối hơn phía trái và hình nổi hơn phía phải; kích thước và hành vi nút Nâng cấp giữ nguyên.
 
 Các phím dòng bên dưới chuyển thành nút nhảy tới nhóm, không lọc ẩn các nhóm khác. Danh sách giữ đủ 21 skin của năm bộ đang thử, không tạo thêm skin hoặc thay thứ hạng. Bấm ô vẫn mở màn chi tiết/Trang bị cũ và không tiêu ngọc. Không đổi điều kiện ghép, nhận, trang bị, Spine hay dữ liệu sở hữu.
 

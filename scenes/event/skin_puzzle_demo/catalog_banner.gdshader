@@ -9,6 +9,7 @@ uniform vec4 rim_accent : source_color = vec4(1.0);
 uniform float sparkle = 0.0;
 uniform float sparkle_speed = 1.3;
 uniform float emphasis = 0.0;
+uniform bool bold_outline_style = false;
 
 float rounded_edge(vec2 point, vec2 half_size, float radius) {
 	vec2 corner = abs(point) - half_size + vec2(radius);
@@ -68,6 +69,16 @@ void fragment() {
 		float bottom = smoothstep(-3.4, 0.2, base_distance);
 		vec3 base_color = mix(rim_color * 0.33 + vec3(0.028), vec3(0.026, 0.019, 0.050), bottom);
 		surface = (surface * face + base_color * exposed) / max(alpha, 0.001);
+	}
+	if (bold_outline_style) {
+		float field = mix(0.45, 1.12, smoothstep(0.02, 0.94, UV.x));
+		float facet = step(0.58, UV.x + UV.y * 0.18) * 0.08;
+		vec3 face_color = accent.rgb * (field + facet + emphasis * 0.09);
+		float inner_edge = 1.0 - smoothstep(0.7, 1.8, abs(distance + 6.8));
+		face_color = mix(face_color, accent.rgb * 1.2, inner_edge * 0.48);
+		float ink_edge = smoothstep(-4.7, -3.4, distance);
+		face_color = mix(face_color, vec3(0.012, 0.014, 0.021), ink_edge);
+		surface = (face_color * face + vec3(0.012, 0.014, 0.021) * (alpha - face)) / max(alpha, 0.001);
 	}
 	COLOR = vec4(surface, alpha);
 }

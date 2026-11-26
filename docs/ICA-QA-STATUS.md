@@ -2,6 +2,10 @@
 
 Updated 2026-11-26, Asia/Bangkok.
 
+## Four-word feature title trial
+
+The owner requested a title about changing skin/outfits, containing “ngọc” and three to four words. Proposed NGỌC HÓA TRANG PHỤC, NGỌC TRAI BIẾN HÓA and NGỌC ĐỔI TRANG PHỤC. After allowing time for the optional preference reply, built the first as the stated trial. The new transparent logo retains the original gold/purple style and replaces the shared TITLE asset; the previous art remains available. See `docs/skin-title-art.md` for the built-in image_gen prompt and file. All 3,431 source checks pass with the new imported image and the enlarged art/color/button refinements.
+
 ## Clear prestige unlock requirements
 
 The final prestige screen has a separate reward preview above a large gold unlock condition and three prerequisite skin cards, or four for Dragon. Following the owner's next review, the requirement frame is dark purple with a gold rim. Cards now show only larger skin art, with green owned cards and purple missing cards; ownership text remains in accessible names and tooltips. Tapping opens the exact forge board without spending pearls. The final action uses native gold SHOP_BUY art, a 424×80 hit area, 30 px bold text and pressed/focus feedback. Normal forge styling is restored when switching back. The final screen hides the misleading nine fragment controls and pearl-price strip. The existing prestige claim/equipment actions remain intact. Source verification passed 3,431 checks, covering all five collections, three phone sizes, empty/partial/complete/claimed collection states and restoration of the normal board.

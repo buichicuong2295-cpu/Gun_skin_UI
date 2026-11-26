@@ -1,5 +1,7 @@
 # Bàn ghép phong ấn
 
+Tiêu đề hiện dùng bản thử **NGỌC HÓA TRANG PHỤC**, bốn chữ theo yêu cầu có “ngọc” và chủ đề đổi trang phục. Asset `card_ui/title-ngoc-hoa-trang-phuc.png` có nền alpha, tỷ lệ tương đương logo cũ; giữ `title.png` để có thể phục hồi. Tạo bằng công cụ image_gen tích hợp từ logo cũ, prompt và nguồn lưu trong `docs/skin-title-art.md`.
+
 Ngày 26/11/2026. Người dùng đã chọn phương án 3 từ ba hình minh họa và yêu cầu triển khai. Hình duyệt được lưu ngoài checkout tại `../Design_Previews/2026-11-26-skin-forge/03-phong-an-suc-manh.png`.
 
 ## Phạm vi

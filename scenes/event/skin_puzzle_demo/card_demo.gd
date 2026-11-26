@@ -816,8 +816,8 @@ func _show_gun_skin_closeup(art: Texture2D, title: String, burst_rank := -1, col
 
 
 func _add_equip_action(overlay: Control, collection: String, variant: int) -> void:
-	var notice := _label(overlay, Rect2(42, 922, 556, 40), "", 22)
-	var action := _pill(Rect2(164, 980, 312, 67), "", func():
+	var notice := _label(overlay, Rect2(42, 922, 556, 40), "", 24)
+	var action := _textured_button(overlay,Rect2(130,970,380,78),"",SHOP_BUY,func():
 		var next := -1 if _progress.equipped_variant(collection) == variant else variant
 		var costume := VariantArt.spine_gun_skin(collection, variant)
 		var base_id := int(costume.get("base_id", Progress.gun_collection_item(collection)))
@@ -835,16 +835,32 @@ func _add_equip_action(overlay: Control, collection: String, variant: int) -> vo
 				RoomScene.instance.equipments(int(LobbyModule.getInstance().getMyUserInfo().get("userId", 0)), ItemSet.getMine().getItemIds())
 		if (PrototypeQA.enabled() or (OS.is_debug_build() and GC.SERVER_ID == GC.SERVER_SANDBOX)) and is_instance_valid(RoomScene.instance):
 			RoomScene.instance.refresh_event_skin_art()
-		TouchGuide.event(self, "equip" if next >= 0 else "unequip", collection, variant), 25, overlay)
+		TouchGuide.event(self, "equip" if next >= 0 else "unequip", collection, variant),30,SHOP_BUY_DISABLED)
 	action.set_meta("touch_guide", "equip")
 	var refresh := func():
 		var active := _progress.equipped_variant(collection) == variant
-		action.text = "Gỡ trang bị" if active else "Trang bị"
+		action.text = "GỠ TRANG BỊ" if active else "TRANG BỊ"
 		action.disabled = not _progress.owns_variant(collection, variant)
-		notice.text = "Đang trang bị" if active else "Đã sở hữu"
+		_style_equip_action(action,active)
+		notice.text = "ĐANG TRANG BỊ" if active else "ĐÃ SỞ HỮU"
+		notice.add_theme_color_override("font_color",Color("#aaffbd") if active else SHOP_WHITE)
 	refresh.call()
 	_progress.changed.connect(refresh)
 	overlay.tree_exiting.connect(func(): _progress.changed.disconnect(refresh))
+
+func _style_equip_action(button: Button, active: bool) -> void:
+	var texture := SHOP_BLUE_BUTTON if active else SHOP_BUY
+	for state in ["normal","hover","pressed","disabled"]:
+		var style := button.get_theme_stylebox(state).duplicate() as StyleBoxTexture
+		style.texture = SHOP_BUY_DISABLED if state == "disabled" and not active else texture
+		if state == "disabled" and active:
+			style.modulate_color = Color(.55,.55,.55)
+		button.add_theme_stylebox_override(state,style)
+	var ink := SHOP_WHITE if active else Color("#57310a")
+	for state in ["font_color","font_hover_color","font_pressed_color","font_hover_pressed_color","font_focus_color","font_disabled_color"]:
+		button.add_theme_color_override(state,ink)
+	button.add_theme_color_override("font_outline_color",Color("#12324e"))
+	button.add_theme_constant_override("outline_size",2 if active else 0)
 
 
 func _close_gun_skin_closeup() -> void:

@@ -47,3 +47,5 @@ Bài kiểm tra bấm thật với cả kết quả trượt/thành công xác n
 Theo góp ý tiếp theo, tăng độ dày các luồng truyền từ ngọc đã mở vào nhân vật thêm 30%: lõi sáng 3 → 3,9 px thiết kế, quầng sáng 14 → 18,2 px. Giữ màu, độ trong, đường cong, tốc độ hạt và bố cục.
 
 Theo chú thích trên tab game, thêm lớp xanh đen tối 40% ngay sau ảnh nền của bàn ghép. Lớp này nằm dưới logo, nhân vật, ngọc và các nút, không bắt chuột/chạm. UI và hiệu ứng giữ độ sáng riêng, nền dịu hơn để chúng nổi bật.
+
+Nút trên màn xem chi tiết đổi sang art game sẵn có: `btn_elipse_yellow` cho TRANG BỊ và `btn_blue_2` cho GỠ TRANG BỊ. Vùng bấm 380×78 px thiết kế, chữ đậm 30 px viết hoa. Trạng thái đang trang bị có chữ xanh sáng. Các StyleBox được nhân bản riêng theo nút trước khi đổi texture, không thay Theme dùng chung. Callback lưu/trang bị/sync vào bàn vẫn giữ; kiểm tra cả năm bộ qua Trang bị → Gỡ → Trang bị lại.

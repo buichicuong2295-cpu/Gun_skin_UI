@@ -117,7 +117,12 @@ func _ready() -> void:
 		await _guide_layout(board)
 		var clicked := false
 		for button in board._gun_skin_closeup.find_children("*", "Button", true, false):
-			if button.text == "Trang bị":
+			if button.text == "TRANG BỊ":
+				_check(button.get_theme_stylebox("normal") is StyleBoxTexture and button.get_theme_stylebox("normal").texture == Catalog.SHOP_BUY, "equip uses the existing gold game button art")
+				button.pressed.emit()
+				_check(button.text == "GỠ TRANG BỊ" and button.get_theme_stylebox("normal").texture == Catalog.SHOP_BLUE_BUTTON, "equipped state switches to the blue game button art")
+				button.pressed.emit()
+				_check(board._progress.equipped_variant(collection) == -1 and button.text == "TRANG BỊ", "styled unequip button restores the original outfit and the equip action")
 				button.pressed.emit()
 				clicked = true
 				break

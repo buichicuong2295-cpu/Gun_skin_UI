@@ -2,6 +2,12 @@
 
 Updated 2026-11-26, Asia/Bangkok.
 
+## Background and equipment action polish
+
+The owner annotated the current Codex game tab to dim the forge backdrop and improve Equip/Unequip buttons using existing game art. Added a 40% dark-blue layer directly after the hall background, behind all UI and ignoring input. The detail-screen button now uses the existing gold texture for TRANG BỊ and blue texture for GỠ TRANG BỊ, a larger 380×78 hit area, bold uppercase text and a clear active status. No artwork generation or gameplay changes. The local styles are duplicated before changing state textures.
+
+3,200 source checks passed. All five collections were equipped, unequipped and equipped again through the real styled action; collection/equipment in-room, forge, rewards, fish and resource flows remain verified. Exporting the combined review build; refresh the existing Codex tab, never create a new one for this update.
+
 ## Review browser preference
 
 The owner wants updates reloaded in the existing ICA tab in Codex's in-app browser at `http://127.0.0.1:8789/`. Find and reuse that tab, then reload after installing an update. Do not launch the URL with Start-Process or create another tab unless explicitly requested. The current tab was reloaded and its loading progress finished. Keep browser access limited to the requested game tab; do not scan the desktop.

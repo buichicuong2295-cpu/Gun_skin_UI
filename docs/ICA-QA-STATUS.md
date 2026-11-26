@@ -6,7 +6,7 @@ Updated 2026-11-26, Asia/Bangkok.
 
 The owner annotated the current Codex game tab to dim the forge backdrop and improve Equip/Unequip buttons using existing game art. Added a 40% dark-blue layer directly after the hall background, behind all UI and ignoring input. The detail-screen button now uses the existing gold texture for TRANG BỊ and blue texture for GỠ TRANG BỊ, a larger 380×78 hit area, bold uppercase text and a clear active status. No artwork generation or gameplay changes. The local styles are duplicated before changing state textures.
 
-3,200 source checks passed. All five collections were equipped, unequipped and equipped again through the real styled action; collection/equipment in-room, forge, rewards, fish and resource flows remain verified. Exporting the combined review build; refresh the existing Codex tab, never create a new one for this update.
+3,200 source checks passed. All five collections were equipped, unequipped and equipped again through the real styled action; collection/equipment in-room, forge, rewards, fish and resource flows remain verified. Installed local release `classic-restored-074bbc3685b5-20261126063956`. The exported pack contains all 530 referenced media with no missing files; HTTP checks passed all eleven files, gzip and byte ranges. The existing Codex game tab was reloaded and its loading progress finished, without opening another tab or capturing the screen. Backend and progress were retained; the previous web build is in `qa_logs/web-backup-20261126063956`. Team deployment remains unchanged.
 
 ## Review browser preference
 

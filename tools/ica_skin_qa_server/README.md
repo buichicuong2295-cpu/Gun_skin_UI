@@ -6,6 +6,8 @@ Use `PrototypeServer: "auto"` and `ServerConnect: "local"` in the client configu
 
 The original game UI has been restored at the owner's request on 25 November. Keep the lobby, collection banners, variant banners, original forge screen, pearl/gold effects, reward reveal, equipment buttons and Spine animation. The replacement single-screen wardrobe was rejected and removed. Future simplification must use the existing UI. The server still preserves hidden owned data and supports all five collections.
 
+On 26 November a contextual touch guide was added on top of that original UI. Open `http://127.0.0.1:8789/?skin-guide=1` to review it. The ordinary URL retains normal lobby entry. `node tools/ica_skin_qa_server/test/web-boot.mjs 'http://127.0.0.1:8789/?skin-guide=1'` also verifies the three-second preview advances to its first hint. See `docs/skin-touch-guide.md` for scope and persistence.
+
 From the checkout root, run these steps in order:
 
 1. `node --test tools/ica_skin_qa_server/test/qa.test.js`

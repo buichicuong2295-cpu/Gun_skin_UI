@@ -1,6 +1,16 @@
 # ICA QA release status
 
-Updated 2026-11-25, Asia/Bangkok.
+Updated 2026-11-26, Asia/Bangkok.
+
+## Touch guidance trial on the original UI
+
+Owner approved trying contextual touch instructions. Source checkpoint `ffe84a35`; local web release `classic-restored-ffe84a359766-20261126024323`. Preview: http://127.0.0.1:8789/?skin-guide=1. This opt-in URL opens the existing feature and replays a three-second original-to-new skin illustration, then one hint and hand pointer at a time. Normal entry still opens the lobby. The poster under question mark remains, with a replay link beneath its existing button.
+
+Only the new guidance layer, metadata and event hooks were added. The original layout, art, prices, chances, forge animations, reward reveal, equipment and Spine remain. Skip is remembered per profile in a separate guide settings file. Tutorial visuals and skipping do not grant skins or spend pearls. Lack of pearls, owned skins, reward claims and prestige goals receive contextual hints. See `docs/skin-touch-guide.md`.
+
+Verification: 741 source checks passed, zero failed, including all five original collection flows, real claim/equip buttons, three phone sizes, text/image bounds, a clear tap target and phone-sized guide buttons. Six backend tests passed. The exported pack contains all 524 media assets used in the test and the new guide script. HTTP checks passed for all eleven files. Isolated headless Chrome reached the original lobby and preview, then automatically advanced from the three-second preview to the collection hint, with zero console errors or failed resource requests. Evidence is in ignored `qa_logs/restored-web-boot.json`, `qa_logs/restored-web-console.log` and `qa_logs/ui-v2-flow.log`. No screen was read or captured. Original Godot resource cleanup warnings remain at headless process exit.
+
+This is a local review build, not a publication to the team URL. The local backend stays independent and its existing SQLite data was retained. The full pre-guide web build was backed up in `qa_logs/web-backup-20261126024323`.
 
 ## Original UI restored
 

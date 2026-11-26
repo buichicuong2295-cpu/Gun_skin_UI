@@ -1362,6 +1362,9 @@ func _build_pearl_sources() -> void:
 	hunt.add_theme_constant_override("icon_max_width", 32)
 	hunt.icon = SHOP_BOSS_ICON
 	_sources_hint = _shop_label(panel, Rect2(40, 765, 480, 24), "", 14, SHOP_WHITE)
+	if PrototypeQA.enabled():
+		var resources := _textured_button(dim,Rect2(170,1000,300,76),"TÀI NGUYÊN TEST",SHOP_BLUE_BUTTON,PrototypeQA.open_resources,23)
+		resources.set_meta("qa_resources",true)
 	_build_pearl_exchange_confirmation()
 	_pearl_quantity_input.text = str(_pearl_quantity)
 	dim.hide()

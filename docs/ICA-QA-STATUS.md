@@ -2,6 +2,14 @@
 
 Updated 2026-11-26, Asia/Bangkok.
 
+## Rendered colors and complete playtest resources
+
+Further owner feedback showed that all nine gems were still green. The earlier source/boot checks did not verify pixels. A new check on the exported game in isolated headless Chrome reproduced the error: the purple and gold slots were green-dominant. Both seal shaders multiplied texture color twice. They now pass vertex tint separately and write the texture result once. The web check now samples small RGB regions inside each of the nine gemstones without taking screenshots or reading the user's desktop/browser.
+
+The owner also requested the missing in-room shop and a complete way to prepare resources for boss/skin testing. The independent backend now serves the four original quick-shop items, persists test shells, validates purchases/consumption and sends skill start/end messages. CHEAT has a one-click preparation kit, refill supplies, summon boss and defeat an existing boss through the original reward flow. The forge sources screen links directly to test resources. No variant skins are granted by the kit. See `docs/playtest-resources.md` for amounts, conditions and QA-only prices.
+
+Eight backend tests and 2,011 source-flow checks passed, including actual quick-shop and kit buttons, support item use, boss-to-pearl reward and all five existing skin flows. Each source run now uses its own backend port and logs; an old process on port 8791 had been masking new backend behavior. It was left running and is no longer used by the verifier. Team deployment remains unchanged.
+
 ## Approved seal board trial
 
 The owner chose mockup 3, "Phong ấn sức mạnh", and then requested removal of the small pink jewel ornament from every gem. The prototype forge board now uses one simplified round gemstone asset for all nine slots, recolored green/purple/gold; skin preview in the center; a clear selection, actual price/chance, progress and one forge action. The original collection screens, economy, save format, forge effects, reward, equipment and Spine remain. Question-mark help and contextual touch instructions remain. This is an explicitly approved board change, not the withdrawn whole-feature replacement.

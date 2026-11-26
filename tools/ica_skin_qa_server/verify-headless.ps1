@@ -7,21 +7,30 @@ New-Item -ItemType Directory -Force $taskData | Out-Null
 $savedPort = $env:PORT
 $savedHost = $env:HOST
 $savedData = $env:DATA_DIR
-$env:PORT = '8791'
+$taskListener = [System.Net.Sockets.TcpListener]::new([System.Net.IPAddress]::Loopback, 0)
+$taskListener.Start()
+$taskPort = $taskListener.LocalEndpoint.Port
+$taskListener.Stop()
+$env:PORT = [string]$taskPort
 $env:HOST = '127.0.0.1'
 $env:DATA_DIR = $taskData
 $backend = $null
 $verifier = $null
 try {
-    $backend = Start-Process (Get-Command node).Source -ArgumentList @('src/server.js') -WorkingDirectory $PSScriptRoot -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $logDir 'ui-v2-server.log') -RedirectStandardError (Join-Path $logDir 'ui-v2-server-errors.log')
+    $taskServerLog = Join-Path $taskData 'server.log'
+    $taskServerErrors = Join-Path $taskData 'server-errors.log'
+    $backend = Start-Process (Get-Command node).Source -ArgumentList @('src/server.js') -WorkingDirectory $PSScriptRoot -WindowStyle Hidden -PassThru -RedirectStandardOutput $taskServerLog -RedirectStandardError $taskServerErrors
     for ($attempt = 0; $attempt -lt 30; $attempt++) {
         if ($backend.HasExited) { throw 'Temporary QA backend failed to start. Check ui-v2-server-errors.log.' }
-        try { $health = Invoke-RestMethod 'http://127.0.0.1:8791/healthz'; break } catch { Start-Sleep -Milliseconds 100 }
+        if (Select-String -Path $taskServerLog -Pattern 'qa_ready' -Quiet) {
+            try { $health = Invoke-RestMethod ('http://127.0.0.1:' + $taskPort + '/healthz'); break } catch {}
+        }
+        Start-Sleep -Milliseconds 100
     }
     if (-not $health.ok) { throw 'Temporary QA backend was not ready.' }
-    $arguments = @('--headless', '--verbose', '--path', "`"$taskRoot`"", 'res://tests/scene/skin_qa_headless.tscn', '--', '--qa-verification')
+    $arguments = @('--headless', '--verbose', '--path', "`"$taskRoot`"", 'res://tests/scene/skin_qa_headless.tscn', '--', '--qa-verification', ('--qa-port=' + $taskPort))
     $verifier = Start-Process $Godot -ArgumentList $arguments -WorkingDirectory $taskRoot -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $logDir 'ui-v2-flow.log') -RedirectStandardError (Join-Path $logDir 'ui-v2-flow-errors.log')
-    @{server=$backend.Id;verifier=$verifier.Id;data=$taskData} | ConvertTo-Json | Set-Content (Join-Path $logDir 'ui-v2-processes.json')
+    @{server=$backend.Id;verifier=$verifier.Id;port=$taskPort;data=$taskData} | ConvertTo-Json | Set-Content (Join-Path $logDir 'ui-v2-processes.json')
     if (-not $verifier.WaitForExit(180000)) { throw 'Headless verification timed out.' }
     $line = Select-String -Path (Join-Path $logDir 'ui-v2-flow.log') -Pattern '\[SkinQA_RESULT\] (.+)' | Select-Object -Last 1
     if (-not $line) { throw 'Headless verification produced no result.' }

@@ -13,6 +13,9 @@ func _ready() -> void:
 	Engine.time_scale = 4.0
 	Engine.max_fps = 120
 	GC.PROTOTYPE_SERVER = "http://127.0.0.1:8791"
+	for argument in OS.get_cmdline_user_args():
+		if argument.begins_with("--qa-port="):
+			GC.PROTOTYPE_SERVER = "http://127.0.0.1:%d" % argument.get_slice("=",1).to_int()
 	PrototypeQA.native_cookie = ""
 	PrototypeQA._session_ready = false
 	Progress._shared = Progress.new(ProjectSettings.globalize_path("res://qa_logs/classic-verification-%d.cfg" % Time.get_ticks_usec()))
@@ -127,6 +130,8 @@ func _ready() -> void:
 		PrototypeQA._join_room()
 		await _until(func(): return is_instance_valid(RoomScene.instance) and is_instance_valid(RoomScene.instance.myGun), "original room opens", 60000)
 		var room := RoomScene.instance
+		if collection == "dragon":
+			await _test_playtest_resources(room)
 		await _until(func(): return room.myGun.typeGunSkin == base_id, "room applies accepted equipment", 10000)
 		_check(room.myGun.typeGunSkin == base_id, "original room receives equipped base")
 		if costume.has("spine_skin"):
@@ -177,6 +182,11 @@ func _test_seal_board(board: CanvasLayer) -> void:
 	board._refresh()
 	board._seal_action.pressed.emit()
 	_check(board._pearl_sources.visible and board._progress.pearl_total() == 0 and not board._busy, "insufficient pearls opens sources without a forge transaction")
+	for button in board._pearl_sources.find_children("*","Button",true,false):
+		if button.has_meta("qa_resources"):
+			button.pressed.emit()
+			_check(PrototypeQA._panel.visible and board._progress.pearl_total() == 0, "forge source screen opens test resources directly without granting anything on open")
+			PrototypeQA._panel.hide()
 	board._pearl_sources.hide()
 	board._progress._pearls = original_wallet
 	board._refresh()
@@ -205,6 +215,48 @@ func _test_seal_board(board: CanvasLayer) -> void:
 		_check(saved.pearl_total() == board._progress.pearl_total() and saved.count_pieces(0) == board._progress.count_pieces(0), "ring forge survives save reload using the existing progress format")
 		board._touch_guide.refresh()
 		await _guide_layout(board)
+
+func _test_playtest_resources(room: RoomScene) -> void:
+	await _until(func(): return MedalShopData.getInstance().getQuickBuyItems().size() == 4, "prototype supplies all four in-room shop items")
+	var inventory := ItemsManager.getInstance()
+	var before: float = inventory.getItemInventory(10006).getAmount() if inventory.getItemInventory(10006) else 0.0
+	var shells: float = LobbyModule.getInstance().getMyUserInfo().get("medal",0)
+	room.guiSkillItemList.btnQuickBuy.pressed.emit()
+	await _until(func(): return is_instance_valid(MedalShopQuickBuyPopup.getCurrent()) and MedalShopQuickBuyPopup.getCurrent()._cells.size() == 4, "real plus button opens a populated quick shop")
+	var shop := MedalShopQuickBuyPopup.getCurrent()
+	var cell := shop.getItemWidgetById(10006)
+	_check(cell != null and cell.getItemId() == 10006, "quick shop renders the existing tracker icon and item")
+	if cell == null:
+		return
+	cell.ui("_btnItem").button_down.emit()
+	cell.ui("_btnItem").button_up.emit()
+	await _until(func(): return inventory.getItemInventory(10006) != null and inventory.getItemInventory(10006).getAmount() == before+1, "actual quick-buy button adds exactly one item")
+	_check(LobbyModule.getInstance().getMyUserInfo().get("medal",0) == shells-20, "quick shop deducts the displayed shell price")
+	shop.hide_popup()
+	var pearls: int = Progress.shared().pearl_total()
+	var kit_clicked := false
+	for button in PrototypeQA._panel.find_children("*","Button",true,false):
+		if button.text == "CHUẨN BỊ TEST ĐẦY ĐỦ":
+			button.pressed.emit()
+			kit_clicked = true
+			break
+	_check(kit_clicked, "playtest preparation is available through the real cheat menu")
+	await _until(func(): return inventory.getItemInventory(10007) != null and inventory.getItemInventory(10007).getAmount() >= 50 and Progress.shared().pearl_total() == pearls+1000, "preparation grants ammunition budget, support items, bases and forge materials")
+	for id in [10006,10005,10007,10010]:
+		_check(room.guiSkillItemList.getSkillById(id).getAmount() >= 50, "server inventory reaches the original in-room item bar")
+	var tracker := room.guiSkillItemList.getSkillById(10006)
+	var quantity: float = tracker.getAmount()
+	tracker.useItem(false)
+	await _until(func(): return tracker.isUsing() and tracker.getAmount() == quantity-1, "bought tracker activates and consumes exactly one item")
+	room.guiSkillItemList.getSkillById(10007).useItem(false)
+	await _until(func(): return room.isFreeze, "bought freeze item stops the room")
+	room.guiSkillItemList.getSkillById(10010).useItem(false)
+	await _until(func(): return not room.isFreeze, "bought defrost item resumes the room")
+	PrototypeQA._send("boss",0)
+	await get_tree().create_timer(.6,true,false,true).timeout
+	var boss_pearls: int = Progress.shared().pearl_total()
+	PrototypeQA._send("defeat_boss",0)
+	await _until(func(): return Progress.shared().pearl_total() > boss_pearls, "test boss defeat reaches the existing pearl reward flow",12000)
 
 func _test_intro() -> void:
 	Entry.open_collection_shop()

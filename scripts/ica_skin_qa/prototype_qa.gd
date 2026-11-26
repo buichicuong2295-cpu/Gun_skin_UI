@@ -133,7 +133,7 @@ func _build_ui() -> void:
 	_root.add_child(button)
 	_panel = PanelContainer.new()
 	_panel.position = Vector2(42, 190)
-	_panel.size = Vector2(556, 0)
+	_panel.size = Vector2(556, 850)
 	var style := StyleBoxFlat.new()
 	style.bg_color = Color("14274bf5")
 	style.border_color = Color("ffce60")
@@ -145,20 +145,29 @@ func _build_ui() -> void:
 	style.content_margin_bottom = 16
 	_panel.add_theme_stylebox_override("panel", style)
 	_root.add_child(_panel)
+	var scroll := ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_panel.add_child(scroll)
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override("separation", 9)
-	_panel.add_child(col)
+	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(col)
 	var title := Label.new()
 	title.text = "BẢN TEST RIÊNG"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.add_theme_color_override("font_color", Color("ffda71"))
 	title.add_theme_font_size_override("font_size", 28)
 	col.add_child(title)
+	_add_button(col, "CHUẨN BỊ TEST ĐẦY ĐỦ", _send.bind("kit", 0))
+	_add_button(col, "+5.000 VỎ SÒ & 50 MỖI ITEM", _send.bind("supplies", 0))
 	_add_button(col, "+1 TRIỆU VÀNG", _send.bind("gold", 0))
 	_add_button(col, "+10.000 KIM CƯƠNG", _send.bind("ticket", 0))
 	_add_button(col, "+1.000 NGỌC TRAI ĐEN", _send.bind("pearls", 0))
 	_add_button(col, "CẤP ĐỦ SÚNG GỐC ĐỂ TEST", _send.bind("bases", 0))
 	_add_button(col, "GỌI BOSS TRONG BÀN", _send.bind("boss", 0))
+	_add_button(col, "HẠ BOSS THỬ ĐỂ KIỂM TRA THƯỞNG", _send.bind("defeat_boss", 0))
 	var shop := Label.new()
 	shop.text = "MUA SÚNG / SKIN GỐC • 10.000 VÀNG"
 	shop.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -172,8 +181,9 @@ func _build_ui() -> void:
 	_message.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_message.custom_minimum_size = Vector2(500, 38)
 	_message.add_theme_font_size_override("font_size", 17)
-	_message.text = "Tài nguyên thử, không liên quan game thật."
+	_message.text = "Chuẩn bị test → Vào bàn → Gọi boss. Mua item ở dấu + trong bàn. Tài nguyên thử, không liên quan game thật."
 	col.add_child(_message)
+	col.move_child(_message,1)
 	_panel.hide()
 
 func _add_button(parent: Node, text: String, callback: Callable) -> void:
@@ -186,6 +196,10 @@ func _add_button(parent: Node, text: String, callback: Callable) -> void:
 
 func _toggle() -> void:
 	_panel.visible = not _panel.visible
+
+func open_resources() -> void:
+	if enabled():
+		_panel.show()
 
 func _join_room() -> void:
 	_panel.hide()

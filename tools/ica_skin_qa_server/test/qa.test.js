@@ -9,6 +9,8 @@ import {Game} from '../src/game.js';
 import {Store,CATALOG} from '../src/store.js';
 import {Writer,Reader,requestFrame,ProtoCodec} from '../src/codec.js';
 import {createServer} from '../src/server.js';
+import {PLAYTEST_ITEMS} from '../src/playtest_items.js';
+import {DatabaseSync} from 'node:sqlite';
 
 const schema=JSON.parse(readFileSync(new URL('../protocol/proto_schema.json',import.meta.url)));
 function request(id,payload=Buffer.alloc(0)){const body=new Writer().byte(1).short(id).bytes(payload).build(),h=Buffer.alloc(3);h[0]=0x90;h.writeUInt16BE(body.length,1);return Buffer.concat([h,body]);}
@@ -30,6 +32,44 @@ test('wire codec preserves actual fire fields and rejects malformed/encrypted fr
   const p=requestFrame(request(1050,new Writer().int(payload.length).bytes(payload).build()));
   assert.deepEqual(proto.decode('ingame.RequestFire',p.reader.proto()),{hordeId:998,amountHit:1,bulletId:71});
   assert.throws(()=>requestFrame(Buffer.from([0x90,0,3,1])));const bad=request(0);bad[0]|=0x40;assert.throws(()=>requestFrame(bad));
+});
+
+test('legacy players retain progress and get a persistent test-shell wallet; quick purchases are atomic',()=>{
+  const dir=mkdtempSync(join(tmpdir(),'ica-qa-shop-')),file=join(dir,'qa.sqlite');
+  const old=new DatabaseSync(file);
+  old.exec("CREATE TABLE players(id INTEGER PRIMARY KEY AUTOINCREMENT,token_hash TEXT UNIQUE NOT NULL,name TEXT NOT NULL,gold INTEGER NOT NULL,ticket INTEGER NOT NULL DEFAULT 0,level INTEGER NOT NULL DEFAULT 40,inventory TEXT NOT NULL DEFAULT '{}',equips TEXT NOT NULL DEFAULT '[]',created_at INTEGER NOT NULL,updated_at INTEGER NOT NULL)");
+  old.prepare('INSERT INTO players(token_hash,name,gold,inventory,equips,created_at,updated_at) VALUES(?,?,?,?,?,?,?)').run('old','Old guest',77777,'{"30050":1,"123456":2}','[30050]',1,1);old.close();
+  let store=new Store(file);
+  try{
+    assert.equal(store.get(1).medal,1000);assert.equal(store.get(1).gold,77777);assert.equal(store.get(1).inventory[123456],2);assert.deepEqual(store.get(1).equips,[30050]);
+    store.buyConsumable(1,10006,2);assert.equal(store.get(1).medal,960);assert.equal(store.get(1).inventory[10006],2);
+    const before=store.get(1);for(const [id,amount]of [[10006,0],[10006,-1],[10006,201],[123456,1],[10006,1.5],[10007,200]])assert.throws(()=>store.buyConsumable(1,id,amount));
+    assert.deepEqual(store.get(1),before);assert.throws(()=>store.equip(1,[10006]));store.consume(1,10006);store.consume(1,10006);assert.throws(()=>store.consume(1,10006));
+    store.close();store=new Store(file);assert.equal(store.get(1).medal,960,'restart must not refill an existing wallet');assert.equal(store.get(1).inventory[10006],0);
+    store.cheat(1,'kit');const kit=store.get(1);assert.equal(kit.gold,1077777);assert.equal(kit.medal,5960);assert.ok(PLAYTEST_ITEMS.every(item=>kit.inventory[item.id]===50));assert.ok(CATALOG.every(item=>kit.inventory[item.id]===1));
+  }finally{store.close();rmSync(dir,{recursive:true,force:true});}
+});
+
+test('real quick-shop packets buy and consume items, block double activation and award a test boss only once',()=>{
+  let clock=100000;const store=new Store(),game=new Game(store,schema,{now:()=>clock,random:()=>0}),guest=store.resolve().player;
+  const ws=new EventEmitter();ws.readyState=1;ws.frames=[];ws.send=data=>ws.frames.push(unpack(data));ws.close=()=>assert.fail('valid playtest action disconnected');
+  const c=game.attach(ws,guest),send=(id,body=Buffer.alloc(0))=>ws.emit('message',request(id,body),true),last=id=>ws.frames.filter(f=>f.id===id).at(-1).r;
+  try{
+    send(1165);const shop=last(1165);assert.equal(shop.short(),4);for(const item of PLAYTEST_ITEMS){assert.equal(shop.int(),item.id);assert.equal(shop.int(),item.id);assert.equal(shop.int(),item.price);assert.equal(shop.int(),-4);assert.equal(shop.int(),1);assert.equal(shop.int(),1);shop.int();shop.int();}assert.equal(shop.byte(),0);
+    send(1122,new Writer().int(10006).int(2).build());assert.equal(last(1122).byte(),1);assert.equal(store.get(guest.id).inventory[10006],2);assert.equal(store.get(guest.id).medal,960);
+    send(1122,new Writer().int(10006).int(0).build());assert.equal(last(1122).byte(),254);assert.equal(store.get(guest.id).medal,960);
+    send(1001);send(1002);const use=id=>send(1008,new Writer().int(guest.id).int(id).byte(0).build());
+    use(10006);assert.equal(last(1008).byte(),1);assert.equal(store.get(guest.id).inventory[10006],1);use(10006);assert.equal(last(1008).byte(),253);assert.equal(store.get(guest.id).inventory[10006],1);
+    send(32700,new Writer().string('supplies').int(0).build());use(10007);assert.equal(last(1008).byte(),1);assert.equal(c.room.freezeUntil,clock+8000);use(10010);assert.equal(last(1008).byte(),1);assert.equal(c.room.freezeUntil,0);assert.equal(store.get(guest.id).inventory[10010],49);
+    const before=store.get(guest.id);send(1008,new Writer().int(guest.id+1).int(10005).byte(0).build());assert.equal(last(1008).byte(),251);assert.deepEqual(store.get(guest.id),before);
+    use(10005);const speedGold=store.get(guest.id).gold;send(1009,new Writer().int(10).int(123).double(.5).double(.5).double(-1).build());assert.equal(store.get(guest.id).gold,speedGold-20,'speed-up fire uses the same double shot budget as the client');
+    clock+=18000;game.tick();assert.ok(ws.frames.some(f=>f.id===1012&&f.r.b[1]===0),'timed skills send a deactivation');
+    for(const [id,fish]of c.room.fish)if(fish.type===20)c.room.fish.delete(id);
+    send(32700,new Writer().string('boss').int(0).build());assert.equal([...c.room.fish.values()].filter(f=>f.type===20).length,1);
+    const gold=store.get(guest.id).gold;send(32700,new Writer().string('defeat_boss').int(0).build());assert.equal(store.get(guest.id).gold,gold+500);const kill=new ProtoCodec(schema).decode('ingame.ResponseFire',last(1050).flat());assert.equal(kill.amountDead,1);assert.equal(kill.userId,guest.id);
+    send(32700,new Writer().string('defeat_boss').int(0).build());assert.equal(store.get(guest.id).gold,gold+500,'missing boss never grants another reward');
+    use(10007);assert.ok(c.room.freezeUntil>clock);const room=c.room;game.leave(c,false);assert.equal(room.freezeUntil,0,'leaving cannot strand the room in a frozen state');
+  }finally{store.close();}
 });
 test('two guest clients see the same room, cannot impersonate ids, and repeated shots cannot award gold twice',async()=>{
   const app=createServer({store:new Store(),schema,random:()=>0});await new Promise(resolve=>app.server.listen(0,'127.0.0.1',resolve));const base='http://127.0.0.1:'+app.server.address().port;

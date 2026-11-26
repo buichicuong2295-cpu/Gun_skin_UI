@@ -31,6 +31,7 @@ const ENTRY_BUTTON := preload("res://scenes/event/skin_puzzle_demo/card_ui/pearl
 const ELEMENT_PALETTE := preload("res://scenes/event/skin_puzzle_demo/element_palette.gdshader")
 const CATALOG_BANNER := preload("res://scenes/event/skin_puzzle_demo/card_ui/catalog_banner.png")
 const CATALOG_BANNER_SHADER := preload("res://scenes/event/skin_puzzle_demo/catalog_banner.gdshader")
+const PORTRAIT_INK := preload("res://scenes/event/skin_puzzle_demo/portrait_ink.tres")
 const CATALOG_ACCENTS := {
 	"carrot": Color("#ed4f96"),
 	"trickster": Color("#964ef0"),
@@ -439,6 +440,7 @@ func _banner_surface(row: Panel, tint: Color, rim := Color.TRANSPARENT, sparkle 
 	material.set_shader_parameter("backdrop", CATALOG_BANNER)
 	material.set_shader_parameter("accent", tint)
 	material.set_shader_parameter("bold_outline_style",true)
+	material.set_shader_parameter("color_saturation",.9)
 	if rim.a > 0.0:
 		material.set_shader_parameter("use_rarity_colors", true)
 		material.set_shader_parameter("rim_accent", rim)
@@ -582,6 +584,7 @@ func _apply_slot_glass(slot: Panel, prestige := false) -> ColorRect:
 
 
 func _add_skin_slot_button(row: Panel, glass: ColorRect, portrait: TextureRect, tint: Color, action: Callable, hint: String) -> void:
+	portrait.material = PORTRAIT_INK
 	var material := glass.material as ShaderMaterial
 	var raised_banner: bool = material != null and material.shader == CATALOG_BANNER_SHADER and material.get_shader_parameter("use_rarity_colors") == true
 	var outline: Panel
@@ -766,7 +769,7 @@ func _add_banner_portrait(row: Panel, art: Texture2D, clip_left := 326.0) -> Tex
 
 	var art_size := art.get_size() if art else Vector2.ONE
 	var scale_to_height := ((row.custom_minimum_size.y - 4.0) / 0.70) / art_size.y
-	var scale_to_width := crop.size.x / (art_size.x * SKIN_PORTRAIT_HOVER_SCALE)
+	var scale_to_width := maxf(crop.size.x - 12.0, 1.0) / (art_size.x * SKIN_PORTRAIT_HOVER_SCALE)
 	var portrait_size := art_size * minf(scale_to_height, scale_to_width)
 	var centered := (crop.size - portrait_size) * 0.5
 	var hover_padding_top := portrait_size.y * (SKIN_PORTRAIT_HOVER_SCALE - 1.0) * 0.5

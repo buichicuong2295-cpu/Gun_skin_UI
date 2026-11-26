@@ -2,6 +2,12 @@
 
 Updated 2026-11-26, Asia/Bangkok.
 
+## Softer banner colors and character outlines
+
+Owner requested ten-percent less vivid banner colors and a three-pixel black exterior outline around the characters. Background chroma is reduced through color_saturation=0.9; skin color remains untouched. A shared portrait shader/material expands the draw quad and dilates source alpha in screen-pixel units, compositing black behind the art. Applied only to character portraits in skin banners and collection slots, leaving gameplay Spine and original image files unchanged. A little horizontal padding protects the stroke in banner clips. See `docs/skin-collection-layout.md`.
+
+During verification the earlier intermittent room-transition failure was identified: command 1009 arriving after leave was rejected as “No room”, closing the socket with 1008. The prototype now ignores that stale shot, matching its existing late-hit handling. A real WebSocket regression case reproduced the disconnect before the fix and verifies connection/heartbeat, unchanged gold and successful rejoin after it. All twelve backend checks and the 3,761-check game flow pass. The active local database was positively matched via a fresh test guest and backed up consistently with SQLite VACUUM INTO at `qa_logs/backend-backup-20261126092902/qa.sqlite`. Preparing the combined UI export and local backend update; no ICA dev/live or team deployment changes.
+
 ## Bold color blocks and black outlines
 
 The owner supplied a stronger graphic reference while the grouped-collection export was finishing. The combined review now uses saturated green/blue/pink/gold/purple rarity blocks, dark ink borders, black bottom shadows and flat dark backgrounds. Collection slots and both family/variant banners share the existing catalog shader's new opt-in bold style. Primary skin names use white/gold text with black outlines; captions and secondary labels are quieter. No skin artwork, sizes, upgrade/equip callbacks or progression rules changed. The grouped 21-skin collection remains in the same update.

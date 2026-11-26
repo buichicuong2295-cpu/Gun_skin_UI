@@ -10,6 +10,7 @@ uniform float sparkle = 0.0;
 uniform float sparkle_speed = 1.3;
 uniform float emphasis = 0.0;
 uniform bool bold_outline_style = false;
+uniform float color_saturation : hint_range(0.0, 1.0) = 1.0;
 
 float rounded_edge(vec2 point, vec2 half_size, float radius) {
 	vec2 corner = abs(point) - half_size + vec2(radius);
@@ -76,6 +77,8 @@ void fragment() {
 		vec3 face_color = accent.rgb * (field + facet + emphasis * 0.09);
 		float inner_edge = 1.0 - smoothstep(0.7, 1.8, abs(distance + 6.8));
 		face_color = mix(face_color, accent.rgb * 1.2, inner_edge * 0.48);
+		float luminance = dot(face_color, vec3(0.2126, 0.7152, 0.0722));
+		face_color = mix(vec3(luminance), face_color, color_saturation);
 		float ink_edge = smoothstep(-4.7, -3.4, distance);
 		face_color = mix(face_color, vec3(0.012, 0.014, 0.021), ink_edge);
 		surface = (face_color * face + vec3(0.012, 0.014, 0.021) * (alpha - face)) / max(alpha, 0.001);

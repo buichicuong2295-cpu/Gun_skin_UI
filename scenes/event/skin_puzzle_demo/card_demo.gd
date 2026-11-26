@@ -67,7 +67,7 @@ const EXTRA_ART := [preload("res://scenes/event/skin_puzzle_demo/splash_art/fox.
 const REWARD_COLORS := [Color("#54dfff"), Color("#87ef83"), Color("#ff813f"), Color("#b580ff"), Color("#ffe39a")]
 const FONT := preload("res://assets/markets/vn/fonts/font_default_bold.ttf")
 const HALL := preload("res://scenes/event/skin_puzzle_demo/card_ui/hall.png")
-const TITLE := preload("res://scenes/event/skin_puzzle_demo/card_ui/title-ngoc-hoa-trang-phuc.png")
+const TITLE := preload("res://scenes/event/skin_puzzle_demo/card_ui/title-ngoc-hoa-text-only.tres")
 const BAR := preload("res://scenes/event/skin_puzzle_demo/card_ui/bar_fill.png")
 const BAR_SLOT := preload("res://scenes/event/skin_puzzle_demo/card_ui/bar_slot.png")
 const MESSAGE_SLOT := preload("res://scenes/event/skin_puzzle_demo/card_ui/message_slot.png")
@@ -200,6 +200,9 @@ var _prestige_preview: Control
 var _prestige_requirements: Panel
 var _prestige_requirement_title: Label
 var _prestige_cards: Array[Button] = []
+var _prestige_milestones: Control
+var _prestige_steps: Array[Button] = []
+var _prestige_step_badges: Array[Control] = []
 var _prestige_action_styled := false
 var _seal_selected := -1
 var _seal_action: Button
@@ -1109,7 +1112,7 @@ func _build_board() -> void:
 	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	panel.add_theme_stylebox_override("panel", _panel_style(Color("#0b345cca"), Color("#70ecffb8"), 36))
 	_stage.add_child(panel)
-	_image(_stage, TITLE, Rect2(94, 12, 452, 137))
+	_image(_stage, TITLE, Rect2(94, 12, 452, 137), true)
 	_add_guide_button(Rect2(558, 17, 58, 58))
 	_board_name = _label(_stage, Rect2(66, 138, 508, 32), _collection_name().to_upper(), 24)
 	_base_status = _label(_stage, Rect2(66, 170, 508, 26), "", 17)
@@ -1299,7 +1302,27 @@ func _build_prestige_requirements() -> void:
 	_stage.add_child(_prestige_preview)
 	var heading := _label(_prestige_preview,Rect2(55,231,530,36),"PHẦN THƯỞNG CUỐI BỘ SƯU TẬP",23)
 	heading.add_theme_color_override("font_color",Color("#ffe07c"))
-	_image(_prestige_preview,_reward_texture(PLATINUM),Rect2(140,269,360,322),true)
+	_image(_prestige_preview,_reward_texture(PLATINUM),Rect2(140,269,360,282),true)
+	_prestige_milestones = Control.new()
+	_prestige_milestones.name = "PrestigeSkinMilestones"
+	_prestige_milestones.position = Vector2(65,556)
+	_prestige_milestones.size = Vector2(510,78)
+	_prestige_milestones.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_stage.add_child(_prestige_milestones)
+	var steps := _progress.board_count()+1
+	var step_width := (510.0-8.0*(steps-1))/steps
+	for index in steps:
+		var variant := PLATINUM if index == steps-1 else index
+		var step := _pill(Rect2(index*(step_width+8),0,step_width,78),"",_open_required_skin.bind(variant),18,_prestige_milestones)
+		step.name = "SkinMilestone%d" % (index+1)
+		_image(step,_reward_texture(variant),Rect2(5,3,step_width-10,66),true)
+		var badge := SealBoard.StatusBadge.new()
+		badge.position = Vector2(step_width-27,49)
+		badge.size = Vector2(28,28)
+		badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		step.add_child(badge)
+		_prestige_steps.append(step)
+		_prestige_step_badges.append(badge)
 	_prestige_requirements = Panel.new()
 	_prestige_requirements.name = "PrestigeRequirements"
 	_prestige_requirements.position = Vector2(36,658)
@@ -1333,6 +1356,10 @@ func _refresh_prestige_layout(platinum: bool, received: bool) -> void:
 	_seal_board.visible = not platinum
 	_prestige_preview.visible = platinum
 	_prestige_requirements.visible = platinum
+	_prestige_milestones.visible = platinum
+	_seal_progress.visible = not platinum
+	_count.visible = not platinum
+	_seal_remaining.visible = not platinum
 	_seal_instruction.visible = not platinum
 	_seal_cost_panel.visible = not platinum
 	_seal_frame.size.y = 425 if platinum else 593
@@ -1343,6 +1370,7 @@ func _refresh_prestige_layout(platinum: bool, received: bool) -> void:
 		return
 	var total := _progress.board_count()
 	var collected := _progress.count_claimed()
+	_refresh_prestige_milestones(received,collected == total)
 	_prestige_requirement_title.text = "ĐÃ MỞ KHÓA SKIN HÀNG HIỆU" if received or collected == total else "THU ĐỦ %d SKIN DƯỚI ĐỂ MỞ KHÓA" % total
 	for index in total:
 		var owned := _progress.is_claimed(index)
@@ -1363,6 +1391,37 @@ func _refresh_prestige_layout(platinum: bool, received: bool) -> void:
 		card.tooltip_text = card.accessibility_name
 		card.disabled = _busy or _forge_breaking
 	_balance.text = "Chạm skin còn thiếu để vào ghép." if collected < total else ""
+
+
+func _refresh_prestige_milestones(received: bool, ready: bool) -> void:
+	for index in _prestige_steps.size():
+		var final := index == _prestige_steps.size()-1
+		var variant := PLATINUM if final else index
+		var owned := received if final else _progress.is_claimed(index)
+		var rank := index if selected_collection == "dragon" else index+1
+		var tint: Color = GUN_SKIN_TIERS[rank][2]
+		var available := final and ready and not received
+		var state := 2 if owned else (1 if available else 0)
+		var step := _prestige_steps[index]
+		if int(step.get_meta("collection_state",-1)) != state:
+			for mode in ["normal","hover","pressed","disabled","focus"]:
+				var fill := PRESTIGE_OWNED if owned else tint.darkened(.78)
+				var edge := Color("#90e99a") if owned else (Color("#ffe07c") if available else tint)
+				var style := _panel_style(fill,edge,13)
+				style.set_border_width_all(3 if available or mode in ["hover","focus"] else 2)
+				if mode == "hover":
+					style.bg_color = fill.lightened(.12)
+				elif mode == "pressed":
+					style.bg_color = fill.darkened(.15)
+				step.add_theme_stylebox_override(mode,style)
+			step.set_meta("collection_state",state)
+		step.get_child(0).modulate = Color.WHITE if owned or available else Color(.65,.65,.75)
+		_prestige_step_badges[index].opened = owned
+		_prestige_step_badges[index].visible = not available
+		var status := "Đã nhận" if owned else ("Đã mở khóa. Nhận thưởng bên dưới" if available else "Chưa nhận")
+		step.accessibility_name = "Mốc %d · %s · %s · %s" % [index+1,GUN_SKIN_TIERS[rank][0],_skin_name(variant),status]
+		step.tooltip_text = step.accessibility_name
+		step.disabled = _busy or _forge_breaking
 
 
 func _style_prestige_action(prestige: bool) -> void:

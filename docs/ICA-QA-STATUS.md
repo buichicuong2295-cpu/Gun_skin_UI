@@ -2,6 +2,12 @@
 
 Updated 2026-11-26, Asia/Bangkok.
 
+## Text-only title and individual skin milestones
+
+Removed the shirt/armor and all banner/pearl/flower decorations from the title using the built-in image_gen editor. The transparent text-only PNG is used through a tightly framed AtlasTexture; no PNG manipulation script was used. Existing title sources remain available. The prestige progress bar now shows individual skin milestone buttons: three prerequisites plus prestige for four collections, four prerequisites plus prestige for Dragon. Received milestones show green/check, pending milestones show tier colors/lock, and eligible unclaimed prestige has a gold rim. Milestones open their corresponding skin without spending currency. Normal nine-piece progress returns when leaving prestige.
+
+Verification passed 3,539 checks on all five collections and three phone sizes, including out-of-order claims, eligible versus received prestige, milestone navigation and unchanged original forge/equip/room flows. An initial isolated run timed out on room entry after the second collection; it produced no milestone/layout errors. Its logs are retained in `qa_logs/milestones-first-flow.log` and `qa_logs/milestones-first-errors.log`. The fresh isolated rerun completed in 29 seconds without failures; no production network changes were made. Preparing the local review export. Team deployment remains unchanged.
+
 ## Four-word feature title trial
 
 The owner requested a title about changing skin/outfits, containing “ngọc” and three to four words. Proposed NGỌC HÓA TRANG PHỤC, NGỌC TRAI BIẾN HÓA and NGỌC ĐỔI TRANG PHỤC. After allowing time for the optional preference reply, built the first as the stated trial. The new transparent logo retains the original gold/purple style and replaces the shared TITLE asset; the previous art remains available. See `docs/skin-title-art.md` for the built-in image_gen prompt and file. All 3,431 source checks pass with the new imported image and the enlarged art/color/button refinements.

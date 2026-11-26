@@ -163,6 +163,8 @@ func _test_prestige_requirements(board: CanvasLayer) -> void:
 	_check(not board._seal_board.visible and not board._seal_cost_panel.visible and not board._seal_instruction.visible, "prestige replaces fragment controls with collection requirements")
 	_check(board._prestige_cards[0].get_theme_stylebox("normal").bg_color == Catalog.PRESTIGE_OWNED and board._prestige_cards[1].get_theme_stylebox("normal").bg_color == Catalog.PRESTIGE_MISSING, "green owned and purple missing cards distinguish collection progress")
 	_check(board._seal_action.get_theme_stylebox("normal").texture == Catalog.SHOP_BUY and board._seal_action.get_theme_stylebox("pressed").content_margin_top > 0, "prestige action uses native gold button art with pressed feedback")
+	_check(board._prestige_steps.size() == total+1 and board._prestige_milestones.visible and not board._seal_progress.visible, "four milestones show three skins plus prestige, while Dragon retains its four prerequisites plus prestige")
+	_check(board._prestige_steps[0].get_meta("collection_state") == 2 and board._prestige_steps[-1].get_meta("collection_state") == 0, "received skins and locked prestige have distinct milestone states")
 	board._root.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
 	for dimensions in [Vector2(640,1136),Vector2(375,812),Vector2(480,852)]:
 		board._root.size = dimensions
@@ -176,8 +178,15 @@ func _test_prestige_requirements(board: CanvasLayer) -> void:
 			_check(phone.encloses(card.get_global_rect()) and card.get_global_rect().size.x >= 44 and card.get_global_rect().size.y >= 44, "every prerequisite remains readable and tappable on the phone")
 			_check(card.get_child_count() == 1 and card.get_child(0) is TextureRect and card.get_child(0).size.y == 170 and card.get_rect().encloses(Rect2(card.position+card.get_child(0).position,card.get_child(0).size)), "prerequisite cards show only larger unclipped skin art")
 		_check(board._prestige_requirement_title.get_minimum_size().x <= 548, "the complete unlock condition fits on one clear line")
+		for step in board._prestige_steps:
+			_check(phone.encloses(step.get_global_rect()) and step.get_global_rect().size.x >= 44 and step.get_global_rect().size.y >= 44, "skin milestones fit all phone widths and remain tappable")
+		_check(not board._prestige_milestones.get_global_rect().intersects(board._prestige_preview.get_child(1).get_global_rect()), "milestones leave the final skin preview unobstructed")
 	board._root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	board._fit_stage()
+	board._prestige_steps[2].pressed.emit()
+	_check(board._variant == 2 and not board._prestige_milestones.visible and board._seal_progress.visible, "a milestone opens its exact skin and restores normal fragment progress")
+	board._variant = Catalog.PLATINUM
+	board._refresh()
 	board._prestige_cards[1].pressed.emit()
 	_check(board._variant == 1 and board._seal_board.visible and not board._prestige_requirements.visible and board._seal_progress.position.y == 759, "tapping a missing skin restores its original forge board")
 	_check(board._progress.pearl_total() == wallet, "opening a prerequisite does not spend pearls")
@@ -188,12 +197,17 @@ func _test_prestige_requirements(board: CanvasLayer) -> void:
 	board._progress._claimed = 0
 	board._refresh()
 	_check(board._seal_progress.value == 0 and board._prestige_cards.all(func(card): return card.get_theme_stylebox("normal").bg_color == Catalog.PRESTIGE_MISSING) and not board._collect.visible, "new collectors see every missing skin and cannot claim prestige early")
+	board._progress._claimed = 1 << (total-1)
+	board._refresh()
+	_check(board._prestige_steps[0].get_meta("collection_state") == 0 and board._prestige_steps[total-1].get_meta("collection_state") == 2, "milestones follow the exact skins earned even when collected out of order")
 	board._progress._claimed = (1 << total)-1
 	board._refresh()
 	_check(board._collect.visible and board._prestige_requirement_title.text == "ĐÃ MỞ KHÓA SKIN HÀNG HIỆU", "completing all prerequisites exposes the original prestige reward action")
+	_check(board._prestige_steps[-1].get_meta("collection_state") == 1, "prestige milestone distinguishes ready to claim from already received")
 	board._progress.claimed_prestige = true
 	board._refresh()
 	_check(not board._collect.visible and board._seal_action.visible and board._seal_action.text == "XEM / TRANG BỊ", "claimed prestige preserves the route to equipment")
+	_check(board._prestige_steps.all(func(step): return step.get_meta("collection_state") == 2), "all milestones are complete only after prestige is received")
 	board._progress._claimed = saved_claims
 	board._progress.claimed_prestige = saved_prestige
 	board._refresh()

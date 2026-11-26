@@ -1,6 +1,8 @@
 # Bàn ghép phong ấn
 
-Tiêu đề hiện dùng bản thử **NGỌC HÓA TRANG PHỤC**, bốn chữ theo yêu cầu có “ngọc” và chủ đề đổi trang phục. Asset `card_ui/title-ngoc-hoa-trang-phuc.png` có nền alpha, tỷ lệ tương đương logo cũ; giữ `title.png` để có thể phục hồi. Tạo bằng công cụ image_gen tích hợp từ logo cũ, prompt và nguồn lưu trong `docs/skin-title-art.md`.
+Tiêu đề dùng **NGỌC HÓA TRANG PHỤC**, bốn chữ theo yêu cầu có “ngọc” và chủ đề đổi trang phục. Theo góp ý tiếp, `card_ui/title-ngoc-hoa-text-only.png` chỉ giữ chữ vàng viền tím, không có áo hay trang trí phía sau; AtlasTexture `.tres` lấy vùng chữ để hiển thị rõ. Các bản trước được giữ để có thể phục hồi. Tạo bằng công cụ image_gen tích hợp, prompt và nguồn lưu trong `docs/skin-title-art.md`.
+
+Thanh tiến độ Hàng Hiệu nay chia thành từng mốc có hình skin riêng: ba skin cần thu và Hàng Hiệu là bốn mốc. Bộ Rồng có bốn skin cần thu nên giữ đúng năm mốc. Mốc đã nhận có dấu tích và nền xanh; mốc chưa nhận có khóa, màu theo bậc; Hàng Hiệu đủ điều kiện nhưng chưa nhận có viền vàng. Chạm mốc mở đúng skin mà không tiêu ngọc. Kiểm tra trường hợp nhận không theo thứ tự để không tô nhầm chỉ dựa trên tổng số. Bàn ghép skin thường vẫn dùng thanh 9 mảnh cũ.
 
 Ngày 26/11/2026. Người dùng đã chọn phương án 3 từ ba hình minh họa và yêu cầu triển khai. Hình duyệt được lưu ngoài checkout tại `../Design_Previews/2026-11-26-skin-forge/03-phong-an-suc-manh.png`.
 

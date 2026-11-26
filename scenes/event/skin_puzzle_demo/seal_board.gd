@@ -159,8 +159,8 @@ func _draw() -> void:
 		for i in 25:
 			points.append(_beam_point(slot, float(i)/24.0))
 		var color: Color = COLORS[slot/3]
-		draw_polyline(points, Color(color,.11), 14, true)
-		draw_polyline(points, Color(color,.75), 3, true)
+		draw_polyline(points, Color(color,.11), 18.2, true)
+		draw_polyline(points, Color(color,.75), 3.9, true)
 		var spark := _beam_point(slot, fmod(_phase*.45 + slot*.13,1.0))
 		draw_circle(spark, 4, Color(color,.28))
 		draw_circle(spark, 1.7, Color.WHITE)

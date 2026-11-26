@@ -43,3 +43,5 @@ Kiểm tra web nay đọc vài điểm RGB trong lòng mỗi ngọc của canvas
 Người dùng yêu cầu bỏ cửa sổ thông tin Ghép mảnh thứ hai. Chọn ngọc chỉ chọn slot và xem giá/tỷ lệ trên bàn. Nhấn GHÉP MẢNH gọi giao dịch cũ một lần, khóa thao tác trong hiệu ứng, bay ngọc từ ví đến đúng viên đang chọn và bật luồng sáng vàng ngay trên bàn. Không mở popup Ghép mảnh. Ghép trượt rung nhẹ viên đó và báo kết quả dưới nút; thành công giữ dấu tích và tiến độ. Đủ chín mảnh vẫn mở phần thưởng và Trang bị cũ. Thiếu ngọc đi thẳng nguồn ngọc. Bản không bật prototype vẫn dùng luồng popup cũ.
 
 Bài kiểm tra bấm thật với cả kết quả trượt/thành công xác nhận popup luôn ẩn lúc bắt đầu ghép, hiệu ứng là con của bàn chính, số ngọc đúng giá hiển thị và bấm lặp không trừ hai lần.
+
+Theo góp ý tiếp theo, tăng độ dày các luồng truyền từ ngọc đã mở vào nhân vật thêm 30%: lõi sáng 3 → 3,9 px thiết kế, quầng sáng 14 → 18,2 px. Giữ màu, độ trong, đường cong, tốc độ hạt và bố cục.

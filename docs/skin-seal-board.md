@@ -1,0 +1,33 @@
+# Bàn ghép phong ấn
+
+Ngày 26/11/2026. Người dùng đã chọn phương án 3 từ ba hình minh họa và yêu cầu triển khai. Hình duyệt được lưu ngoài checkout tại `../Design_Previews/2026-11-26-skin-forge/03-phong-an-suc-manh.png`.
+
+## Phạm vi
+
+Chỉ thay bàn ghép trong prototype độc lập. Sảnh, năm bộ skin, danh sách banner, hướng dẫn dấu hỏi, tỷ lệ, giá, bảo đảm, lưu tiến độ, nhận skin, Trang bị và Spine dùng hệ thống đang có. Bản ngoài prototype vẫn dùng bàn 3×3 cũ. Không thay liên kết team và không liên hệ server ICA dev/live.
+
+Skin cần mở nằm giữa vòng chín ngọc. Ngọc xanh 1–3, tím 4–6 và vàng 7–9 tương ứng chính xác với chín slot cũ. Chọn ngọc chỉ thay lựa chọn và hiện giá/tỷ lệ thật; bấm GHÉP MẢNH mới gọi giao dịch cũ. Thiếu ngọc mở bảng kiếm/đổi hiện có. Trong lúc ghép, hiệu ứng ngọc trai và ánh sáng vàng cũ tiếp tục chạy; xong trở về vòng phong ấn. Thành công làm sáng viên đã chọn, giữ dấu tích và nối luồng sáng tới skin. Trượt không mở mảnh và vẫn áp dụng bảo đảm theo dữ liệu gốc.
+
+Đủ chín mảnh dùng popup nhận thưởng cũ. Sau khi nhận, nút chính mở màn Trang bị cũ. Hàng Hiệu tiếp tục yêu cầu đủ bốn skin Rồng hoặc ba skin của từng bộ khác; không được ghép trực tiếp. Thanh tiến độ Hàng Hiệu hiển thị số skin đã thu thay vì báo thiếu chín mảnh.
+
+Ẩn nút CHEAT nổi khi bàn ghép đang mở; nút trở lại khi đóng bàn. Các công cụ thử còn ở sảnh. Hướng dẫn chạm bám viên ngọc và nút Ghép thật, vẫn cho bỏ qua và xem lại.
+
+## Cấu trúc
+
+- `seal_board.gd`: widget vòng ngọc, Container xếp chín nút, hình skin giữa, trạng thái khóa/tích, luồng sáng và phản hồi mở ngọc. Không gọi ví hay ghi tiến độ.
+- `seal_gem.gdshader`: đổi màu lòng ngọc, giữ viền vàng và trang trí.
+- `seal_preview.gdshader`: hình skin bớt bão hòa lúc chưa mở, rõ màu dần theo số mảnh.
+- `card_demo.gd`: nối widget vào Progress và các hiệu ứng/popup hiện có; không thay Progress.
+- `prototype_qa.gd`: đường dẫn xem riêng và ẩn/hiện nút test theo vòng đời bàn ghép.
+
+Viên ngọc mới `card_ui/seal_jewel.png` được tạo bằng image_gen tích hợp từ mẫu duyệt, rồi chỉnh theo góp ý tiếp: bỏ ngọc hồng và cụm trang trí trên đỉnh, giữ một viên ngọc chính với viền vàng và cánh vàng bên dưới. Nền alpha, không chữ, số hoặc khóa trong texture. Số, dấu tích, khóa và ngọc trai chọn được vẽ trong game. Không sửa tranh skin.
+
+Prompt chỉnh cuối: "Edit target: the attached transparent mobile fantasy game jewel medallion asset. Make one precise removal: delete the entire small pink diamond ornament and its two small gold leaves at the very top. Reconstruct the clean uninterrupted smooth gold circular bezel behind the removed ornament. Keep ONLY the one large round emerald-green faceted gemstone, its gold circular rim, and the existing small gold wing/leaf ornament at the bottom. No other gemstones anywhere. Preserve exactly the original main gem's position, diameter, shape, green hue, facets, glossy highlights, original gold rim thickness and bottom wings. Same square canvas and existing transparent padding: do not enlarge or recenter the main gem to fill the space vacated by the top ornament. Actual transparent alpha background, no checkerboard, no text, no number, no lock, no badge, no halo, no extra objects. This is a minimal object-removal edit of a game-ready sprite, not a redesign."
+
+## Xem và kiểm tra
+
+Mở `http://127.0.0.1:8789/?skin-seal=1` để vào thẳng bàn Ca Sĩ Nhí. Tham số này chỉ mở màn và tắt hướng dẫn trong phiên xem, không cấp skin/ngọc, không sửa tiến độ và không ghi trạng thái bỏ qua hướng dẫn. URL thường vẫn vào sảnh.
+
+Bài kiểm tra headless dùng server, ví và tệp tiến độ riêng. Kiểm tra năm bộ qua ghép, nhận thưởng và Trang bị thật; vùng bấm trên ba kích thước điện thoại; chọn ba màu không trừ ngọc; thiếu ngọc dẫn về nguồn; lặp bấm không trừ hai lần; ghép trượt/thành công; tải lại tệp lưu; chín ngọc mở vẫn hiện nhưng không ghép lại; mục tiêu Hàng Hiệu; hướng dẫn và nút CHEAT sau khi thoát. Không đọc hoặc chụp màn hình người dùng. Các cảnh báo dọn ObjectDB/resource lúc thoát Godot đã có ở baseline vẫn còn.
+
+Xuất full Web sau checkpoint, kiểm tra asset trong pack, HTTP/gzip, và khởi động bằng Chrome headless với hồ sơ riêng. Giữ dữ liệu SQLite của server xem thử. Bản web chỉ phục vụ trên máy cho người dùng duyệt trước khi có yêu cầu deploy.

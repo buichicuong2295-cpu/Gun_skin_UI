@@ -30,7 +30,7 @@ func _init() -> void:
 					missing.append(resource + " -> " + str(remap.get_value("remap", key)))
 		if not found:
 			missing.append(resource + " (no remap)")
-	for resource in ["res://scenes/event/skin_puzzle_demo/card_demo.gd", "res://scenes/event/skin_puzzle_demo/lobby_icon.gd", "res://scenes/event/skin_puzzle_demo/variant_art.gd", "res://scenes/event/skin_puzzle_demo/touch_guide.gd"]:
+	for resource in ["res://scenes/event/skin_puzzle_demo/card_demo.gd", "res://scenes/event/skin_puzzle_demo/lobby_icon.gd", "res://scenes/event/skin_puzzle_demo/variant_art.gd", "res://scenes/event/skin_puzzle_demo/touch_guide.gd", "res://scenes/event/skin_puzzle_demo/seal_board.gd", "res://scenes/event/skin_puzzle_demo/seal_gem.gdshader", "res://scenes/event/skin_puzzle_demo/seal_preview.gdshader"]:
 		if not FileAccess.file_exists(resource) and not FileAccess.file_exists(resource + ".remap"):
 			missing.append(resource)
 	var config = JSON.parse_string(FileAccess.get_file_as_string("res://config_env.json"))

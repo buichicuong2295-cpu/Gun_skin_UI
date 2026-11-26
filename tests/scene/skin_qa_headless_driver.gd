@@ -65,12 +65,8 @@ func _ready() -> void:
 		board._pearl_sources.hide()
 		board._progress._pearls = wallet
 		board._refresh_forge()
-		var before: int = board._progress.pearl_total()
-		board._on_forge_pressed()
-		await _until(func(): return not board._busy, "original pearl flight and gold effect complete", 12000)
-		_check(board._progress.pearl_total() < before, "original forge spends pearls")
-		if board._forge_panel.visible:
-			board._dismiss_forge()
+		board._dismiss_forge()
+		await _test_seal_board(board)
 		board._progress.add_universal_pearls(5000, "isolated verification")
 		for piece in 9:
 			var attempts := 0
@@ -79,6 +75,10 @@ func _ready() -> void:
 				attempts += 1
 		_check(board._progress.count_pieces(0) == 9, "original progress completes nine pieces")
 		await _until(func(): return not board._busy, "nine-card reveal finishes before reward guidance")
+		board._refresh()
+		_check(board._seal_progress.value == 9 and board._seal_selected == -1, "completed ring shows nine pieces without a stale selection")
+		for button in board._piece_buttons:
+			_check(button.visible and button.disabled, "completed seals stay visible and cannot be forged again")
 		board._show_reward()
 		await _until(func(): return board._reward.visible and not board._reward_claim.disabled, "original reward becomes claimable")
 		board._touch_guide.refresh()
@@ -88,6 +88,16 @@ func _ready() -> void:
 		_check(board._progress.owns_variant(collection, 0), "original skin claim succeeds")
 		board._touch_guide.refresh()
 		_check(board._touch_guide.step == "claimed", "newly claimed skin has a direct route to its existing equipment screen")
+		board._variant = Catalog.PLATINUM
+		board._refresh()
+		_check(board._seal_progress.max_value == board._progress.board_count() and board._seal_progress.value == 1, "prestige displays the real collection goal: four dragon skins or three other skins")
+		for button in board._piece_buttons:
+			_check(button.disabled, "prestige cannot be forged as a normal fragment")
+		var prestige_wallet: int = board._progress.pearl_total()
+		board._seal_action.pressed.emit()
+		_check(board._variant >= 0 and board._variant < board._progress.board_count() and board._progress.pearl_total() == prestige_wallet, "prestige action leads to a needed skin without spending pearls")
+		board._variant = 0
+		board._refresh()
 		var costume := Art.spine_gun_skin(collection, 0)
 		var base_id := 20997 if collection == "dragon" else Progress.gun_collection_item(collection)
 		var art: Texture2D = costume.get("art", Art.DRAGONS[0])
@@ -112,6 +122,8 @@ func _ready() -> void:
 		await get_tree().create_timer(.5, true, false, true).timeout
 		catalog.queue_free()
 		await get_tree().process_frame
+		await get_tree().process_frame
+		_check(PrototypeQA._cheat_button.visible, "test controls return after closing the seal board")
 		PrototypeQA._join_room()
 		await _until(func(): return is_instance_valid(RoomScene.instance) and is_instance_valid(RoomScene.instance.myGun), "original room opens", 60000)
 		var room := RoomScene.instance
@@ -129,6 +141,70 @@ func _ready() -> void:
 		await _until(func(): return ScreenMgr.getCurrScreen() is LobbyLayer, "return to original lobby", 15000)
 	print("[SkinQA_RESULT] ", JSON.stringify({"checks": checks, "failures": failures, "elapsed_ms": Time.get_ticks_msec() - started, "screen_capture": false, "ui": "classic"}))
 	get_tree().quit(0 if failures.is_empty() else 1)
+
+func _test_seal_board(board: CanvasLayer) -> void:
+	board._refresh()
+	_check(not PrototypeQA._cheat_button.visible, "seal board hides the floating test button")
+	_check(board._seal_action.disabled and board._seal_selected == -1, "no seal selected prevents an accidental spend")
+	var original_wallet: int = board._progress.pearl_total()
+	board._seal_primary()
+	_check(board._progress.pearl_total() == original_wallet, "calling forge without a selection spends nothing")
+	board._root.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
+	for dimensions in [Vector2(640,1136), Vector2(375,812), Vector2(480,852)]:
+		board._root.size = dimensions
+		board._fit_stage()
+		await get_tree().process_frame
+		var phone := Rect2(Vector2.ZERO, dimensions)
+		for i in 9:
+			var button: Button = board._piece_buttons[i]
+			var rect := button.get_global_rect()
+			_check(phone.encloses(rect) and rect.size.x >= 44 and rect.size.y >= 44, "each seal fits the phone and has a finger-sized hit area")
+			for j in range(i+1,9):
+				_check(not rect.intersects(board._piece_buttons[j].get_global_rect()), "neighboring seals do not steal each other's taps")
+		for control in [board._seal_action, board._board_sources_button]:
+			_check(phone.encloses(control.get_global_rect()) and control.get_global_rect().size.y >= 44, "forge and pearl source buttons fit the phone and remain easy to tap")
+		_check(not board._seal_board._hero.get_global_rect().intersects(board._seal_progress.get_global_rect()), "central skin does not cover the progress bar")
+	board._root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	board._fit_stage()
+	for slot in [0,3,6]:
+		board._piece_buttons[slot].pressed.emit()
+		var price: int = board._progress.forge_cost(0,slot/3)
+		var chance: int = board._progress.forge_chance(0,slot/3)
+		_check(board._seal_selected == slot and board._seal_cost.text == "%d NGỌC" % price and board._seal_chance.text.contains(str(chance)), "selecting each color shows its real price and chance")
+	_check(board._progress.pearl_total() == original_wallet, "selecting seals does not spend pearls")
+	board._piece_buttons[0].pressed.emit()
+	board._progress._pearls = 0
+	board._refresh()
+	board._seal_action.pressed.emit()
+	_check(board._pearl_sources.visible and board._progress.pearl_total() == 0 and not board._busy, "insufficient pearls opens sources without a forge transaction")
+	board._pearl_sources.hide()
+	board._progress._pearls = original_wallet
+	board._refresh()
+	for attempt in [0,1,2]:
+		var slot := 0 if attempt == 0 else 3
+		var succeeds: bool = attempt != 1
+		board._piece_buttons[slot].pressed.emit()
+		var price: int = board._progress.forge_cost(0,slot/3)
+		var chance: int = board._progress.forge_chance(0,slot/3)
+		var before: int = board._progress.pearl_total()
+		var count: int = board._progress.count_pieces(0)
+		var predictor := RandomNumberGenerator.new()
+		for candidate in range(1,10000):
+			predictor.seed = candidate
+			if (predictor.randi_range(1,100) <= chance) == succeeds:
+				board._progress._rng.seed = candidate
+				break
+		board._seal_action.pressed.emit()
+		board._seal_action.pressed.emit()
+		_check(board._progress.pearl_total() == before-price, "one forge click spends exactly the quoted price even with a repeated tap")
+		await _until(func(): return not board._busy and not board._forge_breaking and not board._forge_panel.visible, "seal forge effects settle and return to the ring", 15000)
+		_check(board._progress.has_piece(0,slot) == succeeds and board._progress.count_pieces(0) == count+int(succeeds), "success opens only the selected seal and a miss preserves existing seals")
+		_check(board._piece_buttons[slot].visible and board._piece_buttons[slot].disabled == succeeds, "opened seals stay visible and unopened seals can be retried")
+		var saved := Progress.new(board._progress._save_path)
+		saved.select_collection(board.selected_collection)
+		_check(saved.pearl_total() == board._progress.pearl_total() and saved.count_pieces(0) == board._progress.count_pieces(0), "ring forge survives save reload using the existing progress format")
+		board._touch_guide.refresh()
+		await _guide_layout(board)
 
 func _test_intro() -> void:
 	Entry.open_collection_shop()

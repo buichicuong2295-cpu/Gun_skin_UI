@@ -14,6 +14,8 @@ var _session_ready := false
 var _last_login: WeakRef
 var _temporary_session := OS.get_cmdline_user_args().has("--qa-verification")
 var _guide_preview_opened := false
+var _cheat_button: Button
+var _seal_preview := false
 
 func enabled() -> bool:
 	return not GC.PROTOTYPE_SERVER.is_empty()
@@ -38,8 +40,21 @@ func _ready() -> void:
 	Net.addHandler(_handler)
 	DebugOverlay.hide()
 	_build_ui()
-	if OS.has_feature("web") and bool(JavaScriptBridge.eval("new URLSearchParams(window.location.search).get('skin-guide') === '1'", true)):
-		ScreenMgr.screen_changed.connect(_preview_touch_guide)
+	if OS.has_feature("web"):
+		_seal_preview = bool(JavaScriptBridge.eval("new URLSearchParams(window.location.search).get('skin-seal') === '1'",true))
+		if _seal_preview or bool(JavaScriptBridge.eval("new URLSearchParams(window.location.search).get('skin-guide') === '1'", true)):
+			ScreenMgr.screen_changed.connect(_preview_touch_guide)
+
+func refresh_test_controls() -> void:
+	if not is_instance_valid(_cheat_button):
+		return
+	var board_open := false
+	for ui in get_tree().get_nodes_in_group("qa_skin_ui"):
+		if is_instance_valid(ui._seal_board) and ui._root.is_visible_in_tree():
+			board_open = true
+	_cheat_button.visible = not board_open
+	if board_open:
+		_panel.hide()
 
 func _preview_touch_guide(id: int) -> void:
 	if id != ScreenMgr.SCREEN_ID.LOBBY or _guide_preview_opened:
@@ -55,7 +70,11 @@ func _preview_touch_guide(id: int) -> void:
 	var catalog := screen.get_node_or_null("SkinPuzzleCatalog")
 	if catalog:
 		var guide = load("res://scenes/event/skin_puzzle_demo/touch_guide.gd")
-		guide.restart(catalog, true)
+		if _seal_preview:
+			guide.session(catalog._progress).active = false
+			catalog._open_collection("carrot",0,true)
+		else:
+			guide.restart(catalog, true)
 
 func start_guest(login: Node) -> void:
 	_last_login = weakref(login)
@@ -105,6 +124,7 @@ func _build_ui() -> void:
 	_root.add_theme_font_override("font", FONT)
 	add_child(_root)
 	var button := Button.new()
+	_cheat_button = button
 	button.text = "CHEAT"
 	button.position = Vector2(500, 125)
 	button.size = Vector2(124, 50)

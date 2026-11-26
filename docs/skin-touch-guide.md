@@ -2,6 +2,8 @@
 
 Ngày 26/11/2026. Chỉ áp dụng trong bản prototype độc lập. Giữ nguyên sảnh, banner, bàn ghép, art, tỷ lệ, giá, nhận thưởng, Trang bị và Spine.
 
+Cập nhật tiếp trong ngày: người dùng duyệt bàn ghép vòng chín ngọc phong ấn. Hướng dẫn nay bám viên ngọc và nút Ghép bên dưới. Xem `docs/skin-seal-board.md`; các màn còn lại và nguyên tắc của hướng dẫn dưới đây vẫn giữ.
+
 Khi mở tính năng lần đầu, hình skin gốc đổi sang một skin đa sắc trong khoảng ba giây. Đây chỉ là minh họa, không cấp trang phục hay thay trang bị. Sau đó mỗi lần chỉ có một lời nhắc ngắn, bàn tay và viền sáng quanh đúng nút gốc. Lớp màu nền cho phép chạm xuyên qua, không thay thế các nút thật.
 
 Luồng là chọn bộ → Nâng cấp → chọn ô → Ghép → Nhận → Trang bị → vào bàn. Thiếu ngọc thì chỉ tới bảng nguồn ngọc và nút săn boss, không yêu cầu nhấn nút Ghép bị khóa. Với skin đã có, chỉ tới Trang bị; Hàng Hiệu giải thích mục tiêu đủ bộ thay vì đòi ghép trực tiếp. Chỉ dẫn tạm ẩn trong các hiệu ứng đang chạy và khi người chơi mở tranh hướng dẫn cũ.

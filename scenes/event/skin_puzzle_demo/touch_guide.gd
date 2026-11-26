@@ -225,13 +225,19 @@ func refresh() -> void:
 		else:
 			_hint("forge", view._forge_action, "CHẠM ĐỂ GHÉP", "Số ngọc và tỷ lệ nằm ngay trên bảng này.")
 		return
+	if is_instance_valid(view._seal_board) and view._seal_selected >= 0:
+		if view._progress.pearl_total() < view._progress.forge_cost(view._variant,view._seal_selected/3):
+			_hint("need_pearls",view._board_sources_button,"KIẾM THÊM NGỌC","Chạm để xem cách kiếm hoặc đổi ngọc.")
+		else:
+			_hint("forge",view._seal_action,"CHẠM ĐỂ GHÉP","Giá và tỷ lệ nằm ngay phía trên nút này.")
+		return
 	var unopened: Button
 	for i in 9:
 		if not view._progress.has_piece(view._variant, i):
 			unopened = view._piece_buttons[i]
 			break
 	if journey.attempts == 0:
-		_hint("piece", unopened, "CHỌN MỘT Ô TRỐNG", "Ghép đủ 9 mảnh để nhận skin.")
+		_hint("piece", unopened, "CHỌN MỘT VIÊN NGỌC" if is_instance_valid(view._seal_board) else "CHỌN MỘT Ô TRỐNG", "Mở đủ 9 phong ấn để nhận skin." if is_instance_valid(view._seal_board) else "Ghép đủ 9 mảnh để nhận skin.")
 	else:
 		_hint("continue", unopened, "GHÉP ĐỦ 9 MẢNH", "Đã có %d/9 mảnh. Tiếp tục chọn ô chưa mở." % view._progress.count_pieces(view._variant))
 

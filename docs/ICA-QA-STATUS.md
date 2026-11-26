@@ -2,6 +2,12 @@
 
 Updated 2026-11-26, Asia/Bangkok.
 
+## Approved seal board trial
+
+The owner chose mockup 3, "Phong ấn sức mạnh", and then requested removal of the small pink jewel ornament from every gem. The prototype forge board now uses one simplified round gemstone asset for all nine slots, recolored green/purple/gold; skin preview in the center; a clear selection, actual price/chance, progress and one forge action. The original collection screens, economy, save format, forge effects, reward, equipment and Spine remain. Question-mark help and contextual touch instructions remain. This is an explicitly approved board change, not the withdrawn whole-feature replacement.
+
+Source verification passed 1,991 checks across five collections, including real forge clicks, miss/success, repeated taps, save reload, phone hit areas, prestige prerequisites, claim and equipment in the room. No screen capture was used. The smaller top ornament was removed through a transparent image edit, then the shared asset was reimported. See `docs/skin-seal-board.md` for art provenance and implementation boundaries. Local review route: http://127.0.0.1:8789/?skin-seal=1. The normal route remains the lobby. Team deployment stays unchanged.
+
 ## Touch guidance trial on the original UI
 
 Owner approved trying contextual touch instructions. Source checkpoint `ffe84a35`; local web release `classic-restored-ffe84a359766-20261126024323`. Preview: http://127.0.0.1:8789/?skin-guide=1. This opt-in URL opens the existing feature and replays a three-second original-to-new skin illustration, then one hint and hand pointer at a time. Normal entry still opens the lobby. The poster under question mark remains, with a replay link beneath its existing button.

@@ -2,6 +2,7 @@ extends CanvasLayer
 
 const Progress := preload("res://scenes/event/skin_puzzle_demo/progress.gd")
 const TouchGuide := preload("res://scenes/event/skin_puzzle_demo/touch_guide.gd")
+const SealBoard := preload("res://scenes/event/skin_puzzle_demo/seal_board.gd")
 const VariantArt := preload("res://scenes/event/skin_puzzle_demo/variant_art.gd")
 const PEARL_ICON := preload("res://scenes/event/skin_puzzle_demo/black_pearl.png")
 const FORGE_GOLD_LIGHT := preload("res://scenes/event/skin_puzzle_demo/forge_gold_light.gdshader")
@@ -189,6 +190,16 @@ var _undo_button: Button
 var _undo_feedback: Tween
 var _root: ColorRect
 var _touch_guide: Control
+var _seal_board: Control
+var _seal_selected := -1
+var _seal_action: Button
+var _seal_cost: Label
+var _seal_chance: Label
+var _seal_remaining: Label
+var _seal_progress: ProgressBar
+var _seal_rank: Label
+var _seal_notice := ""
+var suppress_entry_notice := false
 var _stage: Control
 var _backs: Array[TextureRect] = []
 var _fronts: Array[TextureRect] = []
@@ -260,7 +271,7 @@ func _ready() -> void:
 	_build_board()
 	_build_reward()
 	_build_forge()
-	if (PrototypeQA.enabled() or (OS.is_debug_build() and GC.SERVER_ID == GC.SERVER_SANDBOX)):
+	if not is_instance_valid(_seal_board) and (PrototypeQA.enabled() or (OS.is_debug_build() and GC.SERVER_ID == GC.SERVER_SANDBOX)):
 		_undo_button = _pill(Rect2(462, 993, 160, 45), "↶ Hoàn tác", _undo_action, 18)
 		_undo_button.z_index = 25
 		_undo_button.focus_mode = Control.FOCUS_NONE
@@ -273,8 +284,13 @@ func _ready() -> void:
 	elif selected_collection == "dragon" and _progress.dragon_starter_next_day() > 0:
 		_variant = Progress.DRAGON_STARTER_BOARD
 	_refresh()
-	_show_entry_if_needed()
+	if not suppress_entry_notice:
+		_show_entry_if_needed()
 	TouchGuide.attach(self)
+	if PrototypeQA.enabled():
+		PrototypeQA.refresh_test_controls.call_deferred()
+		_root.visibility_changed.connect(PrototypeQA.refresh_test_controls)
+		tree_exited.connect(func(): PrototypeQA.refresh_test_controls.call_deferred())
 
 
 func _input(event: InputEvent) -> void:
@@ -1039,7 +1055,7 @@ func _add_wardrobe_element(card: Panel, element: int, tint: Color) -> void:
 		icon.add_child(vein)
 
 
-func _open_collection(collection: String, variant := -1) -> void:
+func _open_collection(collection: String, variant := -1, preview := false) -> void:
 	if collection.is_empty() or not _root.visible:
 		return
 	TouchGuide.event(self, "board", collection, variant)
@@ -1047,6 +1063,7 @@ func _open_collection(collection: String, variant := -1) -> void:
 	board.room_progress = _progress
 	board.selected_collection = collection
 	board.requested_variant = variant
+	board.suppress_entry_notice = preview
 	board.layer = layer + 1
 	board.tree_exited.connect(func():
 		if not is_queued_for_deletion() and is_inside_tree():
@@ -1056,6 +1073,9 @@ func _open_collection(collection: String, variant := -1) -> void:
 
 
 func _build_board() -> void:
+	if PrototypeQA.enabled():
+		_build_seal_board()
+		return
 	_image(_stage, HALL, Rect2(Vector2.ZERO, DESIGN_SIZE))
 	var panel := Panel.new()
 	panel.position = Vector2(53, 169)
@@ -1132,6 +1152,165 @@ func _build_board() -> void:
 	_image(wallet, PEARL_ICON, Rect2(6, 1, 43, 45), true)
 	_pearl_count = _label(wallet, Rect2(48, 0, 198, 47), "", 18)
 	_pill(Rect2(18, 1082, 225, 47), "Kiếm / Đổi ngọc", _show_pearl_sources, 19)
+
+
+func _build_seal_board() -> void:
+	_image(_stage, HALL, Rect2(Vector2.ZERO, DESIGN_SIZE))
+	_image(_stage, TITLE, Rect2(94, 7, 452, 124), true)
+	_event_back_button(_stage, Vector2(43, 46), queue_free)
+	_add_guide_button(Rect2(558, 17, 58, 58))
+	_board_name = _label(_stage, Rect2(48, 133, 544, 39), "", 28)
+	_board_name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_board_name.add_theme_color_override("font_color", Color("#e9faff"))
+	var rarity := Panel.new()
+	rarity.position = Vector2(228,174)
+	rarity.size = Vector2(184,32)
+	rarity.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var badge := _panel_style(Color("#8a287c"),Color("#ffda71"),18)
+	badge.set_border_width_all(3)
+	rarity.add_theme_stylebox_override("panel",badge)
+	_stage.add_child(rarity)
+	_seal_rank = _label(rarity,Rect2(0,0,184,32),"",22)
+	var panel := Panel.new()
+	panel.name = "SealFrame"
+	panel.position = Vector2(25,218)
+	panel.size = Vector2(590,593)
+	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var frame := _panel_style(Color("#0c3059ed"),Color("#ffd76b"),30)
+	frame.set_border_width_all(4)
+	frame.shadow_color = Color("#376dbd80")
+	frame.shadow_size = 8
+	panel.add_theme_stylebox_override("panel",frame)
+	_stage.add_child(panel)
+	_seal_board = SealBoard.new()
+	_seal_board.position = Vector2(25,212)
+	_stage.add_child(_seal_board)
+	_seal_board.selected.connect(_select_seal)
+	_piece_buttons.assign(_seal_board.buttons)
+	for i in 9:
+		_piece_feedback.append(null)
+	_seal_progress = ProgressBar.new()
+	_seal_progress.position = Vector2(65,759)
+	_seal_progress.size = Vector2(510,38)
+	_seal_progress.max_value = 9
+	_seal_progress.show_percentage = false
+	_seal_progress.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_seal_progress.add_theme_stylebox_override("background",_panel_style(Color("#102843"),Color("#ffe4a0"),19))
+	_seal_progress.add_theme_stylebox_override("fill",_panel_style(Color("#58c946"),Color("#a8f67b"),19))
+	_stage.add_child(_seal_progress)
+	_count = _label(_stage,Rect2(76,760,240,36),"",21)
+	_seal_remaining = _label(_stage,Rect2(324,760,240,36),"",20)
+	_label(_stage,Rect2(54,814,532,34),"Chạm ngọc để mở phong ấn",24)
+	var cost_panel := Panel.new()
+	cost_panel.position = Vector2(61,853)
+	cost_panel.size = Vector2(518,55)
+	cost_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	cost_panel.add_theme_stylebox_override("panel",_panel_style(Color("#25194be8"),Color("#c183f8"),24))
+	_stage.add_child(cost_panel)
+	_image(cost_panel,PEARL_ICON,Rect2(16,6,43,43),true)
+	_seal_cost = _label(cost_panel,Rect2(63,1,200,52),"",25)
+	_seal_chance = _label(cost_panel,Rect2(275,1,227,52),"",23)
+	_seal_chance.add_theme_color_override("font_color",Color("#ffe07c"))
+	_seal_action = _pill(Rect2(120,925,400,78),"CHỌN NGỌC CẦN GHÉP",_seal_primary,27)
+	_style_variant_upgrade(_seal_action)
+	_collect = _image_button(_stage,CLAIM,Rect2(174,917,292,97),_show_reward,"Nhận skin")
+	_base_button = _pill(Rect2(150,925,340,78),"Mở Skin Gốc",_show_base_purchase,25)
+	_continue_button = _pill(Rect2(170,1003,300,44),"Tiếp tục ghép",_continue_hunting,21)
+	_balance = _label(_stage,Rect2(55,1009,530,40),"",17)
+	_balance.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	var wallet := Panel.new()
+	wallet.position = Vector2(24,1050)
+	wallet.size = Vector2(258,76)
+	wallet.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	wallet.add_theme_stylebox_override("panel",_panel_style(Color("#173e65"),Color("#83c9e9"),17))
+	_stage.add_child(wallet)
+	_image(wallet,PEARL_ICON,Rect2(10,15,46,46),true)
+	_pearl_count = _label(wallet,Rect2(60,10,190,55),"",27)
+	_board_sources_button = _textured_button(_stage,Rect2(306,1050,310,76),"KIẾM / ĐỔI NGỌC",SHOP_BLUE_BUTTON,_show_pearl_sources,23)
+	_purchase = ConfirmationDialog.new()
+	_purchase.title = "MỞ SKIN GỐC"
+	_purchase.dialog_text = "Mô phỏng sở hữu skin gốc. Không trừ tiền hoặc vật phẩm."
+	_purchase.ok_button_text = "Mô phỏng mua"
+	_purchase.confirmed.connect(_progress.acquire_base)
+	_stage.add_child(_purchase)
+	var compatibility := Control.new()
+	compatibility.name = "LegacyStateLabels"
+	compatibility.hide()
+	_stage.add_child(compatibility)
+	_base_status = _label(compatibility,Rect2(),"",17)
+	_message = _label(compatibility,Rect2(),"",17)
+	_flow_hint = _label(compatibility,Rect2(),"",17)
+	_hunt_goal = _label(compatibility,Rect2(),"",17)
+	_boss_hint = _label(compatibility,Rect2(),"",17)
+	_message_art = _image(compatibility,null,Rect2())
+	_bar_clip = Control.new()
+	compatibility.add_child(_bar_clip)
+	_next = Button.new()
+	compatibility.add_child(_next)
+
+
+func _select_seal(slot: int) -> void:
+	if _busy or _forge_breaking or _forge_panel.visible or _variant == PLATINUM or _progress.has_piece(_variant,slot):
+		return
+	_seal_selected = slot
+	_seal_notice = ""
+	_refresh()
+
+
+func _seal_primary() -> void:
+	if _busy or _forge_breaking:
+		return
+	if _progress.owns_variant(selected_collection,_variant):
+		_show_gun_skin_closeup(_reward_texture(_variant),_skin_name(_variant),-1,selected_collection,_variant)
+	elif _variant == PLATINUM:
+		_continue_hunting()
+	elif _seal_selected >= 0:
+		if _progress.pearl_total() < _progress.forge_cost(_variant,_seal_selected/3):
+			_show_pearl_sources()
+		else:
+			_show_forge(_seal_selected)
+			_on_forge_pressed()
+
+
+func _refresh_seal_board(platinum: bool, count: int, received: bool) -> void:
+	if _seal_selected >= 0 and (platinum or _progress.has_piece(_variant,_seal_selected)):
+		_seal_selected = -1
+	var states: Array[bool] = []
+	for slot in 9:
+		states.append(count == 9 if platinum else _progress.has_piece(_variant,slot))
+	_seal_board.set_state(_reward_texture(_variant),states,_seal_selected,_busy or _forge_breaking,platinum)
+	_board_name.text = _skin_name(_variant).to_upper()
+	var rank := _variant if selected_collection == "dragon" else (_variant+1 if not platinum else PLATINUM)
+	_seal_rank.text = GUN_SKIN_TIERS[rank][0]
+	_count.text = "BỘ SƯU TẬP %d/%d" % [_progress.count_claimed(),_progress.board_count()] if platinum else "ĐÃ GHÉP %d/9" % count
+	_seal_remaining.text = "CÒN %d SKIN" % (_progress.board_count()-_progress.count_claimed()) if platinum else "CÒN %d MẢNH" % (9-count)
+	_seal_progress.max_value = _progress.board_count() if platinum else 9
+	_seal_progress.value = _progress.count_claimed() if platinum else count
+	_seal_action.visible = not _collect.visible and not _base_button.visible
+	_seal_action.disabled = _busy or _forge_breaking
+	_board_sources_button.show()
+	_pearl_count.text = StrUtils.formatNumber(_progress.pearl_total())
+	_balance.text = _seal_notice if not _seal_notice.is_empty() else ("" if _has_base() else "Cần súng gốc để nhận và trang bị. Mảnh đã ghép vẫn được giữ.")
+	_balance.visible = not _continue_button.visible
+	if received:
+		_seal_action.text = "XEM / TRANG BỊ"
+		_seal_cost.text = "ĐÃ NHẬN SKIN"
+		_seal_chance.text = "HOÀN THÀNH"
+	elif platinum:
+		_seal_action.text = "XEM SKIN CẦN THU"
+		_seal_cost.text = "%d / %d SKIN" % [_progress.count_claimed(),_progress.board_count()]
+		_seal_chance.text = "MỞ HÀNG HIỆU"
+	elif _seal_selected < 0:
+		_seal_action.text = "CHỌN NGỌC CẦN GHÉP"
+		_seal_action.disabled = true
+		_seal_cost.text = "CHỌN MỘT NGỌC"
+		_seal_chance.text = "ĐỂ XEM GIÁ"
+	else:
+		var color := _seal_selected / 3
+		var price := _progress.forge_cost(_variant,color)
+		_seal_cost.text = "%d NGỌC" % price
+		_seal_chance.text = "Thành công %d%%" % _progress.forge_chance(_variant,color)
+		_seal_action.text = "GHÉP MẢNH" if _progress.pearl_total() >= price else "KIẾM THÊM NGỌC"
 
 
 
@@ -1910,15 +2089,17 @@ func _refresh(animate_bar := false) -> void:
 	var platinum := _variant == PLATINUM
 	var count := _board_count()
 	var received := _progress.claimed_prestige if platinum else _progress.is_claimed(_variant)
-	var faces := _card_faces(_variant)
-	for slot in 9:
-		var revealed := count == 9 if platinum else _progress.has_piece(_variant, slot)
-		_backs[slot].visible = not revealed
-		_piece_buttons[slot].visible = not platinum and not revealed
-		_piece_buttons[slot].disabled = _busy
-		_fronts[slot].visible = revealed
-		_fronts[slot].texture = faces[slot]
-		_fronts[slot].material = _variant_palette(_variant)
+	var faces: Array = []
+	if not is_instance_valid(_seal_board):
+		faces = _card_faces(_variant)
+		for slot in 9:
+			var revealed := count == 9 if platinum else _progress.has_piece(_variant, slot)
+			_backs[slot].visible = not revealed
+			_piece_buttons[slot].visible = not platinum and not revealed
+			_piece_buttons[slot].disabled = _busy
+			_fronts[slot].visible = revealed
+			_fronts[slot].texture = faces[slot]
+			_fronts[slot].material = _variant_palette(_variant)
 	_count.text = "%d/9" % count
 	var bar_width := 466.0 * count / 9.0
 	if _bar_tween and _bar_tween.is_valid():
@@ -1965,7 +2146,10 @@ func _refresh(animate_bar := false) -> void:
 				_hunt_goal.text = milestone + "\nMỗi ngày hạ boss hoặc xong 1 bộ nhiệm vụ"
 		var missing := _minimum_missing_pearls()
 		_balance.text = "Đủ ngọc để thử ghép" if missing == 0 else "Còn thiếu ít nhất %d ngọc để ghép" % missing
-	_set_joined_portrait(faces[0] as AtlasTexture if count == 9 and not platinum else null)
+	if is_instance_valid(_seal_board):
+		_refresh_seal_board(platinum,count,received)
+	else:
+		_set_joined_portrait(faces[0] as AtlasTexture if count == 9 and not platinum else null)
 	_refresh_forge()
 	if not platinum and (not hunting or _first_affordable_color() < 0):
 		_progress.clear_ready_notice()
@@ -1977,6 +2161,9 @@ func _simulate_boss() -> void:
 
 
 func _fly_card(slot: int) -> void:
+	if is_instance_valid(_seal_board):
+		_seal_board.play_unlock(slot,func(): _land_card(null))
+		return
 	var back := _backs[slot]
 	var start := _forge_window.position + _forge_action.position + _forge_action.size * 0.5 - CELL_SIZE * 0.5
 	var finish := back.position
@@ -2052,7 +2239,8 @@ func _fly_card(slot: int) -> void:
 
 
 func _land_card(flight: TextureRect) -> void:
-	flight.queue_free()
+	if is_instance_valid(flight):
+		flight.queue_free()
 	var complete := _progress.is_complete(_variant)
 	_busy = complete
 	_refresh(true)
@@ -2082,6 +2270,12 @@ func _set_joined_portrait(first_tile: AtlasTexture) -> void:
 
 
 func _join_completed_puzzle() -> void:
+	if is_instance_valid(_seal_board):
+		_seal_board.play_complete(func():
+			_busy = false
+			_show_reward()
+			_refresh())
+		return
 	var bounds := _joined_portrait.get_rect()
 	var cell_size := bounds.size / 3.0
 	_joined_portrait.hide()
@@ -2337,7 +2531,14 @@ func _refresh_forge() -> void:
 		return
 	var owned := _progress.pearl_total()
 	_forge_wallet.text = "Đang có %d ngọc" % owned
-	_forge_face.texture = BACKS[_forge_color]
+	if is_instance_valid(_seal_board):
+		_forge_face.texture = SealBoard.GEM
+		var gem_material := ShaderMaterial.new()
+		gem_material.shader = SealBoard.GEM_SHADER
+		gem_material.set_shader_parameter("gem_color",SealBoard.COLORS[_forge_color])
+		_forge_face.material = gem_material
+	else:
+		_forge_face.texture = BACKS[_forge_color]
 
 
 	var color_name: String = Progress.COLOR_NAMES[_forge_color]
@@ -2469,9 +2670,24 @@ func _finish_forge_attempt(piece: int, spent: int) -> void:
 	if piece == Progress.FORGE_FAILED:
 		_show_forge_miss()
 		_forge_result.text = "Ghép trượt · Đã dùng %d ngọc.\nMảnh này vẫn có thể ghép lại." % spent
+		_seal_notice = "Chưa mở được phong ấn · Đã dùng %d ngọc. Chạm Ghép mảnh để thử lại." % spent
 	else:
 		_forge_result.text = "Chưa thể lưu lượt ghép. Hãy thử lại."
+		_seal_notice = "Chưa thể lưu lượt ghép. Số ngọc được giữ nguyên."
 	_refresh()
+	if is_instance_valid(_seal_board):
+		_settle_seal_failure()
+
+
+func _settle_seal_failure() -> void:
+	var pause := create_tween()
+	pause.tween_interval(.85)
+	pause.tween_callback(func():
+		if not _busy and not _forge_breaking:
+			_close_forge()
+			_refresh()
+		else:
+			_settle_seal_failure())
 
 
 func _animate_forge_spend(wallet_before: int, spent: int, on_complete: Callable) -> void:

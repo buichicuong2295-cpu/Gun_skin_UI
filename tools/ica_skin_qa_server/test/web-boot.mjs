@@ -11,6 +11,7 @@ const startUrl = process.argv[2] || 'http://127.0.0.1:8789';
 const base = new URL(startUrl).origin;
 const guidePreview = new URL(startUrl).searchParams.get('skin-guide') === '1';
 const sealPreview = new URL(startUrl).searchParams.get('skin-seal') === '1';
+const finalPreview = sealPreview && new URL(startUrl).searchParams.get('skin-final') === '1';
 const expectedScreen = process.argv[3] || 'LobbyLayer';
 assert.equal(new URL(base).hostname, '127.0.0.1', 'This test only inspects its own localhost build');
 const profile = fs.mkdtempSync(path.join(project, 'qa_logs/web-boot-'));
@@ -92,7 +93,7 @@ try {
   // Sample only jewel centers inside this test's isolated headless game canvas.
   // No desktop, user tab, screenshot or image output is accessed.
   let sealColors;
-  if (ready && sealPreview) {
+  if (ready && sealPreview && !finalPreview) {
     const sampled = await send('Runtime.evaluate', {awaitPromise: true, returnByValue: true, expression: `
       new Promise(resolve => requestAnimationFrame(() => {
         const gl = window.__sealTestContext;
@@ -122,7 +123,7 @@ try {
     sealColors = sampled.result.value;
   }
   const health = await (await fetch(base + '/healthz')).json();
-  const result = {ready, expectedScreen, guidePreview, sealPreview, sealColors, socketFrames, sessions: health.sessions, hosts: [...hosts], failed, errors, screen_capture: false};
+  const result = {ready, expectedScreen, guidePreview, sealPreview, finalPreview, sealColors, socketFrames, sessions: health.sessions, hosts: [...hosts], failed, errors, screen_capture: false};
   fs.writeFileSync(path.join(project, 'qa_logs/restored-web-boot.json'), JSON.stringify(result, null, 2));
   fs.writeFileSync(path.join(project, 'qa_logs/restored-web-console.log'), logs.join('\n'));
   console.log(JSON.stringify(result));
@@ -131,7 +132,7 @@ try {
   assert.deepEqual(errors, []);
   assert.deepEqual(failed, []);
   assert.deepEqual([...hosts], [new URL(base).host]);
-  if (sealPreview) {
+  if (sealPreview && !finalPreview) {
     assert.equal(sealColors?.colors?.length, 9, 'Read all nine rendered gemstone colors');
     for (const [slot, [r,g,b]] of sealColors.colors.entries()) {
       const correct = slot < 3 ? g > r * 1.25 && g > b * 1.25

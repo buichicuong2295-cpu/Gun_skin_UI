@@ -102,6 +102,8 @@ const DRAGONS := VariantArt.DRAGONS
 const NAMES := ["Đại Dương", "Thiên Nhiên", "Hỏa Ngục", "Thiên Lôi", "Bạch Kim"]
 const DESIGN_SIZE := Vector2(640, 1136)
 const GUIDE_BACKDROP := Color("#050a17f0")
+const PRESTIGE_OWNED := Color("#1c6b3e")
+const PRESTIGE_MISSING := Color("#392451")
 const CELL_SIZE := Vector2(156, 163)
 const PLATINUM := Progress.BOARD_COUNT
 
@@ -197,9 +199,8 @@ var _seal_cost_panel: Panel
 var _prestige_preview: Control
 var _prestige_requirements: Panel
 var _prestige_requirement_title: Label
-var _prestige_requirement_hint: Label
 var _prestige_cards: Array[Button] = []
-var _prestige_card_status: Array[Label] = []
+var _prestige_action_styled := false
 var _seal_selected := -1
 var _seal_action: Button
 var _seal_cost: Label
@@ -1304,23 +1305,18 @@ func _build_prestige_requirements() -> void:
 	_prestige_requirements.position = Vector2(36,658)
 	_prestige_requirements.size = Vector2(568,250)
 	_prestige_requirements.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_prestige_requirements.add_theme_stylebox_override("panel",_panel_style(Color("#102843f5"),Color("#ffda71"),22))
+	_prestige_requirements.add_theme_stylebox_override("panel",_panel_style(Color("#281738f8"),Color("#ffda71"),22))
 	_stage.add_child(_prestige_requirements)
 	_prestige_requirement_title = _label(_prestige_requirements,Rect2(10,8,548,38),"",27)
 	_prestige_requirement_title.add_theme_color_override("font_color",Color("#ffe07c"))
-	_prestige_requirement_hint = _label(_prestige_requirements,Rect2(12,46,544,29),"Ghép đủ 9 mảnh và nhận từng skin trước.",21)
 	var total := _progress.board_count()
 	var width := (536.0-10.0*(total-1))/total
 	for index in total:
-		var card := _pill(Rect2(16+index*(width+10),82,width,158),"",_open_required_skin.bind(index),18,_prestige_requirements)
+		var card := _pill(Rect2(16+index*(width+10),58,width,180),"",_open_required_skin.bind(index),18,_prestige_requirements)
 		card.name = "RequiredSkin%d" % index
 		card.accessibility_name = _skin_name(index)
-		_image(card,_reward_texture(index),Rect2(7,4,width-14,76),true)
-		var title := _label(card,Rect2(4,80,width-8,48),NAMES[index] if selected_collection == "dragon" else _skin_name(index),17)
-		title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		var status := _label(card,Rect2(3,128,width-6,27),"",19)
+		_image(card,_reward_texture(index),Rect2(5,5,width-10,170),true)
 		_prestige_cards.append(card)
-		_prestige_card_status.append(status)
 
 
 func _open_required_skin(index: int) -> void:
@@ -1332,6 +1328,8 @@ func _open_required_skin(index: int) -> void:
 
 
 func _refresh_prestige_layout(platinum: bool, received: bool) -> void:
+	if _prestige_action_styled != platinum:
+		_style_prestige_action(platinum)
 	_seal_board.visible = not platinum
 	_prestige_preview.visible = platinum
 	_prestige_requirements.visible = platinum
@@ -1346,14 +1344,56 @@ func _refresh_prestige_layout(platinum: bool, received: bool) -> void:
 	var total := _progress.board_count()
 	var collected := _progress.count_claimed()
 	_prestige_requirement_title.text = "ĐÃ MỞ KHÓA SKIN HÀNG HIỆU" if received or collected == total else "THU ĐỦ %d SKIN DƯỚI ĐỂ MỞ KHÓA" % total
-	_prestige_requirement_hint.text = "Đã hoàn thành bộ sưu tập. Nhận và trang bị ngay!" if collected == total else "Ghép đủ 9 mảnh và nhận từng skin trước."
 	for index in total:
 		var owned := _progress.is_claimed(index)
-		_prestige_card_status[index].text = "ĐÃ NHẬN" if owned else "CẦN THU"
-		_prestige_card_status[index].add_theme_color_override("font_color",Color("#aaffbd") if owned else Color("#ffe07c"))
-		_prestige_cards[index].add_theme_stylebox_override("normal",_panel_style(Color("#214b4b") if owned else Color("#23365b"),Color("#70d68a") if owned else Color("#ffda71"),14))
-		_prestige_cards[index].disabled = _busy or _forge_breaking
+		var card := _prestige_cards[index]
+		var fill := PRESTIGE_OWNED if owned else PRESTIGE_MISSING
+		var edge := Color("#90e99a") if owned else Color("#ca9af2")
+		if not card.has_meta("owned") or bool(card.get_meta("owned")) != owned:
+			for state in ["normal","hover","pressed","disabled","focus"]:
+				var style := _panel_style(fill,edge,14)
+				if state in ["hover","focus"]:
+					style.bg_color = fill.lightened(.15)
+					style.set_border_width_all(3)
+				elif state == "pressed":
+					style.bg_color = fill.darkened(.15)
+				card.add_theme_stylebox_override(state,style)
+			card.set_meta("owned",owned)
+		card.accessibility_name = "%s · %s" % [_skin_name(index),"Đã sở hữu" if owned else "Chưa sở hữu. Chạm để ghép"]
+		card.tooltip_text = card.accessibility_name
+		card.disabled = _busy or _forge_breaking
 	_balance.text = "Chạm skin còn thiếu để vào ghép." if collected < total else ""
+
+
+func _style_prestige_action(prestige: bool) -> void:
+	_prestige_action_styled = prestige
+	_seal_action.position = Vector2(108,925) if prestige else Vector2(120,925)
+	_seal_action.size = Vector2(424,80) if prestige else Vector2(400,78)
+	_seal_action.add_theme_font_size_override("font_size",30 if prestige else 27)
+	if not prestige:
+		_style_variant_upgrade(_seal_action)
+		_seal_action.remove_theme_stylebox_override("focus")
+		return
+	_seal_action.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	for state in ["normal","hover","pressed","disabled"]:
+		var style := StyleBoxTexture.new()
+		style.texture = SHOP_BUY_DISABLED if state == "disabled" else SHOP_BUY
+		style.set_texture_margin(SIDE_LEFT,23)
+		style.set_texture_margin(SIDE_RIGHT,23)
+		style.set_texture_margin(SIDE_TOP,14)
+		style.set_texture_margin(SIDE_BOTTOM,14)
+		style.content_margin_bottom = 5
+		if state == "hover":
+			style.modulate_color = Color(1.12,1.12,1.08)
+		elif state == "pressed":
+			style.modulate_color = Color("#e7c386")
+			style.content_margin_top = 4
+		_seal_action.add_theme_stylebox_override(state,style)
+	var focus := _panel_style(Color.TRANSPARENT,Color("#fff1a1"),20)
+	focus.set_border_width_all(3)
+	_seal_action.add_theme_stylebox_override("focus",focus)
+	for state in ["font_color","font_hover_color","font_pressed_color","font_focus_color","font_hover_pressed_color","font_disabled_color"]:
+		_seal_action.add_theme_color_override(state,Color("#57310a"))
 
 
 func _seal_primary() -> void:

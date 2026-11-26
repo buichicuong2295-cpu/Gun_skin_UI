@@ -10,7 +10,7 @@ Skin cần mở nằm giữa vòng chín ngọc. Ngọc xanh 1–3, tím 4–6 v
 
 Đủ chín mảnh dùng popup nhận thưởng cũ. Sau khi nhận, nút chính mở màn Trang bị cũ. Hàng Hiệu tiếp tục yêu cầu đủ bốn skin Rồng hoặc ba skin của từng bộ khác; không được ghép trực tiếp. Thanh tiến độ Hàng Hiệu hiển thị số skin đã thu thay vì báo thiếu chín mảnh.
 
-Màn Hàng Hiệu có layout riêng: phần thưởng lớn ở trên, tiến độ bộ sưu tập, rồi khung điều kiện chữ vàng lớn “THU ĐỦ 3/4 SKIN DƯỚI ĐỂ MỞ KHÓA”. Từng skin cần thu có hình, tên và trạng thái ĐÃ NHẬN/CẦN THU; chạm thẻ vào đúng bàn ghép, không tiêu ngọc. Không hiện vòng chín ngọc, giá ghép hay lời nhắc chạm ngọc trên màn này. Nút chính GHÉP SKIN CÒN THIẾU đưa tới skin chưa nhận; đủ bộ vẫn dùng Nhận thưởng và Trang bị hiện có. Bàn ghép các skin trước giữ nguyên.
+Màn Hàng Hiệu có layout riêng: phần thưởng lớn ở trên, tiến độ bộ sưu tập, rồi khung điều kiện tím đậm viền vàng với chữ lớn “THU ĐỦ 3/4 SKIN DƯỚI ĐỂ MỞ KHÓA”. Theo góp ý tiếp, thẻ chỉ hiện hình skin lớn, bỏ tên và chữ trạng thái: ô đã sở hữu màu xanh lá, ô còn thiếu màu tím. Tooltip và tên trợ năng vẫn mô tả trạng thái. Chạm thẻ vào đúng bàn ghép, không tiêu ngọc. Không hiện vòng chín ngọc, giá ghép hay lời nhắc chạm ngọc trên màn này. Nút chính GHÉP SKIN CÒN THIẾU dùng art vàng SHOP_BUY có sẵn, rộng hơn với chữ 30 và phản hồi nhấn; đưa tới skin chưa nhận. Đủ bộ vẫn dùng Nhận thưởng và Trang bị hiện có. Bàn ghép các skin trước giữ nguyên.
 
 Ẩn nút CHEAT nổi khi bàn ghép đang mở; nút trở lại khi đóng bàn. Các công cụ thử còn ở sảnh. Hướng dẫn chạm bám viên ngọc và nút Ghép thật, vẫn cho bỏ qua và xem lại.
 

@@ -161,7 +161,8 @@ func _test_prestige_requirements(board: CanvasLayer) -> void:
 	var total: int = board._progress.board_count()
 	_check(board._prestige_cards.size() == total and board._prestige_requirement_title.text.contains(str(total)), "prestige explains the actual number of prerequisite skins")
 	_check(not board._seal_board.visible and not board._seal_cost_panel.visible and not board._seal_instruction.visible, "prestige replaces fragment controls with collection requirements")
-	_check(board._prestige_card_status[0].text == "ĐÃ NHẬN" and board._prestige_card_status[1].text == "CẦN THU", "requirements distinguish claimed skins from missing skins")
+	_check(board._prestige_cards[0].get_theme_stylebox("normal").bg_color == Catalog.PRESTIGE_OWNED and board._prestige_cards[1].get_theme_stylebox("normal").bg_color == Catalog.PRESTIGE_MISSING, "green owned and purple missing cards distinguish collection progress")
+	_check(board._seal_action.get_theme_stylebox("normal").texture == Catalog.SHOP_BUY and board._seal_action.get_theme_stylebox("pressed").content_margin_top > 0, "prestige action uses native gold button art with pressed feedback")
 	board._root.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
 	for dimensions in [Vector2(640,1136),Vector2(375,812),Vector2(480,852)]:
 		board._root.size = dimensions
@@ -173,7 +174,7 @@ func _test_prestige_requirements(board: CanvasLayer) -> void:
 		_check(not board._prestige_requirements.get_global_rect().intersects(board._seal_action.get_global_rect()), "large unlock explanation leaves the main action clear")
 		for card in board._prestige_cards:
 			_check(phone.encloses(card.get_global_rect()) and card.get_global_rect().size.x >= 44 and card.get_global_rect().size.y >= 44, "every prerequisite remains readable and tappable on the phone")
-			_check(card.get_child(1).get_minimum_size().y <= 48, "prerequisite names fit above their status without clipping")
+			_check(card.get_child_count() == 1 and card.get_child(0) is TextureRect and card.get_child(0).size.y == 170 and card.get_rect().encloses(Rect2(card.position+card.get_child(0).position,card.get_child(0).size)), "prerequisite cards show only larger unclipped skin art")
 		_check(board._prestige_requirement_title.get_minimum_size().x <= 548, "the complete unlock condition fits on one clear line")
 	board._root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	board._fit_stage()
@@ -186,7 +187,7 @@ func _test_prestige_requirements(board: CanvasLayer) -> void:
 	var saved_prestige: bool = board._progress.claimed_prestige
 	board._progress._claimed = 0
 	board._refresh()
-	_check(board._seal_progress.value == 0 and board._prestige_card_status.all(func(label): return label.text == "CẦN THU") and not board._collect.visible, "new collectors see every missing skin and cannot claim prestige early")
+	_check(board._seal_progress.value == 0 and board._prestige_cards.all(func(card): return card.get_theme_stylebox("normal").bg_color == Catalog.PRESTIGE_MISSING) and not board._collect.visible, "new collectors see every missing skin and cannot claim prestige early")
 	board._progress._claimed = (1 << total)-1
 	board._refresh()
 	_check(board._collect.visible and board._prestige_requirement_title.text == "ĐÃ MỞ KHÓA SKIN HÀNG HIỆU", "completing all prerequisites exposes the original prestige reward action")

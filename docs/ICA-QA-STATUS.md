@@ -2,6 +2,10 @@
 
 Updated 2026-11-26, Asia/Bangkok.
 
+## Larger banner upgrade actions
+
+Removed the visible inline “Xem chi tiết” label from owned skin banners; the full banner retains its detail action and accessible action name. Enlarged each variant's Nâng cấp button from 154×52 to 185×63 and font 23 to 28, approximately twenty percent. Moved it up six pixels to keep the lower margin and narrowed the neighboring requirement label so it remains inside the text area, before the character art. Button callbacks, ownership status and forge rules are unchanged. The existing verification passed 3,539 checks on all five collections. Preparing the local web review update; team deployment remains unchanged.
+
 ## Text-only title and individual skin milestones
 
 Removed the shirt/armor and all banner/pearl/flower decorations from the title using the built-in image_gen editor. The transparent text-only PNG is used through a tightly framed AtlasTexture; no PNG manipulation script was used. Existing title sources remain available. The prestige progress bar now shows individual skin milestone buttons: three prerequisites plus prestige for four collections, four prerequisites plus prestige for Dragon. Received milestones show green/check, pending milestones show tier colors/lock, and eligible unclaimed prestige has a gold rim. Milestones open their corresponding skin without spending currency. Normal nine-piece progress returns when leaving prestige.

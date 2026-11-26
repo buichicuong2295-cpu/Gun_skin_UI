@@ -681,7 +681,7 @@ func _show_gun_skin_preview(skin: Array) -> void:
 	var preview_height := 76.0
 	var list_height := 3 * (VARIANT_BANNER_HEIGHT + BANNER_SPACING) + preview_height
 	var bounds := Rect2(26, 138, 592, list_height)
-	var action_bounds := Rect2(23, 140, 154, 52)
+	var action_bounds := Rect2(23, 134, 185, 63)
 	var rows := _catalog_list(overlay, bounds)
 	_add_variant_scroll_hint(overlay, rows.get_parent() as ScrollContainer, bounds, preview_height)
 	for index in skin[2].size():
@@ -711,7 +711,7 @@ func _show_gun_skin_preview(skin: Array) -> void:
 			requirement = "Đủ 4 skin nguyên tố" if is_dragon else "Đủ 3 skin đa sắc"
 		elif is_dragon and index == Progress.DRAGON_STARTER_BOARD:
 			requirement = "Ghép / Nhiệm vụ"
-		var cost_bounds := Rect2(action_bounds.end.x + 12, action_bounds.position.y - 4, 140, action_bounds.size.y)
+		var cost_bounds := Rect2(action_bounds.end.x + 12, action_bounds.position.y - 4, 98, action_bounds.size.y)
 		var cost := _label(row, cost_bounds, requirement, 17)
 		cost.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 		cost.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -723,13 +723,13 @@ func _show_gun_skin_preview(skin: Array) -> void:
 		else:
 			_label(row, Rect2(336, 59, 208, 40), "Art đang chuẩn bị", 18)
 		_add_gun_skin_badge(row, rarity[3], trim)
-		var upgrade := _pill(action_bounds, "Nâng cấp", _open_collection.bind(skin[1], variant), 23, row)
+		var upgrade := _pill(action_bounds, "Nâng cấp", _open_collection.bind(skin[1], variant), 28, row)
 		upgrade.set_meta("touch_guide", "upgrade")
 		_style_variant_upgrade(upgrade)
 		upgrade.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		var status := _label(row, Rect2(24, 94, 310, 27), "", 17)
 		status.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-		_add_variant_ownership(overlay, skin[1], variant, status, cost, art != null)
+		_add_variant_ownership(overlay, skin[1], variant, status, cost)
 
 
 func _add_banner_portrait(row: Panel, art: Texture2D, clip_left := 326.0) -> TextureRect:
@@ -770,9 +770,7 @@ func _style_variant_upgrade(button: Button) -> void:
 		button.add_theme_color_override(state, Color("#382006"))
 
 
-func _add_variant_ownership(overlay: Control, collection: String, index: int, status: Label, cost: Label, has_art: bool) -> void:
-	var detail := _label(status.get_parent(), cost.get_rect(), "Xem chi tiết   ›", 17)
-	detail.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+func _add_variant_ownership(overlay: Control, collection: String, index: int, status: Label, cost: Label) -> void:
 	var refresh := func() -> void:
 		var has_skin := _progress.owns_variant(collection, index)
 		if _progress.equipped_variant(collection) == index:
@@ -781,7 +779,6 @@ func _add_variant_ownership(overlay: Control, collection: String, index: int, st
 			status.text = "Đã sở hữu" if has_skin else "Chưa sở hữu"
 		status.add_theme_color_override("font_color", Color("#a2ffd0") if has_skin else Color("#e9dfe9"))
 		cost.visible = not has_skin
-		detail.visible = has_skin and has_art
 	refresh.call()
 	_progress.changed.connect(refresh)
 	overlay.tree_exiting.connect(func(): _progress.changed.disconnect(refresh))

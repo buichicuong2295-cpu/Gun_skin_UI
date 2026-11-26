@@ -8,6 +8,8 @@ Ngày 26/11/2026. Người dùng đã chọn phương án 3 từ ba hình minh h
 
 ## Phạm vi
 
+Banner biến thể bỏ chữ “Xem chi tiết” thừa ở skin đã có; cả banner vẫn mở xem chi tiết. Nút Nâng cấp tăng khoảng 20% cả khung lẫn chữ, giữ art cũ. Phần ghi điều kiện bên cạnh được thu chiều ngang và xuống dòng để không chạm vào hình skin. Không thay thao tác ghép/trang bị.
+
 Chỉ thay bàn ghép trong prototype độc lập. Sảnh, năm bộ skin, danh sách banner, hướng dẫn dấu hỏi, tỷ lệ, giá, bảo đảm, lưu tiến độ, nhận skin, Trang bị và Spine dùng hệ thống đang có. Bản ngoài prototype vẫn dùng bàn 3×3 cũ. Không thay liên kết team và không liên hệ server ICA dev/live.
 
 Skin cần mở nằm giữa vòng chín ngọc. Ngọc xanh 1–3, tím 4–6 và vàng 7–9 tương ứng chính xác với chín slot cũ. Chọn ngọc chỉ thay lựa chọn và hiện giá/tỷ lệ thật; bấm GHÉP MẢNH mới gọi giao dịch cũ. Thiếu ngọc mở bảng kiếm/đổi hiện có. Trong lúc ghép, hiệu ứng ngọc trai và ánh sáng vàng cũ tiếp tục chạy; xong trở về vòng phong ấn. Thành công làm sáng viên đã chọn, giữ dấu tích và nối luồng sáng tới skin. Trượt không mở mảnh và vẫn áp dụng bảo đảm theo dữ liệu gốc.

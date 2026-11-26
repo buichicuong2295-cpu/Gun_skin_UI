@@ -41,6 +41,8 @@ static func getInventoryConsumableItems() -> Array:
 
 ## ItemsManager.getInventoryEquipItems: EQUIPABLE group + shield, exp descending
 static func getInventoryEquipItems() -> Array:
+	if PrototypeQA.enabled():
+		return PrototypeQA.inventory_test_skins()
 	var items := getItemsInventoryByGroup(ItemConstants.GROUP.EQUIPABLE)
 	var shield := ItemsManager.getInstance().getItemInventory(ID.SHIELD)
 	if shield:

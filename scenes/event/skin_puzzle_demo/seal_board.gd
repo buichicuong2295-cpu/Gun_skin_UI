@@ -191,6 +191,15 @@ func play_complete(finished: Callable) -> void:
 	tween.parallel().tween_property(_hero,"scale",Vector2.ONE,.40).set_trans(Tween.TRANS_BACK)
 	tween.tween_callback(finished)
 
+func play_miss(slot: int, finished: Callable) -> void:
+	var gem := jewels[slot]
+	var motion := create_tween()
+	motion.tween_property(gem,"position:x",-5.0,.06)
+	motion.tween_property(gem,"position:x",5.0,.08)
+	motion.tween_property(gem,"position:x",-3.0,.07)
+	motion.tween_property(gem,"position:x",0.0,.08)
+	motion.tween_callback(finished)
+
 static func _texture(parent: Node, texture: Texture2D, rect: Rect2) -> TextureRect:
 	var image := TextureRect.new()
 	image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE

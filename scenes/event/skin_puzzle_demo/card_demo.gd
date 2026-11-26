@@ -1268,8 +1268,9 @@ func _seal_primary() -> void:
 		if _progress.pearl_total() < _progress.forge_cost(_variant,_seal_selected/3):
 			_show_pearl_sources()
 		else:
-			_show_forge(_seal_selected)
-			_on_forge_pressed()
+			_forge_slot = _seal_selected
+			_forge_color = _seal_selected / 3
+			_begin_forge()
 
 
 func _refresh_seal_board(platinum: bool, count: int, received: bool) -> void:
@@ -1311,6 +1312,9 @@ func _refresh_seal_board(platinum: bool, count: int, received: bool) -> void:
 		_seal_cost.text = "%d NGỌC" % price
 		_seal_chance.text = "Thành công %d%%" % _progress.forge_chance(_variant,color)
 		_seal_action.text = "GHÉP MẢNH" if _progress.pearl_total() >= price else "KIẾM THÊM NGỌC"
+	if _busy or _forge_breaking:
+		_seal_action.text = "ĐANG GHÉP..."
+		_balance.hide()
 
 
 
@@ -2613,6 +2617,9 @@ func _press_piece(slot: int) -> void:
 
 
 func _show_forge(slot: int) -> void:
+	if is_instance_valid(_seal_board):
+		_select_seal(slot)
+		return
 	if _busy or _forge_breaking or _variant == PLATINUM or _progress.has_piece(_variant, slot):
 		return
 	_forge_slot = slot
@@ -2644,11 +2651,22 @@ func _simulate_forge_budget() -> void:
 func _on_forge_pressed() -> void:
 	if _busy or not _forge_panel.visible or _forge_action.disabled:
 		return
+	_begin_forge()
+
+
+func _begin_forge() -> void:
+	if _busy or _forge_breaking or _variant == PLATINUM or _forge_slot < 0 or _progress.has_piece(_variant,_forge_slot):
+		return
+	if _progress.pearl_total() < _progress.forge_cost(_variant,_forge_color):
+		return
 	_busy = true
+	_seal_notice = ""
 	_forge_action.disabled = true
 	_forge_button_glow.hide()
 	if _undo_button:
 		_undo_button.disabled = true
+	if is_instance_valid(_seal_board):
+		_refresh()
 	var before := _progress.pearl_total()
 	var request_id := Crypto.new().generate_random_bytes(16).hex_encode()
 	var piece := _progress.forge_piece(_variant, _forge_color, request_id, _forge_slot)
@@ -2670,6 +2688,18 @@ func _finish_forge_attempt(piece: int, spent: int) -> void:
 		_fly_card(piece)
 		return
 	_busy = false
+	if is_instance_valid(_seal_board):
+		_close_forge()
+		if piece == Progress.FORGE_FAILED:
+			_seal_notice = "Chưa mở được phong ấn · Đã dùng %d ngọc. Chạm Ghép mảnh để thử lại." % spent
+			_forge_breaking = true
+			_seal_board.play_miss(_seal_selected,func():
+				_forge_breaking = false
+				_refresh())
+		else:
+			_seal_notice = "Chưa thể lưu lượt ghép. Số ngọc được giữ nguyên."
+		_refresh()
+		return
 	if piece == Progress.FORGE_FAILED:
 		_show_forge_miss()
 		_forge_result.text = "Ghép trượt · Đã dùng %d ngọc.\nMảnh này vẫn có thể ghép lại." % spent
@@ -2678,29 +2708,22 @@ func _finish_forge_attempt(piece: int, spent: int) -> void:
 		_forge_result.text = "Chưa thể lưu lượt ghép. Hãy thử lại."
 		_seal_notice = "Chưa thể lưu lượt ghép. Số ngọc được giữ nguyên."
 	_refresh()
-	if is_instance_valid(_seal_board):
-		_settle_seal_failure()
-
-
-func _settle_seal_failure() -> void:
-	var pause := create_tween()
-	pause.tween_interval(.85)
-	pause.tween_callback(func():
-		if not _busy and not _forge_breaking:
-			_close_forge()
-			_refresh()
-		else:
-			_settle_seal_failure())
 
 
 func _animate_forge_spend(wallet_before: int, spent: int, on_complete: Callable) -> void:
+	var inline := is_instance_valid(_seal_board)
+	var face: TextureRect = _seal_board.jewels[_forge_slot] if inline else _forge_face
 	var source := _forge_wallet_icon.get_rect().get_center()
 	var target := _forge_face.get_rect().get_center()
+	if inline:
+		var to_stage := _stage.get_global_transform().affine_inverse()
+		source = to_stage * _pearl_count.get_global_rect().get_center()
+		target = to_stage * face.get_global_rect().get_center()
 	var effect := Control.new()
 	effect.name = "ForgePearlSpend"
-	effect.z_index = 4
+	effect.z_index = 35 if inline else 4
 	effect.mouse_filter = Control.MOUSE_FILTER_STOP
-	_forge_window.add_child(effect)
+	(_stage if inline else _forge_window).add_child(effect)
 	effect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
 	var aura := _halo(effect, Rect2(target - Vector2(125, 125), Vector2(250, 250)), Color("#b285ff"))
@@ -2710,7 +2733,7 @@ func _animate_forge_spend(wallet_before: int, spent: int, on_complete: Callable)
 	var gold_sparks := _forge_light_layer(effect, FORGE_GOLD_SPARKS, target, 310.0, gold_light)
 	var gold_ring := _forge_light_layer(effect, FORGE_GOLD_RING, target, 246.0, gold_light)
 	var gold_flash := _forge_light_layer(effect, FORGE_GOLD_FLASH, target, 325.0, gold_light)
-	var counter := _label(effect, Rect2(target.x + 82, target.y - 24, 164, 48), "0 / %d" % spent, 27)
+	var counter := _label(effect, Rect2(220,1008,200,40) if inline else Rect2(target.x + 82, target.y - 24, 164, 48), "0 / %d" % spent, 23 if inline else 27)
 	counter.name = "PearlsAbsorbed"
 	counter.add_theme_color_override("font_color", Color("#fff0b1"))
 	counter.add_theme_color_override("font_outline_color", Color("#2c1555"))
@@ -2741,15 +2764,15 @@ func _animate_forge_spend(wallet_before: int, spent: int, on_complete: Callable)
 			counter.text = "%d / %d" % [absorbed, spent]
 			_update_exchange_count(wallet_before - absorbed)).set_delay(delay + flight_time)
 
-	_forge_face.pivot_offset = _forge_face.size * 0.5
-	motion.chain().tween_property(_forge_face, "scale", Vector2.ONE * 1.12, 0.08).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	face.pivot_offset = face.size * 0.5
+	motion.chain().tween_property(face, "scale", Vector2.ONE * 1.12, 0.08).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	motion.parallel().tween_property(aura, "modulate:a", 0.65, 0.08)
 	motion.parallel().tween_property(gold_flash, "modulate:a", 1.0, 0.05)
 	motion.parallel().tween_property(gold_flash, "scale", Vector2.ONE, 0.08).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	motion.parallel().tween_property(gold_ring, "modulate:a", 0.88, 0.08)
 	motion.parallel().tween_property(gold_ring, "scale", Vector2.ONE * 0.93, 0.08)
 	motion.parallel().tween_property(gold_sparks, "modulate:a", 0.52, 0.07).set_delay(0.01)
-	motion.chain().tween_property(_forge_face, "scale", Vector2.ONE, 0.16).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	motion.chain().tween_property(face, "scale", Vector2.ONE, 0.16).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	motion.parallel().tween_property(aura, "modulate:a", 0.0, 0.18)
 	motion.parallel().tween_property(counter, "modulate:a", 0.0, 0.16).set_delay(0.07)
 	motion.parallel().tween_property(gold_flash, "modulate:a", 0.0, 0.13).set_ease(Tween.EASE_IN)

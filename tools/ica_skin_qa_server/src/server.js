@@ -6,6 +6,7 @@ import {WebSocketServer} from 'ws';
 import {Store,CATALOG} from './store.js';
 import {Game} from './game.js';
 import {PLAYTEST_ITEMS} from './playtest_items.js';
+import {TRAFFIC_REVISION} from './fish_traffic.js';
 
 const here=path.dirname(fileURLToPath(import.meta.url));
 const COOKIE='ica_qa_guest';
@@ -18,7 +19,7 @@ export function createServer({store,root=path.resolve(here,'../public'),schema,n
   const server=http.createServer((req,res)=>{
     try {
       const url=new URL(req.url,'http://localhost');
-      if(url.pathname==='/healthz'){json(res,200,{ok:true,mode:'independent-qa',gameBackend:'private-prototype',uiVersion:1,uiRevision:'classic-restored',collections:CATALOG.length,playtestItems:PLAYTEST_ITEMS.length,sessions:game.clients.size});return;}
+      if(url.pathname==='/healthz'){json(res,200,{ok:true,mode:'independent-qa',gameBackend:'private-prototype',uiVersion:1,uiRevision:'classic-restored',collections:CATALOG.length,playtestItems:PLAYTEST_ITEMS.length,fishTraffic:TRAFFIC_REVISION,sessions:game.clients.size});return;}
       if(url.pathname==='/version.txt'){res.writeHead(200,{'Content-Type':'text/plain','Cache-Control':'no-store'});res.end('ICA Skin QA independent 1.1.1 · original wardrobe restored\n');return;}
       if(url.pathname==='/api/qa/session'){
         if(req.method!=='GET'){json(res,405,{error:'Method not allowed'});return;}

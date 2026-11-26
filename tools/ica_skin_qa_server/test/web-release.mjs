@@ -7,6 +7,7 @@ assert.equal(health.uiVersion, 1);
 assert.equal(health.uiRevision, 'classic-restored');
 assert.equal(health.collections, 5);
 assert.equal(health.playtestItems, 4, 'The active backend includes the quick shop and playtest resource update');
+assert.equal(health.fishTraffic, 'native-paths-v2', 'The active backend includes the separated fish trajectories');
 const html = await (await fetch(base + '/')).text();
 const prefix = html.match(/<base href="([^"]+)/)[1];
 const manifest = await (await fetch(base + '/release.json')).json();

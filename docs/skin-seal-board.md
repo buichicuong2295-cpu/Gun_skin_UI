@@ -37,3 +37,9 @@ Xuất full Web sau checkpoint, kiểm tra asset trong pack, HTTP/gzip, và kh�
 Ảnh người dùng gửi cho thấy chín viên cùng xanh tối. Kiểm tra màu trên canvas của Chrome headless riêng tái hiện đúng lỗi ở ngọc 4–9. Nguyên nhân: `COLOR` ở fragment đã chứa texture gốc; phép `COLOR *= texture_đổi_màu` nhân lại màu xanh gốc nên tím/vàng bị mất. Cả shader ngọc và shader preview dùng cùng mẫu sai này. Sửa bằng cách truyền tint từ vertex qua varying, rồi ghi màu texture kết quả đúng một lần. Cách truyền tint theo [tài liệu CanvasItem của Godot](https://docs.godotengine.org/en/stable/tutorials/shaders/shader_reference/canvas_item_shader.html#color-and-texture).
 
 Kiểm tra web nay đọc vài điểm RGB trong lòng mỗi ngọc của canvas game headless do bài kiểm tra tự mở; xác nhận đủ ba nhóm màu trên bản xuất thật. Không đọc màn hình desktop/tab người dùng, không lưu ảnh chụp. Bài kiểm tra đã báo lỗi ngọc số 4 trên bản trước khi sửa, dù không có lỗi tải hay lỗi console. Bằng chứng trước sửa: `qa_logs/seal-colors-before-fix.json`.
+
+## Ghép trực tiếp trên bàn
+
+Người dùng yêu cầu bỏ cửa sổ thông tin Ghép mảnh thứ hai. Chọn ngọc chỉ chọn slot và xem giá/tỷ lệ trên bàn. Nhấn GHÉP MẢNH gọi giao dịch cũ một lần, khóa thao tác trong hiệu ứng, bay ngọc từ ví đến đúng viên đang chọn và bật luồng sáng vàng ngay trên bàn. Không mở popup Ghép mảnh. Ghép trượt rung nhẹ viên đó và báo kết quả dưới nút; thành công giữ dấu tích và tiến độ. Đủ chín mảnh vẫn mở phần thưởng và Trang bị cũ. Thiếu ngọc đi thẳng nguồn ngọc. Bản không bật prototype vẫn dùng luồng popup cũ.
+
+Bài kiểm tra bấm thật với cả kết quả trượt/thành công xác nhận popup luôn ẩn lúc bắt đầu ghép, hiệu ứng là con của bàn chính, số ngọc đúng giá hiển thị và bấm lặp không trừ hai lần.

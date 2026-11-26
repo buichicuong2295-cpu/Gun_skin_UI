@@ -25,9 +25,11 @@ func _ready() -> void:
 	await _until(func(): return ScreenMgr.getCurrScreen() is LobbyLayer, "original lobby opens", 60000)
 	_check(get_tree().root.find_children("SkinTouchGuide", "Control", true, false).is_empty(), "guide does not open on login")
 	await _test_intro()
+	await _test_inventory_scope()
 	PrototypeQA._send("bases", 0)
 	PrototypeQA._send("pearls", 0)
 	await _until(func(): return ItemsManager.getInstance().hasItem(30050) and Progress.shared().pearl_total() >= 1000, "original cheat grants QA inventory")
+	await _test_inventory_scope()
 	for collection in ["dragon", "carrot", "swords", "duck", "trickster"]:
 		print("[SkinQA_PHASE] classic ", collection)
 		Entry.open_collection_shop()
@@ -52,23 +54,23 @@ func _ready() -> void:
 		_check(board._touch_guide.step in ["piece", "continue"], "guide points to a real unopened card")
 		await _guide_layout(board)
 		_check(board._piece_buttons.size() == 9, "nine original card buttons remain")
-		_check(is_instance_valid(board._forge_panel) and is_instance_valid(board._reward), "original forge and reward overlays remain")
+		_check(is_instance_valid(board._reward) and not board._forge_panel.visible, "reward remains available while the redundant forge popup stays hidden")
 		board._show_forge(0)
 		board._touch_guide.refresh()
-		_check(board._touch_guide.step == "forge" and board._touch_guide.target == board._forge_action, "guide points to the actual forge button")
+		_check(board._touch_guide.step == "forge" and board._touch_guide.target == board._seal_action and not board._forge_panel.visible, "guide points directly to forge on the ring without opening a second UI")
 		await _guide_layout(board)
 		var wallet: int = board._progress._pearls
 		board._progress._pearls = 0
-		board._refresh_forge()
+		board._refresh()
 		board._touch_guide.refresh()
-		_check(board._touch_guide.step == "need_pearls" and board._touch_guide.target == board._forge_sources_button, "insufficient pearls guide to sources instead of a disabled forge")
+		_check(board._touch_guide.step == "need_pearls" and board._touch_guide.target == board._board_sources_button, "insufficient pearls guide directly to the ring's source button")
 		board._show_pearl_sources()
 		board._touch_guide.refresh()
 		_check(board._touch_guide.step == "pearls" and board._touch_guide.target.get_meta("touch_guide") == "hunt", "pearl source hint points to working boss hunt")
 		board._pearl_sources.hide()
 		board._progress._pearls = wallet
-		board._refresh_forge()
-		board._dismiss_forge()
+		board._seal_selected = -1
+		board._refresh()
 		await _test_seal_board(board)
 		board._progress.add_universal_pearls(5000, "isolated verification")
 		for piece in 9:
@@ -131,6 +133,7 @@ func _ready() -> void:
 		await _until(func(): return is_instance_valid(RoomScene.instance) and is_instance_valid(RoomScene.instance.myGun), "original room opens", 60000)
 		var room := RoomScene.instance
 		if collection == "dragon":
+			await _test_fish_motion(room)
 			await _test_playtest_resources(room)
 		await _until(func(): return room.myGun.typeGunSkin == base_id, "room applies accepted equipment", 10000)
 		_check(room.myGun.typeGunSkin == base_id, "original room receives equipped base")
@@ -207,6 +210,7 @@ func _test_seal_board(board: CanvasLayer) -> void:
 		board._seal_action.pressed.emit()
 		board._seal_action.pressed.emit()
 		_check(board._progress.pearl_total() == before-price, "one forge click spends exactly the quoted price even with a repeated tap")
+		_check(not board._forge_panel.visible and board._stage.has_node("ForgePearlSpend"), "forge starts its pearl and golden effects on the board with no info popup")
 		await _until(func(): return not board._busy and not board._forge_breaking and not board._forge_panel.visible, "seal forge effects settle and return to the ring", 15000)
 		_check(board._progress.has_piece(0,slot) == succeeds and board._progress.count_pieces(0) == count+int(succeeds), "success opens only the selected seal and a miss preserves existing seals")
 		_check(board._piece_buttons[slot].visible and board._piece_buttons[slot].disabled == succeeds, "opened seals stay visible and unopened seals can be retried")
@@ -215,6 +219,63 @@ func _test_seal_board(board: CanvasLayer) -> void:
 		_check(saved.pearl_total() == board._progress.pearl_total() and saved.count_pieces(0) == board._progress.count_pieces(0), "ring forge survives save reload using the existing progress format")
 		board._touch_guide.refresh()
 		await _guide_layout(board)
+
+func _test_inventory_scope() -> void:
+	var inventory := InventoryLayer.showInventoryUI()
+	inventory.activeTab(ItemConstants.GROUP.EQUIPABLE)
+	await get_tree().process_frame
+	var tab: InventoryTabUI = inventory._equippableItemTab._tab
+	_check(tab._infos.size() == 5 and tab._cells.size() == 5, "wardrobe shows exactly five test bases, whether owned or not")
+	var ids: Array = tab._infos.map(func(item): return item.getId())
+	_check(ids[0] == 30093 and ids[1] == 30050 and ids[2] in [31017,30081] and ids[3] == 20992 and ids[4] == 20997, "visible wardrobe is Duck, Divine Swords, Child Singer, Card Master and Fire Dragon")
+	_check(tab._categories == [ItemConstants.CATEGORY.GUN_SKIN], "unrelated equipment category tabs are hidden in the test wardrobe")
+	tab.activeTabCategory(ItemConstants.CATEGORY.WING)
+	_check(tab._currentCategory == ItemConstants.CATEGORY.GUN_SKIN and tab._infos.size() == 5, "empty fitting slots cannot switch to unsupported outfits")
+	var manager := ItemsManager.getInstance()
+	var base := manager.getItemInventory(31017)
+	var alias := manager.getItemInventory(30081)
+	var base_amount: float = base.getAmount()
+	var alias_amount: float = alias.getAmount()
+	base.setAmount(0)
+	alias.setAmount(1)
+	inventory._equippableItemTab.reload(InventoryUtils.getInventoryEquipItems())
+	_check(tab._infos.size() == 5 and tab._infos[2].getId() == 30081, "owned legacy Singer base appears once and remains usable")
+	base.setAmount(base_amount)
+	alias.setAmount(alias_amount)
+	inventory.queue_free()
+	await get_tree().process_frame
+
+func _test_fish_motion(room: RoomScene) -> void:
+	await _until(func(): return room.fishManager.liveFish.size() >= 7, "fish room starts populated on the new native routes")
+	var paths := {}
+	var before := {}
+	for fish in room.fishManager.liveFish:
+		_check(not fish.mover.listPoints.is_empty() and not fish.isMovingDone, "all initial fish have a valid live route")
+		var points: PackedVector2Array = fish.mover.listPoints
+		paths[str(points[0])+str(points[points.size()/2])+str(points[-1])] = true
+		before[fish.hordeId] = fish.position
+	_check(paths.size() >= 6, "actual client uses multiple paths instead of piling fish onto one orbit")
+	var clock: float = room.fishManager.currentTime
+	for a in room.fishManager.liveFish:
+		for b in room.fishManager.liveFish:
+			if a.hordeId >= b.hordeId:
+				continue
+			var near := 0.0
+			for sample in 25:
+				var pa: Vector2 = a.mover.getSmoothPose(clock+sample*.25)[0]
+				var pb: Vector2 = b.mover.getSmoothPose(clock+sample*.25)[0]
+				var inside := Rect2(0,100,640,960).has_point(pa) and Rect2(0,100,640,960).has_point(pb)
+				near = near+.25 if inside and pa.distance_to(pb)<35 else 0.0
+				_check(near < 1.5, "native client trajectories do not swim stuck together")
+	Engine.time_scale = 1.0
+	await get_tree().create_timer(.4,true,false,true).timeout
+	var moving := 0
+	for fish in room.fishManager.liveFish:
+		_check(is_finite(fish.position.x) and is_finite(fish.position.y), "rendered fish positions stay finite")
+		if before.has(fish.hordeId) and fish.position.distance_to(before[fish.hordeId]) > 1:
+			moving += 1
+	_check(moving >= 5, "live fish visibly advance along their paths")
+	Engine.time_scale = 4.0
 
 func _test_playtest_resources(room: RoomScene) -> void:
 	await _until(func(): return MedalShopData.getInstance().getQuickBuyItems().size() == 4, "prototype supplies all four in-room shop items")

@@ -20,6 +20,30 @@ var _seal_preview := false
 func enabled() -> bool:
 	return not GC.PROTOTYPE_SERVER.is_empty()
 
+func inventory_test_skins() -> Array:
+	var data = JSON.parse_string(FileAccess.get_file_as_string("res://protocol/skin_test_catalog.json"))
+	var by_collection := {}
+	for collection in data.get("collections",[]):
+		by_collection[collection["id"]] = collection
+	var manager := ItemsManager.getInstance()
+	var equipped: Array = ItemSet.getMine().getItemIds()
+	var result := []
+	for name in ["duck","swords","carrot","trickster","dragon"]:
+		var collection: Dictionary = by_collection[name]
+		var ids: Array = [int(collection["base_id"])]
+		ids.append_array(collection.get("aliases",[]))
+		var chosen: int = ids[0]
+		for id in ids:
+			if equipped.has(id):
+				chosen = id
+				break
+			if not manager.hasItem(chosen) and manager.hasItem(id):
+				chosen = id
+		var item := manager.getItemInventory(chosen)
+		if item:
+			result.append(item)
+	return result
+
 func http_url() -> String:
 	if OS.has_feature("web"):
 		return str(JavaScriptBridge.eval("window.location.origin", true))

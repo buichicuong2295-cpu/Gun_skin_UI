@@ -69,6 +69,8 @@ func setGroup(group: String) -> void:
 	if group == ItemConstants.GROUP.EQUIPABLE:
 		_categories = [ItemConstants.CATEGORY.GUN_SKIN, ItemConstants.CATEGORY.WING, ItemConstants.CATEGORY.HUD,
 			ItemConstants.CATEGORY.TRAIL, ItemConstants.CATEGORY.GEM, ItemConstants.CATEGORY.SHIELD]
+		if PrototypeQA.enabled():
+			_categories = [ItemConstants.CATEGORY.GUN_SKIN]
 	syncTabs()
 
 
@@ -177,6 +179,8 @@ func selectItem(itemId: int) -> void:
 
 
 func activeTabCategory(category: String) -> void:
+	if PrototypeQA.enabled() and _group == ItemConstants.GROUP.EQUIPABLE and category != ItemConstants.CATEGORY.GUN_SKIN:
+		return
 	if _currentCategory == category:
 		return
 	_currentCategory = category

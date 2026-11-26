@@ -13,6 +13,7 @@ var _session_loading := false
 var _session_ready := false
 var _last_login: WeakRef
 var _temporary_session := OS.get_cmdline_user_args().has("--qa-verification")
+var _guide_preview_opened := false
 
 func enabled() -> bool:
 	return not GC.PROTOTYPE_SERVER.is_empty()
@@ -37,6 +38,20 @@ func _ready() -> void:
 	Net.addHandler(_handler)
 	DebugOverlay.hide()
 	_build_ui()
+	if OS.has_feature("web") and bool(JavaScriptBridge.eval("new URLSearchParams(window.location.search).get('skin-guide') === '1'", true)):
+		ScreenMgr.screen_changed.connect(_preview_touch_guide)
+
+func _preview_touch_guide(id: int) -> void:
+	if id != ScreenMgr.SCREEN_ID.LOBBY or _guide_preview_opened:
+		return
+	_guide_preview_opened = true
+	var screen := ScreenMgr.getCurrScreen()
+	var entry = load("res://scenes/event/skin_puzzle_demo/lobby_icon.gd")
+	entry.open_collection_shop()
+	var catalog := screen.get_node_or_null("SkinPuzzleCatalog")
+	if catalog:
+		var guide = load("res://scenes/event/skin_puzzle_demo/touch_guide.gd")
+		guide.restart(catalog, true)
 
 func start_guest(login: Node) -> void:
 	_last_login = weakref(login)

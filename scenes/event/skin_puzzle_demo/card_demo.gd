@@ -1,6 +1,7 @@
 extends CanvasLayer
 
 const Progress := preload("res://scenes/event/skin_puzzle_demo/progress.gd")
+const TouchGuide := preload("res://scenes/event/skin_puzzle_demo/touch_guide.gd")
 const VariantArt := preload("res://scenes/event/skin_puzzle_demo/variant_art.gd")
 const PEARL_ICON := preload("res://scenes/event/skin_puzzle_demo/black_pearl.png")
 const FORGE_GOLD_LIGHT := preload("res://scenes/event/skin_puzzle_demo/forge_gold_light.gdshader")
@@ -187,6 +188,7 @@ var _busy := false
 var _undo_button: Button
 var _undo_feedback: Tween
 var _root: ColorRect
+var _touch_guide: Control
 var _stage: Control
 var _backs: Array[TextureRect] = []
 var _fronts: Array[TextureRect] = []
@@ -250,7 +252,9 @@ func _ready() -> void:
 			_show_wardrobe()
 		elif not _catalog_intro_shown:
 			_catalog_intro_shown = true
-			_show_guide(_stage)
+			if not PrototypeQA.enabled():
+				_show_guide(_stage)
+		TouchGuide.attach(self)
 		return
 	_apply_collection(selected_collection)
 	_build_board()
@@ -270,6 +274,7 @@ func _ready() -> void:
 		_variant = Progress.DRAGON_STARTER_BOARD
 	_refresh()
 	_show_entry_if_needed()
+	TouchGuide.attach(self)
 
 
 func _input(event: InputEvent) -> void:
@@ -417,6 +422,8 @@ func _add_catalog_banner(rows: VBoxContainer, skin: Array) -> void:
 	var is_dragon := key == "dragon"
 	var tint: Color = CATALOG_ACCENTS[key]
 	var row := Panel.new()
+	row.set_meta("touch_guide", "collection")
+	row.set_meta("guide_collection", key)
 	row.custom_minimum_size.y = SKIN_BANNER_HEIGHT
 	rows.add_child(row)
 
@@ -628,6 +635,7 @@ func _gun_skin_art(key: String) -> Texture2D:
 func _show_gun_skin_preview(skin: Array) -> void:
 	if is_instance_valid(_gun_skin_preview):
 		return
+	TouchGuide.event(self, "collection", str(skin[1]))
 	var overlay := ColorRect.new()
 	overlay.color = Color("#0d1026")
 	overlay.size = DESIGN_SIZE
@@ -687,6 +695,7 @@ func _show_gun_skin_preview(skin: Array) -> void:
 			_label(row, Rect2(336, 59, 208, 40), "Art đang chuẩn bị", 18)
 		_add_gun_skin_badge(row, rarity[3], trim)
 		var upgrade := _pill(action_bounds, "Nâng cấp", _open_collection.bind(skin[1], variant), 23, row)
+		upgrade.set_meta("touch_guide", "upgrade")
 		_style_variant_upgrade(upgrade)
 		upgrade.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		var status := _label(row, Rect2(24, 94, 310, 27), "", 17)
@@ -757,6 +766,7 @@ func _add_gun_skin_badge(row: Panel, icon: Texture2D, tint: Color) -> void:
 func _show_gun_skin_closeup(art: Texture2D, title: String, burst_rank := -1, collection := "", variant := -1) -> void:
 	if is_instance_valid(_gun_skin_closeup):
 		return
+	TouchGuide.event(self, "preview", collection, variant)
 	var overlay := ColorRect.new()
 	overlay.color = Color("#10172c")
 	overlay.size = DESIGN_SIZE
@@ -808,7 +818,9 @@ func _add_equip_action(overlay: Control, collection: String, variant: int) -> vo
 			if is_instance_valid(RoomScene.instance):
 				RoomScene.instance.equipments(int(LobbyModule.getInstance().getMyUserInfo().get("userId", 0)), ItemSet.getMine().getItemIds())
 		if (PrototypeQA.enabled() or (OS.is_debug_build() and GC.SERVER_ID == GC.SERVER_SANDBOX)) and is_instance_valid(RoomScene.instance):
-			RoomScene.instance.refresh_event_skin_art(), 25, overlay)
+			RoomScene.instance.refresh_event_skin_art()
+		TouchGuide.event(self, "equip" if next >= 0 else "unequip", collection, variant), 25, overlay)
+	action.set_meta("touch_guide", "equip")
 	var refresh := func():
 		var active := _progress.equipped_variant(collection) == variant
 		action.text = "Gỡ trang bị" if active else "Trang bị"
@@ -1030,6 +1042,7 @@ func _add_wardrobe_element(card: Panel, element: int, tint: Color) -> void:
 func _open_collection(collection: String, variant := -1) -> void:
 	if collection.is_empty() or not _root.visible:
 		return
+	TouchGuide.event(self, "board", collection, variant)
 	var board = load("res://scenes/event/skin_puzzle_demo/card_demo.tscn").instantiate()
 	board.room_progress = _progress
 	board.selected_collection = collection
@@ -1166,6 +1179,7 @@ func _build_pearl_sources() -> void:
 	daily.add_theme_constant_override("icon_max_width", 32)
 	daily.icon = SHOP_DAILY_ICON
 	var hunt := _textured_button(panel, Rect2(288, 710, 218, 57), "Săn boss", SHOP_BLUE_BUTTON, _go_to_hunt, 19)
+	hunt.set_meta("touch_guide", "hunt")
 	hunt.add_theme_constant_override("icon_max_width", 32)
 	hunt.icon = SHOP_BOSS_ICON
 	_sources_hint = _shop_label(panel, Rect2(40, 765, 480, 24), "", 14, SHOP_WHITE)
@@ -1572,6 +1586,8 @@ func _build_intro(parent: Control, dismiss: Callable) -> void:
 	understood.add_theme_stylebox_override("focus", focus)
 	for state in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
 		understood.add_theme_color_override(state, Color("#162d0b"))
+	if PrototypeQA.enabled() and not intro_only:
+		_pill(Rect2(190, 1097, 260, 32), "Hướng dẫn chạm", TouchGuide.restart.bind(self), 18, _intro)
 	understood.grab_focus()
 	_intro.modulate.a = 0.0
 	_intro.scale = Vector2.ONE * 0.94
@@ -1704,6 +1720,7 @@ func _show_entry_if_needed() -> void:
 		summary.append_text(" · Đủ để ghép mảnh")
 	dim.add_child(summary)
 	var proceed := _pill(Rect2(120, 810, 400, 84), "Vào bàn ghép", _close_entry, 31, dim)
+	proceed.set_meta("touch_guide", "entry")
 	var texture_size := ENTRY_BUTTON.get_size()
 	var states := {"normal": Color.WHITE, "hover": Color(1.13, 1.08, 1.16), "pressed": Color(0.83, 0.73, 0.91), "disabled": Color(0.64, 0.57, 0.72)}
 	for state in states:
@@ -2177,6 +2194,7 @@ func _claim_reward() -> void:
 		return
 	var claimed := _progress.claim_prestige() if _variant == PLATINUM else _progress.claim_skin(_variant)
 	if claimed:
+		TouchGuide.event(self, "claim", selected_collection, _variant)
 		_hide_reward()
 		_select_next_reward()
 		_refresh()
@@ -2432,6 +2450,7 @@ func _on_forge_pressed() -> void:
 	var piece := _progress.forge_piece(_variant, _forge_color, request_id, _forge_slot)
 	var spent := before - _progress.pearl_total()
 	if spent > 0:
+		TouchGuide.event(self, "forge", selected_collection, _variant)
 		_animate_forge_spend(before, spent, _finish_forge_attempt.bind(piece, spent))
 	else:
 		_finish_forge_attempt(piece, spent)

@@ -2,6 +2,10 @@
 
 Updated 2026-11-26, Asia/Bangkok.
 
+## Thirty-percent stronger seal beams
+
+Owner requested thicker energy lines from unlocked gems into the character. Only line widths changed: core 3 → 3.9 and glow 14 → 18.2 design pixels. Color, alpha, curve, particles and gameplay remain as before. Source checkpoint `ef1a8f6f`; installed local release `classic-restored-ef1a8f6f3e00-20261126054026`. Full web export completed; the pack has all 530 referenced media with no missing files. HTTP checks passed all eleven files, compression and byte ranges. The backend was left running and progress retained. Previous local web build is in `qa_logs/web-backup-20261126054026`. Team deployment remains unchanged.
+
 ## Fish traffic, inline forging and five-base inventory
 
 The owner requested three follow-ups: fix fish swimming in piles; remove the second forge-info popup; show only Vịt Vàng, Thần Kiếm, Ca Sĩ Nhí, Thần Bài and Rồng Lửa in the wardrobe. All three are implemented for the independent prototype. Inventory scope reads the existing five-collection catalog and deduplicates Singer aliases; unrelated equipment tabs are hidden. No inventory/progress is deleted. Selecting a gem only selects; the main forge button spends once and plays pearls/gold light on the selected gem, without opening the old information popup. Legacy non-prototype forging remains available.

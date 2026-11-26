@@ -4,7 +4,7 @@ Updated 2026-11-26, Asia/Bangkok.
 
 ## Restore the previous skin display style
 
-Owner rejected the new style. Restored banner backgrounds, glass slots, rarity colors and text styling to the version before the bold-color/black-outline experiment. Removed the later saturation reduction and character ink material. Kept grouped collection layout, larger upgrade actions, all gameplay/progression changes and the verified late-shot backend fix. Preparing local review export; no database reset or team deployment change.
+Owner rejected the new style. Restored banner backgrounds, glass slots, rarity colors and text styling to the version before the bold-color/black-outline experiment. Removed the later saturation reduction and character ink material. Kept grouped collection layout, larger upgrade actions, all gameplay/progression changes and the verified late-shot backend fix. Installed local release `classic-restored-cffdc54af124-20261126101701`. Verification passed 3,761 game-flow checks and all 533 referenced media; HTTP validation passed eleven files, gzip and ranges. Isolated collection web boot passed with fourteen packets, zero errors or failed requests and localhost-only traffic. The same Codex tab was reloaded and observed loading complete. No backend restart, database reset, new tab or team deployment change. Previous review build retained at `qa_logs/web-backup-20261126101701`.
 
 ## Softer banner colors and character outlines
 
@@ -133,4 +133,5 @@ Next UX work must modify the existing UI: keep all five collections, hide unsupp
 - Named SQLite volume at `/data` preserves guest wallet and base inventory.
 - Platform access is still zps/VNG. Setting public was rejected with “Only admin can set mode to public”. Do not bypass this gate.
 - No revision made on 25 November has been deployed. The owner's team link was never replaced by the rejected UI.
+
 

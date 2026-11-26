@@ -192,7 +192,7 @@ func _test_grouped_collection() -> void:
 			count += 1
 			_check(card.get_meta("rarity_rank") == rank and card.find_children("*","Label",true,false).size() == 1, "each collection slot keeps only its skin name, with rarity supplied by its group")
 			_check(card.get_node("CollectionSkinArt").self_modulate == Color.WHITE, "unowned skin illustration remains in full color")
-			_check(card.get_child(0).material.get_shader_parameter("accent") == Catalog.SKIN_LINE_COLORS[rank] and card.get_child(0).material.get_shader_parameter("bold_outline_style"), "slot color and black outline follow its rarity rather than ownership")
+			_check(card.get_child(0).material.get_shader_parameter("rim_tint") == Catalog.GUN_SKIN_TIERS[rank][2], "slot color follows its rarity rather than ownership")
 	_check(count == 21, "all twenty-one skins remain available without duplication")
 	catalog._root.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
 	for dimensions in [Vector2(640,1136),Vector2(375,812),Vector2(480,852)]:

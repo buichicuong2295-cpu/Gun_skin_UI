@@ -2,6 +2,10 @@
 
 Updated 2026-11-26, Asia/Bangkok.
 
+## Restore the previous skin display style
+
+Owner rejected the new style. Restored banner backgrounds, glass slots, rarity colors and text styling to the version before the bold-color/black-outline experiment. Removed the later saturation reduction and character ink material. Kept grouped collection layout, larger upgrade actions, all gameplay/progression changes and the verified late-shot backend fix. Preparing local review export; no database reset or team deployment change.
+
 ## Softer banner colors and character outlines
 
 Owner requested ten-percent less vivid banner colors and a three-pixel black exterior outline around the characters. Background chroma is reduced through color_saturation=0.9; skin color remains untouched. A shared portrait shader/material expands the draw quad and dilates source alpha in screen-pixel units, compositing black behind the art. Applied only to character portraits in skin banners and collection slots, leaving gameplay Spine and original image files unchanged. A little horizontal padding protects the stroke in banner clips. See `docs/skin-collection-layout.md`.

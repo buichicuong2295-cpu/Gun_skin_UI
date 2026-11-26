@@ -31,27 +31,24 @@ const ENTRY_BUTTON := preload("res://scenes/event/skin_puzzle_demo/card_ui/pearl
 const ELEMENT_PALETTE := preload("res://scenes/event/skin_puzzle_demo/element_palette.gdshader")
 const CATALOG_BANNER := preload("res://scenes/event/skin_puzzle_demo/card_ui/catalog_banner.png")
 const CATALOG_BANNER_SHADER := preload("res://scenes/event/skin_puzzle_demo/catalog_banner.gdshader")
-const PORTRAIT_INK := preload("res://scenes/event/skin_puzzle_demo/portrait_ink.tres")
 const CATALOG_ACCENTS := {
-	"carrot": Color("#ed4f96"),
-	"trickster": Color("#964ef0"),
-	"swords": Color("#e74f43"),
-	"duck": Color("#efb92d"),
-	"dragon": Color("#25adcb"),
+	"carrot": Color("#58acff"),
+	"trickster": Color("#4f90ee"),
+	"swords": Color("#518fdb"),
+	"duck": Color("#4cbbf6"),
+	"dragon": Color("#45bff2"),
 }
-const SKIN_LINE_COLORS := [Color("#62c23b"),Color("#28aaf3"),Color("#ec3a72"),Color("#f5b526"),Color("#9a48f5")]
-const SKIN_INK := Color("#080a10")
 const SKIN_BANNER_HEIGHT := 174
 const VARIANT_BANNER_HEIGHT := 216
 const SKIN_PORTRAIT_HOVER_SCALE := 1.035
 const BANNER_SPACING := 13
 const BASE_SKIN_BANNER_SPACING := 15
 const VARIANT_SLOT_COLORS := [
-	[SKIN_LINE_COLORS[0], Color("#a7ee7a"), 0.0],
-	[SKIN_LINE_COLORS[1], Color("#8bdcff"), 0.0],
-	[SKIN_LINE_COLORS[2], Color("#ff9db4"), 0.0],
-	[SKIN_LINE_COLORS[3], Color("#ffe283"), 0.0],
-	[SKIN_LINE_COLORS[4], Color("#dfb0ff"), 0.0],
+	[Color("#d1d9e5"), Color("#f0f5ff"), 0.0],
+	[Color("#53d67b"), Color("#9df3ac"), 0.0],
+	[Color("#f74876"), Color("#ff9db4"), 0.0],
+	[Color("#ffbd44"), Color("#ffe283"), 0.56],
+	[Color("#ad64ff"), Color("#ffd273"), 1.0],
 ]
 const SLOT_GLASS := preload("res://scenes/event/skin_puzzle_demo/skin_slot_glass.gdshader")
 const GUN_SKIN_TIERS := [
@@ -394,7 +391,7 @@ func _has_base() -> bool:
 
 func _build_catalog() -> void:
 	_root.color = Color("#08172d")
-	_add_catalog_backdrop(_stage)
+	_add_catalog_backdrop(_stage, Color("#0c294fb5"))
 	_event_back_button(_stage, Vector2(49, 56), queue_free)
 	_add_guide_button(Rect2(553, 27, 58, 58))
 	var catalog_title := _label(_stage, Rect2(77, 27, 486, 59), "TRANG PHỤC ĐA SẮC", 42)
@@ -423,9 +420,10 @@ func _build_catalog() -> void:
 	_build_wardrobe()
 
 
-func _add_catalog_backdrop(parent: Control) -> void:
+func _add_catalog_backdrop(parent: Control, shade_color := Color("#100d29b5")) -> void:
+	_image(parent, HALL, Rect2(Vector2.ZERO, DESIGN_SIZE)).self_modulate = Color("#52618a")
 	var shade := ColorRect.new()
-	shade.color = Color("#222a40")
+	shade.color = shade_color
 	shade.size = DESIGN_SIZE
 	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	parent.add_child(shade)
@@ -439,8 +437,6 @@ func _banner_surface(row: Panel, tint: Color, rim := Color.TRANSPARENT, sparkle 
 	material.shader = CATALOG_BANNER_SHADER
 	material.set_shader_parameter("backdrop", CATALOG_BANNER)
 	material.set_shader_parameter("accent", tint)
-	material.set_shader_parameter("bold_outline_style",true)
-	material.set_shader_parameter("color_saturation",.9)
 	if rim.a > 0.0:
 		material.set_shader_parameter("use_rarity_colors", true)
 		material.set_shader_parameter("rim_accent", rim)
@@ -450,20 +446,6 @@ func _banner_surface(row: Panel, tint: Color, rim := Color.TRANSPARENT, sparkle 
 	row.add_child(surface)
 	surface.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	return surface
-
-
-func _skin_ink_panel(fill: Color, radius := 12) -> StyleBoxFlat:
-	var style := _panel_style(fill,SKIN_INK,radius)
-	style.set_border_width_all(3)
-	style.shadow_color = Color(SKIN_INK,.85)
-	style.shadow_size = 3
-	style.shadow_offset = Vector2(0,4)
-	return style
-
-
-func _skin_ink_text(label: Label, primary := false) -> void:
-	label.add_theme_color_override("font_outline_color",SKIN_INK)
-	label.add_theme_constant_override("outline_size",4 if primary else 3)
 
 
 func _add_catalog_banner(rows: VBoxContainer, skin: Array) -> void:
@@ -503,8 +485,6 @@ func _add_catalog_banner(rows: VBoxContainer, skin: Array) -> void:
 	cta_label.add_theme_color_override("font_color", Color("#ffdf58"))
 	var open_details := _show_gun_skin_preview.bind(skin)
 	_add_skin_slot_button(row, background, portrait, tint.lightened(0.25), open_details, "Xem bộ skin " + skin[0])
-	for label: Label in row.find_children("*","Label",true,false):
-		_skin_ink_text(label,label.get_theme_font_size("font_size") >= 25)
 
 
 func _add_base_gun_skin_rows(rows: VBoxContainer) -> void:
@@ -584,7 +564,6 @@ func _apply_slot_glass(slot: Panel, prestige := false) -> ColorRect:
 
 
 func _add_skin_slot_button(row: Panel, glass: ColorRect, portrait: TextureRect, tint: Color, action: Callable, hint: String) -> void:
-	portrait.material = PORTRAIT_INK
 	var material := glass.material as ShaderMaterial
 	var raised_banner: bool = material != null and material.shader == CATALOG_BANNER_SHADER and material.get_shader_parameter("use_rarity_colors") == true
 	var outline: Panel
@@ -698,7 +677,6 @@ func _show_gun_skin_preview(skin: Array) -> void:
 	_event_back_button(overlay, Vector2(49, 55), _close_gun_skin_preview)
 	var heading := _label(overlay, Rect2(85, 25, 470, 59), str(skin[0]).to_upper(), 40)
 	heading.add_theme_color_override("font_color", Color("#fff3dc"))
-	_skin_ink_text(heading,true)
 	var guidance := _label(overlay, Rect2(40, 85, 560, 38), "Chọn skin để xem chi tiết", 21)
 	guidance.add_theme_color_override("font_color", Color("#dfd0ff"))
 	var is_dragon: bool = skin[1] == "dragon"
@@ -754,8 +732,6 @@ func _show_gun_skin_preview(skin: Array) -> void:
 		var status := _label(row, Rect2(24, 94, 310, 27), "", 17)
 		status.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 		_add_variant_ownership(overlay, skin[1], variant, status, cost)
-		for label: Label in row.find_children("*","Label",true,false):
-			_skin_ink_text(label,label.get_theme_font_size("font_size") >= 25)
 
 
 func _add_banner_portrait(row: Panel, art: Texture2D, clip_left := 326.0) -> TextureRect:
@@ -769,7 +745,7 @@ func _add_banner_portrait(row: Panel, art: Texture2D, clip_left := 326.0) -> Tex
 
 	var art_size := art.get_size() if art else Vector2.ONE
 	var scale_to_height := ((row.custom_minimum_size.y - 4.0) / 0.70) / art_size.y
-	var scale_to_width := maxf(crop.size.x - 12.0, 1.0) / (art_size.x * SKIN_PORTRAIT_HOVER_SCALE)
+	var scale_to_width := crop.size.x / (art_size.x * SKIN_PORTRAIT_HOVER_SCALE)
 	var portrait_size := art_size * minf(scale_to_height, scale_to_width)
 	var centered := (crop.size - portrait_size) * 0.5
 	var hover_padding_top := portrait_size.y * (SKIN_PORTRAIT_HOVER_SCALE - 1.0) * 0.5
@@ -820,7 +796,7 @@ func _show_gun_skin_closeup(art: Texture2D, title: String, burst_rank := -1, col
 		return
 	TouchGuide.event(self, "preview", collection, variant)
 	var overlay := ColorRect.new()
-	overlay.color = Color("#222a40")
+	overlay.color = Color("#10172c")
 	overlay.size = DESIGN_SIZE
 	overlay.z_index = 6
 	_stage.add_child(overlay)
@@ -921,10 +897,9 @@ func _build_wardrobe() -> void:
 	overlay.z_index = 5
 	_stage.add_child(overlay)
 	_wardrobe = overlay
+	_image(overlay,HALL,Rect2(Vector2.ZERO,DESIGN_SIZE)).self_modulate = Color("#363461")
 	_event_back_button(overlay,Vector2(49,56),_close_wardrobe)
-	var heading := _label(overlay,Rect2(80,24,480,65),"BỘ SƯU TẬP SKIN",36)
-	heading.add_theme_color_override("font_color",Color("#fff1ce"))
-	_skin_ink_text(heading,true)
+	_label(overlay,Rect2(80,24,480,65),"BỘ SƯU TẬP SKIN",36).add_theme_color_override("font_color",Color("#fff1ce"))
 	_add_wardrobe_tier_tabs(overlay)
 	_wardrobe_scroll = ScrollContainer.new()
 	_wardrobe_scroll.position = Vector2(34,112)
@@ -956,9 +931,11 @@ func _add_wardrobe_tier_tabs(parent: Control) -> void:
 		tab.toggle_mode = true
 		tab.button_group = group
 		tab.set_pressed_no_signal(rank == _wardrobe_tier)
-		tab.add_theme_stylebox_override("normal",_skin_ink_panel(SKIN_LINE_COLORS[rank].darkened(.65)))
-		tab.add_theme_stylebox_override("hover",_skin_ink_panel(SKIN_LINE_COLORS[rank].darkened(.35)))
-		var selected := _skin_ink_panel(SKIN_LINE_COLORS[rank].darkened(.15))
+		tab.add_theme_stylebox_override("normal",_panel_style(Color("#142341"),Color(accent,.40),13))
+		tab.add_theme_stylebox_override("hover",_panel_style(Color("#283b60"),Color(accent,.75),13))
+		var selected := _panel_style(Color("#172642").lerp(accent,.25),accent,13)
+		selected.shadow_color = Color(accent,.32)
+		selected.shadow_size = 5
 		tab.add_theme_stylebox_override("pressed",selected)
 		tab.add_theme_stylebox_override("hover_pressed",selected)
 		tab.pressed.connect(_select_wardrobe_tier.bind(rank))
@@ -995,19 +972,18 @@ func _select_wardrobe_tier(rank: int) -> void:
 func _populate_wardrobe() -> void:
 	for rank in GUN_SKIN_TIERS.size():
 		var rarity: Array = GUN_SKIN_TIERS[rank]
-		var tint: Color = SKIN_LINE_COLORS[rank]
+		var tint: Color = rarity[2]
 		var header := Panel.new()
 		header.name = "CollectionTier%d" % rank
 		header.custom_minimum_size.y = 48
 		header.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		header.add_theme_stylebox_override("panel",_skin_ink_panel(tint.darkened(.55)))
+		header.add_theme_stylebox_override("panel",_panel_style(tint.darkened(.78),tint,12))
 		_wardrobe_sections.add_child(header)
 		_wardrobe_headers.append(header)
 		_image(header,rarity[3],Rect2(12,4,40,40),true)
 		var heading := _label(header,Rect2(64,2,460,44),rarity[0],26)
 		heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 		heading.add_theme_color_override("font_color",tint.lightened(.18))
-		_skin_ink_text(heading,true)
 		var grid := GridContainer.new()
 		grid.name = "CollectionTierGrid%d" % rank
 		grid.columns = 3
@@ -1031,21 +1007,26 @@ func _populate_wardrobe() -> void:
 
 
 func _add_wardrobe_card(grid: GridContainer, title: String, art: Texture2D, rank: int, collection: String, variant: int) -> void:
-	var tint: Color = SKIN_LINE_COLORS[rank]
+	var tint: Color = GUN_SKIN_TIERS[rank][2]
 	var card := Panel.new()
 	card.name = "CollectionSkin_%s_%d" % [collection,variant]
 	card.set_meta("rarity_rank",rank)
 	card.custom_minimum_size = Vector2(172,240)
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	grid.add_child(card)
-	var glass := _banner_surface(card,tint,tint)
+	var glass := _apply_slot_glass(card,rank == PLATINUM)
+	var finish := glass.material.duplicate() as ShaderMaterial
+	finish.set_shader_parameter("upper_tint",tint.darkened(.38))
+	finish.set_shader_parameter("lower_tint",tint.darkened(.75))
+	finish.set_shader_parameter("rim_tint",tint)
+	glass.material = finish
 	var portrait := _image(card,art,Rect2(8,8,156,156),true)
 	portrait.name = "CollectionSkinArt"
 	portrait.set_anchor(SIDE_RIGHT,1.0)
 	portrait.offset_right = -8.0
 	var caption := Panel.new()
 	caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	caption.add_theme_stylebox_override("panel",_skin_ink_panel(tint.darkened(.82),8))
+	caption.add_theme_stylebox_override("panel",_panel_style(tint.darkened(.86),Color(tint,.55),10))
 	card.add_child(caption)
 	caption.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
 	caption.offset_left = 8.0
@@ -1054,7 +1035,6 @@ func _add_wardrobe_card(grid: GridContainer, title: String, art: Texture2D, rank
 	caption.offset_bottom = -8.0
 	var name_label := _label(caption,Rect2(5,2,146,56),title,18)
 	name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_skin_ink_text(name_label,true)
 	name_label.set_anchor(SIDE_RIGHT,1.0)
 	name_label.offset_right = -5.0
 	if art:

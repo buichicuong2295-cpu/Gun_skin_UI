@@ -7,6 +7,7 @@ New-Item -ItemType Directory -Force $taskData | Out-Null
 $savedPort = $env:PORT
 $savedHost = $env:HOST
 $savedData = $env:DATA_DIR
+$savedDiagnostics = $env:ICA_QA_DIAGNOSTICS
 $taskListener = [System.Net.Sockets.TcpListener]::new([System.Net.IPAddress]::Loopback, 0)
 $taskListener.Start()
 $taskPort = $taskListener.LocalEndpoint.Port
@@ -14,6 +15,7 @@ $taskListener.Stop()
 $env:PORT = [string]$taskPort
 $env:HOST = '127.0.0.1'
 $env:DATA_DIR = $taskData
+$env:ICA_QA_DIAGNOSTICS = '1'
 $backend = $null
 $verifier = $null
 try {
@@ -44,4 +46,5 @@ try {
     $env:PORT = $savedPort
     $env:HOST = $savedHost
     $env:DATA_DIR = $savedData
+    $env:ICA_QA_DIAGNOSTICS = $savedDiagnostics
 }

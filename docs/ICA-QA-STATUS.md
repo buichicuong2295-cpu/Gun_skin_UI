@@ -2,6 +2,10 @@
 
 Updated 2026-11-26, Asia/Bangkok.
 
+## Review browser preference
+
+The owner wants updates reloaded in the existing ICA tab in Codex's in-app browser at `http://127.0.0.1:8789/`. Find and reuse that tab, then reload after installing an update. Do not launch the URL with Start-Process or create another tab unless explicitly requested. The current tab was reloaded and its loading progress finished. Keep browser access limited to the requested game tab; do not scan the desktop.
+
 ## Thirty-percent stronger seal beams
 
 Owner requested thicker energy lines from unlocked gems into the character. Only line widths changed: core 3 → 3.9 and glow 14 → 18.2 design pixels. Color, alpha, curve, particles and gameplay remain as before. Source checkpoint `ef1a8f6f`; installed local release `classic-restored-ef1a8f6f3e00-20261126054026`. Full web export completed; the pack has all 530 referenced media with no missing files. HTTP checks passed all eleven files, compression and byte ranges. The backend was left running and progress retained. Previous local web build is in `qa_logs/web-backup-20261126054026`. Team deployment remains unchanged.

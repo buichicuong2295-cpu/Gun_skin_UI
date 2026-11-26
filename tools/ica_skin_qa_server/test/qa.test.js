@@ -86,7 +86,13 @@ test('two guest clients see the same room, cannot impersonate ids, and repeated 
     const result=proto.decode('ingame.ResponseFire',(await peerReply).flat());assert.equal(result.amountDead,1);assert.equal(result.userId,g1.player.id);assert.equal(app.store.get(g1.player.id).gold,before+40);
     a.send(request(1009,shot));a.send(request(1050,new Writer().int(hit.length).bytes(hit).build()));await new Promise(resolve=>setTimeout(resolve,30));assert.equal(app.store.get(g1.player.id).gold,before+40);
     const response=await send(a,32700,new Writer().string('buy').int(CATALOG[0].id).build());assert.equal(JSON.parse(response.string()).ok,true);assert.equal(app.store.get(g1.player.id).inventory[CATALOG[0].id],1);
-    await send(a,1023);await send(a,1001);await send(a,1002,new Writer().int(1).build(),1041);
+    await send(a,1023);
+    const afterLeave=app.store.get(g1.player.id).gold;
+    a.send(request(1009,shot));a.send(request(1050,new Writer().int(hit.length).bytes(hit).build()));
+    await send(a,0);
+    assert.equal(a.readyState,WebSocket.OPEN,'late shots after leaving preserve the connection');
+    assert.equal(app.store.get(g1.player.id).gold,afterLeave,'late shots outside a room cannot spend or award gold');
+    await send(a,1001);await send(a,1002,new Writer().int(1).build(),1041);
     const secondFish=[...room.fish.values()].find(f=>f.type===1);
     const beforeRejoin=app.store.get(g1.player.id).gold;
     await send(a,1009,new Writer().int(10).int(7).double(.5).double(.5).double(secondFish.id).build());

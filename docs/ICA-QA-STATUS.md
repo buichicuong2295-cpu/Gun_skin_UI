@@ -4,7 +4,7 @@ Updated 2026-11-27, Asia/Bangkok.
 
 ## Native gold board action button
 
-Replaced the stretched upgrade-button image on the normal forge-board action, including XEM / TRANG BỊ, with the existing native SHOP_BUY gold art already used for prestige/equipment. Nine-slice margins preserve the corners, text has balanced padding and a slightly larger 28px font, pressed/hover-pressed states move the label down consistently, and keyboard focus stays visible. Same dimensions, actions and progression. Preparing local review.
+Replaced the stretched upgrade-button image on the normal forge-board action, including XEM / TRANG BỊ, with the existing native SHOP_BUY gold art already used for prestige/equipment. Nine-slice margins preserve the corners, text has balanced padding and a slightly larger 28px font, pressed/hover-pressed states move the label down consistently, and keyboard focus stays visible. Same dimensions, actions and progression. All 3,817 game-flow checks and 533 referenced media passed. Installed local release `classic-restored-80cec41e8140-20261127061609`; eleven HTTP files, gzip and ranges passed. Isolated seal-board web boot passed with fourteen packets, correct jewel colors, zero errors/failed requests and localhost-only traffic. Reloaded the existing Codex tab and observed loading complete. No new tab, screen capture, backend restart or progress reset. Previous build retained at `qa_logs/web-backup-20261127061609`. At the owner's request, saved continuation notes in `docs/ICA-NEXT-SESSION.md`.
 
 ## Persistent completed fragment bar glow
 

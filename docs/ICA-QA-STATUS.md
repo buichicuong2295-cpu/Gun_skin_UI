@@ -4,7 +4,7 @@ Updated 2026-11-26, Asia/Bangkok.
 
 ## Collection ownership markers
 
-Added existing green-check/lock status badges to collection card corners, with a short shared legend and ownership-aware tooltips. Uses owns_variant and refreshes on progress.changed; complete-but-unclaimed skins remain locked. Keeps full-color art, rarity colors and the restored visual style. Preparing local web review.
+Added existing green-check/lock status badges to collection card corners, with a short shared legend and ownership-aware tooltips. Uses owns_variant and refreshes on progress.changed; complete-but-unclaimed skins remain locked. Keeps full-color art, rarity colors and the restored visual style. Verification passed 3,792 checks, including all 21 initial locked entries and live claim-to-owned transitions for all five collections. Installed local release `classic-restored-ff41a6f7134e-20261126103102`; pack validation found all 533 media, HTTP validation passed eleven files, gzip and ranges. Isolated web boot passed with fourteen packets, no errors or failed requests and localhost-only traffic. The same game tab was reloaded and loading completed. No new tab, screenshot, backend restart or progress reset. Prior build retained at `qa_logs/web-backup-20261126103102`.
 
 ## Restore the previous skin display style
 
@@ -137,5 +137,6 @@ Next UX work must modify the existing UI: keep all five collections, hide unsupp
 - Named SQLite volume at `/data` preserves guest wallet and base inventory.
 - Platform access is still zps/VNG. Setting public was rejected with “Only admin can set mode to public”. Do not bypass this gate.
 - No revision made on 25 November has been deployed. The owner's team link was never replaced by the rejected UI.
+
 
 

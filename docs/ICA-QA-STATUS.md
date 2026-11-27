@@ -1,10 +1,10 @@
 # ICA QA release status
 
-Updated 2026-11-26, Asia/Bangkok.
+Updated 2026-11-27, Asia/Bangkok.
 
 ## Persistent completed fragment bar glow
 
-Added a lightweight canvas shader over the fragment progress bar. At 9/9 it keeps a soft green exterior halo with a gentle repeating pulse and diagonal shine sweep. The overlay sits below the progress labels, ignores input and remains active after reward claim. Incomplete boards and prestige collection milestones hide it. No original art, economy or progression changes. Preparing local verification and web review.
+Added a lightweight canvas shader over the fragment progress bar. At 9/9 it keeps a soft green exterior halo with a gentle repeating pulse and diagonal shine sweep. The overlay sits below the progress labels, ignores input and remains active after reward claim. Incomplete boards and prestige collection milestones hide it. No original art, economy or progression changes. Verification passed 3,817 checks covering all five collections, incomplete-to-complete, post-claim navigation and reopening the received skin. The first test incorrectly expected the post-claim screen to remain on the completed board; it now follows the actual next-board navigation and then explicitly reopens the received board. Installed local release `classic-restored-2886dd21fa9e-20261127022809`. All 533 referenced media and eleven HTTP files, gzip and byte ranges passed. Isolated seal-board web boot passed with fourteen packets, correct green/purple/gold jewels, no errors or failed requests and localhost-only traffic. Opened the existing Codex tab at `?skin-seal=1` and loading completed, without a new tab, screenshot, backend restart or progress reset. Previous build retained at `qa_logs/web-backup-20261127022809`.
 
 ## Collection ownership markers
 
@@ -141,6 +141,7 @@ Next UX work must modify the existing UI: keep all five collections, hide unsupp
 - Named SQLite volume at `/data` preserves guest wallet and base inventory.
 - Platform access is still zps/VNG. Setting public was rejected with “Only admin can set mode to public”. Do not bypass this gate.
 - No revision made on 25 November has been deployed. The owner's team link was never replaced by the rejected UI.
+
 
 
 

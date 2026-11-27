@@ -212,6 +212,7 @@ var _seal_cost: Label
 var _seal_chance: Label
 var _seal_remaining: Label
 var _seal_progress: ProgressBar
+var _seal_complete_glow: ColorRect
 var _seal_rank: Label
 var _seal_notice := ""
 var suppress_entry_notice := false
@@ -1217,6 +1218,16 @@ func _build_seal_board() -> void:
 	_seal_progress.add_theme_stylebox_override("background",_panel_style(Color("#102843"),Color("#ffe4a0"),19))
 	_seal_progress.add_theme_stylebox_override("fill",_panel_style(Color("#58c946"),Color("#a8f67b"),19))
 	_stage.add_child(_seal_progress)
+	_seal_complete_glow = ColorRect.new()
+	_seal_complete_glow.name = "CompletedFragmentGlow"
+	_seal_complete_glow.position = Vector2(53,747)
+	_seal_complete_glow.size = Vector2(534,62)
+	_seal_complete_glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var completion_material := ShaderMaterial.new()
+	completion_material.shader = preload("res://scenes/event/skin_puzzle_demo/completed_bar.gdshader")
+	_seal_complete_glow.material = completion_material
+	_seal_complete_glow.hide()
+	_stage.add_child(_seal_complete_glow)
 	_count = _label(_stage,Rect2(76,760,240,36),"",21)
 	_seal_remaining = _label(_stage,Rect2(324,760,240,36),"",20)
 	_seal_instruction = _label(_stage,Rect2(54,814,532,34),"Chạm ngọc để mở phong ấn",24)
@@ -1468,6 +1479,7 @@ func _refresh_seal_board(platinum: bool, count: int, received: bool) -> void:
 	_seal_remaining.text = "CÒN %d SKIN" % (_progress.board_count()-_progress.count_claimed()) if platinum else "CÒN %d MẢNH" % (9-count)
 	_seal_progress.max_value = _progress.board_count() if platinum else 9
 	_seal_progress.value = _progress.count_claimed() if platinum else count
+	_seal_complete_glow.visible = not platinum and count == 9
 	_seal_action.visible = not _collect.visible and not _base_button.visible
 	_seal_action.disabled = _busy or _forge_breaking
 	_board_sources_button.show()

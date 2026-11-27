@@ -2,6 +2,10 @@
 
 Updated 2026-11-26, Asia/Bangkok.
 
+## Persistent completed fragment bar glow
+
+Added a lightweight canvas shader over the fragment progress bar. At 9/9 it keeps a soft green exterior halo with a gentle repeating pulse and diagonal shine sweep. The overlay sits below the progress labels, ignores input and remains active after reward claim. Incomplete boards and prestige collection milestones hide it. No original art, economy or progression changes. Preparing local verification and web review.
+
 ## Collection ownership markers
 
 Added existing green-check/lock status badges to collection card corners, with a short shared legend and ownership-aware tooltips. Uses owns_variant and refreshes on progress.changed; complete-but-unclaimed skins remain locked. Keeps full-color art, rarity colors and the restored visual style. Verification passed 3,792 checks, including all 21 initial locked entries and live claim-to-owned transitions for all five collections. Installed local release `classic-restored-ff41a6f7134e-20261126103102`; pack validation found all 533 media, HTTP validation passed eleven files, gzip and ranges. Isolated web boot passed with fourteen packets, no errors or failed requests and localhost-only traffic. The same game tab was reloaded and loading completed. No new tab, screenshot, backend restart or progress reset. Prior build retained at `qa_logs/web-backup-20261126103102`.

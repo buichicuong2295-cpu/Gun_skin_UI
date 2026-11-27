@@ -90,6 +90,7 @@ func _ready() -> void:
 		await _until(func(): return not board._busy, "nine-card reveal finishes before reward guidance")
 		board._refresh()
 		_check(board._seal_progress.value == 9 and board._seal_selected == -1, "completed ring shows nine pieces without a stale selection")
+		_check(board._seal_complete_glow.visible, "nine completed fragments keep the progress bar glowing")
 		for button in board._piece_buttons:
 			_check(button.visible and button.disabled, "completed seals stay visible and cannot be forged again")
 		board._show_reward()
@@ -105,9 +106,14 @@ func _ready() -> void:
 		_check(board._progress.owns_variant(collection, 0), "original skin claim succeeds")
 		board._touch_guide.refresh()
 		_check(board._touch_guide.step == "claimed", "newly claimed skin has a direct route to its existing equipment screen")
+		_check(not board._seal_complete_glow.visible, "automatic navigation to the next incomplete board clears the completion glow")
+		board._variant = 0
+		board._refresh()
+		_check(board._seal_complete_glow.visible, "returning to a received skin keeps its completed progress bar glowing")
 		board._variant = Catalog.PLATINUM
 		board._refresh()
 		_check(board._seal_progress.max_value == board._progress.board_count() and board._seal_progress.value == 1, "prestige displays the real collection goal: four dragon skins or three other skins")
+		_check(not board._seal_complete_glow.visible, "prestige collection milestones do not inherit the fragment completion glow")
 		await _test_prestige_requirements(board)
 		for button in board._piece_buttons:
 			_check(button.disabled, "prestige cannot be forged as a normal fragment")
@@ -286,6 +292,7 @@ func _test_prestige_requirements(board: CanvasLayer) -> void:
 
 func _test_seal_board(board: CanvasLayer) -> void:
 	board._refresh()
+	_check(not board._seal_complete_glow.visible, "incomplete fragment bars do not glow")
 	_check(not PrototypeQA._cheat_button.visible, "seal board hides the floating test button")
 	_check(board._seal_action.disabled and board._seal_selected == -1, "no seal selected prevents an accidental spend")
 	var original_wallet: int = board._progress.pearl_total()

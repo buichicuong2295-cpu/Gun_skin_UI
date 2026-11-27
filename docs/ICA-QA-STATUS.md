@@ -2,6 +2,10 @@
 
 Updated 2026-11-27, Asia/Bangkok.
 
+## Native gold board action button
+
+Replaced the stretched upgrade-button image on the normal forge-board action, including XEM / TRANG BỊ, with the existing native SHOP_BUY gold art already used for prestige/equipment. Nine-slice margins preserve the corners, text has balanced padding and a slightly larger 28px font, pressed/hover-pressed states move the label down consistently, and keyboard focus stays visible. Same dimensions, actions and progression. Preparing local review.
+
 ## Persistent completed fragment bar glow
 
 Added a lightweight canvas shader over the fragment progress bar. At 9/9 it keeps a soft green exterior halo with a gentle repeating pulse and diagonal shine sweep. The overlay sits below the progress labels, ignores input and remains active after reward claim. Incomplete boards and prestige collection milestones hide it. No original art, economy or progression changes. Verification passed 3,817 checks covering all five collections, incomplete-to-complete, post-claim navigation and reopening the received skin. The first test incorrectly expected the post-claim screen to remain on the completed board; it now follows the actual next-board navigation and then explicitly reopens the received board. Installed local release `classic-restored-2886dd21fa9e-20261127022809`. All 533 referenced media and eleven HTTP files, gzip and byte ranges passed. Isolated seal-board web boot passed with fourteen packets, correct green/purple/gold jewels, no errors or failed requests and localhost-only traffic. Opened the existing Codex tab at `?skin-seal=1` and loading completed, without a new tab, screenshot, backend restart or progress reset. Previous build retained at `qa_logs/web-backup-20261127022809`.

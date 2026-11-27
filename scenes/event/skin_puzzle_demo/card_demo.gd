@@ -1244,7 +1244,7 @@ func _build_seal_board() -> void:
 	_seal_chance.add_theme_color_override("font_color",Color("#ffe07c"))
 	_build_prestige_requirements()
 	_seal_action = _pill(Rect2(120,925,400,78),"CHỌN NGỌC CẦN GHÉP",_seal_primary,27)
-	_style_variant_upgrade(_seal_action)
+	_style_prestige_action(false)
 	_collect = _image_button(_stage,CLAIM,Rect2(174,917,292,97),_show_reward,"Nhận skin")
 	_base_button = _pill(Rect2(150,925,340,78),"Mở Skin Gốc",_show_base_purchase,25)
 	_continue_button = _pill(Rect2(170,1003,300,44),"Tiếp tục ghép",_continue_hunting,21)
@@ -1422,25 +1422,25 @@ func _style_prestige_action(prestige: bool) -> void:
 	_prestige_action_styled = prestige
 	_seal_action.position = Vector2(108,925) if prestige else Vector2(120,925)
 	_seal_action.size = Vector2(424,80) if prestige else Vector2(400,78)
-	_seal_action.add_theme_font_size_override("font_size",30 if prestige else 27)
-	if not prestige:
-		_style_variant_upgrade(_seal_action)
-		_seal_action.remove_theme_stylebox_override("focus")
-		return
+	_seal_action.add_theme_font_size_override("font_size",30 if prestige else 28)
 	_seal_action.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	for state in ["normal","hover","pressed","disabled"]:
+	for state in ["normal","hover","pressed","hover_pressed","disabled"]:
 		var style := StyleBoxTexture.new()
 		style.texture = SHOP_BUY_DISABLED if state == "disabled" else SHOP_BUY
 		style.set_texture_margin(SIDE_LEFT,23)
 		style.set_texture_margin(SIDE_RIGHT,23)
 		style.set_texture_margin(SIDE_TOP,14)
 		style.set_texture_margin(SIDE_BOTTOM,14)
-		style.content_margin_bottom = 5
+		style.content_margin_left = 20
+		style.content_margin_right = 20
+		style.content_margin_top = 4
+		style.content_margin_bottom = 10
 		if state == "hover":
 			style.modulate_color = Color(1.12,1.12,1.08)
-		elif state == "pressed":
+		elif state in ["pressed","hover_pressed"]:
 			style.modulate_color = Color("#e7c386")
-			style.content_margin_top = 4
+			style.content_margin_top = 8
+			style.content_margin_bottom = 6
 		_seal_action.add_theme_stylebox_override(state,style)
 	var focus := _panel_style(Color.TRANSPARENT,Color("#fff1a1"),20)
 	focus.set_border_width_all(3)

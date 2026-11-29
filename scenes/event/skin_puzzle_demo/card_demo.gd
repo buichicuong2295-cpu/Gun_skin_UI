@@ -198,6 +198,7 @@ var _seal_board: Control
 var _seal_frame: Panel
 var _seal_instruction: Label
 var _seal_cost_panel: Panel
+var _seal_action_card: Panel
 var _prestige_preview: Control
 var _prestige_requirements: Panel
 var _prestige_requirement_title: Label
@@ -1231,9 +1232,19 @@ func _build_seal_board() -> void:
 	_count = _label(_stage,Rect2(76,760,240,36),"",21)
 	_seal_remaining = _label(_stage,Rect2(324,760,240,36),"",20)
 	_seal_instruction = _label(_stage,Rect2(54,814,532,34),"Chạm ngọc để mở phong ấn",24)
+	_seal_instruction.hide()
+	_seal_action_card = Panel.new()
+	_seal_action_card.name = "SealActionCard"
+	_seal_action_card.position = Vector2(25,821)
+	_seal_action_card.size = Vector2(590,215)
+	_seal_action_card.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var action_style := _panel_style(Color("#12204bd8"),Color("#8d6ad6"),26)
+	action_style.set_border_width_all(2)
+	_seal_action_card.add_theme_stylebox_override("panel",action_style)
+	_stage.add_child(_seal_action_card)
 	var cost_panel := Panel.new()
 	_seal_cost_panel = cost_panel
-	cost_panel.position = Vector2(61,853)
+	cost_panel.position = Vector2(61,838)
 	cost_panel.size = Vector2(518,55)
 	cost_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	cost_panel.add_theme_stylebox_override("panel",_panel_style(Color("#25194be8"),Color("#c183f8"),24))
@@ -1250,15 +1261,24 @@ func _build_seal_board() -> void:
 	_continue_button = _pill(Rect2(170,1003,300,44),"Tiếp tục ghép",_continue_hunting,21)
 	_balance = _label(_stage,Rect2(55,1009,530,40),"",17)
 	_balance.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	var footer := Panel.new()
+	footer.name = "WalletFooter"
+	footer.position = Vector2(25,1046)
+	footer.size = Vector2(590,84)
+	footer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var footer_style := _panel_style(Color("#0a1a38cc"),Color("#4f86b8"),26)
+	footer_style.set_border_width_all(2)
+	footer.add_theme_stylebox_override("panel",footer_style)
+	_stage.add_child(footer)
 	var wallet := Panel.new()
-	wallet.position = Vector2(24,1050)
-	wallet.size = Vector2(258,76)
+	wallet.position = Vector2(33,1053)
+	wallet.size = Vector2(230,70)
 	wallet.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	wallet.add_theme_stylebox_override("panel",_panel_style(Color("#173e65"),Color("#83c9e9"),17))
 	_stage.add_child(wallet)
-	_image(wallet,PEARL_ICON,Rect2(10,15,46,46),true)
-	_pearl_count = _label(wallet,Rect2(60,10,190,55),"",27)
-	_board_sources_button = _textured_button(_stage,Rect2(306,1050,310,76),"KIẾM / ĐỔI NGỌC",SHOP_BLUE_BUTTON,_show_pearl_sources,23)
+	_image(wallet,PEARL_ICON,Rect2(10,12,46,46),true)
+	_pearl_count = _label(wallet,Rect2(60,7,160,55),"",27)
+	_board_sources_button = _textured_button(_stage,Rect2(273,1053,334,70),"KIẾM / ĐỔI NGỌC",SHOP_BLUE_BUTTON,_show_pearl_sources,23)
 	_purchase = ConfirmationDialog.new()
 	_purchase.title = "MỞ SKIN GỐC"
 	_purchase.dialog_text = "Mô phỏng sở hữu skin gốc. Không trừ tiền hoặc vật phẩm."
@@ -1354,7 +1374,8 @@ func _refresh_prestige_layout(platinum: bool, received: bool) -> void:
 	_seal_progress.visible = not platinum
 	_count.visible = not platinum
 	_seal_remaining.visible = not platinum
-	_seal_instruction.visible = not platinum
+	_seal_instruction.visible = false
+	_seal_action_card.visible = not platinum
 	_seal_cost_panel.visible = not platinum
 	_seal_frame.size.y = 425 if platinum else 593
 	_seal_progress.position.y = 602 if platinum else 759
@@ -1420,7 +1441,7 @@ func _refresh_prestige_milestones(received: bool, ready: bool) -> void:
 
 func _style_prestige_action(prestige: bool) -> void:
 	_prestige_action_styled = prestige
-	_seal_action.position = Vector2(108,925) if prestige else Vector2(120,925)
+	_seal_action.position = Vector2(108,925) if prestige else Vector2(120,912)
 	_seal_action.size = Vector2(424,80) if prestige else Vector2(400,78)
 	_seal_action.add_theme_font_size_override("font_size",30 if prestige else 28)
 	_seal_action.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND

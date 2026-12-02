@@ -126,6 +126,7 @@ const PLATINUM := Progress.BOARD_COUNT
 
 var room_progress: Progress
 static var _catalog_intro_shown := false
+var _catalog_rows: VBoxContainer
 
 var intro_only := false
 var catalog_only := false
@@ -258,7 +259,11 @@ var _reward_art: TextureRect
 var _reward_halo: TextureRect
 var _reward_darkness: ColorRect
 var _reward_title: Label
-var _reward_claim: TextureButton
+var _reward_claim: TextureButton  # only the preview-only reveal uses it now
+var _reward_equip: Button  # a real reward: claim the skin and put it on the base gun
+var _reward_play: Button  # ... and leave every skin screen for the fishing table
+var _reward_note: Label
+var _reward_equipped := false
 var _bar_tween: Tween
 var _reward_tween: Tween
 
@@ -507,6 +512,13 @@ func _build_catalog() -> void:
 			_add_catalog_compact(rows, skin, in_use.has(skin))
 		else:
 			_add_catalog_banner(rows, skin)
+	_catalog_rows = rows
+	var order := 0
+	for child in rows.get_children():
+		if child.has_meta("guide_collection"):
+			child.set_meta("catalog_index", order)
+			order += 1
+	_refresh_catalog_order()
 	_add_base_gun_skin_rows(rows)
 	_widen_list(rows)
 	_stagger_in(rows)
@@ -527,6 +539,35 @@ func _build_catalog() -> void:
 	wardrobe_button.add_theme_color_override("font_outline_color", Color("#2a1470"))
 	wardrobe_button.add_theme_constant_override("outline_size", 5)
 	_build_wardrobe()
+
+
+## Collection banners: the one in use first, then those whose base skin is owned, then the rest (kept in their own order),
+## the not-owned ones dimmed. Re-run whenever ownership changes so the list reorders itself live.
+func _refresh_catalog_order() -> void:
+	if not is_instance_valid(_catalog_rows) or _progress == null:
+		return
+	var banners: Array = []
+	var start := -1  # the banners sit after the list's top spacer; keep them from jumping above it
+	for child in _catalog_rows.get_children():
+		if child.has_meta("guide_collection"):
+			banners.append(child)
+			if start < 0:
+				start = child.get_index()
+	var rank_of := func(row: Control) -> int:
+		var key := str(row.get_meta("guide_collection"))
+		if _collection_in_use(key):
+			return 0
+		return 1 if _progress.has_base_skin(key) else 2
+	banners.sort_custom(func(a: Control, b: Control) -> bool:
+		var ra: int = rank_of.call(a)
+		var rb: int = rank_of.call(b)
+		return ra < rb if ra != rb else int(a.get_meta("catalog_index")) < int(b.get_meta("catalog_index")))
+	for index in banners.size():
+		var row: Control = banners[index]
+		_catalog_rows.move_child(row, start + index)
+		var owned: bool = rank_of.call(row) < 2
+		var shade := 1.0 if owned else 0.6
+		row.modulate = Color(shade, shade, shade if owned else 0.68, row.modulate.a)
 
 
 func _add_catalog_backdrop(parent: Control, shade_color := Color("#100d29b5")) -> void:
@@ -968,6 +1009,7 @@ func _refresh_owned_gun_skin_count() -> void:
 		var has_dragon := _progress.has_base_skin("dragon")
 		_dragon_base_status.text = "Đã sở hữu skin gốc" if has_dragon else "Chưa sở hữu skin gốc"
 		_style_base_status(_dragon_base_status, has_dragon)
+	_refresh_catalog_order()
 
 
 func _apply_slot_glass(slot: Panel, prestige := false) -> ColorRect:
@@ -1412,26 +1454,34 @@ func _forge_from_preview(collection: String, variant: int) -> void:
 		_open_collection(collection, variant)
 
 
+## Puts a collected skin on (next = variant) or takes it off (next = -1): saved in the progress, the base gun it belongs
+## to is worn and the fishing room, when open, redraws it. Returns "" when done, else the message to show.
+func _apply_equip(collection: String, variant: int, next: int) -> String:
+	var costume := VariantArt.spine_gun_skin(collection, variant)
+	var base_id := int(costume.get("base_id", Progress.gun_collection_item(collection)))
+	var base_gun := ItemsManager.getInstance().getItemInventory(base_id) if base_id > 0 else null
+	if base_id > 0 and next >= 0 and not ItemsManager.getInstance().hasItem(base_id):
+		return "Cần sở hữu súng gốc để trang bị."
+	if not _progress.equip_variant(collection, next):
+		return "Chưa lưu được trang phục. Hãy thử lại."
+	if base_id > 0 and next >= 0:
+		ItemSet.getMine().setGunSkin(base_gun)
+		InventoryNetworkHandler.getInstance().sendEquipRequest(ItemSet.getMine().getItemIds())
+		if is_instance_valid(RoomScene.instance):
+			RoomScene.instance.equipments(int(LobbyModule.getInstance().getMyUserInfo().get("userId", 0)), ItemSet.getMine().getItemIds())
+	if (PrototypeQA.enabled() or (OS.is_debug_build() and GC.SERVER_ID == GC.SERVER_SANDBOX)) and is_instance_valid(RoomScene.instance):
+		RoomScene.instance.refresh_event_skin_art()
+	return ""
+
+
 func _add_equip_action(overlay: Control, collection: String, variant: int, y := 970) -> void:
 	var notice := _label(overlay, Rect2(42, y - 30, 556, 30), "", 22)
 	var action := _textured_button(overlay,Rect2(130,y,380,78),"",SHOP_BUY,func():
 		var next := -1 if _progress.equipped_variant(collection) == variant else variant
-		var costume := VariantArt.spine_gun_skin(collection, variant)
-		var base_id := int(costume.get("base_id", Progress.gun_collection_item(collection)))
-		var base_gun := ItemsManager.getInstance().getItemInventory(base_id) if base_id > 0 else null
-		if base_id > 0 and next >= 0 and not ItemsManager.getInstance().hasItem(base_id):
-			notice.text = "Cần sở hữu súng gốc để trang bị."
+		var error := _apply_equip(collection, variant, next)
+		if not error.is_empty():
+			notice.text = error
 			return
-		if not _progress.equip_variant(collection, next):
-			notice.text = "Chưa lưu được trang phục. Hãy thử lại."
-			return
-		if base_id > 0 and next >= 0:
-			ItemSet.getMine().setGunSkin(base_gun)
-			InventoryNetworkHandler.getInstance().sendEquipRequest(ItemSet.getMine().getItemIds())
-			if is_instance_valid(RoomScene.instance):
-				RoomScene.instance.equipments(int(LobbyModule.getInstance().getMyUserInfo().get("userId", 0)), ItemSet.getMine().getItemIds())
-		if (PrototypeQA.enabled() or (OS.is_debug_build() and GC.SERVER_ID == GC.SERVER_SANDBOX)) and is_instance_valid(RoomScene.instance):
-			RoomScene.instance.refresh_event_skin_art()
 		TouchGuide.event(self, "equip" if next >= 0 else "unequip", collection, variant),30,SHOP_BUY_DISABLED)
 	action.set_meta("touch_guide", "equip")
 	var refresh := func():
@@ -2992,6 +3042,15 @@ func _build_reward() -> void:
 	_reward_art = _image(_reward, null, Rect2(10, 189, 620, 580), true)
 	_reward_art.pivot_offset = _reward_art.size * 0.5
 	_reward_claim = _image_button(_reward, CLAIM, Rect2(190, 950, 260, 106), _claim_reward, "Nhận quà")
+	_reward_note = _label(_reward, Rect2(30, 826, 580, 40), "", 24)
+	_reward_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_reward_equip = _textured_button(_reward, Rect2(130, 884, 380, 82), "TRANG BỊ", SHOP_BUY, _on_reward_equip, 32, SHOP_BUY_DISABLED)
+	_reward_equip.name = "RewardEquipButton"
+	_reward_play = _textured_button(_reward, Rect2(130, 988, 380, 78), "VÀO BÀN CHƠI NGAY", SHOP_BLUE_BUTTON, _on_reward_play, 28)
+	_reward_play.name = "RewardPlayButton"
+	if not popup_mode:
+		# the popup has its X; a full-screen reward gets a back arrow of its own to return to the board
+		_event_back_button(_reward, Vector2(49, 56), _dismiss_reward)  # lands on the board's own back arrow
 
 	_reward.hide()
 
@@ -3345,6 +3404,10 @@ func _reveal_skin(rank: int, title: String, art: Texture2D, palette: ShaderMater
 	_reward_halo.modulate.a = 0.0
 	_reward_claim.hide()
 	_reward_claim.disabled = true
+	_reward_equip.hide()
+	_reward_play.hide()
+	_reward_note.hide()
+	_reward_equipped = false
 	_reward_darkness.modulate.a = 0.0
 	_reward.show()
 	var reveal_delay: float = REWARD_BURST_REVEAL_FRAMES[rank] / REWARD_BURST_FPS
@@ -3357,8 +3420,11 @@ func _reveal_skin(rank: int, title: String, art: Texture2D, palette: ShaderMater
 	_reward_tween.parallel().tween_property(_reward_halo, "modulate:a", 0.35, 0.38)
 	_reward_tween.parallel().tween_property(_reward_title, "modulate:a", 1.0, 0.25).set_delay(0.12)
 	_reward_tween.tween_callback(func():
-		_reward_claim.show()
-		_reward_claim.disabled = false)
+		if _reward_preview_only:
+			_reward_claim.show()
+			_reward_claim.disabled = false
+		else:
+			_show_reward_actions())
 
 
 func _hide_reward() -> void:
@@ -3381,6 +3447,69 @@ func _claim_reward() -> void:
 		_hide_reward()
 		_select_next_reward()
 		_refresh()
+
+
+func _show_reward_actions() -> void:
+	_reward_equip.text = "TRANG BỊ"
+	_style_equip_action(_reward_equip, false)
+	_reward_note.text = "Skin mới đã mở khóa! Trang bị để bắn cá ngay."
+	_reward_note.add_theme_color_override("font_color", SHOP_WHITE)
+	_style_equip_action(_reward_play, true)  # blue until the skin is worn
+	_reward_note.show()
+	_reward_equip.show()
+	_reward_play.show()
+
+
+## Takes the unlocked skin (when it is not taken yet) and puts it on the base gun. False: it did not work, the note says why.
+func _claim_and_equip_reward() -> bool:
+	var collection := selected_collection
+	var variant := _variant
+	if not _progress.owns_variant(collection, variant):
+		var claimed := _progress.claim_prestige() if variant == PLATINUM else _progress.claim_skin(variant)
+		if not claimed:
+			_reward_note.text = "Chưa nhận được skin. Hãy thử lại."
+			return false
+		TouchGuide.event(self, "claim", collection, variant)
+	var error := _apply_equip(collection, variant, variant)
+	if not error.is_empty():
+		_reward_note.text = error
+		return false
+	TouchGuide.event(self, "equip", collection, variant)
+	_reward_equipped = true
+	return true
+
+
+func _on_reward_equip() -> void:
+	if _reward_equipped or _busy or not _reward.visible:
+		return
+	if not _claim_and_equip_reward():
+		return
+	_reward_equip.text = "ĐÃ TRANG BỊ"
+	_style_equip_action(_reward_equip, true)
+	_style_equip_action(_reward_play, false)  # the next step becomes the gold button
+	_reward_note.text = "Skin đã mặc lên súng! Vào bàn chơi để bắn thử."
+	_reward_note.add_theme_color_override("font_color", Color("#aaffbd"))
+
+
+## Equips the skin when that was not done yet, closes every skin screen and, from the lobby, goes to the fishing table:
+## the player sees the skin on the gun at once.
+func _on_reward_play() -> void:
+	if _busy or not _reward.visible:
+		return
+	if not _reward_equipped and not _claim_and_equip_reward():
+		return
+	if popup_mode:
+		_close_popup()  # already in the room: only the screens go away
+		return
+	_leave_collection_flow()
+	if not ScreenMgr.getCurrScreen() is RoomScene:
+		PrototypeQA._join_room()
+
+
+## Back from a full-screen reward to the board without claiming or equipping anything more.
+func _dismiss_reward() -> void:
+	_hide_reward()
+	_refresh()
 
 
 func _show_base_purchase() -> void:

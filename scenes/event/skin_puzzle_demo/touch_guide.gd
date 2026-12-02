@@ -187,6 +187,13 @@ func refresh() -> void:
 	if view._busy or view._opening_piece >= 0 or view._forge_breaking or is_instance_valid(view._exchange_effect):
 		hide()
 		return
+	if is_instance_valid(view._reward) and view._reward.visible and not view._reward_preview_only:
+		# the unlocked-skin screen has its own two buttons: point at "equip" until it is done, then stay out of the way
+		if view._reward_equipped:
+			hide()
+		else:
+			_hint("claim", view._reward_equip, "TRANG BỊ SKIN MỚI", "Đủ 9 mảnh! Chạm để mặc skin này cho súng.")
+		return
 	if is_instance_valid(view._gun_skin_closeup):
 		var equip := _find("equip")
 		if equip and view._progress.equipped_variant(journey.collection) == journey.variant:

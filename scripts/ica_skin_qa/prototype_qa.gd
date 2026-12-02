@@ -101,15 +101,10 @@ func _ready() -> void:
 			ScreenMgr.screen_changed.connect(_preview_touch_guide)
 
 func refresh_test_controls() -> void:
-	if not is_instance_valid(_cheat_button):
-		return
-	var board_open := false
-	for ui in get_tree().get_nodes_in_group("qa_skin_ui"):
-		if ui._root.is_visible_in_tree() and (is_instance_valid(ui._seal_board) or (is_instance_valid(ui._wardrobe) and ui._wardrobe.visible)):
-			board_open = true
-	_cheat_button.visible = not board_open
-	if board_open:
-		_panel.hide()
+	# CHEAT stays on every screen, the forging board and the collection included. When it covers something the
+	# player wants to use, it is dragged aside (see _on_cheat_input), so nothing hides it any more.
+	if is_instance_valid(_cheat_button):
+		_cheat_button.visible = true
 
 func _preview_touch_guide(id: int) -> void:
 	if id != ScreenMgr.SCREEN_ID.LOBBY or _guide_preview_opened:
@@ -195,19 +190,29 @@ func _on_cheat_input(event: InputEvent) -> void:
 		_cheat_pressing = event.pressed
 		if event.pressed:
 			_cheat_dragged = false
-			_cheat_grab = _cheat_button.get_local_mouse_position()
+			_cheat_grab = event.position  # where on the button it was grabbed (the event is in the button's space)
 		elif _cheat_dragged:
 			var file := ConfigFile.new()
 			file.set_value("button", "x", _cheat_button.position.x)
 			file.set_value("button", "y", _cheat_button.position.y)
 			file.save(CHEAT_POSITION_FILE)
 	elif event is InputEventMouseMotion and _cheat_pressing:
-		var target := _root.get_local_mouse_position() - _cheat_grab
-		if not _cheat_dragged and target.distance_to(_cheat_button.position) < 6.0:
+		# the event's own position, not the OS cursor: the same for mouse, touch and scripted input
+		var offset: Vector2 = event.position - _cheat_grab
+		if not _cheat_dragged and offset.length() < 6.0:
 			return
+		var target := _cheat_button.position + offset
 		_cheat_dragged = true
-		var limit := _root.size - _cheat_button.size
-		_cheat_button.position = Vector2(clampf(target.x, 0.0, limit.x), clampf(target.y, 0.0, limit.y))
+		_cheat_button.position = _clamp_cheat_position(target)
+
+## The button never leaves the window, also when the window is made smaller after it was moved.
+func _clamp_cheat_position(target: Vector2) -> Vector2:
+	var limit := (_root.size - _cheat_button.size).max(Vector2.ZERO)
+	return Vector2(clampf(target.x, 0.0, limit.x), clampf(target.y, 0.0, limit.y))
+
+func _keep_cheat_on_screen() -> void:
+	if is_instance_valid(_cheat_button):
+		_cheat_button.position = _clamp_cheat_position(_cheat_button.position)
 
 func _on_cheat_pressed() -> void:
 	if _cheat_dragged:  # releasing after a drag is not a tap
@@ -231,6 +236,7 @@ func _build_ui() -> void:
 	button.gui_input.connect(_on_cheat_input)
 	button.tooltip_text = "Kéo để đổi chỗ"
 	_root.add_child(button)
+	_root.resized.connect(_keep_cheat_on_screen)
 	_panel = PanelContainer.new()
 	_panel.position = Vector2(42, 190)
 	_panel.size = Vector2(556, 850)
@@ -265,7 +271,6 @@ func _build_ui() -> void:
 	_add_button(col, "+1 TRIỆU VÀNG", _send.bind("gold", 0))
 	_add_button(col, "GỌI BOSS TRONG BÀN", _send.bind("boss", 0))
 	_add_button(col, "HẠ BOSS THỬ ĐỂ KIỂM TRA THƯỞNG", _send.bind("defeat_boss", 0))
-	_add_sound_picker(col)
 	_style_cheat_button(_add_button(col, "VÀO BÀN CHƠI", _join_room), Color("#2f8f3a"), Color("#8dec7a"))
 	_style_cheat_button(_add_button(col, "ĐÓNG", _panel.hide), Color("#a83232"), Color("#ff9a8a"))
 	_message = Label.new()
@@ -286,33 +291,6 @@ func _add_button(parent: Node, text: String, callback: Callable) -> Button:
 		button.pressed.connect(callback)
 	parent.add_child(button)
 	return button
-
-## "ÂM THANH GHÉP": tap an option to hear it and make it the sound used when forging (success / miss).
-func _add_sound_picker(col: Node) -> void:
-	var Sounds := preload("res://scenes/event/skin_puzzle_demo/forge_sounds.gd")
-	for group in [["ÂM THANH GHÉP THÀNH CÔNG", Sounds.SUCCESS, true], ["ÂM THANH GHÉP HỤT", Sounds.FAIL, false]]:
-		var title := Label.new()
-		title.text = group[0]
-		title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		title.add_theme_font_size_override("font_size", 20)
-		col.add_child(title)
-		var buttons: Array[Button] = []
-		var options: Array = group[1]
-		var is_success: bool = group[2]
-		var current: int = Sounds.success_index() if is_success else Sounds.fail_index()
-		for index in options.size():
-			var button := _add_button(col, options[index][0], Callable())
-			button.pressed.connect(func():
-				if is_success:
-					Sounds.choose_success(index)
-					Sounds.play_success(5)
-				else:
-					Sounds.choose_fail(index)
-					Sounds.play_fail()
-				for other in buttons.size():
-					_style_cheat_button(buttons[other], Color("#caa13a") if other == index else Color("#27406f"), Color("#ffe9a0") if other == index else Color("#6f95c9")))
-			buttons.append(button)
-			_style_cheat_button(button, Color("#caa13a") if index == current else Color("#27406f"), Color("#ffe9a0") if index == current else Color("#6f95c9"))
 
 func _style_cheat_button(button: Button, fill: Color, border: Color) -> void:
 	for state in ["normal", "hover", "pressed", "focus"]:

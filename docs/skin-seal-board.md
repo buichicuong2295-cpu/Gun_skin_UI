@@ -18,7 +18,7 @@ Skin cần mở nằm giữa vòng chín ngọc. Ngọc xanh 1–3, tím 4–6 v
 
 Màn Hàng Hiệu có layout riêng: phần thưởng lớn ở trên, tiến độ bộ sưu tập, rồi khung điều kiện tím đậm viền vàng với chữ lớn “THU ĐỦ 3/4 SKIN DƯỚI ĐỂ MỞ KHÓA”. Theo góp ý tiếp, thẻ chỉ hiện hình skin lớn, bỏ tên và chữ trạng thái: ô đã sở hữu màu xanh lá, ô còn thiếu màu tím. Tooltip và tên trợ năng vẫn mô tả trạng thái. Chạm thẻ vào đúng bàn ghép, không tiêu ngọc. Không hiện vòng chín ngọc, giá ghép hay lời nhắc chạm ngọc trên màn này. Nút chính GHÉP SKIN CÒN THIẾU dùng art vàng SHOP_BUY có sẵn, rộng hơn với chữ 30 và phản hồi nhấn; đưa tới skin chưa nhận. Đủ bộ vẫn dùng Nhận thưởng và Trang bị hiện có. Bàn ghép các skin trước giữ nguyên.
 
-Ẩn nút CHEAT nổi khi bàn ghép đang mở; nút trở lại khi đóng bàn. Các công cụ thử còn ở sảnh. Hướng dẫn chạm bám viên ngọc và nút Ghép thật, vẫn cho bỏ qua và xem lại.
+Nút CHEAT nổi luôn hiện ở mọi màn hình, kể cả bàn ghép; khi nó che phần cần dùng thì kéo sang chỗ khác (vị trí được nhớ). Các công cụ thử còn ở sảnh. Hướng dẫn chạm bám viên ngọc và nút Ghép thật, vẫn cho bỏ qua và xem lại.
 
 ## Cấu trúc
 

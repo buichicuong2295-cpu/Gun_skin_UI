@@ -6,7 +6,7 @@ Danh sách nay là một trang cuộn có năm nhóm theo thứ tự Thường, 
 
 Các phím dòng bên dưới chuyển thành nút nhảy tới nhóm, không lọc ẩn các nhóm khác. Danh sách giữ đủ 21 skin của năm bộ đang thử, không tạo thêm skin hoặc thay thứ hạng. Bấm ô vẫn mở màn chi tiết/Trang bị cũ và không tiêu ngọc. Không đổi điều kiện ghép, nhận, trang bị, Spine hay dữ liệu sở hữu.
 
-Nội dung chỉ dựng lần đầu khi mở bộ sưu tập để không tải thêm hình trong các luồng khác. Tạm ẩn hướng dẫn chạm và nút CHEAT nổi trong màn này để không che danh sách; nút test trở lại khi đóng.
+Nội dung chỉ dựng lần đầu khi mở bộ sưu tập để không tải thêm hình trong các luồng khác. Tạm ẩn hướng dẫn chạm trong màn này để không che danh sách. Nút CHEAT nổi vẫn hiện; kéo sang chỗ khác khi nó che phần cần dùng.
 
 Xem trực tiếp trong cùng tab bằng `http://127.0.0.1:8789/?skin-collection=1`. Tham số này chỉ chọn màn xem và tắt hướng dẫn trong phiên xem, không cấp vật phẩm hoặc sửa tiến độ. URL thường vẫn vào sảnh.
 

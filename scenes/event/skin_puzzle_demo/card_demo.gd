@@ -28,6 +28,16 @@ const SHOP_DAILY_ICON := preload("res://assets/markets/vn/texture/sheet/frames/c
 const SHOP_BOSS_ICON := preload("res://assets/markets/vn/texture/sheet/frames/endless-boss/endless-boss-lobby/icon_BossTG.png.tres")
 const SHOP_INK := Color("#154675")
 const SHOP_WHITE := Color("#effdff")
+const LEGENDARY_RANK := 3  # "HUYỀN THOẠI", the tier just below the prestige one
+const LEGENDARY_FINISH_STRENGTH := 0.35  # the prestige fire at about a third: lower flames, dimmer, fewer sparks
+## fire colours: [next to the frame, at the tips]. Prestige: gold to purple. Legendary: yellow-gold to orange.
+const SUPER_RARE_RANK := 2  # "SIÊU HIẾM": red fire round the frame and red embers thrown off it, nothing else
+const SUPER_RARE_FINISH_STRENGTH := 0.55
+const SUPER_RARE_FIRE := [Color(1.0, 0.36, 0.08), Color(1.0, 0.06, 0.03)]
+const PRESTIGE_FIRE := [Color(1.0, 0.78, 0.26), Color(0.74, 0.32, 1.0)]
+const LEGENDARY_FIRE := [Color(1.0, 0.86, 0.30), Color(1.0, 0.42, 0.06)]
+const PRESTIGE_SHINE_SHADER := preload("res://scenes/event/skin_puzzle_demo/prestige_shine.gdshader")
+const LOCKED_GRAY_SHADER := preload("res://scenes/event/skin_puzzle_demo/locked_gray.gdshader")
 const ENTRY_BACKGROUND := preload("res://scenes/event/skin_puzzle_demo/card_ui/pearl_entry_background.png")
 const ENTRY_BUTTON := preload("res://scenes/event/skin_puzzle_demo/card_ui/pearl_entry_button.png")
 const ELEMENT_PALETTE := preload("res://scenes/event/skin_puzzle_demo/element_palette.gdshader")
@@ -566,8 +576,20 @@ func _refresh_catalog_order() -> void:
 		var row: Control = banners[index]
 		_catalog_rows.move_child(row, start + index)
 		var owned: bool = rank_of.call(row) < 2
-		var shade := 1.0 if owned else 0.6
-		row.modulate = Color(shade, shade, shade if owned else 0.68, row.modulate.a)
+		# not owned: darker card, black-and-white artwork and a grey "no base gun" tag; owned: full colour as ever
+		var shade := 1.0 if owned else 0.62
+		row.modulate = Color(shade, shade, shade, row.modulate.a)
+		var portrait := row.get_meta("portrait", null) as TextureRect
+		if is_instance_valid(portrait):
+			if owned:
+				portrait.material = null
+			elif portrait.material == null:
+				var gray := ShaderMaterial.new()
+				gray.shader = LOCKED_GRAY_SHADER
+				portrait.material = gray
+		var tag := row.get_meta("locked_tag", null) as Control
+		if is_instance_valid(tag):
+			tag.visible = not owned
 
 
 func _add_catalog_backdrop(parent: Control, shade_color := Color("#100d29b5")) -> void:
@@ -841,6 +863,19 @@ func _add_catalog_banner(rows: VBoxContainer, skin: Array) -> void:
 
 	var art := BASE_DRAGON if is_dragon else _gun_skin_art(key + "-base")
 	var portrait := _add_banner_portrait(row, art, 307.0)
+	row.set_meta("portrait", portrait)
+	var locked_tag := Panel.new()  # grey tag, the counterpart of the gold "ĐANG DÙNG": the base gun is not owned yet
+	locked_tag.name = "NotOwnedTag"
+	locked_tag.position = Vector2(372, 12)
+	locked_tag.size = Vector2(196, 34)
+	locked_tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	locked_tag.add_theme_stylebox_override("panel", _panel_style(Color("#2b2f40"), Color("#9aa1bb"), 17))
+	row.add_child(locked_tag)
+	var locked_text := _label(locked_tag, Rect2(Vector2.ZERO, locked_tag.size), "CHƯA CÓ SÚNG GỐC", 17)
+	locked_text.add_theme_color_override("font_color", Color("#e3e6f2"))
+	locked_text.add_theme_constant_override("outline_size", 0)
+	locked_tag.hide()
+	row.set_meta("locked_tag", locked_tag)
 	var title := _label(row, Rect2(24, 20, 300, 48), skin[0], 38)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	title.add_theme_color_override("font_color", Color.WHITE)
@@ -1647,6 +1682,13 @@ func _populate_wardrobe() -> void:
 		var heading := _label(header,Rect2(64,2,460,44),rarity[0],26)
 		heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 		heading.add_theme_color_override("font_color",tint.lightened(.18))
+		if rank == PLATINUM:
+			heading.add_theme_color_override("font_color",Color("#ffe9a8"))
+			heading.add_theme_color_override("font_outline_color",Color("#4a1580"))
+			heading.add_theme_constant_override("outline_size",6)
+			_add_prestige_shine(header,12.0,0.0)
+		elif rank == LEGENDARY_RANK:
+			_add_prestige_shine(header,12.0,0.0,0.0,LEGENDARY_FINISH_STRENGTH,LEGENDARY_FIRE,0.0)
 		var grid := GridContainer.new()
 		grid.name = "CollectionTierGrid%d" % rank
 		grid.columns = 3
@@ -1719,6 +1761,165 @@ func _add_wardrobe_card(grid: GridContainer, title: String, art: Texture2D, rank
 	refresh.call()
 	_progress.changed.connect(refresh)
 	card.tree_exiting.connect(func(): _progress.changed.disconnect(refresh))
+	if rank == PLATINUM:
+		_add_prestige_finish(card, portrait)
+	elif rank == SUPER_RARE_RANK:
+		_add_prestige_finish(card, portrait, SUPER_RARE_FINISH_STRENGTH, SUPER_RARE_FIRE, 0.0, true)
+	elif rank == LEGENDARY_RANK:
+		_add_prestige_finish(card, portrait, LEGENDARY_FINISH_STRENGTH, LEGENDARY_FIRE, 0.0)  # no light ring round the frame
+
+
+## The last and hardest tier should look it: a glowing halo breathing behind the character, little golden sparks rising
+## from the bottom, embers thrown off the frame, and over everything the fire round the frame with its hot rim, the two
+## lights running round it and a light band sweeping across (prestige_shine.gdshader).
+## At most 9 + 6 particles a card at full strength; the tier below gets the same scaled by `strength` (3 + 2 at 0.35).
+func _add_prestige_finish(card: Panel, portrait: Control, strength := 1.0, fire: Array = PRESTIGE_FIRE, ring := 1.0, flame_only := false) -> void:
+	# the halo and the sparks stay inside the card (own clipping layer, behind the character); the fire goes past its edge
+	var layer := Control.new()
+	layer.name = "PrestigeLayer"
+	layer.clip_contents = true
+	layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	card.add_child(layer)
+	layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	card.move_child(layer, portrait.get_index())  # behind the character, above the glass
+	var halo_gradient := Gradient.new()
+	var inner: Color = fire[0]
+	var outer: Color = fire[1]
+	halo_gradient.colors = PackedColorArray([Color(inner, 0.6), Color(outer, 0.28), Color(outer, 0.0)])
+	halo_gradient.offsets = PackedFloat32Array([0.0, 0.55, 1.0])
+	var halo_texture := GradientTexture2D.new()
+	halo_texture.gradient = halo_gradient
+	halo_texture.fill = GradientTexture2D.FILL_RADIAL
+	halo_texture.fill_from = Vector2(0.5, 0.5)
+	halo_texture.fill_to = Vector2(1.0, 0.5)
+	halo_texture.width = 128
+	halo_texture.height = 128
+	var halo := TextureRect.new()
+	halo.name = "PrestigeHalo"
+	halo.texture = halo_texture
+	halo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	halo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	halo.position = Vector2(-10, -14)
+	halo.size = Vector2(192, 192)
+	halo.pivot_offset = halo.size * 0.5
+	halo.self_modulate.a = strength
+	layer.add_child(halo)
+	var breathe := halo.create_tween().set_loops()
+	breathe.tween_property(halo, "modulate:a", 0.45, 1.3).set_trans(Tween.TRANS_SINE)
+	breathe.parallel().tween_property(halo, "scale", Vector2.ONE * 0.94, 1.3).set_trans(Tween.TRANS_SINE)
+	breathe.tween_property(halo, "modulate:a", 1.0, 1.3).set_trans(Tween.TRANS_SINE)
+	breathe.parallel().tween_property(halo, "scale", Vector2.ONE * 1.06, 1.3).set_trans(Tween.TRANS_SINE)
+
+	var spark := Image.create(20, 20, false, Image.FORMAT_RGBA8)
+	var centre := Vector2(19, 19) * 0.5
+	for y in 20:
+		for x in 20:
+			var d := (Vector2(x, y) - centre).abs() / 10.0
+			spark.set_pixel(x, y, Color(1.0, 0.92, 0.6, clampf((1.0 - (pow(d.x, 0.6667) + pow(d.y, 0.6667))) * 3.0, 0.0, 1.0)))
+	var sparks := CPUParticles2D.new()
+	sparks.name = "PrestigeSparks"
+	sparks.texture = ImageTexture.create_from_image(spark)
+	sparks.position = Vector2(86, 168)
+	sparks.z_index = 1
+	sparks.amount = maxi(1, roundi(9.0 * strength))
+	sparks.lifetime = 2.8
+	sparks.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	sparks.emission_rect_extents = Vector2(70, 6)
+	sparks.direction = Vector2(0, -1)
+	sparks.spread = 18.0
+	sparks.gravity = Vector2.ZERO
+	sparks.initial_velocity_min = 14.0
+	sparks.initial_velocity_max = 34.0
+	sparks.scale_amount_min = 0.35
+	sparks.scale_amount_max = 0.85
+	var fade := Gradient.new()
+	fade.colors = PackedColorArray([Color(1, 1, 1, 0), Color(1, 0.93, 0.62, 1), Color(1, 0.8, 0.4, 0)])
+	fade.offsets = PackedFloat32Array([0.0, 0.3, 1.0])
+	sparks.color_ramp = fade
+	layer.add_child(sparks)
+	layer.visible = not flame_only  # flame_only: no halo behind the character and no sparks rising inside the card
+
+	# embers thrown off the frame: they leave the edge outward, drift up and die a little way out (not clipped to the card)
+	var embers := CPUParticles2D.new()
+	embers.name = "PrestigeEmbers"
+	embers.texture = sparks.texture
+	var ember_blend := CanvasItemMaterial.new()
+	ember_blend.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	embers.material = ember_blend
+	embers.local_coords = true
+	embers.amount = maxi(1, roundi((10.0 if flame_only else 6.0) * strength))  # flame_only: the embers are most of what shows
+	embers.lifetime = 0.9
+	embers.randomness = 1.0
+	embers.emission_shape = CPUParticles2D.EMISSION_SHAPE_DIRECTED_POINTS
+	embers.direction = Vector2(1, 0)  # = along each point's normal
+	embers.spread = 28.0
+	embers.gravity = Vector2(0, -46)
+	embers.initial_velocity_min = 22.0
+	embers.initial_velocity_max = 46.0
+	embers.damping_min = 22.0
+	embers.damping_max = 34.0
+	var ember_size := lerpf(0.6, 1.0, strength)  # the weaker tier throws smaller ones, not as far
+	embers.initial_velocity_min *= ember_size
+	embers.initial_velocity_max *= ember_size
+	embers.scale_amount_min = 0.22 * ember_size
+	embers.scale_amount_max = 0.5 * ember_size
+	var ember_fade := Gradient.new()
+	ember_fade.colors = PackedColorArray([Color(1, 0.97, 0.8, 1), Color(inner, 0.95), Color(outer, 0.0)])
+	ember_fade.offsets = PackedFloat32Array([0.0, 0.35, 1.0])
+	embers.color_ramp = ember_fade
+	card.add_child(embers)
+	var place_embers := func() -> void:
+		var w := card.size.x
+		var h := card.size.y
+		var points := PackedVector2Array()
+		var normals := PackedVector2Array()
+		for i in 10:  # the top edge throws the most
+			points.append(Vector2(lerpf(14.0, w - 14.0, i / 9.0), 0))
+			normals.append(Vector2(lerpf(-0.35, 0.35, i / 9.0), -1).normalized())
+		for i in 6:
+			var y := lerpf(18.0, h - 30.0, i / 5.0)
+			points.append(Vector2(0, y))
+			normals.append(Vector2(-1, -0.45).normalized())
+			points.append(Vector2(w, y))
+			normals.append(Vector2(1, -0.45).normalized())
+		for i in 3:
+			points.append(Vector2(lerpf(24.0, w - 24.0, i / 2.0), h))
+			normals.append(Vector2(lerpf(-0.5, 0.5, i / 2.0), 1).normalized())
+		embers.emission_points = points
+		embers.emission_normals = normals
+	place_embers.call()
+	card.resized.connect(place_embers)
+
+	var finish := _add_prestige_shine(card, 16.0, randf(), 30.0, strength, fire, ring)
+	if flame_only:
+		finish.set_shader_parameter("sheen_strength", 0.0)  # no light band sweeping across the card
+
+
+## The purple and gold fire, the lights running round the frame, the glitter and the sweeping light band (prestige_shine.gdshader) laid over a control,
+## reaching `margin` pixels past its edge.
+func _add_prestige_shine(parent: Control, radius: float, phase: float, margin := 0.0, strength := 1.0, fire: Array = PRESTIGE_FIRE, ring := 1.0) -> ShaderMaterial:
+	var shine := ColorRect.new()
+	shine.name = "PrestigeShine"
+	shine.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var material := ShaderMaterial.new()
+	material.shader = PRESTIGE_SHINE_SHADER
+	material.set_shader_parameter("radius", radius)
+	material.set_shader_parameter("phase", phase)
+	material.set_shader_parameter("margin", margin)
+	material.set_shader_parameter("strength", strength)
+	material.set_shader_parameter("ring", ring)
+	material.set_shader_parameter("gold", fire[0])
+	material.set_shader_parameter("violet", fire[1])
+	shine.material = material
+	parent.add_child(shine)
+	shine.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	shine.offset_left = -margin
+	shine.offset_top = -margin
+	shine.offset_right = margin
+	shine.offset_bottom = margin
+	shine.resized.connect(func(): material.set_shader_parameter("size", shine.size))
+	material.set_shader_parameter("size", Vector2(172, 240) + Vector2(margin, margin) * 2.0)
+	return material
 
 
 
@@ -2844,17 +3045,16 @@ func _show_entry_if_needed() -> void:
 	var halo := _halo(dim, Rect2(32, 150, 576, 576), Color("#b26eff"))
 	var pearl := _image(dim, PEARL_ICON, Rect2(134, 247, 372, 372), true)
 	pearl.pivot_offset = pearl.size * 0.5
-	if recent > 0:  # the headline only says what was just earned; with nothing new there is no headline
-		var headline := _label(dim, Rect2(30, 590, 580, 104), ("Vừa nhận +%d Ngọc Trai Đen" % recent).to_upper(), 42)
-		headline.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	# No "just earned +N" headline and no "enough to forge" note: the gold total below says how many pearls there are,
+	# and the ? next to it explains the pearls to anyone who does not know them yet.
 	var summary := RichTextLabel.new()
-	summary.position = Vector2(34, 650 if recent > 0 else 630)
-	summary.size = Vector2(572, 150)
+	summary.position = Vector2(34, 640)
+	summary.size = Vector2(572, 110)
 	summary.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	summary.bbcode_enabled = true
 	summary.scroll_active = false
 	summary.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	summary.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	summary.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 	summary.add_theme_font_override("normal_font", FONT)
 	summary.add_theme_font_size_override("normal_font_size", 30)
 	summary.add_theme_font_size_override("bold_font_size", 39)  # the amount: 30% larger than the line above it
@@ -2864,9 +3064,12 @@ func _show_entry_if_needed() -> void:
 	summary.add_theme_constant_override("outline_size", 5)
 	summary.text = "Đang sở hữu
 [b][color=#ffda64]%d[/color] viên ngọc trai[/b]" % _progress.pearl_total()
-	if ready_to_forge and recent > 0:
-		summary.append_text(" · Đủ để ghép mảnh")
 	dim.add_child(summary)
+	var total_width := FONT.get_string_size("%d viên ngọc trai" % _progress.pearl_total(), HORIZONTAL_ALIGNMENT_LEFT, -1, 39).x
+	var help := _pill(Rect2(summary.position.x + summary.size.x * 0.5 + total_width * 0.5 + 14.0, 684, 46, 46), "?", _show_entry_guide, 30, dim)
+	help.name = "EntryHelpButton"
+	help.tooltip_text = "Hướng dẫn ghép mảnh"
+	_style_help_button(help)
 	var proceed := _pill(Rect2(120, 810, 400, 84), "Vào bàn ghép", _dive_into_board.bind(dim, pearl), 31, dim)
 	proceed.set_meta("touch_guide", "entry")
 	var texture_size := ENTRY_BUTTON.get_size()
@@ -2915,6 +3118,11 @@ func _add_guide_button(bounds: Rect2) -> void:
 	var help := _pill(bounds, "?", _show_guide.bind(_stage), 34)
 	help.name = "PuzzleHelpButton"
 	help.tooltip_text = "Hướng dẫn ghép mảnh"
+	_style_help_button(help)
+
+
+## The green round "?" every guide button wears.
+func _style_help_button(help: Button) -> void:
 	help.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	var normal := _panel_style(Color("#42a92b"), Color("#baf780"), 29)
 	normal.border_width_bottom = 4

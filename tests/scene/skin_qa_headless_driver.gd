@@ -197,7 +197,7 @@ func _test_grouped_collection() -> void:
 	await get_tree().process_frame
 	catalog._touch_guide.refresh()
 	_check(not catalog._touch_guide.visible, "collection stays clear of unrelated tutorial text")
-	_check(not PrototypeQA._cheat_button.visible, "floating test controls do not overlap the collection")
+	_check(PrototypeQA._cheat_button.visible, "floating test controls stay available over the collection")
 	_check(catalog._wardrobe_grids.size() == 5, "all five rarity groups share a single ordered collection")
 	var count := 0
 	for rank in 5:
@@ -307,7 +307,7 @@ func _test_prestige_requirements(board: CanvasLayer) -> void:
 func _test_seal_board(board: CanvasLayer) -> void:
 	board._refresh()
 	_check(not board._seal_complete_glow.visible, "incomplete fragment bars do not glow")
-	_check(not PrototypeQA._cheat_button.visible, "seal board hides the floating test button")
+	_check(PrototypeQA._cheat_button.visible, "seal board keeps the floating test button; it can be dragged aside")
 	_check(board._seal_selected == board._default_seal_slot(), "the first affordable seal, in numbered order, is selected by default")
 	var original_wallet: int = board._progress.pearl_total()
 	board._seal_selected = -1

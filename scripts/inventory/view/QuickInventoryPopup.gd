@@ -223,6 +223,10 @@ class Tab extends InventoryTabUI:
 		_popup = popup
 
 	func checkItem(item: ItemData) -> bool:
+		if PrototypeQA.enabled():
+			# the skin prototype lists the same cards as the inventory: its guns (the ones not owned stay, locked),
+			# wings and bullet trails. Its items are permanent (exp -1), so exp > 0 would hide every one of them.
+			return item != null
 		return item != null and item.getExp() > 0
 
 	func selectItem(itemId: int) -> void:

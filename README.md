@@ -17,6 +17,11 @@ Client ICA (bắn cá) port từ `client_master` (Cocos JS) sang Godot 4. Kế h
 
 Chạy không cần mở editor: `godot --headless --path . --import` (lần đầu), sau đó `godot --path .`.
 
+> **Import hai lần.** `.godot/` không nằm trong git, nên checkout mới phải import lại. Lần import đầu trên máy trống
+> không tạo file Spine (`.spjson`, `.spatlas` trong `.godot/imported`): game vẫn chạy nhưng súng skin, fish Spine và
+> icon sự kiện không hiện, log báo `set_skin_by_name on null` / `Native Spine object not set`. Chạy
+> `godot --headless --path . --import` **thêm một lần nữa** (hoặc mở project trong editor một lần rồi đóng) là đủ.
+
 ## Asset (`assets/common`, `assets/markets`, `scenes/ccs`, `scenes/content`)
 
 Các thư mục này **sinh tự động** từ `client_master` bằng `tools/pipeline` — không sửa tay, sửa ở `client_master` rồi build lại.

@@ -37,6 +37,26 @@ godot --headless --path . --import
 
 Rồi commit riêng các thư mục asset trên (một commit "assets: ..." tách khỏi code).
 
+## Chạy bản thử skin (QA) từ một bản clone mới
+
+Cần: Git LFS, Godot 4.7.2 (bản thường), Node.js 24 trở lên. Không cần VPN: server QA chạy ngay trên máy, độc lập với server ICA.
+
+```powershell
+git lfs install
+git clone https://github.com/buichicuong2295-cpu/Gun_skin_UI
+cd Gun_skin_UI
+$env:ICA_GODOT_BIN = "D:\đường\dẫn\tới\Godot_v4.7.2-stable_win64.exe"   # hoặc truyền -Godot <exe hoặc thư mục> cho script
+tools\qa-play.bat
+```
+
+`tools\qa-play.bat` (chạy lại bao nhiêu lần cũng được, bước nào xong rồi thì bỏ qua) tự làm: tạo `config_env.json` từ `config_env.qa.example.json`,
+import Godot đến khi có file Spine (lần đầu mất vài phút), `npm ci` cho server, bật server QA ở `127.0.0.1:8789` và mở game.
+Khách mới vào là có sẵn súng Ca Sĩ Nhí.
+
+Tiến độ chơi (ngọc, skin đã ghép/trang bị) **không nằm trong git** (mỗi người một bộ): nó ở `%APPDATA%\ICA-Skin-QA` và `tools\ica_skin_qa_server\data`.
+Muốn mang sang máy khác: đóng game và server, rồi `tools\qa-progress.ps1 -Export D:\qa_progress.zip`; ở máy kia, sau khi chạy `qa-play.bat`
+một lần, đóng game và server rồi `tools\qa-progress.ps1 -Import D:\qa_progress.zip`, rồi chạy lại `qa-play.bat`.
+
 ## Simulator
 
 Chạy game ngoài editor trong cửa sổ cỡ điện thoại, và cho agent lái từ dòng lệnh (chụp màn hình, tap, vuốt, chạy GDScript):

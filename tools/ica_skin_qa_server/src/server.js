@@ -23,7 +23,7 @@ export function createServer({store,root=path.resolve(here,'../public'),schema,n
       if(url.pathname==='/version.txt'){res.writeHead(200,{'Content-Type':'text/plain','Cache-Control':'no-store'});res.end('ICA Skin QA independent 1.1.1 · original wardrobe restored\n');return;}
       if(url.pathname==='/api/qa/session'){
         if(req.method!=='GET'){json(res,405,{error:'Method not allowed'});return;}
-        const s=store.resolve(cookie(req));if(autoBases)s.player=store.grantBases(s.player.id);const secure=req.headers['x-forwarded-proto']==='https'||process.env.NODE_ENV==='production';
+        const s=store.resolve(cookie(req));if(autoBases)s.player=store.grantBases(s.player.id);if(autoBases&&s.isNew)s.player=store.equipStarter(s.player.id);const secure=req.headers['x-forwarded-proto']==='https'||process.env.NODE_ENV==='production';
         json(res,200,{player:s.player,catalog:CATALOG,mode:'independent-qa'},s.isNew?{'Set-Cookie':`${COOKIE}=${s.token}; Max-Age=2592000; Path=/; HttpOnly; SameSite=Lax${secure?'; Secure':''}`} : {});return;
       }
       if(url.pathname.startsWith('/api/')){json(res,404,{error:'Unknown prototype API'});return;}

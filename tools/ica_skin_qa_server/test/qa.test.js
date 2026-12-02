@@ -131,6 +131,17 @@ test('rejected equipment preserves connection and hidden items remain in stored 
     store.equip(p.id,[30081]);assert.deepEqual(store.get(p.id).equips,[30081]);
   }finally{store.close();}
 });
+test('a new guest wears the starter gun, an existing one keeps its own choice',()=>{
+  const store=new Store(':memory:');
+  try{
+    const first=store.resolve(null);store.grantBases(first.player.id);
+    assert.deepEqual(store.equipStarter(first.player.id).equips,[31017],'new guest starts with Ca Si Nhi on');
+    store.equip(first.player.id,[30050]);
+    assert.deepEqual(store.equipStarter(first.player.id).equips,[30050],'a chosen gun is never replaced');
+    const second=store.resolve(null);
+    assert.deepEqual(store.equipStarter(second.player.id).equips,[],'nothing is worn when the gun is not owned');
+  }finally{store.close();}
+});
 test('byte ranges bypass gzip and health does not require a game account',async()=>{
   const dir=mkdtempSync(join(tmpdir(),'ica-qa-static-'));writeFileSync(join(dir,'index.js'),'0123456789');writeFileSync(join(dir,'index.js.gz'),'compressed');
   const app=createServer({store:new Store(),schema,root:dir});await new Promise(resolve=>app.server.listen(0,'127.0.0.1',resolve));const base='http://127.0.0.1:'+app.server.address().port;

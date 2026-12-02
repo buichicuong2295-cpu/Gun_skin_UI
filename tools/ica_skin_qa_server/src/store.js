@@ -17,6 +17,7 @@ export const ACCESSORY_IDS=[...new Set([...accessories.wings,...accessories.trai
 const accessorySet=new Set(ACCESSORY_IDS);
 // the base guns every new playtester owns; the other catalog guns stay in the inventory, not owned
 export const STARTER_BASE_IDS=[20997,31017,30050];
+export const STARTER_EQUIP_ID=31017;  // Ca Sĩ Nhí: worn by every new guest
 export const equipmentAllowed=id=>CATALOG.some(item=>item.id===id||item.aliases.includes(id))||accessorySet.has(id);
 export const itemAllowed=id=>equipmentAllowed(id)||Boolean(playtestItem(id));
 export class Store {
@@ -42,6 +43,9 @@ export class Store {
   cheat(id,action){return this.mutate(id,p=>{if(action==='gold')p.gold+=1000000;else if(action==='ticket')p.ticket+=10000;else if(action==='bases'){for(const item of CATALOG)p.inventory[item.id]=1;}else if(action==='kit'||action==='supplies'){p.medal+=5000;for(const item of PLAYTEST_ITEMS)p.inventory[item.id]=(p.inventory[item.id]||0)+50;if(action==='kit'){p.gold+=1000000;for(const item of CATALOG)p.inventory[item.id]=1;}}else if(action==='pearls'||action==='boss'){}else throw Error('Unknown cheat');});}
   /** Gives the player every base gun of the test catalog and every wing / bullet trail (those they do not have yet); returns the player. */
   grantBases(id){return this.mutate(id,p=>{for(const item of CATALOG){const ids=[item.id,...item.aliases];if(STARTER_BASE_IDS.includes(item.id)){if(!ids.some(x=>p.inventory[x]))p.inventory[item.id]=1;}else{for(const x of ids)delete p.inventory[x];p.equips=p.equips.filter(e=>!ids.includes(e));}}for(const accessory of ACCESSORY_IDS){if(!p.inventory[accessory])p.inventory[accessory]=1;}});}
+  /** A brand new guest starts with the starter gun already on (so testers need not open the inventory first): only when
+   *  nothing is equipped yet and the gun is owned. Returns the player. */
+  equipStarter(id){return this.mutate(id,p=>{if(p.equips.length===0&&p.inventory[STARTER_EQUIP_ID])p.equips=[STARTER_EQUIP_ID];});}
   buy(id,itemId){const item=CATALOG.find(x=>x.id===itemId);if(!item)throw Error('Unknown item');return this.mutate(id,p=>{if(p.inventory[itemId]||item.aliases.some(alias=>p.inventory[alias]))return;if(p.gold<item.price)throw Error('Not enough gold');p.gold-=item.price;p.inventory[itemId]=1;});}
   buyConsumable(id,itemId,amount){const item=playtestItem(itemId);if(!item||!Number.isInteger(amount)||amount<1||amount>200)throw Error('Invalid shop purchase');return this.mutate(id,p=>{if(p.medal<item.price*amount)throw Error('Not enough medal');const quantity=(p.inventory[itemId]||0)+amount;if(quantity>1000000)throw Error('Inventory full');p.medal-=item.price*amount;p.inventory[itemId]=quantity;});}
   consume(id,itemId){if(!playtestItem(itemId))throw Error('Unknown consumable');return this.mutate(id,p=>{if(!(p.inventory[itemId]>0))throw Error('No item');p.inventory[itemId]-=1;});}

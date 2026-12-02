@@ -10,6 +10,10 @@ class_name InventoryEquipableTabUI
 extends BaseNode
 
 const CAT := ItemConstants.CATEGORY
+const PREVIEW_GUN_SCALE := 1.2  # skin preview: the gun skin and wings a bit larger than in the inventory
+const PREVIEW_PICKER_LIFT := 60.0  # the wing / bullet picker (tabs + cards) sits this much higher, which also frees room for the forge button
+const PREVIEW_GUN_LIFT := 8.0   # ... and raised so they stay clear of the x1 / x100 / x10.000 buttons
+const PREVIEW_CARD_SCALE := 0.7  # ... and the wing / bullet cards 30% smaller
 
 var _tab: InventoryTabUI = null
 var _tryingSet: ItemSet = ItemSet.new()
@@ -22,6 +26,9 @@ var _avatar: Avatar = null
 var _slots := {}  # name -> InventoryItemSlotUI
 var _superModeId := -1
 var _gemIds := [-1, -1, -1]
+static var previewInstance: InventoryEquipableTabUI = null  # the fitting room of the open skin preview
+var _previewMode := false  # used by the skin preview, see setupSkinPreview
+var _previewScale := 1.0   # the preview shows the gun skin (and its wings) larger
 
 
 func _init(width: float = 640, height: float = 1000) -> void:
@@ -42,6 +49,11 @@ func _init(width: float = 640, height: float = 1000) -> void:
 		if e is InputEventMouseButton and e.pressed and _gunSkin:
 			_gunSkin.attack())
 	_adjustWithSize(width, height)
+
+
+func _exit_tree() -> void:
+	if previewInstance == self:
+		previewInstance = null
 
 
 func _ready() -> void:
@@ -114,7 +126,7 @@ func _addWings(type: int) -> void:
 		return
 	_wings.position = _borderPos()
 	_wings.rotation_degrees = -45
-	_wings.scale = Vector2(0.85, 0.85)
+	_wings.scale = Vector2(0.85, 0.85) * _previewScale
 	_wings.visible = false
 	(ui("_gunBase") as Control).add_child(_wings)
 	(ui("_gunBase") as Control).move_child(_wings, 0)
@@ -176,6 +188,8 @@ func _onSlotTouched(slotName: String, category: String) -> void:
 			mine.setGem02(null)
 			reloadEquip()
 			setGem(2, null)
+	if _previewMode:  # no InventoryLayer to send the equipped set when it closes
+		InventoryNetworkHandler.getInstance().sendEquipRequest(ItemSet.getMine().getItemIds())
 	_tab.activeTabCategory(category)
 
 
@@ -258,7 +272,69 @@ func _getEquippedEventGunSkin() -> Dictionary:
 	return load("res://scenes/event/skin_puzzle_demo/variant_art.gd").equipped_gun_skin(_eventSkinProgress)
 
 
+## The skin preview (scenes/event/skin_puzzle_demo/skin_preview.gd) reuses this fitting room as it is: the gun skin
+## under preview in the middle, wing and bullet slots, the x1 / x100 / x10.000 buttons, and the list of wings and
+## bullet trails to try. The slots the preview does not use are hidden. `art` is a still picture for skins that
+## have no Spine costume.
+func setupSkinPreview(baseId: int, costume: String, art: Texture2D, items: Array) -> void:
+	_previewMode = true
+	previewInstance = self
+	for nodeName in ["_gunSkinSlot", "_hudSlot", "_gem00Slot", "_gem01Slot", "_gem02Slot", "_imgGem00", "_imgGem01",
+			"_imgGem02", "_imgShield", "_imgFrameBuff", "_avatarBorder"]:
+		var node := ui(nodeName) as Control
+		if node:
+			node.visible = false
+	_avatar.visible = false
+	_slot("_wingsSlot").setIcon("")  # InventoryLayer does this through equip(); that would also reset the gun skin
+	_slot("_trailSlot").setIcon("")
+	setSuperModeId(0)
+	_tab.setCategories([CAT.WING, CAT.TRAIL])
+	_tab.setCellScale(PREVIEW_CARD_SCALE)
+	_previewScale = PREVIEW_GUN_SCALE
+	_gunSkin.scale = Vector2.ONE * _previewScale
+	_eventGunArt.scale = Vector2.ONE * _previewScale
+	(ui("_gunBase") as Control).position.y -= PREVIEW_GUN_LIFT
+	(ui("_tab") as Control).position.y -= PREVIEW_PICKER_LIFT
+	# the lifted picker now overlaps the fitting room panel, which would swallow its taps: draw (and receive) above it
+	var picker := ui("_tab") as Control
+	picker.get_parent().move_child(picker, -1)
+	(ui("_superModeTab") as Control).z_index = 3  # the larger gun skin must not cover the x1 / x100 / x10.000 buttons
+	if baseId > 0:
+		_gunSkin.setGunSkin(baseId)
+		_gunSkin.apply_costume_skin(costume)
+		_gunSkin.visible = true
+		_eventGunArt.hide()
+		_gunSkin.idle()
+	elif art:
+		_gunSkin.visible = false
+		_eventGunArt.texture = art
+		_eventGunArt.show()
+	reload(items)
+	# show the wings and bullet trail the player already wears (InventoryLayer does this through equip(), which
+	# would also reset the gun skin under preview)
+	var mine := ItemSet.getMine()
+	setWings(mine.getWing())
+	setTrail(mine.getTrail())
+	setItemEquipState(mine)
+
+
+## the gun skin node of the fitting room, its pivot on the screen, and the picked bullet trail (-1 = none)
+func previewGun() -> Gun:
+	return _gunSkin
+
+
+func previewTrailId() -> int:
+	var trail := _tryingSet.getTrail()
+	return trail.getId() if trail else -1
+
+
+func previewSuperModeId() -> int:
+	return maxi(_superModeId, 0)
+
+
 func _refreshGunSkin() -> void:
+	if _previewMode:
+		return
 	var eventSkin := _getEquippedEventGunSkin()
 	if eventSkin.has("spine_skin") and (_equippedGunSkin == null or _equippedGunSkin.getId() != int(eventSkin["base_id"])):
 		eventSkin = {}

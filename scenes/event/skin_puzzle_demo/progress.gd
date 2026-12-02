@@ -29,6 +29,12 @@ const HARD_BOSSES := [
 ]
 const PIECE_COSTS := [[5, 15, 30], [40, 60, 85], [70, 100, 150]]
 const SUCCESS_PERCENTS := [[75, 70, 65], [65, 60, 60], [55, 50, 50]]
+## The prestige skin (Hàng Hiệu) has its own 9 piece board. It opens once every skin of the collection is claimed, and
+## is forged like the others but is harder: dearer pieces, lower chances, a longer miss guarantee.
+const PRESTIGE := BOARD_COUNT  # board / variant index of the prestige skin
+const PRESTIGE_COSTS := [[10, 30, 60], [80, 120, 170], [140, 200, 300]]
+const PRESTIGE_SUCCESS_PERCENTS := [[60, 55, 50], [50, 45, 40], [40, 35, 30]]
+const PRESTIGE_FINAL_GUARANTEE := 8
 const PEARL_WEEK_LIMIT := 250
 const PEARL_DISCOUNT_LIMIT := 20
 const PEARL_DISCOUNT_PRICE := 1_000
@@ -65,6 +71,9 @@ var _unseen_pearls := 0
 var _pearl_notice_version := 0
 var owns_base: bool = false
 var claimed_prestige: bool = false
+var _tried: Dictionary = {}   # "collection:variant" of the skins the player has worn at least once (a new skin is not)
+var _prestige_pieces: int = 0   # pieces of the prestige board of the current collection
+var _prestige_misses: int = 0   # misses on its last gold piece (the guarantee)
 
 
 func _init(save_path: String = SAVE_PATH) -> void:
@@ -96,6 +105,10 @@ func _init(save_path: String = SAVE_PATH) -> void:
 	_collections = save.get_value("demo", "collections", {})
 	_ready_notice_seen = save.get_value("demo", "ready_notice_seen", {})
 	_equipped_skins = save.get_value("demo", "equipped_skins", {})
+	var saved_tried = save.get_value("demo", "tried", {})
+	_tried = saved_tried if saved_tried is Dictionary else {}
+	for worn in _equipped_skins:  # a skin worn before this was tracked counts as tried
+		_tried["%s:%d" % [worn, int(_equipped_skins[worn])]] = true
 	var migrate_wallet := not save.has_section_key("forge", "pearls")
 	_pearls = maxi(0, int(save.get_value("forge", "pearls", 0)))
 	_exchange_gold_spent = maxi(0, int(save.get_value("forge", "exchange_gold_spent", 0)))
@@ -114,6 +127,9 @@ func _init(save_path: String = SAVE_PATH) -> void:
 	owns_base = bool(save.get_value("demo", "owns_base", false))
 	_claimed = int(save.get_value("demo", "claimed", 0)) & 15
 	claimed_prestige = bool(save.get_value("demo", "claimed_prestige", false))
+	_prestige_pieces = int(save.get_value("demo", "prestige_pieces", 0)) & FULL_BOARD
+	_prestige_misses = clampi(int(save.get_value("demo", "prestige_misses", 0)), 0, PRESTIGE_FINAL_GUARANTEE - 1)
+	_revoke_unforged_prestige()
 	for board in BOARD_COUNT:
 		_boards[board] = int(save.get_value("boards", str(board), 0)) & FULL_BOARD
 		_gold_final_misses[board] = clampi(int(save.get_value("gold_misses", str(board), 0)), 0, GOLD_FINAL_GUARANTEE - 1)
@@ -133,6 +149,17 @@ func _init(save_path: String = SAVE_PATH) -> void:
 			_save_blocked = not _save()
 		elif not backup_exists or _read_save(_save_path + ".bak", ConfigFile.new()) != OK:
 			_backup_save()
+
+
+## Earlier versions gave the prestige skin as soon as the other skins were claimed, without forging it. It now has its
+## own board, so a prestige skin without its nine forged pieces is taken back (the player forges it from the board).
+func _revoke_unforged_prestige() -> void:
+	if claimed_prestige and _prestige_pieces != FULL_BOARD:
+		claimed_prestige = false
+	for id in _collections:
+		var state: Dictionary = _collections[id]
+		if bool(state.get("prestige", false)) and (int(state.get("prestige_pieces", 0)) & FULL_BOARD) != FULL_BOARD:
+			state["prestige"] = false
 
 
 func can_save_progress() -> bool:
@@ -250,6 +277,8 @@ func select_collection(id: String) -> void:
 	_element_order.assign(state.get("order", []))
 	_claimed = int(state.get("claimed", 0))
 	claimed_prestige = bool(state.get("prestige", false))
+	_prestige_pieces = int(state.get("prestige_pieces", 0)) & FULL_BOARD
+	_prestige_misses = clampi(int(state.get("prestige_misses", 0)), 0, PRESTIGE_FINAL_GUARANTEE - 1)
 	owns_base = bool(state.get("base", false))
 	if _element_order.is_empty():
 		_shuffle_elements()
@@ -260,6 +289,7 @@ func _store_collection() -> void:
 		"boards": _boards.duplicate(), "misses": _gold_final_misses.duplicate(),
 		"order": _element_order.duplicate(), "claimed": _claimed,
 		"prestige": claimed_prestige, "base": owns_base,
+		"prestige_pieces": _prestige_pieces, "prestige_misses": _prestige_misses,
 	}
 
 
@@ -526,6 +556,7 @@ func equip_variant(id: String, variant: int) -> bool:
 	if not can_save_progress():
 		return false
 	var previous := _equipped_skins.duplicate()
+	var previous_tried := _tried.duplicate()
 	if variant == -1:
 		_equipped_skins.erase(id)
 	else:
@@ -535,8 +566,10 @@ func equip_variant(id: String, variant: int) -> bool:
 			if GUN_COLLECTION_ITEMS.has(id):
 				_equipped_skins.erase("dragon")
 		_equipped_skins[id] = variant
+		_tried["%s:%d" % [id, variant]] = true
 	if _save():
 		return true
+	_tried = previous_tried
 	_equipped_skins = previous
 	return false
 
@@ -592,6 +625,8 @@ func guarantee_left(board: int, color: int) -> int:
 	var count := color_count(board, color)
 	if count >= PIECES_PER_COLOR:
 		return 0
+	if board == PRESTIGE:
+		return PRESTIGE_FINAL_GUARANTEE - _prestige_misses if color == GOLD and count == PIECES_PER_COLOR - 1 else 0
 	if collection_id == "dragon":
 		var misses := int(_dragon_forge_misses.get(board * COLOR_NAMES.size() + color, 0))
 		if color == GOLD and count == PIECES_PER_COLOR - 1:
@@ -603,6 +638,10 @@ func guarantee_left(board: int, color: int) -> int:
 
 
 func _set_forge_misses(board: int, color: int, misses: int) -> void:
+	if board == PRESTIGE:
+		if color == GOLD and color_count(board, color) == PIECES_PER_COLOR - 1:
+			_prestige_misses = misses
+		return
 	if collection_id == "dragon":
 		var key := board * COLOR_NAMES.size() + color
 		if misses == 0:
@@ -617,14 +656,14 @@ func forge_cost(board: int, color: int) -> int:
 	var count := color_count(board, color)
 	if count >= PIECES_PER_COLOR:
 		return 0
-	return PIECE_COSTS[color][count]
+	return (PRESTIGE_COSTS if board == PRESTIGE else PIECE_COSTS)[color][count]
 
 
 func forge_chance(board: int, color: int) -> int:
 	var count := color_count(board, color)
 	if count >= PIECES_PER_COLOR:
 		return 0
-	return 100 if guarantee_left(board, color) == 1 else SUCCESS_PERCENTS[color][count]
+	return 100 if guarantee_left(board, color) == 1 else (PRESTIGE_SUCCESS_PERCENTS if board == PRESTIGE else SUCCESS_PERCENTS)[color][count]
 
 
 func forge_piece(board: int, color: int, request_id: String, target_piece := -1) -> int:
@@ -634,7 +673,7 @@ func forge_piece(board: int, color: int, request_id: String, target_piece := -1)
 		return int(_forge_requests[request_id])
 	var before := _capture_undo("lượt ghép", board)
 	var result := FORGE_UNAVAILABLE
-	if board >= 0 and board < board_count() and color >= 0 and color < COLOR_NAMES.size():
+	if ((board == PRESTIGE and prestige_unlocked() and not claimed_prestige) or (board >= 0 and board < board_count())) and color >= 0 and color < COLOR_NAMES.size():
 		result = _try_forge(board, color, target_piece)
 	_forge_requests[request_id] = result
 	var saved := _save() if result == FORGE_UNAVAILABLE else _commit_undo(before)
@@ -657,7 +696,7 @@ func _try_forge(board: int, color: int, target_piece := -1) -> int:
 	var guaranteed_in := guarantee_left(board, color)
 	if chance < 100 and _roll_forge() > chance:
 		if guaranteed_in > 0:
-			var limit := DRAGON_FORGE_GUARANTEE if collection_id == "dragon" else GOLD_FINAL_GUARANTEE
+			var limit := PRESTIGE_FINAL_GUARANTEE if board == PRESTIGE else (DRAGON_FORGE_GUARANTEE if collection_id == "dragon" else GOLD_FINAL_GUARANTEE)
 			_set_forge_misses(board, color, limit - guaranteed_in + 1)
 		return FORGE_FAILED
 	if target_piece >= 0:
@@ -667,7 +706,10 @@ func _try_forge(board: int, color: int, target_piece := -1) -> int:
 		if not has_piece(board, piece):
 			if guaranteed_in > 0:
 				_set_forge_misses(board, color, 0)
-			_boards[board] |= 1 << piece
+			if board == PRESTIGE:
+				_prestige_pieces |= 1 << piece
+			else:
+				_boards[board] |= 1 << piece
 			return piece
 	return FORGE_UNAVAILABLE
 
@@ -678,6 +720,8 @@ func _roll_forge() -> int:
 
 
 func _board_pieces(board: int, collection: String) -> int:
+	if board == PRESTIGE:
+		return _prestige_pieces if collection == collection_id else int(_collections.get(collection, {}).get("prestige_pieces", 0)) & FULL_BOARD
 	var boards: Array = _boards if collection == collection_id else _collections.get(collection, {}).get("boards", [0, 0, 0, 0])
 	var pieces := int(boards[board])
 	if collection == "dragon" and board == DRAGON_STARTER_BOARD:
@@ -728,6 +772,41 @@ func acquire_base() -> void:
 	_commit_undo(before)
 
 
+## True when a skin is NEW to the player and not used yet: its board is full and it is not claimed, or it is claimed but has
+## never been worn. A skin that was worn once never counts again, even after the player switches to another one.
+## `variant` is the board index, or BOARD_COUNT for the prestige skin.
+func variant_needs_attention(id: String, variant: int) -> bool:
+	if not has_base_skin(id) or equipped_variant(id) == variant or _tried.has("%s:%d" % [id, variant]):
+		return false
+	var state := collection_status(id)
+	if variant == BOARD_COUNT:
+		return bool(state.get("prestige", false)) or (int(state.get("prestige_pieces", 0)) & FULL_BOARD) == FULL_BOARD
+	if variant < 0 or variant >= BOARD_COUNT:
+		return false
+	if (int(state.get("claimed", 0)) & (1 << variant)) != 0:
+		return true
+	var boards: Array = state.get("boards", [0, 0, 0, 0])
+	return (int(boards[variant]) & FULL_BOARD) == FULL_BOARD
+
+
+## How many skins of this collection are new and not used yet: drives the red dots of the banner and the lobby icon.
+func claimable_in(id: String) -> int:
+	var total := 3 if GUN_COLLECTION_ITEMS.has(id) else BOARD_COUNT
+	var count := 0
+	for variant in total + 1:
+		var index := BOARD_COUNT if variant == total else variant
+		if variant_needs_attention(id, index):
+			count += 1
+	return count
+
+
+func claimable_count() -> int:
+	var count := 0
+	for id in ["dragon"] + GUN_COLLECTION_ITEMS.keys():
+		count += claimable_in(id)
+	return count
+
+
 func claim_skin(board: int) -> bool:
 	if board < 0 or board >= board_count() or not has_base_skin(collection_id) or not is_complete(board) or is_claimed(board):
 		return false
@@ -736,8 +815,14 @@ func claim_skin(board: int) -> bool:
 	return _commit_undo(before)
 
 
+## The prestige board can be forged once every skin of the collection is claimed (and the base gun is owned).
+func prestige_unlocked() -> bool:
+	return count_claimed() == board_count() and has_base_skin(collection_id)
+
+
+## Claiming needs the prestige board forged complete: collecting the other skins no longer gives it.
 func claim_prestige() -> bool:
-	if count_claimed() != board_count() or claimed_prestige or not has_base_skin(collection_id):
+	if not prestige_unlocked() or claimed_prestige or not is_complete(PRESTIGE):
 		return false
 	var before := _capture_undo("nhận skin hàng hiệu", BOARD_COUNT)
 	claimed_prestige = true
@@ -781,6 +866,8 @@ func _capture_undo(label: String, board := -1) -> Dictionary:
 		"dragon_misses": _dragon_forge_misses.duplicate(),
 		"claimed": _claimed,
 		"prestige": claimed_prestige,
+		"prestige_pieces": _prestige_pieces,
+		"prestige_misses": _prestige_misses,
 		"base": owns_base,
 		"exchange_gold_spent": _exchange_gold_spent,
 		"exchange_week": _exchange_week,
@@ -810,6 +897,8 @@ func _restore_board_state(snapshot: Dictionary) -> void:
 	_dragon_forge_misses = snapshot.dragon_misses.duplicate()
 	_claimed = snapshot.claimed
 	claimed_prestige = snapshot.prestige
+	_prestige_pieces = snapshot.prestige_pieces
+	_prestige_misses = snapshot.prestige_misses
 	owns_base = snapshot.base
 	_exchange_gold_spent = snapshot.exchange_gold_spent
 	_exchange_week = snapshot.exchange_week
@@ -821,6 +910,7 @@ func reset() -> void:
 	_collections.clear()
 	_ready_notice_seen.clear()
 	_equipped_skins.clear()
+	_tried.clear()
 	collection_id = "dragon"
 	_boards.fill(0)
 	_claimed = 0
@@ -836,6 +926,8 @@ func reset() -> void:
 	_dragon_starter = {"days": 0, "last_day": -1, "pieces": 0}
 	owns_base = false
 	claimed_prestige = false
+	_prestige_pieces = 0
+	_prestige_misses = 0
 	_unseen_pearls = 0
 	_shuffle_elements()
 	_save()
@@ -861,11 +953,14 @@ func _save() -> bool:
 	save.set_value("demo", "collections", _collections)
 	save.set_value("demo", "ready_notice_seen", _ready_notice_seen)
 	save.set_value("demo", "equipped_skins", _equipped_skins)
+	save.set_value("demo", "tried", _tried)
 	save.set_value("demo", "dragon_starter", _dragon_starter)
 	save.set_value("demo", "element_order", dragon.get("order", []))
 	save.set_value("demo", "owns_base", dragon.get("base", false))
 	save.set_value("demo", "claimed", dragon.get("claimed", 0))
 	save.set_value("demo", "claimed_prestige", dragon.get("prestige", false))
+	save.set_value("demo", "prestige_pieces", dragon.get("prestige_pieces", 0))
+	save.set_value("demo", "prestige_misses", dragon.get("prestige_misses", 0))
 	for board in BOARD_COUNT:
 		save.set_value("boards", str(board), dragon.get("boards", [0, 0, 0, 0])[board])
 		save.set_value("gold_misses", str(board), dragon.get("misses", [0, 0, 0, 0])[board])

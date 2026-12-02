@@ -280,8 +280,15 @@ func _test_prestige_requirements(board: CanvasLayer) -> void:
 	_check(board._prestige_steps[0].get_meta("collection_state") == 0 and board._prestige_steps[total-1].get_meta("collection_state") == 2, "milestones follow the exact skins earned even when collected out of order")
 	board._progress._claimed = (1 << total)-1
 	board._refresh()
-	_check(board._collect.visible and board._prestige_requirement_title.text == "ĐÃ MỞ KHÓA SKIN HÀNG HIỆU", "completing all prerequisites exposes the original prestige reward action")
-	_check(board._prestige_steps[-1].get_meta("collection_state") == 1, "prestige milestone distinguishes ready to claim from already received")
+	_check(board._seal_board.visible and not board._prestige_requirements.visible and not board._collect.visible, "claiming every prerequisite opens the prestige forging board instead of handing the prestige skin over")
+	_check(not board._progress.owns_variant(board.selected_collection, Catalog.PLATINUM), "the prestige skin is not owned until its own pieces are forged")
+	_check(board._progress.forge_cost(Catalog.PLATINUM, 0) > board._progress.forge_cost(0, 0) and board._progress.forge_chance(Catalog.PLATINUM, 0) < board._progress.forge_chance(0, 0), "prestige pieces cost more and succeed less often")
+	_check(not board._progress.claim_prestige(), "the prestige skin cannot be claimed before its board is complete")
+	board._progress._prestige_pieces = Progress.FULL_BOARD
+	board._refresh()
+	_check(board._collect.visible, "a complete prestige board offers the claim action")
+	board._progress._prestige_pieces = 0
+	board._refresh()
 	board._progress.claimed_prestige = true
 	board._refresh()
 	_check(not board._collect.visible and board._seal_action.visible and board._seal_action.text == "XEM / TRANG BỊ", "claimed prestige preserves the route to equipment")
@@ -294,8 +301,9 @@ func _test_seal_board(board: CanvasLayer) -> void:
 	board._refresh()
 	_check(not board._seal_complete_glow.visible, "incomplete fragment bars do not glow")
 	_check(not PrototypeQA._cheat_button.visible, "seal board hides the floating test button")
-	_check(board._seal_action.disabled and board._seal_selected == -1, "no seal selected prevents an accidental spend")
+	_check(board._seal_selected == board._default_seal_slot(), "the first affordable seal, in numbered order, is selected by default")
 	var original_wallet: int = board._progress.pearl_total()
+	board._seal_selected = -1
 	board._seal_primary()
 	_check(board._progress.pearl_total() == original_wallet, "calling forge without a selection spends nothing")
 	board._root.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)

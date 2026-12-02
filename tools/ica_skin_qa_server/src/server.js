@@ -12,7 +12,7 @@ const here=path.dirname(fileURLToPath(import.meta.url));
 const COOKIE='ica_qa_guest';
 function cookie(req){return (req.headers.cookie??'').split(';').map(x=>x.trim()).find(x=>x.startsWith(COOKIE+'='))?.slice(COOKIE.length+1);}
 function json(res,status,data,extra={}){res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store',...extra});res.end(JSON.stringify(data));}
-export function createServer({store,root=path.resolve(here,'../public'),schema,now=Date.now,random=Math.random}={}) {
+export function createServer({store,root=path.resolve(here,'../public'),schema,now=Date.now,random=Math.random,autoBases=false}={}) {
   store??=new Store(path.join(process.env.DATA_DIR||path.resolve(here,'../data'),'qa.sqlite'));
   schema??=JSON.parse(fs.readFileSync(path.resolve(here,'../protocol/proto_schema.json'),'utf8'));
   const game=new Game(store,schema,{now,random});
@@ -23,7 +23,7 @@ export function createServer({store,root=path.resolve(here,'../public'),schema,n
       if(url.pathname==='/version.txt'){res.writeHead(200,{'Content-Type':'text/plain','Cache-Control':'no-store'});res.end('ICA Skin QA independent 1.1.1 · original wardrobe restored\n');return;}
       if(url.pathname==='/api/qa/session'){
         if(req.method!=='GET'){json(res,405,{error:'Method not allowed'});return;}
-        const s=store.resolve(cookie(req));const secure=req.headers['x-forwarded-proto']==='https'||process.env.NODE_ENV==='production';
+        const s=store.resolve(cookie(req));if(autoBases)s.player=store.grantBases(s.player.id);const secure=req.headers['x-forwarded-proto']==='https'||process.env.NODE_ENV==='production';
         json(res,200,{player:s.player,catalog:CATALOG,mode:'independent-qa'},s.isNew?{'Set-Cookie':`${COOKIE}=${s.token}; Max-Age=2592000; Path=/; HttpOnly; SameSite=Lax${secure?'; Secure':''}`} : {});return;
       }
       if(url.pathname.startsWith('/api/')){json(res,404,{error:'Unknown prototype API'});return;}
@@ -62,6 +62,7 @@ export function createServer({store,root=path.resolve(here,'../public'),schema,n
   return {server,game,store,close:async()=>{clearInterval(tick);clearInterval(heartbeat);for(const ws of wss.clients)ws.terminate();await new Promise(resolve=>wss.close(resolve));await new Promise(resolve=>server.close(resolve));store.close();}};
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
-  const app=createServer();app.server.listen(Number(process.env.PORT||8789),process.env.HOST||'0.0.0.0',()=>process.stdout.write(JSON.stringify({event:'qa_ready',port:app.server.address().port,backend:'independent'})+'\n'));
+  // every guest owns all the base guns, to test the skin ownership flow from them (QA_AUTO_BASES=0 turns it off)
+  const app=createServer({autoBases:process.env.QA_AUTO_BASES!=='0'});app.server.listen(Number(process.env.PORT||8789),process.env.HOST||'0.0.0.0',()=>process.stdout.write(JSON.stringify({event:'qa_ready',port:app.server.address().port,backend:'independent'})+'\n'));
   for(const signal of ['SIGTERM','SIGINT'])process.once(signal,()=>app.close().then(()=>process.exit(0)));
 }

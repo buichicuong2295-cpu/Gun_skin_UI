@@ -8,7 +8,16 @@ const sourceCatalog=new URL('../../../protocol/skin_test_catalog.json',import.me
 const packagedCatalog=new URL('../protocol/skin_test_catalog.json',import.meta.url);
 const collections=JSON.parse(readFileSync(existsSync(sourceCatalog)?sourceCatalog:packagedCatalog,'utf8')).collections;
 export const CATALOG=collections.map(entry=>({id:entry.base_id,name:entry.name,aliases:entry.aliases,price:10000}));
-export const equipmentAllowed=id=>CATALOG.some(item=>item.id===id||item.aliases.includes(id));
+const sourceAccessories=new URL('../../../protocol/skin_test_accessories.json',import.meta.url);
+const packagedAccessories=new URL('../protocol/skin_test_accessories.json',import.meta.url);
+const accessoryFile=existsSync(sourceAccessories)?sourceAccessories:packagedAccessories;
+// every wing and bullet trail of the game: owned and equippable by any guest, to try them for real
+const accessories=existsSync(accessoryFile)?JSON.parse(readFileSync(accessoryFile,'utf8')):{wings:[],trails:[]};
+export const ACCESSORY_IDS=[...new Set([...accessories.wings,...accessories.trails])];
+const accessorySet=new Set(ACCESSORY_IDS);
+// the base guns every new playtester owns; the other catalog guns stay in the inventory, not owned
+export const STARTER_BASE_IDS=[20997,31017,30050];
+export const equipmentAllowed=id=>CATALOG.some(item=>item.id===id||item.aliases.includes(id))||accessorySet.has(id);
 export const itemAllowed=id=>equipmentAllowed(id)||Boolean(playtestItem(id));
 export class Store {
   constructor(file=':memory:',now=Date.now) {
@@ -31,6 +40,8 @@ export class Store {
   get(id){const row=this.db.prepare('SELECT * FROM players WHERE id=?').get(id);if(!row)throw Error('Unknown player');return this.unpack(row);}
   mutate(id,fn){this.db.exec('BEGIN IMMEDIATE');try{const p=this.get(id);fn(p);if(!Number.isSafeInteger(p.gold)||p.gold<0||p.gold>1e12||!Number.isSafeInteger(p.ticket)||p.ticket<0||p.ticket>1e9||!Number.isSafeInteger(p.medal)||p.medal<0||p.medal>1e9)throw Error('Invalid balance');this.db.prepare('UPDATE players SET gold=?,ticket=?,medal=?,level=?,inventory=?,equips=?,updated_at=? WHERE id=?').run(p.gold,p.ticket,p.medal,p.level,JSON.stringify(p.inventory),JSON.stringify(p.equips),this.now(),id);this.db.exec('COMMIT');return p;}catch(e){this.db.exec('ROLLBACK');throw e;}}
   cheat(id,action){return this.mutate(id,p=>{if(action==='gold')p.gold+=1000000;else if(action==='ticket')p.ticket+=10000;else if(action==='bases'){for(const item of CATALOG)p.inventory[item.id]=1;}else if(action==='kit'||action==='supplies'){p.medal+=5000;for(const item of PLAYTEST_ITEMS)p.inventory[item.id]=(p.inventory[item.id]||0)+50;if(action==='kit'){p.gold+=1000000;for(const item of CATALOG)p.inventory[item.id]=1;}}else if(action==='pearls'||action==='boss'){}else throw Error('Unknown cheat');});}
+  /** Gives the player every base gun of the test catalog and every wing / bullet trail (those they do not have yet); returns the player. */
+  grantBases(id){return this.mutate(id,p=>{for(const item of CATALOG){const ids=[item.id,...item.aliases];if(STARTER_BASE_IDS.includes(item.id)){if(!ids.some(x=>p.inventory[x]))p.inventory[item.id]=1;}else{for(const x of ids)delete p.inventory[x];p.equips=p.equips.filter(e=>!ids.includes(e));}}for(const accessory of ACCESSORY_IDS){if(!p.inventory[accessory])p.inventory[accessory]=1;}});}
   buy(id,itemId){const item=CATALOG.find(x=>x.id===itemId);if(!item)throw Error('Unknown item');return this.mutate(id,p=>{if(p.inventory[itemId]||item.aliases.some(alias=>p.inventory[alias]))return;if(p.gold<item.price)throw Error('Not enough gold');p.gold-=item.price;p.inventory[itemId]=1;});}
   buyConsumable(id,itemId,amount){const item=playtestItem(itemId);if(!item||!Number.isInteger(amount)||amount<1||amount>200)throw Error('Invalid shop purchase');return this.mutate(id,p=>{if(p.medal<item.price*amount)throw Error('Not enough medal');const quantity=(p.inventory[itemId]||0)+amount;if(quantity>1000000)throw Error('Inventory full');p.medal-=item.price*amount;p.inventory[itemId]=quantity;});}
   consume(id,itemId){if(!playtestItem(itemId))throw Error('Unknown consumable');return this.mutate(id,p=>{if(!(p.inventory[itemId]>0))throw Error('No item');p.inventory[itemId]-=1;});}

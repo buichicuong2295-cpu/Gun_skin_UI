@@ -29,7 +29,7 @@ func inventory_test_skins() -> Array:
 	var manager := ItemsManager.getInstance()
 	var equipped: Array = ItemSet.getMine().getItemIds()
 	var result := []
-	for name in ["duck","swords","carrot","trickster","dragon"]:
+	for name in ["dragon","carrot","swords","duck","trickster"]:  # the three playtest guns first, then the two locked ones
 		var collection: Dictionary = by_collection[name]
 		var ids: Array = [int(collection["base_id"])]
 		ids.append_array(collection.get("aliases",[]))
@@ -41,8 +41,37 @@ func inventory_test_skins() -> Array:
 			if not manager.hasItem(chosen) and manager.hasItem(id):
 				chosen = id
 		var item := manager.getItemInventory(chosen)
-		if item:
-			result.append(item)
+		result.append(item if item else ItemData.create(chosen, 0, -1))  # not owned: still listed, locked
+	result.append_array(inventory_test_accessories())
+	return result
+
+## Every wing and bullet trail of the game, to try on: owned ones first, the rest after (amount 0 = not owned).
+func inventory_test_accessories() -> Array:
+	var manager := ItemsManager.getInstance()
+	var result := []
+	var accessory_ids: Array = []
+	for path in [Wings.LAYOUT_PATH, Bullet.TRAIL_CONFIG]:
+		if FileAccess.file_exists(path):
+			var table = JSON.parse_string(FileAccess.get_file_as_string(path))
+			if table is Dictionary:
+				for key in table:
+					if not accessory_ids.has(int(key)):
+						accessory_ids.append(int(key))
+	for id in [ItemConstants.ITEM_ID.EVENT_RAINBOW, ItemConstants.ITEM_ID.EVENT_SUN]:
+		if not accessory_ids.has(id):
+			accessory_ids.append(id)
+	var owned: Array = []
+	var others: Array = []
+	for id in accessory_ids:
+		if manager.getItemConfig(id) == null:
+			continue
+		var accessory := manager.getItemInventory(id)
+		if accessory and manager.hasItem(id):
+			owned.append(accessory)
+		else:
+			others.append(ItemData.create(id, 0, -1))
+	result.append_array(owned)
+	result.append_array(others)
 	return result
 
 func http_url() -> String:
@@ -147,6 +176,45 @@ func start_guest(login: Node) -> void:
 	if _session_ready and is_instance_valid(login):
 		LoginManager.loginWithID(player_id)
 
+const CHEAT_POSITION_FILE := "user://qa_cheat_button.cfg"
+const CHEAT_DEFAULT_POSITION := Vector2(542, 590)  # right edge, mid height: clear of the back / close / delete buttons and the tabs
+var _cheat_pressing := false
+var _cheat_dragged := false
+var _cheat_grab := Vector2.ZERO
+
+## The CHEAT button can be dragged anywhere (it kept covering the close / delete buttons of the game's screens);
+## the spot is remembered.
+func _load_cheat_position() -> Vector2:
+	var file := ConfigFile.new()
+	if file.load(CHEAT_POSITION_FILE) == OK:
+		return Vector2(float(file.get_value("button", "x", CHEAT_DEFAULT_POSITION.x)), float(file.get_value("button", "y", CHEAT_DEFAULT_POSITION.y)))
+	return CHEAT_DEFAULT_POSITION
+
+func _on_cheat_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		_cheat_pressing = event.pressed
+		if event.pressed:
+			_cheat_dragged = false
+			_cheat_grab = _cheat_button.get_local_mouse_position()
+		elif _cheat_dragged:
+			var file := ConfigFile.new()
+			file.set_value("button", "x", _cheat_button.position.x)
+			file.set_value("button", "y", _cheat_button.position.y)
+			file.save(CHEAT_POSITION_FILE)
+	elif event is InputEventMouseMotion and _cheat_pressing:
+		var target := _root.get_local_mouse_position() - _cheat_grab
+		if not _cheat_dragged and target.distance_to(_cheat_button.position) < 6.0:
+			return
+		_cheat_dragged = true
+		var limit := _root.size - _cheat_button.size
+		_cheat_button.position = Vector2(clampf(target.x, 0.0, limit.x), clampf(target.y, 0.0, limit.y))
+
+func _on_cheat_pressed() -> void:
+	if _cheat_dragged:  # releasing after a drag is not a tap
+		_cheat_dragged = false
+		return
+	_toggle()
+
 func _build_ui() -> void:
 	_root = Control.new()
 	_root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -156,10 +224,12 @@ func _build_ui() -> void:
 	var button := Button.new()
 	_cheat_button = button
 	button.text = "CHEAT"
-	button.position = Vector2(500, 125)
-	button.size = Vector2(124, 50)
-	button.add_theme_font_size_override("font_size", 23)
-	button.pressed.connect(_toggle)
+	button.size = Vector2(92, 40)
+	button.position = _load_cheat_position()
+	button.add_theme_font_size_override("font_size", 18)
+	button.pressed.connect(_on_cheat_pressed)
+	button.gui_input.connect(_on_cheat_input)
+	button.tooltip_text = "Kéo để đổi chỗ"
 	_root.add_child(button)
 	_panel = PanelContainer.new()
 	_panel.position = Vector2(42, 190)
@@ -190,39 +260,68 @@ func _build_ui() -> void:
 	title.add_theme_color_override("font_color", Color("ffda71"))
 	title.add_theme_font_size_override("font_size", 28)
 	col.add_child(title)
-	_add_button(col, "CHUẨN BỊ TEST ĐẦY ĐỦ", _send.bind("kit", 0))
-	_add_button(col, "+5.000 VỎ SÒ & 50 MỖI ITEM", _send.bind("supplies", 0))
-	_add_button(col, "+1 TRIỆU VÀNG", _send.bind("gold", 0))
-	_add_button(col, "+10.000 KIM CƯƠNG", _send.bind("ticket", 0))
+	# only what the skin feature needs: pearls, gold (to exchange for pearls), and the boss that drops pearls
 	_add_button(col, "+1.000 NGỌC TRAI ĐEN", _send.bind("pearls", 0))
-	_add_button(col, "CẤP ĐỦ SÚNG GỐC ĐỂ TEST", _send.bind("bases", 0))
+	_add_button(col, "+1 TRIỆU VÀNG", _send.bind("gold", 0))
 	_add_button(col, "GỌI BOSS TRONG BÀN", _send.bind("boss", 0))
 	_add_button(col, "HẠ BOSS THỬ ĐỂ KIỂM TRA THƯỞNG", _send.bind("defeat_boss", 0))
-	var shop := Label.new()
-	shop.text = "MUA SÚNG / SKIN GỐC • 10.000 VÀNG"
-	shop.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	shop.add_theme_font_size_override("font_size", 20)
-	col.add_child(shop)
-	for item in [[20997,"Rồng Toothless"],[31017,"Ca Sĩ Nhí"],[30050,"Thần Kiếm"],[30093,"Vịt Vàng"],[20992,"Kẻ Lật Kèo"]]:
-		_add_button(col, str(item[1]), _send.bind("buy", int(item[0])))
-	_add_button(col, "VÀO BÀN CHƠI", _join_room)
-	_add_button(col, "ĐÓNG", _panel.hide)
+	_add_sound_picker(col)
+	_style_cheat_button(_add_button(col, "VÀO BÀN CHƠI", _join_room), Color("#2f8f3a"), Color("#8dec7a"))
+	_style_cheat_button(_add_button(col, "ĐÓNG", _panel.hide), Color("#a83232"), Color("#ff9a8a"))
 	_message = Label.new()
 	_message.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_message.custom_minimum_size = Vector2(500, 38)
 	_message.add_theme_font_size_override("font_size", 17)
-	_message.text = "Chuẩn bị test → Vào bàn → Gọi boss. Mua item ở dấu + trong bàn. Tài nguyên thử, không liên quan game thật."
+	_message.text = "Thêm ngọc trai hoặc vàng, vào bàn rồi gọi boss để nhận ngọc. Tài nguyên thử, không liên quan game thật."
 	col.add_child(_message)
 	col.move_child(_message,1)
 	_panel.hide()
 
-func _add_button(parent: Node, text: String, callback: Callable) -> void:
+func _add_button(parent: Node, text: String, callback: Callable) -> Button:
 	var button := Button.new()
 	button.text = text
 	button.custom_minimum_size = Vector2(500, 43)
 	button.add_theme_font_size_override("font_size", 20)
-	button.pressed.connect(callback)
+	if callback.is_valid():
+		button.pressed.connect(callback)
 	parent.add_child(button)
+	return button
+
+## "ÂM THANH GHÉP": tap an option to hear it and make it the sound used when forging (success / miss).
+func _add_sound_picker(col: Node) -> void:
+	var Sounds := preload("res://scenes/event/skin_puzzle_demo/forge_sounds.gd")
+	for group in [["ÂM THANH GHÉP THÀNH CÔNG", Sounds.SUCCESS, true], ["ÂM THANH GHÉP HỤT", Sounds.FAIL, false]]:
+		var title := Label.new()
+		title.text = group[0]
+		title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		title.add_theme_font_size_override("font_size", 20)
+		col.add_child(title)
+		var buttons: Array[Button] = []
+		var options: Array = group[1]
+		var is_success: bool = group[2]
+		var current: int = Sounds.success_index() if is_success else Sounds.fail_index()
+		for index in options.size():
+			var button := _add_button(col, options[index][0], Callable())
+			button.pressed.connect(func():
+				if is_success:
+					Sounds.choose_success(index)
+					Sounds.play_success(5)
+				else:
+					Sounds.choose_fail(index)
+					Sounds.play_fail()
+				for other in buttons.size():
+					_style_cheat_button(buttons[other], Color("#caa13a") if other == index else Color("#27406f"), Color("#ffe9a0") if other == index else Color("#6f95c9")))
+			buttons.append(button)
+			_style_cheat_button(button, Color("#caa13a") if index == current else Color("#27406f"), Color("#ffe9a0") if index == current else Color("#6f95c9"))
+
+func _style_cheat_button(button: Button, fill: Color, border: Color) -> void:
+	for state in ["normal", "hover", "pressed", "focus"]:
+		var style := StyleBoxFlat.new()
+		style.bg_color = fill.lightened(0.15) if state == "hover" else fill
+		style.border_color = border
+		style.set_border_width_all(2)
+		style.set_corner_radius_all(8)
+		button.add_theme_stylebox_override(state, style)
 
 func _toggle() -> void:
 	_panel.visible = not _panel.visible

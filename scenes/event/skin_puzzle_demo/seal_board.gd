@@ -17,6 +17,8 @@ var _halos: Array[TextureRect] = []
 var _pearls: Array[TextureRect] = []
 var _open: Array[bool] = []
 var _selected := -1
+var _intro_running := false
+signal intro_finished
 var _phase := 0.0
 var _pulse := 0.0
 var _hero: TextureRect
@@ -25,12 +27,19 @@ var _orbit: Container
 
 class OrbitSlots extends Container:
 	var point_for_slot: Callable
+	var offsets: Array[Vector2] = []  # per gem shift, used by the opening animation (shift_slot)
+	func shift_slot(index: int, value: Vector2) -> void:
+		while offsets.size() <= index:
+			offsets.append(Vector2.ZERO)
+		offsets[index] = value
+		queue_sort()
 	func _notification(what: int) -> void:
 		if what != NOTIFICATION_SORT_CHILDREN or not point_for_slot.is_valid():
 			return
 		for i in get_child_count():
 			var child := get_child(i) as Control
-			fit_child_in_rect(child, Rect2(point_for_slot.call(i) - NODE_SIZE * .5, NODE_SIZE))
+			var shift: Vector2 = offsets[i] if i < offsets.size() else Vector2.ZERO
+			fit_child_in_rect(child, Rect2(point_for_slot.call(i) - NODE_SIZE * .5 + shift, NODE_SIZE))
 
 class StatusBadge extends Control:
 	var opened := false:
@@ -123,12 +132,22 @@ func set_state(art: Texture2D, states: Array[bool], selection: int, busy: bool, 
 	for slot in 9:
 		var unlocked := states[slot]
 		opened += int(unlocked)
-		buttons[slot].disabled = busy or prestige or unlocked
+		buttons[slot].disabled = busy or prestige or unlocked or _intro_running
 		_badges[slot].opened = unlocked
-		_halos[slot].visible = unlocked or slot == selection
-		_halos[slot].self_modulate = Color(COLORS[slot / 3], .40) if unlocked else Color("#ffdc63")
-		_pearls[slot].visible = slot == selection and not unlocked
-		jewels[slot].modulate = Color.WHITE if unlocked or slot == selection else Color(.80,.83,.93)
+		var chosen := slot == selection and not unlocked
+		_halos[slot].visible = unlocked or chosen
+		_halos[slot].self_modulate = Color(COLORS[slot / 3], .40) if unlocked else Color("#ffe27a")
+		_halos[slot].pivot_offset = _halos[slot].size * .5
+		_halos[slot].scale = Vector2.ONE * 1.25 if chosen else Vector2.ONE
+		_pearls[slot].visible = chosen
+		# The chosen gem is larger and bright; the other locked gems dim so it stands out.
+		jewels[slot].pivot_offset = NODE_SIZE * .5
+		jewels[slot].scale = Vector2.ONE * 1.08 if chosen else Vector2.ONE
+		if unlocked or chosen:
+			jewels[slot].modulate = Color.WHITE
+		else:
+			jewels[slot].modulate = Color(.62,.66,.78) if selection >= 0 else Color(.80,.83,.93)
+		buttons[slot].z_index = 2 if chosen else 0
 	_hero_material.set_shader_parameter("sealed", 1.0 - float(opened) / 9.0)
 	_hero.modulate.a = .80 + .20 * float(opened) / 9.0
 	queue_redraw()
@@ -137,7 +156,8 @@ func _process(delta: float) -> void:
 	_phase += delta
 	for slot in 9:
 		if _halos[slot].visible:
-			_halos[slot].modulate.a = .68 + .22 * sin(_phase*3 + slot)
+			var chosen := slot == _selected and not _open[slot]
+			_halos[slot].modulate.a = (.85 + .15 * sin(_phase*5)) if chosen else (.68 + .22 * sin(_phase*3 + slot))
 	queue_redraw()
 
 func _draw() -> void:
@@ -164,6 +184,14 @@ func _draw() -> void:
 		var spark := _beam_point(slot, fmod(_phase*.45 + slot*.13,1.0))
 		draw_circle(spark, 4, Color(color,.28))
 		draw_circle(spark, 1.7, Color.WHITE)
+	if _selected >= 0 and _selected < _open.size() and not _open[_selected]:
+		var center := node_center(_selected) + Vector2(0, 2)
+		var pulse := .5 + .5 * sin(_phase * 4.0)
+		draw_arc(center, 55.0 + pulse * 3.0, 0, TAU, 48, Color(1, .9, .45, .25 + .30 * pulse), 9, true)
+		draw_arc(center, 53.0, 0, TAU, 48, Color("#ffd24a"), 3.5, true)
+		for i in 4:
+			var start := _phase * 1.6 + i * TAU / 4.0
+			draw_arc(center, 61.0, start, start + .75, 12, Color.WHITE, 3, true)
 	for i in 3:
 		draw_arc(Vector2(295,447), 55+i*22, 0,TAU,64,Color(.3,.8,1,.15+_pulse*.25),1.3,true)
 	if _pulse > .01:
@@ -175,6 +203,44 @@ func _beam_point(slot: int, t: float) -> Vector2:
 	var side := -1.0 if start.x < 295 else 1.0
 	return start.bezier_interpolate(start.lerp(finish,.45)+Vector2(side*48,18), finish+Vector2(side*35,-15),finish,t)
 
+## Opening animation: the character appears first, then the nine gems fly in one after another from outside the screen,
+## each along its own direction (all around, 360 degrees), and settle on their places on the ring.
+func play_intro() -> void:
+	_intro_running = true
+	for button in buttons:
+		button.disabled = true
+	var orbit := _orbit as OrbitSlots
+	_hero.pivot_offset = _hero.size * .5
+	_hero.scale = Vector2.ONE * .82
+	_hero.self_modulate.a = 0.0
+	var hero := create_tween().set_parallel(true)
+	hero.tween_property(_hero, "self_modulate:a", 1.0, .45)
+	hero.tween_property(_hero, "scale", Vector2.ONE, .55).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	var order: Array[int] = []
+	for slot in 9:
+		order.append(slot)
+	order.shuffle()  # they do not arrive in numbered order
+	var last := 0.0
+	for turn in order.size():
+		var slot: int = order[turn]
+		var away := (node_center(slot) - CENTER).normalized()
+		var delay := .5 + turn * .08
+		var button := buttons[slot]
+		button.modulate.a = 0.0
+		orbit.shift_slot(slot, away * 800.0)
+		var fly := create_tween()
+		fly.tween_interval(delay)
+		fly.tween_callback(func(): button.modulate.a = 1.0)
+		fly.tween_method(func(t: float): orbit.shift_slot(slot, away * 800.0 * (1.0 - t)), 0.0, 1.0, .5).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		fly.tween_callback(func(): orbit.shift_slot(slot, Vector2.ZERO))
+		last = maxf(last, delay + .5)
+	var done := create_tween()
+	done.tween_interval(last + .05)
+	done.tween_callback(func():
+		_intro_running = false
+		intro_finished.emit())
+
+
 func play_unlock(slot: int, finished: Callable) -> void:
 	var gem := jewels[slot]
 	gem.pivot_offset = NODE_SIZE*.5
@@ -183,13 +249,36 @@ func play_unlock(slot: int, finished: Callable) -> void:
 	tween.tween_property(gem,"scale",Vector2.ONE,.23).set_trans(Tween.TRANS_BACK)
 	tween.tween_callback(finished)
 
+## The ninth piece: all nine gems rush back into the character (the opening animation, reversed), the character
+## flares bright, the ring pulses, then `finished` runs (the reward). The gems are put back in their places at the end.
 func play_complete(finished: Callable) -> void:
-	var tween := create_tween()
-	tween.tween_property(self,"_pulse",1.0,.24)
-	tween.parallel().tween_property(_hero,"scale",Vector2.ONE*1.10,.24).set_trans(Tween.TRANS_BACK)
-	tween.tween_property(self,"_pulse",0.0,.45)
-	tween.parallel().tween_property(_hero,"scale",Vector2.ONE,.40).set_trans(Tween.TRANS_BACK)
-	tween.tween_callback(finished)
+	var orbit := _orbit as OrbitSlots
+	_intro_running = true
+	for button in buttons:
+		button.disabled = true
+	var gather := create_tween().set_parallel(true)
+	for slot in 9:
+		var toward := (CENTER - node_center(slot)) * 0.92
+		gather.tween_method(func(t: float): orbit.shift_slot(slot, toward * t), 0.0, 1.0, .55).set_delay(slot * .025).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
+		gather.tween_property(jewels[slot], "scale", Vector2.ONE * .25, .55).set_delay(slot * .025).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		gather.tween_property(buttons[slot], "modulate:a", 0.0, .2).set_delay(.4 + slot * .025)
+	_hero.pivot_offset = _hero.size * .5
+	var flare := create_tween()
+	flare.tween_interval(.5)
+	flare.tween_property(self, "_pulse", 1.0, .2)
+	flare.parallel().tween_property(_hero, "self_modulate", Color(2.4, 2.2, 1.8), .2)
+	flare.parallel().tween_property(_hero, "scale", Vector2.ONE * 1.16, .24).set_trans(Tween.TRANS_BACK)
+	flare.tween_property(self, "_pulse", 0.0, .45)
+	flare.parallel().tween_property(_hero, "self_modulate", Color.WHITE, .45)
+	flare.parallel().tween_property(_hero, "scale", Vector2.ONE, .40).set_trans(Tween.TRANS_BACK)
+	flare.tween_callback(func():
+		for slot in 9:  # the gems go back to their places, ready for the next board
+			orbit.shift_slot(slot, Vector2.ZERO)
+			jewels[slot].scale = Vector2.ONE
+			buttons[slot].modulate.a = 1.0
+		_intro_running = false
+		finished.call())
+
 
 func play_miss(slot: int, finished: Callable) -> void:
 	var gem := jewels[slot]

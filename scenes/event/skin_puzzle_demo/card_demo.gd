@@ -4,6 +4,8 @@ const Progress := preload("res://scenes/event/skin_puzzle_demo/progress.gd")
 const TouchGuide := preload("res://scenes/event/skin_puzzle_demo/touch_guide.gd")
 const SealBoard := preload("res://scenes/event/skin_puzzle_demo/seal_board.gd")
 const VariantArt := preload("res://scenes/event/skin_puzzle_demo/variant_art.gd")
+const ForgeSounds := preload("res://scenes/event/skin_puzzle_demo/forge_sounds.gd")
+const SkinPreview := preload("res://scenes/event/skin_puzzle_demo/skin_preview.gd")
 const PEARL_ICON := preload("res://scenes/event/skin_puzzle_demo/black_pearl.png")
 const FORGE_GOLD_LIGHT := preload("res://scenes/event/skin_puzzle_demo/forge_gold_light.gdshader")
 const FORGE_GOLD_FLASH := preload("res://scenes/event/skin_puzzle_demo/card_ui/forge_gold_flash.jpg")
@@ -30,6 +32,7 @@ const ENTRY_BACKGROUND := preload("res://scenes/event/skin_puzzle_demo/card_ui/p
 const ENTRY_BUTTON := preload("res://scenes/event/skin_puzzle_demo/card_ui/pearl_entry_button.png")
 const ELEMENT_PALETTE := preload("res://scenes/event/skin_puzzle_demo/element_palette.gdshader")
 const CATALOG_BANNER := preload("res://scenes/event/skin_puzzle_demo/card_ui/catalog_banner.png")
+const GUIDE_STEP_BADGE := preload("res://scenes/event/skin_puzzle_demo/card_ui/catalog_arrow_gold.png")
 const CATALOG_BANNER_SHADER := preload("res://scenes/event/skin_puzzle_demo/catalog_banner.gdshader")
 const CATALOG_ACCENTS := {
 	"carrot": Color("#58acff"),
@@ -39,6 +42,11 @@ const CATALOG_ACCENTS := {
 	"dragon": Color("#45bff2"),
 }
 const SKIN_BANNER_HEIGHT := 174
+## Collection list layout: true = compact rows (all five collections fit on one screen, the one in use is lit);
+## false = the tall banners of the first version.
+const CATALOG_COMPACT := false
+const COMPACT_ROW_HEIGHT := 112
+const IN_USE_TINT := Color("#c98a14")
 const VARIANT_BANNER_HEIGHT := 216
 const SKIN_PORTRAIT_HOVER_SCALE := 1.035
 const BANNER_SPACING := 13
@@ -52,11 +60,19 @@ const VARIANT_SLOT_COLORS := [
 ]
 const SLOT_GLASS := preload("res://scenes/event/skin_puzzle_demo/skin_slot_glass.gdshader")
 const GUN_SKIN_TIERS := [
-	["THƯỜNG", 0, Color("#98eb78"), preload("res://scenes/event/skin_puzzle_demo/rarity_gems/common.png")],
-	["HIẾM", 300, Color("#81d9ff"), preload("res://scenes/event/skin_puzzle_demo/rarity_gems/rare.png")],
-	["SIÊU HIẾM", 450, Color("#ff909b"), preload("res://scenes/event/skin_puzzle_demo/rarity_gems/super_rare.png")],
-	["HUYỀN THOẠI", 555, Color("#ffda7f"), preload("res://scenes/event/skin_puzzle_demo/rarity_gems/legendary.png")],
-	["HÀNG HIỆU", 850, Color("#e1b1ff"), preload("res://scenes/event/skin_puzzle_demo/rarity_gems/prestige_gold_wings.png")],
+	["THƯỜNG", 0, Color("#98eb78"), preload("res://scenes/event/skin_puzzle_demo/rarity_gems/tier_common.png")],
+	["HIẾM", 300, Color("#81d9ff"), preload("res://scenes/event/skin_puzzle_demo/rarity_gems/tier_rare.png")],
+	["SIÊU HIẾM", 450, Color("#ff909b"), preload("res://scenes/event/skin_puzzle_demo/rarity_gems/tier_super_rare.png")],
+	["HUYỀN THOẠI", 555, Color("#ffda7f"), preload("res://scenes/event/skin_puzzle_demo/rarity_gems/tier_legendary.png")],
+	["HÀNG HIỆU", 850, Color("#e1b1ff"), preload("res://scenes/event/skin_puzzle_demo/rarity_gems/tier_prestige_wings.png")],
+]
+## Gold-framed gem badges of the five tiers, used on the rarity tabs of the skin collection (no caption under them).
+const TIER_BADGES := [
+	preload("res://scenes/event/skin_puzzle_demo/rarity_gems/tier_common.png"),
+	preload("res://scenes/event/skin_puzzle_demo/rarity_gems/tier_rare.png"),
+	preload("res://scenes/event/skin_puzzle_demo/rarity_gems/tier_super_rare.png"),
+	preload("res://scenes/event/skin_puzzle_demo/rarity_gems/tier_legendary.png"),
+	preload("res://scenes/event/skin_puzzle_demo/rarity_gems/tier_prestige_wings.png"),
 ]
 const DEMO_GUN_SKIN_IDS := Progress.GUN_COLLECTION_ITEMS
 const GUN_SKIN_SETS := VariantArt.GUN_SKIN_SETS
@@ -216,6 +232,7 @@ var _seal_progress: ProgressBar
 var _seal_complete_glow: ColorRect
 var _seal_rank: Label
 var _seal_notice := ""
+var _pity_row: Control
 var suppress_entry_notice := false
 var _stage: Control
 var _backs: Array[TextureRect] = []
@@ -254,11 +271,18 @@ func _ready() -> void:
 	_root.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	add_child(_root)
 	_root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_stage = Control.new()
+	_stage = Panel.new() if popup_mode else Control.new()
 	_stage.size = DESIGN_SIZE
+	if popup_mode:
+		_round_popup_stage()
 	_root.add_child(_stage)
 	_root.resized.connect(_fit_stage)
+	if popup_mode:
+		# in the fishing room this is a popup over the live game: the dim only blocks stray taps, the room keeps running
+		_root.color = Color(0.0, 0.02, 0.05, 0.72)
 	_fit_stage()
+	if popup_mode:
+		_add_popup_close()
 	if intro_only:
 		_root.color = GUIDE_BACKDROP
 		_build_intro(_stage, queue_free)
@@ -280,7 +304,9 @@ func _ready() -> void:
 			_show_wardrobe()
 		elif not _catalog_intro_shown:
 			_catalog_intro_shown = true
-			if not PrototypeQA.enabled():
+			# the how-to guide opens by itself the first time this player ever opens the feature
+			if not _guide_seen():
+				_mark_guide_seen()
 				_show_guide(_stage)
 		TouchGuide.attach(self)
 		return
@@ -303,6 +329,8 @@ func _ready() -> void:
 	_refresh()
 	if not suppress_entry_notice:
 		_show_entry_if_needed()
+	if not is_instance_valid(_entry):
+		_play_board_intro()
 	TouchGuide.attach(self)
 	if PrototypeQA.enabled():
 		PrototypeQA.refresh_test_controls.call_deferred()
@@ -350,10 +378,69 @@ func _input(event: InputEvent) -> void:
 		queue_free()
 
 
+## Popup inside the fishing room (set by lobby_icon when a room is open): a smaller window over the room, with a close
+## button. In the lobby it stays full screen.
+var popup_mode := false
+const POPUP_SCALE := 0.88
+
+
+## Closes the popup and every board opened from it; the room underneath is not touched.
+func _close_popup() -> void:
+	var top: Node = self
+	while top.get_parent() is CanvasLayer and top.get_parent().get("popup_mode") == true:
+		top = top.get_parent()
+	top.queue_free()
+
+
+const POPUP_CORNER := 46
+
+## The popup window: the stage becomes a rounded panel that clips everything inside it to its four rounded corners,
+## with a bright border so it stands apart from the fishing room behind it.
+func _round_popup_stage() -> void:
+	var window := StyleBoxFlat.new()
+	window.bg_color = Color("#2a1259")
+	window.set_corner_radius_all(POPUP_CORNER)
+	_stage.add_theme_stylebox_override("panel", window)
+	_stage.clip_children = CanvasItem.CLIP_CHILDREN_AND_DRAW
+	var frame := Panel.new()
+	frame.name = "PopupBorder"
+	frame.size = DESIGN_SIZE
+	frame.z_index = 99
+	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var border := StyleBoxFlat.new()
+	border.bg_color = Color.TRANSPARENT
+	border.border_color = Color("#d9a8ff")
+	border.set_border_width_all(7)
+	border.set_corner_radius_all(POPUP_CORNER)
+	frame.add_theme_stylebox_override("panel", border)
+	_stage.add_child(frame)
+
+
+## The close button sits on the popup's top right corner, outside the clipped stage.
+func _add_popup_close() -> void:
+	_popup_close = _textured_button(_root, Rect2(Vector2.ZERO, Vector2(60, 60)), "", SHOP_CLOSE, _close_popup, 22)
+	_popup_close.name = "PopupCloseButton"
+	_popup_close.z_index = 100
+	_popup_close.tooltip_text = "Đóng"
+	_place_popup_close()
+
+
+var _popup_close: Button
+
+
+func _place_popup_close() -> void:
+	if is_instance_valid(_popup_close):
+		var corner := _stage.position + Vector2(DESIGN_SIZE.x, 0.0) * _stage.scale.x
+		_popup_close.position = corner - _popup_close.size * 0.62
+
+
 func _fit_stage() -> void:
 	var zoom := minf(_root.size.x / DESIGN_SIZE.x, _root.size.y / DESIGN_SIZE.y)
+	if popup_mode:
+		zoom *= POPUP_SCALE
 	_stage.scale = Vector2.ONE * zoom
 	_stage.position = (_root.size - DESIGN_SIZE * zoom) * 0.5
+	_place_popup_close()
 	_fit_entry_backdrop()
 	_fit_guide_backdrop()
 	_fit_reward_darkness()
@@ -392,9 +479,11 @@ func _has_base() -> bool:
 
 
 func _build_catalog() -> void:
-	_root.color = Color("#08172d")
-	_add_catalog_backdrop(_stage, Color("#0c294fb5"))
-	_event_back_button(_stage, Vector2(49, 56), queue_free)
+	if not popup_mode:  # a popup keeps its see-through dim over the room
+		_root.color = Color("#08172d")
+	_add_catalog_backdrop(_stage, Color("#2a1259f2") if popup_mode else Color("#0c294fb5"))  # popup: deep purple, unlike the teal fishing room
+	if not popup_mode:  # the popup's first page (this list) has nothing behind it: it only has its X
+		_event_back_button(_stage, Vector2(49, 56), queue_free)
 	_add_guide_button(Rect2(553, 27, 58, 58))
 	var catalog_title := _label(_stage, Rect2(77, 27, 486, 59), "TRANG PHỤC ĐA SẮC", 42)
 	catalog_title.add_theme_color_override("font_color", Color("#fff3dc"))
@@ -408,9 +497,19 @@ func _build_catalog() -> void:
 	var dragon_options := []
 	for index in DRAGONS.size():
 		dragon_options.append(["Rồng " + NAMES[index], DRAGONS[index]])
+	# the collection whose skin the player is wearing goes to the top (the others keep their order)
+	var in_use: Array = []
+	var others: Array = []
 	for skin: Array in GUN_SKIN_SETS + [["Rồng", "dragon", dragon_options]]:
-		_add_catalog_banner(rows, skin)
+		(in_use if _collection_in_use(skin[1]) else others).append(skin)
+	for skin: Array in in_use + others:
+		if CATALOG_COMPACT:
+			_add_catalog_compact(rows, skin, in_use.has(skin))
+		else:
+			_add_catalog_banner(rows, skin)
 	_add_base_gun_skin_rows(rows)
+	_widen_list(rows)
+	_stagger_in(rows)
 
 	var footer := ColorRect.new()
 	footer.color = Color("#081a32")
@@ -418,7 +517,15 @@ func _build_catalog() -> void:
 	footer.size = Vector2(DESIGN_SIZE.x, DESIGN_SIZE.y - footer.position.y)
 	footer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_stage.add_child(footer)
-	_textured_button(_stage, Rect2(132, 1068, 376, 56), "Bộ sưu tập sự kiện", SHOP_BUY, _show_wardrobe, 24)
+	var wardrobe_button := _textured_button(_stage, Rect2(132, 1068, 376, 56), "Bộ sưu tập sự kiện", SHOP_BLUE_BUTTON, _show_wardrobe, 24)
+	# blue-violet: the blue button art tinted toward purple, with white text and a deep violet outline
+	var tints := {"normal": Color("#b49cff"), "hover": Color("#c9b8ff"), "pressed": Color("#8e78e0"), "disabled": Color("#8d86b0")}
+	for state in tints:
+		var violet := wardrobe_button.get_theme_stylebox(state).duplicate() as StyleBoxTexture
+		violet.modulate_color = tints[state]
+		wardrobe_button.add_theme_stylebox_override(state, violet)
+	wardrobe_button.add_theme_color_override("font_outline_color", Color("#2a1470"))
+	wardrobe_button.add_theme_constant_override("outline_size", 5)
 	_build_wardrobe()
 
 
@@ -450,41 +557,318 @@ func _banner_surface(row: Panel, tint: Color, rim := Color.TRANSPARENT, sparkle 
 	return surface
 
 
-func _add_catalog_banner(rows: VBoxContainer, skin: Array) -> void:
+## One compact row of the collection list: small portrait, name, counts, ownership. The collection the player wears gets
+## another colour (gold), a pulsing bright stroke and a tag, so it stands out at the top.
+func _add_catalog_compact(rows: VBoxContainer, skin: Array, in_use: bool) -> void:
 	var key: String = skin[1]
-	var is_dragon := key == "dragon"
-	var tint: Color = CATALOG_ACCENTS[key]
+	var tint: Color = IN_USE_TINT if in_use else CATALOG_ACCENTS[key]
 	var row := Panel.new()
 	row.set_meta("touch_guide", "collection")
 	row.set_meta("guide_collection", key)
-	row.custom_minimum_size.y = SKIN_BANNER_HEIGHT
+	row.custom_minimum_size.y = COMPACT_ROW_HEIGHT
 	rows.add_child(row)
+	var background := _banner_surface(row, tint, tint.lightened(0.32), 0.7 if in_use else 0.0)
 
-	var background := _banner_surface(row, tint, tint.lightened(0.32))
+	var art := BASE_DRAGON if key == "dragon" else _gun_skin_art(key + "-base")
+	var crop := Control.new()
+	crop.position = Vector2(12, 6)
+	crop.size = Vector2(116, COMPACT_ROW_HEIGHT - 14)
+	crop.clip_contents = true
+	crop.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(crop)
+	var art_size := art.get_size() if art else Vector2.ONE
+	var fit := minf(crop.size.x / (art_size.x * SKIN_PORTRAIT_HOVER_SCALE), crop.size.y / (art_size.y * SKIN_PORTRAIT_HOVER_SCALE))
+	var portrait_size := art_size * fit
+	var portrait := _image(crop, art, Rect2((crop.size - portrait_size) * 0.5, portrait_size), true)
 
-	var art := BASE_DRAGON if is_dragon else _gun_skin_art(key + "-base")
-	var portrait := _add_banner_portrait(row, art, 307.0)
-	var title := _label(row, Rect2(23, 8, 321, 46), skin[0], 34)
+	var title := _label(row, Rect2(140, 10, 300, 38), skin[0], 30)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	title.add_theme_color_override("font_color", Color("#fff8ed"))
 	title.add_theme_color_override("font_outline_color", Color("#080920"))
-	title.add_theme_constant_override("outline_size", 6)
-
-	var summary := _label(row, Rect2(24, 52, 310, 25), "%d đa sắc  ·  1 hàng hiệu" % (skin[2].size() - 1), 21)
+	title.add_theme_constant_override("outline_size", 5)
+	var summary := _label(row, Rect2(141, 49, 300, 24), "%d đa sắc  ·  1 hàng hiệu" % (skin[2].size() - 1), 19)
 	summary.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-	summary.add_theme_color_override("font_color", tint.lightened(0.48))
-
-	var status := _label(row, Rect2(24, 79, 285, 24), "", 18)
+	summary.add_theme_color_override("font_color", Color("#fff1c2") if in_use else tint.lightened(0.48))
+	var status := _label(row, Rect2(141, 76, 300, 22), "", 17)
 	status.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	var item_id := int(DEMO_GUN_SKIN_IDS.get(key, 0))
 	if item_id > 0:
 		_gun_skin_ownership_rows[item_id] = [status, ""]
 	else:
 		_dragon_base_status = status
+	var chevron := _label(row, Rect2(538, 24, 40, 60), "›", 48)
+	chevron.add_theme_color_override("font_color", Color("#ffdf58"))
 
-	var cta_label := _label(row, Rect2(24, 107, 200, 42), "XEM SKIN ›", 21)
-	cta_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-	cta_label.add_theme_color_override("font_color", Color("#ffdf58"))
+	if in_use:
+		var tag := Panel.new()
+		tag.position = Vector2(436, 12)
+		tag.size = Vector2(118, 30)
+		tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		tag.add_theme_stylebox_override("panel", _panel_style(Color("#ffd24a"), Color("#fff0c2"), 15))
+		row.add_child(tag)
+		var tag_text := _label(tag, Rect2(Vector2.ZERO, tag.size), "ĐANG DÙNG", 18)
+		tag_text.add_theme_color_override("font_color", Color("#57310a"))
+		tag_text.add_theme_constant_override("outline_size", 0)
+		var stroke := Panel.new()
+		stroke.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var stroke_style := _panel_style(Color.TRANSPARENT, Color("#ffe27a"), 20)
+		stroke_style.set_border_width_all(4)
+		stroke.add_theme_stylebox_override("panel", stroke_style)
+		row.add_child(stroke)
+		stroke.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		var halo := Panel.new()  # a soft second ring outside the bright one (no shadow: it would tint the row inside)
+		halo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var halo_style := _panel_style(Color.TRANSPARENT, Color("#ffc44b66"), 24)
+		halo_style.set_border_width_all(7)
+		halo_style.set_expand_margin_all(5)
+		halo.add_theme_stylebox_override("panel", halo_style)
+		stroke.add_child(halo)
+		halo.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		var pulse := stroke.create_tween().set_loops()
+		pulse.tween_property(stroke, "modulate:a", 0.45, 0.9).set_trans(Tween.TRANS_SINE)
+		pulse.tween_property(stroke, "modulate:a", 1.0, 0.9).set_trans(Tween.TRANS_SINE)
+	var open_details := _show_gun_skin_preview.bind(skin)
+	_add_skin_slot_button(row, background, portrait, tint.lightened(0.25), open_details, "Xem bộ skin " + skin[0])
+
+
+## A pulsing green glow stroke around the banner of the collection the player owns and wears. Two thin rings, no
+## shadow (a shadow would tint the banner inside).
+## Red notification dot: bright red with a thick white ring and a soft glow, so it reads at a glance.
+func _dot_style() -> StyleBoxFlat:
+	var style := _panel_style(Color("#ff2a1f"), Color.WHITE, 17)
+	style.set_border_width_all(4)
+	style.shadow_color = Color("#ff2a1f99")
+	style.shadow_size = 6
+	return style
+
+
+## Lets the lists show things that hang off the banners' corners: the scroll area is widened by `pad` all around (it
+## clips what is outside it) and the rows keep their old width, centred.
+## Cards of a list slide in one after another, to a beat: each comes from the right, all in the same direction, while fading in,
+## with a small overshoot, 0.07 s after the one before. Only the first few are animated (the rest are below the fold).
+## Run after the container has laid its children out, so each card's resting position is known.
+func _stagger_in(container: Container, max_cards := 7) -> void:
+	await get_tree().process_frame
+	if not is_instance_valid(container):
+		return
+	var cards: Array[Control] = []
+	for child in container.get_children():
+		if child is Control and child.visible and child.size.y > 20.0:
+			cards.append(child)
+	for index in mini(cards.size(), max_cards):
+		var card := cards[index]
+		var rest := card.position
+		card.position = rest + Vector2(90.0, 0.0)  # every card comes from the right, together, to the same beat
+		card.modulate.a = 0.0
+		var beat := create_tween().bind_node(card).set_parallel(true)
+		beat.tween_property(card, "position", rest, 0.46).set_delay(0.06 + index * 0.075).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		beat.tween_property(card, "modulate:a", 1.0, 0.28).set_delay(0.06 + index * 0.075)
+	for card in cards.slice(7):
+		card.modulate.a = 1.0
+
+
+func _widen_list(rows: VBoxContainer, row_width := 588.0, pad := 16.0) -> void:
+	var scroll := rows.get_parent() as ScrollContainer
+	if scroll == null:
+		return
+	scroll.position -= Vector2(pad, pad)
+	scroll.size += Vector2(pad * 2.0, pad)
+	for child in rows.get_children():
+		if child is Control:
+			(child as Control).size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+			(child as Control).custom_minimum_size.x = row_width
+	var spacer := Control.new()
+	spacer.custom_minimum_size.y = 0.0
+	rows.add_child(spacer)
+	rows.move_child(spacer, 0)
+
+
+func _add_in_use_stroke(row: Panel, thickness := 4, halo_width := 8) -> Panel:
+	var stroke := Panel.new()
+	stroke.name = "InUseStroke"
+	stroke.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var stroke_style := _panel_style(Color.TRANSPARENT, Color("#ffe27a"), 22)
+	stroke_style.set_border_width_all(thickness)
+	stroke.add_theme_stylebox_override("panel", stroke_style)
+	row.add_child(stroke)
+	stroke.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var halo := Panel.new()
+	halo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var halo_style := _panel_style(Color.TRANSPARENT, Color("#ffc44b66"), 27)
+	halo_style.set_border_width_all(halo_width)
+	halo_style.set_expand_margin_all(6)
+	halo.add_theme_stylebox_override("panel", halo_style)
+	stroke.add_child(halo)
+	halo.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var pulse := stroke.create_tween().set_loops()
+	pulse.tween_property(stroke, "modulate:a", 0.5, 0.9).set_trans(Tween.TRANS_SINE)
+	pulse.tween_property(stroke, "modulate:a", 1.0, 0.9).set_trans(Tween.TRANS_SINE)
+	return stroke
+
+
+## Life for the banner in use: a band of light sweeping across it every few seconds, and a few green sparks floating up.
+func _add_in_use_effects(row: Panel, height := SKIN_BANNER_HEIGHT) -> Array[Node]:
+	var clip := Control.new()
+	clip.name = "InUseShine"
+	clip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	clip.clip_contents = true
+	row.add_child(clip)
+	clip.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	clip.offset_left = 4.0
+	clip.offset_top = 4.0
+	clip.offset_right = -4.0
+	clip.offset_bottom = -8.0
+	var gradient := Gradient.new()
+	gradient.colors = PackedColorArray([Color(1, 1, 1, 0), Color(1, 1, 1, 0.38), Color(1, 1, 1, 0)])
+	gradient.offsets = PackedFloat32Array([0.0, 0.5, 1.0])
+	var band_texture := GradientTexture2D.new()
+	band_texture.gradient = gradient
+	band_texture.fill_from = Vector2(0, 0.5)
+	band_texture.fill_to = Vector2(1, 0.5)
+	var band := TextureRect.new()
+	band.texture = band_texture
+	band.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	band.size = Vector2(80, height * 1.8)
+	band.pivot_offset = band.size * 0.5
+	band.rotation = deg_to_rad(20.0)
+	band.position = Vector2(-140, -height * 0.4)
+	band.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	clip.add_child(band)
+	var sweep := band.create_tween().set_loops()
+	sweep.tween_interval(1.2)
+	sweep.tween_property(band, "position:x", 640.0, 1.1).set_trans(Tween.TRANS_SINE)
+	sweep.tween_callback(func(): band.position.x = -140.0)
+	sweep.tween_interval(1.6)
+
+	var spark_gradient := Gradient.new()
+	spark_gradient.colors = PackedColorArray([Color("#fff6d0"), Color(1.0, 0.8, 0.3, 0.0)])
+	var spark_texture := GradientTexture2D.new()
+	spark_texture.gradient = spark_gradient
+	spark_texture.fill = GradientTexture2D.FILL_RADIAL
+	spark_texture.fill_from = Vector2(0.5, 0.5)
+	spark_texture.fill_to = Vector2(1.0, 0.5)
+	spark_texture.width = 16
+	spark_texture.height = 16
+	var sparks := CPUParticles2D.new()
+	sparks.texture = spark_texture
+	sparks.position = Vector2(440, height - 20)
+	sparks.amount = 16
+	sparks.lifetime = 2.4
+	sparks.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	sparks.emission_rect_extents = Vector2(130, 6)
+	sparks.direction = Vector2(0, -1)
+	sparks.spread = 12.0
+	sparks.gravity = Vector2.ZERO
+	sparks.initial_velocity_min = 18.0
+	sparks.initial_velocity_max = 42.0
+	sparks.scale_amount_min = 0.5
+	sparks.scale_amount_max = 1.2
+	var fade := Gradient.new()
+	fade.colors = PackedColorArray([Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0)])
+	fade.offsets = PackedFloat32Array([0.0, 0.3, 1.0])
+	sparks.color_ramp = fade
+	row.add_child(sparks)
+	return [clip, sparks]
+
+
+## True when the player holds the base gun of this collection (the skin worn on it, if any, belongs to it).
+func _collection_in_use(key: String) -> bool:
+	# a multicolor skin only shows on the base gun of its own collection, so the gun in hand decides which collection is in use
+	var worn := ItemSet.getMine().getGunSkin()
+	if worn == null:
+		return false
+	var id := worn.getId()
+	if key == "dragon":
+		return id == 20997
+	if key == "carrot":
+		return id == 30081 or id == 31017
+	return id == int(DEMO_GUN_SKIN_IDS.get(key, -1))
+
+
+func _add_catalog_banner(rows: VBoxContainer, skin: Array) -> void:
+	var key: String = skin[1]
+	var is_dragon := key == "dragon"
+	var in_use := _collection_in_use(key)
+	var tint: Color = IN_USE_TINT if in_use else CATALOG_ACCENTS[key]  # the collection in use is lit gold
+	var row := Panel.new()
+	row.set_meta("touch_guide", "collection")
+	row.set_meta("guide_collection", key)
+	row.custom_minimum_size.y = SKIN_BANNER_HEIGHT
+	rows.add_child(row)
+
+	var background := _banner_surface(row, tint, tint.lightened(0.32), 0.85 if in_use else 0.0)
+
+	var art := BASE_DRAGON if is_dragon else _gun_skin_art(key + "-base")
+	var portrait := _add_banner_portrait(row, art, 307.0)
+	var title := _label(row, Rect2(24, 20, 300, 48), skin[0], 38)
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	title.add_theme_color_override("font_color", Color.WHITE)
+	title.add_theme_color_override("font_outline_color", Color("#050b18"))
+	title.add_theme_constant_override("outline_size", 5)
+	title.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.45))
+	title.add_theme_constant_override("shadow_offset_y", 3)
+
+	# "4 đa sắc" in a four-colour pastel gradient (black outline) + "1 hàng hiệu" in gold (deep purple outline)
+	var summary := RichTextLabel.new()
+	summary.position = Vector2(26, 76)
+	summary.size = Vector2(320, 32)
+	summary.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	summary.bbcode_enabled = true
+	summary.scroll_active = false
+	summary.fit_content = false
+	summary.add_theme_font_override("normal_font", FONT)
+	summary.add_theme_font_size_override("normal_font_size", 23)
+	summary.add_theme_color_override("font_outline_color", Color("#050b18"))
+	summary.add_theme_constant_override("outline_size", 4)
+	summary.text = _rainbow_text("%d đa sắc" % (skin[2].size() - 1)) + "[color=#b9bfd0]   |   [/color][outline_color=#3a0a6b][color=#ffd84a]1 hàng hiệu[/color][/outline_color]"
+	row.add_child(summary)
+
+	var status := _label(row, Rect2(46, 116, 300, 30), "", 18)  # a small status dot sits to its left
+	status.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	status.set_meta("base_size", 21)
+	var status_dot := Panel.new()
+	status_dot.position = Vector2(27, 125)
+	status_dot.size = Vector2(12, 12)
+	status_dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(status_dot)
+	status.set_meta("dot", status_dot)
+	var item_id := int(DEMO_GUN_SKIN_IDS.get(key, 0))
+	if item_id > 0:
+		_gun_skin_ownership_rows[item_id] = [status, ""]
+	else:
+		_dragon_base_status = status
+
+	var dot := Panel.new()  # red dot: a skin of this collection is unlocked and waiting to be claimed; follows the progress
+	dot.name = "ClaimableDot"
+	dot.position = Vector2(-13, -13)
+	dot.size = Vector2(34, 34)
+	dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	dot.add_theme_stylebox_override("panel", _dot_style())
+	row.add_child(dot)
+	var refresh_dot := func() -> void: dot.visible = _progress != null and _progress.claimable_in(key) > 0
+	refresh_dot.call()
+	if _progress != null:
+		_progress.changed.connect(refresh_dot)
+		row.tree_exiting.connect(func(): _progress.changed.disconnect(refresh_dot))
+	if _collection_in_use(key):
+		var tag := Panel.new()
+		tag.position = Vector2(438, 12)  # top right corner, away from the three text lines
+		tag.size = Vector2(118, 32)
+		tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		tag.add_theme_stylebox_override("panel", _panel_style(Color("#ffd24a"), Color("#fff0c2"), 16))
+		row.add_child(tag)
+		tag.size = Vector2(134, 32)
+		var tag_text := _label(tag, Rect2(Vector2(30, 0), tag.size - Vector2(30, 0)), "ĐANG DÙNG", 18)
+		tag_text.add_theme_color_override("font_color", Color("#57310a"))
+		tag_text.add_theme_constant_override("outline_size", 0)
+		var check := Line2D.new()  # a tick, drawn: the font has no check glyph
+		check.points = PackedVector2Array([Vector2(11, 16), Vector2(16, 21), Vector2(25, 10)])
+		check.width = 3.5
+		check.default_color = Color("#57310a")
+		check.antialiased = true
+		tag.add_child(check)
+		_add_in_use_stroke(row)
+		_add_in_use_effects(row)
 	var open_details := _show_gun_skin_preview.bind(skin)
 	_add_skin_slot_button(row, background, portrait, tint.lightened(0.25), open_details, "Xem bộ skin " + skin[0])
 
@@ -525,6 +909,44 @@ func _add_base_gun_skin_rows(rows: VBoxContainer) -> void:
 		_gun_skin_ownership_rows[id] = [status, "Chưa có gói đa sắc"]
 
 
+## "Đã sở hữu skin gốc": green with a black outline; "Chưa sở hữu": white with a dark gray outline.
+func _style_base_status(status: Label, owned: bool) -> void:
+	status.add_theme_color_override("font_color", Color("#8ff0a4") if owned else Color("#e6e9f2"))
+	status.add_theme_color_override("font_outline_color", Color("#050b18") if owned else Color("#2c303b"))
+	status.add_theme_constant_override("outline_size", 4)
+	var dot = (status.get_meta("dot") if status.has_meta("dot") else null)
+	if dot is Panel:
+		var dot_style := StyleBoxFlat.new()
+		dot_style.set_corner_radius_all(6)
+		if owned:
+			dot_style.bg_color = Color("#5be37a")
+		else:
+			dot_style.bg_color = Color.TRANSPARENT
+			dot_style.border_color = Color("#c9cdd9")
+			dot_style.set_border_width_all(2)
+		dot.add_theme_stylebox_override("panel", dot_style)
+	status.add_theme_font_size_override("font_size", int(status.get_meta("base_size", 20)))
+
+
+## BBCode: the letters of the text graded across four pastel colours (spaces skipped).
+func _rainbow_text(text: String) -> String:
+	var colors := ["#ff9fc2", "#ffcf8a", "#a6e6a0", "#8fcbff"]  # four soft pastel stops: pink, peach, mint, sky
+	var letters := 0
+	for ch in text:
+		if ch != " ":
+			letters += 1
+	var out := ""
+	var index := 0
+	for ch in text:
+		if ch == " ":
+			out += " "
+			continue
+		var color: String = colors[roundi(float(index) / maxf(1.0, letters - 1) * (colors.size() - 1))]
+		out += "[color=%s]%s[/color]" % [color, ch]
+		index += 1
+	return out
+
+
 func _refresh_owned_gun_skin_count() -> void:
 	var manager := ItemsManager.getInstance()
 	var owned := 0
@@ -539,13 +961,13 @@ func _refresh_owned_gun_skin_count() -> void:
 		status.text = "Đã sở hữu skin gốc" if has_skin else "Chưa sở hữu skin gốc"
 		if not str(entry[1]).is_empty():
 			status.text += "  ·  " + str(entry[1])
-		status.add_theme_color_override("font_color", Color("#a7f2ce") if has_skin else Color("#c4ccd7"))
+		_style_base_status(status, has_skin)
 		owned += int(has_skin)
 	_owned_gun_skin_count.text = "Skin gốc đã sở hữu · %d/%d" % [owned, _gun_skin_ownership_rows.size()]
 	if is_instance_valid(_dragon_base_status):
 		var has_dragon := _progress.has_base_skin("dragon")
 		_dragon_base_status.text = "Đã sở hữu skin gốc" if has_dragon else "Chưa sở hữu skin gốc"
-		_dragon_base_status.add_theme_color_override("font_color", Color("#a7f2ce") if has_dragon else Color("#c4ccd7"))
+		_style_base_status(_dragon_base_status, has_dragon)
 
 
 func _apply_slot_glass(slot: Panel, prestige := false) -> ColorRect:
@@ -703,20 +1125,28 @@ func _show_gun_skin_preview(skin: Array) -> void:
 
 		var art: Texture2D = option[1] if is_dragon else _gun_skin_art(option[1])
 		var portrait := _add_banner_portrait(row, art)
-		var tier := _label(row, Rect2(24, 13, 307, 28), rarity[0], 20)
+		# One left edge (x 26) and an even rhythm down the card: tier, name, status, then the button with its requirement.
+		var tier := _label(row, Rect2(26, 13, 280, 28), rarity[0], 20)
 		tier.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 		tier.add_theme_color_override("font_color", trim)
-		var title := _label(row, Rect2(23, 48, 308, 46), option[0], 29)
+		tier.add_theme_constant_override("outline_size", 4)
+		var title := _label(row, Rect2(26, 42, 296, 46), option[0], 31)
 		title.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 		title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		title.add_theme_color_override("font_color", Color("#fff8ed"))
+		title.add_theme_color_override("font_color", Color.WHITE)
+		title.add_theme_color_override("font_outline_color", Color("#050b18"))
+		title.add_theme_constant_override("outline_size", 5)
+		title.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.45))
+		title.add_theme_constant_override("shadow_offset_y", 3)
+		_fit_label_font(title, 31, 22)
+		var button_rect := Rect2(26, 134, 180, 48)  # ends at y 182, well clear of the card's bottom edge (about 204)
 		var requirement := "Ghép đủ 9 mảnh"
 		if prestige:
 			requirement = "Đủ 4 skin nguyên tố" if is_dragon else "Đủ 3 skin đa sắc"
 		elif is_dragon and index == Progress.DRAGON_STARTER_BOARD:
 			requirement = "Ghép / Nhiệm vụ"
-		var cost_bounds := Rect2(action_bounds.end.x + 12, action_bounds.position.y - 4, 98, action_bounds.size.y)
-		var cost := _label(row, cost_bounds, requirement, 17)
+		var cost_bounds := Rect2(button_rect.end.x + 14, button_rect.position.y, 120, button_rect.size.y)
+		var cost := _label(row, cost_bounds, requirement, 18)
 		cost.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 		cost.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		cost.add_theme_color_override("font_color", trim.lerp(Color.WHITE, 0.36))
@@ -727,13 +1157,57 @@ func _show_gun_skin_preview(skin: Array) -> void:
 		else:
 			_label(row, Rect2(336, 59, 208, 40), "Art đang chuẩn bị", 18)
 		_add_gun_skin_badge(row, rarity[3], trim)
-		var upgrade := _pill(action_bounds, "Nâng cấp", _open_collection.bind(skin[1], variant), 28, row)
+		var attention := Panel.new()  # red dot: this skin is unlocked and not claimed yet, or owned but never tried on
+		attention.name = "NeedsAttentionDot"
+		attention.position = Vector2(-13, -13)  # hangs off the banner corner so it is not lost among the text
+		attention.size = Vector2(34, 34)
+		attention.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		attention.add_theme_stylebox_override("panel", _dot_style())
+		row.add_child(attention)
+		var collection_key := str(skin[1])
+		var refresh_attention := func() -> void: attention.visible = _progress != null and _progress.variant_needs_attention(collection_key, variant)
+		refresh_attention.call()
+		if _progress != null:
+			_progress.changed.connect(refresh_attention)
+			row.tree_exiting.connect(func(): _progress.changed.disconnect(refresh_attention))
+		# the skin being worn: a pulsing gold stroke around its card and an "ĐANG DÙNG" tag, kept in step with the progress
+		var worn_tag := Panel.new()
+		worn_tag.name = "WornTag"
+		worn_tag.position = Vector2(176, 8)
+		worn_tag.size = Vector2(122, 30)
+		worn_tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		worn_tag.add_theme_stylebox_override("panel", _panel_style(Color("#ffd24a"), Color("#fff0c2"), 15))
+		row.add_child(worn_tag)
+		var worn_text := _label(worn_tag, Rect2(Vector2.ZERO, worn_tag.size), "ĐANG DÙNG", 18)
+		worn_text.add_theme_color_override("font_color", Color("#57310a"))
+		worn_text.add_theme_constant_override("outline_size", 0)
+		var worn_stroke := _add_in_use_stroke(row, 7, 10)  # thicker and brighter than the banner stroke
+		var worn_fx := _add_in_use_effects(row, VARIANT_BANNER_HEIGHT)  # sweeping shine and sparkles
+		var refresh_worn := func() -> void:
+			var worn: bool = _progress != null and _progress.equipped_variant(collection_key) == variant
+			worn_tag.visible = worn
+			worn_stroke.visible = worn
+			for node in worn_fx:
+				(node as CanvasItem).visible = worn
+		refresh_worn.call()
+		if _progress != null:
+			_progress.changed.connect(refresh_worn)
+			row.tree_exiting.connect(func(): _progress.changed.disconnect(refresh_worn))
+		var upgrade := _pill(button_rect, "Nâng cấp", _open_collection.bind(skin[1], variant), 26, row)
 		upgrade.set_meta("touch_guide", "upgrade")
 		_style_variant_upgrade(upgrade)
 		upgrade.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-		var status := _label(row, Rect2(24, 94, 310, 27), "", 17)
+		var status := _label(row, Rect2(50, 91, 270, 32), "", 21)  # status dot at x 26, text starts at x 50
 		status.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		var status_dot := Panel.new()
+		status_dot.position = Vector2(28, 101)
+		status_dot.size = Vector2(12, 12)
+		status_dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		row.add_child(status_dot)
+		status.set_meta("dot", status_dot)
 		_add_variant_ownership(overlay, skin[1], variant, status, cost)
+	_widen_list(rows)
+	_stagger_in(rows)
 
 
 func _add_banner_portrait(row: Panel, art: Texture2D, clip_left := 326.0) -> TextureRect:
@@ -781,8 +1255,37 @@ func _add_variant_ownership(overlay: Control, collection: String, index: int, st
 			status.text = "Đang trang bị"
 		else:
 			status.text = "Đã sở hữu" if has_skin else "Chưa sở hữu"
-		status.add_theme_color_override("font_color", Color("#a2ffd0") if has_skin else Color("#e9dfe9"))
-		cost.visible = not has_skin
+		# board full but not claimed yet: say so, instead of "not owned" + "needs 9 pieces"
+		var ready_to_claim: bool = not has_skin and _progress.variant_needs_attention(collection, index)
+		if ready_to_claim:
+			status.text = "Đủ 9 mảnh · Chờ nhận skin"
+		# three clear states: owned = soft green, not owned = white-gray, board full / waiting to be claimed = gold with a deep
+		# orange outline; each has its dot (solid, hollow, solid gold) in front of the text
+		var fill := Color("#8ff0a4")
+		var outline := Color("#050b18")
+		var dot_fill := Color("#5be37a")
+		if ready_to_claim:
+			fill = Color("#ffe44d")
+			outline = Color("#7a2400")
+			dot_fill = Color("#ffd24a")
+		elif not has_skin:
+			fill = Color("#e6e9f2")
+			outline = Color("#2c303b")
+			dot_fill = Color.TRANSPARENT
+		status.add_theme_color_override("font_color", fill)
+		status.add_theme_color_override("font_outline_color", outline)
+		status.add_theme_constant_override("outline_size", 4)
+		var dot = (status.get_meta("dot") if status.has_meta("dot") else null)
+		if dot is Panel:
+			var dot_style := StyleBoxFlat.new()
+			dot_style.set_corner_radius_all(6)
+			dot_style.bg_color = dot_fill
+			if dot_fill.a == 0.0:
+				dot_style.border_color = Color("#c9cdd9")
+				dot_style.set_border_width_all(2)
+			dot.add_theme_stylebox_override("panel", dot_style)
+		_fit_label_font(status, 21, 16)
+		cost.visible = not has_skin and not ready_to_claim
 	refresh.call()
 	_progress.changed.connect(refresh)
 	overlay.tree_exiting.connect(func(): _progress.changed.disconnect(refresh))
@@ -790,7 +1293,9 @@ func _add_variant_ownership(overlay: Control, collection: String, index: int, st
 
 func _add_gun_skin_badge(row: Panel, icon: Texture2D, tint: Color) -> void:
 	_halo(row, Rect2(497, 1, 82, 77), Color(tint, 0.72))
-	_image(row, icon, Rect2(514, 10, 51, 53), true)
+	# the winged prestige badge is much wider than the others: draw it larger, centred on the same spot
+	var size := 92.0 if icon == TIER_BADGES[TIER_BADGES.size() - 1] else 64.0
+	_image(row, icon, Rect2(539.0 - size * 0.5, 39.5 - size * 0.5, size, size), true)
 
 
 func _show_gun_skin_closeup(art: Texture2D, title: String, burst_rank := -1, collection := "", variant := -1) -> void:
@@ -803,35 +1308,113 @@ func _show_gun_skin_closeup(art: Texture2D, title: String, burst_rank := -1, col
 	overlay.z_index = 6
 	_stage.add_child(overlay)
 	_gun_skin_closeup = overlay
+	_halo(overlay, Rect2(27, 174, 586, 737), Color("#696bd8"))  # same dark stage as the other screens
 	_event_back_button(overlay, Vector2(49, 55), _close_gun_skin_closeup)
 	_label(overlay, Rect2(86, 34, 528, 64), title.to_upper(), 33)
-	_halo(overlay, Rect2(27, 174, 586, 737), Color("#696bd8"))
 	var can_equip := not collection.is_empty() and _progress.owns_variant(collection, variant)
 	var costume := VariantArt.spine_gun_skin(collection, variant)
-	if not costume.is_empty():
-		var animated := GunSkin.createForShop(int(costume["base_id"]))
-		if animated:
-			animated.set_costume_skin(str(costume["spine_skin"]))
-			animated.position = Vector2(320, 630 if collection == "carrot" else 650)
-			animated.scale = Vector2.ONE * (2.0 if collection == "carrot" else (2.8 if int(costume["base_id"]) == 30050 else 1.7))
-			overlay.add_child(animated)
-			animated.showOff()
-	else:
-		_image(overlay, art, Rect2(23, 144, 594, 746 if can_equip else 844), true)
+	# The inventory's fitting room with the skin on it: tap to fire, try wings and bullet trails, then decide whether to forge.
+	var preview := SkinPreview.new()
+	overlay.add_child(preview)
+	preview.setup(int(costume.get("base_id", -1)), str(costume.get("spine_skin", "")), art)
 	if can_equip:
-		_add_equip_action(overlay, collection, variant)
-	if burst_rank >= 0 and (PrototypeQA.enabled() or (OS.is_debug_build() and GC.SERVER_ID == GC.SERVER_SANDBOX)):
-		_build_reward()
-		_reward.z_index = overlay.z_index + 1
-		_reward_darkness.color = Color("#050714")
-		_pill(Rect2(164, 1056 if can_equip else 1001, 312, 54), "Thử hiệu ứng nhận skin", func():
-			if not _reward.visible:
-				_reveal_skin(burst_rank, title, art, null, true), 21, overlay)
+		_add_equip_action(overlay, collection, variant, 1048)
+	elif not collection.is_empty():
+		# gold, like the other primary buttons (SHOP_BUY art)
+		var forge := _textured_button(overlay, Rect2(100, 1046, 440, 78), "GHÉP MẢNH ĐỂ MỞ SKIN", SHOP_BUY,
+			_forge_from_preview.bind(collection, variant), 28, SHOP_BUY_DISABLED)
+		forge.name = "ForgeFromPreviewButton"
+		_style_equip_action(forge, false)
+		_emphasize_forge_button(overlay, forge)
 
 
-func _add_equip_action(overlay: Control, collection: String, variant: int) -> void:
-	var notice := _label(overlay, Rect2(42, 922, 556, 40), "", 24)
-	var action := _textured_button(overlay,Rect2(130,970,380,78),"",SHOP_BUY,func():
+## Draws the eye to the forge button of the preview: a slow pulse of the button, a sheen sweeping across it now and then,
+## and little stars that float up from it and fade out.
+func _emphasize_forge_button(overlay: Control, forge: Button) -> void:
+	forge.pivot_offset = forge.size * 0.5
+	var pulse := forge.create_tween().set_loops()
+	pulse.tween_property(forge, "scale", Vector2.ONE * 1.035, 0.9).set_trans(Tween.TRANS_SINE)
+	pulse.tween_property(forge, "scale", Vector2.ONE, 0.9).set_trans(Tween.TRANS_SINE)
+	# sheen: a light band crossing the button, clipped to it
+	var clip := Control.new()
+	clip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	clip.clip_contents = true
+	clip.position = Vector2(12, 8)
+	clip.size = forge.size - Vector2(24, 18)
+	forge.add_child(clip)
+	var band_gradient := Gradient.new()
+	band_gradient.colors = PackedColorArray([Color(1, 1, 1, 0), Color(1, 1, 1, 0.55), Color(1, 1, 1, 0)])
+	band_gradient.offsets = PackedFloat32Array([0.0, 0.5, 1.0])
+	var band_texture := GradientTexture2D.new()
+	band_texture.gradient = band_gradient
+	band_texture.fill_from = Vector2(0, 0.5)
+	band_texture.fill_to = Vector2(1, 0.5)
+	var band := TextureRect.new()
+	band.texture = band_texture
+	band.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	band.size = Vector2(70, clip.size.y * 1.6)
+	band.pivot_offset = band.size * 0.5
+	band.rotation = deg_to_rad(18.0)
+	band.position = Vector2(-120, -clip.size.y * 0.3)
+	band.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	clip.add_child(band)
+	var sweep := band.create_tween().set_loops()
+	sweep.tween_interval(1.4)
+	sweep.tween_property(band, "position:x", clip.size.x + 60.0, 0.9).set_trans(Tween.TRANS_SINE)
+	sweep.tween_callback(func(): band.position.x = -120.0)
+	sweep.tween_interval(0.8)
+	_add_floating_stars(overlay, forge)
+
+
+## Small four-point stars rise gently from along the top of a button, twinkle, and fade away.
+func _add_floating_stars(overlay: Control, button: Control) -> void:
+	var size := 28
+	var image := Image.create(size, size, false, Image.FORMAT_RGBA8)
+	var centre := Vector2(size - 1, size - 1) * 0.5
+	for y in size:
+		for x in size:
+			var d := (Vector2(x, y) - centre).abs() / (size * 0.5)
+			var edge := pow(d.x, 0.6667) + pow(d.y, 0.6667)  # astroid: a four-point star
+			var alpha := clampf((1.0 - edge) * 3.0, 0.0, 1.0)
+			image.set_pixel(x, y, Color(1.0, 0.96, 0.78, alpha))
+	var stars := CPUParticles2D.new()
+	stars.name = "ForgeStars"
+	stars.texture = ImageTexture.create_from_image(image)
+	stars.position = button.position + Vector2(button.size.x * 0.5, 18.0)
+	stars.z_index = 2
+	stars.amount = 14
+	stars.lifetime = 1.9
+	stars.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	stars.emission_rect_extents = Vector2(button.size.x * 0.46, 6.0)
+	stars.direction = Vector2(0.0, -1.0)
+	stars.spread = 14.0
+	stars.gravity = Vector2.ZERO
+	stars.initial_velocity_min = 22.0
+	stars.initial_velocity_max = 46.0
+	stars.angular_velocity_min = -40.0
+	stars.angular_velocity_max = 40.0
+	stars.scale_amount_min = 0.35
+	stars.scale_amount_max = 0.8
+	var fade := Gradient.new()
+	fade.colors = PackedColorArray([Color(1, 1, 1, 0), Color(1, 0.95, 0.7, 1), Color(1, 0.9, 0.5, 0)])
+	fade.offsets = PackedFloat32Array([0.0, 0.25, 1.0])
+	stars.color_ramp = fade
+	overlay.add_child(stars)
+
+
+## Leaves the preview for the forging board of this skin. Already on that board (owned skins opened from the
+## ring): just close the preview.
+func _forge_from_preview(collection: String, variant: int) -> void:
+	if _busy or _forge_breaking:
+		return
+	_close_gun_skin_closeup()
+	if not is_instance_valid(_seal_board):
+		_open_collection(collection, variant)
+
+
+func _add_equip_action(overlay: Control, collection: String, variant: int, y := 970) -> void:
+	var notice := _label(overlay, Rect2(42, y - 30, 556, 30), "", 22)
+	var action := _textured_button(overlay,Rect2(130,y,380,78),"",SHOP_BUY,func():
 		var next := -1 if _progress.equipped_variant(collection) == variant else variant
 		var costume := VariantArt.spine_gun_skin(collection, variant)
 		var base_id := int(costume.get("base_id", Progress.gun_collection_item(collection)))
@@ -951,8 +1534,9 @@ func _add_wardrobe_tier_tabs(parent: Control) -> void:
 		tab.pressed.connect(_select_wardrobe_tier.bind(rank))
 		tabs.add_child(tab)
 		_wardrobe_tabs.append(tab)
-		_image(tab,rarity[3],Rect2(32,7,44,44),true)
-		_label(tab,Rect2(3,53,102,27),rarity[0],14).add_theme_color_override("font_color",accent.lightened(.14))
+		var badge_size := 100.0 if rank == TIER_BADGES.size() - 1 else 74.0  # the winged prestige badge is wider
+		var badge := _image(tab,TIER_BADGES[rank],Rect2((108.0 - badge_size) * 0.5,(88.0 - badge_size) * 0.5,badge_size,badge_size),true)
+		badge.name = "TierBadge"
 
 
 func _close_wardrobe() -> void:
@@ -968,15 +1552,33 @@ func _show_wardrobe() -> void:
 		_populate_wardrobe()
 	_wardrobe.show()
 	PrototypeQA.refresh_test_controls.call_deferred()
-	_select_wardrobe_tier.call_deferred(_wardrobe_tier)
+	_select_wardrobe_tier.call_deferred(_wardrobe_tier, false)
+	_stagger_in(_wardrobe_sections)
 
 
-func _select_wardrobe_tier(rank: int) -> void:
+var _wardrobe_scroll_tween: Tween
+
+
+## Picks a rarity tab and scrolls the list to its section: a smooth glide (faster for a short hop, slower for a long one,
+## easing out), then the section header gives a short flash so the eye lands on it. `animate` false = jump (first opening).
+func _select_wardrobe_tier(rank: int, animate := true) -> void:
 	_wardrobe_tier = clampi(rank,0,GUN_SKIN_TIERS.size()-1)
 	for index in _wardrobe_tabs.size():
 		_wardrobe_tabs[index].set_pressed_no_signal(index == _wardrobe_tier)
 	if not _wardrobe_headers.is_empty():
-		_wardrobe_scroll.scroll_vertical = int(_wardrobe_headers[_wardrobe_tier].position.y)
+		var target := int(_wardrobe_headers[_wardrobe_tier].position.y)
+		if _wardrobe_scroll_tween and _wardrobe_scroll_tween.is_valid():
+			_wardrobe_scroll_tween.kill()
+		if not animate or not _wardrobe.is_visible_in_tree():
+			_wardrobe_scroll.scroll_vertical = target
+			return
+		var distance := absf(float(target - _wardrobe_scroll.scroll_vertical))
+		var duration := clampf(0.28 + distance / 2600.0, 0.3, 0.75)
+		_wardrobe_scroll_tween = create_tween().bind_node(_wardrobe_scroll)
+		_wardrobe_scroll_tween.tween_property(_wardrobe_scroll, "scroll_vertical", target, duration).set_trans(Tween.TRANS_QUART).set_ease(Tween.EASE_OUT)
+		var header := _wardrobe_headers[_wardrobe_tier]
+		_wardrobe_scroll_tween.tween_property(header, "modulate", Color(1.7, 1.6, 1.2), 0.12)
+		_wardrobe_scroll_tween.tween_property(header, "modulate", Color.WHITE, 0.3)
 
 
 func _populate_wardrobe() -> void:
@@ -990,7 +1592,8 @@ func _populate_wardrobe() -> void:
 		header.add_theme_stylebox_override("panel",_panel_style(tint.darkened(.78),tint,12))
 		_wardrobe_sections.add_child(header)
 		_wardrobe_headers.append(header)
-		_image(header,rarity[3],Rect2(12,4,40,40),true)
+		var header_badge := 62.0 if rank == TIER_BADGES.size() - 1 else 44.0
+		_image(header,rarity[3],Rect2(32.0 - header_badge * 0.5,24.0 - header_badge * 0.5,header_badge,header_badge),true)
 		var heading := _label(header,Rect2(64,2,460,44),rarity[0],26)
 		heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 		heading.add_theme_color_override("font_color",tint.lightened(.18))
@@ -1078,6 +1681,7 @@ func _open_collection(collection: String, variant := -1, preview := false) -> vo
 	board.selected_collection = collection
 	board.requested_variant = variant
 	board.suppress_entry_notice = preview
+	board.popup_mode = popup_mode
 	board.layer = layer + 1
 	board.tree_exited.connect(func():
 		if not is_queued_for_deletion() and is_inside_tree():
@@ -1177,13 +1781,13 @@ func _build_seal_board() -> void:
 	backdrop_dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_stage.add_child(backdrop_dim)
 	_image(_stage, TITLE, Rect2(94, 7, 452, 124), true)
-	_event_back_button(_stage, Vector2(43, 46), queue_free)
+	_event_back_button(_stage, BOARD_BACK_CENTER, queue_free)
 	_add_guide_button(Rect2(558, 17, 58, 58))
-	_board_name = _label(_stage, Rect2(48, 133, 544, 39), "", 28)
+	_board_name = _label(_stage, Rect2(48, 122, 544, 36), "", 28)
 	_board_name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_board_name.add_theme_color_override("font_color", Color("#e9faff"))
 	var rarity := Panel.new()
-	rarity.position = Vector2(228,174)
+	rarity.position = Vector2(228,161)
 	rarity.size = Vector2(184,32)
 	rarity.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var badge := _panel_style(Color("#8a287c"),Color("#ffda71"),18)
@@ -1259,8 +1863,10 @@ func _build_seal_board() -> void:
 	_collect = _image_button(_stage,CLAIM,Rect2(174,917,292,97),_show_reward,"Nhận skin")
 	_base_button = _pill(Rect2(150,925,340,78),"Mở Skin Gốc",_show_base_purchase,25)
 	_continue_button = _pill(Rect2(170,1003,300,44),"Tiếp tục ghép",_continue_hunting,21)
-	_balance = _label(_stage,Rect2(55,1009,530,40),"",17)
-	_balance.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	# Notice sits inside the action card (y 821-1036), under the buttons (end y 1003).
+	_balance = _label(_stage,Rect2(45,1003,550,30),"",17)
+	_balance.autowrap_mode = TextServer.AUTOWRAP_OFF
+	_balance.clip_text = true
 	var footer := Panel.new()
 	footer.name = "WalletFooter"
 	footer.position = Vector2(25,1046)
@@ -1270,15 +1876,20 @@ func _build_seal_board() -> void:
 	footer_style.set_border_width_all(2)
 	footer.add_theme_stylebox_override("panel",footer_style)
 	_stage.add_child(footer)
+	# currency bar like other games: a dark slot for the amount, the (larger) pearl icon in front of it, overlapping its left end
 	var wallet := Panel.new()
-	wallet.position = Vector2(33,1053)
-	wallet.size = Vector2(230,70)
+	wallet.name = "PearlWallet"
+	wallet.position = Vector2(135,1067)
+	wallet.size = Vector2(142,42)
 	wallet.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	wallet.add_theme_stylebox_override("panel",_panel_style(Color("#173e65"),Color("#83c9e9"),17))
+	var slot_style := _panel_style(Color("#07142a"),Color("#4f8ec2"),21)
+	slot_style.set_border_width_all(3)
+	wallet.add_theme_stylebox_override("panel",slot_style)
 	_stage.add_child(wallet)
-	_image(wallet,PEARL_ICON,Rect2(10,12,46,46),true)
-	_pearl_count = _label(wallet,Rect2(60,7,160,55),"",27)
-	_board_sources_button = _textured_button(_stage,Rect2(273,1053,334,70),"KIẾM / ĐỔI NGỌC",SHOP_BLUE_BUTTON,_show_pearl_sources,23)
+	_pearl_count = _label(wallet,Rect2(42,0,96,42),"",24)
+	var pearl_icon := _image(_stage,PEARL_ICON,Rect2(103,1048,80,80),true)
+	pearl_icon.name = "PearlWalletIcon"
+	_board_sources_button = _textured_button(_stage,Rect2(289,1059,314,58),"KIẾM / ĐỔI NGỌC",SHOP_BLUE_BUTTON,_show_pearl_sources,23)
 	_purchase = ConfirmationDialog.new()
 	_purchase.title = "MỞ SKIN GỐC"
 	_purchase.dialog_text = "Mô phỏng sở hữu skin gốc. Không trừ tiền hoặc vật phẩm."
@@ -1302,11 +1913,23 @@ func _build_seal_board() -> void:
 
 
 func _select_seal(slot: int) -> void:
-	if _busy or _forge_breaking or _forge_panel.visible or _variant == PLATINUM or _progress.has_piece(_variant,slot):
+	if _busy or _forge_breaking or _forge_panel.visible or _prestige_locked() or _progress.has_piece(_variant,slot):
 		return
 	_seal_selected = slot
 	_seal_notice = ""
 	_refresh()
+
+
+## Gem to pre-select: the first (lowest numbered) not-yet-opened gem the player can afford, so gems are forged in order.
+## -1 when every gem is opened or none is affordable, so the player still picks one to see its price.
+func _default_seal_slot() -> int:
+	for slot in 9:
+		if _progress.has_piece(_variant,slot):
+			continue
+		var cost := _progress.forge_cost(_variant,slot/3)
+		if cost > 0 and cost <= _progress.pearl_total():
+			return slot
+	return -1
 
 
 func _build_prestige_requirements() -> void:
@@ -1475,7 +2098,7 @@ func _seal_primary() -> void:
 		return
 	if _progress.owns_variant(selected_collection,_variant):
 		_show_gun_skin_closeup(_reward_texture(_variant),_skin_name(_variant),-1,selected_collection,_variant)
-	elif _variant == PLATINUM:
+	elif _prestige_locked():
 		_continue_hunting()
 	elif _seal_selected >= 0:
 		if _progress.pearl_total() < _progress.forge_cost(_variant,_seal_selected/3):
@@ -1489,12 +2112,14 @@ func _seal_primary() -> void:
 func _refresh_seal_board(platinum: bool, count: int, received: bool) -> void:
 	if _seal_selected >= 0 and (platinum or _progress.has_piece(_variant,_seal_selected)):
 		_seal_selected = -1
+	if _seal_selected < 0 and not platinum and not _busy and not _forge_breaking:
+		_seal_selected = _default_seal_slot()
 	var states: Array[bool] = []
 	for slot in 9:
 		states.append(count == 9 if platinum else _progress.has_piece(_variant,slot))
 	_seal_board.set_state(_reward_texture(_variant),states,_seal_selected,_busy or _forge_breaking,platinum)
 	_board_name.text = _skin_name(_variant).to_upper()
-	var rank := _variant if selected_collection == "dragon" else (_variant+1 if not platinum else PLATINUM)
+	var rank := _variant if selected_collection == "dragon" or _variant == PLATINUM else _variant+1
 	_seal_rank.text = GUN_SKIN_TIERS[rank][0]
 	_count.text = "BỘ SƯU TẬP %d/%d" % [_progress.count_claimed(),_progress.board_count()] if platinum else "ĐÃ GHÉP %d/9" % count
 	_seal_remaining.text = "CÒN %d SKIN" % (_progress.board_count()-_progress.count_claimed()) if platinum else "CÒN %d MẢNH" % (9-count)
@@ -1505,8 +2130,13 @@ func _refresh_seal_board(platinum: bool, count: int, received: bool) -> void:
 	_seal_action.disabled = _busy or _forge_breaking
 	_board_sources_button.show()
 	_pearl_count.text = StrUtils.formatNumber(_progress.pearl_total())
-	_balance.text = _seal_notice if not _seal_notice.is_empty() else ("" if _has_base() else "Cần súng gốc để nhận và trang bị. Mảnh đã ghép vẫn được giữ.")
+	_fit_label_font(_pearl_count, 24, 12)  # a big balance shrinks to fit its slot instead of overflowing
+	var prestige_note := "Skin hàng hiệu · giá cao hơn, tỉ lệ khó hơn" if _variant == PLATINUM and not received else ""
+	_balance.text = _seal_notice if not _seal_notice.is_empty() else (prestige_note if _has_base() else "Cần súng gốc để nhận và trang bị. Mảnh đã ghép vẫn được giữ.")
+	_fit_label_font(_balance,17,13)
 	_balance.visible = not _continue_button.visible
+	if is_instance_valid(_pity_row):
+		_pity_row.visible = false  # shown again below when the selected gem has a guarantee
 	if received:
 		_seal_action.text = "XEM / TRANG BỊ"
 		_seal_cost.text = "ĐÃ NHẬN SKIN"
@@ -1525,6 +2155,7 @@ func _refresh_seal_board(platinum: bool, count: int, received: bool) -> void:
 		var price := _progress.forge_cost(_variant,color)
 		_seal_cost.text = "%d NGỌC" % price
 		_seal_chance.text = "Thành công %d%%" % _progress.forge_chance(_variant,color)
+		_update_pity_meter(color)
 		_seal_action.text = "GHÉP MẢNH" if _progress.pearl_total() >= price else "KIẾM THÊM NGỌC"
 	if _busy or _forge_breaking:
 		_seal_action.text = "ĐANG GHÉP..."
@@ -1928,7 +2559,9 @@ func _play_pearl_exchange(before: int, amount: int) -> void:
 
 
 func _update_exchange_count(amount: int) -> void:
-	_pearl_count.text = "Ngọc Trai Đen · %d" % amount
+	# on the forging board the wallet slot only holds the number
+	_pearl_count.text = StrUtils.formatNumber(amount) if is_instance_valid(_seal_board) else "Ngọc Trai Đen · %d" % amount
+	_fit_label_font(_pearl_count, 24, 12)
 	_forge_wallet.text = "Đang có %d ngọc" % amount
 
 
@@ -1939,25 +2572,13 @@ func _build_intro(parent: Control, dismiss: Callable) -> void:
 	_intro.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	parent.add_child(_intro)
 
-	_image(_intro, TITLE, Rect2(91, 15, 458, 123), true)
-	var heading := _label(_intro, Rect2(42, 134, 556, 35), "CÁCH NÂNG CẤP SKIN", 26)
-	heading.add_theme_color_override("font_color", Color("#d4f4ff"))
-
-	_halo(_intro, Rect2(40, 172, 270, 147), Color("#3075ad99"))
-	_halo(_intro, Rect2(314, 289, 300, 195), Color("#643fca99"))
-	_halo(_intro, Rect2(20, 539, 288, 162), Color("#168fc499"))
-	_halo(_intro, Rect2(244, 699, 394, 226), Color("#ffac5e9c"))
-	_guide_arrow(Vector2(317, 240), 1.0)
-	_guide_arrow(Vector2(311, 482), -1.0)
-	_guide_arrow(Vector2(310, 659), 1.0)
-
-	_image(_intro, FOX_BOSS_ICON, Rect2(88, 172, 142, 130), true)
-	_image(_intro, SHOP_DAILY_ICON, Rect2(65, 234, 71, 62), true)
-	_image(_intro, PEARL_ICON, Rect2(175, 207, 108, 105), true)
-	_guide_caption(Rect2(17, 302, 313, 34), "Kiếm Ngọc Trai Đen", "Săn boss hoặc hoàn thành\nbộ nhiệm vụ ngày")
-
-	_add_guide_puzzle(Vector2(382, 296))
-	_guide_caption(Rect2(310, 473, 320, 35), "Chạm ô để ghép mảnh", "Dùng Ngọc Trai Đen")
+	# the guide's own headline replaces the event logo
+	var heading := _label(_intro, Rect2(30, 70, 580, 90), "CÁCH CÓ TRANG PHỤC", 46)
+	heading.add_theme_color_override("font_color", Color("#ffd84a"))
+	heading.add_theme_color_override("font_outline_color", Color("#5a2a08"))
+	heading.add_theme_constant_override("outline_size", 12)
+	heading.add_theme_color_override("font_shadow_color", Color("#ffb52e80"))
+	heading.add_theme_constant_override("shadow_offset_y", 4)
 
 	var multicolor_art: Texture2D = DRAGONS[0]
 	var prestige_art: Texture2D = DRAGONS[PLATINUM]
@@ -1969,16 +2590,49 @@ func _build_intro(parent: Control, dismiss: Callable) -> void:
 		multicolor_art = _reward_texture(0)
 		prestige_art = _reward_texture(PLATINUM)
 
-	var multicolor := _image(_intro, multicolor_art, Rect2(53, 524, 235, 151), true)
-	var prestige := _image(_intro, prestige_art, Rect2(279, 700, 337.2, 208.8), true)
+	# Three plain steps down the screen, read top to bottom, one sentence each; the prestige goal is one line at the end.
+	var steps := [
+		["1", "Kiếm ngọc", "Hạ boss hoặc làm nhiệm vụ ngày để nhận ngọc trai đen."],
+		["2", "Ghép mảnh", "Chạm một viên ngọc trên vòng, rồi dùng ngọc để mở mảnh."],
+		["3", "Nhận skin", "Đủ 9 mảnh thì nhận skin. Cần có súng gốc."],
+	]
+	for index in 3:
+		var top := 186.0 + index * 206.0
+		_guide_step_card(Rect2(40, top, 560, 170), index, steps[index][1], steps[index][2])
+		if index < 2:
+			_guide_down_arrow(Vector2(320, top + 170 + 18))
+		match index:
+			0:
+				_image(_intro, PEARL_ICON, Rect2(400, top + 26, 124, 120), true)
+			1:
+				_add_guide_puzzle(Vector2(404, top + 28))
+				var board := _intro.get_child(_intro.get_child_count() - 1) as Control
+				board.scale = Vector2.ONE * 0.8
+			2:
+				var multicolor := _image(_intro, multicolor_art, Rect2(378, top + 14, 170, 142), true)
+				if not intro_only and not catalog_only:
+					multicolor.material = _variant_palette(0)
+
+	var goal := Panel.new()
+	goal.position = Vector2(40, 800)
+	goal.size = Vector2(560, 130)
+	goal.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_intro.add_child(goal)
+	_banner_surface(goal, Color("#ffc44b"), Color("#ffe08c"), 0.6)  # the prestige banner look of the catalog
+	var prestige := _image(_intro, prestige_art, Rect2(50, 808, 160, 114), true)
 	prestige.name = "PrestigeGuideArt"
 	if not intro_only and not catalog_only:
-		multicolor.material = _variant_palette(0)
 		prestige.material = _variant_palette(PLATINUM)
-	_guide_caption(Rect2(17, 677, 308, 36), "Nhận skin đa sắc", "Đủ 9 mảnh và sở hữu skin gốc")
-	_guide_caption(Rect2(274, 911, 347, 43), "Mở skin Hàng Hiệu", "Thu đủ bộ skin đa sắc", Color("#ffe08c"), 34)
+	var goal_title := _label(_intro, Rect2(220, 812, 370, 30), "MỤC TIÊU CUỐI", 22)
+	goal_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	goal_title.add_theme_color_override("font_color", Color("#ffe08c"))
+	var goal_text := _label(_intro, Rect2(220, 846, 370, 76), "Nhận đủ các skin đa sắc để mở skin Hàng Hiệu.", 24)
+	goal_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	goal_text.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+	goal_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	goal_text.add_theme_color_override("font_color", Color("#fff5d6"))
 
-	var understood := _pill(Rect2(162, 1020, 316, 70), "Đã hiểu", dismiss, 28, _intro)
+	var understood := _pill(Rect2(162, 958, 316, 70), "Đã hiểu", dismiss, 28, _intro)
 	understood.add_theme_stylebox_override("normal", _panel_style(Color("#78d649"), Color("#b0ff7a"), 14))
 	understood.add_theme_stylebox_override("hover", _panel_style(Color("#99ed60"), Color("#d1ffa6"), 14))
 	understood.add_theme_stylebox_override("pressed", _panel_style(Color("#59bb36"), Color("#a4eb78"), 14))
@@ -1987,14 +2641,54 @@ func _build_intro(parent: Control, dismiss: Callable) -> void:
 	understood.add_theme_stylebox_override("focus", focus)
 	for state in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
 		understood.add_theme_color_override(state, Color("#162d0b"))
-	if PrototypeQA.enabled() and not intro_only:
-		_pill(Rect2(190, 1097, 260, 32), "Hướng dẫn chạm", TouchGuide.restart.bind(self), 18, _intro)
 	understood.grab_focus()
 	_intro.modulate.a = 0.0
 	_intro.scale = Vector2.ONE * 0.94
 	var tween := create_tween().bind_node(_intro).set_parallel(true).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	tween.tween_property(_intro, "modulate:a", 1.0, 0.24)
 	tween.tween_property(_intro, "scale", Vector2.ONE, 0.30)
+
+
+## One step of the how-to guide, in the game's own art: the catalog banner as the card and the board's numbered gem
+## (green, purple, gold like the gems on the ring) as the step number. Text on the left, the picture on the right.
+func _guide_step_card(bounds: Rect2, index: int, title: String, detail: String) -> void:
+	var card := Panel.new()
+	card.position = bounds.position
+	card.size = bounds.size
+	card.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_intro.add_child(card)
+	var tint: Color = SealBoard.COLORS[index]
+	_banner_surface(card, tint, tint.lightened(0.32))
+	# the glossy gold button of the game's own primary actions, with the step number on it
+	var badge := TextureRect.new()
+	badge.texture = GUIDE_STEP_BADGE
+	badge.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	badge.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	badge.position = bounds.position + Vector2(-10, -10)
+	badge.size = Vector2(62, 66)
+	badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_intro.add_child(badge)
+	var digit := _label(_intro, Rect2(badge.position + Vector2(0, 2), badge.size), str(index + 1), 40)
+	digit.add_theme_color_override("font_color", Color("#57310a"))
+	digit.add_theme_color_override("font_outline_color", Color("#ffe9a0"))
+	digit.add_theme_constant_override("outline_size", 3)
+	var heading := _label(_intro, Rect2(bounds.position + Vector2(64, 14), Vector2(280, 44)), title, 32)
+	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	heading.add_theme_color_override("font_color", Color("#fff8ed"))
+	var body := _label(_intro, Rect2(bounds.position + Vector2(24, 80), Vector2(320, 84)), detail, 21)
+	body.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	body.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+	body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	body.add_theme_color_override("font_color", Color("#dbe8ff"))
+
+
+func _guide_down_arrow(center: Vector2) -> void:
+	var arrow := Polygon2D.new()
+	arrow.position = center
+	arrow.polygon = PackedVector2Array([Vector2(-16, -9), Vector2(16, -9), Vector2(0, 11)])
+	arrow.color = Color("#ffc44b")
+	arrow.antialiased = true
+	_intro.add_child(arrow)
 
 
 func _guide_caption(bounds: Rect2, title: String, detail: String, accent := Color("#f0fcff"), title_size := 28) -> void:
@@ -2081,7 +2775,7 @@ func _fit_entry_backdrop() -> void:
 func _show_entry_if_needed() -> void:
 	var recent := _progress.unseen_pearls()
 	var ready_to_forge := false
-	if _variant != PLATINUM and not _progress.is_complete(_variant):
+	if not _prestige_locked() and not _progress.is_complete(_variant):
 		ready_to_forge = _first_affordable_color() >= 0
 	if recent == 0 and (not ready_to_forge or _progress.has_seen_ready_notice()):
 		return
@@ -2100,12 +2794,12 @@ func _show_entry_if_needed() -> void:
 	var halo := _halo(dim, Rect2(32, 150, 576, 576), Color("#b26eff"))
 	var pearl := _image(dim, PEARL_ICON, Rect2(134, 247, 372, 372), true)
 	pearl.pivot_offset = pearl.size * 0.5
-	var title := "Vừa nhận +%d Ngọc Trai Đen" % recent if recent > 0 else "Đủ Ngọc Trai Đen để ghép"
-	var headline := _label(dim, Rect2(30, 590, 580, 104), title.to_upper(), 42)
-	headline.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	if recent > 0:  # the headline only says what was just earned; with nothing new there is no headline
+		var headline := _label(dim, Rect2(30, 590, 580, 104), ("Vừa nhận +%d Ngọc Trai Đen" % recent).to_upper(), 42)
+		headline.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var summary := RichTextLabel.new()
-	summary.position = Vector2(34, 699)
-	summary.size = Vector2(572, 78)
+	summary.position = Vector2(34, 650 if recent > 0 else 630)
+	summary.size = Vector2(572, 150)
 	summary.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	summary.bbcode_enabled = true
 	summary.scroll_active = false
@@ -2113,14 +2807,17 @@ func _show_entry_if_needed() -> void:
 	summary.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	summary.add_theme_font_override("normal_font", FONT)
 	summary.add_theme_font_size_override("normal_font_size", 30)
+	summary.add_theme_font_size_override("bold_font_size", 39)  # the amount: 30% larger than the line above it
+	summary.add_theme_font_override("bold_font", FONT)
 	summary.add_theme_color_override("default_color", Color("#e8fcff"))
 	summary.add_theme_color_override("font_outline_color", Color("#092743"))
 	summary.add_theme_constant_override("outline_size", 5)
-	summary.text = "Đang sở hữu [color=#ffda64]%d[/color] viên" % _progress.pearl_total()
+	summary.text = "Đang sở hữu
+[b][color=#ffda64]%d[/color] viên ngọc trai[/b]" % _progress.pearl_total()
 	if ready_to_forge and recent > 0:
 		summary.append_text(" · Đủ để ghép mảnh")
 	dim.add_child(summary)
-	var proceed := _pill(Rect2(120, 810, 400, 84), "Vào bàn ghép", _close_entry, 31, dim)
+	var proceed := _pill(Rect2(120, 810, 400, 84), "Vào bàn ghép", _dive_into_board.bind(dim, pearl), 31, dim)
 	proceed.set_meta("touch_guide", "entry")
 	var texture_size := ENTRY_BUTTON.get_size()
 	var states := {"normal": Color.WHITE, "hover": Color(1.13, 1.08, 1.16), "pressed": Color(0.83, 0.73, 0.91), "disabled": Color(0.64, 0.57, 0.72)}
@@ -2134,8 +2831,7 @@ func _show_entry_if_needed() -> void:
 	proceed.add_theme_color_override("font_outline_color", Color("#48116a"))
 	proceed.add_theme_constant_override("outline_size", 7)
 	proceed.disabled = true
-	_event_back_button(dim, Vector2(58, 53), _close_entry.bind(true))
-	_pill(Rect2(177, 918, 286, 59), "Hướng dẫn", _show_entry_guide, 25, dim)
+	# no back button of its own: the board's one (z 50) is already above this screen and closes the whole board
 	halo.modulate.a = 0.15
 	halo.scale = Vector2.ONE * 0.58
 	pearl.scale = Vector2.ONE * 0.50
@@ -2149,7 +2845,23 @@ func _show_entry_if_needed() -> void:
 			proceed.grab_focus())
 
 
+const GUIDE_SEEN_FILE := "user://skin_guide_seen.cfg"
+
+
+func _guide_seen() -> bool:
+	var file := ConfigFile.new()
+	return file.load(GUIDE_SEEN_FILE) == OK and bool(file.get_value("guide", "seen", false))
+
+
+func _mark_guide_seen() -> void:
+	var file := ConfigFile.new()
+	file.set_value("guide", "seen", true)
+	file.save(GUIDE_SEEN_FILE)
+
+
 func _add_guide_button(bounds: Rect2) -> void:
+	if popup_mode:  # in the popup the back arrow is gone: the help button takes its place, on the left
+		bounds.position.x = DESIGN_SIZE.x - bounds.end.x
 	var help := _pill(bounds, "?", _show_guide.bind(_stage), 34)
 	help.name = "PuzzleHelpButton"
 	help.tooltip_text = "Hướng dẫn ghép mảnh"
@@ -2196,6 +2908,46 @@ func _fit_guide_backdrop() -> void:
 	_guide_backdrop.size = _root.size / _stage.scale
 
 
+## "Vào bàn ghép": the pearl rushes toward the player, growing until it fills and darkens the whole screen, then the
+## screen fades up on the forging board.
+func _dive_into_board(entry: Control, pearl: TextureRect) -> void:
+	if _entry_diving or not is_instance_valid(entry):
+		return
+	_entry_diving = true
+	for child in entry.get_children():
+		if child is Button:
+			(child as Button).disabled = true
+		if child != pearl and child != _entry_backdrop:
+			create_tween().tween_property(child, "modulate:a", 0.0, 0.18)
+	pearl.z_index = 5
+	var rush := create_tween().set_parallel(true)
+	rush.tween_property(pearl, "scale", Vector2.ONE * 9.0, 0.62).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN)
+	rush.tween_property(pearl, "self_modulate", Color(0.10, 0.06, 0.20), 0.62).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	await rush.finished
+	var curtain := _full_screen_rect(Color("#05030c"))  # nothing shows between the pearl and the board
+	curtain.z_index = 40
+	_close_entry()
+	_entry_diving = false
+	var reveal := create_tween()
+	reveal.tween_interval(0.12)
+	reveal.tween_property(curtain, "color:a", 0.0, 0.5).set_trans(Tween.TRANS_QUAD)
+	reveal.tween_callback(curtain.queue_free)
+
+
+var _entry_diving := false
+
+
+## A rectangle over the whole window (not only the 640x1136 stage), as a child of the stage.
+func _full_screen_rect(color: Color) -> ColorRect:
+	var rect := ColorRect.new()
+	rect.color = color
+	rect.mouse_filter = Control.MOUSE_FILTER_STOP
+	_stage.add_child(rect)
+	rect.position = -_stage.position / _stage.scale
+	rect.size = _root.size / _stage.scale
+	return rect
+
+
 func _close_entry(leave_board := false) -> void:
 	if not is_instance_valid(_entry) or _entry.is_queued_for_deletion():
 		return
@@ -2203,6 +2955,15 @@ func _close_entry(leave_board := false) -> void:
 	_progress.acknowledge_pearls(_entry_pearls, _entry_ready)
 	if leave_board:
 		queue_free()
+	else:
+		_play_board_intro()
+
+
+## The forging board's opening animation (character first, then the gems fly in), once per time the board opens.
+func _play_board_intro() -> void:
+	if is_instance_valid(_seal_board) and not _prestige_locked():
+		_seal_board.intro_finished.connect(_refresh, CONNECT_ONE_SHOT)
+		_seal_board.play_intro()
 
 
 func _build_reward() -> void:
@@ -2261,9 +3022,15 @@ func _on_progress_changed() -> void:
 			_refresh_pearl_sources()
 
 
+## The prestige board (Hàng Hiệu) stays a "collect the other skins first" panel until every skin of the collection
+## is claimed (and until then nothing can be forged on it); after that it is a forging board like the others.
+func _prestige_locked() -> bool:
+	return _variant == PLATINUM and not _progress.claimed_prestige and not _progress.prestige_unlocked()
+
+
 func _board_count() -> int:
-	if _variant == PLATINUM:
-		return 9 if _progress.count_claimed() == _progress.board_count() else 0
+	if _prestige_locked():
+		return 0
 	return _progress.count_pieces(_variant)
 
 
@@ -2308,9 +3075,9 @@ func _refresh(animate_bar := false) -> void:
 	var has_skin := _has_base()
 	_base_status.text = "Đã có Skin Gốc" if has_skin else "Chưa có Skin Gốc · Vẫn ghép và giữ mảnh"
 	_base_status.add_theme_color_override("font_color", Color("#a5f885") if has_skin else Color("#ffd387"))
-	var platinum := _variant == PLATINUM
+	var platinum := _prestige_locked()
 	var count := _board_count()
-	var received := _progress.claimed_prestige if platinum else _progress.is_claimed(_variant)
+	var received := _progress.claimed_prestige if _variant == PLATINUM else _progress.is_claimed(_variant)
 	var faces: Array = []
 	if not is_instance_valid(_seal_board):
 		faces = _card_faces(_variant)
@@ -2331,7 +3098,7 @@ func _refresh(animate_bar := false) -> void:
 		_bar_tween.tween_property(_bar_clip, "size:x", bar_width, 0.26)
 	else:
 		_bar_clip.size.x = bar_width
-	_message_art.visible = platinum and received and _collection_index == 0
+	_message_art.visible = _variant == PLATINUM and received and _collection_index == 0
 	var hunting := not platinum and count < 9
 	_message.visible = not _message_art.visible and not hunting
 	_flow_hint.visible = hunting
@@ -2617,8 +3384,9 @@ func _claim_reward() -> void:
 
 
 func _show_base_purchase() -> void:
+	# Simulated purchase costs nothing, so no confirmation dialog.
 	if _base_button.visible and not _busy:
-		_purchase.popup_centered()
+		_progress.acquire_base()
 
 
 func _build_forge() -> void:
@@ -2748,7 +3516,7 @@ func _first_affordable_color() -> int:
 func _refresh_forge() -> void:
 	if _forge_slot < 0:
 		return
-	if selected_collection != _progress.collection_id or _variant == PLATINUM or _progress.has_piece(_variant, _forge_slot):
+	if selected_collection != _progress.collection_id or _prestige_locked() or _progress.has_piece(_variant, _forge_slot):
 		_close_forge()
 		return
 	var owned := _progress.pearl_total()
@@ -2812,7 +3580,7 @@ func _hover_piece(slot: int, entered: bool) -> void:
 
 
 func _press_piece(slot: int) -> void:
-	if _opening_piece >= 0 or _busy or _forge_breaking or _forge_panel.visible or _variant == PLATINUM or _progress.has_piece(_variant, slot):
+	if _opening_piece >= 0 or _busy or _forge_breaking or _forge_panel.visible or _prestige_locked() or _progress.has_piece(_variant, slot):
 		return
 	_opening_piece = slot
 	var piece := _backs[slot]
@@ -2835,7 +3603,7 @@ func _show_forge(slot: int) -> void:
 	if is_instance_valid(_seal_board):
 		_select_seal(slot)
 		return
-	if _busy or _forge_breaking or _variant == PLATINUM or _progress.has_piece(_variant, slot):
+	if _busy or _forge_breaking or _prestige_locked() or _progress.has_piece(_variant, slot):
 		return
 	_forge_slot = slot
 	_forge_color = floori(float(slot) / Progress.PIECES_PER_COLOR)
@@ -2870,7 +3638,7 @@ func _on_forge_pressed() -> void:
 
 
 func _begin_forge() -> void:
-	if _busy or _forge_breaking or _variant == PLATINUM or _forge_slot < 0 or _progress.has_piece(_variant,_forge_slot):
+	if _busy or _forge_breaking or _prestige_locked() or _forge_slot < 0 or _progress.has_piece(_variant,_forge_slot):
 		return
 	if _progress.pearl_total() < _progress.forge_cost(_variant,_forge_color):
 		return
@@ -2893,7 +3661,61 @@ func _begin_forge() -> void:
 		_finish_forge_attempt(piece, spent)
 
 
+## Sound and a short buzz for a forging result: a success rings higher with every piece opened (1 low, 9 high, the ninth
+## with a win jingle), a miss is a soft low note.
+## "Lucky streak" meter under the price: one pip per miss on the piece that has a guarantee (the last gold piece; the
+## prestige board's too). When the pips are full the next try is certain, so a miss reads as progress, not a loss.
+func _update_pity_meter(color: int) -> void:
+	if not is_instance_valid(_pity_row):
+		_pity_row = Control.new()
+		_pity_row.name = "PityMeter"
+		_pity_row.position = Vector2(66, 893)
+		_pity_row.size = Vector2(508, 20)
+		_pity_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_stage.add_child(_pity_row)
+	for child in _pity_row.get_children():
+		child.queue_free()
+	var left := _progress.guarantee_left(_variant, color)
+	var limit := Progress.PRESTIGE_FINAL_GUARANTEE if _variant == PLATINUM else Progress.GOLD_FINAL_GUARANTEE
+	_pity_row.visible = left > 0 and _seal_selected >= 0 and not _prestige_locked()
+	if not _pity_row.visible:
+		return
+	var misses := clampi(limit - left, 0, limit)
+	var sure := left == 1
+	var caption := "Lần sau chắc chắn thành công!" if sure else "May mắn tích luỹ · trượt %d/%d" % [misses, limit]
+	var text := _label(_pity_row, Rect2(0, 0, 330, 20), caption, 16)
+	text.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	text.add_theme_color_override("font_color", Color("#ffe27a") if sure else Color("#cfe3ff"))
+	var gap := 19.0
+	var start_x := _pity_row.size.x - limit * gap
+	for pip in limit:
+		var dot := Panel.new()
+		dot.position = Vector2(start_x + pip * gap, 3)
+		dot.size = Vector2(14, 14)
+		dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var filled := pip < misses
+		dot.add_theme_stylebox_override("panel", _panel_style(Color("#ffc44b") if filled else Color("#0b1c3a"), Color("#fff0c2") if filled else Color("#4f86b8"), 7))
+		_pity_row.add_child(dot)
+		if sure:
+			var glow := create_tween().set_loops().bind_node(dot)
+			glow.tween_property(dot, "modulate", Color(1.5, 1.4, 1.0), .5)
+			glow.tween_property(dot, "modulate", Color.WHITE, .5)
+
+
+func _forge_feedback(piece: int) -> void:
+	if piece >= 0:
+		var opened := _progress.count_pieces(_variant)
+		ForgeSounds.play_success(opened)
+		if opened >= 9:
+			Sound.playSoundEffect(SoundEffects.win)
+		Input.vibrate_handheld(40 if opened < 9 else 160)
+	elif piece == Progress.FORGE_FAILED:
+		ForgeSounds.play_fail()
+		Input.vibrate_handheld(25)
+
+
 func _finish_forge_attempt(piece: int, spent: int) -> void:
+	_forge_feedback(piece)
 	_update_exchange_count(_progress.pearl_total())
 	if piece >= 0:
 		_next.disabled = true
@@ -2907,6 +3729,11 @@ func _finish_forge_attempt(piece: int, spent: int) -> void:
 		_close_forge()
 		if piece == Progress.FORGE_FAILED:
 			_seal_notice = "Chưa mở được phong ấn · Đã dùng %d ngọc. Chạm Ghép mảnh để thử lại." % spent
+			var luck_left := _progress.guarantee_left(_variant, _seal_selected / 3)
+			if luck_left == 1:
+				_seal_notice = "Chưa mở được · Lần sau chắc chắn thành công!"
+			elif luck_left > 1:
+				_seal_notice = "Chưa mở được · Còn %d lần trượt nữa là chắc chắn thành công." % (luck_left - 1)
 			_forge_breaking = true
 			_seal_board.play_miss(_seal_selected,func():
 				_forge_breaking = false
@@ -3139,10 +3966,19 @@ func _image(parent: Control, texture: Texture2D, bounds: Rect2, keep_aspect := f
 	return item
 
 
+const BACK_BUTTON_CENTER := Vector2(48, 1098)
+## The forging board's footer bar (x 25..615, y 1046..1130) is one row centred on y 1088 with 12 px gaps:
+## back button, pearl wallet, "KIẾM / ĐỔI NGỌC" button.
+const BOARD_BACK_CENTER := Vector2(66, 1088)
+
+
 func _event_back_button(parent: Control, center: Vector2, action: Callable) -> void:
 	var button_size := Vector2(58, 58)
+	if center.y < 1000:
+		center = BACK_BUTTON_CENTER  # every screen of the feature: back arrow at the bottom left
 	var button := _textured_button(parent, Rect2(center - button_size * 0.5, button_size), "", EVENT_BACK, action, 22)
 	button.name = "EventBackButton"
+	button.z_index = 50  # above the bottom bars it now sits on
 	button.tooltip_text = "Quay lại"
 
 
@@ -3174,6 +4010,14 @@ func _label(parent: Control, bounds: Rect2, value: String, font_size: int) -> La
 	label.add_theme_constant_override("outline_size", 5)
 	parent.add_child(label)
 	return label
+
+
+## Shrinks a one-line label's font until its text fits the label width (never below min_size).
+func _fit_label_font(label: Label, max_size: int, min_size: int) -> void:
+	var size := max_size
+	while size > min_size and FONT.get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x > label.size.x - 12:
+		size -= 1
+	label.add_theme_font_size_override("font_size", size)
 
 
 func _pill(bounds: Rect2, title: String, action: Callable, font_size: int, parent: Control = null) -> Button:

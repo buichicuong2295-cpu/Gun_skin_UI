@@ -51,8 +51,12 @@ static func session(progress) -> Journey:
 		_sessions[key] = state
 	return _sessions[key]
 
+## Off: the bubbles and the pointing hand are no longer shown. The first-time how-to guide of card_demo.gd
+## (opened by itself on the first visit, and by the "?" button) replaces them. Set to true to bring them back.
+const ENABLED := false
+
 static func attach(owner_view: CanvasLayer) -> void:
-	if not PrototypeQA.enabled() or owner_view.intro_only or owner_view.wardrobe_only:
+	if not ENABLED or not PrototypeQA.enabled() or owner_view.intro_only or owner_view.wardrobe_only:
 		return
 	var guide = load("res://scenes/event/skin_puzzle_demo/touch_guide.gd").new()
 	guide.view = owner_view
@@ -109,7 +113,16 @@ func _ready() -> void:
 	rim.add_theme_stylebox_override("panel", _style(Color.TRANSPARENT, Color("#ffdc63"), 14))
 	add_child(rim)
 	pointer = _image(self, HAND)
-	pointer.size = Vector2(57, 74)
+	pointer.size = Vector2(57, 74) * 1.15  # 15% larger than the first version
+	pointer.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS  # the art is 3x larger: smooth, not jagged
+	# a dark outline behind the hand (copies of it shifted all around), so its shape stays crisp on any background
+	for step in 8:
+		var outline := _image(pointer, HAND)
+		outline.size = pointer.size
+		outline.position = Vector2.from_angle(TAU * step / 8.0) * 2.5
+		outline.show_behind_parent = true
+		outline.self_modulate = Color("#0c1c3a")
+		outline.texture_filter = pointer.texture_filter
 	bubble = PanelContainer.new()
 	bubble.name = "TouchGuideBubble"
 	bubble.size = Vector2(544, 0)
@@ -295,7 +308,7 @@ func _hint(id: String, control: Control, title: String, description: String, but
 		_set_rect(shades[1], Rect2(0, focus_rect.end.y, 640, 1136-focus_rect.end.y))
 		_set_rect(shades[2], Rect2(0, focus_rect.position.y, focus_rect.position.x, focus_rect.size.y))
 		_set_rect(shades[3], Rect2(focus_rect.end.x, focus_rect.position.y, 640-focus_rect.end.x, focus_rect.size.y))
-		pointer.position.x = clampf(focus_rect.end.x - 22, 4, 579)
+		pointer.position.x = clampf(focus_rect.end.x - 22, 4, 570)
 	var height := maxf(bubble.get_combined_minimum_size().y, 130.0)
 	var below := focus_rect.end.y + 82.0
 	var y := below if below + height < 1118 else focus_rect.position.y - height - 26

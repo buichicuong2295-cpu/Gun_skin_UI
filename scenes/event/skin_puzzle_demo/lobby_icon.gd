@@ -9,6 +9,7 @@ const PEARL_ICON := preload("res://scenes/event/skin_puzzle_demo/black_pearl.png
 const FONT := preload("res://assets/markets/vn/fonts/font_default_bold.ttf")
 
 var _room_progress: Progress
+var _lobby_progress: Progress
 var _hunt_started := 0
 var _hunt_pearls := 0
 var _badge: Label
@@ -32,6 +33,16 @@ func _addBtn() -> void:
 	_btn.pivot_offset = _btn.size * 0.5
 	_btn.tooltip_text = "Sưu tập mảnh ghép · Demo"
 	_place(_btn, size.x * 0.5, size.y * 0.5)
+	_lobby_progress = Progress.shared()  # red dot in the lobby too
+	_lobby_progress.changed.connect(_refresh_dot)
+	_refresh_dot()
+
+
+## Red dot: pearls the player has not seen yet, or a skin unlocked and waiting to be claimed.
+func _refresh_dot() -> void:
+	var progress: Progress = _room_progress if _room_progress else _lobby_progress
+	if progress:
+		setRedDotVisible(progress.unseen_pearls() > 0 or progress.claimable_count() > 0)
 
 
 func enable_room_tracker(save_path: String = Progress.SAVE_PATH) -> void:
@@ -111,7 +122,7 @@ func _refresh_tracker() -> void:
 	var pieces := _room_progress.count_total_pieces()
 	var skins := _room_progress.count_claimed()
 	_badge.text = str(_room_progress.pearl_total())
-	setRedDotVisible(_room_progress.unseen_pearls() > 0)
+	_refresh_dot()
 	_btn.tooltip_text = "%d/36 mảnh · %d/4 skin nguyên tố\nĐang có %d Ngọc Trai Đen · Hạ boss nhận 1–3 viên." % [
 		pieces, skins, _room_progress.pearl_total()]
 
@@ -125,6 +136,7 @@ static func open_collection_shop(progress = null, wardrobe := false) -> void:
 	catalog.catalog_only = true
 	catalog.wardrobe_only = wardrobe
 	catalog.room_progress = progress
+	catalog.popup_mode = is_instance_valid(RoomScene.instance)  # a popup over the live fishing room, full screen in the lobby
 	screen.add_child(catalog)
 
 

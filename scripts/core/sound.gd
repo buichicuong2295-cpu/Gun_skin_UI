@@ -50,7 +50,7 @@ func _ready() -> void:
 
 
 ## Sound.playSoundEffect: skipped when the SFX volume is <= 5%. Returns the player id or -1.
-func playSoundEffect(sound_path: String, is_loop: bool = false) -> int:
+func playSoundEffect(sound_path: String, is_loop: bool = false, pitch: float = 1.0) -> int:
 	if sfx.volumeScale <= 0.05 or not sfx.isEnabled:
 		return -1
 	var stream := _stream(sound_path, is_loop)
@@ -59,6 +59,7 @@ func playSoundEffect(sound_path: String, is_loop: bool = false) -> int:
 	var idx := _freeSfxPlayer()
 	var p := _sfxPlayers[idx]
 	p.stream = stream
+	p.pitch_scale = pitch  # players are reused: always set it, the normal 1.0 included
 	p.volume_db = linear_to_db(maxf(sfx.finalVolume(), 0.0001))
 	p.play()
 	return idx

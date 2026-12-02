@@ -56,6 +56,10 @@ func equipFromFittingRoom(itemId: int) -> void:
 	var inv := InventoryLayer.getCurrent()
 	if inv:
 		inv.equipFromFittingRoom(itemId)
+	elif is_instance_valid(InventoryEquipableTabUI.previewInstance):
+		# the skin preview has no InventoryLayer: wear it in its fitting room and tell the server now
+		InventoryEquipableTabUI.previewInstance.equipFromFittingRoom(itemId)
+		sendEquipRequest(ItemSet.getMine().getItemIds())
 
 
 class ItemEquipRequest extends OutPacket:

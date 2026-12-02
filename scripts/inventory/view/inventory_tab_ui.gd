@@ -13,6 +13,8 @@ var _root: Control = null  # the `_tab` instance
 var _imgContainer: Control = null
 var _pnlBtns: Control = null
 var _scroll: ScrollList = null
+## the equipable tabs the skin prototype shows: gun skins, wings and bullet trails
+const PROTOTYPE_CATEGORIES := [ItemConstants.CATEGORY.GUN_SKIN, ItemConstants.CATEGORY.WING, ItemConstants.CATEGORY.TRAIL]
 var _group: String = ItemConstants.GROUP.NONE
 var _categories: Array = []
 var _currentCategory: String = ItemConstants.CATEGORY.NONE
@@ -21,6 +23,7 @@ var _itemsData: Array = []  # ItemData
 var _infos: Array = []
 var _cells: Array = []  # InventoryItemUI
 var _numColumns := 4
+var _cellScale := 1.0  # the skin preview draws smaller cards (see setCellScale)
 var _delegate = null
 
 
@@ -70,8 +73,20 @@ func setGroup(group: String) -> void:
 		_categories = [ItemConstants.CATEGORY.GUN_SKIN, ItemConstants.CATEGORY.WING, ItemConstants.CATEGORY.HUD,
 			ItemConstants.CATEGORY.TRAIL, ItemConstants.CATEGORY.GEM, ItemConstants.CATEGORY.SHIELD]
 		if PrototypeQA.enabled():
-			_categories = [ItemConstants.CATEGORY.GUN_SKIN]
+			_categories = PROTOTYPE_CATEGORIES.duplicate()
 	syncTabs()
+
+
+## The skin preview shows only some categories (wings and bullet trails): call before reload().
+func setCategories(categories: Array) -> void:
+	_categories = categories.duplicate()
+	syncTabs()
+
+
+## Draws the cards smaller (0.7 = 30% smaller) with more of them per row: call before reload().
+func setCellScale(scale: float) -> void:
+	_cellScale = scale
+	_numColumns = maxi(1, int(4.0 / scale))
 
 
 func syncTabs() -> void:
@@ -131,7 +146,7 @@ func reloadData() -> void:
 	for r in rows:
 		var row := Control.new()
 		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		row.custom_minimum_size = Vector2(w, InventoryItemUI.SIZE.y + DY)
+		row.custom_minimum_size = Vector2(w, InventoryItemUI.SIZE.y * _cellScale + DY)
 		row.size = row.custom_minimum_size
 		_scroll.add_item(row)
 		var rowCells := []
@@ -142,6 +157,7 @@ func reloadData() -> void:
 			var cell := InventoryItemUI.new()
 			row.add_child(cell)
 			cell.setInfo(_infos[i], i, self)
+			cell.scale = Vector2.ONE * _cellScale
 			rowCells.append(cell)
 			_cells.append(cell)
 		_align(row, rowCells)
@@ -149,11 +165,11 @@ func reloadData() -> void:
 
 ## CKTableViewDelegate.align: full rows centred, the last row left aligned on the full row's grid
 func _align(row: Control, cells: Array) -> void:
-	var cellW := InventoryItemUI.SIZE.x
+	var cellW := InventoryItemUI.SIZE.x * _cellScale
 	var dx := cellW + DX
 	var fullWidth := cellW * _numColumns + DX * (_numColumns - 1)
 	var bx := row.size.x * 0.5 - fullWidth * 0.5 + cellW * 0.5
-	var cy := DY + InventoryItemUI.SIZE.y * 0.5  # slot centred in the bottom SIZE.y of the row
+	var cy := DY + InventoryItemUI.SIZE.y * _cellScale * 0.5  # slot centred in the bottom SIZE.y of the row
 	for i in cells.size():
 		(cells[i] as Control).position = Vector2(bx + dx * i, cy)
 
@@ -179,7 +195,7 @@ func selectItem(itemId: int) -> void:
 
 
 func activeTabCategory(category: String) -> void:
-	if PrototypeQA.enabled() and _group == ItemConstants.GROUP.EQUIPABLE and category != ItemConstants.CATEGORY.GUN_SKIN:
+	if PrototypeQA.enabled() and _group == ItemConstants.GROUP.EQUIPABLE and not PROTOTYPE_CATEGORIES.has(category):
 		return
 	if _currentCategory == category:
 		return
